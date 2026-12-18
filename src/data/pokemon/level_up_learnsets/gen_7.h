@@ -123,6 +123,7 @@ static const struct LevelUpMove sCharizardLevelUpLearnset[] = {
     LEVEL_UP_MOVE(32, MOVE_FLAME_BURST),
     LEVEL_UP_MOVE(41, MOVE_SLASH),
     LEVEL_UP_MOVE(47, MOVE_FLAMETHROWER),
+    LEVEL_UP_MOVE(50, MOVE_ARC_BEAM), // Registones signature move
     LEVEL_UP_MOVE(56, MOVE_FIRE_SPIN),
     LEVEL_UP_MOVE(62, MOVE_INFERNO),
     LEVEL_UP_MOVE(71, MOVE_HEAT_WAVE),
@@ -10336,6 +10337,7 @@ static const struct LevelUpMove sEmpoleonLevelUpLearnset[] = {
     LEVEL_UP_MOVE(33, MOVE_BRINE),
     LEVEL_UP_MOVE(39, MOVE_WHIRLPOOL),
     LEVEL_UP_MOVE(46, MOVE_MIST),
+    LEVEL_UP_MOVE(50, MOVE_STORM_HAMMER), // Registones signature move
     LEVEL_UP_MOVE(52, MOVE_DRILL_PECK),
     LEVEL_UP_MOVE(59, MOVE_HYDRO_PUMP),
     LEVEL_UP_END
@@ -15547,6 +15549,7 @@ static const struct LevelUpMove sChesnaughtLevelUpLearnset[] = {
     LEVEL_UP_MOVE(35, MOVE_SEED_BOMB),
     LEVEL_UP_MOVE(41, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(48, MOVE_BULK_UP),
+    LEVEL_UP_MOVE(50, MOVE_VIBRANIUM_REBOUND), // Registones signature move
     LEVEL_UP_MOVE(54, MOVE_BODY_SLAM),
     LEVEL_UP_MOVE(60, MOVE_PAIN_SPLIT),
     LEVEL_UP_MOVE(66, MOVE_WOOD_HAMMER),

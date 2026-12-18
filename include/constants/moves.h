@@ -906,8 +906,13 @@ enum __attribute__((packed)) Move
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!
+    // Registones starter signature moves
+    MOVE_VIBRANIUM_REBOUND = MOVES_COUNT_GEN9,
+    MOVE_ARC_BEAM,
+    MOVE_STORM_HAMMER,
+    MOVES_COUNT_REGISTONES,
 
-    MOVES_COUNT = MOVES_COUNT_GEN9,
+    MOVES_COUNT = MOVES_COUNT_REGISTONES,
 
     // Z Moves
     FIRST_Z_MOVE = MOVES_COUNT,
