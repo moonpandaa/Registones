@@ -1043,10 +1043,9 @@ RustboroCity_Text_YoureNewAroundHere:
 
 RustboroCity_Text_GymLeaderIsntEasyWithFire:
 	.string "I challenged the GYM LEADER, but…\p"
-	.string "It's not going to be easy winning with\n"
-	.string "my FIRE-type POKéMON…\p"
-	.string "FIRE-type POKéMON don't match up\n"
-	.string "well against ROCK-type POKéMON…$"
+	.string "His NORMAL-type POKéMON copied\n"
+	.string "my own moves and beat me with them!\p"
+	.string "I need to switch up my strategy…$"
 
 RustboroCity_Text_MrBrineyWalksInTheTunnel:
 	.string "The old sailor MR. BRINEY lives in\n"
@@ -1233,7 +1232,7 @@ RustboroCity_Text_DevonCorpSign:
 RustboroCity_Text_GymSign:
 	.string "EXPO CITY POKéMON GYM\n"
 	.string "LEADER: MASTERS\p"
-	.string "“The ROCK-loving honors student!”$"
+	.string "“The copycat who never forgets!”$"
 
 RustboroCity_Text_DevonCorpBranchOfficeSign:
 	.string "DEVON CORP. BRANCH OFFICE\p"

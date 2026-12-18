@@ -15,7 +15,8 @@ RustboroCity_House2_Text_TrainerSchoolExcellent:
 	.string "become a GYM LEADER.$"
 
 RustboroCity_House2_Text_RoxanneKnowsALot:
-	.string "MASTERS, the GYM LEADER, really knows\n"
-	.string "a lot about POKéMON.\p"
-	.string "She's really strong, too!$"
+	.string "MASTERS, the GYM LEADER, uses\n"
+	.string "NORMAL-type POKéMON.\p"
+	.string "They say he can copy any move\n"
+	.string "after seeing it just once!$"
 

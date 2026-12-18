@@ -906,7 +906,7 @@ MatchCall_PersonalizedText25::
 	.string "…Sob…\p"
 	.string "MASTERS chewed me out in class\n"
 	.string "today.\p"
-	.string "But I don't dislike her or anything.\p"
+	.string "But I don't dislike him or anything.\p"
 	.string "MASTERS tells me exactly what\n"
 	.string "I did wrong so I can learn from it.\p"
 	.string "You bet I'll be going to\n"
@@ -915,14 +915,14 @@ MatchCall_PersonalizedText25::
 
 MatchCall_PersonalizedText26::
 	.string "It's {STR_VAR_1}!\p"
-	.string "MASTERS let me battle with her\n"
+	.string "MASTERS let me battle with him\n"
 	.string "yesterday.\p"
 	.string "The results…\n"
 	.string "Terrible, like you needed to ask.\p"
 	.string "But I was delighted that MASTERS\n"
-	.string "would even let me challenge her!\p"
+	.string "would even let me challenge him!\p"
 	.string "You wouldn't believe how much\n"
-	.string "more I admire her!\p"
+	.string "more I admire him!\p"
 	.string "I'm going to really focus and work!\n"
 	.string "I'd better go!$"
 
