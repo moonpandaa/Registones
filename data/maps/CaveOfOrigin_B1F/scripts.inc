@@ -64,7 +64,7 @@ CaveOfOrigin_B1F_Text_WallaceStory:
 	.string "I've heard tales of your exploits.\p"
 	.string "My name is WALLACE.\p"
 	.string "I was once the GYM LEADER of\n"
-	.string "SOOTOPOLIS, but something came up.\p"
+	.string "EISEN CITY, but something came up.\p"
 	.string "So now, I've entrusted my mentor JUAN\n"
 	.string "with the GYM's operation.\p"
 	.string "… … … … … …\n"
@@ -96,7 +96,7 @@ CaveOfOrigin_B1F_Text_ButWereInCaveOfOrigin:
 	.string "where RAYQUAZA might be right now.$"
 
 CaveOfOrigin_B1F_Text_OldLadyDidntMentionThat:
-	.string "WALLACE: MT. PYRE?\p"
+	.string "WALLACE: MT. VOR?\p"
 	.string "But when I met the old lady there\n"
 	.string "earlier, she made no mention of it.\p"
 	.string "I very much doubt that the old lady\n"
