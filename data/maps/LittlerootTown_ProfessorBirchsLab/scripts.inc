@@ -657,29 +657,31 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall::
 	end
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork:
-	.string "Hunh? DR. RICHARDS?\p"
-	.string "The PROF's away on fieldwork.\n"
-	.string "Ergo, he isn't here.\p"
-	.string "Oh, let me explain what fieldwork is.\p"
-	.string "It is to study things in the natural\n"
-	.string "environment, like fields and mountains,\l"
-	.string "instead of a laboratory.\p"
-	.string "The PROF isn't one for doing desk work.\n"
-	.string "He's the type of person who would\l"
-	.string "rather go outside and experience\l"
-	.string "things than read about them here.$"
+	.string "Oh! Hi there. I'm DR. BRUSE,\n"
+	.string "DR. RICHARDS' assistant.\p"
+	.string "He's out on fieldwork right now.\n"
+	.string "He'll be back soon, I promise.\p"
+	.string "Sorry the lab's such a mess.\n"
+	.string "Our scanners keep picking up strange\l"
+	.string "energy all over TITAN.\p"
+	.string "Me? I study gamma rays.\n"
+	.string "Nice, calm, relaxing work.\p"
+	.string "I try to keep everything calm.\n"
+	.string "Trust me, it's better that way.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchIsntOneForDeskWork:
-	.string "The PROF isn't one for doing desk work.\n"
-	.string "He's the type of person who would\l"
-	.string "rather go outside and experience\l"
-	.string "things than read about them here.$"
+	.string "DR. BRUSE: Don't mind the dents\n"
+	.string "in the wall. Long story.\p"
+	.string "…Okay, it's not that long.\n"
+	.string "I just really don't like talking\l"
+	.string "about it.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
-	.string "DR. RICHARDS is studying the habitats\n"
-	.string "and distribution of POKéMON.\p"
-	.string "The PROF enjoys {RIVAL}'s help, too.\n"
-	.string "There's a lot of love there.$"
+	.string "DR. BRUSE: DR. RICHARDS is studying\n"
+	.string "the strange energy waking up\l"
+	.string "POKéMON all over TITAN.\p"
+	.string "Take good care of your partner.\n"
+	.string "And stay calm out there. I do.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	.string "DR. RICHARDS: So, {PLAYER}{KUN}.\p"
