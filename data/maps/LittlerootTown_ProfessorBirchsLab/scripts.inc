@@ -547,6 +547,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
 	special SetUnlockedPokedexFlags
 	@ Registones: wild Pokemon come from every generation, so the full dex is on from the start
 	special EnableNationalPokedex
+	setflag FLAG_UNUSED_0x021 @ Registones: DexNav (DN_FLAG_DEXNAV_GET) comes with the Pokedex
 	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
 	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
 	return
@@ -752,6 +753,9 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	.string "any POKéMON you meet or catch.\p"
 	.string "I upgraded it myself. It can track\n"
 	.string "POKéMON from all over the world!\p"
+	.string "I added a DEXNAV, too. Open it from\n"
+	.string "the menu to see which POKéMON live\l"
+	.string "in the area you're in.\p"
 	.string "{RIVAL} carries one everywhere.\p"
 	.string "Whenever he catches a rare POKéMON,\n"
 	.string "he comes running to show me,\l"
