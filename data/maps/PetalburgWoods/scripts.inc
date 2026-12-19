@@ -331,46 +331,59 @@ PetalburgWoods_Text_IWasGoingToAmbushYou:
 	.string "I got sick of waiting, so here I am!$"
 
 PetalburgWoods_Text_HandOverThosePapers:
-	.string "You! DEVON RESEARCHER!\p"
-	.string "Hand over those papers!$"
+	.string "You. DEVON RESEARCHER.\p"
+	.string "The plans for the STONE SCANNER.\n"
+	.string "Give them to me.$"
 
 PetalburgWoods_Text_YouHaveToHelpMe:
 	.string "Aiyeeeh!\p"
-	.string "You're a POKéMON TRAINER, aren't you?\n"
-	.string "You've got to help me, please!$"
+	.string "Its eyes… They're glowing!\n"
+	.string "That thing isn't human!\p"
+	.string "You're a POKéMON TRAINER, right?\n"
+	.string "Please, you've got to help me!$"
 
 PetalburgWoods_Text_NoOneCrossesTeamAqua:
-	.string "Hunh? What do you think you're doing?\n"
-	.string "What, you're going to protect him?\p"
-	.string "No one who crosses TEAM AQUA\n"
-	.string "gets any mercy, not even a kid!\p"
-	.string "Come on and battle me!$"
+	.string "…A child.\n"
+	.string "You would protect this one?\p"
+	.string "You do not know what we are.\p"
+	.string "We are the BLACK HAND.\n"
+	.string "We crossed the stars to reach\l"
+	.string "your little world.\p"
+	.string "Your sky is not as empty as\n"
+	.string "you believe.\p"
+	.string "Stand aside… or fall.$"
 
 PetalburgWoods_Text_YoureKiddingMe:
-	.string "You're kidding me! You're tough!$"
+	.string "Impossible…\n"
+	.string "A native beat me?!$"
 
 PetalburgWoods_Text_YouveGotSomeNerve:
-	.string "Grrr… You've got some nerve\n"
-	.string "meddling with TEAM AQUA!\l"
-	.string "Come on and battle me again!\p"
-	.string "I wish I could say that, but I'm out of\n"
-	.string "POKéMON…\p"
-	.string "And, hey, we of TEAM AQUA are also\n"
-	.string "after something in EXPO CITY.\p"
-	.string "I'll let you go today!$"
+	.string "Hmph. Enjoy your little victory.\n"
+	.string "It changes nothing.\p"
+	.string "The stones of this world are\n"
+	.string "waking up. We can feel them.\p"
+	.string "And HE can feel them, too.\p"
+	.string "HE is coming, child.\n"
+	.string "When HE arrives, your world\l"
+	.string "will finally be balanced.\p"
+	.string "What we need is in EXPO CITY.\n"
+	.string "Do not follow.$"
 
 PetalburgWoods_Text_ThatWasAwfullyClose:
 	.string "Whew…\n"
 	.string "That was awfully close!\p"
-	.string "Thanks to you, he didn't rob me of\n"
-	.string "these important papers.\p"
-	.string "I know, I'll give you a GREAT BALL as\n"
+	.string "Did you see it? Under that hood?\n"
+	.string "I've never seen anything like it…\p"
+	.string "Thanks to you, it didn't get the\n"
+	.string "STONE SCANNER plans.\p"
+	.string "Here, take this GREAT BALL as\n"
 	.string "my thanks!$"
 
 PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
-	.string "Didn't that TEAM AQUA thug say\n"
-	.string "they were after something in\l"
-	.string "EXPO CITY, too?$"
+	.string "It said they want something\n"
+	.string "in EXPO CITY…\p"
+	.string "That's where DEVON is!\n"
+	.string "I have to warn everyone!$"
 
 PetalburgWoods_Text_ICantBeWastingTime:
 	.string "Uh-oh! It's a crisis!\n"

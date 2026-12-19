@@ -957,7 +957,7 @@ Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz2:
 
 Route110_TrickHousePuzzle5_Text_Mechadoll2Quiz3:
 	.string "MECHADOLL 2 QUIZ.\p"
-	.string "Which of these POKéMON did TEAM AQUA\n"
+	.string "Which of these POKéMON did BLACK HAND\n"
 	.string "use in OCTAVIA FOREST?$"
 
 Route110_TrickHousePuzzle5_Text_Mechadoll3Intro:

@@ -424,26 +424,28 @@ RusturfTunnel_Text_Peeko:
 	.string "PEEKO: Pii pihyoh!$"
 
 RusturfTunnel_Text_GruntIntro:
-	.string "Grah, keelhaul it all!\p"
-	.string "That hostage POKéMON turned out to\n"
-	.string "be worthless!\p"
-	.string "And to think I made a getaway…\n"
-	.string "In this tunnel to nowhere!\p"
-	.string "Hey! You!\n"
-	.string "So you want to battle me?$"
+	.string "Tch. That bird POKéMON was a\n"
+	.string "useless hostage.\p"
+	.string "And this tunnel leads nowhere.\n"
+	.string "Your whole world is so… small.\p"
+	.string "You again?! The child from\n"
+	.string "the woods?$"
 
 RusturfTunnel_Text_GruntDefeat:
-	.string "Urrrggh! My career in crime comes to\n"
-	.string "a dead end!$"
+	.string "Beaten by a native…\n"
+	.string "Twice?!$"
 
 RusturfTunnel_Text_GruntTakePackage:
-	.string "This is plain not right…\p"
-	.string "The BOSS told me this would be a\n"
-	.string "slick-and-easy job to pull.\p"
-	.string "All I had to do was steal some package\n"
-	.string "from DEVON.\p"
-	.string "Tch!\n"
-	.string "You want it back that badly, take it!$"
+	.string "Keep your little machine.\n"
+	.string "We don't need it anymore.\p"
+	.string "It already showed us what\n"
+	.string "we came for.\p"
+	.string "One of the stones sleeps in a cave\n"
+	.string "across the sea. ONYX has gone\l"
+	.string "to claim it.\p"
+	.string "HE is coming, child.\n"
+	.string "And no one on this planet can\l"
+	.string "stop HIM.$"
 
 RusturfTunnel_Text_PeekoGladToSeeYouSafe:
 	.string "PEEKO!\n"

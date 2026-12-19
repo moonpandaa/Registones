@@ -342,7 +342,7 @@ MossdeepCity_Text_SpaceCenterLaunchingRockets:
 
 MossdeepCity_Text_MossdeepTargetedByMagma:
 	.string "I heard from a SAILOR buddy that\n"
-	.string "TEAM AQUA set up shop in SALEM CITY.\p"
+	.string "BLACK HAND set up shop in SALEM CITY.\p"
 	.string "I also heard that someone came along\n"
 	.string "and wiped the floor with them!\p"
 	.string "But WESTVILLE here's been targeted\n"

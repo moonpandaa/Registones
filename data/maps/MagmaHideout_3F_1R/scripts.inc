@@ -26,8 +26,9 @@ MagmaHideout_3F_1R_Text_Grunt9PostBattle:
 MagmaHideout_3F_1R_Text_Grunt16Intro:
 	.string "We joined so we can help our leader\n"
 	.string "achieve his fantastic vision.\p"
-	.string "I don't care if you're with TEAM AQUA\n"
-	.string "or if you're just some kid passing by.\p"
+	.string "I don't care if you're with the\n"
+	.string "BLACK HAND or just some kid\l"
+	.string "passing by.\p"
 	.string "No one interferes with us and gets\n"
 	.string "away with it!$"
 
@@ -38,6 +39,6 @@ MagmaHideout_3F_1R_Text_Grunt16Defeat:
 MagmaHideout_3F_1R_Text_Grunt16PostBattle:
 	.string "Listen to me.\n"
 	.string "TEAM MAGMA is right!\p"
-	.string "Don't listen to TEAM AQUA.\n"
+	.string "Don't listen to the BLACK HAND.\n"
 	.string "Don't believe their lies!$"
 

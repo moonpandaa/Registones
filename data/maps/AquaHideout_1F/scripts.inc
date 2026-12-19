@@ -52,7 +52,7 @@ AquaHideout_1F_EventScript_Grunt1Defeated::
 
 AquaHideout_1F_Text_OurBossIsSnatchingSomething:
 	.string "What? What? What do you want with \n"
-	.string "TEAM AQUA?\p"
+	.string "BLACK HAND?\p"
 	.string "Our BOSS isn't here! He's gone off to\n"
 	.string "snatch something important!\p"
 	.string "… …\n"
@@ -70,7 +70,7 @@ AquaHideout_1F_Text_WhereMightMagmaHideoutBe:
 
 AquaHideout_1F_Text_BossWentToJackASubmarine:
 	.string "What? What? What do you want with \n"
-	.string "TEAM AQUA?\p"
+	.string "BLACK HAND?\p"
 	.string "Our BOSS isn't here!\n"
 	.string "He's gone off to jack a submarine!\p"
 	.string "… …\n"
@@ -80,7 +80,7 @@ AquaHideout_1F_Text_BossWentToJackASubmarine:
 
 AquaHideout_1F_Text_BossIsOnRoute122:
 	.string "What? What? What do you want with \n"
-	.string "TEAM AQUA?\p"
+	.string "BLACK HAND?\p"
 	.string "Our BOSS isn't here! He's on his way to\n"
 	.string "MT. VOR on ROUTE 122!\p"
 	.string "… …\n"
@@ -97,7 +97,7 @@ AquaHideout_1F_Text_TeamMagmaAtMtChimney:
 
 AquaHideout_1F_Text_BossIsInSlateportCity:
 	.string "What? What? What do you want with\n"
-	.string "TEAM AQUA?\p"
+	.string "BLACK HAND?\p"
 	.string "Our BOSS isn't here!\n"
 	.string "He's on his way to HARBOURTON!\p"
 	.string "… …\n"

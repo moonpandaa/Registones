@@ -556,7 +556,7 @@ MtChimney_Text_MaxieIntro:
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
 	.string "I'd heard ARCHIE bemoaning a child\n"
-	.string "who's been meddling in TEAM AQUA's\l"
+	.string "who's been meddling in the BLACK HAND's\l"
 	.string "affairs.\p"
 	.string "It must be you he meant.\p"
 	.string "Humph! So you're thinking of\n"
@@ -638,7 +638,7 @@ MtChimney_Text_Grunt1PostBattle:
 	.string "splashing about in the waves!$"
 
 MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
-	.string "That annoying TEAM AQUA…\n"
+	.string "That annoying BLACK HAND…\n"
 	.string "They always mess with our plans!$"
 
 MtChimney_Text_MeteoritesPackAmazingPower:
@@ -651,7 +651,7 @@ MtChimney_Text_YouBetterNotMessWithUs:
 
 MtChimney_Text_AquasNameSimilar:
 	.string "We're TEAM MAGMA!\p"
-	.string "They're TEAM AQUA!\p"
+	.string "They're BLACK HAND!\p"
 	.string "It totally annoys me that they'd\n"
 	.string "use a name like ours!$"
 
@@ -703,7 +703,7 @@ MtChimney_Text_LessHabitatForWaterPokemon:
 	.string "less habitats for WATER POKéMON!$"
 
 MtChimney_Text_MagmasNameSimilar:
-	.string "We're TEAM AQUA!\p"
+	.string "We're BLACK HAND!\p"
 	.string "They're TEAM MAGMA!\p"
 	.string "It burns me up that they'd use such\n"
 	.string "a confusing name!$"

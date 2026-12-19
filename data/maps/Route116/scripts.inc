@@ -350,10 +350,12 @@ Route116_EventScript_Johnson::
 
 Route116_Text_ScoundrelMadeOffWithPeeko:
 	.string "Ohhh, what am I to do?\p"
-	.string "We were on our walk, PEEKO and I, when\n"
-	.string "we were jumped by an odd thug…\p"
-	.string "The scoundrel made off with my\n"
-	.string "darling PEEKO!\p"
+	.string "We were on our walk, PEEKO and I,\n"
+	.string "when a hooded figure dropped out\l"
+	.string "of the sky!\p"
+	.string "I swear its skin was blue, and its\n"
+	.string "eyes were glowing like lanterns!\p"
+	.string "It snatched my darling PEEKO!\p"
 	.string "Wrrrooooooaaaar! PEEKO!$"
 
 Route116_Text_WantToDigTunnel:
@@ -363,21 +365,19 @@ Route116_Text_WantToDigTunnel:
 Route116_Text_DiggingTunnelWhenGoonOrderedMeOut:
 	.string "Nnn… Roar!\n"
 	.string "What's going on?\p"
-	.string "I was digging the tunnel without any\n"
-	.string "tools when some goon ordered me out!\p"
-	.string "That tunnel's filled with POKéMON\n"
-	.string "that react badly to loud noises.\l"
-	.string "They could cause an uproar.\p"
-	.string "That's why we stopped using heavy\n"
-	.string "equipment for tunneling…\p"
-	.string "I'm worried that the goon will do\n"
-	.string "something stupid and startle the\l"
-	.string "POKéMON into an uproar.$"
+	.string "I was digging the tunnel when\n"
+	.string "some hooded thing walked right\l"
+	.string "through the rock wall!\p"
+	.string "It told me to leave. Its voice\n"
+	.string "was inside my head!\p"
+	.string "I've dug tunnels for forty years.\n"
+	.string "I've never been so scared.$"
 
 Route116_Text_GoonHightailedItOutOfTunnel:
 	.string "Nnn… Roar!\p"
-	.string "That goofy goon hightailed it out of\n"
-	.string "the tunnel! I can go back to digging!$"
+	.string "That creature is gone!\n"
+	.string "I can go back to digging!\p"
+	.string "…With the lights on.$"
 
 Route116_Text_ThankYouTokenOfAppreciation:
 	.string "Oh! It's you!\p"
