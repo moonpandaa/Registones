@@ -1052,6 +1052,11 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    // Registones
+    ITEM_POWER_STONE = 874,
+    ITEM_MASTERS_MASK = 875,
+    ITEM_ERIKS_RING = 876,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

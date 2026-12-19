@@ -466,6 +466,12 @@ void Overworld_ResetBattleFlagsAndVars(void)
 static void Overworld_ResetStateAfterWhiteOut(void)
 {
     ResetInitialPlayerAvatarState();
+#if WE_FLAG_NO_CATCHING != 0
+    FlagClear(WE_FLAG_NO_CATCHING); // Registones: losing to a Regi must not leave catching disabled
+#endif
+#if WE_FLAG_NO_RUNNING != 0
+    FlagClear(WE_FLAG_NO_RUNNING);
+#endif
     FlagClear(FLAG_SYS_CYCLING_ROAD);
     FlagClear(FLAG_SYS_CRUISE_MODE);
     VarSet(VAR_SAFARI_WARP_STATE, 0);

@@ -15,6 +15,8 @@ RustboroCity_Gym_EventScript_RoxanneDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox RustboroCity_Gym_Text_StoneBadgeInfoTakeThis, MSGBOX_DEFAULT
+	giveitem ITEM_MASTERS_MASK
+	msgbox RustboroCity_Gym_Text_ExplainMastersMask, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_RUSTBORO_GYM
 	setflag FLAG_BADGE01_GET
 	setvar VAR_RUSTBORO_CITY_STATE, 1
@@ -271,3 +273,10 @@ RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons:
 	.string "You only have one POKéMON with you?\p"
 	.string "Please return with at least one more\n"
 	.string "POKéMON.$"
+
+RustboroCity_Gym_Text_ExplainMastersMask:
+	.string "MASTERS: Every BLACKLIST leader gives\n"
+	.string "a TROPHY to those who beat them.\p"
+	.string "That's my MASK. Hold it, and your\n"
+	.string "POKéMON's moves land 20% more often.\p"
+	.string "Copied that trick from a sniper.$"

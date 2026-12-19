@@ -16099,6 +16099,59 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    // Registones items
+
+    [ITEM_POWER_STONE] =
+    {
+        .name = ITEM_NAME("Power Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A purple stone\n"
+            "humming with\n"
+            "endless power."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_DuskStone,
+        .iconPalette = gItemIconPalette_DuskStone,
+    },
+
+    [ITEM_MASTERS_MASK] =
+    {
+        .name = ITEM_NAME("Masters's Mask"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_WIDE_LENS,
+        .holdEffectParam = 20,
+        .description = COMPOUND_STRING(
+            "A Trophy. Boosts\n"
+            "the accuracy of\n"
+            "moves by 20%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_CornerstoneMask,
+        .iconPalette = gItemIconPalette_CornerstoneMask,
+    },
+
+    [ITEM_ERIKS_RING] =
+    {
+        .name = ITEM_NAME("Erik's Ring"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_SCOPE_LENS,
+        .description = COMPOUND_STRING(
+            "A Trophy. A gold\n"
+            "ring that boosts\n"
+            "critical-hit rate."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RingTarget,
+        .iconPalette = gItemIconPalette_RingTarget,
+    },
 };
 
 #undef ITEM_NAME

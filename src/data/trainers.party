@@ -10543,21 +10543,39 @@ Level: 35
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_GRUNT_UNUSED ===
-Name: GRUNT
-Class: Team Magma
-Pic: Aqua Grunt F
-Gender: Female
+Name: ONYX
+Class: Team Aqua
+Pic: Aqua Admin M
+Gender: Male
 Music: Aqua
+Items: Super Potion
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wailmer
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Roggenrola
+Level: 15
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Headbutt
+- Rock Throw
+- Sand Attack
+- Iron Defense
 
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Nacli
+Level: 16
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Throw
+- Headbutt
+- Harden
+- Mud-Slap
+
+Onix @ Oran Berry
+Level: 17
+Ability: Sturdy
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Rock Throw
+- Bind
+- Dragon Breath
+- Rock Tomb
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
 Name: GRUNT

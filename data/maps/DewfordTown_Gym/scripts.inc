@@ -147,6 +147,8 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
+	giveitem ITEM_ERIKS_RING
+	msgbox DewfordTown_Gym_Text_ExplainEriksRing, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
@@ -411,7 +413,7 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "And you can use FLASH outside of\n"
 	.string "battle. Not that you need light\l"
 	.string "to win, apparently.\p"
-	.string "Take this TECHNICAL MACHINE, too.$"
+	.string "Here, take these, too.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "That TM46 contains THIEF.\p"
@@ -461,3 +463,10 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	.string "that can battle.\p"
 	.string "Come back with at least two.\n"
 	.string "I want a real fight.$"
+
+DewfordTown_Gym_Text_ExplainEriksRing:
+	.string "ERIK: And take my RING.\n"
+	.string "That's your TROPHY.\p"
+	.string "Whoever holds it lands critical\n"
+	.string "hits a lot more often.\p"
+	.string "It was my father's. Don't lose it.$"
