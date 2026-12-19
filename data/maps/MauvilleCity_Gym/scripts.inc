@@ -88,6 +88,8 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
 	msgbox MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis, MSGBOX_DEFAULT
+	giveitem ITEM_SAND_JAR
+	msgbox MauvilleCity_Gym_Text_ExplainSandJar, MSGBOX_DEFAULT
 	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
 	setflag FLAG_DEFEATED_MAUVILLE_GYM
@@ -112,7 +114,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	end
 
 MauvilleCity_Gym_EventScript_GiveShockWave2::
-	giveitem ITEM_TM_SHOCK_WAVE
+	giveitem ITEM_TM_DIG
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
@@ -120,7 +122,7 @@ MauvilleCity_Gym_EventScript_GiveShockWave2::
 	end
 
 MauvilleCity_Gym_EventScript_GiveShockWave::
-	giveitem ITEM_TM_SHOCK_WAVE
+	giveitem ITEM_TM_DIG
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox MauvilleCity_Gym_Text_ExplainShockWave, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
@@ -259,42 +261,41 @@ MauvilleCity_Gym_EventScript_GymStatue::
 MauvilleCity_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "WATTSON, the LEADER of QUEEN CITY\n"
-	.string "GYM, uses ELECTRIC-type POKéMON.\p"
-	.string "If you challenge him with WATER-type\n"
-	.string "POKéMON, he'll zap them! Bzzt!\p"
-	.string "And, he's put in switch-controlled\n"
-	.string "doors all over his GYM! Eccentric!\p"
+	.string "FLINT, the LEADER of QUEEN GYM,\n"
+	.string "uses GROUND-type POKéMON.\p"
+	.string "ELECTRIC moves do nothing to them,\n"
+	.string "so bring WATER or GRASS instead!\p"
+	.string "He's turned the old switch doors\n"
+	.string "into a maze, too. Watch your step!\p"
 	.string "Hey, go for it!$"
 
 MauvilleCity_Gym_Text_GymGuidePostVictory:
-	.string "Whoa, you're electrifying!\n"
-	.string "You've powered the door open!$"
+	.string "Whoa, you blew FLINT away!\n"
+	.string "The doors are all open!$"
 
 MauvilleCity_Gym_Text_KirkIntro:
-	.string "My electric soul, it'll shatter your\n"
-	.string "dreams whole, whoa-yeahah!$"
+	.string "I'll bury you in sand,\n"
+	.string "whoa-yeahah!$"
 
 MauvilleCity_Gym_Text_KirkDefeat:
-	.string "That was plugged in, amped up,\n"
-	.string "over-driven electric, man!$"
+	.string "Ground into dust…\n"
+	.string "Not me, man!$"
 
 MauvilleCity_Gym_Text_KirkPostBattle:
-	.string "POKéMON and rock, it's all about heart,\n"
-	.string "whoa-yeah!$"
+	.string "POKéMON and rock, it's all about\n"
+	.string "heart. And sand. Whoa-yeah!$"
 
 MauvilleCity_Gym_Text_ShawnIntro:
-	.string "I trained under WATTSON!\n"
+	.string "I trained under FLINT!\n"
 	.string "There ain't no way I'll lose easily!$"
 
 MauvilleCity_Gym_Text_ShawnDefeat:
-	.string "Unplugged and turned off…$"
+	.string "Washed away…$"
 
 MauvilleCity_Gym_Text_ShawnPostBattle:
-	.string "WATTSON, our GYM LEADER, has been\n"
-	.string "around for a long, long time.\p"
-	.string "He was battling even before your\n"
-	.string "daddy was born, that tough coot.$"
+	.string "FLINT can turn his whole body into\n"
+	.string "sand. Okay, not really.\p"
+	.string "But it feels like he can!$"
 
 MauvilleCity_Gym_Text_BenIntro:
 	.string "This GYM's got puzzles!\n"
@@ -304,118 +305,116 @@ MauvilleCity_Gym_Text_BenDefeat:
 	.string "It's no fun to lose…$"
 
 MauvilleCity_Gym_Text_BenPostBattle:
-	.string "WATTSON says he likes setting up\n"
-	.string "little traps with switches.$"
+	.string "FLINT never stops talking about his\n"
+	.string "big brother CAIN.\p"
+	.string "He says CAIN is in the ELITE FOUR!$"
 
 MauvilleCity_Gym_Text_VivianIntro:
 	.string "With my charm and my POKéMON's moves,\n"
-	.string "you'll be shocked!$"
+	.string "you'll be buried!$"
 
 MauvilleCity_Gym_Text_VivianDefeat:
-	.string "I'm shocked by your power!$"
+	.string "I'm the one who's buried…$"
 
 MauvilleCity_Gym_Text_VivianPostBattle:
-	.string "I've heard that QUEEN CITY was founded\n"
-	.string "by WATTSON.\p"
-	.string "He was a TRAINER long before we\n"
-	.string "became TRAINERS.\l"
-	.string "He must know all sorts of things!$"
+	.string "FLINT grew up on the streets of\n"
+	.string "QUEEN CITY.\p"
+	.string "He's rough, but he'd never hurt\n"
+	.string "a kid. He just wants a fair fight.$"
 
 MauvilleCity_Gym_Text_AngeloIntro:
-	.string "I love shiny things!$"
+	.string "I love shiny sand!$"
 
 MauvilleCity_Gym_Text_AngeloDefeat:
 	.string "Oh…\n"
 	.string "My eyes are frazzled…$"
 
 MauvilleCity_Gym_Text_AngeloPostBattle:
-	.string "QUEEN GYM's WATTSON has a shiny\n"
-	.string "forehead. It makes me happy!$"
+	.string "QUEEN GYM's FLINT keeps sand in\n"
+	.string "his pockets. All of them.$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "I've given up on my plans to convert\n"
-	.string "the city, I have.\p"
-	.string "And so, I put my time into making\n"
-	.string "door traps in my GYM.\p"
-	.string "Oh? Now, what are you doing here?\p"
-	.string "What's that? You say you've gotten\n"
-	.string "past all my rigged doors?\p"
-	.string "Wahahahah!\n"
-	.string "Now, that is amusing!\p"
-	.string "Then, I, WATTSON, the LEADER of\n"
-	.string "QUEEN GYM, shall electrify you!$"
+	.string "Hey, kid. Name's FLINT.\n"
+	.string "LEADER of QUEEN GYM.\p"
+	.string "You made it through my maze, huh?\n"
+	.string "Not bad.\p"
+	.string "Let me tell you something. My big\n"
+	.string "brother CAIN is in the ELITE FOUR.\p"
+	.string "Everybody says he's the strong one.\n"
+	.string "Unstoppable, they call him.\p"
+	.string "Well, I'm no pushover either.\n"
+	.string "Let's see you get through a\l"
+	.string "sandstorm!$"
 
 MauvilleCity_Gym_Text_WattsonDefeat:
-	.string "Wahahahah!\n"
-	.string "Fine, I lost!\p"
-	.string "You ended up giving me a thrill!\n"
-	.string "Take this BADGE!$"
+	.string "Huh…\n"
+	.string "You slipped right through my fingers.\p"
+	.string "Like sand, kid. Like sand.\p"
+	.string "Fine. Take this BADGE.$"
 
 MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 	.string "{PLAYER} received the DYNAMO BADGE\n"
-	.string "from WATTSON.$"
+	.string "from FLINT.$"
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
-	.string "With the DYNAMO BADGE, POKéMON can\n"
-	.string "use ROCK SMASH out of battle.\p"
-	.string "And, it will make your POKéMON a little\n"
-	.string "bit faster, too.\p"
-	.string "Hmm…\n"
-	.string "You should take this, too!$"
+	.string "With that BADGE, POKéMON can use\n"
+	.string "ROCK SMASH out of battle.\p"
+	.string "It makes your POKéMON a little\n"
+	.string "faster, too.\p"
+	.string "Here, take these, too.$"
 
 MauvilleCity_Gym_Text_ExplainShockWave:
-	.string "That TM34 there contains SHOCK WAVE.\p"
-	.string "It's a trustworthy move that never\n"
-	.string "misses! You can count on it!\p"
-	.string "… … … … … …$"
+	.string "That TM28 has DIG in it.\p"
+	.string "Your POKéMON burrows underground,\n"
+	.string "then pops up and hits hard.\p"
+	.string "Works for getting out of caves,\n"
+	.string "too. Trust me.$"
 
 MauvilleCity_Gym_Text_RegisteredWattson:
-	.string "Registered GYM LEADER WATTSON\n"
+	.string "Registered GYM LEADER FLINT\n"
 	.string "in the POKéNAV.$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
-	.string "I swell with optimism, seeing a promising\n"
-	.string "young TRAINER like you!$"
+	.string "Next time you see CAIN, tell him\n"
+	.string "his little brother says hi.\p"
+	.string "…And that I'm catching up.$"
 
 MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
-	.string "Wahahahah!\n"
-	.string "Go forth and endeavor, youngster!$"
+	.string "Go on, kid.\n"
+	.string "Don't get stuck in the sand.$"
 
 MauvilleCity_Gym_Text_GymStatue:
 	.string "QUEEN CITY POKéMON GYM$"
 
 MauvilleCity_Gym_Text_GymStatueCertified:
 	.string "QUEEN CITY POKéMON GYM\p"
-	.string "WATTSON'S CERTIFIED TRAINERS:\n"
+	.string "FLINT'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 MauvilleCity_Gym_Text_WattsonPreRematch:
-	.string "WATTSON: Ah-ha! Here at last!\n"
-	.string "I know what you want.\l"
-	.string "You want to battle my POKéMON!\p"
-	.string "Wahahahaha!\p"
-	.string "I'll make sparks fly from you!\n"
-	.string "Don't say I didn't warn you!$"
+	.string "FLINT: You're back!\p"
+	.string "I've been sanding down my\n"
+	.string "weak spots since last time.\p"
+	.string "Let's go!$"
 
 MauvilleCity_Gym_Text_WattsonRematchDefeat:
-	.string "Oof…\n"
-	.string "Our batteries ran dry…$"
+	.string "Ugh…\n"
+	.string "Blown away again…$"
 
 MauvilleCity_Gym_Text_WattsonPostRematch:
-	.string "WATTSON: We'll have to recharge our\n"
-	.string "batteries again.\p"
-	.string "When we're fully charged up, we'll\n"
-	.string "gladly accept your challenge.\p"
-	.string "So, come back again sometime,\n"
-	.string "won't you?$"
+	.string "FLINT: I'll get stronger.\n"
+	.string "Come back again sometime, kid.$"
 
 MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
-	.string "WATTSON: Ah-ha! Here at last!\n"
-	.string "I know what you want.\l"
-	.string "You want to battle my POKéMON!\p"
-	.string "Wahahahaha!\p"
-	.string "Oops! Wait!\n"
-	.string "You've only one POKéMON with you!\p"
-	.string "Come see me with two or more\n"
-	.string "POKéMON, all right?$"
+	.string "FLINT: You're back!\p"
+	.string "Hold on. You've only got one\n"
+	.string "POKéMON with you.\p"
+	.string "Come back with two or more, kid.$"
 
+MauvilleCity_Gym_Text_ExplainSandJar:
+	.string "FLINT: And this is my TROPHY,\n"
+	.string "the SAND JAR.\p"
+	.string "Sand from the beach where I first\n"
+	.string "caught my SANDSHREW.\p"
+	.string "Hold it, and GROUND moves hit\n"
+	.string "20% harder.$"

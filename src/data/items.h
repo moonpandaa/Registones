@@ -16152,6 +16152,25 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_RingTarget,
         .iconPalette = gItemIconPalette_RingTarget,
     },
+
+    [ITEM_SAND_JAR] =
+    {
+        .name = ITEM_NAME("Sand Jar"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = 20,
+        .description = COMPOUND_STRING(
+            "A Trophy. Boosts\n"
+            "Ground-type moves\n"
+            "by 20%."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = TYPE_GROUND,
+        .iconPic = gItemIcon_Sand,
+        .iconPalette = gItemIconPalette_SoftSand,
+    },
 };
 
 #undef ITEM_NAME

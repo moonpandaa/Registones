@@ -1056,6 +1056,7 @@ enum __attribute__((packed)) Item
     ITEM_POWER_STONE = 874,
     ITEM_MASTERS_MASK = 875,
     ITEM_ERIKS_RING = 876,
+    ITEM_SAND_JAR = 877,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
