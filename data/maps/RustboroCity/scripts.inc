@@ -1163,15 +1163,15 @@ RustboroCity_Text_MayImNotGoingToLose:
 	.string "{PLAYER}{KUN}. I'm not going to lose!$"
 
 RustboroCity_Text_MayDefeat:
-	.string "Yikes!\n"
-	.string "You're better than I expected!$"
+	.string "Ha! You're still the hero,\n"
+	.string "huh, {PLAYER}?$"
 
 RustboroCity_Text_MayMrBrineyHint:
-	.string "JAMES: Oh, by the way, MR. BRINEY, who\n"
-	.string "I just passed…\p"
-	.string "{PLAYER}{KUN}, you just moved here so you\n"
-	.string "might not know this, but MR. BRINEY\l"
-	.string "was once a revered seafarer.$"
+	.string "JAMES: Oh, by the way, MR. BRINEY,\n"
+	.string "the old guy I just passed…\p"
+	.string "You've been away so long you might\n"
+	.string "not remember, {PLAYER}, but he was\l"
+	.string "once a great sailor.$"
 
 RustboroCity_Text_BrendanHiLetsRegister:
 	.string "JAMES: Oh, hey, {PLAYER}!\p"
@@ -1209,15 +1209,15 @@ RustboroCity_Text_BrendanIWontGoEasy:
 	.string "a TRAINER, but I won't go easy!$"
 
 RustboroCity_Text_BrendanDefeat:
-	.string "Hmm…\n"
-	.string "You're pretty good.$"
+	.string "Ha! You're still the hero,\n"
+	.string "huh, {PLAYER}?$"
 
 RustboroCity_Text_BrendanMrBrineyHint:
-	.string "JAMES: By the way, you know\n"
-	.string "MR. BRINEY? The guy I just passed?\p"
-	.string "I bet you didn't know this, since you\n"
-	.string "just moved here, {PLAYER}, but\l"
-	.string "MR. BRINEY was once a great sailor.$"
+	.string "JAMES: Oh, by the way, MR. BRINEY,\n"
+	.string "the old guy I just passed…\p"
+	.string "You've been away so long you might\n"
+	.string "not remember, {PLAYER}, but he was\l"
+	.string "once a great sailor.$"
 
 RustboroCity_Text_TunnelNearingCompletion:
 	.string "“Timesaving tunnel nearing\n"
