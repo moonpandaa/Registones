@@ -545,6 +545,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
 	waitfanfare
 	setflag FLAG_SYS_POKEDEX_GET
 	special SetUnlockedPokedexFlags
+	@ Registones: wild Pokemon come from every generation, so the full dex is on from the start
+	special EnableNationalPokedex
 	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
 	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
 	return
@@ -706,10 +708,10 @@ LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
 	.string "DR. RICHARDS: If you work at POKéMON\n"
 	.string "and gain experience, I think you'll make\l"
 	.string "an extremely good TRAINER.\p"
-	.string "My kid, {RIVAL}, is also studying\n"
-	.string "POKéMON while helping me out.\p"
-	.string "{PLAYER}{KUN}, don't you think it might be\n"
-	.string "a good idea to go see {RIVAL}?$"
+	.string "Your old friend {RIVAL} has been\n"
+	.string "helping me at the LAB.\p"
+	.string "{PLAYER}{KUN}, why not go say hello\n"
+	.string "to {RIVAL}? He's on ROUTE 103.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
 	.string "DR. RICHARDS: Great!\n"
@@ -719,12 +721,12 @@ LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
 	.string "DR. RICHARDS: Oh, don't be that way.\n"
-	.string "You should go meet my kid.$"
+	.string "He's missed you, you know.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	.string "DR. RICHARDS: {RIVAL}?\n"
 	.string "Gone home, I think.\p"
-	.string "Or maybe that kid's scrabbling around\n"
+	.string "Or maybe he's scrabbling around\n"
 	.string "in tall grass again somewhere…\p"
 	.string "If you or your POKéMON get tired,\n"
 	.string "you should get some rest at home.$"
@@ -748,12 +750,12 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	.string "DR. RICHARDS: The POKéDEX is a\n"
 	.string "high-tech tool that records\l"
 	.string "any POKéMON you meet or catch.\p"
-	.string "My kid, {RIVAL}, goes everywhere\n"
-	.string "with it.\p"
-	.string "Whenever my kid catches a rare POKéMON\n"
-	.string "and records its data in the POKéDEX,\l"
-	.string "why, {RIVAL} looks for me while I'm out\l"
-	.string "doing fieldwork, and shows me.$"
+	.string "I upgraded it myself. It can track\n"
+	.string "POKéMON from all over the world!\p"
+	.string "{RIVAL} carries one everywhere.\p"
+	.string "Whenever he catches a rare POKéMON,\n"
+	.string "he comes running to show me,\l"
+	.string "even when I'm out on fieldwork.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "DR. RICHARDS: Countless POKéMON\n"
