@@ -115,7 +115,6 @@ static const struct LevelUpMove sCharizardLevelUpLearnset[] = {
     LEVEL_UP_MOVE(36, MOVE_WING_ATTACK),
     LEVEL_UP_MOVE(42, MOVE_FLAMETHROWER),
     LEVEL_UP_MOVE(49, MOVE_FIRE_SPIN),
-    LEVEL_UP_MOVE(50, MOVE_ARC_BEAM), // Registones signature move
     LEVEL_UP_MOVE(59, MOVE_HEAT_WAVE),
     LEVEL_UP_MOVE(66, MOVE_FLARE_BLITZ),
     LEVEL_UP_END

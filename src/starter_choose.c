@@ -111,7 +111,7 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
 };
 
 #define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_CHESPIN)    // Registones: Cap line
-#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_CHARMANDER) // Registones: Iron Man line
+#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_CHARCADET)  // Registones: Iron Man line
 #define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_PIPLUP)     // Registones: Thor line
 
 static const u16 sStarterMon[STARTER_MON_COUNT] =

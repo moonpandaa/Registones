@@ -2213,14 +2213,15 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
 #if P_FAMILY_CHARCADET
     [SPECIES_CHARCADET] =
     {
-        .baseHP        = 40,
-        .baseAttack    = 50,
-        .baseDefense   = 40,
-        .baseSpeed     = 35,
-        .baseSpAttack  = 50,
-        .baseSpDefense = 40,
+        // Registones: Iron Man starter, buffed to starter BST (was 255)
+        .baseHP        = 44,
+        .baseAttack    = 48,
+        .baseDefense   = 50,
+        .baseSpeed     = 52,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 50,
         .types = MON_TYPES(TYPE_FIRE),
-        .catchRate = 90,
+        .catchRate = 45,
         .expYield = 51,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),
@@ -2273,7 +2274,8 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .levelUpLearnset = sCharcadetLevelUpLearnset,
         .teachableLearnset = sCharcadetTeachableLearnset,
         .eggMoveLearnset = sCharcadetEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_ITEM, ITEM_AUSPICIOUS_ARMOR, SPECIES_ARMAROUGE},
+        // Registones: Iron Man line evolves by level like the other starters
+        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_ARMAROUGE},
                                 {EVO_ITEM, ITEM_MALICIOUS_ARMOR, SPECIES_CERULEDGE}),
     },
 
@@ -2285,7 +2287,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .baseSpeed     = 75,
         .baseSpAttack  = 125,
         .baseSpDefense = 80,
-        .types = MON_TYPES(TYPE_FIRE, TYPE_PSYCHIC),
+        .types = MON_TYPES(TYPE_FIRE, TYPE_STEEL), // Registones: Iron Man line
         .catchRate = 25,
         .expYield = 263,
         .evYield_SpAttack = 2,
@@ -2294,7 +2296,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .friendship = 20,
         .growthRate = GROWTH_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_FLASH_FIRE, ABILITY_NONE, ABILITY_WEAK_ARMOR },
+        .abilities = { ABILITY_LEVITATE, ABILITY_NONE, ABILITY_WEAK_ARMOR }, // Registones: hovers like Iron Man's boots
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Armarouge"),
         .cryId = CRY_ARMAROUGE,

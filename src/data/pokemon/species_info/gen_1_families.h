@@ -451,7 +451,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .baseSpeed     = 80,
         .baseSpAttack  = P_UPDATED_STATS >= GEN_2 ? 80 : 65,
         .baseSpDefense = 65,
-        .types = MON_TYPES(TYPE_FIRE, TYPE_STEEL), // Registones: Iron Man line
+        .types = MON_TYPES(TYPE_FIRE),
         .catchRate = 45,
         .expYield = 142,
         .evYield_Speed = 1,
@@ -530,7 +530,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .baseSpeed     = 100,
         .baseSpAttack  = CHARIZARD_SP_ATK,
         .baseSpDefense = 85,
-        .types = MON_TYPES(TYPE_FIRE, TYPE_STEEL), // Registones: Iron Man line
+        .types = MON_TYPES(TYPE_FIRE, TYPE_FLYING),
         .catchRate = 45,
         .expYield = CHARIZARD_EXP_YIELD,
         .evYield_SpAttack = 3,
