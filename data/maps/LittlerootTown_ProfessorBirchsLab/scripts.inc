@@ -548,6 +548,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
 	@ Registones: wild Pokemon come from every generation, so the full dex is on from the start
 	special EnableNationalPokedex
 	setflag FLAG_UNUSED_0x021 @ Registones: DexNav (DN_FLAG_DEXNAV_GET) comes with the Pokedex
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BruseCandy, MSGBOX_DEFAULT
+	giveitem ITEM_RARE_CANDY
 	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
 	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
 	return
@@ -1000,3 +1002,11 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_BruseCandy:
+	.string "DR. BRUSE: Oh! And take this, too.\p"
+	.string "It's a RARE CANDY I made in the LAB.\n"
+	.string "It regrows itself, so it never\l"
+	.string "runs out!\p"
+	.string "It only works up to your level cap,\n"
+	.string "though. Beat GYM LEADERS to raise it.$"

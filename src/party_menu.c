@@ -2984,6 +2984,24 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         }
     }
 
+    // Registones: no HMs needed. Fly and Flash show up for any Pokémon that could
+    // learn them once the badge is earned, even if it doesn't know the move.
+    {
+        static const enum FieldMove sHmFreeMenuMoves[] = {FIELD_MOVE_FLY, FIELD_MOVE_FLASH};
+        enum Species species = GetMonData(&mons[slotId], MON_DATA_SPECIES);
+        for (j = 0; j < ARRAY_COUNT(sHmFreeMenuMoves); j++)
+        {
+            enum FieldMove fieldMove = sHmFreeMenuMoves[j];
+            enum Move move = FieldMove_GetMoveId(fieldMove);
+            if (sPartyMenuInternal->numActions >= ARRAY_COUNT(sPartyMenuInternal->actions) - 3)
+                break;
+            if (GetMonData(&mons[slotId], MON_DATA_IS_EGG) || MonKnowsMove(&mons[slotId], move))
+                continue;
+            if (FieldMove_IsVisible(fieldMove) && IsFieldMoveUnlocked(fieldMove) && CanLearnTeachableMove(species, move))
+                AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, fieldMove + MENU_FIELD_MOVES);
+        }
+    }
+
     if (!InBattlePike())
     {
         if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
@@ -5878,7 +5896,8 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         if (targetSpecies != SPECIES_NONE)
         {
             GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStopEvo, DO_EVO);
-            RemoveBagItem(gSpecialVar_ItemId, 1);
+            if (gSpecialVar_ItemId != ITEM_RARE_CANDY) // Registones: Rare Candy never runs out
+                RemoveBagItem(gSpecialVar_ItemId, 1);
             FreePartyPointers();
             gCB2_AfterEvolution = gPartyMenu.exitCallback;
             BeginEvolutionScene(mon, targetSpecies, canStopEvo, (enum PartySlot)gPartyMenu.slotId);
@@ -5900,7 +5919,8 @@ void ItemUseCB_RareCandy(u8 taskId, TaskFunc task)
         sFinalLevel = GetMonData(mon, MON_DATA_LEVEL);
         gPartyMenuUseExitCallback = TRUE;
         UpdateMonDisplayInfoAfterRareCandy(gPartyMenu.slotId, mon);
-        RemoveBagItem(gSpecialVar_ItemId, 1);
+        if (gSpecialVar_ItemId != ITEM_RARE_CANDY) // Registones: Rare Candy never runs out
+                RemoveBagItem(gSpecialVar_ItemId, 1);
         GetMonNickname(mon, gStringVar1);
         if (sFinalLevel > sInitialLevel)
         {
