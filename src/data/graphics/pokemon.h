@@ -26034,6 +26034,8 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u16 gMonPalette_Armarouge[] = INCGFX_U16("graphics/pokemon/armarouge/normal.pal", ".gbapal");
     const u32 gMonBackPic_Armarouge[] = INCGFX_U32("graphics/pokemon/armarouge/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Armarouge[] = INCGFX_U16("graphics/pokemon/armarouge/shiny.pal", ".gbapal");
+    const u16 gMonPalette_ArmarougeMarkII[] = INCGFX_U16("graphics/pokemon/armarouge/mark_ii/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_ArmarougeMarkII[] = INCGFX_U16("graphics/pokemon/armarouge/mark_ii/shiny.pal", ".gbapal");
     const u8 gMonIcon_Armarouge[] = INCGFX_U8("graphics/pokemon/armarouge/icon.png", ".4bpp.rlfast");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Armarouge[] = INCGFX_U8("graphics/pokemon/armarouge/footprint.png", ".1bpp");

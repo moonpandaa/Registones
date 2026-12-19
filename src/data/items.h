@@ -16171,6 +16171,60 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Sand,
         .iconPalette = gItemIconPalette_SoftSand,
     },
+
+    [ITEM_STAR_SHIELD] =
+    {
+        .name = ITEM_NAME("Star Shield"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Lab-made gear. Lets\n"
+            "Quilladin reach its\n"
+            "final form."),
+        .pocket = POCKET_KEY_ITEMS,
+        .importance = 1,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .iconPic = gItemIcon_RustedShield,
+        .iconPalette = gItemIconPalette_RustedWeapons,
+    },
+
+    [ITEM_ARC_CORE] =
+    {
+        .name = ITEM_NAME("Arc Core"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Lab-made gear. Lets\n"
+            "Armarouge suit up\n"
+            "as Mark II."),
+        .pocket = POCKET_KEY_ITEMS,
+        .importance = 1,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .iconPic = gItemIcon_GriseousCore,
+        .iconPalette = gItemIconPalette_GriseousCore,
+    },
+
+    [ITEM_THUNDER_HAMMER] =
+    {
+        .name = ITEM_NAME("Thunder Hammer"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Lab-made gear. Lets\n"
+            "Prinplup reach its\n"
+            "final form."),
+        .pocket = POCKET_KEY_ITEMS,
+        .importance = 1,
+        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .iconPic = gItemIcon_ThunderStone,
+        .iconPalette = gItemIconPalette_ThunderStone,
+    },
 };
 
 #undef ITEM_NAME

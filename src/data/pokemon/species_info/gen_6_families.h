@@ -142,7 +142,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         )
         .levelUpLearnset = sQuilladinLevelUpLearnset,
         .teachableLearnset = sQuilladinTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_CHESNAUGHT}),
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_STAR_SHIELD, SPECIES_CHESNAUGHT}), // Registones: lab-made gear,
     },
 
     [SPECIES_CHESNAUGHT] =

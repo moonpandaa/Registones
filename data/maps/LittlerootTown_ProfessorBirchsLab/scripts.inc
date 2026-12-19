@@ -550,6 +550,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex::
 	setflag FLAG_UNUSED_0x021 @ Registones: DexNav (DN_FLAG_DEXNAV_GET) comes with the Pokedex
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_BruseCandy, MSGBOX_DEFAULT
 	giveitem ITEM_RARE_CANDY
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BruseGearHint, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_POKEDEX_FROM_BIRCH
 	setvar VAR_CABLE_CLUB_TUTORIAL_STATE, 1
 	return
@@ -1010,3 +1011,11 @@ LittlerootTown_ProfessorBirchsLab_Text_BruseCandy:
 	.string "runs out!\p"
 	.string "It only works up to your level cap,\n"
 	.string "though. Beat GYM LEADERS to raise it.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_BruseGearHint:
+	.string "DR. BRUSE: One more thing.\p"
+	.string "Your partner is going to get strong,\n"
+	.string "fast. Someday it'll need special gear\l"
+	.string "to reach its final form.\p"
+	.string "I'll start building it right away.\n"
+	.string "Find me after your sixth BADGE!$"

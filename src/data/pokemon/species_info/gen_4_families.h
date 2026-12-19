@@ -588,7 +588,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         )
         .levelUpLearnset = sPrinplupLevelUpLearnset,
         .teachableLearnset = sPrinplupTeachableLearnset,
-        .evolutions = EVOLUTION({EVO_LEVEL, 36, SPECIES_EMPOLEON}),
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_THUNDER_HAMMER, SPECIES_EMPOLEON}), // Registones: lab-made gear,
     },
 
     [SPECIES_EMPOLEON] =

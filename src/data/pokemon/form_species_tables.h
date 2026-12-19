@@ -2450,6 +2450,15 @@ static const u16 sOinkologneFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_LECHONK
 
+#if P_FAMILY_CHARCADET
+// Registones: Iron Man line, Mark II armor
+static const u16 sArmarougeFormSpeciesIdTable[] = {
+    SPECIES_ARMAROUGE,
+    SPECIES_ARMAROUGE_MARK_II,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_CHARCADET
+
 #if P_FAMILY_TANDEMAUS
 static const u16 sMausholdFormSpeciesIdTable[] = {
     SPECIES_MAUSHOLD_THREE,

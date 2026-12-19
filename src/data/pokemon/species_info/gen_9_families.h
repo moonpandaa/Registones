@@ -2275,21 +2275,22 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .teachableLearnset = sCharcadetTeachableLearnset,
         .eggMoveLearnset = sCharcadetEggMoveLearnset,
         // Registones: Iron Man line evolves by level like the other starters
-        .evolutions = EVOLUTION({EVO_LEVEL, 20, SPECIES_ARMAROUGE},
+        .evolutions = EVOLUTION({EVO_LEVEL, 16, SPECIES_ARMAROUGE},
                                 {EVO_ITEM, ITEM_MALICIOUS_ARMOR, SPECIES_CERULEDGE}),
     },
 
     [SPECIES_ARMAROUGE] =
     {
-        .baseHP        = 85,
-        .baseAttack    = 60,
-        .baseDefense   = 100,
-        .baseSpeed     = 75,
-        .baseSpAttack  = 125,
-        .baseSpDefense = 80,
+        // Registones: middle stage of the Iron Man line (405 BST)
+        .baseHP        = 62,
+        .baseAttack    = 45,
+        .baseDefense   = 75,
+        .baseSpeed     = 58,
+        .baseSpAttack  = 100,
+        .baseSpDefense = 65,
         .types = MON_TYPES(TYPE_FIRE, TYPE_STEEL), // Registones: Iron Man line
-        .catchRate = 25,
-        .expYield = 263,
+        .catchRate = 45,
+        .expYield = 142,
         .evYield_SpAttack = 2,
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 35,
@@ -2340,6 +2341,73 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         )
         .levelUpLearnset = sArmarougeLevelUpLearnset,
         .teachableLearnset = sArmarougeTeachableLearnset,
+        .formSpeciesIdTable = sArmarougeFormSpeciesIdTable,
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_ARC_CORE, SPECIES_ARMAROUGE_MARK_II}),
+    },
+
+    // Registones: Iron Man final stage. Same art as Armarouge, own palette until custom art exists
+    [SPECIES_ARMAROUGE_MARK_II] =
+    {
+        .baseHP        = 85,
+        .baseAttack    = 60,
+        .baseDefense   = 100,
+        .baseSpeed     = 85,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_STEEL), // Registones: Iron Man line
+        .catchRate = 25,
+        .expYield = 263,
+        .evYield_SpAttack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 35,
+        .friendship = 20,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_LEVITATE, ABILITY_NONE, ABILITY_WEAK_ARMOR }, // Registones: hovers like Iron Man's boots
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Armarouge"),
+        .cryId = CRY_ARMAROUGE,
+        .natDexNum = NATIONAL_DEX_ARMAROUGE,
+        .categoryName = _("Armored"),
+        .height = 15,
+        .weight = 850,
+        .description = COMPOUND_STRING(
+            "Armarouge fitted with a lab-built\n"
+            "Arc Core. Its armor runs hotter and\n"
+            "faster, and it can hover for hours\n"
+            "on the core's endless energy."),
+        .pokemonScale = 356,
+        .pokemonOffset = 17,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Armarouge,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
+        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
+        .backPic = gMonBackPic_Armarouge,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        //.backAnimId = BACK_ANIM_NONE,
+        .palette = gMonPalette_ArmarougeMarkII,
+        .shinyPalette = gMonShinyPalette_ArmarougeMarkII,
+        .iconSprite = gMonIcon_Armarouge,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Armarouge)
+        OVERWORLD(
+            sPicTable_Armarouge,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Armarouge,
+            gShinyOverworldPalette_Armarouge
+        )
+        .levelUpLearnset = sArmarougeLevelUpLearnset,
+        .teachableLearnset = sArmarougeTeachableLearnset,
+        .formSpeciesIdTable = sArmarougeFormSpeciesIdTable,
     },
 
     [SPECIES_CERULEDGE] =
