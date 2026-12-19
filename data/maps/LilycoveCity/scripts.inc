@@ -688,7 +688,7 @@ LilycoveCity_Text_MuseumSignPlayersExhibit:
 LilycoveCity_Text_HarborSignUnderConstruction:
 	.string "SALEM CITY HARBOR\p"
 	.string "“The ferry S.S. TIDAL is under\n"
-	.string "construction in SLATEPORT CITY.\p"
+	.string "construction in HARBOURTON.\p"
 	.string "“Service is scheduled to begin\n"
 	.string "shortly.”$"
 

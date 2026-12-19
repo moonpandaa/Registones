@@ -2025,7 +2025,7 @@ MatchCall_Text_Mom1::
 MatchCall_Text_Mom2::
 	.string "MOM: Hi, {PLAYER}!\n"
 	.string "Your father keeps himself locked\l"
-	.string "away in the PETALBURG GYM.\p"
+	.string "away in the OCTAVIA GYM.\p"
 	.string "He comes home every so often.\n"
 	.string "But he goes back to the GYM when\l"
 	.string "he's eaten everything he can.\p"
@@ -2155,7 +2155,7 @@ MatchCall_Text_Flannery_PreparingPostGame::
 MatchCall_Text_Flannery_RematchReady::
 	.string "FLANNERY: Oh, {PLAYER}?\n"
 	.string "Our GYM's ready!\p"
-	.string "Come to LAVARIDGE for a soak\n"
+	.string "Come to FRISCO SPRINGS for a soak\n"
 	.string "in the hot spring and a challenge!$"
 
 MatchCall_Text_Flannery_PostRematch::
@@ -2345,9 +2345,9 @@ MatchCall_Text_May1::
 MatchCall_Text_May2::
 	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
 	.string "You know how little towns like\n"
-	.string "PETALBURG and OAKTOWN have GYMS?\p"
+	.string "OCTAVIA and OAKTOWN have GYMS?\p"
 	.string "For some reason, the big port of\n"
-	.string "SLATEPORT doesn't have a GYM.\p"
+	.string "HARBOURTON doesn't have a GYM.\p"
 	.string "When they finally build a GYM there,\n"
 	.string "I should apply to be the LEADER.$"
 
@@ -2402,7 +2402,7 @@ MatchCall_Text_May8::
 MatchCall_Text_May9::
 	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
 	.string "I was thinking of going to the hot\n"
-	.string "spring in LAVARIDGE.\p"
+	.string "spring in FRISCO SPRINGS.\p"
 	.string "But on the way, around JAGGED\n"
 	.string "PASS, I ran into some bad-looking\l"
 	.string "characters. The mood was ugly!$"
@@ -2471,9 +2471,9 @@ MatchCall_Text_Brendan1::
 MatchCall_Text_Brendan2::
 	.string "JAMES: Hey, {PLAYER}!\p"
 	.string "I don't get how little towns like\n"
-	.string "PETALBURG and OAKTOWN have GYMS.\p"
+	.string "OCTAVIA and OAKTOWN have GYMS.\p"
 	.string "I mean, not when the big port of\n"
-	.string "SLATEPORT doesn't have a GYM.\p"
+	.string "HARBOURTON doesn't have a GYM.\p"
 	.string "When they finally build a GYM there,\n"
 	.string "I should apply to be the LEADER.$"
 
@@ -2529,7 +2529,7 @@ MatchCall_Text_Brendan8::
 MatchCall_Text_Brendan9::
 	.string "JAMES: Hey there, {PLAYER}.\p"
 	.string "I was on my way back to the hot\n"
-	.string "spring in LAVARIDGE.\p"
+	.string "spring in FRISCO SPRINGS.\p"
 	.string "But around JAGGED PASS, I ran into\n"
 	.string "some nasty-looking characters.\p"
 	.string "Those creeps…\n"
@@ -2766,7 +2766,7 @@ MatchCall_Text_Norman_RematchReady::
 	.string "What good timing!\p"
 	.string "This time, I'm going to challenge\n"
 	.string "you to battle.\p"
-	.string "I'm waiting in the PETALBURG GYM.\n"
+	.string "I'm waiting in the OCTAVIA GYM.\n"
 	.string "Accept my challenge anytime!$"
 
 MatchCall_Text_Norman_PostRematch::
@@ -2873,7 +2873,7 @@ MatchCall_Text_MrStone2::
 	.string "I need you to deliver my letter\n"
 	.string "to STEVEN in OAKTOWN.\p"
 	.string "After that, deliver our parcel to\n"
-	.string "CAPT. STERN in SLATEPORT.\p"
+	.string "CAPT. STERN in HARBOURTON.\p"
 	.string "You remember, don't you?\p"
 	.string "Now, since I am a busy PRESIDENT,\n"
 	.string "I have to go! Bye-bye!$"
@@ -2899,7 +2899,7 @@ MatchCall_Text_MrStone4::
 
 MatchCall_Text_MrStone5::
 	.string "MR. STONE: Hello, hello, {PLAYER}{KUN}!\p"
-	.string "I heard from someone in PETALBURG\n"
+	.string "I heard from someone in OCTAVIA\n"
 	.string "that you're NORMAN's child!\p"
 	.string "No wonder you're such a capable\n"
 	.string "being!$"

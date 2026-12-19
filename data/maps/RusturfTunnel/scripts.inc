@@ -460,7 +460,7 @@ RusturfTunnel_Text_ThankYouLetsGoHomePeeko:
 	.string "Now, if there's anything that troubles\n"
 	.string "you, don't hesitate to tell me!\p"
 	.string "You can usually find me in my cottage\n"
-	.string "by the sea near PETALBURG WOODS.\p"
+	.string "by the sea near OCTAVIA WOODS.\p"
 	.string "Come, PEEKO, we should make our way\n"
 	.string "home.\p"
 	.string "PEEKO: Pihyoh!$"
@@ -480,7 +480,7 @@ RusturfTunnel_Text_WhyCantTheyKeepDigging:
 RusturfTunnel_Text_ToGetToVerdanturf:
 	.string "To get from EXPO CITY to VERDANTURF,\n"
 	.string "you need to go to OAKTOWN, then pass\l"
-	.string "through SLATEPORT and QUEEN CITY…$"
+	.string "through HARBOURTON and QUEEN CITY…$"
 
 RusturfTunnel_Text_YouShatteredBoulderTakeHM:
 	.string "Wow! You shattered that boulder\n"

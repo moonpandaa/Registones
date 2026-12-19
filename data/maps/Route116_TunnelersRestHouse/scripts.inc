@@ -51,7 +51,7 @@ Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf:
 Route116_TunnelersRestHouse_Text_GetToVerdanturfWithoutTunnel:
 	.string "To get to VERDANTURF without using\n"
 	.string "this TUNNEL, you'd have to cross the\l"
-	.string "sea to OAKTOWN, sail on to SLATEPORT,\l"
+	.string "sea to OAKTOWN, sail on to HARBOURTON,\l"
 	.string "then travel through QUEEN CITY.$"
 
 Route116_TunnelersRestHouse_Text_TunnelHasGoneThrough:

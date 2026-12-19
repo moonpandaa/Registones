@@ -478,7 +478,7 @@ Route109_EventScript_Elijah::
 
 DewfordTown_Text_BrineyLandedInSlateportDeliverGoods:
 	.string "MR. BRINEY: Ahoy!\n"
-	.string "We've made land in SLATEPORT!\p"
+	.string "We've made land in HARBOURTON!\p"
 	.string "I suppose you're going to visit CAPT.\n"
 	.string "STERN and deliver the DEVON GOODS?$"
 
@@ -499,7 +499,7 @@ Route109_Text_BrineyDeliverDevonGoods:
 
 DewfordTown_Text_BrineyLandedInSlateport:
 	.string "MR. BRINEY: Ahoy! We've made land in\n"
-	.string "SLATEPORT!\p"
+	.string "HARBOURTON!\p"
 	.string "You just go on and tell me whenever\n"
 	.string "you want to set sail again!$"
 
