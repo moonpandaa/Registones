@@ -638,8 +638,8 @@ DewfordTown_Text_TownSign:
 
 DewfordTown_Text_GymSign:
 	.string "OAKTOWN POKéMON GYM\n"
-	.string "LEADER: BRAWLY\l"
-	.string "“A big wave in fighting!”$"
+	.string "LEADER: ERIK\l"
+	.string "“The one who climbed from nothing!”$"
 
 DewfordTown_Text_HallSign:
 	.string "OAKTOWN HALL\n"

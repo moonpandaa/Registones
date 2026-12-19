@@ -51,7 +51,8 @@ DewfordTown_House2_Text_BrawlySoCool:
 	.string "Wow, you bothered to cross the sea\n"
 	.string "to visit OAKTOWN?\p"
 	.string "Did you maybe come here because you\n"
-	.string "heard about BRAWLY?\p"
-	.string "He's so cool…\n"
-	.string "Everyone idolizes him.$"
+	.string "heard about ERIK?\p"
+	.string "He grew up right here, you know.\n"
+	.string "Nobody gave him anything.\l"
+	.string "He took it all himself.$"
 

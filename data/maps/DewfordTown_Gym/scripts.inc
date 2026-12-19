@@ -168,14 +168,14 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	end
 
 DewfordTown_Gym_EventScript_GiveBulkUp::
-	giveitem ITEM_TM_BULK_UP
+	giveitem ITEM_TM_THIEF
 	goto_if_eq VAR_RESULT, 0, Common_EventScript_BagIsFull
 	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_BULK_UP
 	return
 
 DewfordTown_Gym_EventScript_GiveBulkUp2:
-	giveitem ITEM_TM_BULK_UP
+	giveitem ITEM_TM_THIEF
 	goto_if_eq VAR_RESULT, 0, Common_EventScript_ShowBagIsFull
 	msgbox DewfordTown_Gym_Text_ExplainBulkUp, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_BULK_UP
@@ -285,38 +285,39 @@ DewfordTown_Gym_EventScript_GymStatue::
 DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "OAKTOWN's GYM LEADER BRAWLY commands\n"
-	.string "FIGHTING-type POKéMON.\p"
-	.string "Going against him with NORMAL-type\n"
-	.string "POKéMON is asking for trouble.\p"
-	.string "FIGHTING POKéMON will lay a serious\n"
-	.string "smack down on NORMAL POKéMON,\l"
-	.string "so be careful!\p"
-	.string "What's worse, the GYM is as dark as\n"
-	.string "the ocean floor.\p"
-	.string "But it will get brighter after defeating\n"
+	.string "OAKTOWN's GYM LEADER ERIK commands\n"
+	.string "DARK-type POKéMON.\p"
+	.string "PSYCHIC-type POKéMON can't even\n"
+	.string "touch them, so leave those at home.\p"
+	.string "FIGHTING, BUG and FAIRY moves are\n"
+	.string "your best bet. Try the MAKUHITA and\l"
+	.string "TIMBURR in GRANITE CAVE!\p"
+	.string "And ERIK likes it dark. Real dark.\n"
+	.string "The lights come on as you beat\l"
 	.string "the TRAINERS in your way.\p"
 	.string "Hey, okay, go for it!$"
 
 DewfordTown_Gym_Text_GymGuidePostVictory:
-	.string "Whoah! It's turned too bright in here!\p"
-	.string "Your future is bright, too!$"
+	.string "Whoah! The lights are all on!\p"
+	.string "ERIK hates that. Your future is\n"
+	.string "bright, though!$"
 
 DewfordTown_Gym_Text_TakaoIntro:
-	.string "Might is right!\n"
-	.string "Come on!$"
+	.string "In the dark, you can't run\n"
+	.string "from what you can't see!$"
 
 DewfordTown_Gym_Text_TakaoDefeat:
-	.string "Not enough power…$"
+	.string "I didn't see that coming…$"
 
 DewfordTown_Gym_Text_TakaoPostBattle:
-	.string "Your skill overcame my strength!\n"
-	.string "Your technique is commendable!$"
+	.string "ERIK trained us himself.\n"
+	.string "He's been through a lot worse\l"
+	.string "than the dark.$"
 
 DewfordTown_Gym_Text_JocelynIntro:
-	.string "There's no need for BRAWLY to be\n"
+	.string "There's no need for ERIK to be\n"
 	.string "involved!\p"
-	.string "I'll crush you!$"
+	.string "I'll take you down myself!$"
 
 DewfordTown_Gym_Text_JocelynDefeat:
 	.string "But… How?\n"
@@ -340,8 +341,9 @@ DewfordTown_Gym_Text_LauraDefeat:
 DewfordTown_Gym_Text_LauraPostBattle:
 	.string "I battle in the dark to make my heart\n"
 	.string "stronger.\p"
-	.string "But because it's so dark, I can never\n"
-	.string "see BRAWLY's face…$"
+	.string "But because it's so dark, I've never\n"
+	.string "really seen ERIK's face…\p"
+	.string "Only his gold ring, shining.$"
 
 DewfordTown_Gym_Text_LilithIntro:
 	.string "Ufufu…\n"
@@ -356,8 +358,8 @@ DewfordTown_Gym_Text_LilithPostBattle:
 	.string "back at the entrance again!$"
 
 DewfordTown_Gym_Text_BrendenIntro:
-	.string "I'll show you the gumption of\n"
-	.string "a sailing man!$"
+	.string "My POKéMON bites harder\n"
+	.string "than the sea!$"
 
 DewfordTown_Gym_Text_BrendenDefeat:
 	.string "How'd this happen?\n"
@@ -368,92 +370,94 @@ DewfordTown_Gym_Text_BrendenPostBattle:
 	.string "our GYM LEADER.$"
 
 DewfordTown_Gym_Text_CristianIntro:
-	.string "If you mean to pass, it has to be\n"
-	.string "through me!$"
+	.string "ERIK says only the strongest\n"
+	.string "get to sit on top.\p"
+	.string "You have to go through me!$"
 
 DewfordTown_Gym_Text_CristianDefeat:
 	.string "Grrrrr!\n"
 	.string "Vastly overpowered!$"
 
 DewfordTown_Gym_Text_CristianPostBattle:
-	.string "You win!\n"
-	.string "Go after that BADGE!$"
+	.string "You win…\n"
+	.string "ERIK is going to love this.$"
 
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "I'm BRAWLY!\n"
-	.string "OAKTOWN's GYM LEADER!\p"
-	.string "I've been churned in the rough waves\n"
-	.string "of these parts, and I've grown tough\l"
-	.string "in the pitch-black cave!\p"
-	.string "So you wanted to challenge me?\n"
-	.string "Let me see what you're made of!$"
+	.string "So you're the kid everybody's\n"
+	.string "talking about.\p"
+	.string "I'm ERIK, OAKTOWN's GYM LEADER.\p"
+	.string "I grew up in this town with nothing.\n"
+	.string "No family, no help. Just me and my\l"
+	.string "POKéMON in the dark.\p"
+	.string "I fought my way up from the bottom,\n"
+	.string "and I took this GYM by challenge.\p"
+	.string "Now you want what I earned?\n"
+	.string "Then show me you can take it!$"
 
 DewfordTown_Gym_Text_BrawlyDefeat:
-	.string "Whoah, wow! You made a much bigger\n"
-	.string "splash than I expected!\p"
-	.string "You swamped me!\p"
-	.string "Okay, you've got me.\n"
-	.string "Take this GYM BADGE!$"
+	.string "…Huh.\p"
+	.string "Nobody's knocked me down like\n"
+	.string "that in a long time.\p"
+	.string "Fine. You earned it.\n"
+	.string "Take this GYM BADGE.$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} received the KNUCKLE BADGE\n"
-	.string "from BRAWLY.$"
+	.string "from ERIK.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "The KNUCKLE BADGE makes all POKéMON\n"
-	.string "up to Level 30, even those you get in\l"
-	.string "trades, obey without question.\p"
-	.string "And, you'll be able to use the HM move\n"
-	.string "FLASH outside of battle.\p"
-	.string "If you'd like, use this TECHNICAL\n"
-	.string "MACHINE, too.$"
+	.string "That BADGE makes all POKéMON up to\n"
+	.string "Level 30 obey without question.\p"
+	.string "And you can use FLASH outside of\n"
+	.string "battle. Not that you need light\l"
+	.string "to win, apparently.\p"
+	.string "Take this TECHNICAL MACHINE, too.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:
-	.string "That TM08 contains BULK UP.\p"
-	.string "It's a move that raises both ATTACK\n"
-	.string "and DEFENSE stats.\p"
-	.string "… … … … … …$"
+	.string "That TM46 contains THIEF.\p"
+	.string "It's a DARK move that swipes the\n"
+	.string "item your foe is holding.\p"
+	.string "Sometimes you have to take back\n"
+	.string "what should have been yours.$"
 
 DewfordTown_Gym_Text_RegisteredBrawly:
-	.string "Registered GYM LEADER BRAWLY\n"
+	.string "Registered GYM LEADER ERIK\n"
 	.string "in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	.string "I can see your talent becoming a giant\n"
-	.string "wave to cause a storm of astonishment\l"
-	.string "among TRAINERS one day!$"
+	.string "Everybody wants to sit on top.\n"
+	.string "Most can't handle the climb.\p"
+	.string "Keep climbing, {PLAYER}.\n"
+	.string "I'll be watching.$"
 
 DewfordTown_Gym_Text_GymStatue:
 	.string "OAKTOWN POKéMON GYM$"
 
 DewfordTown_Gym_Text_GymStatueCertified:
 	.string "OAKTOWN POKéMON GYM\p"
-	.string "BRAWLY'S CERTIFIED TRAINERS:\n"
+	.string "ERIK'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 DewfordTown_Gym_Text_BrawlyPreRematch:
-	.string "BRAWLY: A wave may draw back, but it\n"
-	.string "always returns to the shore.\p"
-	.string "A giant wave of a talent like you…\n"
-	.string "I knew you would return!\p"
-	.string "Show me how much higher\n"
-	.string "you've gone!$"
+	.string "ERIK: You came back.\p"
+	.string "Good. I've been waiting for\n"
+	.string "another shot at you.\p"
+	.string "This time, I'm taking it all!$"
 
 DewfordTown_Gym_Text_BrawlyRematchDefeat:
-	.string "Wow!\n"
-	.string "Swamped again!$"
+	.string "Again?!\n"
+	.string "…Respect.$"
 
 DewfordTown_Gym_Text_BrawlyPostRematch:
-	.string "BRAWLY: Battling is vast and it's deep.\n"
-	.string "You can't see the bottom.\l"
-	.string "It's just like the sea of TITAN!$"
+	.string "ERIK: Losing to you twice…\n"
+	.string "That's the kind of fight that\l"
+	.string "makes you stronger.$"
 
 DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
-	.string "BRAWLY: A wave may draw back, but it\n"
-	.string "always returns to the shore.\p"
-	.string "A giant wave of a talent like you…\n"
-	.string "I knew you would return!\p"
+	.string "ERIK: You came back.\p"
+	.string "Good. I've been waiting for\n"
+	.string "another shot at you.\p"
 	.string "Oh? You only have one POKéMON\n"
 	.string "that can battle.\p"
-	.string "I'm sorry, but I'd like you to come back\n"
-	.string "with at least two POKéMON.$"
+	.string "Come back with at least two.\n"
+	.string "I want a real fight.$"
