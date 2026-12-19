@@ -2,6 +2,19 @@ RustboroCity_Gym_MapScripts::
 	.byte 0
 
 RustboroCity_Gym_EventScript_Roxanne::
+	@ Registones gym rule: you can only use as many Pokémon as the leader has.
+	goto_if_defeated TRAINER_ROXANNE_1, RustboroCity_Gym_EventScript_RoxanneBattle
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_le VAR_RESULT, 3, RustboroCity_Gym_EventScript_RoxanneBattle
+	lock
+	faceplayer
+	msgbox RustboroCity_Gym_Text_RoxanneIntro, MSGBOX_DEFAULT
+	msgbox RustboroCity_Gym_Text_GymRule, MSGBOX_DEFAULT
+	closemessage
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneDefeat
+	goto RustboroCity_Gym_EventScript_RoxanneDefeated
+
+RustboroCity_Gym_EventScript_RoxanneBattle::
 	trainerbattle_single TRAINER_ROXANNE_1, RustboroCity_Gym_Text_RoxanneIntro, RustboroCity_Gym_Text_RoxanneDefeat, RustboroCity_Gym_EventScript_RoxanneDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, RustboroCity_Gym_EventScript_RoxanneRematch
@@ -280,3 +293,8 @@ RustboroCity_Gym_Text_ExplainMastersMask:
 	.string "That's my MASK. Hold it, and your\n"
 	.string "POKéMON's moves land 20% more often.\p"
 	.string "Copied that trick from a sniper.$"
+
+RustboroCity_Gym_Text_GymRule:
+	.string "MASTERS: GYM rule. I've got THREE\n"
+	.string "POKéMON, so you get THREE too.\p"
+	.string "Pick the three you trust most.$"

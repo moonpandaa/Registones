@@ -133,6 +133,19 @@ DewfordTown_Gym_EventScript_StopCountingTrainers::
 	return
 
 DewfordTown_Gym_EventScript_Brawly::
+	@ Registones gym rule: you can only use as many Pokémon as the leader has.
+	goto_if_defeated TRAINER_BRAWLY_1, DewfordTown_Gym_EventScript_BrawlyBattle
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_le VAR_RESULT, 3, DewfordTown_Gym_EventScript_BrawlyBattle
+	lock
+	faceplayer
+	msgbox DewfordTown_Gym_Text_BrawlyIntro, MSGBOX_DEFAULT
+	msgbox DewfordTown_Gym_Text_GymRule, MSGBOX_DEFAULT
+	closemessage
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 3, TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyDefeat
+	goto DewfordTown_Gym_EventScript_BrawlyDefeated
+
+DewfordTown_Gym_EventScript_BrawlyBattle::
 	trainerbattle_single TRAINER_BRAWLY_1, DewfordTown_Gym_Text_BrawlyIntro, DewfordTown_Gym_Text_BrawlyDefeat, DewfordTown_Gym_EventScript_BrawlyDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
@@ -470,3 +483,8 @@ DewfordTown_Gym_Text_ExplainEriksRing:
 	.string "Whoever holds it lands critical\n"
 	.string "hits a lot more often.\p"
 	.string "It was my father's. Don't lose it.$"
+
+DewfordTown_Gym_Text_GymRule:
+	.string "ERIK: GYM rule. I've got THREE\n"
+	.string "POKéMON, so you get THREE too.\p"
+	.string "Pick the three you trust most.$"

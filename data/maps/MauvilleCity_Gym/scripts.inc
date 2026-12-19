@@ -74,6 +74,19 @@ MauvilleCity_Gym_EventScript_DeactivatePuzzle::
 	end
 
 MauvilleCity_Gym_EventScript_Wattson::
+	@ Registones gym rule: you can only use as many Pokémon as the leader has.
+	goto_if_defeated TRAINER_WATTSON_1, MauvilleCity_Gym_EventScript_WattsonBattle
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_le VAR_RESULT, 4, MauvilleCity_Gym_EventScript_WattsonBattle
+	lock
+	faceplayer
+	msgbox MauvilleCity_Gym_Text_WattsonIntro, MSGBOX_DEFAULT
+	msgbox MauvilleCity_Gym_Text_GymRule, MSGBOX_DEFAULT
+	closemessage
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 4, TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonDefeat
+	goto MauvilleCity_Gym_EventScript_WattsonDefeated
+
+MauvilleCity_Gym_EventScript_WattsonBattle::
 	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
@@ -418,3 +431,8 @@ MauvilleCity_Gym_Text_ExplainSandJar:
 	.string "caught my SANDSHREW.\p"
 	.string "Hold it, and GROUND moves hit\n"
 	.string "20% harder.$"
+
+MauvilleCity_Gym_Text_GymRule:
+	.string "FLINT: GYM rule. I've got FOUR\n"
+	.string "POKéMON, so you get FOUR too.\p"
+	.string "Pick the four you trust most.$"

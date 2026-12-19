@@ -1559,6 +1559,34 @@ static void SaveChangesToPlayerParty(void)
         return;
 
     u8 i = 0, j = 0;
+
+    // Registones: match each battler to its saved slot by personality and OT ID,
+    // so changes land on the right Pokémon whatever order they were picked in
+    // and even if fainted Pokémon were dropped from the battle party.
+    if (isBXPY)
+    {
+        for (j = 0; j < PARTY_SIZE; j++)
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][j];
+            if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+                continue;
+            u32 personality = GetMonData(mon, MON_DATA_PERSONALITY);
+            u32 otId = GetMonData(mon, MON_DATA_OT_ID);
+            for (i = 0; i < PARTY_SIZE; i++)
+            {
+                struct Pokemon *saved = &gSaveBlock1Ptr->playerParty[i];
+                if (GetMonData(saved, MON_DATA_SPECIES) != SPECIES_NONE
+                 && GetMonData(saved, MON_DATA_PERSONALITY) == personality
+                 && GetMonData(saved, MON_DATA_OT_ID) == otId)
+                {
+                    SavePlayerPartyMon(i, mon);
+                    break;
+                }
+            }
+        }
+        return;
+    }
+
     u8 participatedPokemon = VarGet(B_VAR_SKY_BATTLE);
     for (i = 0; i < PARTY_SIZE; i++)
     {

@@ -1,10 +1,13 @@
 #ifndef GUARD_CONFIG_BXPY_H
 #define GUARD_CONFIG_BXPY_H
 
-#define BXPY_FORCE_MINIMUM_MONS                         TRUE              // When TRUE, the Player must have at least bringSize unfainted Pokémon in the Party.
-#define BXPY_CLAUSE_ITEMS                               TRUE              // When TRUE, the Player cannot have duplicate held items in their Party.
-#define BXPY_CLAUSE_SPECIES                             TRUE              // When TRUE, the Player cannot have duplicate in their Party.
-#define BXPY_CLAUSE_SPECIAL_POKEMON                     TRUE              // When TRUE, the Player cannot have Special Pokemon in their Party. Special is defined as Pokemon with the `isFrontierBanned` flag.
+// Registones: used for the gym rule (pick as many Pokémon as the leader has).
+// No clauses, fewer mons allowed, and EXP/levels/HP from the battle are kept.
+
+#define BXPY_FORCE_MINIMUM_MONS                         FALSE              // When TRUE, the Player must have at least bringSize unfainted Pokémon in the Party.
+#define BXPY_CLAUSE_ITEMS                               FALSE              // When TRUE, the Player cannot have duplicate held items in their Party.
+#define BXPY_CLAUSE_SPECIES                             FALSE              // When TRUE, the Player cannot have duplicate in their Party.
+#define BXPY_CLAUSE_SPECIAL_POKEMON                     FALSE              // When TRUE, the Player cannot have Special Pokemon in their Party. Special is defined as Pokemon with the `isFrontierBanned` flag.
 
 #define BXPY_HEAL                                       BXPY_HEAL_NEVER   // Controls when the Player's party is healed, if at all. Valid values are found in BXPYHealModes in include/constants/bxpy.h.
 
@@ -45,10 +48,10 @@
 
 #define BXPY_AI_DEBUG                                   FALSE             // Enables AI debug prints, useful for debugging in lieu of tests
 
-#define BXPY_RETAIN_CHANGES                             FALSE             // When TRUE, after battle, any changes that occured to the participating Pokemon is retained. This includes changes in HP, PP, Experience, Level, or even Evolution.
+#define BXPY_RETAIN_CHANGES                             TRUE             // When TRUE, after battle, any changes that occured to the participating Pokemon is retained. This includes changes in HP, PP, Experience, Level, or even Evolution.
 
-#define B_VAR_BXPY                                      B_VAR_SKY_BATTLE  // This var is used to maintain BXPY_RETAIN_CHANGES.
-#define B_FLAG_BXPY                                     0                 // This flag is used to manage BXPY mode's interaction with other features.
+#define B_VAR_BXPY                                      VAR_UNUSED_0x40A1  // This var is used to maintain BXPY_RETAIN_CHANGES.
+#define B_FLAG_BXPY                                     FLAG_UNUSED_0x029                 // This flag is used to manage BXPY mode's interaction with other features.
 
 
 // Bring X Pick Y Comestic Configurations
