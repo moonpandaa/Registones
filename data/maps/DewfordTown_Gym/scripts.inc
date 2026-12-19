@@ -293,7 +293,7 @@ DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "touch them, so leave those at home.\p"
 	.string "FIGHTING, BUG and FAIRY moves are\n"
 	.string "your best bet. Try the MAKUHITA and\l"
-	.string "TIMBURR in GRANITE CAVE!\p"
+	.string "TIMBURR in MORROW CAVE!\p"
 	.string "And ERIK likes it dark. Real dark.\n"
 	.string "The lights come on as you beat\l"
 	.string "the TRAINERS in your way.\p"
