@@ -62,6 +62,22 @@ MtChimney_EventScript_Maxie::
 	waitmovement 0
 	msgbox MtChimney_Text_ArchieThankYou, MSGBOX_DEFAULT
 	closemessage
+	playse SE_M_NIGHTMARE
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 16
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	waitse
+	msgbox MtChimney_Text_EddyLosesControl, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TOXIC
+	fadescreen FADE_TO_WHITE
+	fadescreen FADE_FROM_WHITE
+	waitse
+	msgbox MtChimney_Text_EddyAfterLosingControl, MSGBOX_DEFAULT
+	closemessage
 	call_if_eq VAR_FACING, DIR_EAST, MtChimney_EventScript_ArchieExitEast
 	call_if_eq VAR_FACING, DIR_NORTH, MtChimney_EventScript_ArchieExitNorth
 	removeobject LOCALID_MT_CHIMNEY_ARCHIE
@@ -647,37 +663,38 @@ MtChimney_Text_Bufoh:
 	.string "Bufoh!$"
 
 MtChimney_Text_ArchieGoStopTeamMagma:
-	.string "EDDY: {PLAYER}! Told you these\n"
-	.string "freaks were trouble.\p"
-	.string "They hooked that METEORITE up to a\n"
-	.string "machine at the top of the crater.\p"
-	.string "The black stuff? Still on me. It\n"
-	.string "crawled up to my jaw this morning.\p"
-	.string "Doesn't matter. We're holding off\n"
-	.string "this bunch. You get up there and\l"
-	.string "stop it!$"
+	.string "EDDY: {PLAYER}! They hooked the\n"
+	.string "METEORITE up to a machine at the\l"
+	.string "top of the crater.\p"
+	.string "Black veins run up EDDY's neck,\n"
+	.string "almost to his jaw.\p"
+	.string "EDDY: We'll hold these ones off.\n"
+	.string "Go!$"
 
 MtChimney_Text_ArchieIHaveMyHandsFull:
-	.string "EDDY: Kinda busy here, kid!\p"
-	.string "Three on one? We've had worse.\n"
-	.string "Uh, I mean I've had worse.\p"
-	.string "Go! The top of the crater!$"
+	.string "EDDY: Go! The top of the crater!$"
 
 MtChimney_Text_ArchieThankYou:
-	.string "EDDY: {PLAYER}! You did it!\p"
-	.string "They ran the second their boss\n"
-	.string "went down. Cowards.\p"
-	.string "So they're after some kind of\n"
-	.string "stones, huh? That's a story.\p"
-	.string "… … …\p"
-	.string "This goo won't come off, kid.\n"
-	.string "And sometimes… it talks to me.\p"
-	.string "It says it's hungry.\p"
-	.string "Come find me at the GYM in FRISCO\n"
-	.string "SPRINGS when you're ready.\p"
-	.string "We'll give you a fight you won't\n"
-	.string "forget.\p"
-	.string "… Yeah. We.$"
+	.string "EDDY: They ran. You did it, kid.\p"
+	.string "They took the rock, though. That\n"
+	.string "rock was… ours.$"
+
+MtChimney_Text_EddyLosesControl:
+	.string "EDDY suddenly doubled over!\p"
+	.string "Black goo burst out of his collar\n"
+	.string "and poured over him…\p"
+	.string "A huge, grinning shape stood where\n"
+	.string "EDDY had been.\p"
+	.string "???: THEY TOOK WHAT IS OURS.\p"
+	.string "WE WILL FIND THEM.$"
+
+MtChimney_Text_EddyAfterLosingControl:
+	.string "The goo sank back under EDDY's skin.\p"
+	.string "EDDY: … … …\p"
+	.string "Don't. Don't say anything.\p"
+	.string "I don't know what that was.\p"
+	.string "Come to my GYM in FRISCO SPRINGS.\n"
+	.string "And don't tell anyone what you saw.$"
 
 MtChimney_Text_MagmaOutnumbersUs:
 	.string "There's so many of them!\n"

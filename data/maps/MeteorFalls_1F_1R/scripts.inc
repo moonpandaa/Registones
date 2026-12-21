@@ -262,49 +262,46 @@ MeteorFalls_1F_1R_Text_HoldItRightThereMagma:
 	.string "born. Put it down!$"
 
 MeteorFalls_1F_1R_Text_EddyGrabsMeteorite:
-	.string "EDDY: That rock isn't yours.\n"
-	.string "Hand it over!$"
+	.string "EDDY: That rock isn't yours.$"
 
 MeteorFalls_1F_1R_Text_MeteoriteCracks:
-	.string "The METEORITE cracked open!\p"
+	.string "EDDY grabbed the METEORITE, and it\n"
+	.string "cracked in his hand!\p"
 	.string "Something black and slick oozed out\n"
-	.string "of the crack…\p"
-	.string "It leapt onto EDDY's arm and\n"
-	.string "slithered up under his collar!$"
+	.string "and slid up his arm, under his\l"
+	.string "sleeve…$"
 
 MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua:
-	.string "Ugh! Keep the slime, human!\n"
-	.string "We only need the star!\p"
-	.string "It goes to MT. CHIMNEY, and PROXY\n"
-	.string "waits there!\p"
-	.string "Be seeing you, little humans!$"
+	.string "Get away from it! Keep the slime.\n"
+	.string "We only need the star.\p"
+	.string "PROXY is waiting on MT. CHIMNEY.\n"
+	.string "Follow us, and you die there.$"
 
 MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
-	.string "EDDY: Agh… Hey, you okay, kid?\p"
-	.string "Wait… {PLAYER}? The kid who beat\n"
-	.string "those things in the cave by\l"
-	.string "EXPO CITY? Word gets around.\p"
-	.string "Name's EDDY. I'm the GYM LEADER in\n"
-	.string "FRISCO SPRINGS. Used to be a\l"
-	.string "reporter, too. Long story.\p"
+	.string "EDDY: You okay?\p"
+	.string "{PLAYER}, right? You beat those\n"
+	.string "things by EXPO CITY. Word gets\l"
+	.string "around.\p"
+	.string "I'm EDDY. I run the GYM in FRISCO\n"
+	.string "SPRINGS.\p"
 	.string "… … …\p"
-	.string "Don't look at my neck like that.\n"
-	.string "It's nothing. It's just… warm.\p"
-	.string "We're fine. I mean, I'm fine.$"
+	.string "EDDY keeps rubbing the back of his\n"
+	.string "neck. Something black shifts under\l"
+	.string "his collar.\p"
+	.string "EDDY: It's nothing. Just a burn.$"
 
 MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma:
 	.string "EDDY, they're getting away!$"
 
 MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo:
-	.string "EDDY: Yeah, yeah. We know where\n"
-	.string "they're going.\p"
-	.string "MT. CHIMNEY. Right above my town.\n"
-	.string "Not on our watch.$"
+	.string "EDDY: I know where they're going.\p"
+	.string "MT. CHIMNEY. It's right above my\n"
+	.string "town.\p"
+	.string "We're not letting them have it.$"
 
 MeteorFalls_1F_1R_Text_ArchieFarewell:
-	.string "EDDY: {PLAYER}, if you're heading\n"
-	.string "up the mountain, watch your back.\p"
-	.string "We'll be there. Uh, I'll be there.$"
+	.string "EDDY: {PLAYER}, if you're going up\n"
+	.string "that mountain, watch your back.$"
 
 MeteorFalls_1F_1R_Text_MeetProfCozmo:
 	.string "I… I'm COZMO…\n"
