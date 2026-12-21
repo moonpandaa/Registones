@@ -67,7 +67,6 @@ MtChimney_EventScript_Maxie::
 	removeobject LOCALID_MT_CHIMNEY_ARCHIE
 	setflag FLAG_HIDE_MT_CHIMNEY_TEAM_AQUA
 	setflag FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY
-	clearflag FLAG_HIDE_FALLARBOR_HOUSE_PROF_COZMO
 	setflag FLAG_HIDE_METEOR_FALLS_1F_1R_COZMO
 	clearflag FLAG_HIDE_MT_CHIMNEY_LAVA_COOKIE_LADY
 	releaseall
@@ -542,11 +541,13 @@ MtChimney_EventScript_SawyerRematch::
 	end
 
 MtChimney_Text_MeteoriteWillActivateVolcano:
-	.string "A fallen star, fed by the heat of\n"
-	.string "a living volcano…\p"
-	.string "Its power will flow into HIS\n"
-	.string "scanner, and the scanner will see\l"
-	.string "across all of TITAN.\p"
+	.string "This star fell from where the\n"
+	.string "stones were born. It still carries\l"
+	.string "their dust.\p"
+	.string "Fed by the heat of a living\n"
+	.string "volcano, it will power HIS scanner,\l"
+	.string "and the scanner will follow that\l"
+	.string "dust across all of TITAN.\p"
 	.string "No stone will hide from HIM again…$"
 
 MtChimney_Text_MaxieIntro:
@@ -650,8 +651,11 @@ MtChimney_Text_ArchieGoStopTeamMagma:
 	.string "freaks were trouble.\p"
 	.string "They hooked that METEORITE up to a\n"
 	.string "machine at the top of the crater.\p"
-	.string "We're holding off this bunch.\n"
-	.string "You get up there and stop it!$"
+	.string "The black stuff? Still on me. It\n"
+	.string "crawled up to my jaw this morning.\p"
+	.string "Doesn't matter. We're holding off\n"
+	.string "this bunch. You get up there and\l"
+	.string "stop it!$"
 
 MtChimney_Text_ArchieIHaveMyHandsFull:
 	.string "EDDY: Kinda busy here, kid!\p"
@@ -665,11 +669,15 @@ MtChimney_Text_ArchieThankYou:
 	.string "went down. Cowards.\p"
 	.string "So they're after some kind of\n"
 	.string "stones, huh? That's a story.\p"
+	.string "… … …\p"
+	.string "This goo won't come off, kid.\n"
+	.string "And sometimes… it talks to me.\p"
+	.string "It says it's hungry.\p"
 	.string "Come find me at the GYM in FRISCO\n"
 	.string "SPRINGS when you're ready.\p"
 	.string "We'll give you a fight you won't\n"
-	.string "forget. Uh, I will. I'll give you\l"
-	.string "a fight.$"
+	.string "forget.\p"
+	.string "… Yeah. We.$"
 
 MtChimney_Text_MagmaOutnumbersUs:
 	.string "There's so many of them!\n"
@@ -710,6 +718,8 @@ MtChimney_Text_MeteoriteFittedOnMachine:
 MtChimney_Text_RemoveTheMeteorite:
 	.string "A METEORITE is fitted on a mysterious\n"
 	.string "machine…\p"
+	.string "It's cracked open and hollow inside,\n"
+	.string "like something hatched out of it.\p"
 	.string "Do you want to remove the METEORITE?$"
 
 MtChimney_Text_PlayerRemovedMeteorite:

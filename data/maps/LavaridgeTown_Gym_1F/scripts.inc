@@ -404,6 +404,6 @@ LavaridgeTown_Gym_1F_Text_ExplainSymbioteGoo:
 	.string "That's SYMBIOTE GOO. A little piece\n"
 	.string "of… well, of us.\p"
 	.string "Have a POKéMON hold it, and its\n"
-	.string "POISON moves hit 20% harder.\p"
+	.string "POISON moves hit 15% harder.\p"
 	.string "If it's a POISON type, the goo heals\n"
 	.string "it a little every turn, too.$"

@@ -1101,18 +1101,13 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
 }
 
 // Registones: doors that stay shut for story reasons.
-// ZANDAHR is abandoned until VAR_UNUSED_0x40A8 is set; PROF. COZMO's house opens
-// once he is back home after MT. CHIMNEY.
+// ZANDAHR is abandoned until VAR_UNUSED_0x40A8 is set (the post-game snap).
 static bool32 IsDoorLocked(const struct WarpEvent *warp)
 {
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FALLARBOR_TOWN)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALLARBOR_TOWN)
      && VarGet(VAR_UNUSED_0x40A8) == 0)
     {
-        if (warp->mapGroup == MAP_GROUP(MAP_FALLARBOR_TOWN_COZMOS_HOUSE)
-         && warp->mapNum == MAP_NUM(MAP_FALLARBOR_TOWN_COZMOS_HOUSE)
-         && FlagGet(FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY))
-            return FALSE;
         return TRUE;
     }
     return FALSE;

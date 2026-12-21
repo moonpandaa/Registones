@@ -6,7 +6,7 @@ Route111_MapScripts::
 	.byte 0
 
 Route111_OnLoad:
-	@ Registones: CORBYS breaks the DESERT RUINS open once you have the fourth badge.
+	@ Registones: CORBYS breaks the HOURGLASS RUINS open once you have the fourth badge.
 	goto_if_set FLAG_BADGE04_GET, Route111_EventScript_RuinsOpen
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route111_EventScript_CloseDesertRuins
 Route111_EventScript_RuinsOpen::

@@ -16231,10 +16231,10 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Symbiote Goo"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_SYMBIOTE_GOO,
-        .holdEffectParam = 20,
+        .holdEffectParam = 15,
         .description = COMPOUND_STRING(
             "A Trophy. Poison\n"
-            "moves +20%. Heals\n"
+            "moves +15%. Heals\n"
             "Poison types."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,

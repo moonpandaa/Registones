@@ -52,6 +52,19 @@ MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene::
 	applymovement LOCALID_METEOR_FALLS_MAGMA_GRUNT_1, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_METEOR_FALLS_MAGMA_GRUNT_2, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
+	msgbox MeteorFalls_1F_1R_Text_EddyGrabsMeteorite, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_NIGHTMARE
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 12
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	waitse
+	msgbox MeteorFalls_1F_1R_Text_MeteoriteCracks, MSGBOX_DEFAULT
+	playse SE_M_TOXIC
+	waitse
 	msgbox MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, MeteorFalls_1F_1R_Movement_PushPlayerOutOfWay
@@ -234,6 +247,7 @@ MeteorFalls_1F_1R_EventScript_MetCozmo::
 MeteorFalls_1F_1R_Text_WithThisMeteorite:
 	.string "Hehehe!\p"
 	.string "A star that fell from the sky…\n"
+	.string "It still hums with the stones' power.\p"
 	.string "PROXY will be pleased!$"
 
 MeteorFalls_1F_1R_Text_DontExpectMercyFromMagma:
@@ -243,26 +257,40 @@ MeteorFalls_1F_1R_Text_DontExpectMercyFromMagma:
 
 MeteorFalls_1F_1R_Text_HoldItRightThereMagma:
 	.string "Hold it right there, you freaks!\p"
-	.string "Put the PROFESSOR's rock down!$"
+	.string "That star's been sitting in this\n"
+	.string "cave since before my grandpa was\l"
+	.string "born. Put it down!$"
+
+MeteorFalls_1F_1R_Text_EddyGrabsMeteorite:
+	.string "EDDY: That rock isn't yours.\n"
+	.string "Hand it over!$"
+
+MeteorFalls_1F_1R_Text_MeteoriteCracks:
+	.string "The METEORITE cracked open!\p"
+	.string "Something black and slick oozed out\n"
+	.string "of the crack…\p"
+	.string "It leapt onto EDDY's arm and\n"
+	.string "slithered up under his collar!$"
 
 MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua:
-	.string "Hehehe!\n"
-	.string "More soft humans!\p"
-	.string "Too slow! The fallen star goes to\n"
-	.string "MT. CHIMNEY, and PROXY waits there!\p"
+	.string "Ugh! Keep the slime, human!\n"
+	.string "We only need the star!\p"
+	.string "It goes to MT. CHIMNEY, and PROXY\n"
+	.string "waits there!\p"
 	.string "Be seeing you, little humans!$"
 
 MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
-	.string "EDDY: Hey, you okay, kid?\p"
+	.string "EDDY: Agh… Hey, you okay, kid?\p"
 	.string "Wait… {PLAYER}? The kid who beat\n"
 	.string "those things in the cave by\l"
 	.string "EXPO CITY? Word gets around.\p"
 	.string "Name's EDDY. I'm the GYM LEADER in\n"
 	.string "FRISCO SPRINGS. Used to be a\l"
 	.string "reporter, too. Long story.\p"
-	.string "I've been chasing this bunch for\n"
-	.string "days. They don't eat. They don't\l"
-	.string "sleep. They just take.$"
+	.string "… … …\p"
+	.string "Don't look at my neck like that.\n"
+	.string "It's nothing. It's just… warm.\p"
+	.string "We're fine. I mean, I'm fine.$"
 
 MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma:
 	.string "EDDY, they're getting away!$"
