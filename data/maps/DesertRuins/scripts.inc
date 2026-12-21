@@ -75,6 +75,11 @@ DesertRuins_EventScript_CorbysTalk::
 DesertRuins_EventScript_Regitime::
 	lock
 	faceplayer
+	setvar VAR_0x8004, STONE_GLOW_TIME
+	setvar VAR_0x8005, LOCALID_DESERT_RUINS_REGITIME
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
 	msgbox DesertRuins_Text_RegiChallenge, MSGBOX_DEFAULT
 	closemessage
 	waitse

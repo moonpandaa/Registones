@@ -125,4 +125,13 @@ enum RockSmashResult {
 };
 
 
+// Registones: colours for DoStoneGlowEffect (VAR_0x8004)
+#define STONE_GLOW_POWER    0
+#define STONE_GLOW_SPACE    1
+#define STONE_GLOW_REALITY  2
+#define STONE_GLOW_SOUL     3
+#define STONE_GLOW_MIND     4
+#define STONE_GLOW_TIME     5
+#define STONE_GLOW_VICTOR   6
+
 #endif // GUARD_CONSTANTS_FIELD_SPECIALS_H
