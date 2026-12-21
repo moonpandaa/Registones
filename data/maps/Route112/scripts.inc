@@ -128,11 +128,11 @@ Route112_Text_NotEasyToGetBackToLavaridge:
 	.string "easy to get back to FRISCO SPRINGS.$"
 
 Route112_Text_MtChimneyCableCarSign:
-	.string "MT. CHIMNEY CABLE CAR\n"
+	.string "MT. MUSPEL CABLE CAR\n"
 	.string "“A short walk {UP_ARROW} way!”$"
 
 Route112_Text_MtChimneySign:
-	.string "MT. CHIMNEY\p"
+	.string "MT. MUSPEL\p"
 	.string "“For FRISCO SPRINGS or the summit,\n"
 	.string "please take the CABLE CAR.”$"
 

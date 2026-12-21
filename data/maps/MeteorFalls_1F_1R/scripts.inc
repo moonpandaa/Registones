@@ -274,7 +274,7 @@ MeteorFalls_1F_1R_Text_MeteoriteCracks:
 MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua:
 	.string "Get away from it! Keep the slime.\n"
 	.string "We only need the star.\p"
-	.string "PROXY is waiting on MT. CHIMNEY.\n"
+	.string "PROXY is waiting on MT. MUSPEL.\n"
 	.string "Follow us, and you die there.$"
 
 MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
@@ -295,7 +295,7 @@ MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma:
 
 MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo:
 	.string "EDDY: I know where they're going.\p"
-	.string "MT. CHIMNEY. It's right above my\n"
+	.string "MT. MUSPEL. It's right above my\n"
 	.string "town.\p"
 	.string "We're not letting them have it.$"
 
@@ -313,8 +313,8 @@ MeteorFalls_1F_1R_Text_MeetProfCozmo:
 	.string "after them. He was so angry he\l"
 	.string "almost looked like a monster.\p"
 	.string "What do they want with a fallen\n"
-	.string "star at MT. CHIMNEY?$"
+	.string "star at MT. MUSPEL?$"
 
 MeteorFalls_1F_1R_Text_WhatsTeamMagmaDoingAtMtChimney:
 	.string "PROF. COZMO: What do they want with\n"
-	.string "a fallen star at MT. CHIMNEY?$"
+	.string "a fallen star at MT. MUSPEL?$"

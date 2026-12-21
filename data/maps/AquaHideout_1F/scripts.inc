@@ -92,7 +92,7 @@ AquaHideout_1F_Text_TeamMagmaAtMtChimney:
 	.string "What? What?\n"
 	.string "Are you a BLACK HAND grunt?\p"
 	.string "I hear that BLACK HAND is after\n"
-	.string "an awesome POKéMON at MT. CHIMNEY.\p"
+	.string "an awesome POKéMON at MT. MUSPEL.\p"
 	.string "But what is that POKéMON like?$"
 
 AquaHideout_1F_Text_BossIsInSlateportCity:

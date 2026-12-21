@@ -307,7 +307,7 @@ LavaridgeTown_Gym_B1F_Text_EliPostBattle:
 
 LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 	.string "Hey! {PLAYER}! You made it.\p"
-	.string "Thanks for the help on MT. CHIMNEY.\n"
+	.string "Thanks for the help on MT. MUSPEL.\n"
 	.string "Don't think that means we'll go\l"
 	.string "easy on you, though.\p"
 	.string "…Yeah, I said we. Don't ask.\p"
