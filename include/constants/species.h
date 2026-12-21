@@ -1693,6 +1693,7 @@ enum __attribute__((packed)) Species
     SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_ARMAROUGE_MARK_II, // Registones: Iron Man final stage
+    SPECIES_MUK_SYMBIOTE, // Registones: Eddy's (Venom) gym 4 ace
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

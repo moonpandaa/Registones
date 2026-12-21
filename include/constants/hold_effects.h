@@ -136,6 +136,8 @@ enum HoldEffect
     HOLD_EFFECT_OGERPON_MASK,
     // Gen2 hold effect
     HOLD_EFFECT_BERSERK_GENE,
+    // Registones
+    HOLD_EFFECT_SYMBIOTE_GOO, // Poison moves +param%, Poison types heal 1/16 each turn
     HOLD_EFFECT_COUNT
 };
 

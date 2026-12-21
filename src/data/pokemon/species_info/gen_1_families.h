@@ -11935,6 +11935,79 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sMukFormSpeciesIdTable,
     },
 
+    // Registones: EDDY's black symbiote Muk (gym 4 ace). Muk art with bigger white eyes, own palette
+    [SPECIES_MUK_SYMBIOTE] =
+    {
+        .baseHP        = 105,
+        .baseAttack    = 120,
+        .baseDefense   = 80,
+        .baseSpeed     = 65,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_POISON, TYPE_DARK),
+        .catchRate = 3,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 175 : 157,
+        .evYield_HP = 1,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
+        .abilities = { ABILITY_STICKY_HOLD, ABILITY_POISON_TOUCH, ABILITY_POISON_TOUCH },
+        .bodyColor = BODY_COLOR_BLACK,
+        .speciesName = _("Muk"),
+        .cryId = CRY_MUK,
+        .natDexNum = NATIONAL_DEX_MUK,
+        .categoryName = _("Symbiote"),
+        .height = 12,
+        .weight = 300,
+        .description = COMPOUND_STRING(
+            "A Muk that bonded with a strange black\n"
+            "goo from beyond the stars. It shares\n"
+            "its partner's moods and says “we”\n"
+            "instead of “I.” Nobody knows why."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_MukSymbiote,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 7,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+            ANIMCMD_FRAME(1, 10),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_DEEP_V_SQUISH_AND_BOUNCE,
+        .frontAnimDelay = 45,
+        .backPic = gMonBackPic_Muk,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 5 : 9,
+        .backAnimId = BACK_ANIM_H_STRETCH,
+        .palette = gMonPalette_MukSymbiote,
+        .shinyPalette = gMonShinyPalette_MukSymbiote,
+        .iconSprite = gMonIcon_Muk,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 6, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Muk)
+        OVERWORLD(
+            sPicTable_Muk,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_SLITHER,
+            sAnimTable_Following,
+            gOverworldPalette_Muk,
+            gShinyOverworldPalette_Muk
+        )
+        .levelUpLearnset = sMukLevelUpLearnset,
+        .teachableLearnset = sMukTeachableLearnset,
+        .formSpeciesIdTable = sMukFormSpeciesIdTable,
+    },
+
 #if P_ALOLAN_FORMS
     [SPECIES_GRIMER_ALOLA] =
     {

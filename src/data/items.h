@@ -16225,6 +16225,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_ThunderStone,
         .iconPalette = gItemIconPalette_ThunderStone,
     },
+
+    [ITEM_SYMBIOTE_GOO] =
+    {
+        .name = ITEM_NAME("Symbiote Goo"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_SYMBIOTE_GOO,
+        .holdEffectParam = 20,
+        .description = COMPOUND_STRING(
+            "A Trophy. Poison\n"
+            "moves +20%. Heals\n"
+            "Poison types."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BlackSludge,
+        .iconPalette = gItemIconPalette_BlackSludge,
+    },
 };
 
 #undef ITEM_NAME

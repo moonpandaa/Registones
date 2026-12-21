@@ -3651,6 +3651,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Muk[] = INCGFX_U32("graphics/pokemon/muk/back_gba.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Muk[] = INCGFX_U16("graphics/pokemon/muk/shiny_gba.pal", ".gbapal");
 #endif //P_GBA_STYLE_SPECIES_GFX
+    // Registones: symbiote Muk
+    const u32 gMonFrontPic_MukSymbiote[] = INCGFX_U32("graphics/pokemon/muk/symbiote/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_MukSymbiote[] = INCGFX_U16("graphics/pokemon/muk/symbiote/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_MukSymbiote[] = INCGFX_U16("graphics/pokemon/muk/symbiote/shiny.pal", ".gbapal");
 #if !P_GBA_STYLE_SPECIES_ICONS
     const u8 gMonIcon_Muk[] = INCGFX_U8("graphics/pokemon/muk/icon.png", ".4bpp.rlfast");
 #else

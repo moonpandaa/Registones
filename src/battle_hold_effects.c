@@ -1135,6 +1135,10 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
     case HOLD_EFFECT_LEFTOVERS:
         effect = TryLeftovers(itemBattler, holdEffect);
         break;
+    case HOLD_EFFECT_SYMBIOTE_GOO: // Registones: Eddy's Trophy
+        if (IS_BATTLER_OF_TYPE(itemBattler, TYPE_POISON))
+            effect = TryLeftovers(itemBattler, holdEffect);
+        break;
     case HOLD_EFFECT_BLACK_SLUDGE:
         if (IS_BATTLER_OF_TYPE(itemBattler, TYPE_POISON))
             effect = TryLeftovers(itemBattler, holdEffect);

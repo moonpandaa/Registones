@@ -371,6 +371,7 @@ static const u16 sMukFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_MUK_ALOLA,
 #endif
+    SPECIES_MUK_SYMBIOTE, // Registones
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GRIMER
