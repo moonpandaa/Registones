@@ -187,7 +187,7 @@ Route114_Text_Poochyena:
 	.string "Bow! Bowwow!$"
 
 Route114_Text_MeteorFallsSign:
-	.string "METEOR FALLS\n"
+	.string "ULKA HOLLOW\n"
 	.string "EXPO CITY THROUGH HERE$"
 
 Route114_Text_FossilManiacsHouseSign:

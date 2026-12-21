@@ -140,6 +140,6 @@ Route115_Text_RouteSignRustboro:
 	.string "{DOWN_ARROW} EXPO CITY$"
 
 Route115_Text_MeteorFallsSign:
-	.string "METEOR FALLS\n"
+	.string "ULKA HOLLOW\n"
 	.string "ZANDAHR THROUGH HERE$"
 
