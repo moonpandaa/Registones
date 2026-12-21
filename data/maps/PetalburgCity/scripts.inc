@@ -732,8 +732,8 @@ PetalburgCity_Text_FullPartyExplanation:
 
 PetalburgCity_Text_GymSign:
 	.string "OCTAVIA POKéMON GYM\n"
-	.string "LEADER: NORMAN\l"
-	.string "“A man in pursuit of power!”$"
+	.string "LEADER: DR. OTTO\l"
+	.string "“Science above all!”$"
 
 PetalburgCity_Text_CitySign:
 	.string "OCTAVIA\n"

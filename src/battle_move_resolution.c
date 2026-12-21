@@ -2394,7 +2394,8 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
         {
             gMultiHitCounter = GetMoveSpeciesPowerOverride_NumOfHits(cv->move);
         }
-        else if (cv->abilities[cv->battlerAtk] == ABILITY_SKILL_LINK)
+        else if (cv->abilities[cv->battlerAtk] == ABILITY_SKILL_LINK
+              || cv->holdEffects[cv->battlerAtk] == HOLD_EFFECT_TENTACLE_ARM) // Registones: Otto's Trophy
         {
             gMultiHitCounter = 5;
         }
@@ -2494,7 +2495,8 @@ static bool32 ShouldSkipAccuracyCalcPastFirstHit(enum BattlerId battlerAtk, enum
     if (!gSpecialStatuses[battlerAtk].multiHitOn)
         return FALSE;
 
-    if (abilityAtk == ABILITY_SKILL_LINK || holdEffectAtk == HOLD_EFFECT_LOADED_DICE)
+    if (abilityAtk == ABILITY_SKILL_LINK || holdEffectAtk == HOLD_EFFECT_LOADED_DICE
+     || holdEffectAtk == HOLD_EFFECT_TENTACLE_ARM)
         return TRUE;
 
     if (moveEffect == EFFECT_TRIPLE_KICK || moveEffect == EFFECT_POPULATION_BOMB)

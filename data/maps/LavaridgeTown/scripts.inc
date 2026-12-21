@@ -305,16 +305,15 @@ LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 
 LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "JAMES: Keep those with you if you're\n"
-	.string "planning on going into that desert near\l"
+	.string "going into the desert near\l"
 	.string "ROUTE 111.\p"
-	.string "There should be some POKéMON that\n"
-	.string "are exclusively desert-dwellers.\l"
-	.string "You might look around for those.\p"
-	.string "As for me…\n"
-	.string "I'm considering challenging NORMAN,\l"
-	.string "the GYM LEADER of OCTAVIA.\p"
-	.string "Unlike you, {PLAYER}, your dad looks like\n"
-	.string "he really is tough.\p"
+	.string "There are POKéMON out there you\n"
+	.string "won't find anywhere else.\p"
+	.string "As for me… I'm going to challenge\n"
+	.string "DR. OTTO, the GYM LEADER of\l"
+	.string "OCTAVIA.\p"
+	.string "People say he's gotten strange\n"
+	.string "lately. I'll let you know.\p"
 	.string "See you around!$"
 
 LavaridgeTown_Text_HaveEggWillYouTakeIt:

@@ -311,8 +311,8 @@ PlayersHouse_1F_Text_OhComeQuickly:
 	.string "Quick! Come quickly!$"
 
 PlayersHouse_1F_Text_MaybeDadWillBeOn:
-	.string "MOM: Look! It's OCTAVIA GYM!\n"
-	.string "Maybe DAD will be on!$"
+	.string "MOM: Look! It's OCTAVIA!\n"
+	.string "DAD's lab! Maybe he'll be on!$"
 
 PlayersHouse_1F_Text_ItsOverWeMissedHim:
 	.string "MOM: Oh… It's over.\p"
@@ -342,7 +342,8 @@ PlayersHouse_1F_Text_TakeCareHoney:
 	.string "MOM: Take care, honey!$"
 
 PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom:
-	.string "MOM: Oh? Did DAD give you that BADGE?\p"
+	.string "MOM: Oh? You beat DR. OTTO?\n"
+	.string "DAD's going to love that.\p"
 	.string "Then here's something from your MOM!$"
 
 PlayersHouse_1F_Text_DontPushYourselfTooHard:
@@ -402,15 +403,16 @@ PlayersHouse_1F_Text_PortsInSlateportLilycove:
 	.string "HARBOURTON and SALEM CITY.$"
 
 PlayersHouse_1F_Text_BetterGetBackToGym:
-	.string "I'd better get back to OCTAVIA GYM.\p"
+	.string "I'd better get back to the lab in\n"
+	.string "OCTAVIA.\p"
 	.string "MOM, thanks for looking after the house\n"
 	.string "while I'm away.$"
 
 PlayersHouse_1F_Text_DadShouldStayLonger:
 	.string "MOM: That DAD of yours…\p"
 	.string "He comes home for the first time in a\n"
-	.string "while, but all he talks about is POKéMON.\p"
-	.string "He should relax and stay a little longer.$"
+	.string "while, but all he talks about is work.\p"
+	.string "He should relax and stay a while.$"
 
 PlayersHouse_1F_Text_IsThatABreakingStory:
 	.string "MOM: Is that a breaking news story?$"

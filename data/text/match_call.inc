@@ -2024,12 +2024,10 @@ MatchCall_Text_Mom1::
 MatchCall_Text_Mom2::
 	.string "MOM: Hi, {PLAYER}!\n"
 	.string "Your father keeps himself locked\l"
-	.string "away in the OCTAVIA GYM.\p"
+	.string "away in that lab in OCTAVIA.\p"
 	.string "He comes home every so often.\n"
-	.string "But he goes back to the GYM when\l"
-	.string "he's eaten everything he can.\p"
-	.string "I'm guessing that losing to you\n"
-	.string "was a big blow to his pride!$"
+	.string "But he goes back to work when\l"
+	.string "he's eaten everything he can.$"
 
 MatchCall_Text_Mom3::
 	.string "MOM: {PLAYER}…\n"
@@ -2725,20 +2723,19 @@ MatchCall_Text_Norman2::
 	.string "This feeling is hard to explain.$"
 
 MatchCall_Text_Norman3::
-	.string "DAD: I see…\n"
-	.string "You've collected four GYM BADGES…\p"
-	.string "There's no avoiding it now.\n"
-	.string "We will battle like I promised.\p"
-	.string "Come anytime.\n"
-	.string "We'll all be waiting for you!$"
+	.string "DAD: Four TROPHIES already?\n"
+	.string "Well done, {PLAYER}.\p"
+	.string "DR. OTTO is next, I suppose.\n"
+	.string "I work in his lab, you know.\p"
+	.string "Be careful. Since the accident,\n"
+	.string "he isn't the man I knew.$"
 
 MatchCall_Text_Norman4::
 	.string "DAD: {PLAYER}! You'd better go visit\n"
 	.string "Mother every so often.\p"
-	.string "I'm going to remain here and\n"
-	.string "redouble my training.\p"
-	.string "The way of battling is deep\n"
-	.string "and unforgiving!$"
+	.string "Things are calmer at the lab since\n"
+	.string "you beat DR. OTTO.\p"
+	.string "The arms barely move now. Thank you.$"
 
 MatchCall_Text_Norman5::
 	.string "DAD: Oh, hi, {PLAYER}!\p"
@@ -2762,11 +2759,10 @@ MatchCall_Text_Norman_PreparingPostGame::
 
 MatchCall_Text_Norman_RematchReady::
 	.string "DAD: Hm? {PLAYER}?\n"
-	.string "What good timing!\p"
-	.string "This time, I'm going to challenge\n"
-	.string "you to battle.\p"
-	.string "I'm waiting in the OCTAVIA GYM.\n"
-	.string "Accept my challenge anytime!$"
+	.string "Good timing!\p"
+	.string "DR. OTTO asked about you today.\n"
+	.string "He wants a rematch.\p"
+	.string "He's waiting in the OCTAVIA GYM.$"
 
 MatchCall_Text_Norman_PostRematch::
 	.string "DAD: …You amaze me, {PLAYER}.\n"
@@ -2898,10 +2894,9 @@ MatchCall_Text_MrStone4::
 
 MatchCall_Text_MrStone5::
 	.string "MR. STONE: Hello, hello, {PLAYER}{KUN}!\p"
-	.string "I heard from someone in OCTAVIA\n"
-	.string "that you're NORMAN's child!\p"
-	.string "No wonder you're such a capable\n"
-	.string "being!$"
+	.string "I heard your father works in\n"
+	.string "DR. OTTO's lab in OCTAVIA!\p"
+	.string "Brilliant family, brilliant child!$"
 
 MatchCall_Text_MrStone6::
 	.string "MR. STONE: What's that?\p"

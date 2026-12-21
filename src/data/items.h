@@ -16259,6 +16259,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_LeafStone,
         .iconPalette = gItemIconPalette_LeafStone,
     },
+
+    [ITEM_TENTACLE_ARM] =
+    {
+        .name = ITEM_NAME("Tentacle Arm"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_TENTACLE_ARM,
+        .description = COMPOUND_STRING(
+            "A Trophy. Moves\n"
+            "that hit 2-5 times\n"
+            "always hit 5 times."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GripClaw,
+        .iconPalette = gItemIconPalette_GripClaw,
+    },
 };
 
 #undef ITEM_NAME

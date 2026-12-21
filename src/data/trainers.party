@@ -1278,70 +1278,107 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_RANDALL ===
 Name: RANDALL
-Class: Cooltrainer
-Pic: Cooltrainer M
+Class: Scientist Frlg
+Pic: Scientist Frlg
 Gender: Male
 Music: Cool
 Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Swellow
-Level: 26
+Remoraid
+Level: 27
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Quick Attack
-- Agility
-- Wing Attack
+- Water Gun
+- Psybeam
+- Aurora Beam
+- Lock-On
+
+Corphish
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bubble Beam
+- Knock Off
+- Crabhammer
+- Protect
 
 === TRAINER_PARKER ===
 Name: PARKER
-Class: Cooltrainer
-Pic: Cooltrainer M
+Class: Scientist Frlg
+Pic: Scientist Frlg
 Gender: Male
 Music: Cool
 Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Spinda
+Shellder
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Teeter Dance
-- Dizzy Punch
-- Focus Punch
+- Icicle Spear
+- Water Pulse
+- Supersonic
+- Protect
+
+Inkay
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psybeam
+- Foul Play
+- Swagger
+- Night Slash
 
 === TRAINER_GEORGE ===
 Name: GEORGE
-Class: Cooltrainer
-Pic: Cooltrainer M
+Class: Scientist Frlg
+Pic: Scientist Frlg
 Gender: Male
 Music: Cool
 Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Slakoth @ Sitrus Berry
-Level: 26
+Clauncher
+Level: 27
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Slack Off
-- Counter
-- Shadow Ball
+- Water Pulse
+- Aqua Jet
+- Smack Down
+- Swords Dance
+
+Frillish
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Water Pulse
+- Hex
+- Recover
+- Night Shade
 
 === TRAINER_BERKE ===
 Name: BERKE
-Class: Cooltrainer
-Pic: Cooltrainer M
+Class: Scientist Frlg
+Pic: Scientist Frlg
 Gender: Male
 Music: Cool
 Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Vigoroth
-Level: 26
+Binacle
+Level: 27
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Focus Energy
-- Slash
+- Razor Shell
+- Fury Cutter
+- Rock Tomb
+- Hone Claws
+
+Krabby
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Crabhammer
+- Metal Claw
+- Stomp
+- Harden
 
 === TRAINER_BRAXTON ===
 Name: BRAXTON
@@ -1677,11 +1714,21 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Delcatty
-Level: 26
+Tentacool
+Level: 27
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Feint Attack
-- Shock Wave
+- Water Pulse
+- Acid
+- Wrap
+- Supersonic
+
+Mareanie
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Spike Cannon
+- Toxic
+- Venoshock
+- Recover
 
 === TRAINER_ALEXIA ===
 Name: ALEXIA
@@ -1693,12 +1740,21 @@ Items: Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Wigglytuff
+Octillery
+Level: 27
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Octazooka
+- Psybeam
+- Bullet Seed
+- Signal Beam
+
+Qwilfish
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Defense Curl
-- Double Edge
-- Shadow Ball
+- Pin Missile
+- Water Pulse
+- Spikes
+- Poison Jab
 
 === TRAINER_JODY ===
 Name: JODY
@@ -1708,13 +1764,23 @@ Gender: Female
 Music: Cool
 Items: Hyper Potion
 Double Battle: No
-AI: Check Bad Move / Try To Faint / Force Setup First Turn
+AI: Basic Trainer
 
-Zangoose
+Wishiwashi
 Level: 26
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swords Dance
-- Slash
+- Water Gun
+- Brine
+- Helping Hand
+- Protect
+
+Grapploct
+Level: 28
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Octolock
+- Brick Break
+- Bind
+- Bulk Up
 
 === TRAINER_WENDY ===
 Name: WENDY
@@ -5007,7 +5073,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Drain Punch
 
 === TRAINER_NORMAN_1 ===
-Name: NORMAN
+Name: OTTO
 Class: Leader
 Pic: Leader Norman
 Gender: Male
@@ -5016,37 +5082,50 @@ Items: Hyper Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Spinda
-Level: 27
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Teeter Dance
-- Psybeam
-- Facade
-- Encore
+Tentacruel
+Level: 28
+Ability: Clear Body
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Water Pulse
+- Sludge Bomb
+- Toxic Spikes
+- Wrap
 
-Vigoroth
-Level: 27
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Slash
-- Facade
-- Encore
-- Feint Attack
-
-Linoone
+Cloyster
 Level: 29
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Slash
-- Belly Drum
-- Facade
-- Headbutt
+Ability: Skill Link
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Icicle Spear
+- Rock Blast
+- Razor Shell
+- Protect
 
-Slaking @ Sitrus Berry
+Barbaracle
+Level: 29
+Ability: Tough Claws
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Razor Shell
+- Rock Slide
+- Hone Claws
+- X-Scissor
+
+Clawitzer
+Level: 30
+Ability: Mega Launcher
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Smack Down
+
+Octillery @ Sitrus Berry
 Level: 31
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Counter
-- Yawn
-- Facade
-- Feint Attack
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Octazooka
+- Rock Blast
+- Bullet Seed
+- Ice Beam
 
 === TRAINER_WINONA_1 ===
 Name: WINONA

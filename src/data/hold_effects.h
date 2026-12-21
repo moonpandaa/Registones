@@ -336,6 +336,10 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
         .leftovers = TRUE,
     },
 
+    [HOLD_EFFECT_TENTACLE_ARM] =
+    {
+    },
+
     [HOLD_EFFECT_DESTINY_KNOT] =
     {
     },

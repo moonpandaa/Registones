@@ -772,7 +772,8 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
             maximum *= basePowerOverride;
             random *= basePowerOverride;
         }
-        else if (ctx->abilities[ctx->battlerAtk] == ABILITY_SKILL_LINK)
+        else if (ctx->abilities[ctx->battlerAtk] == ABILITY_SKILL_LINK
+              || ctx->holdEffects[ctx->battlerAtk] == HOLD_EFFECT_TENTACLE_ARM)
         {
             median *= 5;
             minimum *= 5;
