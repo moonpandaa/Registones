@@ -40,7 +40,7 @@ MagmaHideout_2F_2R_Text_Grunt6Intro:
 
 MagmaHideout_2F_2R_Text_Grunt6Defeat:
 	.string "Yeah, I really may not be right for\n"
-	.string "TEAM MAGMA…$"
+	.string "BLACK HAND…$"
 
 MagmaHideout_2F_2R_Text_Grunt6PostBattle:
 	.string "Don't you get lonely for the sea\n"
@@ -60,7 +60,7 @@ MagmaHideout_2F_2R_Text_Grunt7Defeat:
 MagmaHideout_2F_2R_Text_Grunt7PostBattle:
 	.string "You just happened to win this time,\n"
 	.string "but that doesn't matter.\p"
-	.string "TEAM MAGMA's goal is about to be\n"
+	.string "BLACK HAND's goal is about to be\n"
 	.string "reached!$"
 
 MagmaHideout_2F_2R_Text_Grunt8Intro:

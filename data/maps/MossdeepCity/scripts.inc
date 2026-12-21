@@ -346,7 +346,7 @@ MossdeepCity_Text_MossdeepTargetedByMagma:
 	.string "I also heard that someone came along\n"
 	.string "and wiped the floor with them!\p"
 	.string "But WESTVILLE here's been targeted\n"
-	.string "by that TEAM MAGMA.\p"
+	.string "by that BLACK HAND.\p"
 	.string "If you want to know what they're up to,\n"
 	.string "go visit the SPACE CENTER.$"
 

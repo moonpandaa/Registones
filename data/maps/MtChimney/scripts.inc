@@ -542,171 +542,146 @@ MtChimney_EventScript_SawyerRematch::
 	end
 
 MtChimney_Text_MeteoriteWillActivateVolcano:
-	.string "The power contained in the METEORITE…\p"
-	.string "By amplifying its power with this\n"
-	.string "machine, MT. CHIMNEY's volcanic\l"
-	.string "activity will instantly intensify…\p"
-	.string "Its energy will grow deep inside\n"
-	.string "the crater and…\l"
-	.string "Fufufu…$"
+	.string "A fallen star, fed by the heat of\n"
+	.string "a living volcano…\p"
+	.string "Its power will flow into HIS\n"
+	.string "scanner, and the scanner will see\l"
+	.string "across all of TITAN.\p"
+	.string "No stone will hide from HIM again…$"
 
 MtChimney_Text_MaxieIntro:
-	.string "MAXIE: Hm?\n"
-	.string "Who are you?\p"
+	.string "PROXY: Hm?\n"
+	.string "A child. On my mountain.\p"
 	.string "… … … … … …\n"
 	.string "… … … … … …\p"
-	.string "I'd heard ARCHIE bemoaning a child\n"
-	.string "who's been meddling in the BLACK HAND's\l"
-	.string "affairs.\p"
-	.string "It must be you he meant.\p"
-	.string "Humph! So you're thinking of\n"
-	.string "interfering with us, TEAM MAGMA?\p"
-	.string "Now you listen.\n"
-	.string "Long ago, living things used the\l"
-	.string "land to live and grow.\p"
-	.string "That is why land is all important!\n"
-	.string "It is the cradle of all!\p"
-	.string "That is why TEAM MAGMA is dedicated\n"
-	.string "to the expansion of the land mass.\p"
-	.string "It is for further advancement of\n"
-	.string "humankind and POKéMON!\p"
-	.string "And for that, we need the power of\n"
-	.string "what sleeps within this mountain…\p"
-	.string "Oh! There was no need for you to\n"
-	.string "learn that much.\p"
-	.string "But, no matter!\n"
-	.string "I'll teach you the consequences of\l"
-	.string "meddling in our grand design!$"
+	.string "Ah. You are the one who beat ONYX\n"
+	.string "and ran NUCLEA out of the museum.\p"
+	.string "They told me you were small.\n"
+	.string "They did not tell me you were\l"
+	.string "foolish.\p"
+	.string "I am PROXY. I have knelt before HIM\n"
+	.string "since before your world had a name.\p"
+	.string "HE asked for the stones, and I will\n"
+	.string "bring HIM every last one.\p"
+	.string "Stand aside, or I will throw you\n"
+	.string "off this mountain myself!$"
 
 MtChimney_Text_MaxieDefeat:
-	.string "What?!\p"
-	.string "I, MAXIE, was caught off guard?!$"
+	.string "Impossible…\p"
+	.string "A child of this little world…$"
 
 MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
-	.string "MAXIE: But, enough.\n"
-	.string "I will back off this time.\p"
-	.string "But don't think that this is the last\n"
-	.string "you've seen of TEAM MAGMA.\p"
-	.string "Fufufu…\p"
-	.string "Even without the METEORITE, if we\n"
-	.string "obtain that ORB… Fufufu…$"
+	.string "PROXY: … … …\p"
+	.string "It does not matter. Look.\n"
+	.string "The scanner has already seen it.\p"
+	.string "The next stone sleeps under the\n"
+	.string "sand, in the ruins to the north.\p"
+	.string "CORBYS will be there before you.\n"
+	.string "Pray you never meet him.\p"
+	.string "And pray HE never learns your name.$"
 
 MtChimney_Text_TabithaIntro:
-	.string "Hehehe!\p"
-	.string "So you've come all the way here!\p"
-	.string "But you're too late!\n"
-	.string "I've already delivered the METEORITE\l"
-	.string "from METEOR FALLS to the BOSS!$"
+	.string "You walked up here on your own?\p"
+	.string "PROXY is at the crater with the\n"
+	.string "fallen star. Nobody gets past me!$"
 
 MtChimney_Text_TabithaDefeat:
-	.string "Hehehe…\p"
-	.string "Even though I've lost, if our leader\n"
-	.string "awakens that thing…$"
+	.string "No… PROXY will be furious…$"
 
 MtChimney_Text_TabithaPostBattle:
-	.string "BOSS, hurry!\n"
-	.string "Give it the METEORITE's energy!\p"
-	.string "Hehehe…$"
+	.string "You don't understand what's coming.\p"
+	.string "When HE arrives, none of this will\n"
+	.string "matter. Not you, not your world.$"
 
 MtChimney_Text_Grunt2Intro:
-	.string "We of TEAM MAGMA are working hard for\n"
-	.string "everyone's sake.\p"
-	.string "Like, if that thing's power made more\n"
-	.string "land, there'd be more places to live.\p"
-	.string "Everyone'd be happy!$"
+	.string "This world is so warm. So soft.\p"
+	.string "Ours burned a long time ago.\n"
+	.string "You'll see how that feels soon!$"
 
 MtChimney_Text_Grunt2Defeat:
 	.string "Hunh?\n"
-	.string "What do you mean I lost?$"
+	.string "How did a soft-world kid do that?$"
 
 MtChimney_Text_Grunt2PostBattle:
-	.string "Our BOSS says, “It will make everyone\n"
-	.string "happy.”\p"
-	.string "But why does everyone keep getting\n"
-	.string "in our way?$"
+	.string "PROXY says HE will make this world\n"
+	.string "balanced. That's what HE always says.$"
 
 MtChimney_Text_Grunt1Intro:
-	.string "If there were more land, I'd be able\n"
-	.string "to get a big house of my own!\p"
-	.string "I'm going to build it on hardened lava!$"
+	.string "Halt, little human!\n"
+	.string "This mountain belongs to PROXY now!$"
 
 MtChimney_Text_Grunt1Defeat:
-	.string "My dream of a big house…$"
+	.string "Your POKéMON… They fight like ours.$"
 
 MtChimney_Text_Grunt1PostBattle:
-	.string "A kid like you, you ought to be\n"
-	.string "splashing about in the waves!$"
+	.string "Go home, little human.\n"
+	.string "Hide while you still can.$"
 
 MtChimney_Text_TeamAquaAlwaysMessingWithPlans:
-	.string "That annoying BLACK HAND…\n"
-	.string "They always mess with our plans!$"
+	.string "These locals keep getting in our\n"
+	.string "way! Don't they know who we serve?$"
 
 MtChimney_Text_MeteoritesPackAmazingPower:
-	.string "METEORITES pack amazing power!$"
+	.string "A fallen star! With this, HIS\n"
+	.string "scanner will find everything!$"
 
 MtChimney_Text_YouBetterNotMessWithUs:
 	.string "You'd better not mess with us!\p"
-	.string "We're trying to awaken that thing\n"
-	.string "for the benefit of everyone!$"
+	.string "You have no idea what we are.$"
 
 MtChimney_Text_AquasNameSimilar:
-	.string "We're TEAM MAGMA!\p"
-	.string "They're BLACK HAND!\p"
-	.string "It totally annoys me that they'd\n"
-	.string "use a name like ours!$"
+	.string "That guy in the black jacket is\n"
+	.string "fighting like a monster!\p"
+	.string "Is he even human?!$"
 
 MtChimney_Text_DouseThemInFire:
-	.string "Yeah!\n"
-	.string "Douse them in fire!$"
+	.string "Hold them back! Hold the line\n"
+	.string "for PROXY!$"
 
 MtChimney_Text_KeepMakingMoreLand:
-	.string "We're going to keep making more land!$"
+	.string "One more stone… then another…\n"
+	.string "then HE comes.$"
 
 MtChimney_Text_Bufoh:
 	.string "Bufoh!$"
 
 MtChimney_Text_ArchieGoStopTeamMagma:
-	.string "ARCHIE: Grr, {PLAYER}!\n"
-	.string "I should've guessed you'd show up!\p"
-	.string "See for yourself what the fanatics\n"
-	.string "of TEAM MAGMA are up to!\p"
-	.string "They're trying to inject the stolen\n"
-	.string "METEORITE's power into the volcano!\p"
-	.string "Doing something like that will cause\n"
-	.string "the volcano's eruption!$"
+	.string "EDDY: {PLAYER}! Told you these\n"
+	.string "freaks were trouble.\p"
+	.string "They hooked that METEORITE up to a\n"
+	.string "machine at the top of the crater.\p"
+	.string "We're holding off this bunch.\n"
+	.string "You get up there and stop it!$"
 
 MtChimney_Text_ArchieIHaveMyHandsFull:
-	.string "ARCHIE: Grrr…\p"
-	.string "I want to stop that MAXIE,\n"
-	.string "but I can't!\p"
-	.string "Not when I have my hands full battling\n"
-	.string "three opponents at once!$"
+	.string "EDDY: Kinda busy here, kid!\p"
+	.string "Three on one? We've had worse.\n"
+	.string "Uh, I mean I've had worse.\p"
+	.string "Go! The top of the crater!$"
 
 MtChimney_Text_ArchieThankYou:
-	.string "ARCHIE: {PLAYER}!\n"
-	.string "Thank you!\p"
-	.string "With your help, we thwarted TEAM\n"
-	.string "MAGMA's destructive plan!\p"
-	.string "But… You…\n"
-	.string "Whose side are you on?\p"
-	.string "Ah, it doesn't matter.\p"
-	.string "We will remain vigilant and keep up\n"
-	.string "our pursuit of TEAM MAGMA.\p"
-	.string "{PLAYER}, we shall meet again!$"
+	.string "EDDY: {PLAYER}! You did it!\p"
+	.string "They ran the second their boss\n"
+	.string "went down. Cowards.\p"
+	.string "So they're after some kind of\n"
+	.string "stones, huh? That's a story.\p"
+	.string "Come find me at the GYM in FRISCO\n"
+	.string "SPRINGS when you're ready.\p"
+	.string "We'll give you a fight you won't\n"
+	.string "forget. Uh, I will. I'll give you\l"
+	.string "a fight.$"
 
 MtChimney_Text_MagmaOutnumbersUs:
-	.string "Darn… TEAM MAGMA outnumbers us!\n"
-	.string "We can't keep up with them!$"
+	.string "There's so many of them!\n"
+	.string "Good thing EDDY's here!$"
 
 MtChimney_Text_LessHabitatForWaterPokemon:
-	.string "If they expand the land, there'll be\n"
-	.string "less habitats for WATER POKéMON!$"
+	.string "We came up from FRISCO SPRINGS to\n"
+	.string "help EDDY. These things are scary!$"
 
 MtChimney_Text_MagmasNameSimilar:
-	.string "We're BLACK HAND!\p"
-	.string "They're TEAM MAGMA!\p"
-	.string "It burns me up that they'd use such\n"
-	.string "a confusing name!$"
+	.string "Their POKéMON look like ours, but\n"
+	.string "the way they fight… It's not right.$"
 
 MtChimney_Text_Bushaa:
 	.string "Bushaa!$"
@@ -739,7 +714,8 @@ MtChimney_Text_RemoveTheMeteorite:
 
 MtChimney_Text_PlayerRemovedMeteorite:
 	.string "{PLAYER} removed the METEORITE from\n"
-	.string "the mysterious machine.$"
+	.string "the machine.\p"
+	.string "It's still faintly warm…$"
 
 MtChimney_Text_PlayerLeftMeteorite:
 	.string "{PLAYER} left the METEORITE where\n"

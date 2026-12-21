@@ -62,8 +62,8 @@ AquaHideout_1F_Text_OurBossIsSnatchingSomething:
 
 AquaHideout_1F_Text_WhereMightMagmaHideoutBe:
 	.string "What? What?\n"
-	.string "Are you a TEAM MAGMA grunt?\p"
-	.string "I hear that TEAM MAGMA is trying to\n"
+	.string "Are you a BLACK HAND grunt?\p"
+	.string "I hear that BLACK HAND is trying to\n"
 	.string "awaken an awesome POKéMON at their\l"
 	.string "HIDEOUT.\p"
 	.string "But where might their HIDEOUT be?$"
@@ -90,8 +90,8 @@ AquaHideout_1F_Text_BossIsOnRoute122:
 
 AquaHideout_1F_Text_TeamMagmaAtMtChimney:
 	.string "What? What?\n"
-	.string "Are you a TEAM MAGMA grunt?\p"
-	.string "I hear that TEAM MAGMA is after\n"
+	.string "Are you a BLACK HAND grunt?\p"
+	.string "I hear that BLACK HAND is after\n"
 	.string "an awesome POKéMON at MT. CHIMNEY.\p"
 	.string "But what is that POKéMON like?$"
 

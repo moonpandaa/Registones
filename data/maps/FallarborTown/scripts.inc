@@ -4,8 +4,42 @@ FallarborTown_MapScripts::
 
 FallarborTown_OnTransition:
 	setflag FLAG_VISITED_FALLARBOR_TOWN
+	@ Registones: ZANDAHR is abandoned until the post-game snap brings everyone back.
+	@ VAR_UNUSED_0x40A8: 0 = abandoned (doors locked in TryDoorWarp), 1 = everyone is back.
+	@ FLAG_UNUSED_0x02A hides the townsfolk while it's abandoned.
+	call_if_eq VAR_UNUSED_0x40A8, 0, FallarborTown_EventScript_SetAbandoned
 	setvar VAR_CONTEST_HALL_STATE, 0
 	clearflag FLAG_CONTEST_SKETCH_CREATED
+	end
+
+FallarborTown_EventScript_SetAbandoned::
+	setflag FLAG_UNUSED_0x02A
+	setflag FLAG_HIDE_FALLARBOR_AZURILL
+	return
+
+@ Called from TryDoorWarp in src/field_control_avatar.c when a door is locked.
+FallarborTown_EventScript_DoorLocked::
+	lockall
+	msgbox FallarborTown_Text_DoorLocked, MSGBOX_DEFAULT
+	releaseall
+	end
+
+FallarborTown_EventScript_Survivor::
+	lock
+	faceplayer
+	goto_if_set FLAG_UNUSED_0x02C, FallarborTown_EventScript_SurvivorHeal
+	msgbox FallarborTown_Text_SurvivorStory, MSGBOX_DEFAULT
+	setflag FLAG_UNUSED_0x02C
+FallarborTown_EventScript_SurvivorHeal::
+	msgbox FallarborTown_Text_SurvivorOfferHeal, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	msgbox FallarborTown_Text_SurvivorHealed, MSGBOX_DEFAULT
+	release
 	end
 
 FallarborTown_EventScript_ExpertM::
@@ -93,3 +127,32 @@ FallarborTown_Text_MoveTutorSign:
 	.string "MOVE TUTOR'S HOUSE\n"
 	.string "“New moves taught to POKéMON.”$"
 
+FallarborTown_Text_DoorLocked:
+	.string "The door is locked.\p"
+	.string "There's dust on the handle. Nobody\n"
+	.string "has opened it in a long time.$"
+
+FallarborTown_Text_SurvivorStory:
+	.string "Oh! A person!\n"
+	.string "You're the first one in weeks.\p"
+	.string "Everyone's gone. My neighbors, the\n"
+	.string "shopkeeper, the nurse… all of them.\p"
+	.string "It came down out of the sky. Huge.\n"
+	.string "Purple. Calm, like it had already\l"
+	.string "won.\p"
+	.string "The others called it the TITAN.\p"
+	.string "It raised its hand, there was a\n"
+	.string "flash… and then it was just me.\p"
+	.string "Then those creatures came back and\n"
+	.string "dragged PROF. COZMO away, too.$"
+
+FallarborTown_Text_SurvivorOfferHeal:
+	.string "The POKéMON CENTER's closed. There's\n"
+	.string "nobody left to run it.\p"
+	.string "But I can still look after your\n"
+	.string "POKéMON. Here, let me.$"
+
+FallarborTown_Text_SurvivorHealed:
+	.string "There. Good as new.\p"
+	.string "Come back any time. It's nice to\n"
+	.string "have someone to talk to.$"

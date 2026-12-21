@@ -38,7 +38,7 @@ MagmaHideout_3F_1R_Text_Grunt16Defeat:
 
 MagmaHideout_3F_1R_Text_Grunt16PostBattle:
 	.string "Listen to me.\n"
-	.string "TEAM MAGMA is right!\p"
+	.string "BLACK HAND is right!\p"
 	.string "Don't listen to the BLACK HAND.\n"
 	.string "Don't believe their lies!$"
 
