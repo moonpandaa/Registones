@@ -16243,6 +16243,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_BlackSludge,
         .iconPalette = gItemIconPalette_BlackSludge,
     },
+
+    [ITEM_TIME_STONE] =
+    {
+        .name = ITEM_NAME("Time Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A green stone that\n"
+            "ticks softly, like\n"
+            "a heartbeat."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_LeafStone,
+        .iconPalette = gItemIconPalette_LeafStone,
+    },
 };
 
 #undef ITEM_NAME

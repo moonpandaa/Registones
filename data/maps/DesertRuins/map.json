@@ -16,7 +16,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_REGIROCK",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(REGIDRAGO)",
       "x": 8,
       "y": 7,
       "elevation": 3,
@@ -25,8 +25,23 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "DesertRuins_EventScript_Regirock",
-      "flag": "FLAG_HIDE_REGIROCK"
+      "script": "DesertRuins_EventScript_Regitime",
+      "flag": "FLAG_UNUSED_0x02E",
+      "local_id": "LOCALID_DESERT_RUINS_REGITIME"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_M",
+      "x": 8,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DesertRuins_EventScript_CorbysTalk",
+      "flag": "FLAG_UNUSED_0x02D",
+      "local_id": "LOCALID_DESERT_RUINS_CORBYS"
     }
   ],
   "warp_events": [
@@ -52,7 +67,89 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x40B8",
+      "var_value": "0",
+      "script": "DesertRuins_EventScript_CorbysScene"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

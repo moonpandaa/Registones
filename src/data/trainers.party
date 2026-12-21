@@ -10822,17 +10822,48 @@ Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TERRY ===
-Name: TERRY
-Class: Psychic
-Pic: Psychic F
-Gender: Female
-Music: Intense
+Name: CORBYS
+Class: Magma Leader
+Pic: Magma Admin
+Gender: Male
+Music: Magma
+Items: Super Potion / Super Potion
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Girafarig
-Level: 37
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Murkrow
+Level: 27
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Night Shade
+- Wing Attack
+- Haze
+- Taunt
+
+Bombirdier
+Level: 28
+Ability: Big Pecks
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Knock Off
+- Wing Attack
+- Rock Throw
+- Torment
+
+Corvisquire
+Level: 28
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Drill Peck
+- Taunt
+- Scary Face
+- Swagger
+
+Honchkrow @ Sitrus Berry
+Level: 30
+Ability: Super Luck
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Night Slash
+- Wing Attack
+- Sucker Punch
+- Swagger
 
 === TRAINER_NATE ===
 Name: NATE

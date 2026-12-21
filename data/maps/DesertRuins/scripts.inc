@@ -14,8 +14,8 @@ DesertRuins_EventScript_TryRemoveRegirock::
 	removeobject VAR_LAST_TALKED
 	return
 
+@ Registones: CORBYS already blasted the inner wall open, so it never hides.
 DesertRuins_OnLoad:
-	call_if_unset FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, DesertRuins_EventScript_HideRegiEntrance
 	end
 
 DesertRuins_EventScript_HideRegiEntrance::
@@ -27,9 +27,84 @@ DesertRuins_EventScript_HideRegiEntrance::
 	setmetatile 9, 20, METATILE_Cave_SealedChamberBraille_Mid, TRUE
 	return
 
+@ Registones: VAR_UNUSED_0x40B8 = desert ruins state
+@ 0 = CORBYS is here, 1 = CORBYS beaten (Regitime waiting), 2 = Time Stone won
+@ FLAG_UNUSED_0x02D hides CORBYS, FLAG_UNUSED_0x02E hides Regitime
 DesertRuins_OnTransition:
 	setflag FLAG_LANDMARK_DESERT_RUINS
-	call_if_unset FLAG_DEFEATED_REGIROCK, DesertRuins_EventScript_ShowRegirock
+	call_if_ge VAR_UNUSED_0x40B8, 1, DesertRuins_EventScript_HideCorbys
+	call_if_ge VAR_UNUSED_0x40B8, 2, DesertRuins_EventScript_HideRegitime
+	end
+
+DesertRuins_EventScript_HideCorbys::
+	setflag FLAG_UNUSED_0x02D
+	return
+
+DesertRuins_EventScript_HideRegitime::
+	setflag FLAG_UNUSED_0x02E
+	return
+
+DesertRuins_EventScript_CorbysScene::
+	lockall
+	msgbox DesertRuins_Text_CorbysMuttering, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_REGIDRAGO, CRY_MODE_ENCOUNTER
+	special DoSealedChamberShakingEffect_Long
+	waitmoncry
+	applymovement LOCALID_DESERT_RUINS_CORBYS, Common_Movement_FaceDown
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_DESERT_RUINS_CORBYS, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox DesertRuins_Text_CorbysIntro, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_TERRY, DesertRuins_Text_CorbysDefeat
+	msgbox DesertRuins_Text_CorbysFlees, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_DESERT_RUINS_CORBYS
+	setflag FLAG_UNUSED_0x02D
+	setvar VAR_UNUSED_0x40B8, 1
+	fadescreen FADE_FROM_BLACK
+	msgbox DesertRuins_Text_SomethingTicking, MSGBOX_DEFAULT
+	releaseall
+	end
+
+DesertRuins_EventScript_CorbysTalk::
+	end
+
+DesertRuins_EventScript_Regitime::
+	lock
+	faceplayer
+	msgbox DesertRuins_Text_RegiChallenge, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_REGIDRAGO, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setflag WE_FLAG_NO_CATCHING
+	setflag WE_FLAG_NO_RUNNING
+	setwildbattle SPECIES_REGIDRAGO, 30
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special StartRegiBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	clearflag WE_FLAG_NO_CATCHING
+	clearflag WE_FLAG_NO_RUNNING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, DesertRuins_EventScript_DefeatedRegitime
+	msgbox DesertRuins_Text_RegiStillAwake, MSGBOX_DEFAULT
+	release
+	end
+
+DesertRuins_EventScript_DefeatedRegitime::
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_DESERT_RUINS_REGITIME
+	setflag FLAG_UNUSED_0x02E
+	setvar VAR_UNUSED_0x40B8, 2
+	fadescreen FADE_FROM_WHITE
+	msgbox DesertRuins_Text_RegiCrumbled, MSGBOX_DEFAULT
+	giveitem ITEM_TIME_STONE
+	msgbox DesertRuins_Text_TimeStoneTicks, MSGBOX_DEFAULT
+	release
 	end
 
 DesertRuins_EventScript_ShowRegirock::
@@ -83,3 +158,52 @@ DesertRuins_EventScript_RanFromRegirock::
 	goto Common_EventScript_LegendaryFlewAway
 	end
 
+DesertRuins_Text_CorbysMuttering:
+	.string "…Yes. It is here. I can hear it\n"
+	.string "ticking behind the stone.\p"
+	.string "PROXY found it. But it will be MY\n"
+	.string "name HE remembers.$"
+
+DesertRuins_Text_CorbysIntro:
+	.string "CORBYS: …A child.\p"
+	.string "The one who humbled PROXY on her\n"
+	.string "precious mountain. Ha!\p"
+	.string "I am CORBYS. I have cut down kings\n"
+	.string "on a hundred worlds.\p"
+	.string "You are not a king. You are a pest.\n"
+	.string "And I know what to do with pests!$"
+
+DesertRuins_Text_CorbysDefeat:
+	.string "This… cannot happen. Not to me.$"
+
+DesertRuins_Text_CorbysFlees:
+	.string "CORBYS: Enjoy your little victory.\p"
+	.string "The thing in there has slept for\n"
+	.string "longer than your world has turned.\p"
+	.string "Let it tear you apart. I will\n"
+	.string "collect the stone from your bones.$"
+
+DesertRuins_Text_SomethingTicking:
+	.string "Something deep in the ruins is\n"
+	.string "ticking…\p"
+	.string "Tick… tock… tick… tock…$"
+
+DesertRuins_Text_RegiChallenge:
+	.string "A huge figure stands in the dark.\n"
+	.string "A green light pulses in its chest\l"
+	.string "like the hand of a clock.\p"
+	.string "It turns to face you!$"
+
+DesertRuins_Text_RegiStillAwake:
+	.string "The giant's light keeps ticking.\n"
+	.string "It's still waiting…$"
+
+DesertRuins_Text_RegiCrumbled:
+	.string "The giant crumbled into sand…\p"
+	.string "Something green and glowing was\n"
+	.string "left behind.$"
+
+DesertRuins_Text_TimeStoneTicks:
+	.string "The TIME STONE ticks softly, in\n"
+	.string "time with your heartbeat.\p"
+	.string "Two stones down.$"

@@ -1061,6 +1061,7 @@ enum __attribute__((packed)) Item
     ITEM_ARC_CORE = 879,
     ITEM_THUNDER_HAMMER = 880,
     ITEM_SYMBIOTE_GOO = 881,
+    ITEM_TIME_STONE = 882,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
