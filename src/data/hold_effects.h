@@ -340,6 +340,10 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
     },
 
+    [HOLD_EFFECT_CUBE_SHARD] =
+    {
+    },
+
     [HOLD_EFFECT_DESTINY_KNOT] =
     {
     },

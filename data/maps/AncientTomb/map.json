@@ -16,7 +16,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_REGISTEEL",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(REGIELEKI)",
       "x": 8,
       "y": 7,
       "elevation": 3,
@@ -25,8 +25,23 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "AncientTomb_EventScript_Registeel",
-      "flag": "FLAG_HIDE_REGISTEEL"
+      "script": "AncientTomb_EventScript_Regispace",
+      "flag": "FLAG_UNUSED_0x030",
+      "local_id": "LOCALID_ANCIENT_TOMB_REGISPACE"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 8,
+      "y": 21,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "AncientTomb_EventScript_NucleaTalk",
+      "flag": "FLAG_UNUSED_0x02F",
+      "local_id": "LOCALID_ANCIENT_TOMB_NUCLEA"
     }
   ],
   "warp_events": [
@@ -52,7 +67,107 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 25,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x4091",
+      "var_value": "0",
+      "script": "AncientTomb_EventScript_NucleaScene"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

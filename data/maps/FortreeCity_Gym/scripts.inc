@@ -17,12 +17,30 @@ FortreeCity_Gym_EventScript_InitRotatingGates::
 	special RotatingGate_InitPuzzleAndGraphics
 	end
 
+@ Registones: SCHMIDT (Red Skull). He won't battle until you bring the
+@ SPACE STONE back from the ANCIENT TOMB. After you win he tries to take
+@ it with his CUBE, shows his real face and teleports away for good.
+@ FLAG_UNUSED_0x02B hides him once he's gone.
 FortreeCity_Gym_EventScript_Winona::
-	trainerbattle_single TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRematch
-	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
-	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
+	lock
+	faceplayer
+	checkitem ITEM_SPACE_STONE
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_Gym_EventScript_SchmidtNotYet
+	msgbox FortreeCity_Gym_Text_WinonaIntro, MSGBOX_DEFAULT
+	@ Registones gym rule: you can only use as many Pokémon as the leader has.
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_le VAR_RESULT, 5, FortreeCity_Gym_EventScript_SchmidtBattleFull
+	msgbox FortreeCity_Gym_Text_GymRule, MSGBOX_DEFAULT
+	closemessage
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 5, TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaDefeat
+	goto FortreeCity_Gym_EventScript_WinonaDefeated
+
+FortreeCity_Gym_EventScript_SchmidtBattleFull::
+	trainerbattle_no_intro TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaDefeat
+	goto FortreeCity_Gym_EventScript_WinonaDefeated
+
+FortreeCity_Gym_EventScript_SchmidtNotYet::
+	msgbox FortreeCity_Gym_Text_SchmidtNotYet, MSGBOX_DEFAULT
 	release
 	end
 
@@ -35,22 +53,54 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	setflag FLAG_BADGE06_GET
 	setvar VAR_0x8008, 6
 	call Common_EventScript_SetGymTrainers
+	giveitem ITEM_CUBE_SHARD
+	msgbox FortreeCity_Gym_Text_ExplainCubeShard, MSGBOX_DEFAULT
 	call FortreeCity_Gym_EventScript_GiveAerialAce
 	closemessage
 	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox FortreeCity_Gym_Text_RegisteredWinona, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_WINONA_MATCH_CALL
+	call FortreeCity_Gym_EventScript_SchmidtReveal
 	setvar VAR_SCOTT_FORTREE_CALL_STEP_COUNTER, 0
 	setflag FLAG_SCOTT_CALL_FORTREE_GYM
 	release
 	end
 
+FortreeCity_Gym_EventScript_SchmidtReveal::
+	msgbox FortreeCity_Gym_Text_SchmidtMayISee, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, STONE_GLOW_SPACE
+	setvar VAR_0x8005, LOCALID_ALPENWALD_SCHMIDT
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
+	msgbox FortreeCity_Gym_Text_CubePulls, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_NIGHTMARE
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 16
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	waitse
+	playse SE_M_PSYBEAM
+	fadescreen FADE_TO_WHITE
+	fadescreen FADE_FROM_WHITE
+	waitse
+	msgbox FortreeCity_Gym_Text_SkullUnderneath, MSGBOX_DEFAULT
+	msgbox FortreeCity_Gym_Text_SchmidtRevealed, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_ALPENWALD_SCHMIDT
+	setflag FLAG_UNUSED_0x02B
+	delay 30
+	fadescreen FADE_FROM_WHITE
+	waitse
+	msgbox FortreeCity_Gym_Text_SchmidtGone, MSGBOX_DEFAULT
+	return
+
 FortreeCity_Gym_EventScript_GiveAerialAce2::
-	giveitem ITEM_TM_AERIAL_ACE
+	giveitem ITEM_TM_OVERHEAT
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
@@ -58,7 +108,7 @@ FortreeCity_Gym_EventScript_GiveAerialAce2::
 	end
 
 FortreeCity_Gym_EventScript_GiveAerialAce::
-	giveitem ITEM_TM_AERIAL_ACE
+	giveitem ITEM_TM_OVERHEAT
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
 	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
@@ -134,154 +184,207 @@ FortreeCity_Gym_EventScript_GymStatue::
 	releaseall
 	end
 
+FortreeCity_Gym_Text_SchmidtNotYet:
+	.string "SCHMIDT: Ah. A challenger. Welcome.\p"
+	.string "Forgive me. Before we battle, I must\n"
+	.string "ask a small favor.\p"
+	.string "This CUBE was the first relic I ever\n"
+	.string "found. Lately it has been… restless.\p"
+	.string "It hums toward the east. Toward the\n"
+	.string "ANCIENT TOMB on ROUTE 120.\p"
+	.string "Something sleeps in there. Something\n"
+	.string "this CUBE has been missing.\p"
+	.string "Go and see what it is. Then come\n"
+	.string "back, and we will have our battle.$"
+
+FortreeCity_Gym_Text_GymRule:
+	.string "SCHMIDT: One rule in my GYM.\n"
+	.string "Order above all.\p"
+	.string "I have FIVE POKéMON.\n"
+	.string "You will choose FIVE of yours.$"
+
+FortreeCity_Gym_Text_ExplainCubeShard:
+	.string "SCHMIDT: A CUBE SHARD. It broke off\n"
+	.string "this CUBE long, long ago.\p"
+	.string "Let a POKéMON hold it, and its FIRE\n"
+	.string "and GHOST moves burn 20% hotter.$"
+
+FortreeCity_Gym_Text_SchmidtMayISee:
+	.string "SCHMIDT: Now. May I see it?\p"
+	.string "The stone. Just for a moment.$"
+
+FortreeCity_Gym_Text_CubePulls:
+	.string "The CUBE in SCHMIDT's hand is\n"
+	.string "glowing!\p"
+	.string "Something in your bag is pulling\n"
+	.string "toward it!$"
+
+FortreeCity_Gym_Text_SkullUnderneath:
+	.string "When the light fades…\p"
+	.string "Where SCHMIDT's face was, there is\n"
+	.string "only a grinning red skull.$"
+
+FortreeCity_Gym_Text_SchmidtRevealed:
+	.string "SCHMIDT: Hhh… Stubborn little thing.\n"
+	.string "It wouldn't come.\p"
+	.string "No matter. A taste will do.\p"
+	.string "… … …\p"
+	.string "Ah. You're staring.\p"
+	.string "I suppose the face came off, didn't\n"
+	.string "it? It was only ever a mask.\p"
+	.string "The BLACK HAND think they are\n"
+	.string "hunting the stones. Fools.\p"
+	.string "The stones were always meant\n"
+	.string "for me.\p"
+	.string "Let them fight over the scraps.\n"
+	.string "I will be waiting at the end.\p"
+	.string "Now… let's see where this\n"
+	.string "takes me.$"
+
+FortreeCity_Gym_Text_SchmidtGone:
+	.string "The CUBE flashed, and SCHMIDT\n"
+	.string "was gone.\p"
+	.string "The SPACE STONE is still in your bag.\n"
+	.string "It's hot to the touch.$"
+
 FortreeCity_Gym_Text_GymGuideAdvice:
-	.string "Yo, how's it going, CHAMPION-\n"
-	.string "bound {PLAYER}?\p"
-	.string "ALPENWALD GYM LEADER WINONA is\n"
-	.string "a master of FLYING-type POKéMON.\p"
-	.string "She's waiting at the back of this GYM,\n"
-	.string "behind the rotating doors.\p"
-	.string "She's waiting for new challengers\n"
-	.string "who are trying to take wing!\p"
-	.string "Okay, go for it!$"
+	.string "Yo, {PLAYER}! Welcome to the\n"
+	.string "ALPENWALD GYM.\p"
+	.string "LEADER SCHMIDT uses FIRE-type\n"
+	.string "POKéMON. Some of them are part GHOST,\l"
+	.string "so they burn even after they're gone.\p"
+	.string "He collects old relics, too. The\n"
+	.string "trainers here are his students.\p"
+	.string "He's waiting behind the rotating\n"
+	.string "doors. Go get 'em!$"
 
 FortreeCity_Gym_Text_GymGuidePostVictory:
-	.string "You did it!\n"
-	.string "You've achieved liftoff!$"
+	.string "Our LEADER was… a skull?\p"
+	.string "I've worked at this GYM for TWO\n"
+	.string "YEARS. He bought me lunch!$"
 
 FortreeCity_Gym_Text_JaredIntro:
-	.string "Behold the elegant battle style of\n"
-	.string "BIRD POKéMON!$"
+	.string "SCHMIDT says fire burns away\n"
+	.string "what's weak. Let's see what's left!$"
 
 FortreeCity_Gym_Text_JaredDefeat:
-	.string "You…\n"
-	.string "You're strong…$"
+	.string "Burned out…$"
 
 FortreeCity_Gym_Text_JaredPostBattle:
-	.string "A TRAINER has to be smart to keep\n"
-	.string "up with unexpected turns of events.\p"
-	.string "Do you have the smarts to get to\n"
-	.string "our LEADER?$"
+	.string "SCHMIDT takes in anyone with a\n"
+	.string "spark. He says the world needs a\l"
+	.string "new order.\p"
+	.string "Sounds nice, right?$"
 
 FortreeCity_Gym_Text_EdwardoIntro:
-	.string "The lovers of BIRD POKéMON aspire\n"
-	.string "to join this GYM.\p"
-	.string "As a member of the ALPENWALD GYM,\n"
-	.string "I'm not allowed to lose!$"
+	.string "Every relic in this GYM was found\n"
+	.string "by SCHMIDT himself.\p"
+	.string "Touch nothing! Battle me!$"
 
 FortreeCity_Gym_Text_EdwardoDefeat:
-	.string "It was too much of a load for me\n"
-	.string "to bear…$"
+	.string "Ow… My pride is singed.$"
 
 FortreeCity_Gym_Text_EdwardoPostBattle:
-	.string "The world is huge, and there are\n"
-	.string "countless tough TRAINERS.\p"
-	.string "I'm going to keep training and make\n"
-	.string "myself even stronger.$"
+	.string "Some of the relics hum at night.\n"
+	.string "SCHMIDT says it's just the pipes.$"
 
 FortreeCity_Gym_Text_FlintIntro:
-	.string "There's no need for WINONA, our GYM\n"
-	.string "LEADER, to deal with you!\p"
-	.string "I'm plenty good enough for you!$"
+	.string "Cut off one head, and two more\n"
+	.string "shall take its place!\p"
+	.string "…It's just a saying around here.$"
 
 FortreeCity_Gym_Text_FlintDefeat:
-	.string "WINONA, I…\n"
-	.string "I lost!$"
+	.string "Ack! Both heads lost!$"
 
 FortreeCity_Gym_Text_FlintPostBattle:
-	.string "WINONA is cute and she's strong.\n"
-	.string "She's the ultimate LEADER!\p"
-	.string "Blush…$"
+	.string "SCHMIDT taught us that saying.\n"
+	.string "I don't know where it's from.\p"
+	.string "Kind of creepy, now that I think\n"
+	.string "about it.$"
 
 FortreeCity_Gym_Text_AshleyIntro:
-	.string "WINONA taught me personally!\n"
-	.string "You can't beat me easily!$"
+	.string "Ufufu… My GHOSTS can tell you're\n"
+	.string "carrying something warm.\p"
+	.string "Something that hums…$"
 
 FortreeCity_Gym_Text_AshleyDefeat:
-	.string "I was beaten…$"
+	.string "Ufufu… They're scared of you now.$"
 
 FortreeCity_Gym_Text_AshleyPostBattle:
-	.string "Thanks to WINONA, the people of\n"
-	.string "ALPENWALD can live without fear.$"
+	.string "The LEADER's blue CUBE hums the\n"
+	.string "same way.\p"
+	.string "Ufufu… They want to be together.$"
 
 FortreeCity_Gym_Text_HumbertoIntro:
-	.string "When WINONA takes to battle, her face\n"
-	.string "shines with beautiful determination…\p"
-	.string "I'm not letting you witness that\n"
-	.string "lovely sight!$"
+	.string "I dig up ruins for SCHMIDT!\p"
+	.string "He pays well, and he never asks\n"
+	.string "where I found anything!$"
 
 FortreeCity_Gym_Text_HumbertoDefeat:
-	.string "Urk!\n"
-	.string "I couldn't stop you.$"
+	.string "Buried!$"
 
 FortreeCity_Gym_Text_HumbertoPostBattle:
-	.string "You'd better watch it!\n"
-	.string "Don't get distracted staring at WINONA\l"
-	.string "or you'll go crashing down in a heap!$"
+	.string "Last month he sent me to the\n"
+	.string "ANCIENT TOMB. I didn't go in.\p"
+	.string "The air in there felt… folded.$"
 
 FortreeCity_Gym_Text_DariusIntro:
-	.string "You'd better know that there are all\n"
-	.string "sorts of FLYING-type POKéMON.\p"
-	.string "You do know that, right?$"
+	.string "A gentleman never raises his voice.\n"
+	.string "SCHMIDT taught me that. Shall we?$"
 
 FortreeCity_Gym_Text_DariusDefeat:
-	.string "You seem to know your stuff!$"
+	.string "How rude of you. Well played.$"
 
 FortreeCity_Gym_Text_DariusPostBattle:
-	.string "Sure, you beat me all right.\n"
-	.string "But you'd better watch it! Our LEADER\l"
-	.string "WINONA's POKéMON are all business.$"
+	.string "SCHMIDT is a perfect gentleman.\p"
+	.string "Mind you, I've never once seen him\n"
+	.string "smile with his eyes.$"
 
 FortreeCity_Gym_Text_WinonaIntro:
-	.string "I am WINONA. I am the LEADER of\n"
-	.string "the ALPENWALD POKéMON GYM.\p"
-	.string "I have become one with BIRD POKéMON\n"
-	.string "and have soared the skies…\p"
-	.string "However grueling the battle, we have\n"
-	.string "triumphed with grace…\p"
-	.string "Witness the elegant choreography\n"
-	.string "of BIRD POKéMON and I!$"
+	.string "SCHMIDT: You went to the tomb.\p"
+	.string "Yes… I can feel it from here.\n"
+	.string "The CUBE is singing.\p"
+	.string "I am SCHMIDT, LEADER of the\n"
+	.string "ALPENWALD GYM.\p"
+	.string "Fire burns away what is weak.\n"
+	.string "What is left behind is pure.\p"
+	.string "Let us see what is left of you!$"
 
 FortreeCity_Gym_Text_WinonaDefeat:
-	.string "Never before have I seen a TRAINER\n"
-	.string "command POKéMON with more grace\l"
-	.string "than I…\p"
-	.string "In recognition of your prowess,\n"
-	.string "I present to you this GYM BADGE.$"
+	.string "… … …\p"
+	.string "Remarkable. Truly.\p"
+	.string "Take your BADGE. You have earned it.$"
 
 FortreeCity_Gym_Text_ReceivedFeatherBadge:
 	.string "{PLAYER} received the FEATHER BADGE\n"
-	.string "from WINONA.$"
+	.string "from SCHMIDT.$"
 
 FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
-	.string "With the FEATHER BADGE, all POKéMON up\n"
-	.string "to LV 70, even those received through\l"
-	.string "trades, will obey your every command.\p"
-	.string "You will also be able to use\n"
-	.string "the HM move FLY outside of battle.\p"
-	.string "And this…\n"
-	.string "This is a gift from me.$"
+	.string "SCHMIDT: With that BADGE, the level\n"
+	.string "cap goes up again, and POKéMON can\l"
+	.string "use FLY outside of battle.\p"
+	.string "And these, for your collection.$"
 
 FortreeCity_Gym_Text_ExplainAerialAce:
-	.string "TM40 contains AERIAL ACE.\p"
-	.string "Its speed…\n"
-	.string "No POKéMON should be able to avoid it.\p"
-	.string "… … … … … …$"
+	.string "SCHMIDT: TM50 is OVERHEAT.\p"
+	.string "All of your power, at once.\n"
+	.string "Then nothing left.\p"
+	.string "A lesson in what happens when you\n"
+	.string "give everything.$"
 
 FortreeCity_Gym_Text_RegisteredWinona:
 	.string "Registered GYM LEADER WINONA\n"
 	.string "in the POKéNAV.$"
 
 FortreeCity_Gym_Text_WinonaPostBattle:
-	.string "Though I fell to you, I will remain\n"
-	.string "devoted to BIRD POKéMON.$"
+	.string "SCHMIDT is gone.$"
 
 FortreeCity_Gym_Text_GymStatue:
 	.string "ALPENWALD POKéMON GYM$"
 
 FortreeCity_Gym_Text_GymStatueCertified:
 	.string "ALPENWALD POKéMON GYM\p"
-	.string "WINONA'S CERTIFIED TRAINERS:\n"
+	.string "SCHMIDT'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 FortreeCity_Gym_Text_WinonaPreRematch:

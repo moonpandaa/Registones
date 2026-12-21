@@ -6840,6 +6840,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         if (moveType == TYPE_POISON)
             modifier = uq4_12_multiply(modifier, holdEffectModifier);
         break;
+    case HOLD_EFFECT_CUBE_SHARD: // Registones: Schmidt's Trophy
+        if (moveType == TYPE_FIRE || moveType == TYPE_GHOST)
+            modifier = uq4_12_multiply(modifier, holdEffectModifier);
+        break;
     case HOLD_EFFECT_TYPE_POWER:
     case HOLD_EFFECT_PLATE:
         if (moveType == GetItemSecondaryId(gBattleMons[battlerAtk].item))

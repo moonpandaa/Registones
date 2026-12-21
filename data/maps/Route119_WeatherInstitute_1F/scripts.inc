@@ -124,8 +124,8 @@ Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo:
 	.string "Hello!\n"
 	.string "We've been saved by your actions!\p"
-	.string "What I don't understand is what on\n"
-	.string "earth the AQUAS were up to.$"
+	.string "Why would the BLACK HAND want our sky\n"
+	.string "readings? It's just old ruins out there.$"
 
 Route119_WeatherInstitute_1F_Text_TakeRestInBed:
 	.string "There's a bed…\n"

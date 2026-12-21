@@ -204,17 +204,15 @@ Route119_WeatherInstitute_2F_EventScript_WeatherScientist::
 	end
 
 Route119_WeatherInstitute_2F_Text_Grunt2Intro:
-	.string "The INSTITUTE created a type of\n"
-	.string "POKéMON that has something to do with\l"
-	.string "the weather. We're here to take them!$"
+	.string "This place has eyes on the whole\n"
+	.string "sky. Our general wants what it saw!$"
 
 Route119_WeatherInstitute_2F_Text_Grunt2Defeat:
 	.string "Our plan's being spoiled by a kid?$"
 
 Route119_WeatherInstitute_2F_Text_Grunt2PostBattle:
-	.string "If the POKéMON they made here can\n"
-	.string "control the weather freely, then we of\l"
-	.string "BLACK HAND definitely need it!$"
+	.string "Sensors, satellites… I don't get it\n"
+	.string "either. Orders are orders.$"
 
 Route119_WeatherInstitute_2F_Text_Grunt3Intro:
 	.string "We're BLACK HAND!\n"
@@ -258,30 +256,34 @@ Route119_WeatherInstitute_2F_Text_ShellyDefeat:
 	.string "You're disgustingly strong!$"
 
 Route119_WeatherInstitute_2F_Text_ShellyPostBattle:
-	.string "It's bad enough to have BLACK HAND\n"
-	.string "blunder about, but now there's you!\p"
-	.string "What makes you want to sniff around\n"
-	.string "in our business, anyway?$"
+	.string "Ahahaha… Fine, fine. You win this\n"
+	.string "round, kiddy.\p"
+	.string "But you're already too late.$"
 
 Route119_WeatherInstitute_2F_Text_TeamMagmaJustPassedBy:
-	.string "We have a situation here!\p"
-	.string "A BLACK HAND mob just passed\n"
-	.string "the WEATHER INSTITUTE.\p"
-	.string "They appear to be headed for\n"
-	.string "MT. VOR!$"
+	.string "CAPTAIN! The download's done!\p"
+	.string "NUCLEA has the readings. She's\n"
+	.string "already on her way to the\l"
+	.string "ANCIENT TOMB!$"
 
 Route119_WeatherInstitute_2F_Text_WeHaveToHurryToMtPyre:
-	.string "What?!\p"
-	.string "We can't waste any more time here!\n"
-	.string "We have to hurry to MT. VOR, too!\p"
-	.string "Ahahahaha!\n"
-	.string "BLACK HAND, just you wait!$"
+	.string "Ahahahaha! Hear that, kiddy?\p"
+	.string "You won the battle. We won\n"
+	.string "the war.\p"
+	.string "BLACK HAND, move out!$"
 
 Route119_WeatherInstitute_2F_Text_ThanksPleaseTakePokemon:
-	.string "Thanks!\n"
-	.string "Thanks to you, we're safe!\p"
-	.string "It might be an odd way of thanking you,\n"
-	.string "but take this POKéMON.$"
+	.string "Thanks! Thanks to you, we're safe!\p"
+	.string "But… they took our sky readings.\p"
+	.string "Last week our sensors caught\n"
+	.string "something impossible near the\l"
+	.string "ANCIENT TOMB on ROUTE 120.\p"
+	.string "Space there… folds. Like a\n"
+	.string "crumpled map.\p"
+	.string "Whatever they're after, it's in\n"
+	.string "that tomb.\p"
+	.string "Oh! It might be an odd way of\n"
+	.string "thanking you, but take this POKéMON.$"
 
 @ Unused
 Route119_WeatherInstitute_2F_Text_NoRoomForPokemon:

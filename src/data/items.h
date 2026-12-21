@@ -16276,6 +16276,40 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_GripClaw,
         .iconPalette = gItemIconPalette_GripClaw,
     },
+
+    [ITEM_CUBE_SHARD] =
+    {
+        .name = ITEM_NAME("Cube Shard"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_CUBE_SHARD,
+        .holdEffectParam = 20,
+        .description = COMPOUND_STRING(
+            "A Trophy. Fire and\n"
+            "Ghost moves get\n"
+            "20% stronger."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Shard,
+        .iconPalette = gItemIconPalette_BlueShard,
+    },
+
+    [ITEM_SPACE_STONE] =
+    {
+        .name = ITEM_NAME("Space Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A blue stone. The\n"
+            "air around it bends\n"
+            "like a folded map."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_WaterStone,
+        .iconPalette = gItemIconPalette_WaterStone,
+    },
 };
 
 #undef ITEM_NAME

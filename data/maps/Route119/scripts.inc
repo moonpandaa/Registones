@@ -68,7 +68,7 @@ Route119_EventScript_PlayBrendanMusic::
 	return
 
 Route119_EventScript_BattleMay::
-	msgbox Route119_Text_MayIntro, MSGBOX_DEFAULT
+	call Route119_EventScript_JamesSplitTalk
 	switch VAR_STARTER_MON
 	case 0, Route119_EventScript_BattleMayTreecko
 	case 1, Route119_EventScript_BattleMayTorchic
@@ -98,7 +98,7 @@ Route119_EventScript_DefeatedMay::
 	end
 
 Route119_EventScript_BattleBrendan::
-	msgbox Route119_Text_BrendanIntro, MSGBOX_DEFAULT
+	call Route119_EventScript_JamesSplitTalk
 	switch VAR_STARTER_MON
 	case 0, Route119_EventScript_BattleBrendanTreecko
 	case 1, Route119_EventScript_BattleBrendanTorchic
@@ -126,6 +126,24 @@ Route119_EventScript_DefeatedBrendan::
 	msgbox Route119_Text_BrendanExplainFly, MSGBOX_DEFAULT
 	goto Route119_EventScript_RivalExitScottArrive
 	end
+
+@ Registones: the split (Civil War). James wants to use the stones,
+@ DR. RICHARDS wants them locked away. Your answer doesn't change the
+@ fight, only what James says before it.
+Route119_EventScript_JamesSplitTalk::
+	msgbox Route119_Text_JamesSplitIntro, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, YES, Route119_EventScript_JamesSaidYes
+	call_if_eq VAR_RESULT, NO, Route119_EventScript_JamesSaidNo
+	msgbox Route119_Text_JamesTakeThemMyself, MSGBOX_DEFAULT
+	return
+
+Route119_EventScript_JamesSaidYes::
+	msgbox Route119_Text_JamesSaidYes, MSGBOX_DEFAULT
+	return
+
+Route119_EventScript_JamesSaidNo::
+	msgbox Route119_Text_JamesSaidNo, MSGBOX_DEFAULT
+	return
 
 Route119_EventScript_GiveFlyHM::
 	giveitem ITEM_HM_FLY
@@ -475,77 +493,84 @@ Route119_EventScript_ScottWonAtFortreeGymCall::
 	releaseall
 	end
 
-Route119_Text_MayIntro:
-	.string "JAMES: {PLAYER}{KUN}!\n"
-	.string "Where were you? I was looking for you!\p"
-	.string "How much stronger have you gotten?\n"
-	.string "Let me check for you!\p"
-	.string "Ready with your POKéMON?\n"
-	.string "Of course you are! Go!$"
+Route119_Text_JamesSplitIntro:
+	.string "JAMES: {PLAYER}! There you are.\p"
+	.string "I heard about the WEATHER INSTITUTE.\n"
+	.string "The BLACK HAND, again.\p"
+	.string "DR. RICHARDS called me last night.\n"
+	.string "He wants every stone we find locked\l"
+	.string "in a vault under his lab.\p"
+	.string "Locked away! While they hunt us!\p"
+	.string "I say we use them. We fight back\n"
+	.string "with everything we've got.\p"
+	.string "We always said we'd stick together.\n"
+	.string "To the end of the line.\p"
+	.string "So… are you with me?$"
+
+Route119_Text_JamesSaidYes:
+	.string "JAMES: Then give me the stones.\n"
+	.string "Just for a while. I'll bring them back.\p"
+	.string "… … …\p"
+	.string "You can't do it, can you?\n"
+	.string "He already got to you.$"
+
+Route119_Text_JamesSaidNo:
+	.string "JAMES: … … …\p"
+	.string "Yeah. I figured.$"
+
+Route119_Text_JamesTakeThemMyself:
+	.string "JAMES: Then I'll take them myself!$"
 
 Route119_Text_MayDefeat:
-	.string "Achah!\n"
-	.string "{PLAYER}{KUN}, you're strong!\p"
-	.string "I was worried that you might be\n"
-	.string "struggling with your training.$"
+	.string "… … …\n"
+	.string "You always hit harder than you look.$"
 
 Route119_Text_MayPresentForYou:
-	.string "JAMES: But I had absolutely nothing to\n"
-	.string "worry about! Keep it up!\p"
-	.string "And, here! I have a present for you.$"
+	.string "JAMES: Fine. Keep them.\p"
+	.string "DR. RICHARDS asked me to give you\n"
+	.string "this. Guess he trusts you more than\l"
+	.string "he trusts me.$"
 
 Route119_Text_MayExplainFly:
-	.string "JAMES: Use FLY, and your POKéMON will\n"
-	.string "instantly carry you to any town you've\l"
-	.string "already visited.\p"
-	.string "But, to use FLY, you have to get\n"
-	.string "the GYM BADGE from ALPENWALD.\l"
-	.string "That's important, so don't forget.\p"
-	.string "You should FLY home and visit\n"
-	.string "BROOKLET TOWN for a change.\p"
-	.string "I bet your mom's worried about you,\n"
-	.string "{PLAYER}{KUN}.\p"
-	.string "Well, let's meet again somewhere!$"
-
-Route119_Text_BrendanIntro:
-	.string "JAMES: {PLAYER}! So this is where\n"
-	.string "you've been looking for POKéMON?\p"
-	.string "Let me see how good you got.\n"
-	.string "I'll test you!\p"
-	.string "Now!\n"
-	.string "It's a battle, so battle!$"
+	.string "JAMES: It's FLY. Once you have the\n"
+	.string "badge from ALPENWALD, your POKéMON can\l"
+	.string "carry you to any town you've seen.\p"
+	.string "… … …\p"
+	.string "Don't follow me, {PLAYER}.\p"
+	.string "If the stones won't fight for us,\n"
+	.string "then I will.\p"
+	.string "Guess this is the end of the line.$"
 
 Route119_Text_BrendanDefeat:
-	.string "Hmm…\n"
-	.string "You've gotten pretty darn decent.$"
+	.string "… … …\n"
+	.string "You always hit harder than you look.$"
 
 Route119_Text_BrendanIllGiveYouThis:
-	.string "JAMES: I'd say you're good enough\n"
-	.string "to search for POKéMON anywhere.\p"
-	.string "Here, I'll give you this.\n"
-	.string "Try it out.$"
+	.string "JAMES: Fine. Keep them.\p"
+	.string "DR. RICHARDS asked me to give you\n"
+	.string "this. Guess he trusts you more than\l"
+	.string "he trusts me.$"
 
 Route119_Text_BrendanExplainFly:
-	.string "JAMES: Use FLY, and your POKéMON\n"
-	.string "instantly carries you to any town\l"
-	.string "you've already visited.\p"
-	.string "But you need the ALPENWALD GYM BADGE \n"
-	.string "to do that.\p"
-	.string "Anyway, I have to move along.$"
+	.string "JAMES: It's FLY. Once you have the\n"
+	.string "badge from ALPENWALD, your POKéMON can\l"
+	.string "carry you to any town you've seen.\p"
+	.string "… … …\p"
+	.string "Don't follow me, {PLAYER}.\p"
+	.string "If the stones won't fight for us,\n"
+	.string "then I will.\p"
+	.string "Guess this is the end of the line.$"
 
 Route119_Text_ScottWayToGoBeSeeingYou:
-	.string "SCOTT: Hahahah!\n"
-	.string "Way to go, {PLAYER}{KUN}!\p"
-	.string "I just passed by a TRAINER riding\n"
-	.string "a BIKE.\p"
-	.string "You just beat that TRAINER, didn't you?\n"
-	.string "It was pretty obvious that you did.\p"
-	.string "The kid looked really upset with\n"
-	.string "a face all red from anger.\p"
-	.string "I sure seem to run into you often.\n"
-	.string "Are you off to ALPENWALD GYM next?\p"
-	.string "I expect that you'll do well at the GYM.\n"
-	.string "Well, I'll be seeing you!$"
+	.string "SCOTT: Whoa! {PLAYER}{KUN}!\p"
+	.string "A kid on a BIKE nearly ran me over\n"
+	.string "just now. Didn't say a word.\p"
+	.string "He looked like he'd just lost his\n"
+	.string "best friend.\p"
+	.string "… … …\p"
+	.string "Oh. Was that…? Sorry.\p"
+	.string "Well, the ALPENWALD GYM is just up\n"
+	.string "ahead. Chin up. I'll be seeing you!$"
 
 
 Route119_Text_ScottYouWonAtFortreeGym:
