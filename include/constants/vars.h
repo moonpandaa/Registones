@@ -271,7 +271,7 @@
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_STRIKES_LAB_STATE                            0x40F7 // Registones: 0 = STRIKE has the GAMMA STONE, 1 = you have it, 2 = DR. BRUSE has it back
-#define VAR_UNUSED_0x40F8                                0x40F8 // Unused Var
+#define VAR_EISEN_CITY_STATE                             0x40F8 // Registones: 0 = quiet, 1 = MACHOLK stands in front of the gym, 2 = DR. BRUSE is back and MAGNUS talked about the sea
 #define VAR_UNUSED_0x40F9                                0x40F9 // Unused Var
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var

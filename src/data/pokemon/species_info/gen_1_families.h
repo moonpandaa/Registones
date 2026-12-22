@@ -9186,6 +9186,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .teachableLearnset = sMachokeTeachableLearnset,
         .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_MACHAMP},
                                 {EVO_ITEM, ITEM_LINKING_CORD, SPECIES_MACHAMP}),
+        .formSpeciesIdTable = sMachokeFormSpeciesIdTable,
     },
 
 #if P_UPDATED_EXP_YIELDS >= GEN_8
@@ -9195,6 +9196,77 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
 #else
     #define MACHAMP_EXP_YIELD 193
 #endif
+
+    // Registones: DR. BRUSE after the GAMMA STONE. No belt, nobody holds him back
+    [SPECIES_MACHOLK] =
+    {
+        .baseHP        = 115,
+        .baseAttack    = 130,
+        .baseDefense   = 100,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIGHTING),
+        .catchRate = 3,
+        .expYield = 220,
+        .evYield_Attack = 3,
+        .genderRatio = MON_MALE,
+        .eggCycles = 40,
+        .friendship = 35,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_GAMMA_RAGE, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_GREEN,
+        .noFlip = TRUE,
+        .speciesName = _("Macholk"),
+        .cryId = CRY_MACHAMP,
+        .natDexNum = NATIONAL_DEX_MACHOKE,
+        .categoryName = _("Gamma"),
+        .height = 25,
+        .weight = 4700,
+        .description = COMPOUND_STRING(
+            "Most Machoke wear a belt to hold back\n"
+            "their power. This one tore his off. The\n"
+            "angrier he gets, the stronger he gets,\n"
+            "and he is always a little angry."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 280,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_Macholk,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 14),
+            ANIMCMD_FRAME(1, 50),
+            ANIMCMD_FRAME(0, 14),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_TWICE,
+        .backPic = gMonBackPic_Macholk,
+        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Macholk,
+        .shinyPalette = gMonShinyPalette_Macholk,
+        .iconSprite = gMonIcon_Macholk,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Machoke)
+        OVERWORLD(
+            sPicTable_Macholk,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Macholk,
+            gShinyOverworldPalette_Macholk
+        )
+        .isFrontierBanned = TRUE,
+        .levelUpLearnset = sMacholkLevelUpLearnset,
+        .teachableLearnset = sMachokeTeachableLearnset,
+        .formSpeciesIdTable = sMachokeFormSpeciesIdTable,
+    },
 
     [SPECIES_MACHAMP] =
     {

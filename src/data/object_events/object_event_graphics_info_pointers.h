@@ -135,7 +135,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Strike;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabGuard;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Logan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wade;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Natasha;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Magnus;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BruseTorn;
 // End of Registones people declarations
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreyMachamp; // Registones
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drake;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Roxanne;
@@ -676,7 +680,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LAB_GUARD] =                &gObjectEventGraphicsInfo_LabGuard,
     [OBJ_EVENT_GFX_LOGAN] =                    &gObjectEventGraphicsInfo_Logan,
     [OBJ_EVENT_GFX_WADE] =                     &gObjectEventGraphicsInfo_Wade,
+    [OBJ_EVENT_GFX_NATASHA] =                  &gObjectEventGraphicsInfo_Natasha,
+    [OBJ_EVENT_GFX_MAGNUS] =                   &gObjectEventGraphicsInfo_Magnus,
+    [OBJ_EVENT_GFX_BRUSE_TORN] =               &gObjectEventGraphicsInfo_BruseTorn,
     // End of Registones people
+    [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

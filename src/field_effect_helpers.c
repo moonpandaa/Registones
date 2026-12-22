@@ -1258,6 +1258,8 @@ void UpdateSurfBlobFieldEffect(struct Sprite *sprite)
     SynchronizeSurfPosition(playerObj, sprite);
     UpdateBobbingEffect(playerObj, playerSprite, sprite);
     sprite->oam.priority = playerSprite->oam.priority;
+    // When a scene moves the camera far away, the sprite would wrap around and show up on the other side of the screen
+    sprite->invisible = playerObj->offScreen || playerObj->invisible;
 }
 
 static void SynchronizeSurfAnim(struct ObjectEvent *playerObj, struct Sprite *sprite)

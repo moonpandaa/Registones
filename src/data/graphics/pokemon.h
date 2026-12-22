@@ -2788,6 +2788,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonIcon_Machoke[] = INCGFX_U8("graphics/pokemon/machoke/icon_gba.png", ".4bpp.rlfast");
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
+    // Registones: MACHOLK
+    const u32 gMonFrontPic_Macholk[] = INCGFX_U32("graphics/pokemon/machoke/macholk/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Macholk[] = INCGFX_U16("graphics/pokemon/machoke/macholk/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Macholk[] = INCGFX_U32("graphics/pokemon/machoke/macholk/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Macholk[] = INCGFX_U16("graphics/pokemon/machoke/macholk/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Macholk[] = INCGFX_U8("graphics/pokemon/machoke/macholk/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_Macholk[] = INCGFX_COMP("graphics/pokemon/machoke/macholk/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Macholk[] = INCGFX_U16("graphics/pokemon/machoke/macholk/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Macholk[] = INCGFX_U16("graphics/pokemon/machoke/macholk/overworld_shiny.pal", ".gbapal");
     const u8 gMonFootprint_Machoke[] = INCGFX_U8("graphics/pokemon/machoke/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS

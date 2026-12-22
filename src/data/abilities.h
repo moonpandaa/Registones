@@ -2556,4 +2556,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Halves damage from contact."),
     },
+
+    // Registones: MACHOLK
+    [ABILITY_GAMMA_RAGE] =
+    {
+        .name = _("Gamma Rage"),
+        .description = COMPOUND_STRING("Ups Attack at half HP."),
+        .aiRating = 6,
+    },
 };

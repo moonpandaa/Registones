@@ -428,7 +428,11 @@ enum
     OBJ_EVENT_GFX_LAB_GUARD,
     OBJ_EVENT_GFX_LOGAN,
     OBJ_EVENT_GFX_WADE,
+    OBJ_EVENT_GFX_NATASHA,
+    OBJ_EVENT_GFX_MAGNUS,
+    OBJ_EVENT_GFX_BRUSE_TORN,
     // End of Registones people
+    OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -637,7 +641,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_LAB_GUARD               0x117C
 #define OBJ_EVENT_PAL_TAG_LOGAN                   0x117D
 #define OBJ_EVENT_PAL_TAG_WADE                    0x117E
+#define OBJ_EVENT_PAL_TAG_NATASHA                 0x117F
+#define OBJ_EVENT_PAL_TAG_MAGNUS                  0x1180
+#define OBJ_EVENT_PAL_TAG_BRUSE_TORN              0x1181
 // End of Registones people palettes
+#define OBJ_EVENT_PAL_TAG_GREY_MACHAMP             0x11F0 // Registones
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001

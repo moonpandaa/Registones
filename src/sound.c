@@ -65,6 +65,19 @@ void InitMapMusic(void)
     ResetMapMusic();
 }
 
+// A song that fadeoutbgm put on hold still counts as playing, so it could never "stop",
+// and every warp after it would wait on a black screen forever. Stop it for good here.
+static bool32 HasMapMusicStopped(void)
+{
+    if (IsBGMStopped())
+        return TRUE;
+    if (!(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) || !IsFanfareTaskInactive())
+        return FALSE;
+    m4aMPlayStop(&gMPlayInfo_BGM);
+    gMPlayInfo_BGM.status &= ~MUSICPLAYER_STATUS_TRACK;
+    return TRUE;
+}
+
 void MapMusicMain(void)
 {
     switch (sMapMusicState)
@@ -80,14 +93,14 @@ void MapMusicMain(void)
     case 4:
         break;
     case 5:
-        if (IsBGMStopped())
+        if (HasMapMusicStopped())
         {
             sNextMapMusic = 0;
             sMapMusicState = 0;
         }
         break;
     case 6:
-        if (IsBGMStopped() && IsFanfareTaskInactive())
+        if (HasMapMusicStopped() && IsFanfareTaskInactive())
         {
             sCurrentMapMusic = sNextMapMusic;
             sNextMapMusic = 0;
@@ -96,7 +109,7 @@ void MapMusicMain(void)
         }
         break;
     case 7:
-        if (IsBGMStopped() && IsFanfareTaskInactive())
+        if (HasMapMusicStopped() && IsFanfareTaskInactive())
         {
             FadeInNewBGM(sNextMapMusic, sMapMusicFadeInSpeed);
             sCurrentMapMusic = sNextMapMusic;

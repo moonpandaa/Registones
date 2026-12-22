@@ -357,6 +357,14 @@ static const u16 sFarfetchdFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_FARFETCHD
 
+#if P_FAMILY_MACHOP
+static const u16 sMachokeFormSpeciesIdTable[] = {
+    SPECIES_MACHOKE,
+    SPECIES_MACHOLK, // Registones
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_MACHOP
+
 #if P_FAMILY_GRIMER
 static const u16 sGrimerFormSpeciesIdTable[] = {
     SPECIES_GRIMER,

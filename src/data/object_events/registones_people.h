@@ -44,6 +44,15 @@ const u16 gObjectEventPal_Logan[] = INCGFX_U16("graphics/object_events/palettes/
 const u32 gObjectEventPic_Wade[] = INCGFX_U32("graphics/object_events/pics/people/registones/wade.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Wade[] = INCGFX_U16("graphics/object_events/palettes/registones/wade.pal", ".gbapal");
 
+const u32 gObjectEventPic_Natasha[] = INCGFX_U32("graphics/object_events/pics/people/registones/natasha.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Natasha[] = INCGFX_U16("graphics/object_events/palettes/registones/natasha.pal", ".gbapal");
+
+const u32 gObjectEventPic_Magnus[] = INCGFX_U32("graphics/object_events/pics/people/registones/magnus.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Magnus[] = INCGFX_U16("graphics/object_events/palettes/registones/magnus.pal", ".gbapal");
+
+const u32 gObjectEventPic_BruseTorn[] = INCGFX_U32("graphics/object_events/pics/people/registones/bruse_torn.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_BruseTorn[] = INCGFX_U16("graphics/object_events/palettes/registones/bruse_torn.pal", ".gbapal");
+
 static const struct SpriteFrameImage sPicTable_Scarlet[] = {
     overworld_ascending_frames(gObjectEventPic_Scarlet, 2, 4),
 };
@@ -98,6 +107,18 @@ static const struct SpriteFrameImage sPicTable_Logan[] = {
 
 static const struct SpriteFrameImage sPicTable_Wade[] = {
     overworld_ascending_frames(gObjectEventPic_Wade, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Natasha[] = {
+    overworld_ascending_frames(gObjectEventPic_Natasha, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Magnus[] = {
+    overworld_ascending_frames(gObjectEventPic_Magnus, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_BruseTorn[] = {
+    overworld_ascending_frames(gObjectEventPic_BruseTorn, 2, 4),
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scarlet = {
@@ -363,5 +384,62 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wade = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_Wade,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Natasha = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NATASHA,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Natasha,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Magnus = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MAGNUS,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Magnus,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BruseTorn = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BRUSE_TORN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_BruseTorn,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

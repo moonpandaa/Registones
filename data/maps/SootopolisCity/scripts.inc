@@ -33,6 +33,7 @@ SootopolisCity_EventScript_LockGymDoor::
 
 SootopolisCity_OnTransition:
 	setflag FLAG_VISITED_SOOTOPOLIS_CITY
+	call EisenCity_EventScript_SetUp
 	call_if_eq VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_HideMapNamePopup
 	call_if_eq VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_HideMapNamePopup
 	call SootopolisCity_EventScript_SetWeather
@@ -153,6 +154,7 @@ SootopolisCity_OnResume:
 	end
 
 SootopolisCity_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, EisenCity_EventScript_TwoGiants
 	map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_StartLegendariesScene
 	map_script_2 VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_StartRayquazaScene
 	.2byte 0
@@ -753,6 +755,8 @@ SootopolisCity_EventScript_Man::
 	lock
 	faceplayer
 	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_ManPostLegendaries
+	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_ManMacholk
+	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_ManAfterwards
 	msgbox SootopolisCity_Text_NoOrdinaryTourist, MSGBOX_DEFAULT
 	release
 	end
@@ -768,6 +772,8 @@ SootopolisCity_EventScript_Woman1::
 	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_Woman1PostLegendaries
 	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_Woman1Rayquaza
 	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 2, SootopolisCity_EventScript_Woman1Legendaries
+	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_Woman1Macholk
+	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_Woman1Afterwards
 	msgbox SootopolisCity_Text_SootopolisSkyBeautiful, MSGBOX_DEFAULT
 	release
 	end
@@ -804,6 +810,8 @@ SootopolisCity_EventScript_NinjaBoy::
 	end
 
 SootopolisCity_EventScript_NinjaBoyNormal::
+	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_NinjaBoyMacholk
+	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_NinjaBoyAfterwards
 	msgbox SootopolisCity_Text_WonderWhatWorldIsLike, MSGBOX_DEFAULT
 	release
 	end
@@ -838,6 +846,8 @@ SootopolisCity_EventScript_Boy1GameClear::
 	end
 
 SootopolisCity_EventScript_Boy1Normal::
+	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_Boy1Macholk
+	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_Boy1Afterwards
 	msgbox SootopolisCity_Text_PhysicallyFitLivingHere, MSGBOX_DEFAULT
 	release
 	end
@@ -1366,23 +1376,23 @@ SootopolisCity_Movement_DestroyTask::
 
 SootopolisCity_Text_GymSign:
 	.string "EISEN CITY POKéMON GYM\n"
-	.string "LEADER: JUAN\p"
-	.string "“The GYM LEADER with the beauty\n"
-	.string "of pure water!”$"
+	.string "LEADER: MAGNUS\p"
+	.string "“The master of steel.”\n"
+	.string "“Please hold on to your keys.”$"
 
 SootopolisCity_Text_CitySign:
 	.string "EISEN CITY\p"
-	.string "“The mystical city where history\n"
-	.string "slumbers.”$"
+	.string "“A home for everybody the world was\n"
+	.string "afraid of.”$"
 
 SootopolisCity_Text_DoorIsClosed:
 	.string "The door is closed.$"
 
 SootopolisCity_Text_PhysicallyFitLivingHere:
-	.string "Diving in the sea. Climbing up and\n"
-	.string "down stairs all the time…\p"
-	.string "If you live in this town, you end up\n"
-	.string "getting physically fit.$"
+	.string "Two hundred stairs to buy one bottle\n"
+	.string "of milk. I asked MAGNUS for an elevator.\p"
+	.string "He said, “You have legs.” Then he\n"
+	.string "floated away.$"
 
 SootopolisCity_Text_GiantPokemonSuddenlyAppeared:
 	.string "These giant POKéMON suddenly appeared\n"
@@ -1398,10 +1408,9 @@ SootopolisCity_Text_WhatIsThatGreenPokemon:
 	.string "What is that green POKéMON?!$"
 
 SootopolisCity_Text_WhereDidLegendariesGo:
-	.string "GROUDON and KYOGRE…\n"
-	.string "Where did they go?\p"
-	.string "Will they cause droughts or downpours\n"
-	.string "somewhere else?$"
+	.string "The sea is quiet now. MAGNUS still\n"
+	.string "listens to it every night.\p"
+	.string "He says iron remembers.$"
 
 SootopolisCity_Text_TwoPokemonArentAngry:
 	.string "I just get this sense somehow that\n"
@@ -1415,9 +1424,9 @@ SootopolisCity_Text_FlyingMonStoppedRampage:
 	.string "POKéMON…$"
 
 SootopolisCity_Text_WonderWhatWorldIsLike:
-	.string "I… I've never been out of this city.\p"
-	.string "I wonder what the world is like on\n"
-	.string "the other side of this round sky?$"
+	.string "I dropped my bike in the lake once.\n"
+	.string "MAGNUS lifted it out from up there.\p"
+	.string "He didn't even look. He was reading.$"
 
 SootopolisCity_Text_ThisIsWicked:
 	.string "Wow!\n"
@@ -1477,11 +1486,10 @@ SootopolisCity_Text_SootopolisDidntGetWrecked:
 	.string "EISEN CITY didn't get wrecked!$"
 
 SootopolisCity_Text_NoOrdinaryTourist:
-	.string "Hm!\n"
-	.string "You've come all the way to EISEN CITY?\l"
-	.string "You're no ordinary tourist.\p"
-	.string "But I suppose that doesn't make you\n"
-	.string "an extraordinary tourist, either.$"
+	.string "You came all the way down here, under\n"
+	.string "the sea, on purpose?\p"
+	.string "Then you're lost, or you're different.\n"
+	.string "We like both.$"
 
 SootopolisCity_Text_CityRegainedCalm:
 	.string "The city has regained its calm…$"
@@ -1514,13 +1522,12 @@ SootopolisCity_Text_CaveOfOriginSleepsToo:
 	.string "the cave, too, shall sleep…$"
 
 SootopolisCity_Text_SootopolisSkyBeautiful:
-	.string "EISEN CITY sprang up as a town in\n"
-	.string "the crater of a volcano.\p"
-	.string "If you look up at the sky, the lip of\n"
-	.string "the crater is also visible.\l"
-	.string "So, all you see is the sky in a circle.\p"
-	.string "But that's what makes the sky above\n"
-	.string "EISEN CITY the most beautiful.$"
+	.string "People came here from all over TITAN.\n"
+	.string "The gifted ones. The ones somebody\l"
+	.string "wanted to study.\p"
+	.string "Nobody finds a city at the bottom of a\n"
+	.string "crater. That's why MAGNUS picked it.\p"
+	.string "And look up. Our sky is a perfect circle.$"
 
 SootopolisCity_Text_GiganticPokemonFight:
 	.string "When two POKéMON that gigantic\n"
@@ -1684,3 +1691,668 @@ SootopolisCity_Text_DazzledByMentor:
 	.string "WALLACE: I'm sure that you will be\n"
 	.string "dazzled by my mentor's breathtakingly\l"
 	.string "elegant battle style.$"
+
+@ ------------------------------------------------------------------ Registones: MACHOLK
+@ VAR_EISEN_CITY_STATE: 0 = quiet, 1 = MACHOLK stands in front of the gym, 2 = DR. BRUSE is back and MAGNUS talked about the sea
+EisenCity_EventScript_SetUp::
+	setflag FLAG_TEMP_A
+	setflag FLAG_TEMP_B
+	setflag FLAG_TEMP_C
+	setflag FLAG_TEMP_D
+	setflag FLAG_TEMP_F
+	setflag FLAG_TEMP_10
+	setvar VAR_TEMP_1, 0
+	goto_if_ge VAR_EISEN_CITY_STATE, 2, Common_EventScript_NopReturn
+	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_SetUpMacholk
+	goto_if_eq VAR_STRIKES_LAB_STATE, 0, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 1
+	clearflag FLAG_TEMP_B
+EisenCity_EventScript_SetUpMacholk::
+	clearflag FLAG_TEMP_A
+	return
+
+EisenCity_EventScript_SmallShake::
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 6
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	return
+
+EisenCity_EventScript_BigShake::
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 12
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	return
+
+EisenCity_EventScript_TwoGiants::
+	lockall
+	setvar VAR_TEMP_1, 0
+	setvar VAR_EISEN_CITY_STATE, 1
+	delay 40
+	playse SE_M_EARTHQUAKE
+	call EisenCity_EventScript_BigShake
+	msgbox EisenCity_Text_GetUpTheStairs, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, EisenCity_Movement_CameraToGym
+	waitmovement 0
+	playbgm MUS_ENCOUNTER_MAGMA, FALSE
+	applymovement LOCALID_EISEN_MACHOLK, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	playmoncry SPECIES_MACHOLK, CRY_MODE_ENCOUNTER
+	delay 40
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_ChargeRight1
+	waitmovement 0
+	playse SE_M_MEGA_KICK
+	applymovement LOCALID_EISEN_MACHAMP, EisenCity_Movement_PushedRight1
+	call EisenCity_EventScript_SmallShake
+	waitmovement 0
+	msgbox EisenCity_Text_TwoOfThem, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_MACHAMP, CRY_MODE_ENCOUNTER
+	delay 30
+	applymovement LOCALID_EISEN_MACHAMP, EisenCity_Movement_ChargeLeft2
+	waitmovement 0
+	playse SE_M_COMET_PUNCH
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_PushedLeft2
+	call EisenCity_EventScript_SmallShake
+	waitmovement 0
+	msgbox EisenCity_Text_GreyOneLaughs, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	setvar VAR_0x8004, STONE_GLOW_TIME @ a green one
+	setvar VAR_0x8005, LOCALID_EISEN_MACHOLK
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
+	playmoncry SPECIES_MACHOLK, CRY_MODE_ROAR_1
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_Rage
+	waitmovement 0
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_ChargeRight2
+	waitmovement 0
+	playse SE_M_MEGA_KICK2
+	applymovement LOCALID_EISEN_MACHAMP, EisenCity_Movement_ThrownInTheLake
+	call EisenCity_EventScript_BigShake
+	waitmovement 0
+	playse SE_M_DIVE
+	removeobject LOCALID_EISEN_MACHAMP
+	call EisenCity_EventScript_SmallShake
+	delay 40
+	fadeoutbgm 1
+	msgbox EisenCity_Text_NotComingBackUp, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_BackToTheSteps
+	waitmovement 0
+	playmoncry SPECIES_MACHOLK, CRY_MODE_ENCOUNTER
+	call EisenCity_EventScript_SmallShake
+	msgbox EisenCity_Text_OwnName, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CAMERA, EisenCity_Movement_CameraBack
+	waitmovement 0
+	special RemoveCameraObject
+	fadedefaultbgm
+	delay 30
+	goto_if_ne VAR_STRIKES_LAB_STATE, 1, EisenCity_EventScript_TornCoat
+	playse SE_ORB
+	msgbox EisenCity_Text_StoneIsHot, MSGBOX_DEFAULT
+EisenCity_EventScript_TornCoat::
+	msgbox EisenCity_Text_TornCoat, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+EisenCity_EventScript_Macholk::
+	lockall
+	applymovement LOCALID_EISEN_MACHOLK, Common_Movement_FacePlayer
+	waitmovement 0
+	playmoncry SPECIES_MACHOLK, CRY_MODE_ENCOUNTER
+	msgbox EisenCity_Text_GoAway, MSGBOX_DEFAULT
+	waitmoncry
+	msgbox EisenCity_Text_StepCloser, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EisenCity_EventScript_BackAway
+	closemessage
+	playmoncry SPECIES_MACHOLK, CRY_MODE_ROAR_1
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_StompInPlace
+	waitmovement 0
+	call EisenCity_EventScript_SmallShake
+	setflag WE_FLAG_NO_CATCHING
+	setflag WE_FLAG_NO_RUNNING
+	setwildbattle SPECIES_MACHOLK, 44
+	createmon 1, 0, SPECIES_MACHOLK, 44, abilityNum=0, hpIv=20, atkIv=15, defIv=15, speedIv=15, spAtkIv=15, spDefIv=15, move1=MOVE_BRICK_BREAK, move2=MOVE_ROCK_SLIDE, move3=MOVE_STOMPING_TANTRUM, move4=MOVE_THUNDERCLAP
+	special BattleSetup_StartLegendaryBattle
+	clearflag WE_FLAG_NO_CATCHING
+	clearflag WE_FLAG_NO_RUNNING
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, EisenCity_EventScript_Lullaby
+	msgbox EisenCity_Text_StillStanding, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_EventScript_BackAway::
+	msgbox EisenCity_Text_BackAway, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_EventScript_Lullaby::
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_Sway
+	waitmovement 0
+	msgbox EisenCity_Text_SomebodyHums, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_C
+	addobject LOCALID_EISEN_NATASHA
+	applymovement LOCALID_EISEN_NATASHA, EisenCity_Movement_NatashaLands
+	waitmovement 0
+	playse SE_LEDGE
+	delay 20
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_EISEN_NATASHA, EisenCity_Movement_NatashaWalksUp
+	waitmovement 0
+	msgbox EisenCity_Text_HeyBigGuy, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_MACHOLK, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 30
+	msgbox EisenCity_Text_MacholkKnowsHer, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	playse SE_BALL_OPEN
+	clearflag FLAG_TEMP_10
+	addobject LOCALID_EISEN_JIGGLYPUFF
+	applymovement LOCALID_EISEN_JIGGLYPUFF, EisenCity_Movement_JigglypuffHops
+	waitmovement 0
+	playbgm MUS_RG_JIGGLYPUFF, FALSE
+	applymovement LOCALID_EISEN_JIGGLYPUFF, EisenCity_Movement_JigglypuffSings
+	applymovement LOCALID_EISEN_MACHOLK, EisenCity_Movement_MacholkListens
+	waitmovement 0
+	msgbox EisenCity_Text_FistsOpen, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, STONE_GLOW_TIME @ the green goes out of him
+	setvar VAR_0x8005, LOCALID_EISEN_MACHOLK
+	playse SE_M_MORNING_SUN
+	special DoStoneGlowEffect
+	waitstate
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_EISEN_MACHOLK
+	removeobject LOCALID_EISEN_JIGGLYPUFF
+	clearflag FLAG_TEMP_D
+	addobject LOCALID_EISEN_BRUSE
+	delay 40
+	fadescreen FADE_FROM_WHITE
+	fadedefaultbgm
+	delay 40
+	applymovement LOCALID_EISEN_BRUSE, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox EisenCity_Text_DidIHurtAnybody, MSGBOX_DEFAULT
+	applymovement LOCALID_EISEN_BRUSE, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox EisenCity_Text_SameGlowAsMine, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	@ MAGNUS comes down over the roof of the gym
+	playse SE_M_HARDEN
+	msgbox EisenCity_Text_MetalHums, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_F
+	addobject LOCALID_EISEN_MAGNUS
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_EISEN_NATASHA, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_EISEN_BRUSE, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_EISEN_MAGNUS, EisenCity_Movement_MagnusFloatsDown
+	waitmovement 0
+	delay 20
+	msgbox EisenCity_Text_MagnusCollar, MSGBOX_DEFAULT
+	goto_if_ne VAR_STRIKES_LAB_STATE, 1, EisenCity_EventScript_BruseHasStone
+	removeitem ITEM_GAMMA_STONE
+	setvar VAR_STRIKES_LAB_STATE, 2
+	msgbox EisenCity_Text_YouHandOverStone, MSGBOX_DEFAULT
+	goto EisenCity_EventScript_StoneToTheVault
+	end
+
+EisenCity_EventScript_BruseHasStone::
+	msgbox EisenCity_Text_BruseOpensHand, MSGBOX_DEFAULT
+EisenCity_EventScript_StoneToTheVault::
+	playse SE_M_HARDEN
+	msgbox EisenCity_Text_Vault, MSGBOX_DEFAULT
+	applymovement LOCALID_EISEN_NATASHA, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox EisenCity_Text_NatashaBelt, MSGBOX_DEFAULT
+	giveitem ITEM_EXPERT_BELT
+	msgbox EisenCity_Text_FindYouAShirt, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_EISEN_NATASHA
+	removeobject LOCALID_EISEN_BRUSE
+	delay 30
+	fadescreen FADE_FROM_BLACK
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox EisenCity_Text_MagnusTrophies, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	msgbox EisenCity_Text_MagnusSea, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_MAGNUS, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 20
+	playse SE_M_STRENGTH
+	call EisenCity_EventScript_SmallShake
+	delay 20
+	playse SE_M_HARDEN
+	call EisenCity_EventScript_SmallShake
+	applymovement LOCALID_EISEN_MAGNUS, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox EisenCity_Text_NotParkedAnymore, MSGBOX_DEFAULT
+	closemessage
+	@ a new object at the landing spot, so he is drawn above the roof again on the way up
+	removeobject LOCALID_EISEN_MAGNUS
+	setobjectxyperm LOCALID_EISEN_MAGNUS, 31, 33
+	clearflag FLAG_TEMP_F
+	addobject LOCALID_EISEN_MAGNUS
+	applymovement LOCALID_EISEN_MAGNUS, EisenCity_Movement_MagnusFloatsUp
+	waitmovement 0
+	removeobject LOCALID_EISEN_MAGNUS
+	setvar VAR_EISEN_CITY_STATE, 2
+	releaseall
+	end
+
+EisenCity_Movement_CameraToGym:
+	walk_right
+	walk_right
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	step_end
+
+EisenCity_Movement_CameraBack:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_left
+	walk_left
+	step_end
+
+EisenCity_Movement_ChargeRight1:
+	walk_in_place_fast_right
+	walk_faster_right
+	step_end
+
+EisenCity_Movement_ChargeRight2:
+	walk_faster_right
+	walk_faster_right
+	step_end
+
+EisenCity_Movement_ChargeLeft2:
+	walk_faster_left
+	walk_faster_left
+	step_end
+
+EisenCity_Movement_PushedRight1:
+	lock_facing_direction
+	walk_fast_right
+	unlock_facing_direction
+	step_end
+
+EisenCity_Movement_PushedLeft2:
+	lock_facing_direction
+	walk_faster_left
+	walk_fast_left
+	unlock_facing_direction
+	step_end
+
+EisenCity_Movement_ThrownInTheLake:
+	lock_facing_direction
+	jump_2_right
+	jump_2_right
+	set_invisible
+	step_end
+
+EisenCity_Movement_Rage:
+	jump_in_place_right
+	jump_in_place_right
+	step_end
+
+EisenCity_Movement_BackToTheSteps:
+	delay_16
+	walk_left
+	face_down
+	delay_16
+	step_end
+
+EisenCity_Movement_StompInPlace:
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	face_player
+	step_end
+
+EisenCity_Movement_Sway:
+	walk_in_place_slow_left
+	walk_in_place_slow_right
+	walk_in_place_slow_left
+	face_down
+	delay_16
+	step_end
+
+EisenCity_Movement_NatashaLands:
+	jump_2_down
+	step_end
+
+EisenCity_Movement_NatashaWalksUp:
+	walk_down
+	walk_down
+	walk_in_place_faster_left
+	step_end
+
+EisenCity_Movement_JigglypuffHops:
+	jump_in_place_left
+	delay_16
+	step_end
+
+EisenCity_Movement_JigglypuffSings:
+	walk_in_place_slow_left
+	walk_in_place_slow_left
+	walk_in_place_slow_down
+	walk_in_place_slow_left
+	walk_in_place_slow_left
+	walk_in_place_slow_down
+	walk_in_place_slow_left
+	step_end
+
+EisenCity_Movement_MacholkListens:
+	delay_16
+	delay_16
+	walk_in_place_slow_right
+	delay_16
+	delay_16
+	walk_in_place_slow_down
+	delay_16
+	delay_16
+	walk_in_place_slow_down
+	step_end
+
+EisenCity_Movement_MagnusFloatsDown:
+	face_down
+	disable_anim
+	set_fixed_priority
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	clear_fixed_priority
+	restore_anim
+	step_end
+
+EisenCity_Movement_MagnusFloatsUp:
+	face_down
+	disable_anim
+	set_fixed_priority
+	lock_facing_direction
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	unlock_facing_direction
+	clear_fixed_priority
+	restore_anim
+	step_end
+
+EisenCity_Text_GetUpTheStairs:
+	.string "The whole lake jumps.\p"
+	.string "SOMEBODY: Get up the stairs! They're at\n"
+	.string "the GYM!$"
+
+EisenCity_Text_TwoOfThem:
+	.string "SOMEBODY: There are TWO of them?!$"
+
+EisenCity_Text_GreyOneLaughs:
+	.string "The grey one has spikes growing out of\n"
+	.string "its arms, and a steel collar.\p"
+	.string "It's laughing.$"
+
+EisenCity_Text_NotComingBackUp:
+	.string "The grey MACHAMP went under. It isn't\n"
+	.string "coming back up.$"
+
+EisenCity_Text_OwnName:
+	.string "MACHOLK: MACHOLK!!\p"
+	.string "SOMEBODY: Did he just yell his own\n"
+	.string "name?\p"
+	.string "SOMEBODY ELSE: They all do that. That\n"
+	.string "isn't the part I'm worried about.$"
+
+EisenCity_Text_StoneIsHot:
+	.string "The GAMMA STONE in your BAG is burning\n"
+	.string "hot.$"
+
+EisenCity_Text_TornCoat:
+	.string "A torn white lab coat floats past you.\p"
+	.string "There's a name tag on it.\p"
+	.string "DR. BRUSE.$"
+
+EisenCity_Text_GoAway:
+	.string "MACHOLK: Small. Go. AWAY.\p"
+	.string "His hands are shaking. His eyes are\n"
+	.string "bright yellow.\p"
+	.string "Somewhere in there is DR. BRUSE.$"
+
+EisenCity_Text_StepCloser:
+	.string "Do you step closer?$"
+
+EisenCity_Text_BackAway:
+	.string "You take one slow step back. He lets\n"
+	.string "you.$"
+
+EisenCity_Text_StillStanding:
+	.string "MACHOLK is still standing there.$"
+
+EisenCity_Text_SomebodyHums:
+	.string "MACHOLK sways, but he doesn't fall. He\n"
+	.string "picks up a piece of the steps.\p"
+	.string "…Somebody is humming.$"
+
+EisenCity_Text_HeyBigGuy:
+	.string "???: Hey, big guy.\p"
+	.string "???: It's getting late.$"
+
+EisenCity_Text_MacholkKnowsHer:
+	.string "MACHOLK: …NATASHA?$"
+
+EisenCity_Text_FistsOpen:
+	.string "JIGGLYPUFF sings something slow.\p"
+	.string "MACHOLK puts the piece of the steps\n"
+	.string "down. His fists open, one finger at a\l"
+	.string "time.$"
+
+EisenCity_Text_DidIHurtAnybody:
+	.string "DR. BRUSE: …Did I hurt anybody?\p"
+	.string "NATASHA: One MACHAMP. He had it coming.\p"
+	.string "DR. BRUSE: …Where are my clothes?\p"
+	.string "NATASHA: Most of them are in the lake.$"
+
+EisenCity_Text_SameGlowAsMine:
+	.string "DR. BRUSE: {PLAYER}. That was you? I\n"
+	.string "remember somebody small who didn't run.\p"
+	.string "The grey one got here before me. He had\n"
+	.string "the same glow I get. The same one.\p"
+	.string "Somebody copied my stone.$"
+
+EisenCity_Text_MetalHums:
+	.string "Every spoon, nail and bicycle in the\n"
+	.string "city starts to hum.$"
+
+EisenCity_Text_MagnusCollar:
+	.string "MAGNUS: You broke my steps.\p"
+	.string "DR. BRUSE: I'm so sorry. I can pay for…\p"
+	.string "MAGNUS: Quiet, please.\p"
+	.string "A steel collar floats up out of the lake\n"
+	.string "and stops above his hand.\p"
+	.string "MAGNUS: STRIKE's steel. I would know it\n"
+	.string "anywhere.\p"
+	.string "He made a copy of you, doctor. A cruel\n"
+	.string "one.$"
+
+EisenCity_Text_YouHandOverStone:
+	.string "{PLAYER} handed over the GAMMA STONE.$"
+
+EisenCity_Text_BruseOpensHand:
+	.string "DR. BRUSE opens his fist. The GAMMA\n"
+	.string "STONE has been in there the whole time.$"
+
+EisenCity_Text_Vault:
+	.string "MAGNUS: The real one goes in my vault.\n"
+	.string "The walls are as thick as a house.\p"
+	.string "There is no key. There's only me.$"
+
+EisenCity_Text_NatashaBelt:
+	.string "NATASHA: You stood in front of that\n"
+	.string "and kept your feet. Not many people do.\p"
+	.string "Here. It was supposed to hold his pants\n"
+	.string "up.$"
+
+EisenCity_Text_FindYouAShirt:
+	.string "NATASHA: Come on, big guy. Let's find\n"
+	.string "you a shirt.\p"
+	.string "DR. BRUSE: Something with some stretch\n"
+	.string "in it.$"
+
+EisenCity_Text_MagnusTrophies:
+	.string "MAGNUS: And you. I can hear seven\n"
+	.string "TROPHIES in your BAG. You want mine.\p"
+	.string "Not today.$"
+
+EisenCity_Text_MagnusSea:
+	.string "MAGNUS: Something woke up under the\n"
+	.string "sea. Every compass in my city points at\l"
+	.string "it.\p"
+	.string "It's under ROUTE 128, in a cave on the\n"
+	.string "bottom. STRIKE's submarine is parked in\l"
+	.string "the door.$"
+
+EisenCity_Text_NotParkedAnymore:
+	.string "MAGNUS: …It isn't parked there anymore.\p"
+	.string "Go and see what is calling. Then come\n"
+	.string "back, and I will show you what I'm made\l"
+	.string "of.$"
+
+EisenCity_EventScript_Woman1Macholk::
+	msgbox EisenCity_Text_Woman1Macholk, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_Woman1Macholk:
+	.string "There's a green giant on the steps of\n"
+	.string "our GYM.\p"
+	.string "He isn't smashing anything. He's just\n"
+	.string "standing there, breathing.$"
+
+EisenCity_EventScript_Woman1Afterwards::
+	msgbox EisenCity_Text_Woman1Afterwards, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_Woman1Afterwards:
+	.string "MAGNUS let somebody put a rock in his\n"
+	.string "vault.\p"
+	.string "I've lived here ten years. He won't even\n"
+	.string "tell me which wall the vault is in.$"
+
+EisenCity_EventScript_NinjaBoyMacholk::
+	msgbox EisenCity_Text_NinjaBoyMacholk, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_NinjaBoyMacholk:
+	.string "The green one threw the grey one! All\n"
+	.string "the way into the lake!\p"
+	.string "Do you think he signs things?$"
+
+EisenCity_EventScript_NinjaBoyAfterwards::
+	msgbox EisenCity_Text_NinjaBoyAfterwards, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_NinjaBoyAfterwards:
+	.string "That scientist walked past me in purple\n"
+	.string "shorts. He waved.\p"
+	.string "Best day ever.$"
+
+EisenCity_EventScript_Boy1Macholk::
+	msgbox EisenCity_Text_Boy1Macholk, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_Boy1Macholk:
+	.string "I saw his eyes from up here. He isn't\n"
+	.string "angry. He's scared.\p"
+	.string "Half this city used to look like that.$"
+
+EisenCity_EventScript_Boy1Afterwards::
+	msgbox EisenCity_Text_Boy1Afterwards, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_Boy1Afterwards:
+	.string "My compass doesn't point north\n"
+	.string "anymore.\p"
+	.string "It points at the sea. Everybody's does.$"
+
+EisenCity_EventScript_ManMacholk::
+	msgbox EisenCity_Text_ManMacholk, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_ManMacholk:
+	.string "MAGNUS told us to stay up here and not\n"
+	.string "to throw anything.\p"
+	.string "So nobody has thrown anything. That's\n"
+	.string "how things work with MAGNUS.$"
+
+EisenCity_EventScript_ManAfterwards::
+	msgbox EisenCity_Text_ManAfterwards, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_Text_ManAfterwards:
+	.string "He pulled a whole submarine out of a\n"
+	.string "cave without leaving his front door.\p"
+	.string "He looked a little bored.$"
+

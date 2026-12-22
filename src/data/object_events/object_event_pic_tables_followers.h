@@ -570,6 +570,10 @@ static const struct SpriteFrameImage sPicTable_AlakazamMega[] = {
 static const struct SpriteFrameImage sPicTable_Machop[] = {
     overworld_ascending_frames(gObjectEventPic_Machop, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Macholk[] = { // Registones
+    overworld_ascending_frames(gObjectEventPic_Macholk, 4, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_Machoke[] = {
     overworld_ascending_frames(gObjectEventPic_Machoke, 4, 4),
 };

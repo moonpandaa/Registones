@@ -1324,6 +1324,24 @@ static const struct LevelUpMove sMachopLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+static const struct LevelUpMove sMacholkLevelUpLearnset[] = { // Registones
+    LEVEL_UP_MOVE( 1, MOVE_LEER),
+    LEVEL_UP_MOVE( 1, MOVE_FOCUS_ENERGY),
+    LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
+    LEVEL_UP_MOVE(15, MOVE_REVENGE),
+    LEVEL_UP_MOVE(20, MOVE_ROCK_SLIDE),
+    LEVEL_UP_MOVE(25, MOVE_BRICK_BREAK),
+    LEVEL_UP_MOVE(30, MOVE_SCARY_FACE),
+    LEVEL_UP_MOVE(35, MOVE_STOMPING_TANTRUM),
+    LEVEL_UP_MOVE(40, MOVE_THUNDERCLAP),
+    LEVEL_UP_MOVE(45, MOVE_BULK_UP),
+    LEVEL_UP_MOVE(50, MOVE_HAMMER_ARM),
+    LEVEL_UP_MOVE(55, MOVE_EARTHQUAKE),
+    LEVEL_UP_MOVE(60, MOVE_CLOSE_COMBAT),
+    LEVEL_UP_MOVE(66, MOVE_HEAD_SMASH),
+    LEVEL_UP_END
+};
+
 static const struct LevelUpMove sMachokeLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_LOW_KICK),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
