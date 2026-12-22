@@ -85,9 +85,9 @@
 #define FLAG_BEAT_DR_RICHARDS 0x3F // Registones: won the friendly battle in the CAVE OF ORIGIN
 #define FLAG_RECEIVED_REGIMON                               0x40 // Registones: REGIMON left its cave with the player
 #define FLAG_RECEIVED_BRUSES_LEFTOVERS                      0x41 // Registones: DR. BRUSE gave the player LEFTOVERS in the CAVE OF ORIGIN
-#define FLAG_UNUSED_0x042    0x42 // Unused Flag
-#define FLAG_UNUSED_0x043    0x43 // Unused Flag
-#define FLAG_UNUSED_0x044    0x44 // Unused Flag
+#define FLAG_OPENED_SIX_DOT_DOOR                            0x42 // Registones: REGIMON opened the stone door in front of VICTORY ROAD
+#define FLAG_BEAT_JAMES_VICTORY_ROAD                        0x43 // Registones: JAMES lost his last battle at the end of VICTORY ROAD
+#define FLAG_GOT_KAMALA_GIFT                                0x44 // KAMALA in the Citadel Pokémon Center gave you a MAX REVIVE
 #define FLAG_UNUSED_0x045    0x45 // Unused Flag
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag

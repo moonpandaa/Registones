@@ -3,6 +3,7 @@ VictoryRoad_1F_MapScripts::
 	.byte 0
 
 VictoryRoad_1F_OnTransition:
+	call_if_set FLAG_BEAT_JAMES_VICTORY_ROAD, VictoryRoad_1F_EventScript_JamesIsGone
 	call_if_eq VAR_VICTORY_ROAD_1F_STATE, 1, VictoryRoad_1F_EventScript_SetEntranceWallyPos1
 	call_if_eq VAR_VICTORY_ROAD_1F_STATE, 2, VictoryRoad_1F_EventScript_SetEntranceWallyPos2
 	end
@@ -16,6 +17,122 @@ VictoryRoad_1F_EventScript_SetEntranceWallyPos2::
 	setobjectxyperm LOCALID_VICTORY_ROAD_ENTRANCE_WALLY, 3, 24
 	setobjectmovementtype LOCALID_VICTORY_ROAD_ENTRANCE_WALLY, MOVEMENT_TYPE_FACE_DOWN
 	return
+
+VictoryRoad_1F_EventScript_JamesIsGone::
+	setvar VAR_TEMP_1, 1
+	return
+
+@ ------------------------------------------------------------------ JAMES waits at the way out
+VictoryRoad_1F_EventScript_JamesTrigger1::
+	lockall
+	applymovement LOCALID_PLAYER, VictoryRoad_1F_Movement_StepDownToJames
+	goto VictoryRoad_1F_EventScript_James
+
+VictoryRoad_1F_EventScript_JamesTrigger2::
+	lockall
+	applymovement LOCALID_PLAYER, VictoryRoad_1F_Movement_FaceJames
+	goto VictoryRoad_1F_EventScript_James
+
+VictoryRoad_1F_EventScript_JamesTrigger3::
+	lockall
+	applymovement LOCALID_PLAYER, VictoryRoad_1F_Movement_StepUpToJames
+	goto VictoryRoad_1F_EventScript_James
+
+VictoryRoad_1F_EventScript_James::
+	applymovement LOCALID_VICTORY_ROAD_JAMES, VictoryRoad_1F_Movement_JamesSeesYou
+	waitmovement 0
+	msgbox VictoryRoad_1F_Text_JamesRace, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_VICTORY_ROAD_JAMES, VictoryRoad_1F_Movement_JamesLooksAway
+	waitmovement 0
+	msgbox VictoryRoad_1F_Text_JamesLineInTheDirt, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_VICTORY_ROAD_JAMES, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox VictoryRoad_1F_Text_JamesBecauseIWantTo, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	fadescreen FADE_FROM_BLACK
+	msgbox VictoryRoad_1F_Text_JamesNoExcuses, MSGBOX_DEFAULT
+	switch VAR_STARTER_MON
+	case 0, VictoryRoad_1F_EventScript_JamesVsTreecko
+	case 1, VictoryRoad_1F_EventScript_JamesVsTorchic
+	case 2, VictoryRoad_1F_EventScript_JamesVsMudkip
+	end
+
+VictoryRoad_1F_EventScript_JamesVsTreecko::
+	trainerbattle_no_intro TRAINER_GRUNT_MAGMA_HIDEOUT_11, VictoryRoad_1F_Text_JamesDefeat
+	goto VictoryRoad_1F_EventScript_JamesAfter
+
+VictoryRoad_1F_EventScript_JamesVsTorchic::
+	trainerbattle_no_intro TRAINER_GRUNT_MAGMA_HIDEOUT_12, VictoryRoad_1F_Text_JamesDefeat
+	goto VictoryRoad_1F_EventScript_JamesAfter
+
+VictoryRoad_1F_EventScript_JamesVsMudkip::
+	trainerbattle_no_intro TRAINER_GRUNT_MAGMA_HIDEOUT_13, VictoryRoad_1F_Text_JamesDefeat
+	goto VictoryRoad_1F_EventScript_JamesAfter
+
+VictoryRoad_1F_EventScript_JamesAfter::
+	msgbox VictoryRoad_1F_Text_JamesRememberAllOfIt, MSGBOX_DEFAULT
+	giveitem ITEM_FOCUS_BAND
+	msgbox VictoryRoad_1F_Text_JamesFocusBand, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_TEMP_1, 1
+	applymovement LOCALID_VICTORY_ROAD_JAMES, VictoryRoad_1F_Movement_JamesLeaves1
+	waitmovement 0
+	msgbox VictoryRoad_1F_Text_JamesEndOfTheLine, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_VICTORY_ROAD_JAMES, VictoryRoad_1F_Movement_JamesLeaves2
+	waitmovement 0
+	playse SE_EXIT
+	setflag FLAG_BEAT_JAMES_VICTORY_ROAD
+	removeobject LOCALID_VICTORY_ROAD_JAMES
+	releaseall
+	end
+
+VictoryRoad_1F_Movement_StepDownToJames:
+	walk_down
+	walk_in_place_faster_right
+	step_end
+
+VictoryRoad_1F_Movement_FaceJames:
+	walk_in_place_faster_right
+	step_end
+
+VictoryRoad_1F_Movement_StepUpToJames:
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+VictoryRoad_1F_Movement_JamesSeesYou:
+	delay_16
+	emote_exclamation_mark
+	delay_16
+	delay_16
+	walk_left
+	walk_left
+	step_end
+
+VictoryRoad_1F_Movement_JamesLooksAway:
+	walk_in_place_faster_down
+	delay_16
+	step_end
+
+VictoryRoad_1F_Movement_JamesLeaves1:
+	walk_right
+	walk_right
+	walk_right
+	walk_in_place_faster_left
+	step_end
+
+VictoryRoad_1F_Movement_JamesLeaves2:
+	walk_right
+	walk_right
+	walk_down
+	step_end
 
 VictoryRoad_1F_EventScript_WallyBattleTrigger1::
 	lockall
@@ -118,26 +235,74 @@ VictoryRoad_1F_EventScript_Katelynn::
 	msgbox VictoryRoad_1F_Text_KatelynnPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+VictoryRoad_1F_Text_JamesRace:
+	.string "JAMES: There you are! I told you I'd\n"
+	.string "race you.\p"
+	.string "JAMES: I got here yesterday. I've been\n"
+	.string "practicing what to say to you.\p"
+	.string "JAMES: …I forgot all of it.$"
+
+VictoryRoad_1F_Text_JamesLineInTheDirt:
+	.string "JAMES: Remember when we were little? We\n"
+	.string "drew a line in the dirt behind your\l"
+	.string "house and said it was the POKéMON\l"
+	.string "LEAGUE.\p"
+	.string "JAMES: We raced to it every day. You\n"
+	.string "always stepped over it first.\p"
+	.string "JAMES: When somebody else was in my\n"
+	.string "head, it was really loud in there. That\l"
+	.string "line was the only quiet thing I had\l"
+	.string "left.$"
+
+VictoryRoad_1F_Text_JamesBecauseIWantTo:
+	.string "JAMES: So battle me. Nobody's telling me\n"
+	.string "to. I just want to.\p"
+	.string "JAMES: Wait, let me heal your team first.\n"
+	.string "No excuses!$"
+
+VictoryRoad_1F_Text_JamesNoExcuses:
+	.string "JAMES: Okay! Ready? GO!$"
+
+VictoryRoad_1F_Text_JamesDefeat:
+	.string "Ha! You stepped over it first. Again.$"
+
+VictoryRoad_1F_Text_JamesRememberAllOfIt:
+	.string "JAMES: That was the best battle of my\n"
+	.string "whole life.\p"
+	.string "JAMES: And I remember ALL of it.\p"
+	.string "JAMES: Here. You gave me this when we\n"
+	.string "were seven. It was in my pocket the\l"
+	.string "whole time I was gone.$"
+
+VictoryRoad_1F_Text_JamesFocusBand:
+	.string "JAMES: I didn't know what it was. I just\n"
+	.string "knew I wasn't supposed to lose it.$"
+
+VictoryRoad_1F_Text_JamesEndOfTheLine:
+	.string "JAMES: Go and win that thing. If HE\n"
+	.string "shows up, HE has to get past two of us.\p"
+	.string "JAMES: I'm with you till the end of the\n"
+	.string "line.$"
+
 VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore:
-	.string "WALLY: Hi! {PLAYER}!\p"
-	.string "I bet you're surprised to see me here!\p"
-	.string "I made it all the way here, and it's\n"
-	.string "all thanks to you!\p"
-	.string "{PLAYER}, losing to you that time\n"
-	.string "made me stronger!\p"
-	.string "But I'm not going to lose anymore!\p"
-	.string "I'm going to win! For the POKéMON who\n"
-	.string "gave me courage and strength!\p"
-	.string "Okay… Here I come!$"
+	.string "WALLY: Hi, {PLAYER}! I bet you didn't\n"
+	.string "think you'd see ME up here!\p"
+	.string "WALLY: I used to get tired walking to\n"
+	.string "the mailbox. Yesterday I climbed a\l"
+	.string "mountain!\p"
+	.string "WALLY: You were there when I caught my\n"
+	.string "first POKéMON. It's a lot bigger now.\p"
+	.string "WALLY: Okay… Here I come!$"
 
 VictoryRoad_1F_Text_WallyEntranceDefeat:
 	.string "Wow!\n"
 	.string "{PLAYER}, you are strong, after all!$"
 
 VictoryRoad_1F_Text_WallyPostEntranceBattle:
-	.string "WALLY: I couldn't beat you today,\n"
-	.string "{PLAYER}, but one of these days, I'll\l"
-	.string "catch up to you!$"
+	.string "WALLY: I lost, and I'm not even sad!\n"
+	.string "Isn't that weird?\p"
+	.string "WALLY: I'm going to stay here a while.\n"
+	.string "Everybody on this road is so cool!$"
 
 VictoryRoad_1F_Text_WallyIntro:
 	.string "WALLY: Hi! {PLAYER}!\p"
@@ -156,63 +321,62 @@ VictoryRoad_1F_Text_WallyPostBattle:
 	.string "And challenge the POKéMON LEAGUE!$"
 
 VictoryRoad_1F_Text_EdgarIntro:
-	.string "I've made it this far a couple times,\n"
-	.string "but the last stretch is so long…$"
+	.string "I can do this all day.$"
 
 VictoryRoad_1F_Text_EdgarDefeat:
-	.string "My dream ends here again…$"
+	.string "…I can do this again tomorrow.$"
 
 VictoryRoad_1F_Text_EdgarPostBattle:
-	.string "You've made it this far. Keep the\n"
-	.string "momentum going and become the\l"
-	.string "CHAMPION! If anyone can, it's you!$"
+	.string "Everybody who ever wanted to be a hero\n"
+	.string "trains on this road.\p"
+	.string "It's not about winning. It's about\n"
+	.string "getting back up.$"
 
 VictoryRoad_1F_Text_AlbertIntro:
-	.string "I didn't come all this way to lose now.\n"
-	.string "That possibility doesn't exist!$"
+	.string "Oh wow, it's you! Hi! I'm LANG. I'm going\n"
+	.string "to go really small now.\p"
+	.string "And then REALLY big.$"
 
 VictoryRoad_1F_Text_AlbertDefeat:
-	.string "Impossible…\n"
-	.string "I lost?$"
+	.string "That's usually where people get scared!$"
 
 VictoryRoad_1F_Text_AlbertPostBattle:
-	.string "I lost here…\p"
-	.string "That means I lack the qualifications\n"
-	.string "to become the CHAMPION…$"
+	.string "I'm a huge fan. And sometimes a tiny\n"
+	.string "one.$"
 
 VictoryRoad_1F_Text_HopeIntro:
-	.string "This seemingly infinite and harsh road\n"
-	.string "lives up to its name of VICTORY.$"
+	.string "LANG told you we're partners, right?\p"
+	.string "He didn't mention that I trained him.$"
 
 VictoryRoad_1F_Text_HopeDefeat:
-	.string "Your battle style is fantastic…$"
+	.string "I should've worn the wings.$"
 
 VictoryRoad_1F_Text_HopePostBattle:
-	.string "You seem to have the potential for\n"
-	.string "becoming the CHAMPION.$"
+	.string "His suit is louder. Mine has wings. I\n"
+	.string "bring it up a lot.$"
 
 VictoryRoad_1F_Text_QuincyIntro:
-	.string "What is the VICTORY ROAD?\n"
-	.string "I'll tell you if you win!$"
+	.string "Look around. Everybody here has a\n"
+	.string "dragon or a giant robot.\p"
+	.string "I have a bird with a bow.$"
 
 VictoryRoad_1F_Text_QuincyDefeat:
-	.string "Okay!\n"
-	.string "Well done!$"
+	.string "Okay. That looked bad.$"
 
 VictoryRoad_1F_Text_QuincyPostBattle:
-	.string "Getting through here safely--that's\n"
-	.string "the final test for any TRAINER aiming\l"
-	.string "to become the POKéMON CHAMPION.\p"
-	.string "That's why it's called the VICTORY\n"
-	.string "ROAD.$"
+	.string "My knees hurt, I'm going deaf in one\n"
+	.string "ear, and I still showed up.\p"
+	.string "That's the whole job.$"
 
 VictoryRoad_1F_Text_KatelynnIntro:
-	.string "I have nothing to say to anyone\n"
-	.string "that's come this far. Come on!$"
+	.string "I'm KATE! The one behind you is CLINT.\n"
+	.string "He says he's not my teacher.\p"
+	.string "He's my teacher.$"
 
 VictoryRoad_1F_Text_KatelynnDefeat:
-	.string "This is a disgrace…$"
+	.string "My dog wants to say something about\n"
+	.string "that.$"
 
 VictoryRoad_1F_Text_KatelynnPostBattle:
-	.string "Humph, go right on ahead.\n"
-	.string "See if I care.$"
+	.string "Want half a pizza? The dog ate the\n"
+	.string "other half.$"

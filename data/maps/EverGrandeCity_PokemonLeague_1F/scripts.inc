@@ -120,18 +120,21 @@ EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay:
 	step_end
 
 EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
-	.string "Beyond this point, only those TRAINERS\n"
-	.string "who have collected all the GYM BADGES\l"
-	.string "are permitted to enter.\p"
-	.string "TRAINER, let us confirm that you have\n"
-	.string "all the GYM BADGES.$"
+	.string "Halt! Past this point you need all\n"
+	.string "eight TROPHIES.\p"
+	.string "He was expecting you at this exact\n"
+	.string "minute, by the way.\p"
+	.string "It's a little creepy. You get used\n"
+	.string "to it.\p"
+	.string "TROPHIES, please.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
-	.string "You haven't obtained all the BADGES.\p"
-	.string "If you're bound for the POKéMON\n"
-	.string "LEAGUE, you must return with them.$"
+	.string "That's not eight.\p"
+	.string "Huh. He said you'd have eight.\n"
+	.string "Come back when he's right.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_GoForth:
-	.string "TRAINER! Believe in yourself and your\n"
-	.string "POKéMON, and go forth!$"
+	.string "Eight! Go on in.\p"
+	.string "There's no way back out until it's\n"
+	.string "over. Good luck!$"
 

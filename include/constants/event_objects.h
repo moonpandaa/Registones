@@ -443,7 +443,9 @@ enum
     OBJ_EVENT_GFX_STONE_STAND_A, // Registones
     OBJ_EVENT_GFX_STONE_STAND_B, // Registones
     OBJ_EVENT_GFX_REGIMON_ASLEEP, // Registones
-    OBJ_EVENT_GFX_CARVED_SLAB, // Registones
+    OBJ_EVENT_GFX_CARVED_SLAB,
+    OBJ_EVENT_GFX_SIX_DOT_DOOR_A,
+    OBJ_EVENT_GFX_SIX_DOT_DOOR_B, // Registones
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -668,6 +670,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_STONE_STAND_B                   0x11F6 // Registones
 #define OBJ_EVENT_PAL_TAG_REGIMON_ASLEEP                  0x11F7 // Registones
 #define OBJ_EVENT_PAL_TAG_CARVED_SLAB                     0x11F8 // Registones
+#define OBJ_EVENT_PAL_TAG_SIX_DOT_DOOR                    0x11F9 // Registones
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001

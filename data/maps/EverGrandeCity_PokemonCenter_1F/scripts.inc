@@ -29,6 +29,19 @@ EverGrandeCity_PokemonCenter_1F_EventScript_ExpertM::
 	msgbox EverGrandeCity_PokemonCenter_1F_Text_BelieveInYourPokemon, MSGBOX_NPC
 	end
 
+Citadel_PokemonCenter_1F_EventScript_Kamala::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_KAMALA_GIFT, Citadel_PokemonCenter_1F_EventScript_KamalaAfter
+	msgbox Citadel_PokemonCenter_1F_Text_KamalaFan, MSGBOX_DEFAULT
+	giveitem ITEM_MAX_REVIVE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_GOT_KAMALA_GIFT
+Citadel_PokemonCenter_1F_EventScript_KamalaAfter::
+	msgbox Citadel_PokemonCenter_1F_Text_KamalaSequel, MSGBOX_DEFAULT
+	release
+	end
+
 EverGrandeCity_PokemonCenter_1F_EventScript_Scott::
 	lock
 	faceplayer
@@ -74,17 +87,17 @@ EverGrandeCity_PokemonCenter_1F_Movement_ScottExit:
 	step_end
 
 EverGrandeCity_PokemonCenter_1F_Text_LeagueAfterVictoryRoad:
-	.string "The POKéMON LEAGUE is only a short\n"
-	.string "distance after the VICTORY ROAD.\p"
-	.string "If you've come this far, what choice\n"
-	.string "do you have but to keep going?$"
+	.string "Every clock in CITADEL shows a\n"
+	.string "different time.\p"
+	.string "We asked the CHAMPION to fix it.\p"
+	.string "He said they're all correct.$"
 
 EverGrandeCity_PokemonCenter_1F_Text_BelieveInYourPokemon:
-	.string "The long and harrowing VICTORY ROAD…\p"
-	.string "It's like reliving the path one has\n"
-	.string "traveled in life…\p"
-	.string "Believe in your POKéMON and give it\n"
-	.string "your very best!$"
+	.string "I was lost in VICTORY ROAD for\n"
+	.string "forty years.\p"
+	.string "My wife says it was one afternoon.\p"
+	.string "Rest up here. The doors up at the\n"
+	.string "LEAGUE only open one way.$"
 
 EverGrandeCity_PokemonCenter_1F_Text_ScottHappyForYou:
 	.string "SCOTT: {PLAYER}{KUN}, you've clawed your\n"
@@ -97,3 +110,18 @@ EverGrandeCity_PokemonCenter_1F_Text_ScottHappyForYou:
 	.string "Okay, {PLAYER}{KUN}.\n"
 	.string "Go for greatness!$"
 
+Citadel_PokemonCenter_1F_Text_KamalaFan:
+	.string "Oh my gosh. Oh my GOSH.\n"
+	.string "You're {PLAYER}!\p"
+	.string "KAMALA: I run your fan club!\n"
+	.string "It's me and my mom so far.\p"
+	.string "I wrote a story about you.\n"
+	.string "It's eighty pages.\p"
+	.string "You save the world, and then there's\n"
+	.string "a dance number.\p"
+	.string "Here. For good luck.$"
+
+Citadel_PokemonCenter_1F_Text_KamalaSequel:
+	.string "KAMALA: If you win, I have to write\n"
+	.string "a sequel.\p"
+	.string "Please win. I already have a title.$"

@@ -162,7 +162,7 @@ VerdanturfTown_WandasHouse_Text_IfAnythingHappenedToWally:
 	.string "parents in OCTAVIA in the eye…$"
 
 VerdanturfTown_WandasHouse_Text_WallyWasInEverGrande:
-	.string "WALLY was in EVER GRANDE?\p"
+	.string "WALLY was in CITADEL?\p"
 	.string "His parents in OCTAVIA would be\n"
 	.string "astonished to hear that!$"
 

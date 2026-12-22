@@ -2326,11 +2326,11 @@ bool8 ScrCmd_checkfieldmove(struct ScriptContext *ctx)
         if (!species)
             break;
         // Registones: no HMs needed. A Pokémon that knows the move, could learn it,
-        // or (for Surf) is Water type can use it. Badge checks still apply above.
+        // or (for Surf, Dive and Waterfall) is Water type can use it. Badge checks still apply above.
         if (!GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG)
          && (MonKnowsMove(&gParties[B_TRAINER_PLAYER][i], move) == TRUE
           || CanLearnTeachableMove(species, move)
-          || (move == MOVE_SURF && (GetSpeciesType(species, 0) == TYPE_WATER || GetSpeciesType(species, 1) == TYPE_WATER))))
+          || ((move == MOVE_SURF || move == MOVE_DIVE || move == MOVE_WATERFALL) && (GetSpeciesType(species, 0) == TYPE_WATER || GetSpeciesType(species, 1) == TYPE_WATER))))
         {
             gSpecialVar_Result = i;
             gSpecialVar_0x8004 = species;

@@ -254,6 +254,10 @@ CaveOfOrigin_B1F_EventScript_RichardsExplains::
 	applymovement LOCALID_CAVE_RICHARDS, CaveOfOrigin_B1F_Movement_HoldsUpHand
 	waitmovement 0
 	msgbox CaveOfOrigin_B1F_Text_TheOtherHand, MSGBOX_DEFAULT
+	msgbox CaveOfOrigin_B1F_Text_WaterfallInTheWay, MSGBOX_DEFAULT
+	giveitem ITEM_HM_WATERFALL
+	setflag FLAG_RECEIVED_HM_WATERFALL
+	msgbox CaveOfOrigin_B1F_Text_WaterfallGoesUp, MSGBOX_DEFAULT
 	closemessage
 CaveOfOrigin_B1F_EventScript_Done::
 	releaseall
@@ -515,6 +519,15 @@ CaveOfOrigin_B1F_Text_TheOtherHand:
 	.string "dots on it. Nobody has ever opened it.\p"
 	.string "DR. RICHARDS: Nobody ever walked up to\n"
 	.string "it with REGIMON, either.$"
+
+CaveOfOrigin_B1F_Text_WaterfallInTheWay:
+	.string "DR. RICHARDS: There's also a waterfall\n"
+	.string "in front of it. My wife says I always\l"
+	.string "forget the practical part.$"
+
+CaveOfOrigin_B1F_Text_WaterfallGoesUp:
+	.string "DR. RICHARDS: Any WATER POKéMON will\n"
+	.string "carry you up. Hold on to your hat.$"
 
 CaveOfOrigin_B1F_Text_EmptyStand:
 	.string "A stone stand with a hollow on top. It's\n"

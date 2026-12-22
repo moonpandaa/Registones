@@ -148,6 +148,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IvoryPiece;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkySpear;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalfShip;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StoneStandA;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SixDotDoorA;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SixDotDoorB;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StoneStandB;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RegimonAsleep;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CarvedSlab;
@@ -704,10 +706,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SKY_SPEAR] = &gObjectEventGraphicsInfo_SkySpear, // Registones
     [OBJ_EVENT_GFX_HALF_SHIP] = &gObjectEventGraphicsInfo_HalfShip, // Registones
     [OBJ_EVENT_GFX_STONE_STAND_A] = &gObjectEventGraphicsInfo_StoneStandA, // Registones
+    [OBJ_EVENT_GFX_SIX_DOT_DOOR_A] = &gObjectEventGraphicsInfo_SixDotDoorA, // Registones
+    [OBJ_EVENT_GFX_SIX_DOT_DOOR_B] = &gObjectEventGraphicsInfo_SixDotDoorB, // Registones
     [OBJ_EVENT_GFX_STONE_STAND_B] = &gObjectEventGraphicsInfo_StoneStandB, // Registones
     [OBJ_EVENT_GFX_REGIMON_ASLEEP] = &gObjectEventGraphicsInfo_RegimonAsleep, // Registones
     [OBJ_EVENT_GFX_CARVED_SLAB] = &gObjectEventGraphicsInfo_CarvedSlab, // Registones
-#if IS_FRLG
+#if IS_FRLG || OW_FRLG_PEOPLE
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,
     [OBJ_EVENT_GFX_RED_SURF] =                 &gObjectEventGraphicsInfo_RedSurf,
@@ -852,7 +856,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_DEOXYS_A]                 = &gObjectEventGraphicsInfo_DeoxysA,
     [OBJ_EVENT_GFX_DEOXYS_N]                 = &gObjectEventGraphicsInfo_DeoxysN,
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
-#endif // IS_FRLG
+#endif // IS_FRLG || OW_FRLG_PEOPLE
 };
 
 const struct ObjectEventGraphicsInfo *const gMauvilleOldManGraphicsInfoPointers[] = {
