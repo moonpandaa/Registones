@@ -502,6 +502,9 @@ const u16 gTrainerPalette_Daughter[] = INCGFX_U16("graphics/trainers/front_pics/
 const u8 gTrainerBackPic_Scarlet[] = INCGFX_U8("graphics/trainers/back_pics/scarlet.png", ".4bpp");
 const u16 gTrainerBackPicPalette_Scarlet[] = INCGFX_U16("graphics/trainers/back_pics/scarlet.png", ".gbapal");
 
+const u8 gTrainerBackPic_James[] = INCGFX_U8("graphics/trainers/back_pics/james.png", ".4bpp");
+const u16 gTrainerBackPicPalette_James[] = INCGFX_U16("graphics/trainers/back_pics/james.png", ".gbapal");
+
 const u8 gTrainerBackPic_Steven[] = INCGFX_U8("graphics/trainers/back_pics/steven.png", ".4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCGFX_U8("graphics/trainers/back_pics/pokedude.png", ".4bpp");
 const u8 gTrainerBackPic_OldMan[] = INCGFX_U8("graphics/trainers/back_pics/old_man.png", ".4bpp");
@@ -1263,6 +1266,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_JAMES_SOLDIER] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_JamesSoldier, gTrainerPalette_JamesSoldier),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_James, gTrainerBackPicPalette_James, sBackAnims_Hoenn), // when he fights at your side
     },
     [TRAINER_PIC_IVORY] =
     {

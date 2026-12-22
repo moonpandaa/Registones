@@ -133,5 +133,6 @@ enum RockSmashResult {
 #define STONE_GLOW_MIND     4
 #define STONE_GLOW_TIME     5
 #define STONE_GLOW_VICTOR   6
+#define STONE_GLOW_BROKEN_SKY 7 // not a stone: the light over EISEN CITY during the invasion
 
 #endif // GUARD_CONSTANTS_FIELD_SPECIALS_H

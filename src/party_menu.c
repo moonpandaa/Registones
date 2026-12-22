@@ -3173,11 +3173,9 @@ static void CB2_ShowPokemonSummaryScreen(void)
 
         UpdatePartyToBattleOrder();
 
-        if (IsHalfTeamMultiBattle())
-        {
-            if (PlayerAndPartnerSharePartyMenu())
-                GetMultiPartyForSummaryScreen();
-        }
+        // Must match the check in CB2_ReturnToPartyMenuFromSummaryScreen. If only one of the two runs, a party member is lost.
+        if (gPartyMenu.layout == PARTY_LAYOUT_MULTI)
+            GetMultiPartyForSummaryScreen();
 
         if (gPartyMenu.layout == PARTY_LAYOUT_MULTI_FULL_PARTNER)
             ShowPokemonSummaryScreen(SUMMARY_MODE_LOCK_MOVES, gParties[B_TRAINER_PARTNER], gPartyMenu.slotId, CalculatePartyCount(B_TRAINER_PARTNER) - 1, CB2_ReturnToPartyMenuFromSummaryScreen);
@@ -3198,10 +3196,8 @@ static void CB2_ShowPokemonSummaryScreen(void)
 
 void CB2_ReturnToPartyMenuFromSummaryScreen(void)
 {
-    if (HasAnyBattleFlags(BATTLE_TYPE_MULTI) && PlayerAndPartnerSharePartyMenu() && gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE)
-    {
+    if (gPartyMenu.menuType == PARTY_MENU_TYPE_IN_BATTLE && gPartyMenu.layout == PARTY_LAYOUT_MULTI)
         RestoreMultiPartyFromSummaryScreen();
-    }
 
     gPaletteFade.bufferTransferDisabled = TRUE;
     gPartyMenu.slotId = gLastViewedMonIndex;

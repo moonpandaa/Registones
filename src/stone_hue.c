@@ -38,6 +38,8 @@ struct StonePlace
     u8 stone;
     u8 localId; // LOCALID_NONE: only the light reaches this room, not the stone itself
     u8 strength; // out of 16
+    u8 firstState;
+    u8 endState; // the state in which the light is gone. 0 = the usual, 2
 };
 
 static const struct StonePlace sStonePlaces[] =
@@ -56,6 +58,8 @@ static const struct StonePlace sStonePlaces[] =
     {MAP_SEAFLOOR_CAVERN_ROOM3, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 8},
     {MAP_SEAFLOOR_CAVERN_ROOM8, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 10},
     {MAP_SEAFLOOR_CAVERN_ROOM9, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_SEAFLOOR_CAVERN_HAND, HUE_STRENGTH_MAX},
+    // Not a stone: this is what the hole in the sky does to the light over the city
+    {MAP_SOOTOPOLIS_CITY, VAR_EISEN_CITY_STATE, STONE_GLOW_BROKEN_SKY, LOCALID_NONE, 9, .firstState = 4, .endState = 6},
 };
 
 static const u16 sStoneColors[] =
@@ -67,6 +71,7 @@ static const u16 sStoneColors[] =
     [STONE_GLOW_MIND]    = RGB(31, 27, 4),
     [STONE_GLOW_TIME]    = RGB(3, 28, 15),
     [STONE_GLOW_VICTOR]  = RGB(4, 22, 6),
+    [STONE_GLOW_BROKEN_SKY] = RGB(20, 3, 7),
 };
 
 static const u32 sStoneGlow_Gfx[] = INCGFX_U32("graphics/stone_glow/glow.png", ".4bpp.smol");
@@ -125,6 +130,18 @@ static const struct StonePlace *GetCurrentStonePlace(void)
     return NULL;
 }
 
+static bool32 IsStonePlaceLit(const struct StonePlace *place)
+{
+    u32 state, endState;
+
+    if (place == NULL)
+        return FALSE;
+
+    state = VarGet(place->stateVar);
+    endState = place->endState ? place->endState : 2;
+    return state >= place->firstState && state < endState;
+}
+
 // Dims a colour and trades what colour it is for the stone's, as if the stone were the only light in the room
 static u16 GetHuedColor(u16 color, u16 hue, u32 strength)
 {
@@ -147,7 +164,7 @@ void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
     u32 i;
     const struct StonePlace *place = GetCurrentStonePlace();
 
-    if (place == NULL || VarGet(place->stateVar) >= 2)
+    if (!IsStonePlaceLit(place))
         return;
 
     for (i = offset; i < offset + count; i++)
@@ -265,7 +282,7 @@ static void Task_WaitForStoneGlow(u8 taskId)
 {
     const struct StonePlace *place = GetCurrentStonePlace();
 
-    if (place == NULL || VarGet(place->stateVar) >= 2)
+    if (!IsStonePlaceLit(place))
         DestroyTask(taskId);
     else if (++gTasks[taskId].data[0] % 8 == 0 && !IsStoneGlowOnScreen())
         CreateStoneGlow(place->stone, place->localId);
@@ -276,7 +293,7 @@ void TryCreateStoneGlow(void)
 {
     const struct StonePlace *place = GetCurrentStonePlace();
 
-    if (place == NULL || VarGet(place->stateVar) >= 2 || place->localId == LOCALID_NONE)
+    if (!IsStonePlaceLit(place) || place->localId == LOCALID_NONE)
         return;
 
     CreateStoneGlow(place->stone, place->localId);

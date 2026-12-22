@@ -27,6 +27,7 @@ SootopolisCity_Mart_Pokemart:
 SootopolisCity_Mart_EventScript_FatMan::
 	lock
 	faceplayer
+	goto_if_between VAR_EISEN_CITY_STATE, 4, 5, SootopolisCity_Mart_EventScript_FatManSkyOpen
 	goto_if_ge VAR_SKY_PILLAR_STATE, 2, SootopolisCity_Mart_EventScript_FatManNoLegendaries
 	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_Mart_EventScript_FatManNoLegendaries
 	msgbox SootopolisCity_Mart_Text_TooScaryOutside, MSGBOX_DEFAULT
@@ -41,6 +42,7 @@ SootopolisCity_Mart_EventScript_FatManNoLegendaries::
 SootopolisCity_Mart_EventScript_Gentleman::
 	lock
 	faceplayer
+	goto_if_between VAR_EISEN_CITY_STATE, 4, 5, SootopolisCity_Mart_EventScript_GentlemanSkyOpen
 	goto_if_ge VAR_SKY_PILLAR_STATE, 2, SootopolisCity_Mart_EventScript_GentlemanNoLegendaries
 	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_Mart_EventScript_GentlemanNoLegendaries
 	msgbox SootopolisCity_Mart_Text_DidSomethingAwaken, MSGBOX_DEFAULT
@@ -51,6 +53,27 @@ SootopolisCity_Mart_EventScript_GentlemanNoLegendaries::
 	msgbox SootopolisCity_Mart_Text_FullRestoreItemOfDreams, MSGBOX_DEFAULT
 	release
 	end
+
+SootopolisCity_Mart_EventScript_FatManSkyOpen::
+	msgbox SootopolisCity_Mart_Text_FatManSkyOpen, MSGBOX_DEFAULT
+	release
+	end
+
+SootopolisCity_Mart_EventScript_GentlemanSkyOpen::
+	msgbox SootopolisCity_Mart_Text_GentlemanSkyOpen, MSGBOX_DEFAULT
+	release
+	end
+
+SootopolisCity_Mart_Text_FatManSkyOpen:
+	.string "If the world is ending, are these half\n"
+	.string "price?\p"
+	.string "He says no.$"
+
+SootopolisCity_Mart_Text_GentlemanSkyOpen:
+	.string "The sky opened up, and the clerk hasn't\n"
+	.string "even looked out of the window.\p"
+	.string "“Twenty minutes until my break,” he\n"
+	.string "said.$"
 
 SootopolisCity_Mart_Text_PPUpIsGreat:
 	.string "PP UP is great!\p"

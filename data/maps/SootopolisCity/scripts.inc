@@ -8,6 +8,7 @@ SootopolisCity_MapScripts::
 
 SootopolisCity_OnLoad:
 	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+	call_if_between VAR_EISEN_CITY_STATE, 4, 5, SootopolisCity_EventScript_LockHouseDoors
 	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_LegendariesNotArrived
 	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockHouseDoors
 	end
@@ -155,6 +156,11 @@ SootopolisCity_OnResume:
 
 SootopolisCity_OnFrame:
 	map_script_2 VAR_TEMP_1, 1, EisenCity_EventScript_TwoGiants
+	map_script_2 VAR_TEMP_1, 2, EisenCity_EventScript_TheSkyOpens
+	map_script_2 VAR_EISEN_SCENE, 1, EisenCity_EventScript_ThreeSpears
+	map_script_2 VAR_EISEN_SCENE, 2, EisenCity_EventScript_GeneralsLand
+	map_script_2 VAR_EISEN_SCENE, 3, EisenCity_EventScript_GeneralsAgain
+	map_script_2 VAR_EISEN_SCENE, 4, EisenCity_EventScript_BackAtTheLake
 	map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_StartLegendariesScene
 	map_script_2 VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_StartRayquazaScene
 	.2byte 0
@@ -656,6 +662,8 @@ SootopolisCity_EventScript_CaveOfOriginExpert::
 	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_ExpertPostLegendaries
 	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_ExpertLegendaries
 	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 2, SootopolisCity_EventScript_ExpertLeadToCave
+	goto_if_eq VAR_EISEN_CITY_STATE, 4, EisenCity_EventScript_ExpertFork
+	goto_if_ge VAR_EISEN_CITY_STATE, 5, EisenCity_EventScript_ExpertForkGone
 	msgbox SootopolisCity_Text_CaveOfOriginPleaseLeave, MSGBOX_DEFAULT
 	release
 	end
@@ -757,6 +765,8 @@ SootopolisCity_EventScript_Man::
 	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_ManPostLegendaries
 	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_ManMacholk
 	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_ManAfterwards
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_ManSkyClosed
+	goto_if_ge VAR_EISEN_CITY_STATE, 4, EisenCity_EventScript_ManSkyOpen
 	msgbox SootopolisCity_Text_NoOrdinaryTourist, MSGBOX_DEFAULT
 	release
 	end
@@ -774,6 +784,7 @@ SootopolisCity_EventScript_Woman1::
 	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 2, SootopolisCity_EventScript_Woman1Legendaries
 	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_Woman1Macholk
 	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_Woman1Afterwards
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_Woman1SkyClosed
 	msgbox SootopolisCity_Text_SootopolisSkyBeautiful, MSGBOX_DEFAULT
 	release
 	end
@@ -812,6 +823,7 @@ SootopolisCity_EventScript_NinjaBoy::
 SootopolisCity_EventScript_NinjaBoyNormal::
 	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_NinjaBoyMacholk
 	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_NinjaBoyAfterwards
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_NinjaBoySkyClosed
 	msgbox SootopolisCity_Text_WonderWhatWorldIsLike, MSGBOX_DEFAULT
 	release
 	end
@@ -848,6 +860,7 @@ SootopolisCity_EventScript_Boy1GameClear::
 SootopolisCity_EventScript_Boy1Normal::
 	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_Boy1Macholk
 	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_Boy1Afterwards
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_Boy1SkyClosed
 	msgbox SootopolisCity_Text_PhysicallyFitLivingHere, MSGBOX_DEFAULT
 	release
 	end
@@ -1701,7 +1714,20 @@ EisenCity_EventScript_SetUp::
 	setflag FLAG_TEMP_D
 	setflag FLAG_TEMP_F
 	setflag FLAG_TEMP_10
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
+	setflag FLAG_TEMP_15
+	setflag FLAG_TEMP_16
+	setflag FLAG_TEMP_17
+	setflag FLAG_TEMP_18
+	setflag FLAG_TEMP_19
+	setflag FLAG_TEMP_1A
+	setflag FLAG_TEMP_1B
 	setvar VAR_TEMP_1, 0
+	goto_if_eq VAR_EISEN_CITY_STATE, 3, EisenCity_EventScript_SetUpArrival
+	goto_if_eq VAR_EISEN_CITY_STATE, 4, EisenCity_EventScript_SetUpSpears
+	goto_if_eq VAR_EISEN_CITY_STATE, 5, EisenCity_EventScript_SetUpGenerals
 	goto_if_ge VAR_EISEN_CITY_STATE, 2, Common_EventScript_NopReturn
 	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_SetUpMacholk
 	goto_if_eq VAR_STRIKES_LAB_STATE, 0, Common_EventScript_NopReturn
@@ -2356,3 +2382,1192 @@ EisenCity_Text_ManAfterwards:
 	.string "cave without leaving his front door.\p"
 	.string "He looked a little bored.$"
 
+@ ---------------------------------------------------------------- the invasion
+EisenCity_EventScript_SetUpArrival::
+	setvar VAR_TEMP_1, 2
+	return
+
+EisenCity_EventScript_SetUpShore::
+	setflag FLAG_TEMP_11 @ everybody is hiding inside
+	clearflag FLAG_TEMP_12
+	clearflag FLAG_TEMP_13
+	clearflag FLAG_TEMP_1A
+	return
+
+EisenCity_EventScript_SetUpSpears::
+	call EisenCity_EventScript_SetUpShore
+	call_if_eq VAR_EISEN_SCENE, 1, EisenCity_EventScript_JamesIsLate
+	clearflag FLAG_TEMP_17
+	clearflag FLAG_TEMP_18
+	clearflag FLAG_TEMP_19
+	call EisenCity_EventScript_CountSpears
+	return
+
+EisenCity_EventScript_JamesIsLate::
+	setflag FLAG_TEMP_13
+	return
+
+EisenCity_EventScript_SetUpGenerals::
+	call EisenCity_EventScript_SetUpShore
+	goto_if_eq VAR_EISEN_SCENE, 2, Common_EventScript_NopReturn
+	setobjectxyperm LOCALID_EISEN_JAMES, 42, 39
+	clearflag FLAG_TEMP_14
+	clearflag FLAG_TEMP_15
+	return
+
+@ A spear is gone once both of its guards let go of it. VAR_TEMP_2 = how many are gone
+EisenCity_EventScript_CountSpears::
+	setvar VAR_TEMP_2, 0
+	call EisenCity_EventScript_CheckSpear1
+	call EisenCity_EventScript_CheckSpear2
+	call EisenCity_EventScript_CheckSpear3
+	return
+
+EisenCity_EventScript_CheckSpear1::
+	goto_if_not_defeated TRAINER_GRUNT_MAGMA_HIDEOUT_5, Common_EventScript_NopReturn
+	goto_if_not_defeated TRAINER_GRUNT_MAGMA_HIDEOUT_6, Common_EventScript_NopReturn
+	setflag FLAG_TEMP_17
+	addvar VAR_TEMP_2, 1
+	return
+
+EisenCity_EventScript_CheckSpear2::
+	goto_if_not_defeated TRAINER_GRUNT_MAGMA_HIDEOUT_7, Common_EventScript_NopReturn
+	goto_if_not_defeated TRAINER_GRUNT_MAGMA_HIDEOUT_8, Common_EventScript_NopReturn
+	setflag FLAG_TEMP_18
+	addvar VAR_TEMP_2, 1
+	return
+
+EisenCity_EventScript_CheckSpear3::
+	goto_if_not_defeated TRAINER_GRUNT_MAGMA_HIDEOUT_9, Common_EventScript_NopReturn
+	goto_if_not_defeated TRAINER_GRUNT_MAGMA_HIDEOUT_10, Common_EventScript_NopReturn
+	setflag FLAG_TEMP_19
+	addvar VAR_TEMP_2, 1
+	return
+
+EisenCity_EventScript_TheSkyOpens::
+	lockall
+	setvar VAR_TEMP_1, 0
+	setrespawn HEAL_LOCATION_SOOTOPOLIS_CITY
+	delay 40
+	playse SE_M_EARTHQUAKE
+	call EisenCity_EventScript_BigShake
+	msgbox EisenCity_Text_BirdsStop, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	setvar VAR_EISEN_CITY_STATE, 4
+	setvar VAR_EISEN_SCENE, 0
+	setflag FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_STEVEN @ SCARLET is on her way here
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, FALSE
+	special Script_DoHoleInTheSkyScene
+	waitstate
+	delay 30
+	playse SE_M_EARTHQUAKE
+	call EisenCity_EventScript_SmallShake
+	msgbox EisenCity_Text_DownToTheLake, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_EISEN_SCENE, 1
+	setflag FLAG_HIDE_MAP_NAME_POPUP
+	warp MAP_SOOTOPOLIS_CITY, 43, 39
+	waitstate
+	end
+
+EisenCity_EventScript_ThreeSpears::
+	lockall
+	setvar VAR_EISEN_SCENE, 0
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_EISEN_MAGNUS_SHORE, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 20
+	msgbox EisenCity_Text_HoleInMySky, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_ScarletHoldsIt, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_NailedOpen, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_STARAPTOR, CRY_MODE_NORMAL
+	delay 40
+	clearflag FLAG_TEMP_13
+	addobject LOCALID_EISEN_JAMES
+	applymovement LOCALID_EISEN_JAMES, EisenCity_Movement_FlyDown
+	waitmovement 0
+	playse SE_LEDGE
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox EisenCity_Text_JamesDontLook, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_ScarletYoureYou, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox EisenCity_Text_WhereTheyAre, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_JamesStays, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_MAGNUS_SHORE, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	releaseall
+	end
+
+EisenCity_EventScript_MagnusShore::
+	lock
+	faceplayer
+	goto_if_eq VAR_EISEN_CITY_STATE, 5, EisenCity_EventScript_MagnusHasTheirBoots
+	msgbox EisenCity_Text_WhereTheyAre, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_MagnusHasTheirBoots::
+	msgbox EisenCity_Text_MagnusBoots, MSGBOX_DEFAULT
+	goto EisenCity_EventScript_FightGenerals
+	end
+
+EisenCity_EventScript_Scarlet::
+	lock
+	goto_if_eq VAR_EISEN_CITY_STATE, 5, EisenCity_EventScript_ScarletHurry
+	msgbox EisenCity_Text_ScarletCantMove, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_ScarletHurry::
+	msgbox EisenCity_Text_ScarletHurry, MSGBOX_DEFAULT
+	goto EisenCity_EventScript_FightGenerals
+	end
+
+EisenCity_EventScript_James::
+	lock
+	faceplayer
+	goto_if_eq VAR_EISEN_CITY_STATE, 5, EisenCity_EventScript_JamesReady
+	msgbox EisenCity_Text_JamesGuards, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_JamesReady::
+	msgbox EisenCity_Text_JamesYouOkay, MSGBOX_DEFAULT
+	goto EisenCity_EventScript_FightGenerals
+	end
+
+EisenCity_EventScript_Generals::
+	lock
+	msgbox EisenCity_Text_GeneralsStuck, MSGBOX_DEFAULT
+	goto EisenCity_EventScript_FightGenerals
+	end
+
+EisenCity_EventScript_FightGenerals::
+	msgbox EisenCity_Text_FightThem, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, EisenCity_EventScript_FightGeneralsYes
+	msgbox EisenCity_Text_NotYet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_EventScript_FightGeneralsYes::
+	closemessage
+	setvar VAR_EISEN_SCENE, 3
+	setflag FLAG_HIDE_MAP_NAME_POPUP
+	warpsilent MAP_SOOTOPOLIS_CITY, 43, 39
+	waitstate
+	end
+
+@ ---- the spears
+EisenCity_EventScript_Spear::
+	msgbox EisenCity_Text_SpearHums, MSGBOX_SIGN
+	end
+
+EisenCity_EventScript_SpearGuard1::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_5, EisenCity_Text_Guard1Intro, EisenCity_Text_Guard1Defeat, EisenCity_EventScript_LetGo1
+	msgbox EisenCity_Text_Guard1Post, MSGBOX_AUTOCLOSE
+	end
+
+EisenCity_EventScript_SpearGuard2::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_6, EisenCity_Text_Guard2Intro, EisenCity_Text_Guard2Defeat, EisenCity_EventScript_LetGo1
+	msgbox EisenCity_Text_Guard2Post, MSGBOX_AUTOCLOSE
+	end
+
+EisenCity_EventScript_SpearGuard3::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_7, EisenCity_Text_Guard3Intro, EisenCity_Text_Guard3Defeat, EisenCity_EventScript_LetGo2
+	msgbox EisenCity_Text_Guard3Post, MSGBOX_AUTOCLOSE
+	end
+
+EisenCity_EventScript_SpearGuard4::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_8, EisenCity_Text_Guard4Intro, EisenCity_Text_Guard4Defeat, EisenCity_EventScript_LetGo2
+	msgbox EisenCity_Text_Guard4Post, MSGBOX_AUTOCLOSE
+	end
+
+EisenCity_EventScript_SpearGuard5::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_9, EisenCity_Text_Guard5Intro, EisenCity_Text_Guard5Defeat, EisenCity_EventScript_LetGo3
+	msgbox EisenCity_Text_Guard5Post, MSGBOX_AUTOCLOSE
+	end
+
+EisenCity_EventScript_SpearGuard6::
+	trainerbattle_single TRAINER_GRUNT_MAGMA_HIDEOUT_10, EisenCity_Text_Guard6Intro, EisenCity_Text_Guard6Defeat, EisenCity_EventScript_LetGo3
+	msgbox EisenCity_Text_Guard6Post, MSGBOX_AUTOCLOSE
+	end
+
+EisenCity_EventScript_LetGo1::
+	call EisenCity_EventScript_CountSpears
+	goto_if_unset FLAG_TEMP_17, EisenCity_EventScript_StillHeld
+	setvar VAR_0x8008, LOCALID_EISEN_SPEAR_1
+	setvar VAR_0x8009, LOCALID_EISEN_GUARD_1
+	setvar VAR_0x800A, LOCALID_EISEN_GUARD_2
+	goto EisenCity_EventScript_PullSpear
+	end
+
+EisenCity_EventScript_LetGo2::
+	call EisenCity_EventScript_CountSpears
+	goto_if_unset FLAG_TEMP_18, EisenCity_EventScript_StillHeld
+	setvar VAR_0x8008, LOCALID_EISEN_SPEAR_2
+	setvar VAR_0x8009, LOCALID_EISEN_GUARD_3
+	setvar VAR_0x800A, LOCALID_EISEN_GUARD_4
+	goto EisenCity_EventScript_PullSpear
+	end
+
+EisenCity_EventScript_LetGo3::
+	call EisenCity_EventScript_CountSpears
+	goto_if_unset FLAG_TEMP_19, EisenCity_EventScript_StillHeld
+	setvar VAR_0x8008, LOCALID_EISEN_SPEAR_3
+	setvar VAR_0x8009, LOCALID_EISEN_GUARD_5
+	setvar VAR_0x800A, LOCALID_EISEN_GUARD_6
+	goto EisenCity_EventScript_PullSpear
+	end
+
+EisenCity_EventScript_StillHeld::
+	msgbox EisenCity_Text_StillHeld, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_PullSpear::
+	lockall
+	delay 20
+	playse SE_M_HARDEN
+	call EisenCity_EventScript_ShakeAgain
+	msgbox EisenCity_Text_SpearShakes, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_0x8009, Common_Movement_ExclamationMark
+	applymovement VAR_0x800A, Common_Movement_ExclamationMark
+	playse SE_PIN
+	waitmovement 0
+	playse SE_M_STRENGTH
+	call EisenCity_EventScript_ShakeAgain
+	playse SE_M_EXPLOSION
+	applymovement VAR_0x8008, EisenCity_Movement_FlyUp
+	call EisenCity_EventScript_ShakeAgain
+	waitmovement VAR_0x8008
+	removeobject VAR_0x8008
+	delay 20
+	msgbox EisenCity_Text_WorkingForHim, MSGBOX_DEFAULT
+	closemessage
+	playse SE_FLEE
+	fadescreen FADE_TO_BLACK
+	removeobject VAR_0x8009
+	removeobject VAR_0x800A
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	switch VAR_TEMP_2
+	case 1, EisenCity_EventScript_OneSpear
+	case 2, EisenCity_EventScript_TwoSpears
+	goto EisenCity_EventScript_AllSpears
+	end
+
+@ ShakeCamera uses VAR_0x8004-0x8007, so the spear and its guards are safe in 0x8008-0x800A
+EisenCity_EventScript_ShakeAgain::
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	return
+
+EisenCity_EventScript_OneSpear::
+	msgbox EisenCity_Text_MagnusOne, MSGBOX_DEFAULT
+	goto EisenCity_EventScript_StaraptorRide
+	end
+
+EisenCity_EventScript_TwoSpears::
+	msgbox EisenCity_Text_MagnusTwo, MSGBOX_DEFAULT
+EisenCity_EventScript_StaraptorRide::
+	closemessage
+	playmoncry SPECIES_STARAPTOR, CRY_MODE_NORMAL
+	msgbox EisenCity_Text_StaraptorRide, MSGBOX_YESNO
+	closemessage
+	goto_if_eq VAR_RESULT, YES, EisenCity_EventScript_StaraptorCarriesYou
+	releaseall
+	end
+
+EisenCity_EventScript_StaraptorCarriesYou::
+	playse SE_M_FLY
+	setvar VAR_EISEN_SCENE, 4
+	setflag FLAG_HIDE_MAP_NAME_POPUP
+	warpsilent MAP_SOOTOPOLIS_CITY, 43, 39
+	waitstate
+	end
+
+@ No scene, only the name of the city that shouldn't pop up twice
+EisenCity_EventScript_BackAtTheLake::
+	setvar VAR_EISEN_SCENE, 0
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	end
+
+EisenCity_EventScript_AllSpears::
+	msgbox EisenCity_Text_MagnusThree, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_STARAPTOR, CRY_MODE_ENCOUNTER
+	msgbox EisenCity_Text_StaraptorGrabsYou, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FLY
+	setvar VAR_EISEN_CITY_STATE, 5
+	setvar VAR_EISEN_SCENE, 2
+	setflag FLAG_HIDE_MAP_NAME_POPUP
+	warpsilent MAP_SOOTOPOLIS_CITY, 43, 39
+	waitstate
+	end
+
+@ ---- PROXY and CORBYS
+EisenCity_EventScript_GeneralsLand::
+	lockall
+	setvar VAR_EISEN_SCENE, 0
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_EISEN_MAGNUS_SHORE, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 20
+	msgbox EisenCity_Text_SkyIsLoose, MSGBOX_DEFAULT
+	closemessage
+	playse SE_FALL
+	delay 30
+	applymovement LOCALID_EISEN_JAMES, Common_Movement_ExclamationMark
+	playse SE_PIN
+	waitmovement 0
+	msgbox EisenCity_Text_SomethingComing, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject @ one step down, so the text box does not cover the generals
+	applymovement LOCALID_CAMERA, Common_Movement_WalkDown
+	waitmovement 0
+	clearflag FLAG_TEMP_14
+	addobject LOCALID_EISEN_PROXY
+	applymovement LOCALID_EISEN_PROXY, EisenCity_Movement_FlyDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement LOCALID_EISEN_PROXY
+	playse SE_M_MEGA_KICK
+	clearflag FLAG_TEMP_15
+	addobject LOCALID_EISEN_CORBYS
+	applymovement LOCALID_EISEN_CORBYS, EisenCity_Movement_FlyDown
+	call EisenCity_EventScript_SmallShake
+	waitmovement 0
+	playse SE_M_MEGA_KICK
+	applymovement LOCALID_EISEN_JAMES, EisenCity_Movement_JamesStepsIn
+	call EisenCity_EventScript_BigShake
+	waitmovement 0
+	msgbox EisenCity_Text_ProxyThreeSpears, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_IvoryInMyPocket, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_CorbysTheWitch, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_HandsFull, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CAMERA, Common_Movement_WalkUp
+	waitmovement 0
+	special RemoveCameraObject
+	delay 20
+	msgbox EisenCity_Text_ScarletGives, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	applymovement LOCALID_EISEN_JAMES, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox EisenCity_Text_BehindYourHouse, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_JAMES, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox EisenCity_Text_PickThree, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, EisenCity_EventScript_ChooseThree
+	goto EisenCity_EventScript_GoGetReady
+	end
+
+EisenCity_EventScript_GoGetReady::
+	msgbox EisenCity_Text_GoGetReady, MSGBOX_DEFAULT
+	releaseall
+	end
+
+EisenCity_EventScript_GeneralsAgain::
+	lockall
+	setvar VAR_EISEN_SCENE, 0
+	clearflag FLAG_HIDE_MAP_NAME_POPUP
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox EisenCity_Text_LetGoOfTheirBoots, MSGBOX_DEFAULT
+	closemessage
+EisenCity_EventScript_ChooseThree::
+	closemessage
+	special SavePlayerParty
+	fadescreen FADE_TO_BLACK
+	choosepartyforbattle 3
+	goto_if_ne VAR_RESULT, 0, EisenCity_EventScript_TagBattle
+	special LoadPlayerParty
+	goto EisenCity_EventScript_GoGetReady
+	end
+
+EisenCity_EventScript_TagBattle::
+	switch VAR_STARTER_MON
+	case 0, EisenCity_EventScript_TagBattleArmarouge
+	case 1, EisenCity_EventScript_TagBattleEmpoleon
+	case 2, EisenCity_EventScript_TagBattleChesnaught
+	end
+
+EisenCity_EventScript_TagBattleArmarouge::
+	multi_2_vs_2 TRAINER_MAXIE_MAGMA_HIDEOUT, EisenCity_Text_ProxyDefeat, TRAINER_TABITHA_MAGMA_HIDEOUT, EisenCity_Text_CorbysDefeat, PARTNER_JAMES_ARMAROUGE
+	goto EisenCity_EventScript_AfterTagBattle
+	end
+
+EisenCity_EventScript_TagBattleEmpoleon::
+	multi_2_vs_2 TRAINER_MAXIE_MAGMA_HIDEOUT, EisenCity_Text_ProxyDefeat, TRAINER_TABITHA_MAGMA_HIDEOUT, EisenCity_Text_CorbysDefeat, PARTNER_JAMES_EMPOLEON
+	goto EisenCity_EventScript_AfterTagBattle
+	end
+
+EisenCity_EventScript_TagBattleChesnaught::
+	multi_2_vs_2 TRAINER_MAXIE_MAGMA_HIDEOUT, EisenCity_Text_ProxyDefeat, TRAINER_TABITHA_MAGMA_HIDEOUT, EisenCity_Text_CorbysDefeat, PARTNER_JAMES_CHESNAUGHT
+	goto EisenCity_EventScript_AfterTagBattle
+	end
+
+EisenCity_EventScript_AfterTagBattle::
+	switch VAR_RESULT
+	case 1, EisenCity_EventScript_WeDidIt
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	waitstate
+	end
+
+EisenCity_EventScript_WeDidIt::
+	lockall
+	delay 30
+	applymovement LOCALID_EISEN_JAMES, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox EisenCity_Text_DidYouSeeThat, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject @ one step down, so the text box does not cover the generals
+	applymovement LOCALID_CAMERA, Common_Movement_WalkDown
+	waitmovement 0
+	fadeoutbgm 1
+	applymovement LOCALID_EISEN_CORBYS, EisenCity_Movement_CorbysSneaks
+	waitmovement 0
+	msgbox EisenCity_Text_BehindYou, MSGBOX_DEFAULT
+	closemessage
+	clearflag FLAG_TEMP_16
+	addobject LOCALID_EISEN_DAUGHTER
+	playse SE_M_RAZOR_WIND
+	applymovement LOCALID_EISEN_DAUGHTER, EisenCity_Movement_DaughterRuns
+	waitmovement 0
+	playse SE_M_CUT
+	applymovement LOCALID_EISEN_CORBYS, EisenCity_Movement_CorbysFlies
+	waitmovement 0
+	playse SE_M_DIVE
+	removeobject LOCALID_EISEN_CORBYS
+	applymovement LOCALID_EISEN_JAMES, EisenCity_Movement_JamesTurns
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	applymovement LOCALID_EISEN_PROXY, Common_Movement_WalkInPlaceFasterLeft
+	call EisenCity_EventScript_SmallShake
+	waitmovement 0
+	delay 40
+	msgbox EisenCity_Text_InTheLake, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_DAUGHTER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox EisenCity_Text_SwordAndAList, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	applymovement LOCALID_EISEN_PROXY, EisenCity_Movement_FlyUp
+	waitmovement 0
+	removeobject LOCALID_EISEN_PROXY
+	delay 30
+	applymovement LOCALID_EISEN_DAUGHTER, EisenCity_Movement_DaughterWalksUp
+	waitmovement 0
+	msgbox EisenCity_Text_SupposedToFinishYou, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_JAMES, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox EisenCity_Text_BadMask, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CAMERA, Common_Movement_WalkUp
+	waitmovement 0
+	special RemoveCameraObject
+	playse SE_M_EARTHQUAKE
+	call EisenCity_EventScript_BigShake
+	msgbox EisenCity_Text_WontCloseByItself, MSGBOX_DEFAULT
+	msgbox EisenCity_Text_RedStone, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox EisenCity_Text_StoneIsWarm, MSGBOX_DEFAULT
+EisenCity_EventScript_AreYouSure::
+	msgbox EisenCity_Text_AreYouSure, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, EisenCity_EventScript_ImSure
+	msgbox EisenCity_Text_SmallPrint, MSGBOX_DEFAULT
+	goto EisenCity_EventScript_AreYouSure
+	end
+
+EisenCity_EventScript_ImSure::
+	closemessage
+	setvar VAR_EISEN_CITY_STATE, 6
+	playse SE_M_COSMIC_POWER
+	special TurnRoomRed
+	delay 40
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, TRUE
+	special Script_DoHoleInTheSkyScene
+	waitstate
+	delay 40
+	msgbox EisenCity_Text_ItsClosed, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	@ half a ship is still coming down
+	playse SE_FALL
+	delay 30
+	applymovement LOCALID_EISEN_JAMES, EisenCity_Movement_JamesPoints
+	waitmovement 0
+	msgbox EisenCity_Text_HalfAShip, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_EISEN_MAGNUS_SHORE, EisenCity_Movement_MagnusTurns
+	waitmovement 0
+	msgbox EisenCity_Text_OneHand, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, EisenCity_Movement_CameraToCenter
+	waitmovement 0
+	playse SE_FALL
+	delay 30
+	clearflag FLAG_TEMP_1B
+	addobject LOCALID_EISEN_HALF_SHIP
+	applymovement LOCALID_EISEN_HALF_SHIP, EisenCity_Movement_FlyDown
+	waitmovement 0
+	playse SE_M_STRENGTH
+	call EisenCity_EventScript_BigShake
+	delay 30
+	msgbox EisenCity_Text_PaintedRoof, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_VICEGRIP
+	applymovement LOCALID_EISEN_HALF_SHIP, Common_Movement_WalkInPlaceFasterLeft
+	call EisenCity_EventScript_SmallShake
+	delay 16
+	playse SE_M_VICEGRIP
+	applymovement LOCALID_EISEN_HALF_SHIP, Common_Movement_WalkInPlaceFasterRight
+	call EisenCity_EventScript_SmallShake
+	delay 16
+	playse SE_M_VICEGRIP
+	applymovement LOCALID_EISEN_HALF_SHIP, Common_Movement_WalkInPlaceFasterUp
+	call EisenCity_EventScript_SmallShake
+	delay 40
+	playse SE_M_RAZOR_WIND
+	applymovement LOCALID_EISEN_HALF_SHIP, EisenCity_Movement_IntoTheLake
+	waitmovement 0
+	removeobject LOCALID_EISEN_HALF_SHIP
+	playse SE_M_DIVE
+	call EisenCity_EventScript_SmallShake
+	delay 20
+	applymovement LOCALID_CAMERA, EisenCity_Movement_CameraFromCenter
+	waitmovement 0
+	special RemoveCameraObject
+	applymovement LOCALID_EISEN_MAGNUS_SHORE, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox EisenCity_Text_TeachMeThat, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_JAMES, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 20
+	msgbox EisenCity_Text_LastStone, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox EisenCity_Text_LookedAtMe, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	msgbox EisenCity_Text_MySister, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_DAUGHTER, EisenCity_Movement_DaughterLeaves
+	waitmovement 0
+	removeobject LOCALID_EISEN_DAUGHTER
+	applymovement LOCALID_EISEN_JAMES, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox EisenCity_Text_JamesGoesHome, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_STARAPTOR, CRY_MODE_NORMAL
+	applymovement LOCALID_EISEN_JAMES, EisenCity_Movement_FlyUp
+	waitmovement 0
+	removeobject LOCALID_EISEN_JAMES
+	delay 20
+	applymovement LOCALID_EISEN_SCARLET, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox EisenCity_Text_ScarletGoesHome, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	msgbox EisenCity_Text_MagnusInvites, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_HARDEN
+	delay 40
+	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE @ the gym is open
+	clearflag FLAG_HIDE_WESTVILLE_GYM_SCARLET
+	setflag FLAG_HIDE_MAP_NAME_POPUP
+	setvar VAR_EISEN_SCENE, 4
+	warpsilent MAP_SOOTOPOLIS_CITY, 43, 39
+	waitstate
+	end
+
+EisenCity_Movement_FlyDown:
+	fly_down
+	step_end
+
+EisenCity_Movement_FlyUp:
+	fly_up
+	set_invisible
+	step_end
+
+EisenCity_Movement_CameraToCenter:
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	step_end
+
+EisenCity_Movement_CameraFromCenter:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	step_end
+
+@ facing up is its smallest picture
+EisenCity_Movement_IntoTheLake:
+	lock_facing_direction
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	set_invisible
+	step_end
+
+EisenCity_Movement_JamesStepsIn:
+	walk_faster_down
+	step_end
+
+EisenCity_Movement_JamesTurns:
+	jump_in_place_down
+	emote_exclamation_mark
+	delay_16
+	step_end
+
+EisenCity_Movement_JamesPoints:
+	emote_exclamation_mark
+	delay_16
+	walk_in_place_faster_up
+	step_end
+
+EisenCity_Movement_MagnusTurns:
+	walk_in_place_faster_right
+	delay_16
+	walk_in_place_faster_up
+	step_end
+
+EisenCity_Movement_CorbysSneaks:
+	walk_slow_up
+	delay_16
+	step_end
+
+EisenCity_Movement_CorbysFlies:
+	lock_facing_direction
+	jump_2_left
+	unlock_facing_direction
+	set_invisible
+	step_end
+
+EisenCity_Movement_DaughterRuns:
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_up
+	step_end
+
+EisenCity_Movement_DaughterWalksUp:
+	walk_right
+	walk_up
+	step_end
+
+EisenCity_Movement_DaughterLeaves:
+	walk_fast_down
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	step_end
+
+EisenCity_EventScript_ManSkyOpen::
+	msgbox EisenCity_Text_ManSkyOpen, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_ManSkyClosed::
+	msgbox EisenCity_Text_ManSkyClosed, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_Woman1SkyClosed::
+	msgbox EisenCity_Text_Woman1SkyClosed, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_NinjaBoySkyClosed::
+	msgbox EisenCity_Text_NinjaBoySkyClosed, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_Boy1SkyClosed::
+	msgbox EisenCity_Text_Boy1SkyClosed, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_ExpertFork::
+	msgbox EisenCity_Text_ExpertFork, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_ExpertForkGone::
+	msgbox EisenCity_Text_ExpertForkGone, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_Text_BirdsStop:
+	.string "Every WINGULL in the city goes quiet at\n"
+	.string "the same time.$"
+
+EisenCity_Text_DownToTheLake:
+	.string "A voice comes up through the ground,\n"
+	.string "the railings and your belt buckle.\p"
+	.string "MAGNUS: Everybody inside! Lock your\n"
+	.string "doors!\p"
+	.string "MAGNUS: Not you, {PLAYER}. Down to the\n"
+	.string "lake. Now.$"
+
+EisenCity_Text_HoleInMySky:
+	.string "MAGNUS: There you are.\p"
+	.string "Somebody put a hole in my sky.$"
+
+EisenCity_Text_ScarletHoldsIt:
+	.string "SCARLET: I can't close it! I can only\n"
+	.string "stop it from getting any bigger!$"
+
+EisenCity_Text_NailedOpen:
+	.string "MAGNUS: Three spears came through\n"
+	.string "before she got here. They landed in my\l"
+	.string "streets, and they are nailing the sky\l"
+	.string "open.\p"
+	.string "They're metal. I could pull them out\n"
+	.string "from here with one hand.\p"
+	.string "But there are people holding on to\n"
+	.string "them, and they won't let go.\p"
+	.string "I'd rather not throw people into space.\n"
+	.string "I have been working on that.$"
+
+EisenCity_Text_JamesDontLook:
+	.string "JAMES: Sorry I'm late! I stopped to look\n"
+	.string "at it.\p"
+	.string "Don't look at it. It looks back.$"
+
+EisenCity_Text_ScarletYoureYou:
+	.string "SCARLET: JAMES? …You're you.\p"
+	.string "JAMES: I'm me. I'm really, really sorry\n"
+	.string "about the SPACE CENTER.\p"
+	.string "SCARLET: Later! Hold my bag!$"
+
+EisenCity_Text_WhereTheyAre:
+	.string "MAGNUS: One spear is up the hill on this\n"
+	.string "side of the lake.\p"
+	.string "One is on the grass, straight across\n"
+	.string "the water.\p"
+	.string "The last one is in front of the cave.\n"
+	.string "Take the long way around, past the\l"
+	.string "MART.\p"
+	.string "Make them let go. I will do the rest.$"
+
+EisenCity_Text_JamesStays:
+	.string "JAMES: I'll stay with SCARLET. If she\n"
+	.string "falls over, the sky falls in.\p"
+	.string "STARAPTOR will come and get you when a\n"
+	.string "spear is out.\p"
+	.string "JAMES: And {PLAYER}? Thanks for coming\n"
+	.string "to get me.$"
+
+EisenCity_Text_JamesGuards:
+	.string "JAMES: Nobody's getting past me.\p"
+	.string "SCARLET's bag is really heavy. I think\n"
+	.string "there's a frying pan in it.$"
+
+EisenCity_Text_ScarletCantMove:
+	.string "Both of her hands are up, and her\n"
+	.string "fingers are shaking.\p"
+	.string "SCARLET: The POKéMON CENTER is still\n"
+	.string "open. Go there if you need it.\p"
+	.string "I'll be right here. I really can't be\n"
+	.string "anywhere else.$"
+
+EisenCity_Text_ScarletHurry:
+	.string "SCARLET: I can't hold the sky AND watch\n"
+	.string "my back!$"
+
+EisenCity_Text_MagnusBoots:
+	.string "MAGNUS: I have hold of their boots.\n"
+	.string "Metal boots, in MY city.\p"
+	.string "They can't take a step until I let go.$"
+
+EisenCity_Text_JamesYouOkay:
+	.string "JAMES: You okay? Good. Me too. Mostly.$"
+
+EisenCity_Text_GeneralsStuck:
+	.string "PROXY: Tell him to let go of our boots!\p"
+	.string "CORBYS: …Mine are stuck too.$"
+
+EisenCity_Text_FightThem:
+	.string "Fight PROXY and CORBYS with JAMES?$"
+
+EisenCity_Text_NotYet:
+	.string "JAMES: Okay. They're not going\n"
+	.string "anywhere.$"
+
+EisenCity_Text_LetGoOfTheirBoots:
+	.string "MAGNUS: I am letting go of their boots.\n"
+	.string "Three. Two. One.$"
+
+EisenCity_Text_SpearHums:
+	.string "The spear hums. Red light runs up\n"
+	.string "through it and into the sky.\p"
+	.string "It's still being held in place.$"
+
+EisenCity_Text_StillHeld:
+	.string "The spear is still humming. Somebody\n"
+	.string "else is holding on to it.$"
+
+EisenCity_Text_SpearShakes:
+	.string "The spear stops humming.\p"
+	.string "Then it starts to shake.$"
+
+EisenCity_Text_WorkingForHim:
+	.string "GRUNT: …Do you have any idea what HE is\n"
+	.string "going to say about this?\p"
+	.string "GRUNT: I vote we never find out.$"
+
+EisenCity_Text_MagnusOne:
+	.string "MAGNUS's voice comes up through the\n"
+	.string "ground.\p"
+	.string "MAGNUS: One. That leaves two.$"
+
+EisenCity_Text_MagnusTwo:
+	.string "MAGNUS's voice comes up through the\n"
+	.string "ground.\p"
+	.string "MAGNUS: Two. The hole is starting to\n"
+	.string "pull at the edges. One more.$"
+
+EisenCity_Text_MagnusThree:
+	.string "MAGNUS's voice comes up through the\n"
+	.string "ground.\p"
+	.string "MAGNUS: Three. Come back to the lake.\n"
+	.string "Quickly, please.$"
+
+EisenCity_Text_StaraptorRide:
+	.string "JAMES's STARAPTOR lands next to you.\p"
+	.string "Ride back to the lake?$"
+
+EisenCity_Text_StaraptorGrabsYou:
+	.string "JAMES's STARAPTOR doesn't land. It\n"
+	.string "grabs you by the BAG and keeps flying.$"
+
+EisenCity_Text_Guard1Intro:
+	.string "HE said to hold the spear. HE didn't say\n"
+	.string "anything about kids on the stairs.$"
+
+EisenCity_Text_Guard1Defeat:
+	.string "I'm still holding it. A little.$"
+
+EisenCity_Text_Guard1Post:
+	.string "I've decided I'm on a break.$"
+
+EisenCity_Text_Guard2Intro:
+	.string "It's too high up here, it's too bright,\n"
+	.string "and now there's YOU.$"
+
+EisenCity_Text_Guard2Defeat:
+	.string "Okay. Okay! Letting go!$"
+
+EisenCity_Text_Guard2Post:
+	.string "I let go. My friend by the stairs didn't.$"
+
+EisenCity_Text_Guard3Intro:
+	.string "Nice grass. HE wants half of it.$"
+
+EisenCity_Text_Guard3Defeat:
+	.string "I was only here for the grass.$"
+
+EisenCity_Text_Guard3Post:
+	.string "Tell HIM I fought really hard.$"
+
+EisenCity_Text_Guard4Intro:
+	.string "This spear is as old as a star. Standing\n"
+	.string "next to it is my whole job.$"
+
+EisenCity_Text_Guard4Defeat:
+	.string "I just lost my whole job.$"
+
+EisenCity_Text_Guard4Post:
+	.string "What do I do now? I only know spears.$"
+
+EisenCity_Text_Guard5Intro:
+	.string "Half of this town, half of the next one.\n"
+	.string "HE is very fair about it.$"
+
+EisenCity_Text_Guard5Defeat:
+	.string "That was more than half of my team!$"
+
+EisenCity_Text_Guard5Post:
+	.string "You didn't leave me half of anything.$"
+
+EisenCity_Text_Guard6Intro:
+	.string "That old man won't stop talking. PLEASE\n"
+	.string "fight me.$"
+
+EisenCity_Text_Guard6Defeat:
+	.string "Finally. Some quiet.$"
+
+EisenCity_Text_Guard6Post:
+	.string "Now he is telling me about his knees.$"
+
+EisenCity_Text_SkyIsLoose:
+	.string "SCARLET: It's moving! It's closing! I've\n"
+	.string "got it. I've got it…$"
+
+EisenCity_Text_SomethingComing:
+	.string "JAMES: Something's coming through!$"
+
+EisenCity_Text_ProxyThreeSpears:
+	.string "PROXY: Three spears. Do you know how\n"
+	.string "long it takes to make ONE?\p"
+	.string "CORBYS: It takes a star.\p"
+	.string "PROXY: It takes a STAR, {PLAYER}.$"
+
+EisenCity_Text_IvoryInMyPocket:
+	.string "PROXY: First IVORY stops answering.\n"
+	.string "Now this. Where is he?\p"
+	.string "JAMES: He's in my pocket.\p"
+	.string "CORBYS: …What does that mean?\p"
+	.string "JAMES: It means he's in my pocket.$"
+
+EisenCity_Text_CorbysTheWitch:
+	.string "CORBYS: The witch is the last thing\n"
+	.string "holding that door.\p"
+	.string "Take her, and the whole army comes\n"
+	.string "through.$"
+
+EisenCity_Text_HandsFull:
+	.string "SCARLET: I can't let go!\p"
+	.string "MAGNUS: I have three spears hanging\n"
+	.string "over my own roof. My hands are full.\p"
+	.string "MAGNUS: JAMES. {PLAYER}. They're yours.$"
+
+EisenCity_Text_ScarletGives:
+	.string "A little red light runs down from the\n"
+	.string "sky, through SCARLET, and into your\l"
+	.string "POKé BALLS.\p"
+	.string "SCARLET: That's all I can spare!$"
+
+EisenCity_Text_BehindYourHouse:
+	.string "JAMES: You and me. Just like behind your\n"
+	.string "house, with the sticks.\p"
+	.string "JAMES: We're a lot better at it now.$"
+
+EisenCity_Text_PickThree:
+	.string "JAMES: Pick three. Ready?$"
+
+EisenCity_Text_GoGetReady:
+	.string "JAMES: Then go, fast! We'll keep them\n"
+	.string "busy!\p"
+	.string "MAGNUS: They're wearing metal boots.\n"
+	.string "They will be very busy.$"
+
+EisenCity_Text_ProxyDefeat:
+	.string "Get UP, CORBYS! Get up!$"
+
+EisenCity_Text_CorbysDefeat:
+	.string "…Not… by… children…$"
+
+EisenCity_Text_DidYouSeeThat:
+	.string "JAMES: We did it! Did you see that? Did\n"
+	.string "you SEE that? We just…$"
+
+EisenCity_Text_BehindYou:
+	.string "SCARLET: JAMES! Behind you!$"
+
+EisenCity_Text_InTheLake:
+	.string "PROXY: …You threw CORBYS in the lake.\p"
+	.string "HIS DAUGHTER: He'll float. He's mostly\n"
+	.string "cape.$"
+
+EisenCity_Text_SwordAndAList:
+	.string "PROXY: HE gave you everything!\p"
+	.string "HIS DAUGHTER: HE gave me a sword and a\n"
+	.string "list.\p"
+	.string "I'm done with the list.\p"
+	.string "PROXY: You know HE will come down here\n"
+	.string "HIMSELF now.\p"
+	.string "HIS DAUGHTER: I know.$"
+
+EisenCity_Text_SupposedToFinishYou:
+	.string "HIS DAUGHTER: I was supposed to finish\n"
+	.string "you today.\p"
+	.string "I've had a lot of time to think about it.\n"
+	.string "About four hours.\p"
+	.string "My name is MORA. HE picked it. I like it\n"
+	.string "anyway.$"
+
+EisenCity_Text_BadMask:
+	.string "JAMES: I know that voice. When IVORY\n"
+	.string "had me, somebody kept loosening my\l"
+	.string "mask at night.\p"
+	.string "JAMES: That was you.\p"
+	.string "MORA: …It was a bad mask.$"
+
+EisenCity_Text_WontCloseByItself:
+	.string "SCARLET: This is so nice! Please hurry!\n"
+	.string "It won't close by itself!$"
+
+EisenCity_Text_RedStone:
+	.string "MORA: You have the red stone. It makes\n"
+	.string "a thing true, if you mean it.\p"
+	.string "MORA: So hold it up, and tell the sky\n"
+	.string "that it was never open.$"
+
+EisenCity_Text_StoneIsWarm:
+	.string "You hold up the REALITY STONE.\p"
+	.string "It gets warm. It wants to know\n"
+	.string "something.$"
+
+EisenCity_Text_AreYouSure:
+	.string "Are you sure?$"
+
+EisenCity_Text_SmallPrint:
+	.string "MAGNUS: This is not the time to read the\n"
+	.string "small print!$"
+
+EisenCity_Text_ItsClosed:
+	.string "SCARLET: …It's closed.\p"
+	.string "SCARLET: I'm going to sit down now.\n"
+	.string "Nobody talk to me for a minute.$"
+
+EisenCity_Text_HalfAShip:
+	.string "JAMES: Um. One of those ships was\n"
+	.string "halfway through when it closed.\p"
+	.string "JAMES: HALF OF IT IS STILL COMING!$"
+
+EisenCity_Text_OneHand:
+	.string "MAGNUS sighs, and holds up one hand.$"
+
+EisenCity_Text_PaintedRoof:
+	.string "Half of a spaceship stops in the air,\n"
+	.string "one foot above the POKéMON CENTER.\p"
+	.string "MAGNUS: I just had that roof painted.$"
+
+EisenCity_Text_TeachMeThat:
+	.string "JAMES: …Can you teach me that?\p"
+	.string "MAGNUS: No.$"
+
+EisenCity_Text_LastStone:
+	.string "MORA: There is one stone left. The\n"
+	.string "orange one. HE knows where it is.\p"
+	.string "HE only ever told us one thing about it.\n"
+	.string "It costs something you love.$"
+
+EisenCity_Text_LookedAtMe:
+	.string "MORA: And then HE looked at me.\p"
+	.string "That was the night I started loosening\n"
+	.string "masks.$"
+
+EisenCity_Text_MySister:
+	.string "MORA: I'm going back for my sister. Bad\n"
+	.string "temper, metal arm.\p"
+	.string "If you see her before I do, duck.$"
+
+EisenCity_Text_JamesGoesHome:
+	.string "JAMES: I should go home. Somebody has\n"
+	.string "to tell my mom I'm not dead.\p"
+	.string "And your mom. Yours is scarier.\p"
+	.string "You've got one TROPHY to go. Then it's\n"
+	.string "the POKéMON LEAGUE. Like we said.\p"
+	.string "JAMES: Race you there!$"
+
+EisenCity_Text_ScarletGoesHome:
+	.string "SCARLET: I'll walk home. I've had enough\n"
+	.string "sky for one day.\p"
+	.string "There are two boys and a husband in my\n"
+	.string "GYM, and nobody is watching the stove.$"
+
+EisenCity_Text_MagnusInvites:
+	.string "MAGNUS: Now. You have seven TROPHIES,\n"
+	.string "and you saved my city.\p"
+	.string "If I went easy on you after that, it\n"
+	.string "would be an insult.\p"
+	.string "The GYM is open. It was never locked,\n"
+	.string "you know. I was holding the door.$"
+
+EisenCity_Text_ManSkyOpen:
+	.string "I came up here for the view. I'm not\n"
+	.string "going to miss THIS.$"
+
+EisenCity_Text_ManSkyClosed:
+	.string "I saw the whole thing! A hole in the sky,\n"
+	.string "a ship folded in half, and a lady with a\l"
+	.string "sword!\p"
+	.string "Best trip of my life.$"
+
+EisenCity_Text_Woman1SkyClosed:
+	.string "My laundry was outside the whole time.\n"
+	.string "It came back pink.$"
+
+EisenCity_Text_NinjaBoySkyClosed:
+	.string "Somebody with green skin ran past our\n"
+	.string "house! She was SO fast!\p"
+	.string "I'm going to be green when I grow up.$"
+
+EisenCity_Text_Boy1SkyClosed:
+	.string "MAGNUS folded up a SPACESHIP! With one\n"
+	.string "hand!\p"
+	.string "I tried it with a spoon. The spoon won.$"
+
+EisenCity_Text_ExpertFork:
+	.string "I have watched this cave for sixty\n"
+	.string "years. I'm not leaving because\l"
+	.string "somebody stuck a fork in front of it.$"
+
+EisenCity_Text_ExpertForkGone:
+	.string "Good. The fork is gone.\p"
+	.string "Who eats with a fork that big?$"

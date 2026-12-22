@@ -432,10 +432,14 @@ enum
     OBJ_EVENT_GFX_MAGNUS,
     OBJ_EVENT_GFX_BRUSE_TORN,
     OBJ_EVENT_GFX_DAUGHTER,
+    OBJ_EVENT_GFX_PROXY,
+    OBJ_EVENT_GFX_CORBYS,
     // End of Registones people
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones
+    OBJ_EVENT_GFX_SKY_SPEAR, // Registones
+    OBJ_EVENT_GFX_HALF_SHIP, // Registones
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -648,10 +652,14 @@ enum
 #define OBJ_EVENT_PAL_TAG_MAGNUS                  0x1180
 #define OBJ_EVENT_PAL_TAG_BRUSE_TORN              0x1181
 #define OBJ_EVENT_PAL_TAG_DAUGHTER                0x1182
+#define OBJ_EVENT_PAL_TAG_PROXY                   0x1183
+#define OBJ_EVENT_PAL_TAG_CORBYS                  0x1184
 // End of Registones people palettes
 #define OBJ_EVENT_PAL_TAG_GREY_MACHAMP             0x11F0 // Registones
 #define OBJ_EVENT_PAL_TAG_GIANT_HAND               0x11F1 // Registones
 #define OBJ_EVENT_PAL_TAG_IVORY_PIECE              0x11F2 // Registones
+#define OBJ_EVENT_PAL_TAG_SKY_SPEAR                0x11F3 // Registones
+#define OBJ_EVENT_PAL_TAG_HALF_SHIP                0x11F4 // Registones
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001

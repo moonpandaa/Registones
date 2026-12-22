@@ -139,10 +139,14 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Natasha;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Magnus;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BruseTorn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Daughter;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Proxy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Corbys;
 // End of Registones people declarations
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreyMachamp; // Registones
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantHand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IvoryPiece;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkySpear;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalfShip;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drake;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Roxanne;
@@ -687,10 +691,14 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAGNUS] =                   &gObjectEventGraphicsInfo_Magnus,
     [OBJ_EVENT_GFX_BRUSE_TORN] =               &gObjectEventGraphicsInfo_BruseTorn,
     [OBJ_EVENT_GFX_DAUGHTER] =                 &gObjectEventGraphicsInfo_Daughter,
+    [OBJ_EVENT_GFX_PROXY] =                    &gObjectEventGraphicsInfo_Proxy,
+    [OBJ_EVENT_GFX_CORBYS] =                   &gObjectEventGraphicsInfo_Corbys,
     // End of Registones people
     [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
     [OBJ_EVENT_GFX_GIANT_HAND] = &gObjectEventGraphicsInfo_GiantHand, // Registones
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones
+    [OBJ_EVENT_GFX_SKY_SPEAR] = &gObjectEventGraphicsInfo_SkySpear, // Registones
+    [OBJ_EVENT_GFX_HALF_SHIP] = &gObjectEventGraphicsInfo_HalfShip, // Registones
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

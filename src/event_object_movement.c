@@ -523,10 +523,14 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Magnus,                OBJ_EVENT_PAL_TAG_MAGNUS},
     {gObjectEventPal_BruseTorn,             OBJ_EVENT_PAL_TAG_BRUSE_TORN},
     {gObjectEventPal_Daughter,              OBJ_EVENT_PAL_TAG_DAUGHTER},
+    {gObjectEventPal_Proxy,                 OBJ_EVENT_PAL_TAG_PROXY},
+    {gObjectEventPal_Corbys,                OBJ_EVENT_PAL_TAG_CORBYS},
     // End of Registones people
     {gObjectEventPal_GreyMachamp,OBJ_EVENT_PAL_TAG_GREY_MACHAMP}, // Registones
     {gObjectEventPal_GiantHand,             OBJ_EVENT_PAL_TAG_GIANT_HAND}, // Registones
     {gObjectEventPal_IvoryPiece,            OBJ_EVENT_PAL_TAG_IVORY_PIECE}, // Registones
+    {gObjectEventPal_SkySpear,              OBJ_EVENT_PAL_TAG_SKY_SPEAR}, // Registones
+    {gObjectEventPal_HalfShip,              OBJ_EVENT_PAL_TAG_HALF_SHIP}, // Registones
     {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},
     {gObjectEventPal_Npc1Reflection,        OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION},
     {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},

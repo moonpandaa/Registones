@@ -1153,6 +1153,10 @@ void SetObjectEventLoadFlag(u8 flag)
 
 static bool16 ShouldLegendaryMusicPlayAtLocation(struct WarpData *warp)
 {
+    // Registones: while the hole in the sky is open
+    if (warp->mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY) && warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
+     && VarGet(VAR_EISEN_CITY_STATE) >= 4 && VarGet(VAR_EISEN_CITY_STATE) <= 5)
+        return TRUE;
     if (!FlagGet(FLAG_SYS_WEATHER_CTRL))
         return FALSE;
     if (warp->mapGroup == 0)

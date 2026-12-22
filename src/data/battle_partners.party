@@ -74,3 +74,100 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Thunderbolt
 - Shadow Ball
 - Reflect
+
+=== PARTNER_JAMES_ARMAROUGE ===
+Name: JAMES
+Class: Rival
+Pic: James Soldier
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Staraptor
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aerial Ace
+- Close Combat
+- U-turn
+- Quick Attack
+
+Armarouge-Mark-II @ Sitrus Berry
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Flash Cannon
+- Psyshock
+- Protect
+
+Metagross
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+=== PARTNER_JAMES_EMPOLEON ===
+Name: JAMES
+Class: Rival
+Pic: James Soldier
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Staraptor
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aerial Ace
+- Close Combat
+- U-turn
+- Quick Attack
+
+Empoleon @ Sitrus Berry
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Muddy Water
+- Flash Cannon
+- Ice Beam
+- Protect
+
+Metagross
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+=== PARTNER_JAMES_CHESNAUGHT ===
+Name: JAMES
+Class: Rival
+Pic: James Soldier
+Gender: Male
+Music: Male
+AI: Basic Trainer
+
+Staraptor
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Aerial Ace
+- Close Combat
+- U-turn
+- Quick Attack
+
+Chesnaught @ Sitrus Berry
+Level: 46
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Hammer Arm
+- Rock Slide
+- Spiky Shield
+
+Metagross
+Level: 45
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
