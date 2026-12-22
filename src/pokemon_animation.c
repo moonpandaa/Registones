@@ -5363,6 +5363,46 @@ static void Anim_FilmRegireal(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmRegireal_Gfx, sSteps);
 }
 
+// Regireal seen from behind: the six red eyes on the back of the hand never stop blinking.
+// The light runs round them twice, all six flare up, go out, and come back on
+static const u32 sRegirealEyes_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/eyes.png", ".4bpp");
+
+void UpdateRegirealEyes(void)
+{
+    enum { ALL_GLOWING, FLARE_1, FLARE_2, FLARE_3, FLARE_4, FLARE_5, FLARE_6, ALL_FLARING, ALL_OUT };
+    static const u8 sBlinks[][2] = // picture, how long it stays
+    {
+        {ALL_GLOWING, 60},
+        {FLARE_1, 6}, {FLARE_2, 6}, {FLARE_3, 6}, {FLARE_4, 6}, {FLARE_5, 6}, {FLARE_6, 6},
+        {FLARE_1, 6}, {FLARE_2, 6}, {FLARE_3, 6}, {FLARE_4, 6}, {FLARE_5, 6}, {FLARE_6, 6},
+        {ALL_GLOWING, 14}, {ALL_FLARING, 12}, {ALL_OUT, 7}, {ALL_GLOWING, 9}, {ALL_OUT, 7},
+    };
+    static EWRAM_DATA u8 sStep = 0;
+    static EWRAM_DATA u8 sTimer = 0;
+    enum BattlerId battler;
+
+    if (gMonSpritesGfxPtr == NULL || ++sTimer < sBlinks[sStep][1])
+        return;
+    sTimer = 0;
+    sStep = (sStep + 1) % ARRAY_COUNT(sBlinks);
+
+    for (battler = 0; battler < gBattlersCount; battler++)
+    {
+        struct Sprite *sprite = &gSprites[gBattlerSpriteIds[battler]];
+
+        if (gBattlerSpriteIds[battler] >= MAX_SPRITES || !sprite->inUse)
+            continue;
+        // A trainer who hasn't thrown a ball yet stands here too, with pictures of their own
+        if (sprite->images != gMonSpritesGfxPtr->frameImages[GetBattlerPosition(battler)])
+            continue;
+        // Whatever is loaded for this battler has to be the hand itself: not a substitute, and not what it transformed into
+        if (memcmp(sprite->images[0].data, sRegirealEyes_Gfx, MON_PIC_SIZE) != 0)
+            continue;
+
+        RequestSpriteCopy((const u8 *)sRegirealEyes_Gfx + sBlinks[sStep][0] * MON_PIC_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, MON_PIC_SIZE, FALSE, 0);
+    }
+}
+
 // These come out of their ball in their second picture, which is what their entry animation starts from
 bool32 DoesMonEnterOnSecondPicture(enum Species species)
 {
