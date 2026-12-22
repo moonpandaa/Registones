@@ -138,7 +138,7 @@ enum RockSmashResult {
 
 // Registones: for ChangeEclipseLight (VAR_0x8004), at the end of the path on MT. VOR
 #define ECLIPSE_LIGHT_ORANGE  0 // the way it always is up there
-#define ECLIPSE_LIGHT_PORTAL  1 // while the eclipse is open
+#define ECLIPSE_LIGHT_PORTAL  1 // from when the eclipse opens until HE has lost
 #define ECLIPSE_LIGHT_MORNING 2 // the sun is back
 
 // Registones: what the stone on MT. VOR thinks of the POKéMON it is shown (CheckGiftForTheStone)

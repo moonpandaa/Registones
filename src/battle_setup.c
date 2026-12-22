@@ -789,7 +789,7 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return (VarGet(VAR_MT_VOR_STATE) >= 7) ? BATTLE_ENVIRONMENT_MT_VOR_MORNING : BATTLE_ENVIRONMENT_MT_VOR;
 
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_VOR_PATH_END) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_VOR_PATH_END))
-        return BATTLE_ENVIRONMENT_MT_VOR;
+        return BATTLE_ENVIRONMENT_MT_VOR_PORTAL;
 
     switch (gMapHeader.mapType)
     {

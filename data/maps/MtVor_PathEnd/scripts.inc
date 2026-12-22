@@ -102,10 +102,7 @@ MtVor_PathEnd_EventScript_HeComes::
 	playse SE_M_SPIT_UP
 	delay 24
 	removeobject LOCALID_PATH_END_PORTAL
-	setvar VAR_0x8004, ECLIPSE_LIGHT_ORANGE
-	setvar VAR_0x8005, FALSE
-	special ChangeEclipseLight
-	waitstate
+	delay 30
 	applymovement LOCALID_CAMERA, MtVor_PathEnd_Movement_LookDown
 	waitmovement 0
 	delay 60

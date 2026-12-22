@@ -561,6 +561,7 @@ enum BattleEnvironments
     BATTLE_ENVIRONMENT_ULTRA_SPACE,
     BATTLE_ENVIRONMENT_MT_VOR, // Registones: the summit, in front of the eclipse
     BATTLE_ENVIRONMENT_MT_VOR_MORNING, // Registones: the summit after the story
+    BATTLE_ENVIRONMENT_MT_VOR_PORTAL, // Registones: the end of the path, in the light of the open eclipse
     BATTLE_ENVIRONMENT_COUNT,
 };
 

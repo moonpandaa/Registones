@@ -270,6 +270,7 @@ extern const u16 gBattleEnvironmentPalette_MtVor[];
 extern const u32 gBattleEnvironmentTilemap_MtVor[];
 extern const u32 gBattleEnvironmentTiles_MtVorMorning[];
 extern const u16 gBattleEnvironmentPalette_MtVorMorning[];
+extern const u16 gBattleEnvironmentPalette_MtVorPortal[];
 extern const u32 gBattleEnvironmentTilemap_MtVorMorning[];
 extern const u32 gBattleEnvironmentTilemap_Rayquaza[];
 extern const u32 gBattleEnvironmentAnimTiles_Rayquaza[];

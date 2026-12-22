@@ -294,6 +294,8 @@ void FlashEclipse(void)
 
 // ---------------------------------------------------------------- the end of the path
 
+static void WriteEclipsePalettes(u32 from, u32 to, s32 step, bool32 hidden);
+
 static void Task_PathEndLights(u8 taskId)
 {
     u32 i;
@@ -301,6 +303,13 @@ static void Task_PathEndLights(u8 taskId)
 
     if (!gObjectEvents[gPlayerAvatar.objectEventId].active)
         return;
+
+    // HE is waiting, so the light is still the light he came with. The screen is black right now, and fades in to this
+    if (VarGet(VAR_MT_VOR_STATE) == 6)
+    {
+        sEclipseLight = ECLIPSE_LIGHT_PORTAL;
+        WriteEclipsePalettes(sEclipseLight, sEclipseLight, 16, TRUE);
+    }
 
     LoadSpritePalette(&palette);
     for (i = 0; i < NUM_PATH_END_LIGHTS; i++)
@@ -315,7 +324,7 @@ static void Task_PathEndLights(u8 taskId)
     DestroyTask(taskId);
 }
 
-// Script use, in ON_RESUME: the map was just painted, so the light is the way it always is
+// Script use, in ON_RESUME: the map was just painted, so the light starts out the way it always is
 void StartPathEnd(void)
 {
     sEclipseLight = ECLIPSE_LIGHT_ORANGE;
@@ -337,7 +346,7 @@ static u16 GetEclipseColor(u16 color, u32 light)
     return RGB2(min(r, 31), min(g, 31), min(b, 31));
 }
 
-static void WriteEclipsePalettes(u32 from, u32 to, s32 step)
+static void WriteEclipsePalettes(u32 from, u32 to, s32 step, bool32 hidden)
 {
     u32 i;
     const struct MapLayout *layout = gMapHeader.mapLayout;
@@ -354,7 +363,7 @@ static void WriteEclipsePalettes(u32 from, u32 to, s32 step)
 
         gPlttBufferUnfaded[i] = RGB2(red, green, blue);
         // Behind a white or black screen nobody sees it happen
-        if (gSpecialVar_0x8005 == 0)
+        if (!hidden)
             gPlttBufferFaded[i] = gPlttBufferUnfaded[i];
     }
 }
@@ -369,7 +378,7 @@ static void Task_ChangeEclipseLight(u8 taskId)
     if (++tTimer % 4 != 0)
         return;
 
-    WriteEclipsePalettes(sEclipseLight, tTo, tTimer / 4);
+    WriteEclipsePalettes(sEclipseLight, tTo, tTimer / 4, FALSE);
     if (tTimer / 4 == 16)
     {
         sEclipseLight = tTo;
@@ -386,7 +395,7 @@ void ChangeEclipseLight(void)
 
     if (gSpecialVar_0x8005)
     {
-        WriteEclipsePalettes(sEclipseLight, gSpecialVar_0x8004, 16);
+        WriteEclipsePalettes(sEclipseLight, gSpecialVar_0x8004, 16, TRUE);
         sEclipseLight = gSpecialVar_0x8004;
         return;
     }
