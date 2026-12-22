@@ -651,3 +651,6 @@ gSpecials::
 	def_special GiveUpChosenMon
 	def_special BufferGivenUpMon
 	def_special EndAfterCreditsScene
+	def_special CountCaughtRegis
+	def_special BufferRegiTracker
+	def_special SetGauntletStones

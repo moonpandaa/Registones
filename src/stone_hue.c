@@ -5,6 +5,7 @@
 #include "fieldmap.h"
 #include "overworld.h"
 #include "palette.h"
+#include "post_game.h"
 #include "script.h"
 #include "sprite.h"
 #include "stone_hue.h"
@@ -17,6 +18,7 @@
 #include "constants/vars.h"
 
 // Registones: the places where a Regi guards its stone.
+// After the story the stones are back, and it all starts to shine again until the Regi is caught.
 // While the stone is there, the whole room and the battles fought in it take on its colour, and the Regi has a pixel glow around it.
 
 #define TAG_STONE_HUE_GLOW 0x7E10
@@ -40,6 +42,8 @@ struct StonePlace
     u8 strength; // out of 16
     u8 firstState;
     u8 endState; // the state in which the light is gone. 0 = the usual, 2
+    u8 homeLocalId; // who shines after the story, if that is somebody else
+    u8 homeStrength; // how brightly it shines after the story, if that is different
 };
 
 static const struct StonePlace sStonePlaces[] =
@@ -59,7 +63,7 @@ static const struct StonePlace sStonePlaces[] =
     {MAP_SEAFLOOR_CAVERN_ROOM8, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 10},
     {MAP_SEAFLOOR_CAVERN_ROOM9, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_SEAFLOOR_CAVERN_HAND, HUE_STRENGTH_MAX},
     // The top of MT. VOR stays orange until the stones fly home
-    {MAP_MT_PYRE_SUMMIT, VAR_MT_VOR_STATE, STONE_GLOW_SOUL, LOCALID_MT_VOR_STONE_HEAD, 12, .firstState = 2, .endState = 7},
+    {MAP_MT_PYRE_SUMMIT, VAR_MT_VOR_STATE, STONE_GLOW_SOUL, LOCALID_MT_VOR_STONE_HEAD, 12, .firstState = 2, .endState = 7, .homeLocalId = LOCALID_MT_VOR_REGISOUL, .homeStrength = 7},
     // Not a stone: this is the kind of light VICTOR walks around in
     {MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, VAR_AFTER_CREDITS, STONE_GLOW_VICTOR, LOCALID_NONE, 12, .firstState = 1, .endState = 2},
     // Not a stone: this is what the hole in the sky does to the light over the city
@@ -141,9 +145,22 @@ static bool32 IsStonePlaceLit(const struct StonePlace *place)
     if (place == NULL)
         return FALSE;
 
+    if (IsRegiBackHome(place->stone))
+        return TRUE;
+
     state = VarGet(place->stateVar);
     endState = place->endState ? place->endState : 2;
     return state >= place->firstState && state < endState;
+}
+
+static u32 GetStoneStrength(const struct StonePlace *place)
+{
+    return (place->homeStrength && VarGet(VAR_POST_GAME_STATE) != 0) ? place->homeStrength : place->strength;
+}
+
+static u32 GetGuardianLocalId(const struct StonePlace *place)
+{
+    return (place->homeLocalId && VarGet(VAR_POST_GAME_STATE) != 0) ? place->homeLocalId : place->localId;
 }
 
 // Dims a colour and trades what colour it is for the stone's, as if the stone were the only light in the room
@@ -173,9 +190,9 @@ void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
 
     for (i = offset; i < offset + count; i++)
     {
-        gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], place->strength);
+        gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], GetStoneStrength(place));
         if (!skipFaded)
-            gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], place->strength);
+            gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], GetStoneStrength(place));
     }
 }
 
@@ -292,7 +309,7 @@ static void Task_WaitForStoneGlow(u8 taskId)
     if (!IsStonePlaceLit(place))
         DestroyTask(taskId);
     else if (++gTasks[taskId].data[0] % 8 == 0 && !IsStoneGlowOnScreen())
-        CreateStoneGlow(place->stone, place->localId);
+        CreateStoneGlow(place->stone, GetGuardianLocalId(place));
 }
 
 // Called once the map's object events have been put in place
@@ -303,7 +320,7 @@ void TryCreateStoneGlow(void)
     if (!IsStonePlaceLit(place) || place->localId == LOCALID_NONE)
         return;
 
-    CreateStoneGlow(place->stone, place->localId);
+    CreateStoneGlow(place->stone, GetGuardianLocalId(place));
     if (!FuncIsActiveTask(Task_WaitForStoneGlow))
         CreateTask(Task_WaitForStoneGlow, 80);
 }
@@ -404,7 +421,7 @@ void DrainStoneHue(void)
         return;
     }
     taskId = CreateTask(Task_DrainStoneHue, 80);
-    gTasks[taskId].tStrength = GetCurrentStonePlace()->strength;
+    gTasks[taskId].tStrength = GetStoneStrength(GetCurrentStonePlace());
 }
 
 #undef tTimer

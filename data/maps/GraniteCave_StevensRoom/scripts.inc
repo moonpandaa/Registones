@@ -1,12 +1,25 @@
 GraniteCave_StevensRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, GraniteCave_StevensRoom_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, GraniteCave_StevensRoom_OnTransition
 	.byte 0
+
+@ A caught REGI is gone before the screen comes back
+GraniteCave_StevensRoom_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, GraniteCave_StevensRoom_EventScript_TryRemoveRegi
+	end
+
+GraniteCave_StevensRoom_EventScript_TryRemoveRegi::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_GRANITE_CAVE_REGIPOWER
+	return
 
 @ Registones: VAR_UNUSED_0x408B = Granite Cave state
 @ 0 = Onyx is here, 1 = Onyx beaten (Regipower waiting), 2 = Power Stone won
 GraniteCave_StevensRoom_OnTransition:
 	call_if_lt VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_HideSteven
 	call_if_eq VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_TryShowSteven
+	call GraniteCave_StevensRoom_EventScript_SetUpRegiHome
 	end
 
 GraniteCave_StevensRoom_EventScript_HideSteven::
@@ -51,6 +64,7 @@ GraniteCave_StevensRoom_EventScript_Regipower::
 	lock
 	faceplayer
 	goto_if_eq VAR_UNUSED_0x408B, 0, GraniteCave_StevensRoom_EventScript_RegiAsleep
+	goto_if_ge VAR_POST_GAME_STATE, 1, GraniteCave_StevensRoom_EventScript_RegiHome
 	setvar VAR_0x8004, STONE_GLOW_POWER
 	setvar VAR_0x8005, LOCALID_GRANITE_CAVE_REGIPOWER
 	playse SE_ORB
@@ -228,3 +242,103 @@ GraniteCave_StevensRoom_Text_PowerStoneHums:
 	.string "It feels warm in your hand.\p"
 	.string "This must be what the BLACK HAND\n"
 	.string "is after…$"
+
+@ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
+GraniteCave_StevensRoom_EventScript_SetUpRegiHome::
+	goto_if_eq VAR_POST_GAME_STATE, 0, Common_EventScript_NopReturn
+	goto_if_set FLAG_CAUGHT_REGIPOWER, Common_EventScript_NopReturn
+	clearflag FLAG_UNUSED_0x026
+	return
+
+GraniteCave_StevensRoom_EventScript_RegiHome::
+	setvar VAR_0x8004, STONE_GLOW_POWER
+	setvar VAR_0x8005, LOCALID_GRANITE_CAVE_REGIPOWER
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
+	msgbox GraniteCave_StevensRoom_Text_Home_Remembers, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_STRENGTH
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 0
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	waitse
+	msgbox GraniteCave_StevensRoom_Text_Home_ShowMe, MSGBOX_DEFAULT
+	closemessage
+	goto GraniteCave_StevensRoom_EventScript_RegiHomeFight
+	end
+
+GraniteCave_StevensRoom_Text_Home_Remembers:
+	.string "REGIPOWER is sitting in the dark, with\n"
+	.string "its tail around its feet. The stone in\l"
+	.string "its chest is back where it belongs.\p"
+	.string "It looks for you up here. Then it looks\n"
+	.string "a little lower.\p"
+	.string "…It remembers you! You were so SMALL!$"
+
+
+GraniteCave_StevensRoom_Text_Home_ShowMe:
+	.string "It flexes. The whole cave flexes with\n"
+	.string "it.\p"
+	.string "It wants to see how strong you got!$"
+
+
+GraniteCave_StevensRoom_EventScript_RegiHomeFight::
+	waitse
+	playmoncry SPECIES_REGIPOWER, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_REGIPOWER, 65
+	@ Its own signature move, and nothing that takes you down with it
+	createmon 1, 0, SPECIES_REGIPOWER, 65, move1=MOVE_OVERLOAD, move2=MOVE_EARTHQUAKE, move3=MOVE_STONE_EDGE, move4=MOVE_CRUNCH
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special StartRegiBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, GraniteCave_StevensRoom_EventScript_CaughtRegi
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, GraniteCave_StevensRoom_EventScript_RegiFainted
+	msgbox GraniteCave_StevensRoom_Text_Home_RegiStays, MSGBOX_DEFAULT
+	releaseall
+	end
+
+GraniteCave_StevensRoom_EventScript_CaughtRegi::
+	setflag FLAG_CAUGHT_REGIPOWER
+	setflag FLAG_UNUSED_0x026
+	@ The stone's colour goes with it
+	playse SE_M_MORNING_SUN
+	special DrainStoneHue
+	waitstate
+	msgbox GraniteCave_StevensRoom_Text_Home_CaughtRegi, MSGBOX_DEFAULT
+	call PostGame_EventScript_CountRegis
+	releaseall
+	end
+
+@ It isn't gone. It is back the next time you come in
+GraniteCave_StevensRoom_EventScript_RegiFainted::
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_GRANITE_CAVE_REGIPOWER
+	fadescreen FADE_FROM_WHITE
+	msgbox GraniteCave_StevensRoom_Text_Home_RegiFainted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+GraniteCave_StevensRoom_Text_Home_CaughtRegi:
+	.string "The purple light runs out of the cave,\n"
+	.string "right behind REGIPOWER.\p"
+	.string "It feels heavy in your hand. Heavy, and\n"
+	.string "very, very proud of you.$"
+
+
+GraniteCave_StevensRoom_Text_Home_RegiFainted:
+	.string "REGIPOWER fell apart into a pile of\n"
+	.string "rocks.\p"
+	.string "…One of the rocks is snoring. It'll be\n"
+	.string "back.$"
+
+
+GraniteCave_StevensRoom_Text_Home_RegiStays:
+	.string "REGIPOWER shrugs, and sits back down.\p"
+	.string "It has all day. It has ALL the days.$"

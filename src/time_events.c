@@ -1,4 +1,5 @@
 #include "global.h"
+#include "post_game.h"
 #include "time_events.h"
 #include "event_data.h"
 #include "field_weather.h"
@@ -8,6 +9,7 @@
 #include "rtc.h"
 #include "script.h"
 #include "task.h"
+#include "constants/field_specials.h"
 
 #define MIRAGE_ISLAND_SALT 0x0300714C // Adress of the mirage island var in vanilla Emerald
 
@@ -84,8 +86,8 @@ void UpdateShoalTideFlag(void)
         1, // 23
     };
 
-    // Registones: SCARLET holds the sea back until the Mind Stone is safe
-    if (VarGet(VAR_MOSSDEEP_CITY_STATE) >= 3 && VarGet(VAR_MIND_STONE_STATE) < 2)
+    // Registones: SCARLET holds the sea back until the Mind Stone is safe. She does it again when REGIMIND wakes up after the story
+    if ((VarGet(VAR_MOSSDEEP_CITY_STATE) >= 3 && VarGet(VAR_MIND_STONE_STATE) < 2) || IsRegiBackHome(STONE_GLOW_MIND))
     {
         FlagClear(FLAG_SYS_SHOAL_TIDE);
         return;

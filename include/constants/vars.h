@@ -279,8 +279,8 @@
 #define VAR_MT_VOR_STATE                                 0x40FA
 #define VAR_MT_VOR_CLIMB                                 0x40FB // Registones: 0 = not climbing, 1 = started, 2 = met ONYX, 3 = NUCLEA lost and the sisters stepped aside
 #define VAR_AFTER_CREDITS                                0x40FC // Registones: 1 = the scene after the credits. Never saved
-#define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
-#define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
+#define VAR_POST_GAME_STATE                              0x40FD // Registones: what happens after the story. The states are in src/post_game.c
+#define VAR_REGITIME_REWINDS                             0x40FE // Registones: how often REGITIME has turned its hourglass over
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
 
 #define VARS_END                                         0x40FF

@@ -1,9 +1,22 @@
 ShoalCave_LowTideIceRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, ShoalCave_LowTideIceRoom_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, ShoalCave_LowTideIceRoom_OnTransition
 	.byte 0
 
+@ A caught REGI is gone before the screen comes back
+ShoalCave_LowTideIceRoom_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, ShoalCave_LowTideIceRoom_EventScript_TryRemoveRegi
+	end
+
+ShoalCave_LowTideIceRoom_EventScript_TryRemoveRegi::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_SHOAL_CAVE_REGIMIND
+	return
+
 ShoalCave_LowTideIceRoom_OnTransition:
 	call ShoalCave_EventScript_SetBlackHand
+	call ShoalCave_LowTideIceRoom_EventScript_SetUpRegiHome
 	end
 
 ShoalCave_LowTideIceRoom_EventScript_IvorySceneUpper::
@@ -97,6 +110,7 @@ ShoalCave_LowTideIceRoom_Movement_JamesShakes:
 ShoalCave_LowTideIceRoom_EventScript_Regimind::
 	lock
 	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 1, ShoalCave_LowTideIceRoom_EventScript_RegiHome
 	setvar VAR_0x8004, STONE_GLOW_MIND
 	setvar VAR_0x8005, LOCALID_SHOAL_CAVE_REGIMIND
 	playse SE_ORB
@@ -144,6 +158,9 @@ ShoalCave_LowTideIceRoom_EventScript_DefeatedRegimind::
 
 ShoalCave_LowTideIceRoom_EventScript_GoldenIce::
 	lockall
+	goto_if_eq VAR_POST_GAME_STATE, 0, ShoalCave_LowTideIceRoom_EventScript_GoldenIceInTheStory
+	goto_if_unset FLAG_CAUGHT_REGIMIND, ShoalCave_LowTideIceRoom_EventScript_GoldenAgain
+ShoalCave_LowTideIceRoom_EventScript_GoldenIceInTheStory::
 	goto_if_ge VAR_MIND_STONE_STATE, 2, ShoalCave_LowTideIceRoom_EventScript_JustIce
 	msgbox ShoalCave_LowTideIceRoom_Text_GoldenIce, MSGBOX_DEFAULT
 	releaseall
@@ -235,3 +252,131 @@ ShoalCave_LowTideIceRoom_Text_GoldenIce:
 
 ShoalCave_LowTideIceRoom_Text_JustIce:
 	.string "It's just ice now.$"
+
+@ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
+ShoalCave_LowTideIceRoom_EventScript_SetUpRegiHome::
+	goto_if_eq VAR_POST_GAME_STATE, 0, Common_EventScript_NopReturn
+	goto_if_set FLAG_CAUGHT_REGIMIND, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SHOAL_CAVE_REGIMIND
+	return
+
+ShoalCave_LowTideIceRoom_EventScript_GoldenAgain::
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_GoldenAgain, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ShoalCave_LowTideIceRoom_EventScript_RegiHome::
+	setvar VAR_0x8004, STONE_GLOW_MIND
+	setvar VAR_0x8005, LOCALID_SHOAL_CAVE_REGIMIND
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
+	bufferpartymonnick STR_VAR_1, 0
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_TurnsThePages, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_LockMeUp, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, ShoalCave_LowTideIceRoom_EventScript_Honest
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_YouMeanThat, MSGBOX_DEFAULT
+	closemessage
+	goto ShoalCave_LowTideIceRoom_EventScript_RegiHomeFight
+	end
+
+ShoalCave_LowTideIceRoom_EventScript_Honest::
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_Honest, MSGBOX_DEFAULT
+	closemessage
+	goto ShoalCave_LowTideIceRoom_EventScript_RegiHomeFight
+	end
+
+ShoalCave_LowTideIceRoom_Text_Home_GoldenAgain:
+	.string "The ice is warm again. The golden light\n"
+	.string "underneath it blinks at you.$"
+
+
+ShoalCave_LowTideIceRoom_Text_Home_TurnsThePages:
+	.string "The eye opens. It looks at you for a\n"
+	.string "very long time.\p"
+	.string "It's reading your memories. You can\n"
+	.string "feel it turn the pages.\p"
+	.string "It found {STR_VAR_1}. It likes\n"
+	.string "{STR_VAR_1}.\p"
+	.string "It found two kids with newspaper in\n"
+	.string "their shoes. It stays on that page for\l"
+	.string "a while.$"
+
+
+ShoalCave_LowTideIceRoom_Text_Home_LockMeUp:
+	.string "Then there's a voice in your head. It's\n"
+	.string "a lot smaller than you expected.\p"
+	.string "“ARE YOU GOING TO LOCK ME UP, TOO?”$"
+
+
+ShoalCave_LowTideIceRoom_Text_Home_YouMeanThat:
+	.string "“……”\p"
+	.string "“YOU MEAN THAT.”\p"
+	.string "“THEN SHOW ME WHO I'D BE GOING WITH.”$"
+
+
+ShoalCave_LowTideIceRoom_Text_Home_Honest:
+	.string "“……”\p"
+	.string "“THAT WAS A JOKE. I CAN SEE THAT IT WAS\n"
+	.string "A JOKE.”\p"
+	.string "“IT WASN'T A GOOD ONE. SHOW ME WHO I'D\n"
+	.string "BE GOING WITH.”$"
+
+
+ShoalCave_LowTideIceRoom_EventScript_RegiHomeFight::
+	waitse
+	playmoncry SPECIES_REGIMIND, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_REGIMIND, 65
+	@ Its own signature move, and nothing that takes you down with it
+	createmon 1, 0, SPECIES_REGIMIND, 65, move1=MOVE_MIND_STARE, move2=MOVE_DAZZLING_GLEAM, move3=MOVE_POWER_GEM, move4=MOVE_CONFUSE_RAY
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special StartRegiBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, ShoalCave_LowTideIceRoom_EventScript_CaughtRegi
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, ShoalCave_LowTideIceRoom_EventScript_RegiFainted
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_RegiStays, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ShoalCave_LowTideIceRoom_EventScript_CaughtRegi::
+	setflag FLAG_CAUGHT_REGIMIND
+	setflag FLAG_HIDE_SHOAL_CAVE_REGIMIND
+	@ The stone's colour goes with it
+	playse SE_M_MORNING_SUN
+	special DrainStoneHue
+	waitstate
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_CaughtRegi, MSGBOX_DEFAULT
+	call PostGame_EventScript_CountRegis
+	releaseall
+	end
+
+@ It isn't gone. It is back the next time you come in
+ShoalCave_LowTideIceRoom_EventScript_RegiFainted::
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_SHOAL_CAVE_REGIMIND
+	fadescreen FADE_FROM_WHITE
+	msgbox ShoalCave_LowTideIceRoom_Text_Home_RegiFainted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+ShoalCave_LowTideIceRoom_Text_Home_CaughtRegi:
+	.string "The golden light goes out, gently, like\n"
+	.string "somebody closing a book.\p"
+	.string "“I KNEW YOU'D CATCH ME,” says the\n"
+	.string "voice. “I LET YOU HAVE THE SURPRISE.”$"
+
+
+ShoalCave_LowTideIceRoom_Text_Home_RegiFainted:
+	.string "The eye closed. It's dreaming.\p"
+	.string "You're in the dream, and you win in it,\n"
+	.string "too. It'll be back.$"
+
+
+ShoalCave_LowTideIceRoom_Text_Home_RegiStays:
+	.string "The eye watches you.\p"
+	.string "It knows you're coming back.$"

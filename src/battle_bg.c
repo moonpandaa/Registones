@@ -878,7 +878,7 @@ static void LoadBattleEnvironmentPalette(u16 environment)
     // Registones: in a Regi's cave the battle is fought in its stone's light, and in Westville it's fought on an old TV set
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER)))
     {
-        if (environment != BATTLE_ENVIRONMENT_MT_VOR) // it was painted in the SOUL STONE's light already
+        if (environment != BATTLE_ENVIRONMENT_MT_VOR && environment != BATTLE_ENVIRONMENT_MT_VOR_MORNING) // they were painted in the SOUL STONE's light already
             TintPalettesWithStoneHue(BG_PLTT_ID(2), 3 * 16, FALSE);
         GreyOutBattleBackground(BG_PLTT_ID(2), 3 * 16);
     }

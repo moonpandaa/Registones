@@ -1272,6 +1272,7 @@ Common_EventScript_StopBrineysBoatMusic::
 	return
 
 	.include "data/scripts/prof_birch.inc"
+	.include "data/scripts/post_game.inc"
 
 @ Below could be split as ferry.inc aside from the Rusturf tunnel script
 Common_EventScript_FerryDepart::

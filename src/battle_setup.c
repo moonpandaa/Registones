@@ -786,7 +786,7 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_PYRE_EXTERIOR) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_PYRE_EXTERIOR))
         return BATTLE_ENVIRONMENT_MOUNTAIN;
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_PYRE_SUMMIT) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_PYRE_SUMMIT))
-        return BATTLE_ENVIRONMENT_MT_VOR;
+        return (VarGet(VAR_MT_VOR_STATE) >= 7) ? BATTLE_ENVIRONMENT_MT_VOR_MORNING : BATTLE_ENVIRONMENT_MT_VOR;
 
     switch (gMapHeader.mapType)
     {

@@ -1659,7 +1659,50 @@ static const union AnimCmd *const sAnimTable_SkySpear[] = {
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_SkySpear,
 };
 
+static const union AnimCmd sAnim_GauntletStones0[] = { ANIMCMD_FRAME(0, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GauntletStones1[] = { ANIMCMD_FRAME(1, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GauntletStones2[] = { ANIMCMD_FRAME(2, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GauntletStones3[] = { ANIMCMD_FRAME(3, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GauntletStones4[] = { ANIMCMD_FRAME(4, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GauntletStones5[] = { ANIMCMD_FRAME(5, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GauntletStones6[] = { ANIMCMD_FRAME(6, 8), ANIMCMD_JUMP(0) };
+
+// Facing north = all six of its stones shine. SetGauntletStones in src/post_game.c can light any number of them
+static const union AnimCmd *const sAnimTable_BrokenGauntlet[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_GauntletStones0,
+    [ANIM_STD_FACE_NORTH] = sAnim_GauntletStones6,
+    [ANIM_STD_FACE_WEST] = sAnim_GauntletStones0,
+    [ANIM_STD_FACE_EAST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_SOUTH] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_NORTH] = sAnim_GauntletStones6,
+    [ANIM_STD_GO_WEST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_EAST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_GauntletStones6,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_GauntletStones6,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_GauntletStones6,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_GauntletStones0,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_GauntletStones0,
+    [ANIM_GAUNTLET_STONES + 0] = sAnim_GauntletStones0,
+    [ANIM_GAUNTLET_STONES + 1] = sAnim_GauntletStones1,
+    [ANIM_GAUNTLET_STONES + 2] = sAnim_GauntletStones2,
+    [ANIM_GAUNTLET_STONES + 3] = sAnim_GauntletStones3,
+    [ANIM_GAUNTLET_STONES + 4] = sAnim_GauntletStones4,
+    [ANIM_GAUNTLET_STONES + 5] = sAnim_GauntletStones5,
+    [ANIM_GAUNTLET_STONES + 6] = sAnim_GauntletStones6,
+};
+
 static const struct StepAnimTable sStepAnimTables[] = {
+    {
+        .anims = sAnimTable_BrokenGauntlet,
+        .animPos = {0, 0, 0, 0},
+    },
     {
         .anims = sAnimTable_GiantHand, // one frame per direction, each a little further out of the water
         .animPos = {0, 0, 0, 0},

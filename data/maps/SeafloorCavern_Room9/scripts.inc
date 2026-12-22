@@ -1,6 +1,18 @@
 SeafloorCavern_Room9_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, SeafloorCavern_Room9_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, SeafloorCavern_Room9_OnTransition
 	.byte 0
+
+@ A caught REGI is gone before the screen comes back
+SeafloorCavern_Room9_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, SeafloorCavern_Room9_EventScript_TryRemoveRegi
+	end
+
+SeafloorCavern_Room9_EventScript_TryRemoveRegi::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_SEAFLOOR_CAVERN_HAND
+	return
 
 @ VAR_SEAFLOOR_CAVERN_STATE: 0 = IVORY is waking it, 1 = REGIREAL is waiting, 2 = the REALITY STONE is won
 SeafloorCavern_Room9_OnTransition:
@@ -10,6 +22,7 @@ SeafloorCavern_Room9_OnTransition:
 	setflag FLAG_TEMP_4
 	call_if_eq VAR_SEAFLOOR_CAVERN_STATE, 0, SeafloorCavern_Room9_EventScript_SetUpAsleep
 	call_if_eq VAR_SEAFLOOR_CAVERN_STATE, 1, SeafloorCavern_Room9_EventScript_SetUpAwake
+	call SeafloorCavern_Room9_EventScript_SetUpRegiHome
 	end
 
 SeafloorCavern_Room9_EventScript_SetUpAsleep::
@@ -280,6 +293,7 @@ SeafloorCavern_Room9_EventScript_NoBreather::
 SeafloorCavern_Room9_EventScript_Lake::
 	lockall
 	goto_if_eq VAR_SEAFLOOR_CAVERN_STATE, 0, SeafloorCavern_Room9_EventScript_LeaveLake
+	goto_if_ge VAR_POST_GAME_STATE, 1, SeafloorCavern_Room9_EventScript_RegiHome
 	goto_if_ge VAR_SEAFLOOR_CAVERN_STATE, 2, SeafloorCavern_Room9_EventScript_JustALake
 	msgbox SeafloorCavern_Room9_Text_HandLooksAtYou, MSGBOX_DEFAULT
 	msgbox SeafloorCavern_Room9_Text_AreYouSure, MSGBOX_YESNO
@@ -521,3 +535,224 @@ SeafloorCavern_Room9_Text_JamesWithYou:
 
 SeafloorCavern_Room9_Text_JustALake:
 	.string "It's just a lake now. You're almost sure.$"
+
+@ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
+SeafloorCavern_Room9_EventScript_SetUpRegiHome::
+	goto_if_eq VAR_POST_GAME_STATE, 0, Common_EventScript_NopReturn
+	goto_if_set FLAG_CAUGHT_REGIREAL, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_4
+	call_if_set FLAG_PLAYED_ROCK_PAPER_SCISSORS, SeafloorCavern_Room9_EventScript_HandIsUp
+	return
+
+SeafloorCavern_Room9_EventScript_HandIsUp::
+	setobjectmovementtype LOCALID_SEAFLOOR_CAVERN_HAND, MOVEMENT_TYPE_FACE_UP
+	return
+
+SeafloorCavern_Room9_EventScript_RegiHome::
+	goto_if_set FLAG_TEMP_4, SeafloorCavern_Room9_EventScript_JustALake
+	goto_if_set FLAG_PLAYED_ROCK_PAPER_SCISSORS, SeafloorCavern_Room9_EventScript_BestOfThree
+	msgbox SeafloorCavern_Room9_Text_Home_FingersInTheLake, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_WATERFALL
+	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandRises1
+	waitmovement 0
+	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandRises2
+	waitmovement 0
+	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandRises3
+	waitmovement 0
+	waitse
+	delay 20
+	msgbox SeafloorCavern_Room9_Text_Home_Fist, MSGBOX_DEFAULT
+SeafloorCavern_Room9_EventScript_Choose::
+	message SeafloorCavern_Room9_Text_Home_WhatDoYouShow
+	waitmessage
+	dynmultichoice 18, 4, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, SeafloorCavern_Room9_Text_Home_Rock, SeafloorCavern_Room9_Text_Home_Paper, SeafloorCavern_Room9_Text_Home_Scissors
+	switch VAR_RESULT
+	case 0, SeafloorCavern_Room9_EventScript_YouShowRock
+	case 1, SeafloorCavern_Room9_EventScript_YouShowPaper
+	case 2, SeafloorCavern_Room9_EventScript_YouShowScissors
+	msgbox SeafloorCavern_Room9_Text_Home_NoGivingUp, MSGBOX_DEFAULT
+	goto SeafloorCavern_Room9_EventScript_Choose
+	end
+
+SeafloorCavern_Room9_EventScript_YouShowRock::
+	msgbox SeafloorCavern_Room9_Text_Home_RockWins, MSGBOX_DEFAULT
+	call SeafloorCavern_Room9_EventScript_ChangeReality
+	msgbox SeafloorCavern_Room9_Text_Home_RockLoses, MSGBOX_DEFAULT
+	goto SeafloorCavern_Room9_EventScript_Cheater
+	end
+
+SeafloorCavern_Room9_EventScript_YouShowPaper::
+	msgbox SeafloorCavern_Room9_Text_Home_PaperWins, MSGBOX_DEFAULT
+	call SeafloorCavern_Room9_EventScript_ChangeReality
+	msgbox SeafloorCavern_Room9_Text_Home_PaperLoses, MSGBOX_DEFAULT
+	goto SeafloorCavern_Room9_EventScript_Cheater
+	end
+
+SeafloorCavern_Room9_EventScript_YouShowScissors::
+	msgbox SeafloorCavern_Room9_Text_Home_ScissorsWin, MSGBOX_DEFAULT
+	call SeafloorCavern_Room9_EventScript_ChangeReality
+	msgbox SeafloorCavern_Room9_Text_Home_ScissorsLose, MSGBOX_DEFAULT
+	goto SeafloorCavern_Room9_EventScript_Cheater
+	end
+
+@ That isn't what happened. THIS is what happened
+SeafloorCavern_Room9_EventScript_ChangeReality::
+	closemessage
+	delay 40
+	setvar VAR_0x8004, STONE_GLOW_REALITY
+	setvar VAR_0x8005, LOCALID_SEAFLOOR_CAVERN_HAND
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
+	return
+
+SeafloorCavern_Room9_EventScript_Cheater::
+	setflag FLAG_PLAYED_ROCK_PAPER_SCISSORS
+	msgbox SeafloorCavern_Room9_Text_Home_Cheater, MSGBOX_DEFAULT
+	closemessage
+	goto SeafloorCavern_Room9_EventScript_RegiHomeFight
+	end
+
+SeafloorCavern_Room9_EventScript_BestOfThree::
+	msgbox SeafloorCavern_Room9_Text_Home_BestOfThree, MSGBOX_DEFAULT
+	closemessage
+	goto SeafloorCavern_Room9_EventScript_RegiHomeFight
+	end
+
+SeafloorCavern_Room9_Text_Home_FingersInTheLake:
+	.string "Five fingertips are sticking out of the\n"
+	.string "lake.\p"
+	.string "One of them is waving at you.$"
+
+
+SeafloorCavern_Room9_Text_Home_Fist:
+	.string "REGIREAL makes a fist. It shakes it up\n"
+	.string "and down. Once. Twice.\p"
+	.string "…It wants to play ROCK, PAPER,\n"
+	.string "SCISSORS!$"
+
+
+SeafloorCavern_Room9_Text_Home_WhatDoYouShow:
+	.string "What do you show?$"
+
+
+SeafloorCavern_Room9_Text_Home_Rock:
+	.string "ROCK$"
+
+SeafloorCavern_Room9_Text_Home_Paper:
+	.string "PAPER$"
+
+SeafloorCavern_Room9_Text_Home_Scissors:
+	.string "SCISSORS$"
+
+SeafloorCavern_Room9_Text_Home_NoGivingUp:
+	.string "REGIREAL shakes its fist again. It\n"
+	.string "won't let you off that easily.$"
+
+
+SeafloorCavern_Room9_Text_Home_RockWins:
+	.string "You show ROCK. REGIREAL shows\n"
+	.string "SCISSORS.\p"
+	.string "You win!$"
+
+
+SeafloorCavern_Room9_Text_Home_RockLoses:
+	.string "You show ROCK. REGIREAL shows PAPER.\p"
+	.string "REGIREAL wins. It ALWAYS showed PAPER.$"
+
+
+SeafloorCavern_Room9_Text_Home_PaperWins:
+	.string "You show PAPER. REGIREAL shows ROCK.\p"
+	.string "You win!$"
+
+
+SeafloorCavern_Room9_Text_Home_PaperLoses:
+	.string "You show PAPER. REGIREAL shows\n"
+	.string "SCISSORS.\p"
+	.string "REGIREAL wins. It ALWAYS showed\n"
+	.string "SCISSORS.$"
+
+
+SeafloorCavern_Room9_Text_Home_ScissorsWin:
+	.string "You show SCISSORS. REGIREAL shows\n"
+	.string "PAPER.\p"
+	.string "You win!$"
+
+
+SeafloorCavern_Room9_Text_Home_ScissorsLose:
+	.string "You show SCISSORS. REGIREAL shows\n"
+	.string "ROCK.\p"
+	.string "REGIREAL wins. It ALWAYS showed ROCK.$"
+
+
+SeafloorCavern_Room9_Text_Home_Cheater:
+	.string "…That's CHEATING!\p"
+	.string "REGIREAL gives you a thumbs up. It\n"
+	.string "wants to play something else now!$"
+
+
+SeafloorCavern_Room9_Text_Home_BestOfThree:
+	.string "REGIREAL holds up two fingers. Best of\n"
+	.string "three?$"
+
+
+SeafloorCavern_Room9_EventScript_RegiHomeFight::
+	waitse
+	playmoncry SPECIES_REGIREAL, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_REGIREAL, 65
+	@ Its own signature move, and nothing that takes you down with it
+	createmon 1, 0, SPECIES_REGIREAL, 65, move1=MOVE_REALITY_BREAK, move2=MOVE_EARTH_POWER, move3=MOVE_PSYCHIC, move4=MOVE_DAZZLING_GLEAM
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special StartRegiBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, SeafloorCavern_Room9_EventScript_CaughtRegi
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, SeafloorCavern_Room9_EventScript_RegiFainted
+	msgbox SeafloorCavern_Room9_Text_Home_RegiStays, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SeafloorCavern_Room9_EventScript_CaughtRegi::
+	setflag FLAG_CAUGHT_REGIREAL
+	setflag FLAG_TEMP_4
+	@ The stone's colour goes with it
+	playse SE_M_MORNING_SUN
+	special DrainStoneHue
+	waitstate
+	msgbox SeafloorCavern_Room9_Text_Home_CaughtRegi, MSGBOX_DEFAULT
+	call PostGame_EventScript_CountRegis
+	releaseall
+	end
+
+@ It isn't gone. It is back the next time you come in
+SeafloorCavern_Room9_EventScript_RegiFainted::
+	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandSinks
+	playse SE_M_WATERFALL
+	waitmovement 0
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_SEAFLOOR_CAVERN_HAND
+	fadescreen FADE_FROM_WHITE
+	msgbox SeafloorCavern_Room9_Text_Home_RegiFainted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SeafloorCavern_Room9_Text_Home_CaughtRegi:
+	.string "The lake is blue. It has always been\n"
+	.string "blue.\p"
+	.string "You're holding hands with REGIREAL.\n"
+	.string "It's holding all of yours at once.$"
+
+
+SeafloorCavern_Room9_Text_Home_RegiFainted:
+	.string "The hand pulled the lake over itself\n"
+	.string "like a blanket.\p"
+	.string "It'll be back. It'll say that it won.$"
+
+
+SeafloorCavern_Room9_Text_Home_RegiStays:
+	.string "REGIREAL drums its fingers on the\n"
+	.string "water.\p"
+	.string "It can wait.$"

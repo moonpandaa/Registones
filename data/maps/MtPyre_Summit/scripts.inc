@@ -1,10 +1,22 @@
 MtPyre_Summit_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, MtPyre_Summit_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, MtPyre_Summit_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, MtPyre_Summit_OnFrame
 	.byte 0
 
+@ A caught REGI is gone before the screen comes back
+MtPyre_Summit_OnResume:
+	call_if_set FLAG_SYS_CTRL_OBJ_DELETE, MtPyre_Summit_EventScript_TryRemoveRegi
+	end
+
+MtPyre_Summit_EventScript_TryRemoveRegi::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, Common_EventScript_NopReturn
+	removeobject LOCALID_MT_VOR_REGISOUL
+	return
+
 @ TEMP_11 the two old people, 12 JAMES and DR. RICHARDS, 13 SCHMIDT, 14 the stone face, 15 the hole, 16 HIM,
-@ 17 the sisters, 18 the stone with a name on it, 19 the six stones, 1A the gauntlet
+@ 17 the sisters, 18 the stone with a name on it, 19 the six stones, 1A the gauntlet, 1B REGISOUL after the story
 @ VAR_TEMP_2: 1 = the stone face will open its eyes when you come close
 MtPyre_Summit_OnTransition:
 	setflag FLAG_TEMP_13
@@ -15,6 +27,7 @@ MtPyre_Summit_OnTransition:
 	setflag FLAG_TEMP_18
 	setflag FLAG_TEMP_19
 	setflag FLAG_TEMP_1A
+	setflag FLAG_TEMP_1B
 	goto_if_lt VAR_MT_VOR_STATE, 2, MtPyre_Summit_EventScript_JustTheOldPeople
 	goto_if_ge VAR_MT_VOR_STATE, 7, MtPyre_Summit_EventScript_AfterItAll
 	setflag FLAG_TEMP_11
@@ -28,6 +41,7 @@ MtPyre_Summit_OnTransition:
 
 MtPyre_Summit_EventScript_AfterItAll::
 	setweather WEATHER_SUNNY
+	call MtPyre_Summit_EventScript_SetUpRegiHome
 	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_ShowNameStone
 MtPyre_Summit_EventScript_JustTheOldPeople::
 	setflag FLAG_TEMP_12
@@ -944,11 +958,13 @@ MtPyre_Summit_EventScript_DeclineOldManTale::
 	return
 
 MtPyre_Summit_EventScript_OldManAfter::
+	goto_if_unset FLAG_TEMP_1B, MtPyre_Summit_EventScript_OldManWithRegisoul
 	msgbox MtPyre_Summit_Text_GoodKindOfQuiet, MSGBOX_DEFAULT
 	release
 	end
 
 MtPyre_Summit_EventScript_OldLadyAfter::
+	goto_if_unset FLAG_TEMP_1B, MtPyre_Summit_EventScript_OldLadyWithRegisoul
 	goto_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_OldLadyFlowers
 	msgbox MtPyre_Summit_Text_SomebodySaidNo, MSGBOX_NPC
 	end
@@ -1776,3 +1792,154 @@ MtPyre_Summit_Text_Soup:
 	.string "them your name.\p"
 	.string "JAMES: And after that?\p"
 	.string "DR. RICHARDS: After that, there's soup.$"
+
+@ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
+MtPyre_Summit_EventScript_SetUpRegiHome::
+	goto_if_eq VAR_POST_GAME_STATE, 0, Common_EventScript_NopReturn
+	goto_if_set FLAG_CAUGHT_REGISOUL, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_1B
+	return
+
+MtPyre_Summit_EventScript_OldManWithRegisoul::
+	msgbox MtPyre_Summit_Text_Home_Scarf, MSGBOX_DEFAULT
+	release
+	end
+
+MtPyre_Summit_EventScript_OldLadyWithRegisoul::
+	msgbox MtPyre_Summit_Text_Home_Company, MSGBOX_NPC
+	end
+
+MtPyre_Summit_EventScript_Regisoul::
+	lock
+	faceplayer
+	setvar VAR_0x8004, STONE_GLOW_SOUL
+	setvar VAR_0x8005, LOCALID_MT_VOR_REGISOUL
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
+	goto_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_RegisoulHasSomebody
+	msgbox MtPyre_Summit_Text_Home_YouSaidNo, MSGBOX_DEFAULT
+	closemessage
+	goto MtPyre_Summit_EventScript_RegiHomeFight
+	end
+
+MtPyre_Summit_EventScript_RegisoulHasSomebody::
+	special BufferGivenUpMon
+	msgbox MtPyre_Summit_Text_Home_FarAway, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	special BufferGivenUpMon
+	msgbox MtPyre_Summit_Text_Home_WhatTheySaw, MSGBOX_DEFAULT
+	closemessage
+	goto MtPyre_Summit_EventScript_RegiHomeFight
+	end
+
+@ Only if you gave somebody up
+MtPyre_Summit_EventScript_NameStoneIsWarm::
+	special BufferGivenUpMon
+	msgbox MtPyre_Summit_Text_Home_NameStoneIsWarm, MSGBOX_DEFAULT
+	return
+
+MtPyre_Summit_Text_Home_Scarf:
+	.string "It came home on the same night as the\n"
+	.string "stones. It just sat down next to us.\p"
+	.string "My wife knitted it a scarf. It burned\n"
+	.string "the scarf.\p"
+	.string "It felt TERRIBLE about it.$"
+
+
+MtPyre_Summit_Text_Home_Company:
+	.string "Are you taking it with you, dear? Oh,\n"
+	.string "good. Good.\p"
+	.string "It shouldn't have to sit up here with\n"
+	.string "only us old people to talk to.$"
+
+
+MtPyre_Summit_Text_Home_YouSaidNo:
+	.string "REGISOUL burns quietly. It's nice and\n"
+	.string "warm up here now.\p"
+	.string "It knows who you are. You're the one\n"
+	.string "who said no.\p"
+	.string "Nobody ever said no before. It has been\n"
+	.string "thinking about that every day.\p"
+	.string "It gets up. It wants to know what that\n"
+	.string "feels like!$"
+
+
+MtPyre_Summit_Text_Home_FarAway:
+	.string "REGISOUL burns quietly. It's nice and\n"
+	.string "warm up here now.\p"
+	.string "It knows who you are. Something moves,\n"
+	.string "deep down in the fire.\p"
+	.string "…You can hear {STR_VAR_1}.\p"
+	.string "It's very far away. It doesn't sound\n"
+	.string "sad at all.$"
+
+
+MtPyre_Summit_Text_Home_WhatTheySaw:
+	.string "REGISOUL gets up. {STR_VAR_1} must\n"
+	.string "have told it a lot about you.\p"
+	.string "It wants to see for itself!$"
+
+
+MtPyre_Summit_Text_Home_NameStoneIsWarm:
+	.string "The stone with {STR_VAR_1}'s name on it\n"
+	.string "is warm. It stays warm.$"
+
+
+MtPyre_Summit_EventScript_RegiHomeFight::
+	waitse
+	playmoncry SPECIES_REGISOUL, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_REGISOUL, 65
+	@ Its own signature move, and nothing that takes you down with it
+	createmon 1, 0, SPECIES_REGISOUL, 65, move1=MOVE_SOUL_FLARE, move2=MOVE_STONE_EDGE, move3=MOVE_BODY_PRESS, move4=MOVE_STEALTH_ROCK
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+	special StartRegiBattle
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, MtPyre_Summit_EventScript_CaughtRegi
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtPyre_Summit_EventScript_RegiFainted
+	msgbox MtPyre_Summit_Text_Home_RegiStays, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtPyre_Summit_EventScript_CaughtRegi::
+	setflag FLAG_CAUGHT_REGISOUL
+	setflag FLAG_TEMP_1B
+	@ The stone's colour goes with it
+	playse SE_M_MORNING_SUN
+	special DrainStoneHue
+	waitstate
+	msgbox MtPyre_Summit_Text_Home_CaughtRegi, MSGBOX_DEFAULT
+	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_NameStoneIsWarm
+	call PostGame_EventScript_CountRegis
+	releaseall
+	end
+
+@ It isn't gone. It is back the next time you come in
+MtPyre_Summit_EventScript_RegiFainted::
+	fadescreen FADE_TO_WHITE
+	removeobject LOCALID_MT_VOR_REGISOUL
+	fadescreen FADE_FROM_WHITE
+	msgbox MtPyre_Summit_Text_Home_RegiFainted, MSGBOX_DEFAULT
+	releaseall
+	end
+
+MtPyre_Summit_Text_Home_CaughtRegi:
+	.string "The orange light goes down the\n"
+	.string "mountain with you, like a sunset.\p"
+	.string "REGISOUL is as warm as a cup of tea.$"
+
+
+MtPyre_Summit_Text_Home_RegiFainted:
+	.string "REGISOUL burned down to one little\n"
+	.string "flame.\p"
+	.string "The old lady puts a bit of wood on it.\n"
+	.string "It'll be back.$"
+
+
+MtPyre_Summit_Text_Home_RegiStays:
+	.string "REGISOUL sits back down.\p"
+	.string "It leaves a warm spot for you.$"

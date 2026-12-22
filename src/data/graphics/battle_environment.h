@@ -62,6 +62,10 @@ const u32 gBattleEnvironmentTiles_MtVor[] = INCGFX_U32("graphics/battle_environm
 const u16 gBattleEnvironmentPalette_MtVor[] = INCGFX_U16("graphics/battle_environment/mt_vor/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_MtVor[] = INCGFX_U32("graphics/battle_environment/mt_vor/map.bin", ".smolTM");
 
+const u32 gBattleEnvironmentTiles_MtVorMorning[] = INCGFX_U32("graphics/battle_environment/mt_vor_morning/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_MtVorMorning[] = INCGFX_U16("graphics/battle_environment/mt_vor_morning/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_MtVorMorning[] = INCGFX_U32("graphics/battle_environment/mt_vor_morning/map.bin", ".smolTM");
+
 const u32 gBattleEnvironmentAnimTiles_TallGrass[] = INCGFX_U32("graphics/battle_environment/tall_grass/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_TallGrass[] = INCGFX_U32("graphics/battle_environment/tall_grass/anim_map.bin", ".smolTM");
 

@@ -300,6 +300,7 @@
 #define ANIM_STD_GO_FASTEST_NORTH 17
 #define ANIM_STD_GO_FASTEST_WEST  18
 #define ANIM_STD_GO_FASTEST_EAST  19
+#define ANIM_GAUNTLET_STONES          20 // Registones: 20 to 26 = none to all six of its stones shine
 #define ANIM_STD_COUNT            20
 
 #define ANIM_RUN_SOUTH                   (ANIM_STD_COUNT + 0)

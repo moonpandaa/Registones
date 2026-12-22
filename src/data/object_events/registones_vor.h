@@ -241,6 +241,12 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NameStone = {
 
 static const struct SpriteFrameImage sPicTable_BrokenGauntlet[] = {
     overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 0),
+    overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 1),
+    overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 2),
+    overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 3),
+    overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 4),
+    overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 5),
+    overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 6),
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrokenGauntlet = {
@@ -257,7 +263,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrokenGauntlet = {
     .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
-    .anims = sAnimTable_Inanimate,
+    .anims = sAnimTable_BrokenGauntlet,
     .images = sPicTable_BrokenGauntlet,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
