@@ -8481,6 +8481,19 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
         }
     }
 
+    // Registones: Magnus's Trophy. The first super-effective hits on its holder only do normal damage
+    if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_MAGNUS_HELMET && !ctx->isAnticipation)
+    {
+        bool32 helmetTakesHit = (modifier > UQ_4_12(1.0)
+                              && !IsBattleMoveStatus(ctx->move)
+                              && GetBattlerPartyState(ctx->battlerDef)->helmetHits < GetBattlerHoldEffectParam(ctx->battlerDef));
+
+        if (helmetTakesHit)
+            modifier = UQ_4_12(1.0);
+        if (ctx->updateFlags)
+            gSpecialStatuses[ctx->battlerDef].helmetTookHit = helmetTakesHit;
+    }
+
     if (ctx->updateFlags)
         UpdateMoveResultFlags(modifier, &gBattleStruct->moveResultFlags[ctx->battlerDef]);
     return modifier;

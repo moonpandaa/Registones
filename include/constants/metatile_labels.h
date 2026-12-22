@@ -960,6 +960,7 @@
 #define METATILE_SootopolisGym_Ice_Broken   0x206
 #define METATILE_SootopolisGym_Ice_Cracked  0x20E
 #define METATILE_SootopolisGym_Stairs       0x207
+#define METATILE_SootopolisGym_Plate        0x20D // Registones
 
 // gTileset_TrainerHill
 #define METATILE_TrainerHill_CounterDoor          0x334

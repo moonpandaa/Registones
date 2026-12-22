@@ -172,6 +172,13 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
 
+    // The first fall in MAGNUS's gym: he speaks before anybody down there does
+    if (!FlagGet(FLAG_FELL_THROUGH_MAGNUS_FLOOR)
+     && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY_GYM_B1F)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY_GYM_B1F)
+     && TryRunOnFrameMapScript() == TRUE)
+        return TRUE;
+
     if (CheckForTrainersWantingBattle() == TRUE)
         return TRUE;
 

@@ -1271,6 +1271,8 @@ extern const u16 gItemIconPalette_ExpShare[];
 extern const u32 gItemIcon_QuickClaw[];
 extern const u32 gItemIcon_TommysSneakers[];
 extern const u16 gItemIconPalette_TommysSneakers[];
+extern const u32 gItemIcon_MagnusHelmet[];
+extern const u16 gItemIconPalette_MagnusHelmet[];
 extern const u16 gItemIconPalette_QuickClaw[];
 extern const u32 gItemIcon_SootheBell[];
 extern const u16 gItemIconPalette_SootheBell[];

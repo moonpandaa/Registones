@@ -140,6 +140,7 @@ enum HoldEffect
     HOLD_EFFECT_SYMBIOTE_GOO, // Poison moves +param%, Poison types heal 1/16 each turn
     HOLD_EFFECT_TENTACLE_ARM, // Registones: multi-hit moves always hit the max number of times
     HOLD_EFFECT_CUBE_SHARD, // Registones: Fire and Ghost moves +param%
+    HOLD_EFFECT_MAGNUS_HELMET, // Registones: the first param super-effective hits in a battle do normal damage
     HOLD_EFFECT_COUNT
 };
 

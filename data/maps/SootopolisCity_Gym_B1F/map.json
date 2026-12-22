@@ -16,7 +16,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "graphics_id": "OBJ_EVENT_GFX_WORKER_M",
       "x": 7,
       "y": 17,
       "elevation": 3,
@@ -25,11 +25,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Andrea",
+      "script": "EisenCity_GymB1F_EventScript_Otis",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
       "x": 9,
       "y": 19,
       "elevation": 3,
@@ -38,7 +38,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Connie",
+      "script": "EisenCity_GymB1F_EventScript_Kitty",
       "flag": "0"
     },
     {
@@ -51,11 +51,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Brianna",
+      "script": "EisenCity_GymB1F_EventScript_Raven",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
       "x": 11,
       "y": 9,
       "elevation": 0,
@@ -64,7 +64,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "5",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Bridget",
+      "script": "EisenCity_GymB1F_EventScript_Janos",
       "flag": "0"
     },
     {
@@ -77,11 +77,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Tiffany",
+      "script": "EisenCity_GymB1F_EventScript_Angel",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
       "x": 7,
       "y": 8,
       "elevation": 3,
@@ -90,11 +90,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Bethany",
+      "script": "EisenCity_GymB1F_EventScript_John",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
       "x": 4,
       "y": 8,
       "elevation": 3,
@@ -103,11 +103,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Crissy",
+      "script": "EisenCity_GymB1F_EventScript_Lance",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BEAUTY",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
       "x": 9,
       "y": 7,
       "elevation": 3,
@@ -116,11 +116,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Olivia",
+      "script": "EisenCity_GymB1F_EventScript_Emma",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_NINJA_BOY",
       "x": 6,
       "y": 13,
       "elevation": 3,
@@ -129,11 +129,11 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Daphne",
+      "script": "EisenCity_GymB1F_EventScript_Todd",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
       "x": 10,
       "y": 13,
       "elevation": 3,
@@ -142,7 +142,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "SootopolisCity_Gym_B1F_EventScript_Annika",
+      "script": "EisenCity_GymB1F_EventScript_Fred",
       "flag": "0"
     }
   ],

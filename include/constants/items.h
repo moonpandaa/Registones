@@ -1070,6 +1070,7 @@ enum __attribute__((packed)) Item
     ITEM_MIND_STONE = 888,
     ITEM_GAMMA_STONE = 889,
     ITEM_REALITY_STONE = 890,
+    ITEM_MAGNUS_HELMET = 891,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

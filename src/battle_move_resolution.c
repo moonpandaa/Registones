@@ -4364,6 +4364,24 @@ static enum MoveEndResult MoveEndDamagedEffectsBlock(struct BattleCalcValues *cv
                 }
                 gBattleStruct->eventState.moveEndBlock++;
                 break;
+            case DAMAGED_EFFECTS_BLOCK_MAGNUS_HELMET: // Registones: Magnus's Trophy
+                if (gSpecialStatuses[battlerDef].helmetTookHit)
+                {
+                    gSpecialStatuses[battlerDef].helmetTookHit = FALSE;
+                    GetBattlerPartyState(battlerDef)->helmetHits++;
+                    if (IsBattlerAlive(battlerDef))
+                    {
+                        gBattleScripting.battler = battlerDef;
+                        gLastUsedItem = gBattleMons[battlerDef].item;
+                        if (GetBattlerPartyState(battlerDef)->helmetHits < GetBattlerHoldEffectParam(battlerDef))
+                            BattleScriptCall(BattleScript_MagnusHelmetTookHit);
+                        else
+                            BattleScriptCall(BattleScript_MagnusHelmetIsDented);
+                        result = MOVEEND_RESULT_RUN_SCRIPT;
+                    }
+                }
+                gBattleStruct->eventState.moveEndBlock++;
+                break;
             case DAMAGED_EFFECTS_BLOCK_ITEM_EFFECTS_TARGET:
                 if (ItemBattleEffects(battlerDef, cv->battlerAtk, holdEffectDef, IsOnTargetHitActivation))
                     result = MOVEEND_RESULT_RUN_SCRIPT;

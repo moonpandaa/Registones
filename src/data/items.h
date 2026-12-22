@@ -13055,7 +13055,10 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("TM51"),
         .price = 3000,
-        .description = COMPOUND_STRING("?????"), // Todo
+        .description = COMPOUND_STRING(
+            "Gathers light and\n"
+            "fires it. May lower\n"
+            "Sp. Def."),
         .importance = I_REUSABLE_TMS,
         .pocket = POCKET_TM_HM,
         .type = ITEM_USE_PARTY_MENU,
@@ -16391,6 +16394,24 @@ const struct ItemInfo gItemsInfo[] =
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .iconPic = gItemIcon_TommysSneakers,
         .iconPalette = gItemIconPalette_TommysSneakers,
+    },
+
+    [ITEM_MAGNUS_HELMET] =
+    {
+        .name = ITEM_NAME("Magnus's Helmet"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MAGNUS_HELMET,
+        .holdEffectParam = 2,
+        .description = COMPOUND_STRING(
+            "A Trophy. Two super-\n"
+            "effective hits only\n"
+            "do normal damage."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_MagnusHelmet,
+        .iconPalette = gItemIconPalette_MagnusHelmet,
     },
 };
 

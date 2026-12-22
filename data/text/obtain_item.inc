@@ -1,3 +1,10 @@
+gText_ObtainedSomeonesItem::
+	.string "Obtained {STR_VAR_2}!$"
+
+gText_PutSomeonesItemInPocket::
+	.string "{PLAYER} put away {STR_VAR_2}\n"
+	.string "in the {STR_VAR_3} POCKET.$"
+
 gText_ObtainedTheItem::
 	.string "Obtained the {STR_VAR_2}!$"
 

@@ -4013,6 +4013,18 @@ BattleScript_BerryReduceDmg::
 	removeitem BS_SCRIPTING
 	return
 
+BattleScript_MagnusHelmetTookHit::
+	playse SE_M_HARDEN
+	printstring STRINGID_HELMETTOOKHIT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_MagnusHelmetIsDented::
+	playse SE_M_HARDEN
+	printstring STRINGID_HELMETISDENTED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_BerryCureConfusionRet::
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_BERRY
 	printstring STRINGID_PKMNSITEMSNAPPEDOUT

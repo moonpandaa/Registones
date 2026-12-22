@@ -344,6 +344,10 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
     {
     },
 
+    [HOLD_EFFECT_MAGNUS_HELMET] =
+    {
+    },
+
     [HOLD_EFFECT_DESTINY_KNOT] =
     {
     },

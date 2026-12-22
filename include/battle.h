@@ -136,7 +136,8 @@ struct SpecialStatus
     u8 critMessagePrinted:1;
     u8 protectMessagePrinted:1;
     u8 ateBerry:1;
-    u8 padding:4;
+    u8 helmetTookHit:1; // Registones: Magnus's Helmet
+    u8 padding:3;
 
     u8 gemParam:7;
     u8 gemBoost:1;
@@ -570,7 +571,8 @@ struct PartyState
     u32 sentOut:1;
     u32 isKnockedOff:1;
     u32 freezeTurns:2;
-    u32 padding:3;
+    u32 helmetHits:2; // Registones: super-effective hits that Magnus's Helmet has taken
+    u32 padding:1;
     enum Item usedHeldItem;
 };
 

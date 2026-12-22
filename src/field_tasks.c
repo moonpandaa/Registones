@@ -665,6 +665,24 @@ void SetSootopolisGymCrackedIceMetatiles(void)
     }
 }
 
+// Registones: once MAGNUS is beaten he lifts every used plate back up
+void MendMagnusFloor(void)
+{
+    s32 x, y;
+
+    for (y = ICE_PUZZLE_T; y <= ICE_PUZZLE_B; y++)
+    {
+        if (sSootopolisGymIceRowVars[y])
+            VarSet(sSootopolisGymIceRowVars[y], 0);
+        for (x = ICE_PUZZLE_L; x <= ICE_PUZZLE_R; x++)
+        {
+            if (MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET) == METATILE_SootopolisGym_Ice_Cracked)
+                MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, METATILE_SootopolisGym_Plate);
+        }
+    }
+    DrawWholeMapView();
+}
+
 #define tState data[1]
 #define tPrevX data[2]
 #define tPrevY data[3]
@@ -725,7 +743,7 @@ static void SootopolisGymIcePerStepCallback(u8 taskId)
             // Crack ice
             x = tIceX;
             y = tIceY;
-            PlaySE(SE_ICE_CRACK);
+            PlaySE(SE_SWITCH);
             MapGridSetMetatileIdAt(x, y, METATILE_SootopolisGym_Ice_Cracked);
             CurrentMapDrawMetatileAt(x, y);
             MarkIcePuzzleCoordVisited(x - MAP_OFFSET, y - MAP_OFFSET);
@@ -742,7 +760,7 @@ static void SootopolisGymIcePerStepCallback(u8 taskId)
             // Break ice
             x = tIceX;
             y = tIceY;
-            PlaySE(SE_ICE_BREAK);
+            PlaySE(SE_BANG);
             MapGridSetMetatileIdAt(x, y, METATILE_SootopolisGym_Ice_Broken);
             CurrentMapDrawMetatileAt(x, y);
             tState = 1;

@@ -57,12 +57,27 @@ EventScript_ObtainedItem::
 	message gText_ObtainedTheItems
 	goto EventScript_ContinueObtainedItem
 EventScript_ObtainedItemMessage:
+	goto_if_eq VAR_0x8006, ITEM_MASTERS_MASK, EventScript_ObtainedSomeonesItem
+	goto_if_eq VAR_0x8006, ITEM_ERIKS_RING, EventScript_ObtainedSomeonesItem
+	goto_if_eq VAR_0x8006, ITEM_TOMMYS_SNEAKERS, EventScript_ObtainedSomeonesItem
+	goto_if_eq VAR_0x8006, ITEM_MAGNUS_HELMET, EventScript_ObtainedSomeonesItem
 	message gText_ObtainedTheItem
 EventScript_ContinueObtainedItem:
 	delay 10
 	showitemdescription
 	waitfanfare
 	msgbox gText_PutItemInPocket, MSGBOX_DEFAULT
+	hideitemdescription
+	setvar VAR_RESULT, TRUE
+	return
+
+@ Registones: "Obtained Magnus's Helmet!", not "the Magnus's Helmet"
+EventScript_ObtainedSomeonesItem::
+	message gText_ObtainedSomeonesItem
+	delay 10
+	showitemdescription
+	waitfanfare
+	msgbox gText_PutSomeonesItemInPocket, MSGBOX_DEFAULT
 	hideitemdescription
 	setvar VAR_RESULT, TRUE
 	return

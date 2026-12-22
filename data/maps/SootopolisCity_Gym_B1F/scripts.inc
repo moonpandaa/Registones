@@ -1,183 +1,204 @@
 SootopolisCity_Gym_B1F_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, EisenCity_GymB1F_OnFrame
 	.byte 0
 
-SootopolisCity_Gym_B1F_EventScript_Andrea::
-	trainerbattle_single TRAINER_ANDREA, SootopolisCity_Gym_B1F_Text_AndreaIntro, SootopolisCity_Gym_B1F_Text_AndreaDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_AndreaPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, EisenCity_GymB1F_EventScript_Landed
+	.2byte 0
+
+@ The first time you fall, MAGNUS says something about it
+EisenCity_GymB1F_EventScript_Landed::
+	lockall
+	setvar VAR_TEMP_1, 1
+	goto_if_set FLAG_FELL_THROUGH_MAGNUS_FLOOR, EisenCity_GymB1F_EventScript_LandedAgain
+	setflag FLAG_FELL_THROUGH_MAGNUS_FLOOR
+	delay 30
+	msgbox EisenCity_GymB1F_Text_OnceEach, MSGBOX_DEFAULT
+EisenCity_GymB1F_EventScript_LandedAgain::
+	releaseall
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Crissy::
-	trainerbattle_single TRAINER_CRISSY, SootopolisCity_Gym_B1F_Text_CrissyIntro, SootopolisCity_Gym_B1F_Text_CrissyDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_CrissyPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Otis::
+	trainerbattle_single TRAINER_ANDREA, EisenCity_GymB1F_Text_OtisIntro, EisenCity_GymB1F_Text_OtisDefeat
+	msgbox EisenCity_GymB1F_Text_OtisPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Brianna::
-	trainerbattle_single TRAINER_BRIANNA, SootopolisCity_Gym_B1F_Text_BriannaIntro, SootopolisCity_Gym_B1F_Text_BriannaDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_BriannaPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Kitty::
+	trainerbattle_single TRAINER_CONNIE, EisenCity_GymB1F_Text_KittyIntro, EisenCity_GymB1F_Text_KittyDefeat
+	msgbox EisenCity_GymB1F_Text_KittyPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Connie::
-	trainerbattle_single TRAINER_CONNIE, SootopolisCity_Gym_B1F_Text_ConnieIntro, SootopolisCity_Gym_B1F_Text_ConnieDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_ConniePostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Todd::
+	trainerbattle_single TRAINER_DAPHNE, EisenCity_GymB1F_Text_ToddIntro, EisenCity_GymB1F_Text_ToddDefeat
+	msgbox EisenCity_GymB1F_Text_ToddPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Bridget::
-	trainerbattle_single TRAINER_BRIDGET, SootopolisCity_Gym_B1F_Text_BridgetIntro, SootopolisCity_Gym_B1F_Text_BridgetDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_BridgetPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Fred::
+	trainerbattle_single TRAINER_ANNIKA, EisenCity_GymB1F_Text_FredIntro, EisenCity_GymB1F_Text_FredDefeat
+	msgbox EisenCity_GymB1F_Text_FredPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Olivia::
-	trainerbattle_single TRAINER_OLIVIA, SootopolisCity_Gym_B1F_Text_OliviaIntro, SootopolisCity_Gym_B1F_Text_OliviaDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_OliviaPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Lance::
+	trainerbattle_single TRAINER_CRISSY, EisenCity_GymB1F_Text_LanceIntro, EisenCity_GymB1F_Text_LanceDefeat
+	msgbox EisenCity_GymB1F_Text_LancePost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Tiffany::
-	trainerbattle_single TRAINER_TIFFANY, SootopolisCity_Gym_B1F_Text_TiffanyIntro, SootopolisCity_Gym_B1F_Text_TiffanyDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_TiffanyPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Angel::
+	trainerbattle_single TRAINER_TIFFANY, EisenCity_GymB1F_Text_AngelIntro, EisenCity_GymB1F_Text_AngelDefeat
+	msgbox EisenCity_GymB1F_Text_AngelPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Bethany::
-	trainerbattle_single TRAINER_BETHANY, SootopolisCity_Gym_B1F_Text_BethanyIntro, SootopolisCity_Gym_B1F_Text_BethanyDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_BethanyPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_John::
+	trainerbattle_single TRAINER_BETHANY, EisenCity_GymB1F_Text_JohnIntro, EisenCity_GymB1F_Text_JohnDefeat
+	msgbox EisenCity_GymB1F_Text_JohnPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Annika::
-	trainerbattle_single TRAINER_ANNIKA, SootopolisCity_Gym_B1F_Text_AnnikaIntro, SootopolisCity_Gym_B1F_Text_AnnikaDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_AnnikaPostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Emma::
+	trainerbattle_single TRAINER_OLIVIA, EisenCity_GymB1F_Text_EmmaIntro, EisenCity_GymB1F_Text_EmmaDefeat
+	msgbox EisenCity_GymB1F_Text_EmmaPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_EventScript_Daphne::
-	trainerbattle_single TRAINER_DAPHNE, SootopolisCity_Gym_B1F_Text_DaphneIntro, SootopolisCity_Gym_B1F_Text_DaphneDefeat
-	msgbox SootopolisCity_Gym_B1F_Text_DaphnePostBattle, MSGBOX_AUTOCLOSE
+EisenCity_GymB1F_EventScript_Janos::
+	trainerbattle_single TRAINER_BRIDGET, EisenCity_GymB1F_Text_JanosIntro, EisenCity_GymB1F_Text_JanosDefeat
+	msgbox EisenCity_GymB1F_Text_JanosPost, MSGBOX_AUTOCLOSE
 	end
 
-SootopolisCity_Gym_B1F_Text_AndreaIntro:
-	.string "I'll show you the sublime techniques\n"
-	.string "I learned from our LEADER JUAN!$"
+EisenCity_GymB1F_EventScript_Raven::
+	trainerbattle_single TRAINER_BRIANNA, EisenCity_GymB1F_Text_RavenIntro, EisenCity_GymB1F_Text_RavenDefeat
+	msgbox EisenCity_GymB1F_Text_RavenPost, MSGBOX_AUTOCLOSE
+	end
 
-SootopolisCity_Gym_B1F_Text_AndreaDefeat:
-	.string "Please forgive me, JUAN…$"
+EisenCity_GymB1F_Text_OnceEach:
+	.string "A voice comes down through the ceiling.\p"
+	.string "MAGNUS: One time each. That is the only\n"
+	.string "rule.\p"
+	.string "The ladder is at the bottom, on the\n"
+	.string "right.$"
 
-SootopolisCity_Gym_B1F_Text_AndreaPostBattle:
-	.string "Watch what happens if you crack all\n"
-	.string "the floor tiles.$"
+EisenCity_GymB1F_Text_OtisIntro:
+	.string "OTIS: I'm only here to fit the elevator!\n"
+	.string "I stepped on the wrong plate last\l"
+	.string "TUESDAY!$"
 
-SootopolisCity_Gym_B1F_Text_CrissyIntro:
-	.string "You came all the way here, but you won't\n"
-	.string "get to see JUAN.\p"
-	.string "Not if you lose to me, you won't!$"
+EisenCity_GymB1F_Text_OtisDefeat:
+	.string "I just want my toolbox back!$"
 
-SootopolisCity_Gym_B1F_Text_CrissyDefeat:
-	.string "You're strong!\n"
-	.string "I was fooled by your cute looks!$"
+EisenCity_GymB1F_Text_OtisPost:
+	.string "OTIS: Here's how it works. Step on every\n"
+	.string "plate ONE time, and he gives you stairs.\p"
+	.string "I worked it out days ago. I'm just very\n"
+	.string "bad at it.$"
 
-SootopolisCity_Gym_B1F_Text_CrissyPostBattle:
-	.string "You might be good enough to avoid\n"
-	.string "being wiped out in one hit by JUAN.$"
+EisenCity_GymB1F_Text_KittyIntro:
+	.string "KITTY: I didn't fall. I went through the\n"
+	.string "floor on purpose!$"
 
-SootopolisCity_Gym_B1F_Text_DaphneIntro:
-	.string "The sight of JUAN conducting\n"
-	.string "a battle…\p"
-	.string "The very beauty of it compelled me to\n"
-	.string "become a TRAINER.$"
+EisenCity_GymB1F_Text_KittyDefeat:
+	.string "That one went right through me!$"
 
-SootopolisCity_Gym_B1F_Text_DaphneDefeat:
-	.string "You battled with more beauty than\n"
-	.string "I could muster…$"
+EisenCity_GymB1F_Text_KittyPost:
+	.string "KITTY: Walls, floors, ceilings… They're\n"
+	.string "all doors if you believe in yourself.$"
 
-SootopolisCity_Gym_B1F_Text_DaphnePostBattle:
-	.string "The grace you bring to battle is\n"
-	.string "fabulous.\p"
-	.string "Oh… I'm so fortunate to have found\n"
-	.string "POKéMON.$"
+EisenCity_GymB1F_Text_ToddIntro:
+	.string "TODD: I like it down here. It's dark and\n"
+	.string "nobody asks why I'm sticky.$"
 
-SootopolisCity_Gym_B1F_Text_ConnieIntro:
-	.string "I should teach you how harsh battles\n"
-	.string "can be.$"
+EisenCity_GymB1F_Text_ToddDefeat:
+	.string "Croak…$"
 
-SootopolisCity_Gym_B1F_Text_ConnieDefeat:
-	.string "Oh.\n"
-	.string "You're strong.$"
+EisenCity_GymB1F_Text_ToddPost:
+	.string "TODD: I jumped over the whole first\n"
+	.string "room once.\p"
+	.string "MAGNUS said it was cheating. And gross.$"
 
-SootopolisCity_Gym_B1F_Text_ConniePostBattle:
-	.string "I'll tell you something good.\p"
-	.string "If you want to reach JUAN, you\n"
-	.string "need to walk on each floor tile once.$"
+EisenCity_GymB1F_Text_FredIntro:
+	.string "FRED: Nothing moves me. NOTHING.$"
 
-SootopolisCity_Gym_B1F_Text_BridgetIntro:
-	.string "The POKéMON GYM of the highest level\n"
-	.string "in the TITAN region…\p"
-	.string "That's the EISEN GYM.$"
+EisenCity_GymB1F_Text_FredDefeat:
+	.string "You moved me. I feel moved.$"
 
-SootopolisCity_Gym_B1F_Text_BridgetDefeat:
-	.string "What a high level you are!$"
+EisenCity_GymB1F_Text_FredPost:
+	.string "FRED: MAGNUS holds the plates up with\n"
+	.string "his mind, you know.\p"
+	.string "When I step on one, I can hear him say\n"
+	.string "“oof.”$"
 
-SootopolisCity_Gym_B1F_Text_BridgetPostBattle:
-	.string "Rather than being satisfied by being\n"
-	.string "in a strong GYM, I imagine training in\l"
-	.string "other places will make you stronger.\l"
-	.string "But above all, it looks more fun.$"
+EisenCity_GymB1F_Text_LanceIntro:
+	.string "LANCE: Feel that rumble? That's not an\n"
+	.string "earthquake. That's me.$"
 
-SootopolisCity_Gym_B1F_Text_OliviaIntro:
-	.string "I train my POKéMON together with\n"
-	.string "JUAN.\p"
-	.string "Don't think I'm a pushover.$"
+EisenCity_GymB1F_Text_LanceDefeat:
+	.string "Okay. THAT was an earthquake.$"
 
-SootopolisCity_Gym_B1F_Text_OliviaDefeat:
-	.string "I was beaten…$"
+EisenCity_GymB1F_Text_LancePost:
+	.string "LANCE: I asked if I could shake the\n"
+	.string "plates a little. To make it harder.\p"
+	.string "MAGNUS said no before I finished\n"
+	.string "asking.$"
 
-SootopolisCity_Gym_B1F_Text_OliviaPostBattle:
-	.string "I think you have potential.\n"
-	.string "Why don't you stay and train with us?$"
+EisenCity_GymB1F_Text_AngelIntro:
+	.string "ANGEL: I could fly right over that\n"
+	.string "floor. MAGNUS said no flying.\p"
+	.string "So I fell. With style.$"
 
-SootopolisCity_Gym_B1F_Text_TiffanyIntro:
-	.string "A graceful glide across the ice while\n"
-	.string "crossing no lines…\p"
-	.string "A TRAINER putting on that performance\n"
-	.string "would be elegantly beautiful!$"
+EisenCity_GymB1F_Text_AngelDefeat:
+	.string "That wasn't very graceful of me.$"
 
-SootopolisCity_Gym_B1F_Text_TiffanyDefeat:
-	.string "Well, excuse me?!$"
+EisenCity_GymB1F_Text_AngelPost:
+	.string "ANGEL: He says anybody can fly over a\n"
+	.string "problem. He wants to see you walk\l"
+	.string "through one.$"
 
-SootopolisCity_Gym_B1F_Text_TiffanyPostBattle:
-	.string "This is really obvious, but how strong\n"
-	.string "you are as a TRAINER has nothing to do\l"
-	.string "with how young or old you are.$"
+EisenCity_GymB1F_Text_JohnIntro:
+	.string "JOHN: I can control any fire in the\n"
+	.string "world! I just can't start one.\p"
+	.string "That's what the HEATMOR is for.$"
 
-SootopolisCity_Gym_B1F_Text_BethanyIntro:
-	.string "When I'm with my POKéMON, the time\n"
-	.string "flies by before you can say, “Oops!”$"
+EisenCity_GymB1F_Text_JohnDefeat:
+	.string "And we're out of fluid.$"
 
-SootopolisCity_Gym_B1F_Text_BethanyDefeat:
-	.string "Oops!$"
+EisenCity_GymB1F_Text_JohnPost:
+	.string "JOHN: DURANT is a STEEL type. HEATMOR\n"
+	.string "eats DURANT.\p"
+	.string "I didn't read the POKéDEX before I made\n"
+	.string "this team.$"
 
-SootopolisCity_Gym_B1F_Text_BethanyPostBattle:
-	.string "I wish I could forget about lost causes\n"
-	.string "before I can manage an “Oops!”$"
+EisenCity_GymB1F_Text_EmmaIntro:
+	.string "EMMA: Go on, say what you're thinking.\n"
+	.string "Oh, don't bother, darling. I heard it.$"
 
-SootopolisCity_Gym_B1F_Text_AnnikaIntro:
-	.string "I can battle with really rare POKéMON\n"
-	.string "if you'd like.$"
+EisenCity_GymB1F_Text_EmmaDefeat:
+	.string "I did NOT see that coming.$"
 
-SootopolisCity_Gym_B1F_Text_AnnikaDefeat:
-	.string "Oh, there now! Did you have a good look\n"
-	.string "at my POKéMON?$"
+EisenCity_GymB1F_Text_EmmaPost:
+	.string "EMMA: I can hear everybody's thoughts\n"
+	.string "in this city. All but one.\p"
+	.string "Why do you think MAGNUS never takes\n"
+	.string "that helmet off?$"
 
-SootopolisCity_Gym_B1F_Text_AnnikaPostBattle:
-	.string "I came to this GYM because JUAN\n"
-	.string "praised me for my darling POKéMON.\p"
-	.string "Oh, if only I'd met JUAN years ago\n"
-	.string "when I was younger…$"
+EisenCity_GymB1F_Text_JanosIntro:
+	.string "JANOS: …$"
 
-SootopolisCity_Gym_B1F_Text_BriannaIntro:
-	.string "Giggle…\n"
-	.string "Your grim look is so charming.$"
+EisenCity_GymB1F_Text_JanosDefeat:
+	.string "… … !$"
 
-SootopolisCity_Gym_B1F_Text_BriannaDefeat:
-	.string "Oh, dear.\n"
-	.string "I went much too easy on you.$"
+EisenCity_GymB1F_Text_JanosPost:
+	.string "JANOS: …\p"
+	.string "JANOS holds out his hand. There's a tiny\n"
+	.string "tornado in it.\p"
+	.string "It takes a bow.$"
 
-SootopolisCity_Gym_B1F_Text_BriannaPostBattle:
-	.string "You couldn't lay a finger on JUAN,\n"
-	.string "I'm sure. Giggle…$"
+EisenCity_GymB1F_Text_RavenIntro:
+	.string "RAVEN: Have we met? Don't worry if you\n"
+	.string "can't tell. This wasn't my face this\l"
+	.string "morning.$"
+
+EisenCity_GymB1F_Text_RavenDefeat:
+	.string "You saw right through me.$"
+
+EisenCity_GymB1F_Text_RavenPost:
+	.string "RAVEN: Everybody always asked me to\n"
+	.string "look like somebody else.\p"
+	.string "MAGNUS said I looked fine. So I stayed.$"
 

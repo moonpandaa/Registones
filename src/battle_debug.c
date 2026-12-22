@@ -2236,6 +2236,7 @@ static const u8 *const sHoldEffectNames[HOLD_EFFECT_COUNT] =
     [HOLD_EFFECT_SYMBIOTE_GOO]     = COMPOUND_STRING("Symbiote Goo"),
     [HOLD_EFFECT_TENTACLE_ARM]     = COMPOUND_STRING("Tentacle Arm"),
     [HOLD_EFFECT_CUBE_SHARD]       = COMPOUND_STRING("Cube Shard"),
+    [HOLD_EFFECT_MAGNUS_HELMET]    = COMPOUND_STRING("Magnus Helmet"),
     [HOLD_EFFECT_DESTINY_KNOT]     = COMPOUND_STRING("Destiny Knot"),
     [HOLD_EFFECT_SHED_SHELL]       = COMPOUND_STRING("Shed Shell"),
     [HOLD_EFFECT_QUICK_POWDER]     = COMPOUND_STRING("Quick Powder"),
