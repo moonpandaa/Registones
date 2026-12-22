@@ -11,8 +11,10 @@
 #include "battle_setup.h"
 #include "battle_tv.h"
 #include "cable_club.h"
+#include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "gpu_regs.h"
 #include "item.h"
 #include "link.h"
 #include "link_rfu.h"
@@ -28,6 +30,7 @@
 #include "test_runner.h"
 #include "text.h"
 #include "trainer.h"
+#include "trig.h"
 #include "util.h"
 #include "wild_encounter.h"
 #include "constants/abilities.h"
@@ -2430,6 +2433,107 @@ void BtlController_HandleReturnMonToBall(enum BattlerId battler)
     }
 }
 
+// Schmidt's Cube gives off a see-through light. It's a blended sprite that sits behind his picture and follows it around,
+// and it only takes over the blend registers while nothing else is using them.
+#define TAG_CUBE_GLOW 0xC0BE
+#define CUBE_GLOW_X   -16 // From the middle of the trainer picture to the middle of the Cube
+#define CUBE_GLOW_Y   -20
+
+#define sTrainerSpriteId data[0]
+#define sTimer           data[1]
+#define sStrength        data[2]
+
+static const u32 sCubeGlowGfx[] = INCGFX_U32("graphics/trainers/effects/cube_glow.png", ".4bpp.smol");
+static const u16 sCubeGlowPal[] = INCGFX_U16("graphics/trainers/effects/cube_glow.png", ".gbapal");
+
+static const struct CompressedSpriteSheet sSpriteSheet_CubeGlow = { sCubeGlowGfx, TILE_OFFSET_4BPP(64), TAG_CUBE_GLOW };
+static const struct SpritePalette sSpritePalette_CubeGlow = { sCubeGlowPal, TAG_CUBE_GLOW };
+
+static const struct OamData sOamData_CubeGlow =
+{
+    .objMode = ST_OAM_OBJ_BLEND,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 2,
+};
+
+static void SpriteCB_CubeGlow(struct Sprite *sprite)
+{
+    struct Sprite *trainer = &gSprites[sprite->sTrainerSpriteId];
+    u32 blend;
+    bool32 isBlendFree = (GetGpuReg(REG_OFFSET_BLDCNT) & BLDCNT_EFFECT_EFF_MASK) == BLDCNT_EFFECT_NONE;
+
+    if (!trainer->inUse || trainer->oam.affineParam != TRAINER_PIC_LEADER_GIOVANNI_FRLG)
+    {
+        if (isBlendFree)
+        {
+            SetGpuReg(REG_OFFSET_BLDCNT, 0);
+            SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+        }
+        FreeSpriteTilesByTag(TAG_CUBE_GLOW);
+        FreeSpritePaletteByTag(TAG_CUBE_GLOW);
+        DestroySprite(sprite);
+        return;
+    }
+
+    sprite->x = trainer->x + CUBE_GLOW_X;
+    sprite->y = trainer->y + CUBE_GLOW_Y;
+    sprite->x2 = trainer->x2;
+    sprite->y2 = trainer->y2;
+
+    // The Cube lights up once he has stopped sliding in, then stays lit until he's gone
+    if (sprite->sStrength == 0 && ((gIntroSlideFlags & 1) || trainer->x2 != 0 || trainer->y2 != 0))
+        return;
+
+    sprite->invisible = !isBlendFree || trainer->invisible;
+    if (sprite->invisible)
+        return;
+
+    if (sprite->sStrength < 8)
+        sprite->sStrength++;
+    blend = max(0, sprite->sStrength + Sin(++sprite->sTimer * 4 & 0xFF, 3));
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG_ALL | BLDCNT_TGT2_BD);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(blend, 16 - blend));
+}
+
+static const struct SpriteTemplate sSpriteTemplate_CubeGlow =
+{
+    .tileTag = TAG_CUBE_GLOW,
+    .paletteTag = TAG_CUBE_GLOW,
+    .oam = &sOamData_CubeGlow,
+    .callback = SpriteCB_CubeGlow,
+};
+
+static void TryCreateCubeGlow(u32 trainerSpriteId, enum TrainerPicID trainerPicId)
+{
+    u32 spriteId;
+
+    if (trainerPicId != TRAINER_PIC_LEADER_GIOVANNI_FRLG || IndexOfSpritePaletteTag(TAG_CUBE_GLOW) != 0xFF)
+        return;
+    if (LoadCompressedSpriteSheet(&sSpriteSheet_CubeGlow) == 0)
+        return;
+    if (LoadSpritePalette(&sSpritePalette_CubeGlow) == 0xFF)
+    {
+        FreeSpriteTilesByTag(TAG_CUBE_GLOW);
+        return;
+    }
+
+    spriteId = CreateSprite(&sSpriteTemplate_CubeGlow, 0, 0, gSprites[trainerSpriteId].subpriority + 1);
+    if (spriteId == MAX_SPRITES)
+    {
+        FreeSpriteTilesByTag(TAG_CUBE_GLOW);
+        FreeSpritePaletteByTag(TAG_CUBE_GLOW);
+        return;
+    }
+    gSprites[spriteId].sTrainerSpriteId = trainerSpriteId;
+    gSprites[spriteId].oam.priority = gSprites[trainerSpriteId].oam.priority;
+    gSprites[spriteId].invisible = TRUE;
+}
+
+#undef sTrainerSpriteId
+#undef sTimer
+#undef sStrength
+
 // In emerald it's possible to have a tag battle in the battle frontier facilities with AI
 // which use the front sprite for both the player and the partner as opposed to any other battles (including the one with Steven)
 // that use an animated back pic.
@@ -2453,6 +2557,7 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = -DISPLAY_WIDTH;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = 2;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].oam.affineParam = trainerPicId;
+        TryCreateCubeGlow(gBattleStruct->trainerSlideSpriteIds[battler], trainerPicId);
     }
     else // Player's side
     {
@@ -2528,6 +2633,7 @@ void BtlController_HandleTrainerSlide(enum BattlerId battler, enum TrainerPicID 
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x2 = 96;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].x += 32;
         gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].sSpeedX = -2;
+        TryCreateCubeGlow(gBattleStruct->trainerSlideSpriteIds[battler], trainerPicId);
     }
     gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].callback = SpriteCB_TrainerSlideIn;
 
