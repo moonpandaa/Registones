@@ -712,15 +712,15 @@
 #define FLAG_DINNER_SUSAN_SAID_YES     0x290 // Registones: "Dinner at Last"
 #define FLAG_WEARING_THE_VEIL          0x291 // Registones: SUSAN's VANISHING VEIL is on, no wild POKéMON
 #define FLAG_DINNER_DONE               0x292 // Registones: "Dinner at Last" is over, and you have the FAMILY outfit
-#define FLAG_UNUSED_0x293  0x293 // Unused Flag
-#define FLAG_UNUSED_0x294  0x294 // Unused Flag
-#define FLAG_UNUSED_0x295  0x295 // Unused Flag
-#define FLAG_UNUSED_0x296  0x296 // Unused Flag
-#define FLAG_UNUSED_0x297  0x297 // Unused Flag
-#define FLAG_UNUSED_0x298  0x298 // Unused Flag
-#define FLAG_UNUSED_0x299  0x299 // Unused Flag
-#define FLAG_UNUSED_0x29A  0x29A // Unused Flag
-#define FLAG_UNUSED_0x29B  0x29B // Unused Flag
+#define FLAG_SAVED_OLD_MAN_BRONXTON     0x293 // Registones: "Old Man in Peril". Also hides him
+#define FLAG_SAVED_OLD_MAN_OCTAVIA      0x294 // Registones: "Old Man in Peril". Also hides him
+#define FLAG_SAVED_OLD_MAN_EXPO_CITY    0x295 // Registones: "Old Man in Peril". Also hides him
+#define FLAG_SAVED_OLD_MAN_HARBOURTON   0x296 // Registones: "Old Man in Peril". Also hides him
+#define FLAG_SAVED_OLD_MAN_QUEEN_CITY   0x297 // Registones: "Old Man in Peril". Also hides him
+#define FLAG_SAVED_OLD_MAN_FRISCO       0x298 // Registones: "Old Man in Peril". Also hides him
+#define FLAG_SAVED_OLD_MAN_SALEM        0x299 // Registones: "Old Man in Peril". Also hides him
+#define FLAG_SAVED_OLD_MAN_WESTVILLE    0x29A // Registones: "Old Man in Peril". Also hides him
+#define FLAG_GOT_LEGEND_OUTFIT          0x29B // Registones: saved the old man eight times
 #define FLAG_UNUSED_0x29C  0x29C // Unused Flag
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag

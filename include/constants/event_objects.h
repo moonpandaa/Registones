@@ -472,6 +472,8 @@ enum
     OBJ_EVENT_GFX_JONNY, // Registones: the crew
     OBJ_EVENT_GFX_JONNY_FIRE, // Registones: the crew
     OBJ_EVENT_GFX_SUSAN, // Registones: the crew
+    OBJ_EVENT_GFX_MAN_IN_PERIL, // Registones: "Old Man in Peril"
+    OBJ_EVENT_GFX_MAN_IN_PERIL_HEAD, // Registones: "Old Man in Peril"
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones
@@ -725,6 +727,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_JONNY                      0x11A3
 #define OBJ_EVENT_PAL_TAG_JONNY_FIRE                 0x11A4
 #define OBJ_EVENT_PAL_TAG_SUSAN                      0x11A5
+#define OBJ_EVENT_PAL_TAG_MAN_IN_PERIL               0x11A6
 // Registones LERNA palettes
 #define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
 #define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198
