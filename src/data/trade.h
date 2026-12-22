@@ -970,35 +970,35 @@ static const struct InGameTrade sIngameTrades[] =
 {
     [INGAME_TRADE_SEEDOT] =
     {
-        .nickname = _("DOTS"),
-        .species = SPECIES_SEEDOT,
-        .ivs = {5, 4, 5, 4, 4, 4},
-        .abilityNum = 1,
+        .nickname = _("TWIG"),
+        .species = SPECIES_BONSLY,
+        .ivs = {20, 20, 20, 10, 10, 20},
+        .abilityNum = 0,
         .otId = 38726,
         .conditions = {30, 5, 5, 5, 5},
         .personality = 0x84,
-        .heldItem = ITEM_CHESTO_BERRY,
+        .heldItem = ITEM_HARD_STONE,
         .mailNum = -1,
-        .otName = _("KOBE"),
+        .otName = _("QUILL"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_RALTS
+        .requestedSpecies = SPECIES_ZIGZAGOON
     },
     [INGAME_TRADE_PLUSLE] =
     {
-        .nickname = _("PLUSES"),
-        .species = SPECIES_PLUSLE,
-        .ivs = {4, 4, 4, 5, 5, 4},
-        .abilityNum = 0,
+        .nickname = _("BAMF"),
+        .species = SPECIES_ABRA,
+        .ivs = {20, 10, 15, 25, 25, 15},
+        .abilityNum = 1,
         .otId = 73996,
         .conditions = {5, 5, 30, 5, 5},
         .personality = 0x6F,
-        .heldItem = ITEM_WOOD_MAIL,
-        .mailNum = 0,
-        .otName = _("ROMAN"),
+        .heldItem = ITEM_TWISTED_SPOON,
+        .mailNum = -1,
+        .otName = _("KURT"),
         .otGender = MALE,
         .sheen = 10,
-        .requestedSpecies = SPECIES_VOLBEAT
+        .requestedSpecies = SPECIES_TROPIUS
     },
     [INGAME_TRADE_HORSEA] =
     {

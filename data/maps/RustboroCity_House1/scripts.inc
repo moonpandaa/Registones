@@ -31,32 +31,36 @@ RustboroCity_House1_EventScript_Hiker::
 	end
 
 RustboroCity_House1_Text_IllTradeIfYouWant:
-	.string "Huh? My POKéMON is cute?\n"
-	.string "Sure, I knew that.\p"
-	.string "But if you really want, I'm willing\n"
-	.string "to trade it to you.\p"
-	.string "I'll trade you my {STR_VAR_2} for\n"
-	.string "a {STR_VAR_1} if you want.$"
+	.string "Huh? Sorry, I had my music on. Name's\n"
+	.string "QUILL.\p"
+	.string "See my {STR_VAR_2} here? He only knows\n"
+	.string "one sentence. He's been saying it for\l"
+	.string "weeks.\p"
+	.string "I'll trade him to you for a {STR_VAR_1}.\n"
+	.string "Don't ask why I need one. It's a long\l"
+	.string "story.$"
 
 RustboroCity_House1_Text_PleaseBeGoodToMyPokemon:
-	.string "Eheheh…\n"
-	.string "Please be good to my POKéMON.$"
+	.string "Water him every day. And if he tells\n"
+	.string "you his name, act surprised.$"
 
 RustboroCity_House1_Text_DoesntLookLikeMonToMe:
-	.string "Huh? That doesn't look anything like\n"
-	.string "a {STR_VAR_1} to me.$"
+	.string "That's not a {STR_VAR_1}. Trust me, I've\n"
+	.string "been bitten by one.$"
 
 RustboroCity_House1_Text_YouDontWantToThatsOkay:
-	.string "Oh, if you don't want to, that's okay.\n"
-	.string "But my POKéMON is cute, you know…$"
+	.string "That's fair. He'd miss me anyway.\n"
+	.string "Right, buddy?\p"
+	.string "…He says he's TWIG.$"
 
 RustboroCity_House1_Text_AnyPokemonCanBeCute:
-	.string "Any POKéMON can be cute if you raise\n"
-	.string "it with care and kindness.$"
+	.string "My ZIGZAGOON already took my music\n"
+	.string "player apart. Then he put it back\l"
+	.string "together, and now it flies.\p"
+	.string "How's TWIG? Still TWIG?$"
 
 RustboroCity_House1_Text_AllSortsOfPlaces:
-	.string "In all sorts of places, there are all\n"
-	.string "sorts of POKéMON and people.\p"
-	.string "I find that fascinating, so I go to all\n"
-	.string "sorts of places.$"
+	.string "QUILL says he's been to space. He\n"
+	.string "also says his dad is a planet.\p"
+	.string "I just nod.$"
 

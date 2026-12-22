@@ -41,32 +41,31 @@ FortreeCity_House1_EventScript_Zigzagoon::
 	end
 
 FortreeCity_House1_Text_YouWillTradeWontYou:
-	.string "Wrooooaaar! I need it!\n"
-	.string "I have to get me a {STR_VAR_1}!\l"
-	.string "I'll do anything for it!\p"
-	.string "…Uh… Did you hear that?\n"
-	.string "My shout from the bottom of my heart?\p"
-	.string "Having heard that, you will trade\n"
-	.string "your {STR_VAR_1} for my {STR_VAR_2},\l"
-	.string "won't you?$"
+	.string "Guten Tag! I am KURT. Please excuse\n"
+	.string "the smoke. That's just my {STR_VAR_2}.\p"
+	.string "He is here, and then, BAMF! He is\n"
+	.string "there. I can't keep up with him!\p"
+	.string "I'd love a calmer friend. Would you\n"
+	.string "trade me a {STR_VAR_1} for him?$"
 
 FortreeCity_House1_Text_MonYouTakeCare:
-	.string "Oh, yeah, right on!\p"
-	.string "{STR_VAR_1}, welcome!\n"
-	.string "{STR_VAR_2}, you take care!$"
+	.string "Danke! Welcome, my new friend!\p"
+	.string "And you, little one, no teleporting\n"
+	.string "at bedtime!$"
 
 FortreeCity_House1_Text_ThisIsntAMon:
-	.string "Uh, no, I don't think so.\n"
-	.string "That isn't a {STR_VAR_1}.$"
+	.string "What a lovely POKéMON! But it isn't a\n"
+	.string "{STR_VAR_1}, I'm afraid.$"
 
 FortreeCity_House1_Text_YouWontTradeMe:
-	.string "No? You won't trade me?\n"
-	.string "Even after I bared my heart to you?$"
+	.string "No? That's all right. He's already up\n"
+	.string "on the roof again.$"
 
 FortreeCity_House1_Text_GoingToMakeVolbeatStrong:
-	.string "I'm going to make VOLBEAT super\n"
-	.string "strong from this moment on!\p"
-	.string "I hope you do the same with PLUSLE!$"
+	.string "TROPIUS brought me bananas this\n"
+	.string "morning. Such peace!\p"
+	.string "People used to stare at me, you know.\n"
+	.string "Up here in the trees, nobody does.$"
 
 FortreeCity_House1_Text_TradingMemoriesWithOthers:
 	.string "Trading POKéMON with others…\p"
