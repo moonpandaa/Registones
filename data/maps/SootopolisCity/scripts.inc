@@ -3,17 +3,11 @@ SootopolisCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SootopolisCity_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SootopolisCity_OnResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SootopolisCity_OnFrame
-	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, SootopolisCity_OnWarp
 	.byte 0
 
 SootopolisCity_OnLoad:
-	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockGymDoor
+	call_if_lt VAR_EISEN_CITY_STATE, 6, SootopolisCity_EventScript_LockGymDoor
 	call_if_between VAR_EISEN_CITY_STATE, 4, 5, SootopolisCity_EventScript_LockHouseDoors
-	goto_if_unset FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, SootopolisCity_EventScript_LegendariesNotArrived
-	call_if_unset FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_LockHouseDoors
-	end
-
-SootopolisCity_EventScript_LegendariesNotArrived::
 	end
 
 SootopolisCity_EventScript_LockHouseDoors::
@@ -35,120 +29,7 @@ SootopolisCity_EventScript_LockGymDoor::
 SootopolisCity_OnTransition:
 	setflag FLAG_VISITED_SOOTOPOLIS_CITY
 	call EisenCity_EventScript_SetUp
-	call_if_eq VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_HideMapNamePopup
-	call_if_eq VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_HideMapNamePopup
-	call SootopolisCity_EventScript_SetWeather
-	call SootopolisCity_EventScript_SetLayout
-	call_if_between VAR_SOOTOPOLIS_CITY_STATE, 1, 5, SootopolisCity_EventScript_SetBattleSpectators
-	call_if_between VAR_SOOTOPOLIS_CITY_STATE, 2, 3, SootopolisCity_EventScript_CheckSetEnterCaveOfOriginObjPos
-	call_if_eq VAR_SOOTOPOLIS_CITY_STATE, 4, SootopolisCity_EventScript_SetExitCaveOfOriginObjPos
-	call_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_SetOutsideGymObjPos
-	call_if_eq VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_SetExpertBlockCaveEntrance
 	end
-
-SootopolisCity_EventScript_HideMapNamePopup::
-	setflag FLAG_HIDE_MAP_NAME_POPUP
-	return
-
-SootopolisCity_EventScript_SetBattleSpectators::
-	setobjectxyperm LOCALID_KIRI, 13, 48
-	setobjectxyperm LOCALID_SOOTOPOLIS_BOY_1, 46, 32
-	setobjectxyperm LOCALID_SOOTOPOLIS_NINJA_BOY, 48, 41
-	setobjectxyperm LOCALID_SOOTOPOLIS_WOMAN_1, 45, 43
-	setobjectmovementtype LOCALID_KIRI, MOVEMENT_TYPE_FACE_UP
-	setobjectmovementtype LOCALID_SOOTOPOLIS_BOY_1, MOVEMENT_TYPE_FACE_LEFT
-	setobjectmovementtype LOCALID_SOOTOPOLIS_NINJA_BOY, MOVEMENT_TYPE_FACE_LEFT
-	setobjectmovementtype LOCALID_SOOTOPOLIS_WOMAN_1, MOVEMENT_TYPE_FACE_LEFT
-	return
-
-SootopolisCity_EventScript_SetLayout::
-	goto_if_notbetween VAR_SOOTOPOLIS_CITY_STATE, 1, 5, SootopolisCity_EventScript_SetNormalLayout
-	goto_if_between VAR_SOOTOPOLIS_CITY_STATE, 1, 4, SootopolisCity_EventScript_SetLegendariesLayout
-	goto_if_le VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_SetLegendariesLayout
-	return
-
-SootopolisCity_EventScript_SetNormalLayout::
-	return
-
-SootopolisCity_EventScript_SetLegendariesLayout::
-	setmaplayoutindex LAYOUT_SOOTOPOLIS_CITY_LEGENDS_BATTLE
-	return
-
-SootopolisCity_EventScript_SetWeather::
-	goto_if_notbetween VAR_SOOTOPOLIS_CITY_STATE, 1, 5, SootopolisCity_EventScript_SetNormalWeather
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_SetDownpour
-	goto_if_eq VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_SetDownpour
-	goto_if_le VAR_SKY_PILLAR_STATE, 1, Common_EventScript_SetAbnormalWeather
-	return
-
-SootopolisCity_EventScript_SetNormalWeather::
-	return
-
-SootopolisCity_EventScript_SetDownpour::
-	setweather WEATHER_DOWNPOUR
-	return
-
-SootopolisCity_EventScript_CheckSetEnterCaveOfOriginObjPos::
-	goto_if_set FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN, SootopolisCity_EventScript_SetEnterCaveOfOriginObjPos
-	return
-
-SootopolisCity_EventScript_SetEnterCaveOfOriginObjPos::
-	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 30, 18
-	setobjectxyperm LOCALID_SOOTOPOLIS_STEVEN, 32, 18
-	return
-
-SootopolisCity_EventScript_SetExitCaveOfOriginObjPos::
-	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 30, 18
-	setobjectxyperm LOCALID_SOOTOPOLIS_WALLACE, 31, 18
-	setobjectxyperm LOCALID_SOOTOPOLIS_STEVEN, 32, 18
-	end
-
-SootopolisCity_EventScript_SetOutsideGymObjPos::
-	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 31, 18
-	setobjectxyperm LOCALID_SOOTOPOLIS_STEVEN, 29, 33
-	setobjectxyperm LOCALID_SOOTOPOLIS_MAXIE, 33, 35
-	setobjectxyperm LOCALID_SOOTOPOLIS_ARCHIE, 34, 35
-	call_if_eq VAR_SOOTOPOLIS_WALLACE_STATE, 0, SootopolisCity_EventScript_SetWallaceMiddle
-	call_if_eq VAR_SOOTOPOLIS_WALLACE_STATE, 1, SootopolisCity_EventScript_SetWallaceRight
-	call_if_eq VAR_SOOTOPOLIS_WALLACE_STATE, 2, SootopolisCity_EventScript_SetWallaceLeft
-	return
-
-SootopolisCity_EventScript_SetWallaceMiddle::
-	setobjectxyperm LOCALID_SOOTOPOLIS_WALLACE, 31, 33
-	setobjectmovementtype LOCALID_SOOTOPOLIS_WALLACE, MOVEMENT_TYPE_FACE_DOWN
-	return
-
-SootopolisCity_EventScript_SetWallaceRight::
-	setobjectxyperm LOCALID_SOOTOPOLIS_WALLACE, 32, 33
-	setobjectmovementtype LOCALID_SOOTOPOLIS_WALLACE, MOVEMENT_TYPE_FACE_DOWN
-	return
-
-SootopolisCity_EventScript_SetWallaceLeft::
-	setobjectxyperm LOCALID_SOOTOPOLIS_WALLACE, 30, 33
-	setobjectmovementtype LOCALID_SOOTOPOLIS_WALLACE, MOVEMENT_TYPE_FACE_DOWN
-	return
-
-SootopolisCity_EventScript_SetExpertBlockCaveEntrance::
-	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 31, 18
-	return
-
-SootopolisCity_OnWarp:
-	map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_PlayerFaceLegendaries
-	.2byte 0
-
-SootopolisCity_EventScript_PlayerFaceLegendaries::
-	call_if_eq VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_PlayerFaceLegendaries1
-	call_if_eq VAR_SKY_PILLAR_STATE, 2, SootopolisCity_EventScript_PlayerFaceLegendaries2
-	end
-
-SootopolisCity_EventScript_PlayerFaceLegendaries1::
-	turnobject LOCALID_PLAYER, DIR_NORTH
-	return
-
-SootopolisCity_EventScript_PlayerFaceLegendaries2::
-	turnobject LOCALID_PLAYER, DIR_NORTH
-	setvar VAR_SKY_PILLAR_STATE, 3
-	return
 
 SootopolisCity_OnResume:
 	setdivewarp MAP_UNDERWATER_SOOTOPOLIS_CITY, 9, 6
@@ -157,547 +38,33 @@ SootopolisCity_OnResume:
 SootopolisCity_OnFrame:
 	map_script_2 VAR_TEMP_1, 1, EisenCity_EventScript_TwoGiants
 	map_script_2 VAR_TEMP_1, 2, EisenCity_EventScript_TheSkyOpens
+	map_script_2 VAR_TEMP_1, 3, EisenCity_EventScript_TwoDoctors
 	map_script_2 VAR_EISEN_SCENE, 1, EisenCity_EventScript_ThreeSpears
 	map_script_2 VAR_EISEN_SCENE, 2, EisenCity_EventScript_GeneralsLand
 	map_script_2 VAR_EISEN_SCENE, 3, EisenCity_EventScript_GeneralsAgain
 	map_script_2 VAR_EISEN_SCENE, 4, EisenCity_EventScript_BackAtTheLake
-	map_script_2 VAR_SOOTOPOLIS_CITY_STATE, 1, SootopolisCity_EventScript_StartLegendariesScene
-	map_script_2 VAR_SKY_PILLAR_STATE, 1, SootopolisCity_EventScript_StartRayquazaScene
 	.2byte 0
-
-@ If not at PokeCenter, assumed to have arrived via Dive
-SootopolisCity_EventScript_StartLegendariesScene::
-	lockall
-	special StorePlayerCoordsInVars
-	goto_if_ne VAR_0x8004, 43, SootopolisCity_EventScript_LegendariesSceneFromDive
-	goto_if_ne VAR_0x8005, 32, SootopolisCity_EventScript_LegendariesSceneFromDive
-	goto SootopolisCity_EventScript_LegendariesSceneFromPokeCenter
-	end
-
-SootopolisCity_EventScript_LegendariesSceneFromPokeCenter::
-	delay 60
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanToActionFromPokeCenter
-	waitmovement 0
-	special RemoveCameraObject
-	delay 60
-	fadescreenspeed FADE_TO_BLACK, 8
-	setweather WEATHER_ABNORMAL
-	doweather
-	setvar VAR_0x8004, FALSE @ Just do Groudon/Kyogre fight scene
-	special Script_DoRayquazaScene
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, Common_Movement_WalkInPlaceFasterLeft
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	delay 60
-	waitse
-	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreAttack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonDefend
-	waitmovement 0
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreMoveBack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonMoveBack
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_GROUDON, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreDefend
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonAttack
-	waitmovement 0
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreMoveBack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonMoveBack
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreAttack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonDefend
-	waitmovement 0
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreMoveBack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonMoveBack
-	waitmovement 0
-	special SpawnCameraObject
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreIdle
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonIdle
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanBackToPokeCenter
-	waitmovement 0
-	special RemoveCameraObject
-	setvar VAR_SOOTOPOLIS_CITY_STATE, 2
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	releaseall
-	end
-
-SootopolisCity_Movement_PanToActionFromPokeCenter:
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	step_end
-
-SootopolisCity_Movement_PanBackToPokeCenter:
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	step_end
-
-SootopolisCity_EventScript_LegendariesSceneFromDive::
-	delay 60
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanToActionFromDive
-	waitmovement 0
-	special RemoveCameraObject
-	delay 60
-	fadescreenspeed FADE_TO_BLACK, 8
-	setweather WEATHER_ABNORMAL
-	doweather
-	setvar VAR_0x8004, FALSE @ Just do Groudon/Kyogre fight scene
-	special Script_DoRayquazaScene
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, Common_Movement_WalkInPlaceFasterLeft
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	delay 60
-	waitse
-	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreAttack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonDefend
-	waitmovement 0
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreMoveBack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonMoveBack
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_GROUDON, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreDefend
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonAttack
-	waitmovement 0
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreMoveBack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonMoveBack
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreAttack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonDefend
-	waitmovement 0
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreMoveBack
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonMoveBack
-	waitmovement 0
-	special SpawnCameraObject
-	applymovement LOCALID_SOOTOPOLIS_KYOGRE, SootopolisCity_Movement_KyogreIdle
-	applymovement LOCALID_SOOTOPOLIS_GROUDON, SootopolisCity_Movement_GroudonIdle
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanBackToDive
-	waitmovement 0
-	special RemoveCameraObject
-	setvar VAR_SOOTOPOLIS_CITY_STATE, 2
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	releaseall
-	end
-
-SootopolisCity_Movement_PanToActionFromDive:
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-SootopolisCity_Movement_PanBackToDive:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	step_end
-
-SootopolisCity_Movement_KyogreAttack:
-	walk_in_place_slow_left
-	walk_in_place_slow_left
-	walk_in_place_slow_left
-	delay_16
-	delay_16
-	delay_16
-	init_affine_anim
-	walk_left_affine
-	clear_affine_anim
-	step_end
-
-SootopolisCity_Movement_KyogreDefend:
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	init_affine_anim
-	walk_left_affine
-	clear_affine_anim
-	step_end
-
-SootopolisCity_Movement_KyogreMoveBack:
-	lock_facing_direction
-	walk_right
-	delay_16
-	delay_16
-	delay_16
-	unlock_facing_direction
-	step_end
-
-SootopolisCity_Movement_KyogreIdle:
-	walk_in_place_slow_left
-	walk_in_place_slow_left
-	walk_in_place_slow_left
-	walk_in_place_slow_left
-	walk_in_place_slow_left
-	walk_in_place_slow_left
-	step_end
-
-SootopolisCity_Movement_GroudonAttack:
-	walk_in_place_slow_right
-	walk_in_place_slow_right
-	walk_in_place_slow_right
-	delay_16
-	delay_16
-	delay_16
-	walk_fast_right
-	step_end
-
-SootopolisCity_Movement_GroudonDefend:
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	delay_16
-	walk_fast_right
-	step_end
-
-SootopolisCity_Movement_GroudonMoveBack:
-	lock_facing_direction
-	walk_left
-	delay_16
-	delay_16
-	delay_16
-	unlock_facing_direction
-	step_end
-
-SootopolisCity_Movement_GroudonIdle:
-	walk_in_place_slow_right
-	walk_in_place_slow_right
-	walk_in_place_slow_right
-	walk_in_place_slow_right
-	walk_in_place_slow_right
-	walk_in_place_slow_right
-	step_end
-
-@ If not at PokeCenter, assumed to have arrived via Dive
-SootopolisCity_EventScript_StartRayquazaScene::
-	lockall
-	special StorePlayerCoordsInVars
-	goto_if_ne VAR_0x8004, 43, SootopolisCity_EventScript_RayquazaSceneFromDive
-	goto_if_ne VAR_0x8005, 32, SootopolisCity_EventScript_RayquazaSceneFromDive
-	goto SootopolisCity_EventScript_RayquazaSceneFromPokeCenter
-	end
-
-SootopolisCity_EventScript_RayquazaSceneFromPokeCenter::
-	delay 60
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanToActionFromPokeCenter
-	waitmovement 0
-	special RemoveCameraObject
-	delay 60
-	fadescreenspeed FADE_TO_BLACK, 8
-	call SootopolisCity_EventScript_SetRoughWater
-	removeobject LOCALID_SOOTOPOLIS_GROUDON
-	removeobject LOCALID_SOOTOPOLIS_KYOGRE
-	addobject LOCALID_SOOTOPOLIS_RAYQUAZA
-	hideobjectat LOCALID_SOOTOPOLIS_RAYQUAZA, MAP_SOOTOPOLIS_CITY
-	setvar VAR_0x8004, TRUE
-	special Script_DoRayquazaScene
-	playse SE_THUNDER
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanUp
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 3  @ shake delay
-	special ShakeCamera
-	waitstate
-	waitse
-	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 2  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	waitmoncry
-	setweather WEATHER_NONE
-	doweather
-	applymovement LOCALID_SOOTOPOLIS_RAYQUAZA, SootopolisCity_Movement_RayquazaFlyOff
-	waitmovement 0
-	removeobject LOCALID_SOOTOPOLIS_RAYQUAZA
-	special WaitWeather
-	clearflag FLAG_SYS_WEATHER_CTRL
-	setvar VAR_SKY_PILLAR_STATE, 3
-	clearflag FLAG_LEGENDARIES_IN_SOOTOPOLIS
-	fadenewbgm MUS_SOOTOPOLIS
-	delay 120
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	warpwhitefade MAP_SOOTOPOLIS_CITY, 43, 32
-	waitstate
-	end
-
-SootopolisCity_EventScript_RayquazaSceneFromDive::
-	delay 60
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanToActionFromDive
-	waitmovement 0
-	special RemoveCameraObject
-	delay 60
-	fadescreenspeed FADE_TO_BLACK, 8
-	call SootopolisCity_EventScript_SetRoughWater
-	removeobject LOCALID_SOOTOPOLIS_GROUDON
-	removeobject LOCALID_SOOTOPOLIS_KYOGRE
-	addobject LOCALID_SOOTOPOLIS_RAYQUAZA
-	setvar VAR_0x8004, TRUE
-	special Script_DoRayquazaScene
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, SootopolisCity_Movement_PanUp
-	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerApproachLegendaries
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 1  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 3  @ shake delay
-	special ShakeCamera
-	waitstate
-	waitse
-	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
-	setvar VAR_0x8004, 1  @ vertical pan
-	setvar VAR_0x8005, 2  @ horizontal pan
-	setvar VAR_0x8006, 8  @ num shakes
-	setvar VAR_0x8007, 5  @ shake delay
-	special ShakeCamera
-	waitstate
-	waitmoncry
-	setweather WEATHER_NONE
-	doweather
-	applymovement LOCALID_SOOTOPOLIS_RAYQUAZA, SootopolisCity_Movement_RayquazaFlyOff
-	waitmovement 0
-	removeobject LOCALID_SOOTOPOLIS_RAYQUAZA
-	special WaitWeather
-	clearflag FLAG_SYS_WEATHER_CTRL
-	setvar VAR_SKY_PILLAR_STATE, 2
-	clearflag FLAG_LEGENDARIES_IN_SOOTOPOLIS
-	fadenewbgm MUS_SURF
-	delay 120
-	clearflag FLAG_HIDE_MAP_NAME_POPUP
-	warpwhitefade MAP_SOOTOPOLIS_CITY, 29, 53
-	waitstate
-	end
-
-SootopolisCity_EventScript_SetRoughWater::
-	setmetatile 27, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 28, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 29, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 30, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 27, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 28, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 29, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 30, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 27, 45, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 28, 45, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 29, 45, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 30, 45, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 32, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 33, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 34, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 35, 43, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 32, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 33, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 34, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 35, 44, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 32, 45, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 33, 45, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 34, 45, METATILE_Sootopolis_RoughWater, FALSE
-	setmetatile 35, 45, METATILE_Sootopolis_RoughWater, FALSE
-	return
-
-SootopolisCity_Movement_RayquazaFlyOff:
-	walk_fast_up
-	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	step_end
-
-SootopolisCity_Movement_PanUp:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-SootopolisCity_Movement_PlayerApproachLegendaries:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-@ Unused
-SootopolisCity_Movement_PlayerApproachLegendariesDown:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	step_end
-
-@ Unused
-SootopolisCity_Movement_UnusedPanUp:
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_slow_diag_northeast
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	step_end
-
-@ Unused
-SootopolisCity_Movement_UnusedPanBack:
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_slow_diag_southwest
-	walk_slow_diag_southwest
-	step_end
 
 SootopolisCity_EventScript_CaveOfOriginExpert::
 	lock
 	faceplayer
-	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_ExpertPostLegendaries
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_ExpertLegendaries
-	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 2, SootopolisCity_EventScript_ExpertLeadToCave
 	goto_if_eq VAR_EISEN_CITY_STATE, 4, EisenCity_EventScript_ExpertFork
+	goto_if_ge VAR_EISEN_CITY_STATE, 9, EisenCity_EventScript_ExpertHobby
+	goto_if_eq VAR_EISEN_CITY_STATE, 8, EisenCity_EventScript_ExpertFreeAfternoon
+	goto_if_eq VAR_EISEN_CITY_STATE, 7, EisenCity_EventScript_ExpertCaveSings
 	goto_if_ge VAR_EISEN_CITY_STATE, 5, EisenCity_EventScript_ExpertForkGone
 	msgbox SootopolisCity_Text_CaveOfOriginPleaseLeave, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_EventScript_ExpertLeadToCave::
-	msgbox SootopolisCity_Text_LeadSuperiorTrainerToCave, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_EventScript_ExpertPostLegendaries::
-	msgbox SootopolisCity_Text_CaveOfOriginSleepsToo, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_EventScript_ExpertLegendaries::
-	msgbox SootopolisCity_Text_AwakenedPokemonClash, MSGBOX_DEFAULT
 	release
 	end
 
 SootopolisCity_EventScript_Kiri::
 	lock
 	faceplayer
-	goto_if_notbetween VAR_SOOTOPOLIS_CITY_STATE, 2, 5, SootopolisCity_EventScript_KiriGiveBerry
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_KiriRayquaza
+	goto SootopolisCity_EventScript_KiriGiveBerry
 	msgbox SootopolisCity_Text_BigPokemonFighting, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_KIRI, Common_Movement_FaceOriginalDirection
 	waitmovement 0
-	release
-	end
-
-SootopolisCity_EventScript_KiriRayquaza::
-	msgbox SootopolisCity_Text_PrettyMonCameFromSky, MSGBOX_DEFAULT
-	closemessage
 	release
 	end
 
@@ -743,26 +110,21 @@ SootopolisCity_EventScript_KiriLikeSeasonBornIn::
 	end
 
 SootopolisCity_EventScript_Woman2::
-	lockall
-	applymovement LOCALID_SOOTOPOLIS_WOMAN_2, Common_Movement_FacePlayer
-	waitmovement 0
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_Woman2Rayquaza
-	msgbox SootopolisCity_Text_WeatherWentWild, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_WOMAN_2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
+	lock
+	faceplayer
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_Woman2SkyClosed
+	msgbox EisenCity_Text_Woman2, MSGBOX_DEFAULT
+	release
 	end
 
-SootopolisCity_EventScript_Woman2Rayquaza::
-	msgbox SootopolisCity_Text_YouBroughtFlyingMon, MSGBOX_DEFAULT
-	releaseall
+EisenCity_EventScript_Woman2SkyClosed::
+	msgbox EisenCity_Text_Woman2SkyClosed, MSGBOX_DEFAULT
+	release
 	end
 
 SootopolisCity_EventScript_Man::
 	lock
 	faceplayer
-	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_ManPostLegendaries
 	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_ManMacholk
 	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_ManAfterwards
 	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_ManSkyClosed
@@ -771,17 +133,9 @@ SootopolisCity_EventScript_Man::
 	release
 	end
 
-SootopolisCity_EventScript_ManPostLegendaries::
-	msgbox SootopolisCity_Text_CityRegainedCalm, MSGBOX_DEFAULT
-	release
-	end
-
 SootopolisCity_EventScript_Woman1::
 	lock
 	faceplayer
-	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 6, SootopolisCity_EventScript_Woman1PostLegendaries
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_Woman1Rayquaza
-	goto_if_ge VAR_SOOTOPOLIS_CITY_STATE, 2, SootopolisCity_EventScript_Woman1Legendaries
 	goto_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_Woman1Macholk
 	goto_if_eq VAR_EISEN_CITY_STATE, 2, EisenCity_EventScript_Woman1Afterwards
 	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_Woman1SkyClosed
@@ -789,30 +143,11 @@ SootopolisCity_EventScript_Woman1::
 	release
 	end
 
-SootopolisCity_EventScript_Woman1Legendaries::
-	msgbox SootopolisCity_Text_GiganticPokemonFight, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_WOMAN_1, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
-SootopolisCity_EventScript_Woman1PostLegendaries::
-	msgbox SootopolisCity_Text_NightSkyFavoriteScenery, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_EventScript_Woman1Rayquaza::
-	msgbox SootopolisCity_Text_FearedWorstWhenPokemonFlewDown, MSGBOX_DEFAULT
-	release
-	end
-
 SootopolisCity_EventScript_NinjaBoy::
 	lockall
 	applymovement LOCALID_SOOTOPOLIS_NINJA_BOY, Common_Movement_FacePlayer
 	waitmovement 0
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_NinjaBoyRayquaza
-	goto_if_notbetween VAR_SOOTOPOLIS_CITY_STATE, 2, 5, SootopolisCity_EventScript_NinjaBoyNormal
+	goto SootopolisCity_EventScript_NinjaBoyNormal
 	msgbox SootopolisCity_Text_ThisIsWicked, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SOOTOPOLIS_NINJA_BOY, Common_Movement_FaceOriginalDirection
@@ -828,27 +163,16 @@ SootopolisCity_EventScript_NinjaBoyNormal::
 	release
 	end
 
-SootopolisCity_EventScript_NinjaBoyRayquaza::
-	msgbox SootopolisCity_Text_ThatWasWicked, MSGBOX_DEFAULT
-	release
-	end
-
 SootopolisCity_EventScript_Boy1::
 	lockall
 	applymovement LOCALID_SOOTOPOLIS_BOY_1, Common_Movement_FacePlayer
 	waitmovement 0
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_Boy1Rayquaza
 	goto_if_set FLAG_SYS_GAME_CLEAR, SootopolisCity_EventScript_Boy1GameClear
-	goto_if_notbetween VAR_SOOTOPOLIS_CITY_STATE, 2, 5, SootopolisCity_EventScript_Boy1Normal
+	goto SootopolisCity_EventScript_Boy1Normal
 	msgbox SootopolisCity_Text_GiantPokemonSuddenlyAppeared, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SOOTOPOLIS_BOY_1, Common_Movement_FaceOriginalDirection
 	waitmovement 0
-	release
-	end
-
-SootopolisCity_EventScript_Boy1Rayquaza::
-	msgbox SootopolisCity_Text_WhatIsThatGreenPokemon, MSGBOX_DEFAULT
 	release
 	end
 
@@ -877,515 +201,57 @@ EventScript_ClosedSootopolisDoor::
 	msgbox SootopolisCity_Text_DoorIsClosed, MSGBOX_SIGN
 	end
 
-SootopolisCity_EventScript_Steven::
-	lockall
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, Common_Movement_FacePlayer
-	waitmovement 0
-	call_if_unset FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN, SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 2, SootopolisCity_EventScript_StevenHelpWallace
-	goto_if_between VAR_SOOTOPOLIS_CITY_STATE, 3, 4, SootopolisCity_EventScript_StevenHelpedWallace
-	goto_if_set FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_StevenMaxieArchieLeft
-	msgbox SootopolisCity_Text_SoThatsRayquaza, MSGBOX_DEFAULT
-	releaseall
-	end
-
-SootopolisCity_EventScript_StevenHelpWallace::
-	msgbox SootopolisCity_Text_KnowWhatsNeededToHelpHim, MSGBOX_DEFAULT
-	releaseall
-	end
-
-SootopolisCity_EventScript_StevenMaxieArchieLeft::
-	msgbox SootopolisCity_Text_MaxieArchieLeft, MSGBOX_DEFAULT
-	releaseall
-	end
-
-SootopolisCity_EventScript_StevenHelpedWallace::
-	msgbox SootopolisCity_Text_NeverBeenToSkyPillar, MSGBOX_DEFAULT
-	releaseall
-	end
-
-SootopolisCity_EventScript_StevenLeadPlayerCaveOfOrigin::
-	msgbox SootopolisCity_Text_InvolvedWithCrisisComeWithMe, MSGBOX_DEFAULT
-	closemessage
-	call_if_eq VAR_FACING, DIR_WEST, SootopolisCity_EventScript_StartWalkToCaveOfOriginWest
-	call_if_eq VAR_FACING, DIR_NORTH, SootopolisCity_EventScript_StartWalkToCaveOfOriginNorth
-	msgbox SootopolisCity_Text_DoesThisMakeYourFearPokemon, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenWalkToCaveOfOrigin
-	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerWalkToCaveOfOrigin
-	waitmovement 0
-	delay 120
-	applymovement LOCALID_SOOTOPOLIS_EXPERT, SootopolisCity_Movement_ExpertMoveAside
-	waitmovement 0
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenArriveCaveEntrance
-	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerArriveCaveEntrance
-	waitmovement 0
-	msgbox SootopolisCity_Text_HereWereAreHelpWallace, MSGBOX_DEFAULT
-	closemessage
-	setflag FLAG_STEVEN_GUIDES_TO_CAVE_OF_ORIGIN
-	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerEnterCaveOfOrigin
-	waitmovement 0
-	warp MAP_CAVE_OF_ORIGIN_ENTRANCE, 9, 20
-	waitstate
-	end
-
-SootopolisCity_EventScript_StartWalkToCaveOfOriginWest::
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin
-	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginWest
-	waitmovement 0
-	return
-
-SootopolisCity_EventScript_StartWalkToCaveOfOriginNorth::
-	applymovement LOCALID_SOOTOPOLIS_STEVEN, SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin
-	applymovement LOCALID_PLAYER, SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginNorth
-	waitmovement 0
-	return
-
-SootopolisCity_Movement_StevenStartWalkToCaveOfOrigin:
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_in_place_faster_down
-	step_end
-
-SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginWest:
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-SootopolisCity_Movement_PlayerStartWalkToCaveOfOriginNorth:
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-SootopolisCity_Movement_StevenWalkToCaveOfOrigin:
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	delay_4
-	walk_in_place_faster_left
-	delay_16
-	delay_16
-	walk_right
-	walk_up
-	walk_up
-	step_end
-
-SootopolisCity_Movement_PlayerWalkToCaveOfOrigin:
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_up
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_right
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_right
-	walk_right
-	walk_right
-	step_end
-
-SootopolisCity_Movement_ExpertMoveAside:
-	walk_slow_left
-	walk_in_place_faster_right
-	step_end
-
-SootopolisCity_Movement_StevenArriveCaveEntrance:
-	walk_down
-	walk_down
-	walk_left
-	delay_8
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_right
-	walk_in_place_faster_left
-	step_end
-
-SootopolisCity_Movement_PlayerArriveCaveEntrance:
-	delay_16
-	delay_16
-	delay_16
-	delay_8
-	walk_right
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_in_place_faster_right
-	step_end
-
-SootopolisCity_Movement_PlayerEnterCaveOfOrigin:
-	walk_up
-	walk_up
-	step_end
-
 SootopolisCity_EventScript_Boy2::
-	lockall
-	applymovement LOCALID_SOOTOPOLIS_BOY_2, Common_Movement_FacePlayer
-	waitmovement 0
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_Boy2Rayquaza
-	msgbox SootopolisCity_Text_TwoPokemonArentAngry, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_BOY_2, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
+	lock
+	faceplayer
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_Boy2SkyClosed
+	msgbox EisenCity_Text_Boy2, MSGBOX_DEFAULT
+	release
 	end
 
-SootopolisCity_EventScript_Boy2Rayquaza::
-	msgbox SootopolisCity_Text_FlyingMonStoppedRampage, MSGBOX_DEFAULT
-	closemessage
-	releaseall
+EisenCity_EventScript_Boy2SkyClosed::
+	msgbox EisenCity_Text_Boy2SkyClosed, MSGBOX_DEFAULT
+	release
 	end
 
 SootopolisCity_EventScript_BlackBelt::
-	lockall
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_BlackBeltRayquaza
-	msgbox SootopolisCity_Text_GoRedAndBlueMon, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_BLACK_BELT, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox SootopolisCity_Text_DoYouKnowMonNames, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_BLACK_BELT, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
+	lock
+	faceplayer
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_BlackBeltSkyClosed
+	msgbox EisenCity_Text_BlackBelt, MSGBOX_DEFAULT
+	release
 	end
 
-SootopolisCity_EventScript_BlackBeltRayquaza::
-	applymovement LOCALID_SOOTOPOLIS_BLACK_BELT, Common_Movement_FacePlayer
-	waitmovement 0
-	msgbox SootopolisCity_Text_GreenOneSettlesThings, MSGBOX_DEFAULT
-	releaseall
+EisenCity_EventScript_BlackBeltSkyClosed::
+	msgbox EisenCity_Text_BlackBeltSkyClosed, MSGBOX_DEFAULT
+	release
 	end
 
 SootopolisCity_EventScript_Girl::
-	lockall
-	applymovement LOCALID_SOOTOPOLIS_GIRL, Common_Movement_FacePlayer
-	waitmovement 0
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_GirlRayquaza
-	msgbox SootopolisCity_Text_SootopolisWillBeWrecked, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_GIRL, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
+	lock
+	faceplayer
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_GirlSkyClosed
+	msgbox EisenCity_Text_Girl, MSGBOX_DEFAULT
+	release
 	end
 
-SootopolisCity_EventScript_GirlRayquaza::
-	msgbox SootopolisCity_Text_SootopolisDidntGetWrecked, MSGBOX_DEFAULT
-	closemessage
-	releaseall
+EisenCity_EventScript_GirlSkyClosed::
+	msgbox EisenCity_Text_GirlSkyClosed, MSGBOX_DEFAULT
+	release
 	end
 
 SootopolisCity_EventScript_Maniac::
-	lockall
-	applymovement LOCALID_SOOTOPOLIS_MANIAC, Common_Movement_FacePlayer
-	waitmovement 0
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_ManiacRayquaza
-	msgbox SootopolisCity_Text_SeeingLegendWithOwnEyes, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SOOTOPOLIS_MANIAC, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	releaseall
-	end
-
-SootopolisCity_EventScript_ManiacRayquaza::
-	msgbox SootopolisCity_Text_SawLegendWithOwnEyes, MSGBOX_DEFAULT
-	releaseall
-	end
-
-SootopolisCity_EventScript_Wallace::
 	lock
 	faceplayer
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 4, SootopolisCity_EventScript_GoToSkyPillar
-	goto_if_set FLAG_RECEIVED_HM_WATERFALL, SootopolisCity_EventScript_GoToGym
-	goto_if_set FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE, SootopolisCity_EventScript_GiveWaterfall
-	msgbox SootopolisCity_Text_AquaMagmaDidntMeanHarm, MSGBOX_DEFAULT
+	goto_if_ge VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_ManiacSkyClosed
+	msgbox EisenCity_Text_Maniac, MSGBOX_DEFAULT
 	release
 	end
 
-SootopolisCity_EventScript_GiveWaterfall::
-	msgbox SootopolisCity_Text_ThankYouForHelpAcceptThis, MSGBOX_DEFAULT
-	giveitem ITEM_HM_WATERFALL
-	setflag FLAG_RECEIVED_HM_WATERFALL
-	msgbox SootopolisCity_Text_ExplainWaterfallGoToGym, MSGBOX_DEFAULT
-	closemessage
-	call_if_eq VAR_FACING, DIR_NORTH, SootopolisCity_EventScript_WallaceMoveFromGym
-	call_if_eq VAR_FACING, DIR_EAST, SootopolisCity_EventScript_WallaceMoveFromGym
-	call_if_eq VAR_FACING, DIR_WEST, SootopolisCity_EventScript_WallaceMoveFromGymWest
+EisenCity_EventScript_ManiacSkyClosed::
+	msgbox EisenCity_Text_ManiacSkyClosed, MSGBOX_DEFAULT
 	release
 	end
-
-SootopolisCity_EventScript_WallaceMoveFromGym::
-	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_Movement_WallaceMoveFromGym
-	waitmovement 0
-	copyobjectxytoperm LOCALID_SOOTOPOLIS_WALLACE
-	setvar VAR_SOOTOPOLIS_WALLACE_STATE, 1
-	return
-
-SootopolisCity_EventScript_WallaceMoveFromGymWest::
-	applymovement LOCALID_SOOTOPOLIS_WALLACE, SootopolisCity_Movement_WallaceMoveFromGymWest
-	waitmovement 0
-	copyobjectxytoperm LOCALID_SOOTOPOLIS_WALLACE
-	setvar VAR_SOOTOPOLIS_WALLACE_STATE, 2
-	return
-
-SootopolisCity_EventScript_GoToSkyPillar::
-	msgbox SootopolisCity_Text_HaventYouScaledSkyPillar, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_EventScript_GoToGym::
-	msgbox SootopolisCity_Text_DazzledByMentor, MSGBOX_DEFAULT
-	release
-	end
-
-SootopolisCity_Movement_WallaceMoveFromGym:
-	walk_right
-	walk_in_place_faster_down
-	step_end
-
-SootopolisCity_Movement_WallaceMoveFromGymWest:
-	walk_left
-	walk_in_place_faster_down
-	step_end
-
-SootopolisCity_EventScript_Maxie::
-	lockall
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_MaxieRayquaza
-	msgbox SootopolisCity_Text_GroudonPleaseStop, MSGBOX_DEFAULT
-	closemessage
-	releaseall
-	end
-
-SootopolisCity_EventScript_MaxieRayquaza::
-	msgbox SootopolisCity_Text_AfterAllOurScheming, MSGBOX_DEFAULT
-	setflag FLAG_MET_MAXIE_SOOTOPOLIS
-	goto_if_set FLAG_MET_ARCHIE_SOOTOPOLIS, SootopolisCity_EventScript_MaxieArchieLeave
-	releaseall
-	end
-
-SootopolisCity_EventScript_Archie::
-	lockall
-	goto_if_eq VAR_SOOTOPOLIS_CITY_STATE, 5, SootopolisCity_EventScript_ArchieRayquaza
-	msgbox SootopolisCity_Text_KyogreCalmDown, MSGBOX_DEFAULT
-	closemessage
-	releaseall
-	end
-
-SootopolisCity_EventScript_ArchieRayquaza::
-	msgbox SootopolisCity_Text_TryingMeaninglessToPokemon, MSGBOX_DEFAULT
-	setflag FLAG_MET_ARCHIE_SOOTOPOLIS
-	goto_if_set FLAG_MET_MAXIE_SOOTOPOLIS, SootopolisCity_EventScript_MaxieArchieLeave
-	releaseall
-	end
-
-SootopolisCity_EventScript_MaxieArchieLeave::
-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_MAXIE
-	setflag FLAG_HIDE_SOOTOPOLIS_CITY_ARCHIE
-	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE
-	clearflag FLAG_HIDE_MT_PYRE_SUMMIT_MAXIE
-	clearflag FLAG_HIDE_MT_PYRE_SUMMIT_ARCHIE
-	setvar VAR_MT_PYRE_STATE, 2
-	warpsilent MAP_SOOTOPOLIS_CITY, 31, 34
-	waitstate
-	releaseall
-	end
-
-@ Unused
-SootopolisCity_Movement_Levitate::
-	levitate
-	step_end
-
-@ Unused
-SootopolisCity_Movement_DestroyTask::
-	destroy_extra_task
-	step_end
 
 SootopolisCity_Text_GymSign:
 	.string "EISEN CITY POKéMON GYM\n"
@@ -1416,25 +282,10 @@ SootopolisCity_Text_GiantPokemonSuddenlyAppeared:
 	.string "Why can't they be friends, those\n"
 	.string "POKéMON?$"
 
-SootopolisCity_Text_WhatIsThatGreenPokemon:
-	.string "What? What? What?\n"
-	.string "What is that green POKéMON?!$"
-
 SootopolisCity_Text_WhereDidLegendariesGo:
 	.string "The sea is quiet now. MAGNUS still\n"
 	.string "listens to it every night.\p"
 	.string "He says iron remembers.$"
-
-SootopolisCity_Text_TwoPokemonArentAngry:
-	.string "I just get this sense somehow that\n"
-	.string "the two POKéMON aren't angry.\p"
-	.string "I think… They probably can't control\n"
-	.string "their own power…$"
-
-SootopolisCity_Text_FlyingMonStoppedRampage:
-	.string "That flying POKéMON came down from\n"
-	.string "the sky and stopped the rampaging\l"
-	.string "POKéMON…$"
 
 SootopolisCity_Text_WonderWhatWorldIsLike:
 	.string "I dropped my bike in the lake once.\n"
@@ -1445,67 +296,16 @@ SootopolisCity_Text_ThisIsWicked:
 	.string "Wow!\n"
 	.string "This is wicked!$"
 
-SootopolisCity_Text_ThatWasWicked:
-	.string "Wow!\n"
-	.string "That was wicked!$"
-
-SootopolisCity_Text_GoRedAndBlueMon:
-	.string "Go for it, red POKéMON!\n"
-	.string "Don't back off, blue POKéMON!$"
-
-SootopolisCity_Text_DoYouKnowMonNames:
-	.string "… … … … … …\p"
-	.string "Hi, do you know the names of those\n"
-	.string "POKéMON fighting over there?$"
-
-SootopolisCity_Text_GreenOneSettlesThings:
-	.string "I was wondering which one would win,\n"
-	.string "the red one or the blue one, but, oh no,\l"
-	.string "it's the green one that settles things!\p"
-	.string "Talk about a huge turn of events!$"
-
-SootopolisCity_Text_SeeingLegendWithOwnEyes:
-	.string "There's an ancient legend that claims\n"
-	.string "the land and sea were shaped by\l"
-	.string "a colossal battle between POKéMON.\p"
-	.string "Well, I'm seeing that happen with\n"
-	.string "my very own eyes!\p"
-	.string "Whoa! I never expected to be\n"
-	.string "witness to something this huge!$"
-
-SootopolisCity_Text_SawLegendWithOwnEyes:
-	.string "There's an ancient legend that claims\n"
-	.string "the land and sea were shaped by\l"
-	.string "a colossal battle between POKéMON.\p"
-	.string "Well, I saw that happen with\n"
-	.string "my very own eyes!\p"
-	.string "Whoa! I never expected to be\n"
-	.string "witness to something this huge!$"
-
 SootopolisCity_Text_BigPokemonFighting:
 	.string "A big POKéMON is fighting with\n"
 	.string "another big POKéMON!\p"
 	.string "Please, someone make them stop!$"
-
-SootopolisCity_Text_PrettyMonCameFromSky:
-	.string "A pretty POKéMON came down from\n"
-	.string "the sky…$"
-
-SootopolisCity_Text_SootopolisWillBeWrecked:
-	.string "Oh, no!\n"
-	.string "EISEN CITY will get wrecked!$"
-
-SootopolisCity_Text_SootopolisDidntGetWrecked:
-	.string "EISEN CITY didn't get wrecked!$"
 
 SootopolisCity_Text_NoOrdinaryTourist:
 	.string "You came all the way down here, under\n"
 	.string "the sea, on purpose?\p"
 	.string "Then you're lost, or you're different.\n"
 	.string "We like both.$"
-
-SootopolisCity_Text_CityRegainedCalm:
-	.string "The city has regained its calm…$"
 
 SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "Who might you be?\p"
@@ -1514,26 +314,6 @@ SootopolisCity_Text_CaveOfOriginPleaseLeave:
 	.string "MT. VOR, are said to be revived here.\p"
 	.string "Please leave.$"
 
-SootopolisCity_Text_LeadSuperiorTrainerToCave:
-	.string "A person with a strong will and\n"
-	.string "superior talent…\p"
-	.string "A TRAINER who has knowledge and\n"
-	.string "experience of many kinds of POKéMON…\p"
-	.string "If such a person were to appear, I was\n"
-	.string "instructed by WALLACE to lead that\l"
-	.string "TRAINER to this CAVE.$"
-
-SootopolisCity_Text_AwakenedPokemonClash:
-	.string "Oh, my…\p"
-	.string "The clash between the two awakened\n"
-	.string "POKéMON was quelled by the awakening\l"
-	.string "of a third POKéMON…$"
-
-SootopolisCity_Text_CaveOfOriginSleepsToo:
-	.string "This is the CAVE OF ORIGIN…\p"
-	.string "With the passing of the crisis,\n"
-	.string "the cave, too, shall sleep…$"
-
 SootopolisCity_Text_SootopolisSkyBeautiful:
 	.string "People came here from all over TITAN.\n"
 	.string "The gifted ones. The ones somebody\l"
@@ -1541,169 +321,6 @@ SootopolisCity_Text_SootopolisSkyBeautiful:
 	.string "Nobody finds a city at the bottom of a\n"
 	.string "crater. That's why MAGNUS picked it.\p"
 	.string "And look up. Our sky is a perfect circle.$"
-
-SootopolisCity_Text_GiganticPokemonFight:
-	.string "When two POKéMON that gigantic\n"
-	.string "are fighting that savagely, there's\l"
-	.string "not much that we can do.$"
-
-SootopolisCity_Text_FearedWorstWhenPokemonFlewDown:
-	.string "When that third POKéMON flew down,\n"
-	.string "I feared the worst.$"
-
-SootopolisCity_Text_NightSkyFavoriteScenery:
-	.string "A circle of a night sky framed by\n"
-	.string "the crater of a volcano…\p"
-	.string "And in that ring, stars flicker and\n"
-	.string "blink as if they were alive…\l"
-	.string "It's my favorite scenery.$"
-
-SootopolisCity_Text_WeatherWentWild:
-	.string "The weather was clear this morning,\n"
-	.string "but…\p"
-	.string "All of a sudden, dark clouds brewed up,\n"
-	.string "rain started falling in sheets, and\l"
-	.string "there was thunder and lightning, too.\p"
-	.string "The weather just went completely\n"
-	.string "wild!\p"
-	.string "Is all of this because of those\n"
-	.string "POKéMON?$"
-
-SootopolisCity_Text_YouBroughtFlyingMon:
-	.string "Oh?\p"
-	.string "It was you who brought that flying\n"
-	.string "POKéMON here?\p"
-	.string "Well, aren't you amazing!$"
-
-SootopolisCity_Text_GroudonPleaseStop:
-	.string "PROXY: G… GROUDON…\n"
-	.string "Please! Stop what you're doing!\p"
-	.string "I know the extent of your power now!\p"
-	.string "If you keep going, all TITAN, not just\n"
-	.string "EISEN CITY, will be utterly ruined!$"
-
-SootopolisCity_Text_AfterAllOurScheming:
-	.string "PROXY: So the super-ancient POKéMON\n"
-	.string "weren't only GROUDON and KYOGRE…\p"
-	.string "After all our fruitless scheming and\n"
-	.string "frantic efforts, that one POKéMON's\l"
-	.string "simple action puts everything right\l"
-	.string "again as if nothing had happened…\p"
-	.string "Fu…\n"
-	.string "Fuhahaha…$"
-
-SootopolisCity_Text_KyogreCalmDown:
-	.string "ARCHIE: KYOGRE! What's wrong?!\n"
-	.string "Look over here! It's the RED ORB!\l"
-	.string "Calm down! KYOGRE!\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "It's no good!\n"
-	.string "It's not responding at all!$"
-
-SootopolisCity_Text_TryingMeaninglessToPokemon:
-	.string "ARCHIE: KYOGRE and GROUDON both\n"
-	.string "flew off to who knows where.\p"
-	.string "The weather in TITAN has returned\n"
-	.string "to its normal state…\p"
-	.string "Haha…\n"
-	.string "Hahaha…\p"
-	.string "Maybe what we were trying to do was\n"
-	.string "something small, even meaningless,\l"
-	.string "to POKéMON…$"
-
-SootopolisCity_Text_InvolvedWithCrisisComeWithMe:
-	.string "STEVEN: Those POKéMON fighting…\n"
-	.string "GROUDON… And KYOGRE…\p"
-	.string "The two super-ancient POKéMON\n"
-	.string "were awakened from a long sleep…\p"
-	.string "And now they are smashing each other\n"
-	.string "with their uncontrollable energy…\p"
-	.string "…{PLAYER}{KUN}.\p"
-	.string "You being here now I'll take to mean\n"
-	.string "that you're prepared to become\l"
-	.string "involved in this crisis.\p"
-	.string "Well, then, there's someone that\n"
-	.string "I'd like you to meet.\p"
-	.string "Come with me, please.$"
-
-SootopolisCity_Text_DoesThisMakeYourFearPokemon:
-	.string "STEVEN: Listen, {PLAYER}{KUN}.\p"
-	.string "Does seeing GROUDON and KYOGRE make\n"
-	.string "you think POKéMON are to be feared?\p"
-	.string "But that's not true.\n"
-	.string "POKéMON are really more…\p"
-	.string "…Why am I asking you this?\n"
-	.string "You already know.$"
-
-SootopolisCity_Text_HereWereAreHelpWallace:
-	.string "STEVEN: Okay, here we are!\p"
-	.string "Inside here you'll find someone named\n"
-	.string "WALLACE.\p"
-	.string "I think you have what's needed to\n"
-	.string "help him…$"
-
-SootopolisCity_Text_KnowWhatsNeededToHelpHim:
-	.string "STEVEN: I think you have what's\n"
-	.string "needed to help him…$"
-
-SootopolisCity_Text_NeverBeenToSkyPillar:
-	.string "STEVEN: The SKY PILLAR…\p"
-	.string "I've never been there.\n"
-	.string "I wonder where it could be?$"
-
-SootopolisCity_Text_SoThatsRayquaza:
-	.string "STEVEN: So that's RAYQUAZA…\p"
-	.string "It's incredible how the two rampaging\n"
-	.string "POKéMON would flee from it in fear…$"
-
-SootopolisCity_Text_MaxieArchieLeft:
-	.string "STEVEN: It looks like both PROXY and\n"
-	.string "ARCHIE have gone away somewhere.\p"
-	.string "Perhaps they've gone to MT. VOR to\n"
-	.string "return those ORBS…$"
-
-SootopolisCity_Text_HaventYouScaledSkyPillar:
-	.string "WALLACE: Oh?\n"
-	.string "{PLAYER}{KUN}?\p"
-	.string "Haven't you scaled the SKY PILLAR\n"
-	.string "yet?\p"
-	.string "I'm sure that you can make it to\n"
-	.string "the top of the SKY PILLAR…$"
-
-SootopolisCity_Text_AquaMagmaDidntMeanHarm:
-	.string "WALLACE: {PLAYER}{KUN}…\p"
-	.string "The leaders of BLACK HAND and AQUA,\n"
-	.string "I don't think they meant harm.\p"
-	.string "It wouldn't hurt to hear what they\n"
-	.string "have to say for themselves.$"
-
-SootopolisCity_Text_ThankYouForHelpAcceptThis:
-	.string "WALLACE: {PLAYER}{KUN}…\n"
-	.string "My eyes didn't deceive me.\p"
-	.string "Thanks to your help, EISEN CITY…\n"
-	.string "No, all of TITAN was saved.\p"
-	.string "On behalf of the people, I thank you.\p"
-	.string "This is a gift from me.\n"
-	.string "Please accept it.$"
-
-SootopolisCity_Text_ExplainWaterfallGoToGym:
-	.string "That HIDDEN MACHINE contains\n"
-	.string "WATERFALL.\p"
-	.string "If you have the RAIN BADGE, a POKéMON\n"
-	.string "that has learned that HM move can\l"
-	.string "force its way up waterfalls.\p"
-	.string "And where does one get the RAIN BADGE?\n"
-	.string "You know, don't you?\p"
-	.string "That's right! You have to beat\n"
-	.string "the EISEN GYM LEADER.\p"
-	.string "When you're all set to go, step through\n"
-	.string "that door.$"
-
-SootopolisCity_Text_DazzledByMentor:
-	.string "WALLACE: I'm sure that you will be\n"
-	.string "dazzled by my mentor's breathtakingly\l"
-	.string "elegant battle style.$"
 
 @ ------------------------------------------------------------------ Registones: MACHOLK
 @ VAR_EISEN_CITY_STATE: 0 = quiet, 1 = MACHOLK stands in front of the gym, 2 = DR. BRUSE is back and MAGNUS talked about the sea
@@ -1724,7 +341,12 @@ EisenCity_EventScript_SetUp::
 	setflag FLAG_TEMP_19
 	setflag FLAG_TEMP_1A
 	setflag FLAG_TEMP_1B
+	setflag FLAG_TEMP_1C
+	call_if_eq VAR_EISEN_CITY_STATE, 1, EisenCity_EventScript_ResidentsInside
+	call_if_between VAR_EISEN_CITY_STATE, 3, 5, EisenCity_EventScript_ResidentsInside
 	setvar VAR_TEMP_1, 0
+	goto_if_ge VAR_EISEN_CITY_STATE, 8, EisenCity_EventScript_SetUpCaveOpen
+	goto_if_eq VAR_EISEN_CITY_STATE, 6, EisenCity_EventScript_SetUpTwoDoctors
 	goto_if_eq VAR_EISEN_CITY_STATE, 3, EisenCity_EventScript_SetUpArrival
 	goto_if_eq VAR_EISEN_CITY_STATE, 4, EisenCity_EventScript_SetUpSpears
 	goto_if_eq VAR_EISEN_CITY_STATE, 5, EisenCity_EventScript_SetUpGenerals
@@ -1735,6 +357,22 @@ EisenCity_EventScript_SetUp::
 	clearflag FLAG_TEMP_B
 EisenCity_EventScript_SetUpMacholk::
 	clearflag FLAG_TEMP_A
+	return
+
+EisenCity_EventScript_ResidentsInside::
+	setflag FLAG_TEMP_1D
+	return
+
+@ DR. BRUSE and DR. RICHARDS wait on the island once MAGNUS is beaten
+EisenCity_EventScript_SetUpTwoDoctors::
+	goto_if_unset FLAG_BADGE08_GET, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_1C
+	setvar VAR_TEMP_1, 3
+	return
+
+@ The old man doesn't block the CAVE OF ORIGIN anymore
+EisenCity_EventScript_SetUpCaveOpen::
+	setobjectxyperm LOCALID_SOOTOPOLIS_EXPERT, 30, 18
 	return
 
 EisenCity_EventScript_SmallShake::
@@ -3002,7 +1640,6 @@ EisenCity_EventScript_ImSure::
 	closemessage
 	playse SE_M_HARDEN
 	delay 40
-	setflag FLAG_SOOTOPOLIS_ARCHIE_MAXIE_LEAVE @ the gym is open
 	clearflag FLAG_HIDE_WESTVILLE_GYM_SCARLET
 	setflag FLAG_HIDE_MAP_NAME_POPUP
 	setvar VAR_EISEN_SCENE, 4
@@ -3571,3 +2208,367 @@ EisenCity_Text_ExpertFork:
 EisenCity_Text_ExpertForkGone:
 	.string "Good. The fork is gone.\p"
 	.string "Who eats with a fork that big?$"
+
+@ ------------------------------------------------------------------ Registones: the two doctors after gym 8
+EisenCity_EventScript_TwoDoctors::
+	lockall
+	setvar VAR_TEMP_1, 0
+	special StorePlayerCoordsInVars
+	goto_if_ne VAR_0x8004, 31, EisenCity_EventScript_TwoDoctorsWait
+	goto_if_ne VAR_0x8005, 33, EisenCity_EventScript_TwoDoctorsWait
+	delay 30
+	playse SE_PIN
+	applymovement LOCALID_EISEN_BRUSE_LUNCH, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox EisenCity_Text_EightOutOfEight, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_EISEN_BRUSE_LUNCH, EisenCity_Movement_BruseToPlayer
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto EisenCity_EventScript_TwoDoctorsScene
+
+@ The player came back another way: they wait to be talked to
+EisenCity_EventScript_TwoDoctorsWait::
+	releaseall
+	end
+
+EisenCity_EventScript_TwoDoctorsTalk::
+	lockall
+	applymovement LOCALID_EISEN_BRUSE_LUNCH, Common_Movement_FacePlayer
+	applymovement LOCALID_EISEN_RICHARDS, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox EisenCity_Text_EightOutOfEight, MSGBOX_DEFAULT
+EisenCity_EventScript_TwoDoctorsScene::
+	msgbox EisenCity_Text_Shawarma, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_M_STRENGTH
+	msgbox EisenCity_Text_VeryLongArm, MSGBOX_DEFAULT
+	closemessage
+	call EisenCity_EventScript_RichardsWalksOver
+	msgbox EisenCity_Text_HoldThemUp, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	delay 20
+	playse SE_NOTE_C
+	delay 16
+	playse SE_NOTE_E
+	delay 16
+	playse SE_NOTE_G
+	delay 16
+	playse SE_NOTE_C_HIGH
+	delay 16
+	playse SE_NOTE_C_HIGH
+	delay 40
+	msgbox EisenCity_Text_SameNote, MSGBOX_DEFAULT
+	closemessage
+	special StorePlayerCoordsInVars
+	call_if_eq VAR_0x8004, 31, EisenCity_EventScript_LookAtTheCave
+	msgbox EisenCity_Text_TwentyYears, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_1C
+	removeobject LOCALID_EISEN_BRUSE_LUNCH
+	removeobject LOCALID_EISEN_RICHARDS
+	setvar VAR_EISEN_CITY_STATE, 7
+	playse SE_EXIT
+	delay 40
+	fadeinbgm 1
+	fadescreen FADE_FROM_BLACK
+	releaseall
+	end
+
+EisenCity_EventScript_RichardsWalksOver::
+	special StorePlayerCoordsInVars
+	goto_if_ne VAR_0x8004, 31, Common_EventScript_NopReturn
+	goto_if_ne VAR_0x8005, 33, Common_EventScript_NopReturn
+	applymovement LOCALID_EISEN_RICHARDS, EisenCity_Movement_RichardsToPlayer
+	waitmovement 0
+	return
+
+@ Only from the gym door, where the way up to the cave is a straight line
+EisenCity_EventScript_LookAtTheCave::
+	goto_if_ne VAR_0x8005, 33, Common_EventScript_NopReturn
+	copyobjectxytoperm LOCALID_EISEN_BRUSE_LUNCH
+	copyobjectxytoperm LOCALID_EISEN_RICHARDS
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, EisenCity_Movement_CameraToCave
+	waitmovement 0
+	delay 20
+	playse SE_NOTE_C_HIGH
+	delay 30
+	playse SE_PIN
+	applymovement LOCALID_SOOTOPOLIS_EXPERT, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 30
+	applymovement LOCALID_CAMERA, EisenCity_Movement_CameraFromCave
+	waitmovement 0
+	special RemoveCameraObject
+	return
+
+EisenCity_Movement_BruseToPlayer:
+	walk_right
+	walk_up
+	step_end
+
+EisenCity_Movement_RichardsToPlayer:
+	walk_left
+	walk_up
+	walk_up
+	step_end
+
+EisenCity_Movement_CameraToCave:
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	walk_faster_up
+	step_end
+
+EisenCity_Movement_CameraFromCave:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	step_end
+
+@ ------------------------------------------------------------------ Registones: the old man lets you in
+EisenCity_EventScript_ExpertCaveSings::
+	msgbox EisenCity_Text_NobodyGoesIn, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	delay 20
+	playse SE_NOTE_C
+	delay 16
+	playse SE_NOTE_E
+	delay 16
+	playse SE_NOTE_G
+	delay 16
+	playse SE_NOTE_C_HIGH
+	delay 60
+	playse SE_NOTE_C
+	delay 24
+	playse SE_NOTE_E
+	delay 24
+	playse SE_NOTE_G
+	delay 24
+	playse SE_NOTE_C_HIGH
+	delay 40
+	playse SE_PIN
+	applymovement LOCALID_SOOTOPOLIS_EXPERT, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox EisenCity_Text_ItSings, MSGBOX_DEFAULT
+	closemessage
+	special StorePlayerCoordsInVars
+	call_if_eq VAR_0x8004, 30, EisenCity_EventScript_ExpertStepsRight
+	call_if_ne VAR_0x8004, 30, EisenCity_EventScript_ExpertStepsLeft
+	setvar VAR_EISEN_CITY_STATE, 8
+	fadeinbgm 1
+	msgbox EisenCity_Text_DontKeepItWaiting, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_ExpertStepsLeft::
+	applymovement LOCALID_SOOTOPOLIS_EXPERT, EisenCity_Movement_ExpertStepsLeft
+	waitmovement 0
+	copyobjectxytoperm LOCALID_SOOTOPOLIS_EXPERT
+	return
+
+EisenCity_EventScript_ExpertStepsRight::
+	applymovement LOCALID_SOOTOPOLIS_EXPERT, EisenCity_Movement_ExpertStepsRight
+	waitmovement 0
+	copyobjectxytoperm LOCALID_SOOTOPOLIS_EXPERT
+	return
+
+EisenCity_Movement_ExpertStepsLeft:
+	walk_left
+	walk_in_place_faster_down
+	step_end
+
+EisenCity_Movement_ExpertStepsRight:
+	walk_right
+	walk_in_place_faster_down
+	step_end
+
+EisenCity_EventScript_ExpertFreeAfternoon::
+	msgbox EisenCity_Text_FreeAfternoon, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_EventScript_ExpertHobby::
+	msgbox EisenCity_Text_Hobby, MSGBOX_DEFAULT
+	release
+	end
+
+EisenCity_Text_EightOutOfEight:
+	.string "DR. BRUSE: {PLAYER}! Eight out of eight!\p"
+	.string "DR. BRUSE: I'd clap, but my hands are\n"
+	.string "full.$"
+
+EisenCity_Text_Shawarma:
+	.string "DR. BRUSE is eating a SHAWARMA. He\n"
+	.string "looks like he hasn't slept since the sky\l"
+	.string "closed.\p"
+	.string "DR. BRUSE: There's a place behind the\n"
+	.string "POKéMART. You save a city, you sit down,\l"
+	.string "and you eat.\p"
+	.string "DR. BRUSE: I've had it nine times.$"
+
+EisenCity_Text_VeryLongArm:
+	.string "An arm reaches over DR. BRUSE's\n"
+	.string "shoulder and takes a napkin.\p"
+	.string "It's a very long arm. It keeps going.\p"
+	.string "DR. RICHARDS is on the other end of it,\n"
+	.string "standing much too far away.$"
+
+EisenCity_Text_HoldThemUp:
+	.string "DR. RICHARDS: {PLAYER}! BRUSE called me\n"
+	.string "about your stones. I ran the whole way.\p"
+	.string "DR. RICHARDS: Well, my legs did. The rest\n"
+	.string "of me caught up around ROUTE 128.\p"
+	.string "DR. RICHARDS: Would you hold them up\n"
+	.string "for me? All five, please.$"
+
+EisenCity_Text_SameNote:
+	.string "The five stones hum. It's the same\n"
+	.string "note, five times.\p"
+	.string "DR. BRUSE: My teeth hurt.\p"
+	.string "DR. RICHARDS: Yours too? Good! Then I'm\n"
+	.string "not imagining it.\p"
+	.string "DR. RICHARDS: Turn around, {PLAYER}.\n"
+	.string "Slowly… There! It's louder toward the\l"
+	.string "north.\p"
+	.string "DR. RICHARDS: They aren't singing.\n"
+	.string "They're pointing.$"
+
+EisenCity_Text_TwentyYears:
+	.string "DR. BRUSE: That's the CAVE OF ORIGIN.\n"
+	.string "The man in front of it told me to go\l"
+	.string "away. I said please. He told me to go\l"
+	.string "away again.\p"
+	.string "DR. RICHARDS: Something in there is\n"
+	.string "humming back.\p"
+	.string "DR. RICHARDS: I've looked for it for\n"
+	.string "twenty years, {PLAYER}. In deserts. In\l"
+	.string "oceans. Once in my wife's garden. She\l"
+	.string "still brings that up.\p"
+	.string "DR. RICHARDS: Every REGI you met was\n"
+	.string "built around a stone. If I'm right,\l"
+	.string "there's one more. And it was built\l"
+	.string "around nothing.\p"
+	.string "DR. RICHARDS: We'll go on ahead. My arms\n"
+	.string "are already halfway there.\p"
+	.string "DR. BRUSE: I'll bring lunch.$"
+
+EisenCity_Text_NobodyGoesIn:
+	.string "This is the CAVE OF ORIGIN. Nobody goes\n"
+	.string "in until it sings.\p"
+	.string "My father stood here. His mother stood\n"
+	.string "here before him. It never sang. Not one\l"
+	.string "note.\p"
+	.string "Two doctors came by. I told them the\n"
+	.string "same thing. One of them went around me.\p"
+	.string "He didn't walk around me. He just sort\n"
+	.string "of… went.\p"
+	.string "The other one said sorry about it for\n"
+	.string "ten minutes, so I let him in too.\p"
+	.string "But you, young one, you'll have to wait\n"
+	.string "until…$"
+
+EisenCity_Text_ItSings:
+	.string "The five stones hum in your BAG.\p"
+	.string "Deep inside the cave, something hums\n"
+	.string "back.\p"
+	.string "…\p"
+	.string "Sixty years. Sixty years I've stood\n"
+	.string "here.\p"
+	.string "And I was about to go to lunch.$"
+
+EisenCity_Text_DontKeepItWaiting:
+	.string "Go on! Don't keep it waiting. This family\n"
+	.string "has done enough of that.$"
+
+EisenCity_Text_FreeAfternoon:
+	.string "I have the whole afternoon free. It's\n"
+	.string "the first one since I was nine.\p"
+	.string "What do people do?$"
+
+EisenCity_Text_Hobby:
+	.string "I heard it walk past me. It nodded. I\n"
+	.string "nodded. It was a good moment.\p"
+	.string "They tell me I should find a hobby. So\n"
+	.string "this morning I went and watched a\l"
+	.string "different cave.$"
+
+@ ------------------------------------------------------------------ Registones: people who live here
+EisenCity_Text_Woman2:
+	.string "I can hear through walls. It sounds like\n"
+	.string "fun, doesn't it?\p"
+	.string "My neighbor is learning the trumpet.$"
+
+EisenCity_Text_Woman2SkyClosed:
+	.string "When the sky closed, nobody in this\n"
+	.string "city made a sound for a whole hour.\p"
+	.string "It was the best hour of my life.$"
+
+EisenCity_Text_Maniac:
+	.string "I've got eyes in the back of my head.\n"
+	.string "Two of them.\p"
+	.string "It's not all fun. Do you know what two\n"
+	.string "pairs of glasses cost?$"
+
+EisenCity_Text_ManiacSkyClosed:
+	.string "I watched the ship come down and the\n"
+	.string "guards run away.\p"
+	.string "At the same time. In opposite\n"
+	.string "directions.$"
+
+EisenCity_Text_Girl:
+	.string "My hair changes color when I'm happy.\p"
+	.string "It never did that before we moved here.$"
+
+EisenCity_Text_GirlSkyClosed:
+	.string "My hair went white when the spears\n"
+	.string "came down.\p"
+	.string "MAGNUS says it looks good on me. He's\n"
+	.string "got white hair, too.$"
+
+EisenCity_Text_BlackBelt:
+	.string "I can lift a WAILORD over my head.\p"
+	.string "The WAILORD doesn't like it, so I\n"
+	.string "stopped.$"
+
+EisenCity_Text_BlackBeltSkyClosed:
+	.string "I held up one of the spears with my\n"
+	.string "bare hands!\p"
+	.string "MAGNUS says he was already holding it.\n"
+	.string "We held it together. That's teamwork.$"
+
+EisenCity_Text_Boy2:
+	.string "I can walk on the ceiling!\p"
+	.string "I just can't get down again. My mom\n"
+	.string "uses a broom.$"
+
+EisenCity_Text_Boy2SkyClosed:
+	.string "I was on the ceiling when it happened.\p"
+	.string "You all saw the sky open. I saw the\n"
+	.string "floor open.$"

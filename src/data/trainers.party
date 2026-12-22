@@ -12457,19 +12457,46 @@ Level: 22
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_LUCAS_2 ===
-Name: LUCAS
-Class: Hiker
-Pic: Hiker
+Name: RICHARDS
+Class: Dr
+Pic: Dr Richards
 Gender: Male
-Music: Hiker
+Music: Intense
+Items: Super Potion
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wailmer
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Splash
-- Water Gun
+JOHNNY (Talonflame)
+Level: 47
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Flame Charge
+- Acrobatics
+- Will-O-Wisp
+- Roost
+
+SUSIE (Mr. Mime)
+Level: 47
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Dazzling Gleam
+- Reflect
+- Light Screen
+
+BENJY (Garganacl)
+Level: 48
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Salt Cure
+- Rock Slide
+- Body Press
+- Recover
+
+BIG BLUE (Tangrowth) @ Leftovers
+Level: 49
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Giga Drain
+- Rock Slide
+- Knock Off
+- Synthesis
 
 === TRAINER_MIKE_1 ===
 Name: GRUNT

@@ -1,10 +1,20 @@
 ProfBirch_EventScript_UpdateLocation::
 	goto_if_eq VAR_PETALBURG_GYM_STATE, 0, Common_EventScript_NopReturn
 	goto_if_set FLAG_SYS_GAME_CLEAR, ProfBirch_EventScript_MoveToLab
+	goto_if_set FLAG_BADGE08_GET, ProfBirch_EventScript_CaveOfOrigin
 	call_if_between VAR_BIRCH_STATE, 0, 1, ProfBirch_EventScript_MoveToLab
 	call_if_between VAR_BIRCH_STATE, 2, 3, ProfBirch_EventScript_MoveToRoute101
 	call_if_between VAR_BIRCH_STATE, 4, 5, ProfBirch_EventScript_MoveToRoute103
 	call_if_between VAR_BIRCH_STATE, 6, 7,ProfBirch_EventScript_MoveToLab
+	return
+
+@ Registones: after gym 8 he is in EISEN CITY and the CAVE OF ORIGIN, until his friendly battle
+ProfBirch_EventScript_CaveOfOrigin::
+	goto_if_set FLAG_BEAT_DR_RICHARDS, ProfBirch_EventScript_MoveToLab
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_UNKNOWN_0x380
+	setflag FLAG_HIDE_ROUTE_101_BIRCH
+	setflag FLAG_HIDE_ROUTE_103_BIRCH
 	return
 
 ProfBirch_EventScript_MoveToLab::

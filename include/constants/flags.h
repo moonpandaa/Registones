@@ -83,8 +83,8 @@
 #define FLAG_MET_WADE                 0x3D // Registones: he already gave you his “taco”
 #define FLAG_FELL_THROUGH_MAGNUS_FLOOR 0x3E // Registones: MAGNUS has explained his floor once
 #define FLAG_BEAT_DR_RICHARDS 0x3F // Registones: won the friendly battle in the CAVE OF ORIGIN
-#define FLAG_UNUSED_0x040    0x40 // Unused Flag
-#define FLAG_UNUSED_0x041    0x41 // Unused Flag
+#define FLAG_RECEIVED_REGIMON                               0x40 // Registones: REGIMON left its cave with the player
+#define FLAG_RECEIVED_BRUSES_LEFTOVERS                      0x41 // Registones: DR. BRUSE gave the player LEFTOVERS in the CAVE OF ORIGIN
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag
 #define FLAG_UNUSED_0x043    0x43 // Unused Flag
 #define FLAG_UNUSED_0x044    0x44 // Unused Flag

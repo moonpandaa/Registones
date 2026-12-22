@@ -1886,8 +1886,24 @@ static void BufferCharacter(u8 ch)
     sNamingScreen->textBuffer[index] = ch;
 }
 
+static bool32 IsInputTextBlank(void)
+{
+    for (u32 i = 0; i < sNamingScreen->template->maxChars; i++)
+    {
+        if (sNamingScreen->textBuffer[i] == EOS)
+            break;
+        if (sNamingScreen->textBuffer[i] != CHAR_SPACE)
+            return FALSE;
+    }
+    return TRUE;
+}
+
 static void SaveInputText(void)
 {
+    // Pressing OK without a name keeps the old one, so nobody ends up with an invisible name
+    if (sNamingScreen->templateNum != NAMING_SCREEN_CODE && IsInputTextBlank())
+        return;
+
     StringCopyN(sNamingScreen->destBuffer, sNamingScreen->textBuffer, sNamingScreen->template->maxChars + 1);
 }
 
