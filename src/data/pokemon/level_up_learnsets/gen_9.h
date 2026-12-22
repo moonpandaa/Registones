@@ -22313,3 +22313,23 @@ static const struct LevelUpMove sPecharuntLevelUpLearnset[] = {
 };
 #endif //P_FAMILY_PECHARUNT
 
+// Registones: Normal type moves, plus one tool for each of the six evolution challenges
+static const struct LevelUpMove sRegimonLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_HARDEN),
+    LEVEL_UP_MOVE( 5, MOVE_ROCK_THROW),
+    LEVEL_UP_MOVE(10, MOVE_FOCUS_ENERGY),
+    LEVEL_UP_MOVE(15, MOVE_MEGA_PUNCH),
+    LEVEL_UP_MOVE(20, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(25, MOVE_SWIFT),
+    LEVEL_UP_MOVE(30, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(34, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(38, MOVE_DRAIN_PUNCH),
+    LEVEL_UP_MOVE(42, MOVE_EXTREME_SPEED),
+    LEVEL_UP_MOVE(45, MOVE_TRI_ATTACK),
+    LEVEL_UP_MOVE(48, MOVE_WEATHER_BALL),
+    LEVEL_UP_MOVE(52, MOVE_HAMMER_ARM),
+    LEVEL_UP_MOVE(56, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(62, MOVE_HYPER_BEAM),
+    LEVEL_UP_END
+};

@@ -27692,6 +27692,23 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_PECHARUNT
 
+    // Registones
+    const u32 gMonFrontPic_Regimon[] = INCGFX_U32("graphics/pokemon/regimon/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Regimon[] = INCGFX_U16("graphics/pokemon/regimon/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Regimon[] = INCGFX_U32("graphics/pokemon/regimon/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Regimon[] = INCGFX_U16("graphics/pokemon/regimon/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Regimon[] = INCGFX_U8("graphics/pokemon/regimon/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Regimon[] = INCGFX_U8("graphics/pokemon/regimon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_Regimon[] = INCGFX_COMP("graphics/pokemon/regimon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_Regimon[] = INCGFX_U16("graphics/pokemon/regimon/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Regimon[] = INCGFX_U16("graphics/pokemon/regimon/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");

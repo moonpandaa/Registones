@@ -734,6 +734,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_REGIDRAGO,
     NATIONAL_DEX_REGIELEKI,
     NATIONAL_DEX_REGIGIGAS,
+    NATIONAL_DEX_REGIMON, // Registones
     NATIONAL_DEX_REGIROCK,
     NATIONAL_DEX_REGISTEEL,
     NATIONAL_DEX_RELICANTH,
@@ -2409,6 +2410,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_SLOWKING_GALARIAN,
     NATIONAL_DEX_ZEBSTRIKA,
     // 176.4 lbs / 80.0 kg
+    NATIONAL_DEX_REGIMON, // Registones
     NATIONAL_DEX_KANGASKHAN,
     NATIONAL_DEX_STARMIE,
     NATIONAL_DEX_SWALOT,
@@ -3431,6 +3433,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_TINKATON,
     NATIONAL_DEX_GLIMMET,
     // 2'07" / 0.8m
+    NATIONAL_DEX_REGIMON, // Registones
     NATIONAL_DEX_RAICHU,
     NATIONAL_DEX_NIDORINA,
     NATIONAL_DEX_ZUBAT,

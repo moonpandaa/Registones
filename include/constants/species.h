@@ -1694,6 +1694,7 @@ enum __attribute__((packed)) Species
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_ARMAROUGE_MARK_II, // Registones: Iron Man final stage
     SPECIES_MUK_SYMBIOTE, // Registones: Eddy's (Venom) gym 4 ace
+    SPECIES_REGIMON, // Registones: the plain Regi the player gets after gym 8
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

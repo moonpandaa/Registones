@@ -6693,4 +6693,9 @@ static const struct SpriteFrameImage sPicTable_Pecharunt[] = {
 };
 #endif //P_FAMILY_PECHARUNT
 
+// Registones
+static const struct SpriteFrameImage sPicTable_Regimon[] = {
+    overworld_ascending_frames(gObjectEventPic_Regimon, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS
