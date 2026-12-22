@@ -30,6 +30,8 @@ enum {
     TAG_PRESS_START_COPYRIGHT,
     TAG_REGIMON,
     TAG_STONE_GLOW,
+    TAG_STAR,
+    TAG_SHOOTING_STAR,
     TAG_STONE, // One palette tag per stone, so this has to stay last
 };
 
@@ -78,6 +80,8 @@ static void DriftBetweenFaces(u16);
 static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite);
 static void SpriteCB_TitleRegimon(struct Sprite *sprite);
 static void SpriteCB_TitleStone(struct Sprite *sprite);
+static void SpriteCB_TitleStar(struct Sprite *sprite);
+static void SpriteCB_ShootingStar(struct Sprite *sprite);
 
 // const rom data
 static const u16 sUnusedUnknownPal[] = INCGFX_U16("graphics/title_screen/unused.pal", ".gbapal");
@@ -92,6 +96,9 @@ static const u32 sTitleScreenRegimonGfx[] = INCGFX_U32("graphics/title_screen/re
 static const u16 sTitleScreenRegimonPal[] = INCGFX_U16("graphics/title_screen/registones_regimon.png", ".gbapal");
 static const u32 sTitleScreenStoneGfx[] = INCGFX_U32("graphics/title_screen/registones_stone.png", ".4bpp.smol");
 static const u32 sTitleScreenStoneGlowGfx[] = INCGFX_U32("graphics/title_screen/registones_glow.png", ".4bpp.smol");
+static const u32 sTitleScreenStarGfx[] = INCGFX_U32("graphics/title_screen/registones_star.png", ".4bpp.smol");
+static const u32 sTitleScreenShootingStarGfx[] = INCGFX_U32("graphics/title_screen/registones_shooting_star.png", ".4bpp.smol");
+static const u16 sTitleScreenStarPal[] = INCGFX_U16("graphics/title_screen/registones_star.png", ".gbapal");
 static const u16 sTitleScreenMindPal[] = INCGFX_U16("graphics/title_screen/registones_stone_mind.pal", ".gbapal");
 static const u16 sTitleScreenTimePal[] = INCGFX_U16("graphics/title_screen/registones_stone_time.pal", ".gbapal");
 static const u16 sTitleScreenPowerPal[] = INCGFX_U16("graphics/title_screen/registones_stone_power.pal", ".gbapal");
@@ -374,17 +381,58 @@ static const struct CompressedSpriteSheet sSpriteSheets_Registones[] =
     { sTitleScreenRegimonGfx, 0x800, TAG_REGIMON },
     { sTitleScreenStoneGfx, 0x300, TAG_STONE },
     { sTitleScreenStoneGlowGfx, 0x600, TAG_STONE_GLOW },
+    { sTitleScreenStarGfx, 0x80, TAG_STAR },
+    { sTitleScreenShootingStarGfx, 0x200, TAG_SHOOTING_STAR },
 };
 
 static const struct SpritePalette sSpritePalettes_Registones[] =
 {
     { sTitleScreenRegimonPal, TAG_REGIMON },
+    { sTitleScreenStarPal, TAG_STAR },
     { sTitleScreenMindPal, TAG_STONE + 0 },
     { sTitleScreenTimePal, TAG_STONE + 1 },
     { sTitleScreenPowerPal, TAG_STONE + 2 },
     { sTitleScreenSpacePal, TAG_STONE + 3 },
     { sTitleScreenRealityPal, TAG_STONE + 4 },
     { sTitleScreenSoulPal, TAG_STONE + 5 },
+};
+
+// Priority 3 puts the stars in front of the sky, but behind the faces and the logo
+static const struct OamData sOamData_TitleStar =
+{
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .priority = 3,
+};
+
+static const struct OamData sOamData_ShootingStar =
+{
+    .shape = SPRITE_SHAPE(32x32),
+    .size = SPRITE_SIZE(32x32),
+    .priority = 3,
+};
+
+static const union AnimCmd sAnim_TitleStarFaint[] = { ANIMCMD_FRAME(0, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_TitleStarSoft[] = { ANIMCMD_FRAME(1, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_TitleStarBright[] = { ANIMCMD_FRAME(2, 1), ANIMCMD_END };
+static const union AnimCmd sAnim_TitleStarSparkle[] = { ANIMCMD_FRAME(3, 1), ANIMCMD_END };
+static const union AnimCmd *const sAnims_TitleStar[] = { sAnim_TitleStarFaint, sAnim_TitleStarSoft, sAnim_TitleStarBright, sAnim_TitleStarSparkle };
+
+static const struct SpriteTemplate sSpriteTemplate_TitleStar =
+{
+    .tileTag = TAG_STAR,
+    .paletteTag = TAG_STAR,
+    .oam = &sOamData_TitleStar,
+    .anims = sAnims_TitleStar,
+    .callback = SpriteCB_TitleStar,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_ShootingStar =
+{
+    .tileTag = TAG_SHOOTING_STAR,
+    .paletteTag = TAG_STAR,
+    .oam = &sOamData_ShootingStar,
+    .callback = SpriteCB_ShootingStar,
 };
 
 static const struct SpriteTemplate sSpriteTemplate_TitleRegimon =
@@ -518,6 +566,73 @@ static void CreateRegimonAndStones(void)
 #undef sAngle
 #undef sIsGlow
 
+// Stars twinkle once every 256 frames, each at its own moment. Big ones flare into a sparkle.
+#define sTimer data[0]
+#define sIsBig data[1]
+
+static void SpriteCB_TitleStar(struct Sprite *sprite)
+{
+    u32 time = ++sprite->sTimer & 0xFF;
+    u32 anim;
+
+    if (time < 6 || (time >= 18 && time < 24))
+        anim = sprite->sIsBig ? 2 : 1;
+    else if (time < 18)
+        anim = sprite->sIsBig ? 3 : 2;
+    else if (time >= 150 && time < 190)
+        anim = 0;
+    else
+        anim = sprite->sIsBig ? 1 : (sprite->x & 1);
+    StartSpriteAnimIfDifferent(sprite, anim);
+}
+
+#undef sTimer
+#undef sIsBig
+
+// One shooting star every 512 frames, taking turns between the two sides of the logo
+#define SHOOTING_STAR_FRAMES 512
+#define SHOOTING_STAR_SPEED 3
+#define sTimer data[0]
+
+static void SpriteCB_ShootingStar(struct Sprite *sprite)
+{
+    static const struct Coords16 sStarts[] = { { 262, -14 }, { 92, -22 } };
+    u32 time = ++sprite->sTimer & 0x3FF;
+    u32 side = time / SHOOTING_STAR_FRAMES;
+    s32 moved = (s32)(time % SHOOTING_STAR_FRAMES) - 200;
+
+    sprite->invisible = (moved < 0 || moved > 45);
+    sprite->x = sStarts[side].x - moved * SHOOTING_STAR_SPEED;
+    sprite->y = sStarts[side].y + moved * SHOOTING_STAR_SPEED;
+}
+
+#undef sTimer
+
+static void CreateStars(void)
+{
+    static const struct {
+        u8 x;
+        u8 y;
+        bool8 isBig;
+    } sStars[] =
+    {
+        { 6, 8, FALSE }, { 19, 14, TRUE }, { 31, 5, FALSE }, { 37, 37, FALSE }, { 50, 7, FALSE }, { 66, 3, TRUE },
+        { 88, 8, FALSE }, { 107, 4, FALSE }, { 150, 6, TRUE }, { 168, 11, FALSE }, { 186, 5, FALSE }, { 205, 10, TRUE },
+        { 219, 21, FALSE }, { 233, 7, FALSE }, { 209, 36, FALSE }, { 56, 58, FALSE }, { 47, 70, TRUE }, { 183, 72, FALSE },
+        { 196, 62, TRUE }, { 72, 82, FALSE }, { 160, 84, FALSE },
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sStars); i++)
+    {
+        u32 spriteId = CreateSprite(&sSpriteTemplate_TitleStar, sStars[i].x, sStars[i].y, 40);
+
+        gSprites[spriteId].data[0] = i * 97; // Scatters the twinkles
+        gSprites[spriteId].data[1] = sStars[i].isBig;
+    }
+    CreateSprite(&sSpriteTemplate_ShootingStar, 0, 0, 39);
+}
+
 static void VBlankCB(void)
 {
     ScanlineEffect_InitHBlankDmaTransfer();
@@ -589,6 +704,7 @@ void CB2_InitTitleScreen(void)
         CreateSprite(&sVersionBannerRightSpriteTemplate, VERSION_BANNER_RIGHT_X, VERSION_BANNER_Y, 0);
         CreatePressStartBanner(START_BANNER_X, START_BANNER_Y);
         CreateRegimonAndStones();
+        CreateStars();
         if (QUICKSTART && QUICKSTART_HUD)
             CreateQuickstartHud();
         gMain.state = 3;
