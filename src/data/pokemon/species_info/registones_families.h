@@ -449,14 +449,14 @@ const struct SpeciesInfo gSpeciesInfoRegistones[] =
         .speciesName = _("Regireal"),
         .cryId = CRY_DIANCIE,
         .natDexNum = NATIONAL_DEX_REGIREAL,
-        .categoryName = _("Mirror"),
+        .categoryName = _("Reaching"),
         .height = 28,
         .weight = 1300,
         .description = COMPOUND_STRING(
-            "A mirror that broke and decided to stay\n"
-            "broken. Each shard shows a world that is\n"
-            "slightly different from this one, and it\n"
-            "can choose which of them is true."),
+            "It reached out of a mirror and never went\n"
+            "back in. When it closes its fingers, what\n"
+            "you remember and what really happened\n"
+            "stop being the same thing."),
         .pokemonScale = 256,
         .pokemonOffset = 0,
         .trainerScale = 514,
@@ -466,17 +466,16 @@ const struct SpeciesInfo gSpeciesInfoRegistones[] =
         .frontPicYOffset = 0,
         .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 1),),
         .frontAnimId = ANIM_FILM_REGIREAL,
-        .enemyMonElevation = 4,
         .backPic = gMonBackPic_Regireal,
         .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 2,
+        .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
         .palette = gMonPalette_Regireal,
         .shinyPalette = gMonShinyPalette_Regireal,
         .iconSprite = gMonIcon_Regireal,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 18, SHADOW_SIZE_M)
+        SHADOW(0, 14, SHADOW_SIZE_M)
         FOOTPRINT(Regireal)
         OVERWORLD(
             sPicTable_Regireal,

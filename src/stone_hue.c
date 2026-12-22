@@ -1,0 +1,359 @@
+#include "global.h"
+#include "decompress.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "fieldmap.h"
+#include "overworld.h"
+#include "palette.h"
+#include "script.h"
+#include "sprite.h"
+#include "stone_hue.h"
+#include "task.h"
+#include "constants/event_objects.h"
+#include "constants/field_specials.h"
+#include "constants/map_event_ids.h"
+#include "constants/maps.h"
+#include "constants/rgb.h"
+#include "constants/vars.h"
+
+// Registones: the places where a Regi guards its stone.
+// While the stone is there, the whole room and the battles fought in it take on its colour, and the Regi has a pixel glow around it.
+
+#define TAG_STONE_HUE_GLOW 0x7E10
+
+#define HUE_STRENGTH_MAX 13 // out of 16
+
+#define NUM_GLOW_CORNERS 4
+
+enum
+{
+    GLOW_ANIM_REST,
+    GLOW_ANIM_FLARE,
+};
+
+struct StonePlace
+{
+    u16 map;
+    u16 stateVar; // 0 = the general is here, 1 = the Regi is waiting, 2 = the stone is won
+    u8 stone;
+    u8 localId;
+};
+
+static const struct StonePlace sStonePlaces[] =
+{
+    {MAP_GRANITE_CAVE_STEVENS_ROOM, VAR_UNUSED_0x408B, STONE_GLOW_POWER, LOCALID_GRANITE_CAVE_REGIPOWER},
+    {MAP_DESERT_RUINS,              VAR_UNUSED_0x40B8, STONE_GLOW_TIME,  LOCALID_DESERT_RUINS_REGITIME},
+    {MAP_ANCIENT_TOMB,              VAR_UNUSED_0x4091, STONE_GLOW_SPACE, LOCALID_ANCIENT_TOMB_REGISPACE},
+};
+
+static const u16 sStoneColors[] =
+{
+    [STONE_GLOW_POWER]   = RGB(20, 6, 31),
+    [STONE_GLOW_SPACE]   = RGB(4, 14, 31),
+    [STONE_GLOW_REALITY] = RGB(31, 4, 5),
+    [STONE_GLOW_SOUL]    = RGB(31, 16, 2),
+    [STONE_GLOW_MIND]    = RGB(31, 27, 4),
+    [STONE_GLOW_TIME]    = RGB(3, 28, 15),
+    [STONE_GLOW_VICTOR]  = RGB(4, 22, 6),
+};
+
+static const u32 sStoneGlow_Gfx[] = INCGFX_U32("graphics/stone_glow/glow.png", ".4bpp.smol");
+
+static const struct OamData sOamData_StoneGlow =
+{
+    .objMode = ST_OAM_OBJ_BLEND,
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 2,
+};
+
+static const union AnimCmd sAnim_GlowRest[] =
+{
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_FRAME(64, 30),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_GlowFlare[] =
+{
+    ANIMCMD_FRAME(64, 5),
+    ANIMCMD_FRAME(128, 5),
+    ANIMCMD_FRAME(192, 9),
+    ANIMCMD_FRAME(128, 5),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnims_StoneGlow[] =
+{
+    [GLOW_ANIM_REST]  = sAnim_GlowRest,
+    [GLOW_ANIM_FLARE] = sAnim_GlowFlare,
+};
+
+static void SpriteCB_StoneGlow(struct Sprite *sprite);
+
+static const struct SpriteTemplate sSpriteTemplate_StoneGlow =
+{
+    .tileTag = TAG_STONE_HUE_GLOW,
+    .paletteTag = TAG_STONE_HUE_GLOW,
+    .oam = &sOamData_StoneGlow,
+    .anims = sAnims_StoneGlow,
+    .callback = SpriteCB_StoneGlow,
+};
+
+static const struct StonePlace *GetCurrentStonePlace(void)
+{
+    u32 i;
+    u32 map = (gSaveBlock1Ptr->location.mapGroup << 8) | (u8)gSaveBlock1Ptr->location.mapNum;
+
+    for (i = 0; i < ARRAY_COUNT(sStonePlaces); i++)
+    {
+        if (sStonePlaces[i].map == map)
+            return &sStonePlaces[i];
+    }
+    return NULL;
+}
+
+// Dims a colour and trades what colour it is for the stone's, as if the stone were the only light in the room
+static u16 GetHuedColor(u16 color, u16 hue, u32 strength)
+{
+    s32 r = GET_R(color), g = GET_G(color), b = GET_B(color);
+    s32 light = (r * 5 + g * 9 + b * 2) / 16;
+    s32 glare = (light > 18) ? (light - 18) / 3 : 0;
+    s32 hr = min(31, GET_R(hue) * (light + 2) / 34 + glare);
+    s32 hg = min(31, GET_G(hue) * (light + 2) / 34 + glare);
+    s32 hb = min(31, GET_B(hue) * (light + 2) / 34 + glare);
+
+    r += (hr - r) * (s32)strength / 16;
+    g += (hg - g) * (s32)strength / 16;
+    b += (hb - b) * (s32)strength / 16;
+    return RGB2(r, g, b);
+}
+
+// Called right after map or battle background palettes were loaded
+void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
+{
+    u32 i;
+    const struct StonePlace *place = GetCurrentStonePlace();
+
+    if (place == NULL || VarGet(place->stateVar) >= 2)
+        return;
+
+    for (i = offset; i < offset + count; i++)
+    {
+        gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], HUE_STRENGTH_MAX);
+        if (!skipFaded)
+            gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], HUE_STRENGTH_MAX);
+    }
+}
+
+#define sObjectId data[0]
+#define sCornerX  data[1]
+#define sCornerY  data[2]
+#define sLocalId  data[3]
+
+static bool32 IsStoneGlowOnScreen(void)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_StoneGlow)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void DestroyStoneGlow(void)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_StoneGlow)
+            DestroySprite(&gSprites[i]);
+    }
+    FreeSpriteTilesByTag(TAG_STONE_HUE_GLOW);
+    FreeSpritePaletteByTag(TAG_STONE_HUE_GLOW);
+}
+
+static void SetStoneGlowAnim(u32 anim)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_StoneGlow)
+            StartSpriteAnim(&gSprites[i], anim);
+    }
+}
+
+static void SpriteCB_StoneGlow(struct Sprite *sprite)
+{
+    struct ObjectEvent *object = &gObjectEvents[sprite->sObjectId];
+
+    // Whoever was glowing is gone
+    if (!object->active || object->localId != sprite->sLocalId)
+    {
+        DestroyStoneGlow();
+        return;
+    }
+
+    sprite->x = gSprites[object->spriteId].x + sprite->sCornerX;
+    sprite->y = gSprites[object->spriteId].y + sprite->sCornerY;
+    sprite->invisible = object->invisible;
+}
+
+// Four copies of one corner. They blend with the map the same way overworld shadows and reflections do, so no register is touched
+static void CreateStoneGlow(u32 stone, u32 localId)
+{
+    u32 i;
+    u16 palette[16] = {0};
+    u16 color = sStoneColors[stone];
+    u32 objectId = GetObjectEventIdByLocalId(localId);
+    struct CompressedSpriteSheet sheet = {sStoneGlow_Gfx, 4 * 64 * TILE_SIZE_4BPP, TAG_STONE_HUE_GLOW};
+    struct SpritePalette spritePalette = {palette, TAG_STONE_HUE_GLOW};
+
+    if (objectId >= OBJECT_EVENTS_COUNT)
+        return;
+
+    for (i = 0; i < 4; i++)
+    {
+        static const u8 sShare[] = {7, 11, 15, 16}; // out of 16, from the rim to the middle
+        s32 white = (i == 3) ? 12 : 0;
+        palette[i + 1] = RGB2(min(31, GET_R(color) * sShare[i] / 16 + white), min(31, GET_G(color) * sShare[i] / 16 + white), min(31, GET_B(color) * sShare[i] / 16 + white));
+    }
+
+    LoadCompressedSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(TAG_STONE_HUE_GLOW) == 0xFFFF)
+        return;
+    LoadSpritePalette(&spritePalette);
+
+    for (i = 0; i < NUM_GLOW_CORNERS; i++)
+    {
+        u32 spriteId = CreateSprite(&sSpriteTemplate_StoneGlow, 0, 0, 0xFF);
+        struct Sprite *sprite = &gSprites[spriteId];
+
+        if (spriteId == MAX_SPRITES)
+            return;
+        sprite->sObjectId = objectId;
+        sprite->sLocalId = localId;
+        sprite->sCornerX = (i & 1) ? -32 : 32;
+        sprite->sCornerY = (i & 2) ? -32 : 32;
+        sprite->hFlip = (i & 1) != 0;
+        sprite->vFlip = (i & 2) != 0;
+        sprite->coordOffsetEnabled = TRUE;
+        sprite->invisible = TRUE;
+        StartSpriteAnim(sprite, GLOW_ANIM_REST);
+    }
+}
+
+// Called once the map's object events have been put in place
+void TryCreateStoneGlow(void)
+{
+    const struct StonePlace *place = GetCurrentStonePlace();
+
+    if (place != NULL && VarGet(place->stateVar) < 2)
+        CreateStoneGlow(place->stone, place->localId);
+}
+
+#define tTimer       data[0]
+#define tColor       data[1]
+#define tIsTemporary data[2]
+
+#define FLARE_TIME 96
+#define FLARE_BEAT 24
+
+// The glow flares up and the room brightens with it, four beats long
+static void Task_StoneFlare(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    s32 beat = tTimer % FLARE_BEAT;
+    s32 wave = (beat < FLARE_BEAT / 2) ? beat : FLARE_BEAT - beat;
+
+    if (tTimer < FLARE_TIME)
+    {
+        BlendPalettes(PALETTES_MAP, wave / 3, tColor);
+        tTimer++;
+        return;
+    }
+
+    BlendPalettes(PALETTES_MAP, 0, tColor);
+    if (tIsTemporary)
+        DestroyStoneGlow();
+    else
+        SetStoneGlowAnim(GLOW_ANIM_REST);
+    ScriptContext_Enable();
+    DestroyTask(taskId);
+}
+
+// Script use: setvar VAR_0x8004, STONE_GLOW_*; setvar VAR_0x8005, <local id>; special DoStoneGlowEffect; waitstate
+void DoStoneGlowEffect(void)
+{
+    u32 stone = (gSpecialVar_0x8004 < ARRAY_COUNT(sStoneColors)) ? gSpecialVar_0x8004 : STONE_GLOW_TIME;
+    u32 taskId = CreateTask(Task_StoneFlare, 80);
+
+    gTasks[taskId].tColor = sStoneColors[stone];
+    if (!IsStoneGlowOnScreen())
+    {
+        CreateStoneGlow(stone, gSpecialVar_0x8005);
+        gTasks[taskId].tIsTemporary = TRUE;
+    }
+    SetStoneGlowAnim(GLOW_ANIM_FLARE);
+}
+
+#undef tTimer
+#undef tColor
+#undef tIsTemporary
+
+#define tTimer    data[0]
+#define tStrength data[1]
+
+static void WriteMapPalettes(const struct StonePlace *place, u32 strength)
+{
+    u32 i;
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    u32 numPrimary = GetNumPalsInPrimary(layout);
+
+    for (i = 1; i < NUM_PALS_TOTAL * 16; i++)
+    {
+        const struct Tileset *tileset = (i / 16 < numPrimary) ? layout->primaryTileset : layout->secondaryTileset;
+        u16 color = GetHuedColor(tileset->palettes[i / 16][i % 16], sStoneColors[place->stone], strength);
+
+        gPlttBufferUnfaded[i] = gPlttBufferFaded[i] = color;
+    }
+}
+
+static void Task_DrainStoneHue(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (++tTimer < 6)
+        return;
+
+    tTimer = 0;
+    tStrength--;
+    WriteMapPalettes(GetCurrentStonePlace(), tStrength);
+    if (tStrength == 0)
+    {
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+    }
+}
+
+// The stone is out of its place, and its colour runs out of the room.
+// Script use: special DrainStoneHue; waitstate
+void DrainStoneHue(void)
+{
+    u32 taskId;
+
+    if (GetCurrentStonePlace() == NULL)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    taskId = CreateTask(Task_DrainStoneHue, 80);
+    gTasks[taskId].tStrength = HUE_STRENGTH_MAX;
+}
+
+#undef tTimer
+#undef tStrength

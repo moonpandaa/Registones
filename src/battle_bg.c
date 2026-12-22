@@ -18,6 +18,7 @@
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
+#include "stone_hue.h"
 #include "task.h"
 #include "test_runner.h"
 #include "text_window.h"
@@ -870,6 +871,14 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
     return BATTLE_ENVIRONMENT_PLAIN;
 }
 
+static void LoadBattleEnvironmentPalette(u16 environment)
+{
+    LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    // Registones: in a Regi's cave the battle is fought in its stone's light
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER)))
+        TintPalettesWithStoneHue(BG_PLTT_ID(2), 3 * 16, FALSE);
+}
+
 // Loads the initial battle environment.
 static void LoadBattleEnvironmentGfx(u16 environment)
 {
@@ -878,7 +887,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
     // Copy to bg3
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tileset, (void *)(BG_CHAR_ADDR(2)));
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
-    LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+    LoadBattleEnvironmentPalette(environment);
 }
 
 // Loads the entry associated with the battle environment.
@@ -1344,7 +1353,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
-        LoadPalette(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+        LoadBattleEnvironmentPalette(GetBattleEnvironmentOverride());
         break;
     case 6:
         LoadBattleMenuWindowGfx();

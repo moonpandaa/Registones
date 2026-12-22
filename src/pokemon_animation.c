@@ -5320,14 +5320,16 @@ static void Anim_FilmRegitime(struct Sprite *sprite)
     };
     PlayFilmStrip(sprite, sFilmRegitime_Gfx, sSteps);
 }
-// The surge starts at the tip of the tail, runs up the whole body and lights the jaws
+
+// A heap of stones with Regimon's six dots. The stones stir, light leaks out between them, and the heap lifts and builds itself into the dragon
 static void Anim_FilmRegipower(struct Sprite *sprite)
 {
     static const struct FilmStep sSteps[] =
     {
-        {0, 8},
-        {1, 4}, {2, 4}, {3, 4}, {4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {10, 4},
-        {11, 6, 2}, {12, 4, 2}, {11, 6, 2}, {12, 4, 1}, {11, 6, 1}, {13, 8},
+        {1, 20},
+        {2, 5, 1}, {1, 7}, {3, 5, 1}, {2, 5, 1}, {3, 7, 1}, {4, 12, 1},
+        {5, 5}, {6, 5}, {7, 5}, {8, 5}, {9, 5}, {10, 5}, {11, 6},
+        {12, 6, 2}, {13, 6, 2}, {12, 4, 2}, {13, 6, 1}, {14, 6, 1}, {15, 8},
         {0, 0},
     };
     PlayFilmStrip(sprite, sFilmRegipower_Gfx, sSteps);
@@ -5346,14 +5348,16 @@ static void Anim_FilmRegispace(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmRegispace_Gfx, sSteps);
 }
 
-// The mirror hangs shut. Its eyes light up two by two, then it shatters outward and the shards stay in the air like wings
+// A tall mirror. Its six dots light up, a hand presses against the glass from the inside, the glass cracks, and the hand punches through.
+// It stretches its fingers, clenches once, and opens again
 static void Anim_FilmRegireal(struct Sprite *sprite)
 {
     static const struct FilmStep sSteps[] =
     {
-        {0, 16}, {1, 8}, {2, 8}, {3, 16},
-        {4, 12, 1}, {5, 10, 1},
-        {6, 3}, {7, 3}, {8, 3}, {9, 4}, {10, 7}, {11, 5},
+        {0, 14}, {1, 16}, {2, 14}, {3, 10, 1}, {4, 10, 2},
+        {5, 4}, {6, 5}, {7, 14},
+        {8, 5}, {9, 12, 1}, {8, 4}, {10, 8},
+        {11, 6},
         {0, 0},
     };
     PlayFilmStrip(sprite, sFilmRegireal_Gfx, sSteps);
@@ -5364,6 +5368,7 @@ bool32 DoesMonEnterOnSecondPicture(enum Species species)
 {
     switch (gSpeciesInfo[species].frontAnimId)
     {
+    case ANIM_FILM_REGIPOWER:
     case ANIM_FILM_REGISPACE:
     case ANIM_FILM_REGISOUL:
     case ANIM_FILM_REGIREAL:

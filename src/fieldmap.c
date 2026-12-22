@@ -12,6 +12,7 @@
 #include "pokenav.h"
 #include "script.h"
 #include "secret_base.h"
+#include "stone_hue.h"
 #include "trainer_hill.h"
 #include "tv.h"
 #include "constants/rgb.h"
@@ -1004,6 +1005,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
             LoadPalette((const u16 *)tileset->palettes, destOffset, size);
             ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
         }
+        TintPalettesWithStoneHue(destOffset, size / PLTT_SIZEOF(1), skipFaded);
     }
 }
 

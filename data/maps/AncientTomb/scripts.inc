@@ -87,6 +87,11 @@ AncientTomb_EventScript_DefeatedRegispace::
 	fadescreen FADE_FROM_WHITE
 	msgbox AncientTomb_Text_RegiFolded, MSGBOX_DEFAULT
 	giveitem ITEM_SPACE_STONE
+	closemessage
+	@ The stone's colour runs out of the cave
+	playse SE_M_MORNING_SUN
+	special DrainStoneHue
+	waitstate
 	msgbox AncientTomb_Text_SpaceStoneHums, MSGBOX_DEFAULT
 	release
 	end

@@ -85,6 +85,11 @@ GraniteCave_StevensRoom_EventScript_DefeatedRegipower::
 	fadescreen FADE_FROM_WHITE
 	msgbox GraniteCave_StevensRoom_Text_RegiCrumbled, MSGBOX_DEFAULT
 	giveitem ITEM_POWER_STONE
+	closemessage
+	@ The stone's colour runs out of the cave
+	playse SE_M_MORNING_SUN
+	special DrainStoneHue
+	waitstate
 	msgbox GraniteCave_StevensRoom_Text_PowerStoneHums, MSGBOX_DEFAULT
 	closemessage
 	delay 30

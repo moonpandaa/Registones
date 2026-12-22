@@ -110,6 +110,11 @@ DesertRuins_EventScript_DefeatedRegitime::
 	fadescreen FADE_FROM_WHITE
 	msgbox DesertRuins_Text_RegiCrumbled, MSGBOX_DEFAULT
 	giveitem ITEM_TIME_STONE
+	closemessage
+	@ The stone's colour runs out of the cave
+	playse SE_M_MORNING_SUN
+	special DrainStoneHue
+	waitstate
 	msgbox DesertRuins_Text_TimeStoneTicks, MSGBOX_DEFAULT
 	release
 	end
