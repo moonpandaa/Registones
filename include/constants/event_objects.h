@@ -413,6 +413,12 @@ enum
     OBJ_EVENT_GFX_PUSHABLE_BOULDER_FRLG,
     OBJ_EVENT_GFX_CUTTABLE_TREE_FRLG,
     OBJ_EVENT_GFX_BREAKABLE_ROCK_FRLG,
+    // Registones people
+    OBJ_EVENT_GFX_SCARLET,
+    OBJ_EVENT_GFX_HUSBAND,
+    OBJ_EVENT_GFX_TOMMY,
+    OBJ_EVENT_GFX_BILLY,
+    // End of Registones people
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -606,6 +612,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_BALL_STRANGE            0x116A
 #endif //OW_FOLLOWERS_POKEBALLS
 #define OBJ_EVENT_PAL_TAG_DR_RICHARDS             0x1170
+// Registones people palettes
+#define OBJ_EVENT_PAL_TAG_SCARLET                 0x1171
+#define OBJ_EVENT_PAL_TAG_HUSBAND                 0x1172
+#define OBJ_EVENT_PAL_TAG_TOMMY                   0x1173
+#define OBJ_EVENT_PAL_TAG_BILLY                   0x1174
+// End of Registones people palettes
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001

@@ -299,6 +299,8 @@ gSpecials::
 	def_special DoOrbEffect
 	def_special DoStoneGlowEffect
 	def_special DrainStoneHue
+	def_special BringColorsBack
+	def_special KeepObjectInColor
 	def_special FadeOutOrbEffect, waitstate=1
 	def_special WaitWeather, waitstate=1
 	def_special BufferEReaderTrainerName

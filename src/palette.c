@@ -7,6 +7,7 @@
 #include "menu.h"
 #include "gpu_regs.h"
 #include "task.h"
+#include "westville.h"
 #include "constants/field_weather.h"
 #include "constants/rgb.h"
 
@@ -70,7 +71,8 @@ void TransferPlttBuffer(void)
 {
     if (!gPaletteFade.bufferTransferDisabled)
     {
-        DmaCopy16Defvars(3, gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
+        if (!TransferPlttBufferInBlackAndWhite())
+            DmaCopy16Defvars(3, gPlttBufferFaded, (void *)PLTT, PLTT_SIZE);
         sPlttBufferTransferPending = FALSE;
         if (gPaletteFade.mode == HARDWARE_FADE && gPaletteFade.active)
             UpdateBlendRegisters();

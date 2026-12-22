@@ -76,6 +76,7 @@
 #include "vs_seeker.h"
 #include "frontier_util.h"
 #include "stone_hue.h"
+#include "westville.h"
 #include "constants/abilities.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
@@ -1885,6 +1886,7 @@ static void OverworldBasic(void)
         }
     }
     UpdateOverworldWildEncounter();
+    UpdateBlackAndWhiteStrength();
 }
 
 // This CB2 is used when starting
@@ -2643,6 +2645,7 @@ static void InitObjectEventsLocal(void)
     UpdateFollowingPokemon();
     TryRunOnWarpIntoMapScript();
     TryCreateStoneGlow();
+    SnapBlackAndWhiteStrength();
 }
 
 static void InitObjectEventsReturnToField(void)
@@ -2651,6 +2654,7 @@ static void InitObjectEventsReturnToField(void)
     RotatingGate_InitPuzzleAndGraphics();
     RunOnReturnToFieldMapScript();
     TryCreateStoneGlow();
+    SnapBlackAndWhiteStrength();
 }
 
 static void SetCameraToTrackPlayer(void)

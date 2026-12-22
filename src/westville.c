@@ -1,0 +1,152 @@
+#include "global.h"
+#include "event_data.h"
+#include "event_object_movement.h"
+#include "main.h"
+#include "overworld.h"
+#include "palette.h"
+#include "script.h"
+#include "shop.h"
+#include "sprite.h"
+#include "task.h"
+#include "westville.h"
+#include "constants/flags.h"
+#include "constants/maps.h"
+#include "constants/region_map_sections.h"
+#include "constants/rgb.h"
+
+// Registones: Westville is stuck in SCARLET's old black and white TV show until she is beaten.
+// Everything the overworld draws is greyed out on its way to the screen, so no palette in memory is ever changed.
+
+#define BW_STRENGTH_MAX 16
+#define BW_STEP_TIME 2  // frames per step when walking over the town's border
+#define BW_STEP_TIME_SLOW 6 // frames per step when SCARLET lets go of the town
+
+// The arrows, the switches and the warp pads in SCARLET's gym keep their colours, because the puzzle is all about them
+#define GYM_PUZZLE_PALETTES ((1 << 7) | (1 << 8) | (1 << 9))
+
+static EWRAM_DATA u8 sStrength = 0;
+static EWRAM_DATA u8 sStepTimer = 0;
+static EWRAM_DATA u32 sPalettesInColor = 0; // one bit per hardware palette
+
+static void Task_BringColorsBack(u8 taskId);
+
+static bool32 IsCurrentMap(u32 map)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map);
+}
+
+bool32 IsWestvilleBlackAndWhite(void)
+{
+    return gMapHeader.regionMapSectionId == MAPSEC_MOSSDEEP_CITY && !FlagGet(FLAG_BADGE07_GET);
+}
+
+// Called while the screen is black, when a map is loaded or a menu is closed
+void SnapBlackAndWhiteStrength(void)
+{
+    sStrength = IsWestvilleBlackAndWhite() ? BW_STRENGTH_MAX : 0;
+    sStepTimer = 0;
+    sPalettesInColor = IsCurrentMap(MAP_MOSSDEEP_CITY_GYM) ? GYM_PUZZLE_PALETTES : 0;
+}
+
+// Called every frame in the overworld. The colours fade out as you cross the town's border, and come back as you leave
+void UpdateBlackAndWhiteStrength(void)
+{
+    u32 target = IsWestvilleBlackAndWhite() ? BW_STRENGTH_MAX : 0;
+
+    if (sStrength == target || FuncIsActiveTask(Task_BringColorsBack))
+        return;
+    if (++sStepTimer < BW_STEP_TIME)
+        return;
+
+    sStepTimer = 0;
+    if (sStrength < target)
+        sStrength++;
+    else
+        sStrength--;
+}
+
+// Runs from IWRAM because it goes over the whole palette during every VBlank
+ARM_FUNC __attribute__((section(".iwram.code"))) __attribute__((noinline)) static void CopyPaletteGreyed(const u16 *src, vu16 *dst, u32 strength)
+{
+    u32 i;
+
+    for (i = 0; i < 16; i++)
+    {
+        u32 color = *src++;
+        u32 light = ((color & 0x1F) * 5 + ((color >> 5) & 0x1F) * 9 + ((color >> 10) & 0x1F) * 2) >> 4;
+        u32 redBlue = ((color & 0x7C1F) * (BW_STRENGTH_MAX - strength) + light * 0x401 * strength) >> 4;
+        u32 green = ((color & 0x03E0) * (BW_STRENGTH_MAX - strength) + light * 0x20 * strength) >> 4;
+
+        *dst++ = (redBlue & 0x7C1F) | (green & 0x03E0);
+    }
+}
+
+static bool32 IsScreenPartOfTheShow(void)
+{
+    return gMain.callback2 == CB2_Overworld
+        || gMain.callback2 == CB2_OverworldBasic // the swirls and wipes before a battle
+        || gMain.callback2 == CB2_BuyMenu;
+}
+
+// Returns FALSE if the palettes should be copied the normal way
+bool32 TransferPlttBufferInBlackAndWhite(void)
+{
+    u32 i;
+
+    if (sStrength == 0 || !IsScreenPartOfTheShow())
+        return FALSE;
+
+    for (i = 0; i < PLTT_SIZE / PLTT_SIZE_4BPP; i++)
+    {
+        u32 strength = (sPalettesInColor & (1u << i)) ? 0 : sStrength;
+        CopyPaletteGreyed(&gPlttBufferFaded[PLTT_ID(i)], (vu16 *)PLTT + PLTT_ID(i), strength);
+    }
+    return TRUE;
+}
+
+// In battle only the background is part of the show. The Pokémon keep their colours
+void GreyOutBattleBackground(u32 offset, u32 count)
+{
+    u32 i;
+
+    if (!IsWestvilleBlackAndWhite())
+        return;
+
+    for (i = offset; i < offset + count; i++)
+    {
+        u32 light = (GET_R(gPlttBufferUnfaded[i]) * 5 + GET_G(gPlttBufferUnfaded[i]) * 9 + GET_B(gPlttBufferUnfaded[i]) * 2) / 16;
+        gPlttBufferUnfaded[i] = gPlttBufferFaded[i] = RGB2(light, light, light);
+    }
+}
+
+static void Task_BringColorsBack(u8 taskId)
+{
+    if (sStrength == 0)
+    {
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+        return;
+    }
+    if (++sStepTimer < BW_STEP_TIME_SLOW)
+        return;
+
+    sStepTimer = 0;
+    sStrength--;
+}
+
+// Script use: setflag FLAG_BADGE07_GET; special BringColorsBack; waitstate
+void BringColorsBack(void)
+{
+    sStepTimer = 0;
+    CreateTask(Task_BringColorsBack, 80);
+}
+
+// Script use: setvar VAR_0x8004, <local id>; special KeepObjectInColor
+// Lasts until the next time the map is loaded
+void KeepObjectInColor(void)
+{
+    u32 objectId = GetObjectEventIdByLocalId(gSpecialVar_0x8004);
+
+    if (objectId < OBJECT_EVENTS_COUNT)
+        sPalettesInColor |= 1u << (16 + gSprites[gObjectEvents[objectId].spriteId].oam.paletteNum);
+}

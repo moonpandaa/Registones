@@ -120,6 +120,12 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaMember
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaMemberF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sidney;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Phoebe;
+// Registones people declarations
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scarlet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Husband;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tommy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Billy;
+// End of Registones people declarations
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drake;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Roxanne;
@@ -645,6 +651,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OW_MON] =                   &gObjectEventGraphicsInfo_Follower,
     [OBJ_EVENT_GFX_LIGHT_SPRITE] =             &gObjectEventGraphicsInfo_BallLight,
     [OBJ_EVENT_GFX_APRICORN_TREE] =            &gObjectEventGraphicsInfo_ApricornTree,
+    // Registones people
+    [OBJ_EVENT_GFX_SCARLET] =                  &gObjectEventGraphicsInfo_Scarlet,
+    [OBJ_EVENT_GFX_HUSBAND] =                  &gObjectEventGraphicsInfo_Husband,
+    [OBJ_EVENT_GFX_TOMMY] =                    &gObjectEventGraphicsInfo_Tommy,
+    [OBJ_EVENT_GFX_BILLY] =                    &gObjectEventGraphicsInfo_Billy,
+    // End of Registones people
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

@@ -495,6 +495,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "data/object_events/registones_people.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
@@ -502,6 +503,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc2,                  OBJ_EVENT_PAL_TAG_NPC_2},
     {gObjectEventPal_Npc3,                  OBJ_EVENT_PAL_TAG_NPC_3},
     {gObjectEventPal_DrRichards,            OBJ_EVENT_PAL_TAG_DR_RICHARDS},
+    // Registones people
+    {gObjectEventPal_Scarlet,               OBJ_EVENT_PAL_TAG_SCARLET},
+    {gObjectEventPal_Husband,               OBJ_EVENT_PAL_TAG_HUSBAND},
+    {gObjectEventPal_Tommy,                 OBJ_EVENT_PAL_TAG_TOMMY},
+    {gObjectEventPal_Billy,                 OBJ_EVENT_PAL_TAG_BILLY},
+    // End of Registones people
     {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},
     {gObjectEventPal_Npc1Reflection,        OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION},
     {gObjectEventPal_Npc2Reflection,        OBJ_EVENT_PAL_TAG_NPC_2_REFLECTION},

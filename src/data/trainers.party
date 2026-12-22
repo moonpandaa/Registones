@@ -4261,11 +4261,23 @@ Pic: Psychic M
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Kirlia
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Medicham
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Zen Headbutt
+- High Jump Kick
+- Feint
+- Recover
+
+Meowstic
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Fake Out
+- Charge Beam
+- Light Screen
 
 === TRAINER_VIRGIL ===
 Name: VIRGIL
@@ -4274,11 +4286,23 @@ Pic: Psychic M
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Ralts
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Swoobat
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Air Slash
+- Psychic
+- Charm
+- Amnesia
+
+Xatu
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Air Slash
+- Ominous Wind
+- Confuse Ray
 
 === TRAINER_BLAKE ===
 Name: BLAKE
@@ -4287,11 +4311,23 @@ Pic: Psychic M
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Girafarig
+Kadabra
 Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Reflect
+- Disable
+- Recover
+
+Hypno
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Headbutt
+- Drain Punch
+- Disable
 
 === TRAINER_WILLIAM ===
 Name: WILLIAM
@@ -4433,11 +4469,23 @@ Pic: Psychic F
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Kirlia
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Musharna
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Moonblast
+- Defense Curl
+- Yawn
+
+Gardevoir
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Draining Kiss
+- Life Dew
+- Hypnosis
 
 === TRAINER_SAMANTHA ===
 Name: SAMANTHA
@@ -4446,11 +4494,23 @@ Pic: Psychic F
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Xatu
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hattrem
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psybeam
+- Dazzling Gleam
+- Mystical Fire
+- Life Dew
+
+Sigilyph
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Air Slash
+- Tailwind
+- Light Screen
 
 === TRAINER_MAURA ===
 Name: MAURA
@@ -4459,11 +4519,23 @@ Pic: Psychic F
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Kadabra
+Chimecho
 Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Extrasensory
+- Heal Bell
+- Yawn
+- Uproar
+
+Grumpig
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Power Gem
+- Confuse Ray
+- Bounce
 
 === TRAINER_KAYLA ===
 Name: KAYLA
@@ -5200,46 +5272,59 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 
 === TRAINER_TATE_AND_LIZA_1 ===
-Name: TATE&LIZA
+Name: SCARLET
 Class: Leader
 Pic: Leader Tate And Liza
-Gender: Male
+Gender: Female
 Music: Female
-Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
-Double Battle: Yes
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
 AI: Basic Trainer
 
-Claydol
-Level: 41
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Earthquake
-- Ancient Power
+Indeedee-F
+Level: 39
+Ability: Psychic Surge
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Psychic
-- Light Screen
+- Dazzling Gleam
+- Energy Ball
+- Healing Wish
 
-Xatu
-Level: 41
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Mr. Mime
+Level: 40
+Ability: Filter
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Psychic
-- Sunny Day
-- Confuse Ray
+- Dazzling Gleam
+- Thunderbolt
+- Reflect
+
+Gothitelle
+Level: 41
+Ability: Competitive
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Thunderbolt
+- Shadow Ball
+- Charm
+
+Hatterene
+Level: 41
+Ability: Magic Bounce
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Psychic
+- Dazzling Gleam
+- Giga Drain
 - Calm Mind
 
-Lunatone @ Sitrus Berry
+Delphox @ Sitrus Berry
 Level: 42
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Light Screen
-- Psychic
-- Hypnosis
-- Calm Mind
-
-Solrock @ Sitrus Berry
-Level: 42
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Sunny Day
-- Solar Beam
-- Psychic
+Ability: Blaze
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Flamethrower
+- Psychic
+- Dazzling Gleam
+- Will-O-Wisp
 
 === TRAINER_JUAN_1 ===
 Name: JUAN
@@ -11012,17 +11097,29 @@ Level: 16
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_SYLVIA ===
-Name: SYLVIA
+Name: AGNES
 Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Meditite
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Mismagius
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Hex
+- Magical Leaf
+- Confuse Ray
+- Mystical Fire
+
+Gothorita
+Level: 37
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Charm
+- Feint Attack
+- Flatter
 
 === TRAINER_LEONARDO ===
 Name: LEONARDO
@@ -11154,11 +11251,15 @@ Pic: Gentleman
 Gender: Male
 Music: Rich
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Spoink
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Slowking
+Level: 39
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Surf
+- Slack Off
+- Swagger
 
 === TRAINER_KATHLEEN ===
 Name: KATHLEEN
@@ -11167,11 +11268,23 @@ Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Kadabra
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Wobbuffet
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Counter
+- Mirror Coat
+- Encore
+- Safeguard
+
+Jynx
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Ice Punch
+- Psychic
+- Fake Tears
+- Draining Kiss
 
 === TRAINER_CLIFFORD ===
 Name: CLIFFORD
@@ -11180,11 +11293,23 @@ Pic: Gentleman
 Gender: Male
 Music: Rich
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Girafarig
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bronzong
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Extrasensory
+- Gyro Ball
+- Iron Defense
+- Payback
+
+Claydol
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psybeam
+- Earth Power
+- Ancient Power
+- Cosmic Power
 
 === TRAINER_NICHOLAS ===
 Name: NICHOLAS
@@ -11193,11 +11318,23 @@ Pic: Psychic M
 Gender: Male
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Wobbuffet
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Beheeyem
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Zen Headbutt
+- Headbutt
+- Recover
+
+Orbeetle
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Bug Buzz
+- Psychic
+- Mirror Coat
+- Agility
 
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
 Name: GRUNT
@@ -11275,11 +11412,23 @@ Pic: Psychic F
 Gender: Female
 Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Natu
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Espeon
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Swift
+- Morning Sun
+- Psych Up
+
+Farigiraf
+Level: 38
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Twin Beam
+- Crunch
+- Agility
+- Stomp
 
 === TRAINER_BRENDAN_RUSTBORO_TREECKO ===
 Name: JAMES

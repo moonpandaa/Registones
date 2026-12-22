@@ -23,6 +23,7 @@
 #include "test_runner.h"
 #include "text_window.h"
 #include "trig.h"
+#include "westville.h"
 #include "window.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -874,9 +875,12 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
 static void LoadBattleEnvironmentPalette(u16 environment)
 {
     LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
-    // Registones: in a Regi's cave the battle is fought in its stone's light
+    // Registones: in a Regi's cave the battle is fought in its stone's light, and in Westville it's fought on an old TV set
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER)))
+    {
         TintPalettesWithStoneHue(BG_PLTT_ID(2), 3 * 16, FALSE);
+        GreyOutBattleBackground(BG_PLTT_ID(2), 3 * 16);
+    }
 }
 
 // Loads the initial battle environment.

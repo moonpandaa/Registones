@@ -494,7 +494,7 @@ static void ShowShopMenuAfterExitingBuyOrSellMenu(u8 taskId)
     DestroyTask(taskId);
 }
 
-static void CB2_BuyMenu(void)
+void CB2_BuyMenu(void)
 {
     RunTasks();
     AnimateSprites();

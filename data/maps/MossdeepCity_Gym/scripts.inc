@@ -7,7 +7,13 @@ MossdeepCity_Gym_MapScripts::
 
 MossdeepCity_Gym_OnTransition:
 	setflag FLAG_TEMP_HIDE_FOLLOWER @ Hide follower since it can collide with moving statues
+	setflag FLAG_TEMP_3 @ SCARLET's husband
+	call_if_unset FLAG_BADGE07_GET, MossdeepCity_Gym_EventScript_HideTwins
 	end
+
+MossdeepCity_Gym_EventScript_HideTwins::
+	setflag FLAG_TEMP_2
+	return
 
 @ All the below checks are leftover from RS. FLAG_MOSSDEEP_GYM_SWITCH_X is never set
 MossdeepCity_Gym_OnLoad:
@@ -53,22 +59,87 @@ MossdeepCity_Gym_EventScript_SetSwitch4Metatiles::
 	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Down, TRUE
 	end
 
-MossdeepCity_Gym_EventScript_TateAndLiza::
-	trainerbattle_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated, NO_MUSIC
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_TateAndLizaRematch
-	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveCalmMind2
-	msgbox MossdeepCity_Gym_Text_TateAndLizaPostBattle, MSGBOX_DEFAULT
-	release
-	end
+@ Registones: SCARLET (Scarlet Witch). The whole town is her black and white
+@ TV show until FLAG_BADGE07_GET is set (see src/westville.c).
+MossdeepCity_Gym_EventScript_Scarlet::
+	lock
+	faceplayer
+	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, MossdeepCity_Gym_EventScript_ScarletPostBattle
+	call_if_unset FLAG_MET_SCARLETS_HUSBAND, MossdeepCity_Gym_EventScript_HusbandFlickers
+	msgbox MossdeepCity_Gym_Text_ScarletIntro, MSGBOX_DEFAULT
+	@ Registones gym rule: you can only use as many Pokémon as the leader has.
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_le VAR_RESULT, 5, MossdeepCity_Gym_EventScript_ScarletBattleFull
+	msgbox MossdeepCity_Gym_Text_GymRule, MSGBOX_DEFAULT
+	closemessage
+	bringxpicky BXPY_BATTLE_SINGLE, 6, 5, TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_ScarletDefeat
+	goto MossdeepCity_Gym_EventScript_ScarletDefeated
 
-MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
-	message MossdeepCity_Gym_Text_ReceivedMindBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis, MSGBOX_DEFAULT
+MossdeepCity_Gym_EventScript_ScarletBattleFull::
+	trainerbattle_no_intro TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_ScarletDefeat
+	goto MossdeepCity_Gym_EventScript_ScarletDefeated
+
+@ The screen blinks and a man in full colour flickers in next to her. He can't stay.
+MossdeepCity_Gym_EventScript_HusbandFlickers::
+	msgbox MossdeepCity_Gym_Text_ScarletDinner, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_MET_SCARLETS_HUSBAND
+	getplayerxy VAR_0x8005, VAR_0x8006
+	setobjectxyperm LOCALID_WESTVILLE_HUSBAND, 23, 7
+	call_if_eq VAR_0x8005, 23, MossdeepCity_Gym_EventScript_HusbandCheckSpot
+	delay 20
+	playse SE_M_THUNDER_WAVE
+	fadescreenspeed FADE_TO_BLACK, 0
+	addobject LOCALID_WESTVILLE_HUSBAND
+	setvar VAR_0x8004, LOCALID_WESTVILLE_HUSBAND
+	special KeepObjectInColor
+	fadescreenspeed FADE_FROM_BLACK, 0
+	delay 4
+	call MossdeepCity_Gym_EventScript_HusbandBlink
+	call MossdeepCity_Gym_EventScript_HusbandBlink
+	delay 50
+	msgbox MossdeepCity_Gym_Text_HusbandAppears, MSGBOX_DEFAULT
+	msgbox MossdeepCity_Gym_Text_HusbandHelpHer, MSGBOX_DEFAULT
+	closemessage
+	call MossdeepCity_Gym_EventScript_HusbandBlink
+	playse SE_M_THUNDER_WAVE
+	fadescreenspeed FADE_TO_BLACK, 0
+	removeobject LOCALID_WESTVILLE_HUSBAND
+	fadescreenspeed FADE_FROM_BLACK, 0
+	delay 40
+	msgbox MossdeepCity_Gym_Text_ScarletNobodyThere, MSGBOX_DEFAULT
+	return
+
+MossdeepCity_Gym_EventScript_HusbandCheckSpot::
+	goto_if_ne VAR_0x8006, 7, Common_EventScript_NopReturn
+	setobjectxyperm LOCALID_WESTVILLE_HUSBAND, 25, 7
+	return
+
+MossdeepCity_Gym_EventScript_HusbandBlink::
+	playse SE_M_THUNDER_WAVE
+	hideobjectat LOCALID_WESTVILLE_HUSBAND, MAP_MOSSDEEP_CITY_GYM
+	delay 6
+	showobjectat LOCALID_WESTVILLE_HUSBAND, MAP_MOSSDEEP_CITY_GYM
+	delay 3
+	hideobjectat LOCALID_WESTVILLE_HUSBAND, MAP_MOSSDEEP_CITY_GYM
+	delay 9
+	showobjectat LOCALID_WESTVILLE_HUSBAND, MAP_MOSSDEEP_CITY_GYM
+	delay 14
+	return
+
+MossdeepCity_Gym_EventScript_ScarletDefeated::
+	fadeoutbgm 4
+	msgbox MossdeepCity_Gym_Text_ScarletLetsGo, MSGBOX_DEFAULT
+	closemessage
+	delay 40
 	setflag FLAG_DEFEATED_MOSSDEEP_GYM
 	setflag FLAG_BADGE07_GET
+	playse SE_M_MORNING_SUN
+	special BringColorsBack
+	waitstate
+	delay 40
+	fadeinbgm 4
+	msgbox MossdeepCity_Gym_Text_ColorsAreBack, MSGBOX_DEFAULT
 	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
 	clearflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
 	clearflag FLAG_UNKNOWN_0x393
@@ -82,16 +153,79 @@ MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
 	setvar VAR_MOSSDEEP_CITY_STATE, 1
 	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
 	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
+	msgbox MossdeepCity_Gym_Text_ScarletTellsAboutIvory, MSGBOX_DEFAULT
+	closemessage
+	call MossdeepCity_Gym_EventScript_TwinsComeHome
+	giveitem ITEM_TOMMYS_SNEAKERS
+	message MossdeepCity_Gym_Text_ReceivedSneakers
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox MossdeepCity_Gym_Text_ExplainSneakers, MSGBOX_DEFAULT
 	call MossdeepCity_Gym_EventScript_GiveCalmMind
+	msgbox MossdeepCity_Gym_Text_ScarletMeetMeThere, MSGBOX_DEFAULT
 	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox MossdeepCity_Gym_Text_RegisteredTateAndLiza, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_HIDE_WESTVILLE_GYM_SCARLET
+	removeobject LOCALID_WESTVILLE_SCARLET
+	delay 20
+	fadescreen FADE_FROM_BLACK
 	release
+	end
+
+@ She thought her boys were only part of the show. They weren't.
+MossdeepCity_Gym_EventScript_TwinsComeHome::
+	setobjectxyperm LOCALID_WESTVILLE_TOMMY, 21, 10
+	setobjectxyperm LOCALID_WESTVILLE_BILLY, 21, 10
+	clearflag FLAG_TEMP_2
+	playse SE_FLEE
+	addobject LOCALID_WESTVILLE_TOMMY
+	applymovement LOCALID_WESTVILLE_TOMMY, MossdeepCity_Gym_Movement_TommyComesHome
+	waitmovement LOCALID_WESTVILLE_TOMMY
+	addobject LOCALID_WESTVILLE_BILLY
+	applymovement LOCALID_WESTVILLE_BILLY, MossdeepCity_Gym_Movement_BillyComesHome
+	waitmovement LOCALID_WESTVILLE_BILLY
+	copyobjectxytoperm LOCALID_WESTVILLE_TOMMY
+	copyobjectxytoperm LOCALID_WESTVILLE_BILLY
+	msgbox MossdeepCity_Gym_Text_TwinsComeHome, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_WESTVILLE_SCARLET, MossdeepCity_Gym_Movement_ScarletSeesTwins
+	waitmovement 0
+	msgbox MossdeepCity_Gym_Text_ScarletStillHere, MSGBOX_DEFAULT
+	msgbox MossdeepCity_Gym_Text_TommyGivesSneakers, MSGBOX_DEFAULT
+	return
+
+MossdeepCity_Gym_Movement_TommyComesHome:
+	walk_faster_up
+	walk_faster_right
+	walk_faster_right
+	walk_in_place_faster_up
+	step_end
+
+MossdeepCity_Gym_Movement_BillyComesHome:
+	walk_fast_up
+	walk_fast_right
+	walk_in_place_faster_up
+	step_end
+
+MossdeepCity_Gym_Movement_ScarletSeesTwins:
+	walk_in_place_faster_left
+	emote_exclamation_mark
+	delay_16
+	delay_16
+	step_end
+
+MossdeepCity_Gym_EventScript_ScarletPostBattle::
+	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveCalmMind2
+	msgbox MossdeepCity_Gym_Text_ScarletPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_Gym_EventScript_Tommy::
+	msgbox MossdeepCity_Gym_Text_Tommy, MSGBOX_NPC
+	end
+
+MossdeepCity_Gym_EventScript_Billy::
+	msgbox MossdeepCity_Gym_Text_Billy, MSGBOX_NPC
 	end
 
 MossdeepCity_Gym_EventScript_GiveCalmMind2::
@@ -109,10 +243,155 @@ MossdeepCity_Gym_EventScript_GiveCalmMind::
 	setflag FLAG_RECEIVED_TM_CALM_MIND
 	return
 
-MossdeepCity_Gym_EventScript_TateAndLizaRematch::
-	trainerbattle_rematch_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaPreRematch, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons
-	msgbox MossdeepCity_Gym_Text_TateAndLizaPostRematch, MSGBOX_AUTOCLOSE
+@ The twins run past you after your first and second trainer battles.
+@ Where they run depends on which room of the gym you are in.
+MossdeepCity_Gym_EventScript_AfterTrainer::
+	goto_if_ge VAR_WESTVILLE_TWINS_STATE, 2, MossdeepCity_Gym_EventScript_AfterTrainerEnd
+	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Gym_EventScript_AfterTrainerEnd
+	closemessage
+	getplayerxy VAR_0x8004, VAR_0x8005
+	delay 16
+	playse SE_FLEE
+	call MossdeepCity_Gym_EventScript_TwinsRun
+	addvar VAR_WESTVILLE_TWINS_STATE, 1
+	call_if_eq VAR_WESTVILLE_TWINS_STATE, 1, MossdeepCity_Gym_EventScript_TwinsFirstTime
+	call_if_eq VAR_WESTVILLE_TWINS_STATE, 2, MossdeepCity_Gym_EventScript_TwinsSecondTime
+MossdeepCity_Gym_EventScript_AfterTrainerEnd::
+	releaseall
 	end
+
+MossdeepCity_Gym_EventScript_TwinsFirstTime::
+	msgbox MossdeepCity_Gym_Text_TwinsFirstTime, MSGBOX_DEFAULT
+	return
+
+MossdeepCity_Gym_EventScript_TwinsSecondTime::
+	msgbox MossdeepCity_Gym_Text_TwinsSecondTime, MSGBOX_DEFAULT
+	return
+
+MossdeepCity_Gym_EventScript_TwinsRun::
+	goto_if_ge VAR_0x8004, 20, MossdeepCity_Gym_EventScript_TwinsRunLastRoom
+	goto_if_ge VAR_0x8005, 28, MossdeepCity_Gym_EventScript_TwinsRunFirstRoom
+	goto_if_ge VAR_0x8005, 17, MossdeepCity_Gym_EventScript_TwinsRunSecondRoom
+	setobjectxyperm LOCALID_WESTVILLE_TOMMY, 4, 4
+	setobjectxyperm LOCALID_WESTVILLE_BILLY, 4, 4
+	addobject LOCALID_WESTVILLE_TOMMY
+	applymovement LOCALID_WESTVILLE_TOMMY, MossdeepCity_Gym_Movement_TommyRunsDown
+	delay 14
+	addobject LOCALID_WESTVILLE_BILLY
+	applymovement LOCALID_WESTVILLE_BILLY, MossdeepCity_Gym_Movement_BillyRunsDown
+	goto MossdeepCity_Gym_EventScript_TwinsAreGone
+
+MossdeepCity_Gym_EventScript_TwinsRunFirstRoom::
+	setobjectxyperm LOCALID_WESTVILLE_TOMMY, 9, 32
+	setobjectxyperm LOCALID_WESTVILLE_BILLY, 9, 32
+	addobject LOCALID_WESTVILLE_TOMMY
+	applymovement LOCALID_WESTVILLE_TOMMY, MossdeepCity_Gym_Movement_TommyRunsLeft
+	delay 14
+	addobject LOCALID_WESTVILLE_BILLY
+	applymovement LOCALID_WESTVILLE_BILLY, MossdeepCity_Gym_Movement_BillyRunsLeft
+	goto MossdeepCity_Gym_EventScript_TwinsAreGone
+
+MossdeepCity_Gym_EventScript_TwinsRunSecondRoom::
+	goto_if_eq VAR_0x8005, 20, MossdeepCity_Gym_EventScript_TwinsRunSecondRoomBelow
+	setobjectxyperm LOCALID_WESTVILLE_TOMMY, 8, 18
+	setobjectxyperm LOCALID_WESTVILLE_BILLY, 8, 18
+	addobject LOCALID_WESTVILLE_TOMMY
+	applymovement LOCALID_WESTVILLE_TOMMY, MossdeepCity_Gym_Movement_TommyRunsAroundCorner
+	delay 14
+	addobject LOCALID_WESTVILLE_BILLY
+	applymovement LOCALID_WESTVILLE_BILLY, MossdeepCity_Gym_Movement_BillyRunsAroundCorner
+	goto MossdeepCity_Gym_EventScript_TwinsAreGone
+
+MossdeepCity_Gym_EventScript_TwinsRunSecondRoomBelow::
+	setobjectxyperm LOCALID_WESTVILLE_TOMMY, 5, 22
+	setobjectxyperm LOCALID_WESTVILLE_BILLY, 5, 22
+	addobject LOCALID_WESTVILLE_TOMMY
+	applymovement LOCALID_WESTVILLE_TOMMY, MossdeepCity_Gym_Movement_TommyRunsLeftShort
+	delay 14
+	addobject LOCALID_WESTVILLE_BILLY
+	applymovement LOCALID_WESTVILLE_BILLY, MossdeepCity_Gym_Movement_BillyRunsLeftShort
+	goto MossdeepCity_Gym_EventScript_TwinsAreGone
+
+MossdeepCity_Gym_EventScript_TwinsRunLastRoom::
+	goto_if_eq VAR_0x8005, 24, MossdeepCity_Gym_EventScript_TwinsRunLastRoomHall
+	setobjectxyperm LOCALID_WESTVILLE_TOMMY, 24, 24
+	setobjectxyperm LOCALID_WESTVILLE_BILLY, 24, 24
+	addobject LOCALID_WESTVILLE_TOMMY
+	applymovement LOCALID_WESTVILLE_TOMMY, MossdeepCity_Gym_Movement_TommyRunsLeftShort
+	delay 14
+	addobject LOCALID_WESTVILLE_BILLY
+	applymovement LOCALID_WESTVILLE_BILLY, MossdeepCity_Gym_Movement_BillyRunsLeftShort
+	goto MossdeepCity_Gym_EventScript_TwinsAreGone
+
+MossdeepCity_Gym_EventScript_TwinsRunLastRoomHall::
+	setobjectxyperm LOCALID_WESTVILLE_TOMMY, 24, 25
+	setobjectxyperm LOCALID_WESTVILLE_BILLY, 24, 25
+	addobject LOCALID_WESTVILLE_TOMMY
+	applymovement LOCALID_WESTVILLE_TOMMY, MossdeepCity_Gym_Movement_TommyRunsDown
+	delay 14
+	addobject LOCALID_WESTVILLE_BILLY
+	applymovement LOCALID_WESTVILLE_BILLY, MossdeepCity_Gym_Movement_BillyRunsDown
+MossdeepCity_Gym_EventScript_TwinsAreGone::
+	waitmovement LOCALID_WESTVILLE_TOMMY
+	waitmovement LOCALID_WESTVILLE_BILLY
+	removeobject LOCALID_WESTVILLE_TOMMY
+	removeobject LOCALID_WESTVILLE_BILLY
+	delay 30
+	return
+
+MossdeepCity_Gym_Movement_TommyRunsLeft:
+	walk_faster_left
+	walk_faster_left
+MossdeepCity_Gym_Movement_TommyRunsLeftShort:
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	set_invisible
+	step_end
+
+MossdeepCity_Gym_Movement_BillyRunsLeft:
+	walk_fast_left
+	walk_fast_left
+MossdeepCity_Gym_Movement_BillyRunsLeftShort:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	set_invisible
+	step_end
+
+MossdeepCity_Gym_Movement_TommyRunsDown:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	set_invisible
+	step_end
+
+MossdeepCity_Gym_Movement_BillyRunsDown:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	set_invisible
+	step_end
+
+MossdeepCity_Gym_Movement_TommyRunsAroundCorner:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_left
+	walk_faster_left
+	set_invisible
+	step_end
+
+MossdeepCity_Gym_Movement_BillyRunsAroundCorner:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	walk_fast_left
+	set_invisible
+	step_end
 
 @ All the below switch scripts are leftover from RS and are functionally unused
 MossdeepCity_Gym_EventScript_Switch1::
@@ -209,37 +488,37 @@ MossdeepCity_Gym_EventScript_WarpToEntrance::
 	end
 
 MossdeepCity_Gym_EventScript_Preston::
-	trainerbattle_single TRAINER_PRESTON, MossdeepCity_Gym_Text_PrestonIntro, MossdeepCity_Gym_Text_PrestonDefeat
+	trainerbattle_single TRAINER_PRESTON, MossdeepCity_Gym_Text_PrestonIntro, MossdeepCity_Gym_Text_PrestonDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_PrestonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Virgil::
-	trainerbattle_single TRAINER_VIRGIL, MossdeepCity_Gym_Text_VirgilIntro, MossdeepCity_Gym_Text_VirgilDefeat
+	trainerbattle_single TRAINER_VIRGIL, MossdeepCity_Gym_Text_VirgilIntro, MossdeepCity_Gym_Text_VirgilDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_VirgilPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Blake::
-	trainerbattle_single TRAINER_BLAKE, MossdeepCity_Gym_Text_BlakeIntro, MossdeepCity_Gym_Text_BlakeDefeat
+	trainerbattle_single TRAINER_BLAKE, MossdeepCity_Gym_Text_BlakeIntro, MossdeepCity_Gym_Text_BlakeDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_BlakePostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Hannah::
-	trainerbattle_single TRAINER_HANNAH, MossdeepCity_Gym_Text_HannahIntro, MossdeepCity_Gym_Text_HannahDefeat
+	trainerbattle_single TRAINER_HANNAH, MossdeepCity_Gym_Text_HannahIntro, MossdeepCity_Gym_Text_HannahDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_HannahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Samantha::
-	trainerbattle_single TRAINER_SAMANTHA, MossdeepCity_Gym_Text_SamanthaIntro, MossdeepCity_Gym_Text_SamanthaDefeat
+	trainerbattle_single TRAINER_SAMANTHA, MossdeepCity_Gym_Text_SamanthaIntro, MossdeepCity_Gym_Text_SamanthaDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_SamanthaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Maura::
-	trainerbattle_single TRAINER_MAURA, MossdeepCity_Gym_Text_MauraIntro, MossdeepCity_Gym_Text_MauraDefeat
+	trainerbattle_single TRAINER_MAURA, MossdeepCity_Gym_Text_MauraIntro, MossdeepCity_Gym_Text_MauraDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_MauraPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Sylvia::
-	trainerbattle_single TRAINER_SYLVIA, MossdeepCity_Gym_Text_SylviaIntro, MossdeepCity_Gym_Text_SylviaDefeat
+	trainerbattle_single TRAINER_SYLVIA, MossdeepCity_Gym_Text_SylviaIntro, MossdeepCity_Gym_Text_SylviaDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_SylviaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -249,22 +528,22 @@ MossdeepCity_Gym_EventScript_Nate::
 	end
 
 MossdeepCity_Gym_EventScript_Macey::
-	trainerbattle_single TRAINER_MACEY, MossdeepCity_Gym_Text_MaceyIntro, MossdeepCity_Gym_Text_MaceyDefeat
+	trainerbattle_single TRAINER_MACEY, MossdeepCity_Gym_Text_MaceyIntro, MossdeepCity_Gym_Text_MaceyDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_MaceyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Clifford::
-	trainerbattle_single TRAINER_CLIFFORD, MossdeepCity_Gym_Text_CliffordIntro, MossdeepCity_Gym_Text_CliffordDefeat
+	trainerbattle_single TRAINER_CLIFFORD, MossdeepCity_Gym_Text_CliffordIntro, MossdeepCity_Gym_Text_CliffordDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_CliffordPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Nicholas::
-	trainerbattle_single TRAINER_NICHOLAS, MossdeepCity_Gym_Text_NicholasIntro, MossdeepCity_Gym_Text_NicholasDefeat
+	trainerbattle_single TRAINER_NICHOLAS, MossdeepCity_Gym_Text_NicholasIntro, MossdeepCity_Gym_Text_NicholasDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_NicholasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 MossdeepCity_Gym_EventScript_Kathleen::
-	trainerbattle_single TRAINER_KATHLEEN, MossdeepCity_Gym_Text_KathleenIntro, MossdeepCity_Gym_Text_KathleenDefeat
+	trainerbattle_single TRAINER_KATHLEEN, MossdeepCity_Gym_Text_KathleenIntro, MossdeepCity_Gym_Text_KathleenDefeat, MossdeepCity_Gym_EventScript_AfterTrainer
 	msgbox MossdeepCity_Gym_Text_KathleenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -372,282 +651,350 @@ MossdeepCity_Gym_EventScript_RedFloorSwitch::
 MossdeepCity_Gym_Text_GymGuideAdvice:
 	.string "Yo, how's it going, CHAMPION-bound\n"
 	.string "{PLAYER}?\p"
-	.string "The GYM LEADERS here use\n"
-	.string "PSYCHIC-type POKéMON.\p"
-	.string "If you go up against them with\n"
-	.string "FIGHTING- or POISON-type POKéMON,\l"
-	.string "they'll inflict horrible damage!\p"
-	.string "Plus, they'll come at you with\n"
-	.string "outstanding combination attacks.\p"
-	.string "If you want to win, you'll need to show\n"
-	.string "them how tight you are with your\l"
-	.string "POKéMON. Go for it!$"
+	.string "Is it just me, or did my shirt use to\n"
+	.string "have a color?\p"
+	.string "Anyway! SCARLET uses PSYCHIC-type\n"
+	.string "POKéMON. BUG, GHOST and DARK moves\l"
+	.string "hurt most of them.\p"
+	.string "Her first POKéMON covers the floor in\n"
+	.string "PSYCHIC TERRAIN. PSYCHIC moves hit\l"
+	.string "harder, and moves that always go first\l"
+	.string "won't work.\p"
+	.string "And watch those colored tiles. Step on\n"
+	.string "a switch and everybody on that color\l"
+	.string "gets moved around!$"
 
 MossdeepCity_Gym_Text_GymGuidePostVictory:
-	.string "Wow, you're astounding!\n"
-	.string "You're one great TRAINER!$"
+	.string "Whoa! My pants are BLUE?\p"
+	.string "{PLAYER}, you didn't just win a TROPHY,\n"
+	.string "you fixed the picture!$"
 
 MossdeepCity_Gym_Text_PrestonIntro:
-	.string "Battles hinge on the strength of your\n"
-	.string "spirit! The weak-spirited will never win!$"
+	.string "Honey, I'm home!\p"
+	.string "…You're not Honey.$"
 
 MossdeepCity_Gym_Text_PrestonDefeat:
-	.string "I lost!\n"
-	.string "I must temper my spirit again!$"
+	.string "What a day at the office!$"
 
 MossdeepCity_Gym_Text_PrestonPostBattle:
-	.string "The indecisive lose.\n"
-	.string "That's my warning to you.$"
+	.string "I walk through that door and say “Honey,\n"
+	.string "I'm home” forty times a day.\p"
+	.string "I don't have a wife. I'm not sure I have\n"
+	.string "a home.$"
 
 MossdeepCity_Gym_Text_VirgilIntro:
-	.string "Let me see your talent!$"
+	.string "Special delivery! It's a battle, and\n"
+	.string "it's addressed to you!$"
 
 MossdeepCity_Gym_Text_VirgilDefeat:
-	.string "You possess spectacular talent!$"
+	.string "Return to sender!$"
 
 MossdeepCity_Gym_Text_VirgilPostBattle:
-	.string "If there are prodigies in the world,\n"
-	.string "then our GYM LEADERS are them!\p"
-	.string "However, you may be even more talented\n"
-	.string "than them…$"
+	.string "I deliver the same letter to the same\n"
+	.string "house every morning.\p"
+	.string "I opened it once. It said “Is anybody\n"
+	.string "out there?”\p"
+	.string "Oh well! Rain or shine!$"
 
 MossdeepCity_Gym_Text_BlakeIntro:
-	.string "Fufufufu… Watch me levitate a POKé\n"
-	.string "BALL telekinetically!\p"
-	.string "Wrooooooooaaaar!\n"
-	.string "… … … … … … …\p"
-	.string "Sometimes, I'm out of sync…$"
+	.string "For my next trick, this POKé BALL will\n"
+	.string "float in the air! Behold!\p"
+	.string "… … … … … …\p"
+	.string "Please don't look at the string.$"
 
 MossdeepCity_Gym_Text_BlakeDefeat:
-	.string "My POKéMON battling skills are out\n"
-	.string "of sync, too!$"
+	.string "And now my chances of winning have\n"
+	.string "vanished!$"
 
 MossdeepCity_Gym_Text_BlakePostBattle:
-	.string "A POKé BALL was too heavy to lift\n"
-	.string "psychically. But this dust bunny…\p"
-	.string "Whoooooooooooooooh!\n"
-	.string "… … … … … …\p"
-	.string "No, I'm not cheating!\n"
-	.string "I didn't blow on it! Honestly!$"
+	.string "It's not a string. It's a… magic hair.\p"
+	.string "A very long magic hair.$"
 
 MossdeepCity_Gym_Text_HannahIntro:
-	.string "When you lose to me, don't be too hard\n"
-	.string "on yourself.\p"
-	.string "It's not that you're weak--I'm just\n"
-	.string "too strong!$"
+	.string "I'm head of the neighborhood committee,\n"
+	.string "and nobody on this street loses to a\l"
+	.string "stranger!\p"
+	.string "It's for the children!$"
 
 MossdeepCity_Gym_Text_HannahDefeat:
-	.string "You're just too strong!$"
+	.string "For… the children…$"
 
 MossdeepCity_Gym_Text_HannahPostBattle:
-	.string "I'm not going to get down on myself for\n"
-	.string "losing. I just need to train harder.\p"
-	.string "Positive thinking--that's my strong\n"
-	.string "point!$"
+	.string "Why does everybody keep saying that?\n"
+	.string "There are only two children in this\l"
+	.string "whole town.$"
 
 MossdeepCity_Gym_Text_SamanthaIntro:
-	.string "I see it…\n"
-	.string "I see your future…\p"
-	.string "If you can beat me, I will tell you\n"
-	.string "your future!$"
+	.string "When I wiggle my nose, the whole room\n"
+	.string "spins around!\p"
+	.string "Watch closely. Wiggle, wiggle!$"
 
 MossdeepCity_Gym_Text_SamanthaDefeat:
-	.string "I surrender!$"
+	.string "Achoo!$"
 
 MossdeepCity_Gym_Text_SamanthaPostBattle:
-	.string "You will wage a terrifically intense\n"
-	.string "battle with our GYM LEADERS…\p"
-	.string "The result…\n"
-	.string "You won't hear it from me!$"
+	.string "All right, all right. It's the switches\n"
+	.string "on the floor that do it.$"
 
 MossdeepCity_Gym_Text_MauraIntro:
-	.string "The roads you have traveled…\n"
-	.string "What you have experienced…\p"
-	.string "Come at me with everything you've\n"
-	.string "learned!$"
+	.string "We'll be right back after this message!\p"
+	.string "Are you tired? Are you losing battles?\n"
+	.string "Then you haven't tried… ME!$"
 
 MossdeepCity_Gym_Text_MauraDefeat:
-	.string "You've traveled a path of greatness!$"
+	.string "Side effects may include losing!$"
 
 MossdeepCity_Gym_Text_MauraPostBattle:
-	.string "A bright future awaits those who have\n"
-	.string "worked diligently.\p"
-	.string "For those who lazed idly, there is\n"
-	.string "only despair at the end.\p"
-	.string "What goes around comes around…$"
+	.string "Every commercial is about something\n"
+	.string "SCARLET wishes had never happened.\p"
+	.string "Didn't you notice?$"
 
 MossdeepCity_Gym_Text_SylviaIntro:
-	.string "Even at the risk of life, I will win\n"
-	.string "this battle!$"
+	.string "Yoo-hoo! It's only me, AGNES, your nosy\n"
+	.string "next-door neighbor!\p"
+	.string "Could I borrow a cup of sugar, dear?\n"
+	.string "And your POKéMON?$"
 
 MossdeepCity_Gym_Text_SylviaDefeat:
-	.string "What you do…\n"
-	.string "It horrifies me…$"
+	.string "Oh, you are GOOD!$"
 
 MossdeepCity_Gym_Text_SylviaPostBattle:
-	.string "How dare you beat me…\p"
-	.string "It won't be my fault if something\n"
-	.string "horrible befalls you…$"
+	.string "Nothing happens on this street without\n"
+	.string "me knowing, dear.\p"
+	.string "AGNES winks. She isn't winking at you.\n"
+	.string "She's winking at the wall.$"
 
 MossdeepCity_Gym_Text_NateIntro:
-	.string "Hohoho.\p"
-	.string "You need me to show you how tenacious\n"
-	.string "the PSYCHIC type can be.$"
+	.string "Hohoho! I'm the boss, and I was promised\n"
+	.string "DINNER at eight o'clock sharp!\p"
+	.string "Four courses, or you're fired!$"
 
 MossdeepCity_Gym_Text_NateDefeat:
-	.string "Oh! My, my!\n"
-	.string "Your battle style is fantastic!$"
+	.string "And not even a dessert!$"
 
 MossdeepCity_Gym_Text_NatePostBattle:
-	.string "I… I don't let defeat rattle m-me,\n"
-	.string "however b-badly.$"
+	.string "I've been coming to dinner every night\n"
+	.string "for weeks. Nobody ever brings the food.\p"
+	.string "I'm so hungry.$"
 
 MossdeepCity_Gym_Text_KathleenIntro:
-	.string "Let me show you a perfectly awful,\n"
-	.string "horrifying time!$"
+	.string "Ha! Ha ha ha! Ha ha ha ha!\p"
+	.string "What? Somebody has to be the audience!$"
 
 MossdeepCity_Gym_Text_KathleenDefeat:
-	.string "N-nooooo!$"
+	.string "Awwwwwwwww!$"
 
 MossdeepCity_Gym_Text_KathleenPostBattle:
-	.string "Your vitality is contagious!\n"
-	.string "Get away from me quickly!$"
+	.string "I laugh, I clap, and I go “Awwww” when\n"
+	.string "somebody hugs.\p"
+	.string "It's a living.$"
 
 MossdeepCity_Gym_Text_CliffordIntro:
-	.string "I may be past my prime, but I suggest\n"
-	.string "you not patronize me.$"
+	.string "In MY day, pictures didn't even have\n"
+	.string "sound! You had to read everything in\l"
+	.string "little boxes!\p"
+	.string "…Wait a minute.$"
 
 MossdeepCity_Gym_Text_CliffordDefeat:
-	.string "Ah, you overflow with the power\n"
-	.string "of youth!$"
+	.string "The end!$"
 
 MossdeepCity_Gym_Text_CliffordPostBattle:
-	.string "It seems that I could not overcome\n"
-	.string "your youthful energy.$"
+	.string "Black and white, and little boxes with\n"
+	.string "words in them.\p"
+	.string "You know, I think I like it this way.$"
 
 MossdeepCity_Gym_Text_MaceyIntro:
-	.string "You're not getting through to the end!\n"
-	.string "Not if I can help it!$"
+	.string "I only have one scene in this episode,\n"
+	.string "and I'm going to make it count!$"
 
 MossdeepCity_Gym_Text_MaceyDefeat:
-	.string "How could you be so ludicrously\n"
-	.string "strong?$"
+	.string "Was that my big moment?$"
 
 MossdeepCity_Gym_Text_MaceyPostBattle:
-	.string "Humph! You may be strong, but you're\n"
-	.string "not suitable for the PSYCHIC type!\p"
-	.string "The way you battle is somehow brutal!$"
+	.string "They never told me my character's name.\p"
+	.string "I've been “GIRL BY THE DOOR” for weeks.$"
 
 MossdeepCity_Gym_Text_NicholasIntro:
-	.string "Wroooar! Have a taste of my super\n"
-	.string "POKéMON hard-battling power!$"
+	.string "Cut! CUT!\n"
+	.string "You're standing on the wrong mark!\p"
+	.string "Let's take it again, and this time you\n"
+	.string "LOSE. Places, everybody!$"
 
 MossdeepCity_Gym_Text_NicholasDefeat:
-	.string "Oh!\n"
-	.string "Done in!$"
+	.string "And… scene.$"
 
 MossdeepCity_Gym_Text_NicholasPostBattle:
-	.string "All right! I think I'll develop a special\n"
-	.string "invincible POKéMON power next.$"
+	.string "I looked at the next page of the script.\p"
+	.string "It's blank. It's been blank ever since\n"
+	.string "you walked in.$"
 
-MossdeepCity_Gym_Text_TateAndLizaIntro:
-	.string "TATE: Hehehe… Were you surprised?\p"
-	.string "LIZA: Fufufu… Were you surprised?\p"
-	.string "TATE: That there are two GYM LEADERS?\n"
-	.string "LIZA: That there are two GYM LEADERS?\p"
-	.string "TATE: We're twins!\n"
-	.string "LIZA: We're twins!\p"
-	.string "TATE: We don't need to talk because…\n"
-	.string "LIZA: We can each determine what…\p"
-	.string "TATE: The other is thinking…\n"
-	.string "LIZA: All in our minds!\p"
-	.string "TATE: This combination of ours…\n"
-	.string "LIZA: Can you beat it?$"
+MossdeepCity_Gym_Text_ScarletDinner:
+	.string "SCARLET: Boys? Is that you? Wash your\n"
+	.string "hands! Dinner is almost…\p"
+	.string "Oh. A guest star.\p"
+	.string "Come in, come in! My husband will be\n"
+	.string "home any second now. He's never late.$"
 
-MossdeepCity_Gym_Text_TateAndLizaDefeat:
-	.string "TATE: What?! Our combination…\n"
-	.string "LIZA: Was shattered!\p"
-	.string "TATE: It can't be helped. You've won…\n"
-	.string "LIZA: So, in recognition, take this.$"
+MossdeepCity_Gym_Text_HusbandAppears:
+	.string "A man flickers into the room.\p"
+	.string "In a town of black and white, he is\n"
+	.string "the only one in full color.$"
 
-MossdeepCity_Gym_Text_ReceivedMindBadge:
-	.string "{PLAYER} received the MIND BADGE\n"
-	.string "from TATE and LIZA.$"
+MossdeepCity_Gym_Text_HusbandHelpHer:
+	.string "???: …She can't hear me anymore.\p"
+	.string "???: You there. You don't belong in\n"
+	.string "this show, do you?\p"
+	.string "Then please…\n"
+	.string "Help my wife wake up.$"
 
-MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
-	.string "TATE: The MIND BADGE enhances the\n"
-	.string "SP. ATK and SP. DEF of POKéMON.\p"
-	.string "LIZA: It also lets you use the HM move\n"
-	.string "DIVE outside of battle.\p"
-	.string "TATE: You should also take this, too.$"
+MossdeepCity_Gym_Text_ScarletNobodyThere:
+	.string "SCARLET: …Did you say something?\p"
+	.string "There's nobody there. There has never\n"
+	.string "been anybody there.\p"
+	.string "… … … … … …\p"
+	.string "Where were we?$"
+
+MossdeepCity_Gym_Text_ScarletIntro:
+	.string "SCARLET: Welcome to my show!\p"
+	.string "I'm the star, I'm the director, and\n"
+	.string "I'm the GYM LEADER of WESTVILLE.\p"
+	.string "Every episode ends happily here.\n"
+	.string "That's how I write them.\p"
+	.string "But you keep walking off the set and\n"
+	.string "asking questions that aren't in the\l"
+	.string "script.\p"
+	.string "I can't have that. So this week, a very\n"
+	.string "special battle episode!$"
+
+MossdeepCity_Gym_Text_GymRule:
+	.string "SCARLET: One rule on my set! I cast\n"
+	.string "five POKéMON, so you cast five too.\l"
+	.string "Pick your stars!$"
+
+MossdeepCity_Gym_Text_ScarletDefeat:
+	.string "SCARLET: No, no, no…\n"
+	.string "This isn't how the episode ends!$"
+
+MossdeepCity_Gym_Text_ScarletLetsGo:
+	.string "SCARLET: Stop. Please.\p"
+	.string "If the show ends, then he…\p"
+	.string "… … … … … …\p"
+	.string "I know.\n"
+	.string "I think I always knew.\p"
+	.string "Goodbye, my love.$"
+
+MossdeepCity_Gym_Text_ColorsAreBack:
+	.string "SCARLET: It's so bright.\p"
+	.string "I had forgotten my own sleeves were\n"
+	.string "red.$"
+
+MossdeepCity_Gym_Text_ScarletTellsAboutIvory:
+	.string "SCARLET: {PLAYER}, listen to me. I lost\n"
+	.string "somebody, and I couldn't stand it.\p"
+	.string "Then a man came. Pale face, long\n"
+	.string "fingers, a very soft voice.\p"
+	.string "He said he could make the hurt stop.\n"
+	.string "He only had to open one little door in\l"
+	.string "my head.\p"
+	.string "His name is IVORY. He's with the BLACK\n"
+	.string "HAND.\p"
+	.string "While the whole town was busy acting in\n"
+	.string "my show, nobody saw them walk into the\l"
+	.string "SPACE CENTER.\p"
+	.string "He had a boy with him. The boy never\n"
+	.string "blinked. IVORY wiped his mind again\l"
+	.string "and again.\p"
+	.string "And every time, the boy whispered the\n"
+	.string "same name.\p"
+	.string "It was yours.\p"
+	.string "… … … … … …\p"
+	.string "JAMES. That's your friend, isn't it?$"
+
+MossdeepCity_Gym_Text_TwinsComeHome:
+	.string "TOMMY: MOM! MOM! The sky is BLUE!\p"
+	.string "BILLY: And my shirt is RED!\n"
+	.string "Did you know my shirt was red?$"
+
+MossdeepCity_Gym_Text_ScarletStillHere:
+	.string "SCARLET: Boys? You're… You're still\n"
+	.string "here?\p"
+	.string "BILLY: Where else would we be?\p"
+	.string "SCARLET: I thought I had made you up,\n"
+	.string "too.\p"
+	.string "TOMMY: You can't make up somebody this\n"
+	.string "fast, MOM.\p"
+	.string "SCARLET is crying, but she can't stop\n"
+	.string "smiling.$"
+
+MossdeepCity_Gym_Text_TommyGivesSneakers:
+	.string "TOMMY: Hey, you're the one who beat MOM!\n"
+	.string "NOBODY beats MOM!\p"
+	.string "You can have my old sneakers. They're\n"
+	.string "way too small for you, but a POKéMON\l"
+	.string "can hold them!$"
+
+MossdeepCity_Gym_Text_ReceivedSneakers:
+	.string "{PLAYER} won the Trophy\n"
+	.string "TOMMY'S SNEAKERS!$"
+
+MossdeepCity_Gym_Text_ExplainSneakers:
+	.string "BILLY: They're lucky! A POKéMON that\n"
+	.string "holds them moves first about three\l"
+	.string "times out of ten.\p"
+	.string "TOMMY: They're not lucky. They're FAST.$"
 
 MossdeepCity_Gym_Text_ExplainCalmMind:
-	.string "TATE: That TM04 contains…\n"
-	.string "LIZA: CALM MIND!\p"
-	.string "TATE: It raises SP. ATK and…\n"
-	.string "LIZA: It raises SP. DEF!\p"
-	.string "TATE: It's a move that's perfect…\n"
-	.string "LIZA: For PSYCHIC POKéMON!\p"
-	.string "… … … … … …$"
+	.string "SCARLET: That's CALM MIND. It raises\n"
+	.string "SP. ATK and SP. DEF together.\p"
+	.string "I could have used some of that myself.$"
 
-MossdeepCity_Gym_Text_RegisteredTateAndLiza:
-	.string "Registered GYM LEADERS TATE & LIZA\n"
-	.string "in the POKéNAV.$"
+MossdeepCity_Gym_Text_ScarletMeetMeThere:
+	.string "SCARLET: The SPACE CENTER is on the east\n"
+	.string "side of town. I'll get everybody home\l"
+	.string "safe, then I'll meet you inside.\p"
+	.string "IVORY went into my head. Let's see how\n"
+	.string "he likes it when I go into his.$"
 
-MossdeepCity_Gym_Text_TateAndLizaPostBattle:
-	.string "TATE: Looks like the bond between you\n"
-	.string "and your POKéMON is far stronger than\l"
-	.string "the bond that we share as twins.\p"
-	.string "LIZA: You will become even stronger!\n"
-	.string "We've battled you, so we know.$"
+MossdeepCity_Gym_Text_ScarletPostBattle:
+	.string "SCARLET: The town forgave me. I'm still\n"
+	.string "working on forgiving myself.\p"
+	.string "When you get to EISEN CITY, you'll meet\n"
+	.string "the last GYM LEADER, MAGNUS.\p"
+	.string "He's my father. We haven't spoken in\n"
+	.string "years.\p"
+	.string "Tell him I'm awake now. And tell him\n"
+	.string "he has two grandsons who break\l"
+	.string "everything they touch.$"
 
-MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
-	.string "TATE: Hehehe… Were you surprised?\p"
-	.string "LIZA: That there are two GYM LEADERS?\p"
-	.string "TATE: Oops, you have only one…\n"
-	.string "LIZA: POKéMON that can battle.\p"
-	.string "TATE: We can't battle that way!\p"
-	.string "LIZA: If you want to challenge us,\n"
-	.string "bring some more POKéMON.$"
+MossdeepCity_Gym_Text_Tommy:
+	.string "TOMMY: I ran around the whole island\n"
+	.string "before you finished saying hi!$"
+
+MossdeepCity_Gym_Text_Billy:
+	.string "BILLY: I can make things float if I say\n"
+	.string "it three times.\p"
+	.string "Float, float, float… See? It moved!\n"
+	.string "Kind of!$"
+
+MossdeepCity_Gym_Text_TwinsFirstTime:
+	.string "“TOMMY! No fair! You're not allowed to\n"
+	.string "use your powers in the house!”\p"
+	.string "“You're just slow, BILLY!”\p"
+	.string "Somewhere, an audience laughs.\n"
+	.string "…What audience?$"
+
+MossdeepCity_Gym_Text_TwinsSecondTime:
+	.string "“Hurry up, BILLY! If MOM finds out\n"
+	.string "we're up, we're grounded for a year!”\p"
+	.string "“They saw us! Hey, you! You never saw\n"
+	.string "us, okay?”\p"
+	.string "The audience says “Awwww.”\n"
+	.string "There is still no audience.$"
 
 MossdeepCity_Gym_Text_GymStatue:
 	.string "WESTVILLE POKéMON GYM$"
 
 MossdeepCity_Gym_Text_GymStatueCertified:
 	.string "WESTVILLE POKéMON GYM\p"
-	.string "LIZA AND TATE'S CERTIFIED TRAINERS:\n"
+	.string "SCARLET'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
-
-MossdeepCity_Gym_Text_TateAndLizaPreRematch:
-	.string "TATE: POKéMON…\n"
-	.string "LIZA: POKéMON…\p"
-	.string "TATE: By changing the party's mix…\n"
-	.string "LIZA: The battle style changes.\p"
-	.string "TATE: But me…\n"
-	.string "LIZA: But me…\p"
-	.string "TATE: I'll always be with LIZA!\n"
-	.string "LIZA: I'll always be with TATE!\p"
-	.string "TATE: Our combination…\n"
-	.string "LIZA: We'll show you again and again!$"
-
-MossdeepCity_Gym_Text_TateAndLizaRematchDefeat:
-	.string "TATE: You and your POKéMON…\n"
-	.string "LIZA: It's as if you were siblings!$"
-
-MossdeepCity_Gym_Text_TateAndLizaPostRematch:
-	.string "TATE: You can knock us down,\n"
-	.string "but we'll never stay down!\p"
-	.string "LIZA: Because the two of us,\n"
-	.string "we always support each other!$"
-
-MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons:
-	.string "TATE: You're back again…\n"
-	.string "LIZA: You're back again…\p"
-	.string "TATE: To give us a rematch.\n"
-	.string "LIZA: To give us a rematch.\p"
-	.string "TATE: But…\n"
-	.string "LIZA: For our match…\p"
-	.string "TATE: You brought just one POKéMON!\n"
-	.string "LIZA: You brought just one POKéMON!\p"
-	.string "TATE: We need you to bring at least…\n"
-	.string "LIZA: Two POKéMON when you come back.$"

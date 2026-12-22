@@ -16,8 +16,9 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_TATE",
-      "x": 23,
+      "local_id": "LOCALID_WESTVILLE_SCARLET",
+      "graphics_id": "OBJ_EVENT_GFX_SCARLET",
+      "x": 24,
       "y": 7,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -25,8 +26,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_Gym_EventScript_TateAndLiza",
-      "flag": "0"
+      "script": "MossdeepCity_Gym_EventScript_Scarlet",
+      "flag": "FLAG_HIDE_WESTVILLE_GYM_SCARLET"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_PSYCHIC_M",
@@ -120,8 +121,9 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_LIZA",
-      "x": 24,
+      "local_id": "LOCALID_WESTVILLE_HUSBAND",
+      "graphics_id": "OBJ_EVENT_GFX_HUSBAND",
+      "x": 23,
       "y": 7,
       "elevation": 0,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -129,8 +131,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_Gym_EventScript_TateAndLiza",
-      "flag": "0"
+      "script": "0x0",
+      "flag": "FLAG_TEMP_3"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_TRICK_HOUSE_STATUE",
@@ -482,6 +484,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_WESTVILLE_TOMMY",
+      "graphics_id": "OBJ_EVENT_GFX_TOMMY",
+      "x": 22,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MossdeepCity_Gym_EventScript_Tommy",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_WESTVILLE_BILLY",
+      "graphics_id": "OBJ_EVENT_GFX_BILLY",
+      "x": 21,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MossdeepCity_Gym_EventScript_Billy",
+      "flag": "FLAG_TEMP_2"
     }
   ],
   "warp_events": [

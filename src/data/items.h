@@ -16326,6 +16326,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Suitcase,
         .iconPalette = gItemIconPalette_Suitcase,
     },
+
+    [ITEM_TOMMYS_SNEAKERS] =
+    {
+        .name = ITEM_NAME("Tommy's Sneakers"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_QUICK_CLAW,
+        .holdEffectParam = 30,
+        .description = COMPOUND_STRING(
+            "A Trophy. The holder\n"
+            "has a 30% chance to\n"
+            "move first."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_TommysSneakers,
+        .iconPalette = gItemIconPalette_TommysSneakers,
+    },
 };
 
 #undef ITEM_NAME

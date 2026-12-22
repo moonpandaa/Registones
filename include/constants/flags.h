@@ -71,8 +71,8 @@
 #define FLAG_MET_AWARE_MAN    0x31 // The man in Harbourton who knows he's an NPC
 #define FLAG_AWARE_MAN_SAID_TOO_MUCH    0x32 // He nearly named who made the game, and it glitched
 #define FLAG_GOT_CREW_OUTFIT    0x33 // Found the spare blue suit behind the photo in the lab
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
+#define FLAG_MET_SCARLETS_HUSBAND    0x34 // Registones: the man who flickers in next to SCARLET
+#define FLAG_HIDE_WESTVILLE_GYM_SCARLET    0x35 // Registones: she is helping at the SPACE CENTER
 #define FLAG_UNUSED_0x036    0x36 // Unused Flag
 #define FLAG_UNUSED_0x037    0x37 // Unused Flag
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
