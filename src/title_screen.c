@@ -28,7 +28,6 @@
 enum {
     TAG_VERSION = 1000,
     TAG_PRESS_START_COPYRIGHT,
-    TAG_LOGO_SHINE,
     TAG_REGIMON,
     TAG_STONE_GLOW,
     TAG_STONE, // One palette tag per stone, so this has to stay last
@@ -37,8 +36,7 @@ enum {
 #define VERSION_BANNER_RIGHT_TILEOFFSET 64
 #define VERSION_BANNER_LEFT_X 88
 #define VERSION_BANNER_RIGHT_X 152
-#define VERSION_BANNER_Y 2
-#define VERSION_BANNER_Y_GOAL 65
+#define VERSION_BANNER_Y 65
 #define START_BANNER_X 128
 #define START_BANNER_Y 153
 
@@ -54,9 +52,12 @@ enum {
 #define ORBIT_Y 112
 #define ORBIT_RADIUS_X 47
 #define ORBIT_RADIUS_Y 24
-#define ORBIT_SPEED 48 // Out of 0x10000 per lap
+// 0x10000 is one lap. The glow and the eyes both repeat within the 1024 frames (17 seconds) a lap takes,
+// so the whole screen loops seamlessly every time the first stone is back at the top.
+#define ORBIT_SPEED 64
+#define ORBIT_START 0xC000 // The top
 
-#define PAL_SLOT_EYES (BG_PLTT_ID(14) + 4) // Two for Thanatos, then two for Victor
+#define PAL_SLOT_EYES (BG_PLTT_ID(14) + 12) // Two for Thanatos, then two for Victor
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
 #define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
@@ -64,29 +65,25 @@ enum {
 #define A_B_START_SELECT (A_BUTTON | B_BUTTON | START_BUTTON | SELECT_BUTTON)
 
 static void MainCB2(void);
-static void Task_TitleScreenPhase1(u8);
-static void Task_TitleScreenPhase2(u8);
-static void Task_TitleScreenPhase3(u8);
+static void Task_TitleScreen(u8);
 static void CB2_GoToMainMenu(void);
 static void CB2_GoToClearSaveDataScreen(void);
 static void CB2_GoToResetRtcScreen(void);
 static void CB2_GoToBerryFixScreen(void);
 static void CB2_GoToCopyrightScreen(void);
-static void UpdateShadowEyes(u8);
+static void UpdateEyes(u8);
 
-static void SpriteCB_VersionBannerLeft(struct Sprite *sprite);
-static void SpriteCB_VersionBannerRight(struct Sprite *sprite);
 static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite);
-static void SpriteCB_PokemonLogoShine(struct Sprite *sprite);
 static void SpriteCB_TitleRegimon(struct Sprite *sprite);
 static void SpriteCB_TitleStone(struct Sprite *sprite);
 
 // const rom data
 static const u16 sUnusedUnknownPal[] = INCGFX_U16("graphics/title_screen/unused.pal", ".gbapal");
 
-static const u32 sTitleScreenShadowsGfx[] = INCGFX_U32("graphics/title_screen/registones_bg.png", ".4bpp.smol");
-static const u32 sTitleScreenShadowsTilemap[] = INCGFX_U32("graphics/title_screen/registones_bg.bin", ".smolTM");
-static const u16 sTitleScreenShadowsPal[] = INCGFX_U16("graphics/title_screen/registones_bg.pal", ".gbapal");
+static const u32 sTitleScreenBgGfx[] = INCGFX_U32("graphics/title_screen/registones_bg.png", ".4bpp.smol");
+static const u32 sTitleScreenSkyTilemap[] = INCGFX_U32("graphics/title_screen/registones_sky.bin", ".smolTM");
+static const u32 sTitleScreenFacesTilemap[] = INCGFX_U32("graphics/title_screen/registones_faces.bin", ".smolTM");
+static const u16 sTitleScreenBgPal[] = INCGFX_U16("graphics/title_screen/registones_bg.pal", ".gbapal");
 static const u32 sTitleScreenVersionGfx[] = INCGFX_U32("graphics/title_screen/registones_version.png", ".8bpp.smol", "-mwidth 8 -mheight 4");
 static const u16 sTitleScreenVersionPal[] = INCGFX_U16("graphics/title_screen/registones_version.png", ".gbapal");
 static const u32 sTitleScreenRegimonGfx[] = INCGFX_U32("graphics/title_screen/registones_regimon.png", ".4bpp.smol");
@@ -99,7 +96,6 @@ static const u16 sTitleScreenPowerPal[] = INCGFX_U16("graphics/title_screen/regi
 static const u16 sTitleScreenSpacePal[] = INCGFX_U16("graphics/title_screen/registones_stone_space.pal", ".gbapal");
 static const u16 sTitleScreenRealityPal[] = INCGFX_U16("graphics/title_screen/registones_stone_reality.pal", ".gbapal");
 static const u16 sTitleScreenSoulPal[] = INCGFX_U16("graphics/title_screen/registones_stone_soul.pal", ".gbapal");
-static const u32 sTitleScreenLogoShineGfx[] = INCGFX_U32("graphics/title_screen/logo_shine.png", ".4bpp.smol");
 
 
 
@@ -204,7 +200,7 @@ static const struct SpriteTemplate sVersionBannerLeftSpriteTemplate =
     .paletteTag = TAG_VERSION,
     .oam = &sVersionBannerLeftOamData,
     .anims = sVersionBannerLeftAnimTable,
-    .callback = SpriteCB_VersionBannerLeft,
+    .callback = SpriteCallbackDummy,
 };
 
 static const struct SpriteTemplate sVersionBannerRightSpriteTemplate =
@@ -213,7 +209,7 @@ static const struct SpriteTemplate sVersionBannerRightSpriteTemplate =
     .paletteTag = TAG_VERSION,
     .oam = &sVersionBannerRightOamData,
     .anims = sVersionBannerRightAnimTable,
-    .callback = SpriteCB_VersionBannerRight,
+    .callback = SpriteCallbackDummy,
 };
 
 static const struct CompressedSpriteSheet sSpriteSheet_Version[] =
@@ -341,53 +337,6 @@ static const struct SpritePalette sSpritePalette_PressStart[] =
     {},
 };
 
-static const struct OamData sPokemonLogoShineOamData =
-{
-    .y = DISPLAY_HEIGHT,
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = FALSE,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x64),
-    .x = 0,
-    .matrixNum = 0,
-    .size = SPRITE_SIZE(64x64),
-    .tileNum = 0,
-    .priority = 0,
-    .paletteNum = 0,
-    .affineParam = 0,
-};
-
-static const union AnimCmd sPokemonLogoShineAnimSequence[] =
-{
-    ANIMCMD_FRAME(0, 4),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd *const sPokemonLogoShineAnimTable[] =
-{
-    sPokemonLogoShineAnimSequence,
-};
-
-static const struct SpriteTemplate sPokemonLogoShineSpriteTemplate =
-{
-    .tileTag = TAG_LOGO_SHINE,
-    .paletteTag = TAG_PRESS_START_COPYRIGHT,
-    .oam = &sPokemonLogoShineOamData,
-    .anims = sPokemonLogoShineAnimTable,
-    .callback = SpriteCB_PokemonLogoShine,
-};
-
-static const struct CompressedSpriteSheet sPokemonLogoShineSpriteSheet[] =
-{
-    {
-        .data = sTitleScreenLogoShineGfx,
-        .size = 0x800,
-        .tag = TAG_LOGO_SHINE
-    },
-    {},
-};
-
 static const struct OamData sOamData_TitleRegimon =
 {
     .shape = SPRITE_SHAPE(64x64),
@@ -444,46 +393,7 @@ static const struct SpriteTemplate sSpriteTemplate_TitleRegimon =
     .callback = SpriteCB_TitleRegimon,
 };
 
-// Task data for the main title screen tasks (Task_TitleScreenPhase#)
-#define tCounter    data[0]
-#define tSkipToNext data[1]
-#define tPointless  data[2] // Incremented but never used to do anything.
-#define tBg2Y       data[3]
-
-// Sprite data for sVersionBannerLeftSpriteTemplate / sVersionBannerRightSpriteTemplate
-#define sAlphaBlendIdx data[0]
-#define sParentTaskId  data[1]
-
-static void SpriteCB_VersionBannerLeft(struct Sprite *sprite)
-{
-    if (gTasks[sprite->sParentTaskId].tSkipToNext)
-    {
-        sprite->oam.objMode = ST_OAM_OBJ_NORMAL;
-        sprite->y = VERSION_BANNER_Y_GOAL;
-    }
-    else
-    {
-        if (sprite->y != VERSION_BANNER_Y_GOAL)
-            sprite->y++;
-        if (sprite->sAlphaBlendIdx != 0)
-            sprite->sAlphaBlendIdx--;
-        SetGpuReg(REG_OFFSET_BLDALPHA, gTitleScreenAlphaBlend[sprite->sAlphaBlendIdx]);
-    }
-}
-
-static void SpriteCB_VersionBannerRight(struct Sprite *sprite)
-{
-    if (gTasks[sprite->sParentTaskId].tSkipToNext)
-    {
-        sprite->oam.objMode = ST_OAM_OBJ_NORMAL;
-        sprite->y = VERSION_BANNER_Y_GOAL;
-    }
-    else
-    {
-        if (sprite->y != VERSION_BANNER_Y_GOAL)
-            sprite->y++;
-    }
-}
+#define tCounter data[0]
 
 // Sprite data for SpriteCB_PressStartCopyrightBanner
 #define sAnimate data[0]
@@ -589,7 +499,7 @@ static void CreateRegimonAndStones(void)
         };
 
         spriteId = CreateSprite(&template, ORBIT_X, ORBIT_Y, 5);
-        gSprites[spriteId].sAngle = 0x8000 + i * (0x10000 / NUM_STONES);
+        gSprites[spriteId].sAngle = ORBIT_START + i * (0x10000 / NUM_STONES);
         SpriteCB_TitleStone(&gSprites[spriteId]);
 
         // The glow blends with the background only, so it always stays behind everything else
@@ -597,7 +507,7 @@ static void CreateRegimonAndStones(void)
         template.oam = &sOamData_TitleStoneGlow;
         template.anims = sAnims_TitleStoneGlow;
         spriteId = CreateSprite(&template, ORBIT_X, ORBIT_Y, 30);
-        gSprites[spriteId].sAngle = 0x8000 + i * (0x10000 / NUM_STONES);
+        gSprites[spriteId].sAngle = ORBIT_START + i * (0x10000 / NUM_STONES);
         gSprites[spriteId].sIsGlow = TRUE;
         SpriteCB_TitleStone(&gSprites[spriteId]);
     }
@@ -605,112 +515,6 @@ static void CreateRegimonAndStones(void)
 
 #undef sAngle
 #undef sIsGlow
-
-// Defines for SpriteCB_PokemonLogoShine
-enum {
-    SHINE_MODE_SINGLE_NO_BG_COLOR,
-    SHINE_MODE_DOUBLE,
-    SHINE_MODE_SINGLE,
-};
-
-#define SHINE_SPEED  4
-
-#define sMode     data[0]
-#define sBgColor  data[1]
-
-static void SpriteCB_PokemonLogoShine(struct Sprite *sprite)
-{
-    if (sprite->x < DISPLAY_WIDTH + 32)
-    {
-        // In any mode except SHINE_MODE_SINGLE_NO_BG_COLOR the background
-        // color will change, in addition to the shine sprite moving.
-        if (sprite->sMode != SHINE_MODE_SINGLE_NO_BG_COLOR)
-        {
-            u16 backgroundColor;
-
-            if (sprite->x < DISPLAY_WIDTH / 2)
-            {
-                // Brighten background color
-                if (sprite->sBgColor < 31)
-                    sprite->sBgColor++;
-                if (sprite->sBgColor < 31)
-                    sprite->sBgColor++;
-            }
-            else
-            {
-                // Darken background color
-                if (sprite->sBgColor != 0)
-                    sprite->sBgColor--;
-                if (sprite->sBgColor != 0)
-                    sprite->sBgColor--;
-            }
-
-            backgroundColor = _RGB(sprite->sBgColor, sprite->sBgColor, sprite->sBgColor);
-
-            // Flash the background green for 4 frames of movement.
-            // Otherwise use the updating color.
-            if (sprite->x == DISPLAY_WIDTH / 2 + (3 * SHINE_SPEED)
-             || sprite->x == DISPLAY_WIDTH / 2 + (4 * SHINE_SPEED)
-             || sprite->x == DISPLAY_WIDTH / 2 + (5 * SHINE_SPEED)
-             || sprite->x == DISPLAY_WIDTH / 2 + (6 * SHINE_SPEED))
-                gPlttBufferFaded[0] = RGB(24, 31, 12);
-            else
-                gPlttBufferFaded[0] = backgroundColor;
-        }
-
-        sprite->x += SHINE_SPEED;
-    }
-    else
-    {
-        // Sprite has moved fully offscreen
-        gPlttBufferFaded[0] = RGB_BLACK;
-        DestroySprite(sprite);
-    }
-}
-
-static void SpriteCB_PokemonLogoShine_Fast(struct Sprite *sprite)
-{
-    if (sprite->x < DISPLAY_WIDTH + 32)
-        sprite->x += SHINE_SPEED * 2;
-    else
-        DestroySprite(sprite);
-}
-
-static void StartPokemonLogoShine(u8 mode)
-{
-    u8 spriteId;
-
-    switch (mode)
-    {
-    case SHINE_MODE_SINGLE_NO_BG_COLOR:
-    case SHINE_MODE_SINGLE:
-        // Create one regular shine sprite.
-        // If mode is SHINE_MODE_SINGLE it will also change the background color.
-        spriteId = CreateSprite(&sPokemonLogoShineSpriteTemplate, 0, 68, 0);
-        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_WINDOW;
-        gSprites[spriteId].sMode = mode;
-        break;
-    case SHINE_MODE_DOUBLE:
-        // Create an invisible sprite with mode set to update the background color
-        spriteId = CreateSprite(&sPokemonLogoShineSpriteTemplate, 0, 68, 0);
-        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_WINDOW;
-        gSprites[spriteId].sMode = mode;
-        gSprites[spriteId].invisible = TRUE;
-
-        // Create two faster shine sprites
-        spriteId = CreateSprite(&sPokemonLogoShineSpriteTemplate, 0, 68, 0);
-        gSprites[spriteId].callback = SpriteCB_PokemonLogoShine_Fast;
-        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_WINDOW;
-
-        spriteId = CreateSprite(&sPokemonLogoShineSpriteTemplate, -80, 68, 0);
-        gSprites[spriteId].callback = SpriteCB_PokemonLogoShine_Fast;
-        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_WINDOW;
-        break;
-    }
-}
-
-#undef sMode
-#undef sBgColor
 
 static void VBlankCB(void)
 {
@@ -757,10 +561,11 @@ void CB2_InitTitleScreen(void)
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoGfx, (void *)(BG_CHAR_ADDR(0)));
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
         LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 14 * PLTT_SIZE_4BPP);
-        // bg0
-        DecompressDataWithHeaderVram(sTitleScreenShadowsGfx, (void *)(BG_CHAR_ADDR(2)));
-        DecompressDataWithHeaderVram(sTitleScreenShadowsTilemap, (void *)(BG_SCREEN_ADDR(26)));
-        LoadPalette(sTitleScreenShadowsPal, BG_PLTT_ID(14), 2 * PLTT_SIZE_4BPP);
+        // bg0 is the sky, bg1 is the two faces
+        DecompressDataWithHeaderVram(sTitleScreenBgGfx, (void *)(BG_CHAR_ADDR(2)));
+        DecompressDataWithHeaderVram(sTitleScreenSkyTilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(sTitleScreenFacesTilemap, (void *)(BG_SCREEN_ADDR(27)));
+        LoadPalette(sTitleScreenBgPal, BG_PLTT_ID(14), 2 * PLTT_SIZE_4BPP);
         ScanlineEffect_Stop();
         ResetTasks();
         ResetSpriteData();
@@ -768,7 +573,6 @@ void CB2_InitTitleScreen(void)
         gReservedSpritePaletteCount = 1; // The version banner
         LoadCompressedSpriteSheet(&sSpriteSheet_Version[0]);
         LoadCompressedSpriteSheet(&sSpriteSheet_PressStart[0]);
-        LoadCompressedSpriteSheet(&sPokemonLogoShineSpriteSheet[0]);
         for (u32 i = 0; i < ARRAY_COUNT(sSpriteSheets_Registones); i++)
             LoadCompressedSpriteSheet(&sSpriteSheets_Registones[i]);
         LoadPalette(sTitleScreenVersionPal, OBJ_PLTT_ID(0), PLTT_SIZE_4BPP);
@@ -778,16 +582,15 @@ void CB2_InitTitleScreen(void)
         gMain.state = 2;
         break;
     case 2:
-    {
-        u8 taskId = CreateTask(Task_TitleScreenPhase1, 0);
-
-        gTasks[taskId].tCounter = 256;
-        gTasks[taskId].tSkipToNext = FALSE;
-        gTasks[taskId].tPointless = -16;
-        gTasks[taskId].tBg2Y = -32;
+        CreateTask(Task_TitleScreen, 0);
+        CreateSprite(&sVersionBannerLeftSpriteTemplate, VERSION_BANNER_LEFT_X, VERSION_BANNER_Y, 0);
+        CreateSprite(&sVersionBannerRightSpriteTemplate, VERSION_BANNER_RIGHT_X, VERSION_BANNER_Y, 0);
+        CreatePressStartBanner(START_BANNER_X, START_BANNER_Y);
+        CreateRegimonAndStones();
+        if (QUICKSTART && QUICKSTART_HUD)
+            CreateQuickstartHud();
         gMain.state = 3;
         break;
-    }
     case 3:
         BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_WHITEALPHA);
         SetVBlankCallback(VBlankCB);
@@ -797,35 +600,26 @@ void CB2_InitTitleScreen(void)
         PanFadeAndZoomScreen(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, 0x100, 0);
         SetGpuReg(REG_OFFSET_BG2X_L, -LOGO_X * 256);
         SetGpuReg(REG_OFFSET_BG2X_H, -1);
-        SetGpuReg(REG_OFFSET_BG2Y_L, (LOGO_Y - 32) * 256);
-        SetGpuReg(REG_OFFSET_BG2Y_H, -1);
-        SetGpuReg(REG_OFFSET_WIN0H, 0);
-        SetGpuReg(REG_OFFSET_WIN0V, 0);
-        SetGpuReg(REG_OFFSET_WIN1H, 0);
-        SetGpuReg(REG_OFFSET_WIN1V, 0);
-        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN1_BG_ALL | WININ_WIN1_OBJ);
-        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WINOBJ_ALL);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_LIGHTEN);
-        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-        SetGpuReg(REG_OFFSET_BLDY, 12);
+        SetGpuReg(REG_OFFSET_BG2Y_L, LOGO_Y * 256);
+        SetGpuReg(REG_OFFSET_BG2Y_H, 0);
+        SetGpuReg(REG_OFFSET_WININ, 0);
+        SetGpuReg(REG_OFFSET_WINOUT, 0);
+        // Only the stones' glow sprites blend
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BD);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 16));
+        SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
         EnableInterrupts(INTR_FLAG_VBLANK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
                                     | DISPCNT_OBJ_1D_MAP
+                                    | DISPCNT_BG0_ON
+                                    | DISPCNT_BG1_ON
                                     | DISPCNT_BG2_ON
-                                    | DISPCNT_OBJ_ON
-                                    | DISPCNT_WIN0_ON
-                                    | DISPCNT_OBJWIN_ON);
+                                    | DISPCNT_OBJ_ON);
         m4aSongNumStart(MUS_TITLE);
-        gMain.state = 5;
-        break;
-    case 5:
-        if (!UpdatePaletteFade())
-        {
-            StartPokemonLogoShine(SHINE_MODE_SINGLE_NO_BG_COLOR);
-            SetMainCallback2(MainCB2);
-        }
+        SetMainCallback2(MainCB2);
         break;
     }
 }
@@ -838,113 +632,13 @@ static void MainCB2(void)
     UpdatePaletteFade();
 }
 
-// Shine the Pokémon logo two more times, and fade in the version banner
-static void Task_TitleScreenPhase1(u8 taskId)
-{
-    // Skip to next phase when A, B, Start, or Select is pressed
-    if (JOY_NEW(A_B_START_SELECT) || gTasks[taskId].tSkipToNext)
-    {
-        gTasks[taskId].tSkipToNext = TRUE;
-        gTasks[taskId].tCounter = 0;
-    }
-
-    if (gTasks[taskId].tCounter != 0)
-    {
-        u16 frameNum = gTasks[taskId].tCounter;
-        if (frameNum == 176)
-            StartPokemonLogoShine(SHINE_MODE_DOUBLE);
-        else if (frameNum == 64)
-            StartPokemonLogoShine(SHINE_MODE_SINGLE);
-
-        gTasks[taskId].tCounter--;
-    }
-    else
-    {
-        u8 spriteId;
-
-        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1 | DISPCNT_OBJ_1D_MAP | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
-        SetGpuReg(REG_OFFSET_WININ, 0);
-        SetGpuReg(REG_OFFSET_WINOUT, 0);
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_OBJ | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL);
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16, 0));
-        SetGpuReg(REG_OFFSET_BLDY, 0);
-
-        // Create left side of version banner
-        spriteId = CreateSprite(&sVersionBannerLeftSpriteTemplate, VERSION_BANNER_LEFT_X, VERSION_BANNER_Y, 0);
-        gSprites[spriteId].sAlphaBlendIdx = ARRAY_COUNT(gTitleScreenAlphaBlend);
-        gSprites[spriteId].sParentTaskId = taskId;
-
-        // Create right side of version banner
-        spriteId = CreateSprite(&sVersionBannerRightSpriteTemplate, VERSION_BANNER_RIGHT_X, VERSION_BANNER_Y, 0);
-        gSprites[spriteId].sParentTaskId = taskId;
-
-        gTasks[taskId].tCounter = 144;
-        gTasks[taskId].func = Task_TitleScreenPhase2;
-    }
-}
-
-#undef sParentTaskId
-#undef sAlphaBlendIdx
-
-// Slide Pokémon logo up, then reveal Regimon, the stones and the two shadows
-static void Task_TitleScreenPhase2(u8 taskId)
-{
-    u32 yPos;
-
-    // Skip to next phase when A, B, Start, or Select is pressed
-    if (JOY_NEW(A_B_START_SELECT) || gTasks[taskId].tSkipToNext)
-    {
-        gTasks[taskId].tSkipToNext = TRUE;
-        gTasks[taskId].tCounter = 0;
-    }
-
-    if (gTasks[taskId].tCounter != 0)
-    {
-        gTasks[taskId].tCounter--;
-    }
-    else
-    {
-        gTasks[taskId].tSkipToNext = TRUE;
-        // Only the stones' glow sprites blend
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD);
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 16));
-        SetGpuReg(REG_OFFSET_BLDY, 0);
-        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
-                                    | DISPCNT_OBJ_1D_MAP
-                                    | DISPCNT_BG0_ON
-                                    | DISPCNT_BG2_ON
-                                    | DISPCNT_OBJ_ON);
-        CreatePressStartBanner(START_BANNER_X, START_BANNER_Y);
-        CreateRegimonAndStones();
-        if (QUICKSTART && QUICKSTART_HUD)
-            CreateQuickstartHud();
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_WHITE);
-        gTasks[taskId].func = Task_TitleScreenPhase3;
-    }
-
-    if (!(gTasks[taskId].tCounter & 3) && gTasks[taskId].tPointless != 0)
-        gTasks[taskId].tPointless++;
-    if (!(gTasks[taskId].tCounter & 1) && gTasks[taskId].tBg2Y != 0)
-        gTasks[taskId].tBg2Y++;
-
-    // Slide Pokémon logo up, or straight to its resting place if the player skipped ahead
-    if (gTasks[taskId].tSkipToNext)
-        gTasks[taskId].tBg2Y = 0;
-    yPos = (gTasks[taskId].tBg2Y + LOGO_Y) * 256;
-    SetGpuReg(REG_OFFSET_BG2Y_L, yPos);
-    SetGpuReg(REG_OFFSET_BG2Y_H, yPos / 0x10000);
-
-    gTasks[taskId].data[5] = 15; // Unused
-    gTasks[taskId].data[6] = 6;  // Unused
-}
-
-// Animate the stones and shadows, and process main title screen input
-static void Task_TitleScreenPhase3(u8 taskId)
+// Animate the stones and the eyes, and process main title screen input
+static void Task_TitleScreen(u8 taskId)
 {
     if (QUICKSTART && JOY_NEW(SELECT_BUTTON))
         Quickstart();
 
-    // Let the opening flash finish first, or the fade out below would be ignored
+    // Let the fade in finish first, or the fade out below would be ignored
     if (gPaletteFade.active)
         return;
 
@@ -976,7 +670,7 @@ static void Task_TitleScreenPhase3(u8 taskId)
         u32 glow = 8 + Sin(++gTasks[taskId].tCounter * 2 & 0xFF, 4);
 
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(glow, 16));
-        UpdateShadowEyes(gTasks[taskId].tCounter);
+        UpdateEyes(gTasks[taskId].tCounter);
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
@@ -1018,11 +712,11 @@ static void CB2_GoToBerryFixScreen(void)
     }
 }
 
-// Thanatos (left) and Victor (right) are only shadows, but their eyes burn. They take turns.
-static void UpdateShadowEyes(u8 frameNum)
+// Thanatos (left) and Victor (right) take turns, one pair of eyes burning while the other dies down
+static void UpdateEyes(u8 frameNum)
 {
-    static const u16 sEyeColors[] = { RGB(31, 30, 25), RGB(25, 11, 5), RGB(28, 31, 26), RGB(5, 18, 8) };
-    static const u16 sShadowColor = RGB(4, 1, 7);
+    static const u16 sEyeColors[] = { RGB(31, 30, 25), RGB(27, 12, 5), RGB(28, 31, 27), RGB(5, 21, 10) };
+    static const u16 sSocketColor = RGB(2, 1, 4);
     u32 i;
 
     if ((frameNum % 4) != 0) // Change color every 4th frame
@@ -1034,9 +728,9 @@ static void UpdateShadowEyes(u8 frameNum)
         u32 dim = 7 - wave;                                     // 0 = burning, 14 = almost out
         u16 color = sEyeColors[i];
 
-        u32 r = (GET_R(color) * (16 - dim) + GET_R(sShadowColor) * dim) / 16;
-        u32 g = (GET_G(color) * (16 - dim) + GET_G(sShadowColor) * dim) / 16;
-        u32 b = (GET_B(color) * (16 - dim) + GET_B(sShadowColor) * dim) / 16;
+        u32 r = (GET_R(color) * (16 - dim) + GET_R(sSocketColor) * dim) / 16;
+        u32 g = (GET_G(color) * (16 - dim) + GET_G(sSocketColor) * dim) / 16;
+        u32 b = (GET_B(color) * (16 - dim) + GET_B(sSocketColor) * dim) / 16;
 
         color = RGB(r, g, b);
         LoadPalette(&color, PAL_SLOT_EYES + i, sizeof(color));
