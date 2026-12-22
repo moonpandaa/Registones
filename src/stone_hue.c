@@ -403,6 +403,63 @@ void DrainStoneHue(void)
 #undef tTimer
 #undef tStrength
 
+#define SHIFT_STRENGTH 11
+#define SHIFT_STEPS 12
+
+#define tTimer data[0]
+#define tFrom  data[1]
+#define tTo    data[2]
+
+static u16 GetShiftedColor(u16 color, u32 stone)
+{
+    if (stone >= ARRAY_COUNT(sStoneColors))
+        return color;
+    return GetHuedColor(color, sStoneColors[stone], SHIFT_STRENGTH);
+}
+
+static void Task_ShiftRoomHue(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    u32 i, step, numPrimary = GetNumPalsInPrimary(layout);
+
+    // Two frames for each step, half of the palettes in each
+    step = tTimer / 2 + 1;
+    for (i = 1 + (tTimer % 2); i < NUM_PALS_TOTAL * 16; i += 2)
+    {
+        const struct Tileset *tileset = (i / 16 < numPrimary) ? layout->primaryTileset : layout->secondaryTileset;
+        u16 color = tileset->palettes[i / 16][i % 16];
+        u16 from = GetShiftedColor(color, tFrom);
+        u16 to = GetShiftedColor(color, tTo);
+        s32 r = GET_R(from) + ((s32)GET_R(to) - (s32)GET_R(from)) * (s32)step / SHIFT_STEPS;
+        s32 g = GET_G(from) + ((s32)GET_G(to) - (s32)GET_G(from)) * (s32)step / SHIFT_STEPS;
+        s32 b = GET_B(from) + ((s32)GET_B(to) - (s32)GET_B(from)) * (s32)step / SHIFT_STEPS;
+
+        gPlttBufferUnfaded[i] = gPlttBufferFaded[i] = RGB2(r, g, b);
+    }
+
+    if (++tTimer == SHIFT_STEPS * 2)
+    {
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+    }
+}
+
+// REGIMON's cave: the light in the room goes from one stone's colour to the next.
+// Script use: setvar VAR_0x8004, <old STONE_GLOW_*>; setvar VAR_0x8005, <new STONE_GLOW_*>; special ShiftRoomHue; waitstate
+// STONE_GLOW_NONE is the cave's own light.
+void ShiftRoomHue(void)
+{
+    u32 taskId = CreateTask(Task_ShiftRoomHue, 80);
+
+    gTasks[taskId].tFrom = gSpecialVar_0x8004;
+    gTasks[taskId].tTo = gSpecialVar_0x8005;
+}
+
+#undef tTimer
+#undef tFrom
+#undef tTo
+
 // SCARLET's magic: the room and everybody in it turns red, but text boxes stay as they are.
 // Script use: special TurnRoomRed; delay 40   (special TurnRoomBack puts the colours back)
 #define PALETTES_ROOM (PALETTES_OBJECTS | 0x1FFF)

@@ -299,6 +299,7 @@ gSpecials::
 	def_special DoOrbEffect
 	def_special DoStoneGlowEffect
 	def_special DrainStoneHue
+	def_special ShiftRoomHue
 	def_special TurnRoomRed
 	def_special TurnRoomBack
 	def_special KeepRoomRed

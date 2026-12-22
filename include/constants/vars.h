@@ -271,7 +271,7 @@
 #define VAR_SCOTT_BF_CALL_STEP_COUNTER                   0x40F5
 #define VAR_RIVAL_RAYQUAZA_CALL_STEP_COUNTER             0x40F6
 #define VAR_STRIKES_LAB_STATE                            0x40F7 // Registones: 0 = STRIKE has the GAMMA STONE, 1 = you have it, 2 = DR. BRUSE has it back
-#define VAR_EISEN_CITY_STATE                             0x40F8 // Registones: 0 = quiet, 1 = MACHOLK stands in front of the gym, 2 = DR. BRUSE is back and MAGNUS talked about the sea, 3 = the REALITY STONE is won, 4 = three spears hold the sky open, 5 = PROXY and CORBYS attack SCARLET, 6 = the sky is closed
+#define VAR_EISEN_CITY_STATE                             0x40F8 // Registones: 0 = quiet, 1 = MACHOLK stands in front of the gym, 2 = DR. BRUSE is back and MAGNUS talked about the sea, 3 = the REALITY STONE is won, 4 = three spears hold the sky open, 5 = PROXY and CORBYS attack SCARLET, 6 = the sky is closed, 7 = the doctors went to the CAVE OF ORIGIN, 8 = the EXPERT let you in, 9 = REGIMON is awake
 #define VAR_EISEN_SCENE                                  0x40F9 // Registones: the scene that plays when EISEN CITY loads. 1 = what the spears are, 2 = the generals land, 3 = another try at the generals, 4 = back at the lake, nothing to say
 #define VAR_UNUSED_0x40FA                                0x40FA // Unused Var
 #define VAR_UNUSED_0x40FB                                0x40FB // Unused Var

@@ -147,6 +147,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantHand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IvoryPiece;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SkySpear;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalfShip;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StoneStandA;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StoneStandB;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RegimonAsleep;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CarvedSlab;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drake;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Roxanne;
@@ -699,6 +703,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones
     [OBJ_EVENT_GFX_SKY_SPEAR] = &gObjectEventGraphicsInfo_SkySpear, // Registones
     [OBJ_EVENT_GFX_HALF_SHIP] = &gObjectEventGraphicsInfo_HalfShip, // Registones
+    [OBJ_EVENT_GFX_STONE_STAND_A] = &gObjectEventGraphicsInfo_StoneStandA, // Registones
+    [OBJ_EVENT_GFX_STONE_STAND_B] = &gObjectEventGraphicsInfo_StoneStandB, // Registones
+    [OBJ_EVENT_GFX_REGIMON_ASLEEP] = &gObjectEventGraphicsInfo_RegimonAsleep, // Registones
+    [OBJ_EVENT_GFX_CARVED_SLAB] = &gObjectEventGraphicsInfo_CarvedSlab, // Registones
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

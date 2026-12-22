@@ -82,7 +82,7 @@
 #define FLAG_HIDE_LAB_WEAVILE         0x3C // Registones: LOGAN's WEAVILE
 #define FLAG_MET_WADE                 0x3D // Registones: he already gave you his “taco”
 #define FLAG_FELL_THROUGH_MAGNUS_FLOOR 0x3E // Registones: MAGNUS has explained his floor once
-#define FLAG_UNUSED_0x03F    0x3F // Unused Flag
+#define FLAG_BEAT_DR_RICHARDS 0x3F // Registones: won the friendly battle in the CAVE OF ORIGIN
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
 #define FLAG_UNUSED_0x041    0x41 // Unused Flag
 #define FLAG_UNUSED_0x042    0x42 // Unused Flag

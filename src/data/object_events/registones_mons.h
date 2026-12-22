@@ -139,3 +139,123 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HalfShip = {
     .images = sPicTable_HalfShip,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// The stands in the CAVE OF ORIGIN. Facing down = empty; left, right, up = POWER, SPACE and TIME float over them
+const u32 gObjectEventPic_StoneStandA[] = INCGFX_U32("graphics/object_events/pics/misc/registones/stone_stand_a.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_StoneStandA[] = INCGFX_U16("graphics/object_events/palettes/registones/stone_stand_a.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_StoneStandA[] = {
+    overworld_frame(gObjectEventPic_StoneStandA, 2, 4, 0),
+    overworld_frame(gObjectEventPic_StoneStandA, 2, 4, 1),
+    overworld_frame(gObjectEventPic_StoneStandA, 2, 4, 2),
+    overworld_frame(gObjectEventPic_StoneStandA, 2, 4, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StoneStandA = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_STONE_STAND_A,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_StoneStandA,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+// The other three stands: MIND, REALITY and, one day, SOUL
+const u32 gObjectEventPic_StoneStandB[] = INCGFX_U32("graphics/object_events/pics/misc/registones/stone_stand_b.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_StoneStandB[] = INCGFX_U16("graphics/object_events/palettes/registones/stone_stand_b.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_StoneStandB[] = {
+    overworld_frame(gObjectEventPic_StoneStandB, 2, 4, 0),
+    overworld_frame(gObjectEventPic_StoneStandB, 2, 4, 1),
+    overworld_frame(gObjectEventPic_StoneStandB, 2, 4, 2),
+    overworld_frame(gObjectEventPic_StoneStandB, 2, 4, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StoneStandB = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_STONE_STAND_B,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_StoneStandB,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+// REGIMON before it wakes up. Left = five of its six eyes are lit, up = its chest too
+const u32 gObjectEventPic_RegimonAsleep[] = INCGFX_U32("graphics/object_events/pics/misc/registones/regimon_asleep.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_RegimonAsleep[] = INCGFX_U16("graphics/object_events/palettes/registones/regimon_asleep.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_RegimonAsleep[] = {
+    overworld_frame(gObjectEventPic_RegimonAsleep, 4, 4, 0),
+    overworld_frame(gObjectEventPic_RegimonAsleep, 4, 4, 1),
+    overworld_frame(gObjectEventPic_RegimonAsleep, 4, 4, 2),
+    overworld_frame(gObjectEventPic_RegimonAsleep, 4, 4, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RegimonAsleep = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_REGIMON_ASLEEP,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_RegimonAsleep,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+// The four carved slabs on the way down
+const u32 gObjectEventPic_CarvedSlab[] = INCGFX_U32("graphics/object_events/pics/misc/registones/carved_slab.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_CarvedSlab[] = INCGFX_U16("graphics/object_events/palettes/registones/carved_slab.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_CarvedSlab[] = {
+    overworld_frame(gObjectEventPic_CarvedSlab, 4, 4, 0),
+    overworld_frame(gObjectEventPic_CarvedSlab, 4, 4, 1),
+    overworld_frame(gObjectEventPic_CarvedSlab, 4, 4, 2),
+    overworld_frame(gObjectEventPic_CarvedSlab, 4, 4, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CarvedSlab = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_CARVED_SLAB,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_CarvedSlab,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
