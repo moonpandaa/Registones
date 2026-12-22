@@ -4,6 +4,7 @@
 #include "task.h"
 #include "bg.h"
 #include "malloc.h"
+#include "mt_vor.h"
 #include "window.h"
 #include "text.h"
 #include "menu.h"
@@ -687,7 +688,10 @@ static void Task_CreditsTheEnd6(u8 taskId)
 static void Task_CreditsSoftReset(u8 taskId)
 {
     if (!gPaletteFade.active)
-        SoftReset(RESET_ALL);
+    {
+        DestroyTask(taskId);
+        SetMainCallback2(CB2_AfterCreditsScene);
+    }
 }
 
 static void ResetGpuAndVram(void)
@@ -730,7 +734,7 @@ static void Task_UpdatePage(u8 taskId)
         if (!gPaletteFade.active)
         {
             gTasks[taskId].tState = 1;
-            gTasks[taskId].tDelay = 72;
+            gTasks[taskId].tDelay = 60;
             gTasks[gTasks[taskId].tMainTaskId].tPrintedPage = FALSE;
         }
         return;
@@ -776,7 +780,7 @@ static void Task_UpdatePage(u8 taskId)
     case 3:
         if (!gPaletteFade.active)
         {
-            gTasks[taskId].tDelay = 115;
+            gTasks[taskId].tDelay = 101;
             gTasks[taskId].tState++;
         }
         return;

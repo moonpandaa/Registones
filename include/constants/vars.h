@@ -273,9 +273,12 @@
 #define VAR_STRIKES_LAB_STATE                            0x40F7 // Registones: 0 = STRIKE has the GAMMA STONE, 1 = you have it, 2 = DR. BRUSE has it back
 #define VAR_EISEN_CITY_STATE                             0x40F8 // Registones: 0 = quiet, 1 = MACHOLK stands in front of the gym, 2 = DR. BRUSE is back and MAGNUS talked about the sea, 3 = the REALITY STONE is won, 4 = three spears hold the sky open, 5 = PROXY and CORBYS attack SCARLET, 6 = the sky is closed, 7 = the doctors went to the CAVE OF ORIGIN, 8 = the EXPERT let you in, 9 = REGIMON is awake
 #define VAR_EISEN_SCENE                                  0x40F9 // Registones: the scene that plays when EISEN CITY loads. 1 = what the spears are, 2 = the generals land, 3 = another try at the generals, 4 = back at the lake, nothing to say
-#define VAR_MT_VOR_STATE                                 0x40FA // Registones: 0 not yet, 1 just stepped out of the time door, 2 JAMES went up ahead
-#define VAR_UNUSED_0x40FB                                0x40FB // Unused Var
-#define VAR_UNUSED_0x40FC                                0x40FC // Unused Var
+// Registones: the end of the story, on MT. VOR
+// 0 = not yet, 1 = just stepped out of the time door, 2 = on the way up, 3 = met JAMES and DR. RICHARDS at the top,
+// 4 = SCHMIDT lost, 5 = answered the stone (coming back up if it was paid), 6 = HE is waiting, 7 = HE is gone
+#define VAR_MT_VOR_STATE                                 0x40FA
+#define VAR_MT_VOR_CLIMB                                 0x40FB // Registones: 0 = not climbing, 1 = started, 2 = met ONYX, 3 = NUCLEA lost and the sisters stepped aside
+#define VAR_AFTER_CREDITS                                0x40FC // Registones: 1 = the scene after the credits. Never saved
 #define VAR_UNUSED_0x40FD                                0x40FD // Unused Var
 #define VAR_UNUSED_0x40FE                                0x40FE // Unused Var
 #define VAR_UNUSED_0x40FF                                0x40FF // Unused Var

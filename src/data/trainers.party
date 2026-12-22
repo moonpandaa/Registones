@@ -501,41 +501,117 @@ Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Weezing
+Level: 54
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Sludge Bomb
+- Will-O-Wisp
+- Dark Pulse
+- Flamethrower
+
+Houndoom
+Level: 55
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Flamethrower
+- Crunch
+- Sludge Bomb
+- Taunt
+
+Beheeyem
+Level: 55
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Psychic
+- Energy Ball
+- Signal Beam
+- Calm Mind
 
 === TRAINER_GRUNT_MT_PYRE_2 ===
 Name: GRUNT
 Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
+Pic: Aqua Grunt F
+Gender: Female
 Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Carvanha
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Krookodile
+Level: 55
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Earthquake
+- Crunch
+- Rock Slide
+- Torment
+
+Crobat
+Level: 55
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Cross Poison
+- Air Slash
+- Bite
+- Confuse Ray
+
+Toxicroak
+Level: 56
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Jab
+- Drain Punch
+- Sucker Punch
+- Fake Out
 
 === TRAINER_GRUNT_MT_PYRE_3 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
+Name: NUCLEA
+Class: Aqua Leader
+Pic: Aqua Admin F
+Gender: Female
 Music: Aqua
+Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer / Ace Pokemon
 
-Poochyena
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Magnezone
+Level: 56
+Ability: Analytic
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Thunderbolt
+- Flash Cannon
+- Thunder Wave
+- Tri Attack
 
-Carvanha
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Klinklang
+Level: 56
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Screech
+
+Bronzong
+Level: 57
+Ability: Levitate
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Gyro Ball
+- Psychic
+- Hypnosis
+- Rock Slide
+
+Revavroom
+Level: 57
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Gunk Shot
+- Iron Head
+- Shift Gear
+- High Horsepower
+
+Excadrill @ Sitrus Berry
+Level: 58
+Ability: Mold Breaker
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Iron Head
+- Earthquake
+- Rock Slide
+- Swords Dance
 
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: GRUNT
@@ -11358,21 +11434,67 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Rock Tomb
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
+Name: SCHMIDT
+Class: Guide
+Pic: Schmidt Skull
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Hyper Potion
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer / Ace Pokemon
 
-Wailmer
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Houndoom
+Level: 57
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Will-O-Wisp
 
-Zubat
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Chandelure
+Level: 58
+Ability: Flash Fire
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Confuse Ray
+
+Ceruledge
+Level: 58
+Ability: Weak Armor
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Bitter Blade
+- Shadow Claw
+- Psycho Cut
+- Swords Dance
+
+Dusknoir
+Level: 58
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Shadow Punch
+- Thunder Punch
+- Will-O-Wisp
+- Pain Split
+
+Skeledirge
+Level: 59
+Ability: Unaware
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 60
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Shadow Bone
+- Bonemerang
+- Rock Slide
 
 === TRAINER_GRUNT_JAGGED_PASS ===
 Name: GRUNT
@@ -14919,30 +15041,124 @@ IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Spiky Shield
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
-Name: GRUNT
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
+Name: THANATOS
+Class: Warlord
+Pic: Thanatos
+Gender: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer / Ace Pokemon
 
-Mightyena
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Regispace
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Wormhole
+- Air Slash
+- Power Gem
+- Thunder Wave
+
+Regireal
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Reality Break
+- Flamethrower
+- Moonblast
+- Light Screen
+
+Regipower
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Overload
+- Rock Slide
+- Crunch
+- Dragon Dance
+
+Regitime
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Stolen Time
+- Shadow Ball
+- Ancient Power
+- Confuse Ray
+
+Regimind
+Level: 58
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Mind Stare
+- Dazzling Gleam
+- Flash Cannon
+- Cosmic Power
+
+Kingambit @ Sitrus Berry
+Level: 62
+Ability: Supreme Overlord
+Shiny: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Low Kick
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
-Name: GRUNT
-Class: Team Magma
-Pic: Magma Grunt F
-Gender: Female
-Music: Magma
+Name: THANATOS
+Class: Warlord
+Pic: Thanatos
+Gender: Male
+Music: Intense
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer / Ace Pokemon
 
-Numel
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Regispace
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Wormhole
+- Air Slash
+- Power Gem
+- Thunder Wave
+
+Regireal
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Reality Break
+- Flamethrower
+- Moonblast
+- Light Screen
+
+Regipower
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Overload
+- Rock Slide
+- Crunch
+- Dragon Dance
+
+Regitime
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Stolen Time
+- Shadow Ball
+- Ancient Power
+- Confuse Ray
+
+Regimind
+Level: 60
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Mind Stare
+- Dazzling Gleam
+- Flash Cannon
+- Cosmic Power
+
+Kingambit @ Leftovers
+Level: 64
+Ability: Supreme Overlord
+Shiny: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Low Kick
 
 === TRAINER_GRUNT_MAGMA_HIDEOUT_16 ===
 Name: GRUNT

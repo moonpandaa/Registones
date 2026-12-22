@@ -782,6 +782,12 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     if (MetatileBehavior_IsSandOrDeepSand(tileBehavior))
         return BATTLE_ENVIRONMENT_SAND;
 
+    // Registones: MT. VOR is a real mountain, and its top is above the clouds
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_PYRE_EXTERIOR) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_PYRE_EXTERIOR))
+        return BATTLE_ENVIRONMENT_MOUNTAIN;
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_PYRE_SUMMIT) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_PYRE_SUMMIT))
+        return BATTLE_ENVIRONMENT_MT_VOR;
+
     switch (gMapHeader.mapType)
     {
     case MAP_TYPE_TOWN:
@@ -922,6 +928,7 @@ enum BattleTransition GetTrainerBattleTransition(void)
 
     if (trainerClass == TRAINER_CLASS_TEAM_MAGMA
         || trainerClass == TRAINER_CLASS_MAGMA_LEADER
+        || trainerClass == TRAINER_CLASS_WARLORD
         || trainerClass == TRAINER_CLASS_MAGMA_ADMIN)
         return B_TRANSITION_MAGMA;
 

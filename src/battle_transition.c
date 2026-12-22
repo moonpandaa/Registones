@@ -4,6 +4,7 @@
 #include "battle_transition_frontier.h"
 #include "bg.h"
 #include "decompress.h"
+#include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -1391,14 +1392,15 @@ static void LoadBlackHandPalette(void)
         ITEM_SPACE_STONE,
         ITEM_MIND_STONE,
         ITEM_REALITY_STONE,
-        ITEM_NONE, // The SOUL STONE isn't in the game yet
+        ITEM_SOUL_STONE,
     };
     static const u16 sEmptyHole[] = { RGB(3, 3, 4), RGB(5, 5, 6) };
 
     LoadPalette(sEvilTeam_Palette, BG_PLTT_ID(15), sizeof(sEvilTeam_Palette));
     for (u32 i = 0; i < ARRAY_COUNT(sStones); i++)
     {
-        if (sStones[i] == ITEM_NONE || !CheckBagHasItem(sStones[i], 1))
+        // By the last battle HE has them. The SOUL STONE only shines for HIM if nobody else paid for it
+        if (FlagGet(FLAG_GAUNTLET_HAS_STONES) ? (sStones[i] == ITEM_SOUL_STONE && FlagGet(FLAG_PAID_THE_STONE)) : !CheckBagHasItem(sStones[i], 1))
             LoadPalette(sEmptyHole, BG_PLTT_ID(15) + 4 + i * 2, sizeof(sEmptyHole));
     }
 }

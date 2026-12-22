@@ -308,6 +308,9 @@ struct SaveBlock3
     struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
 #endif // !OW_DISABLE_POKEFEEDERS
 #endif // OW_ALLOW_SAFARI_SAVING
+    // Registones: who the player gave up on MT. VOR
+    u16 givenUpSpecies;
+    u8 givenUpName[POKEMON_NAME_LENGTH + 1];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

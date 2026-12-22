@@ -349,6 +349,16 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_MT_VOR",
+      "map": "MAP_ROUTE122",
+      "x": 22,
+      "y": 30,
+      "respawn_map": "MAP_MT_PYRE_1F",
+      "respawn_npc": "LOCALID_MT_VOR_OLD_LADY",
+      "respawn_x": 20,
+      "respawn_y": 2
     }
   ]
 }

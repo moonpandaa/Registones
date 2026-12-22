@@ -528,6 +528,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .camouflageType = TYPE_PSYCHIC,
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
     },
+
+    [BATTLE_ENVIRONMENT_MT_VOR] =
+    {
+        .name = _("Mt. Vor"),
+        .naturePower = MOVE_POWER_GEM,
+        .secretPowerAnimation = gBattleAnimMove_RockThrow,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_ROCK,
+        .camouflageBlend = CAVE_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Rayquaza),
+        .background = ENVIRONMENT_BACKGROUND(MtVor),
+        .palette = gBattleEnvironmentPalette_MtVor,
+        .battleIntroSlide = BattleIntroSlide1,
+    },
 };
 
 static const struct {

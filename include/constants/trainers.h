@@ -192,6 +192,10 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_ROTRON,
     TRAINER_PIC_NATHANIEL,
     // End of Registones League
+    // Registones mountain
+    TRAINER_PIC_THANATOS,
+    TRAINER_PIC_SCHMIDT_SKULL,
+    // End of Registones mountain
     TRAINER_PIC_COUNT,
 };
 
@@ -541,6 +545,8 @@ enum TrainerClassID
     TRAINER_CLASS_LAB_GUARD,  // Registones: his guards
     TRAINER_CLASS_HIS,        // Registones: “HIS DAUGHTER”
     TRAINER_CLASS_DR,         // Registones: DR. RICHARDS
+    TRAINER_CLASS_WARLORD,    // Registones: THANATOS
+    TRAINER_CLASS_GUIDE,      // Registones: what the CUBE made of SCHMIDT
     TRAINER_CLASS_COUNT,
 };
 

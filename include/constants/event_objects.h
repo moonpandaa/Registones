@@ -446,6 +446,24 @@ enum
     OBJ_EVENT_GFX_CAIN_HOLE,
     OBJ_EVENT_GFX_TIME_DOOR,
     // End of Registones League
+    // Registones mountain
+    OBJ_EVENT_GFX_THANATOS,
+    OBJ_EVENT_GFX_SCHMIDT_SKULL,
+    OBJ_EVENT_GFX_ONYX,
+    OBJ_EVENT_GFX_NUCLEA,
+    OBJ_EVENT_GFX_GREEN_CLOAK,
+    OBJ_EVENT_GFX_SOUL_HEAD,
+    OBJ_EVENT_GFX_THANATOS_HOLE,
+    OBJ_EVENT_GFX_NAME_STONE,
+    OBJ_EVENT_GFX_BROKEN_GAUNTLET,
+    OBJ_EVENT_GFX_METAL_MASK,
+    OBJ_EVENT_GFX_FLYING_POWER_STONE,
+    OBJ_EVENT_GFX_FLYING_SPACE_STONE,
+    OBJ_EVENT_GFX_FLYING_REALITY_STONE,
+    OBJ_EVENT_GFX_FLYING_SOUL_STONE,
+    OBJ_EVENT_GFX_FLYING_MIND_STONE,
+    OBJ_EVENT_GFX_FLYING_TIME_STONE,
+    // End of Registones mountain
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones
@@ -681,6 +699,19 @@ enum
 #define OBJ_EVENT_PAL_TAG_CAIN_HOLE               0x118A
 #define OBJ_EVENT_PAL_TAG_TIME_DOOR               0x118B
 // End of Registones League palettes
+// Registones mountain palettes
+#define OBJ_EVENT_PAL_TAG_THANATOS                 0x118C
+#define OBJ_EVENT_PAL_TAG_SCHMIDT_SKULL            0x118D
+#define OBJ_EVENT_PAL_TAG_ONYX                     0x118E
+#define OBJ_EVENT_PAL_TAG_NUCLEA                   0x118F
+#define OBJ_EVENT_PAL_TAG_GREEN_CLOAK              0x1190
+#define OBJ_EVENT_PAL_TAG_SOUL_HEAD                0x1191
+#define OBJ_EVENT_PAL_TAG_THANATOS_HOLE            0x1192
+#define OBJ_EVENT_PAL_TAG_NAME_STONE               0x1194
+#define OBJ_EVENT_PAL_TAG_BROKEN_GAUNTLET          0x1195
+#define OBJ_EVENT_PAL_TAG_METAL_MASK               0x1196
+#define OBJ_EVENT_PAL_TAG_SIX_STONES               0x1193
+// End of Registones mountain palettes
 #define OBJ_EVENT_PAL_TAG_GREY_MACHAMP             0x11F0 // Registones
 #define OBJ_EVENT_PAL_TAG_GIANT_HAND               0x11F1 // Registones
 #define OBJ_EVENT_PAL_TAG_IVORY_PIECE              0x11F2 // Registones

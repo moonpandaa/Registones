@@ -21,6 +21,7 @@
 #include "load_save.h"
 #include "main.h"
 #include "map_preview_screen.h"
+#include "map_name_popup.h"
 #include "menu.h"
 #include "mirage_tower.h"
 #include "metatile_behavior.h"
@@ -67,6 +68,7 @@ static const u8 sText_PlayerScurriedFromSafari[] = _("{PLAYER} scurried away,\np
 static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
 static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p");
 static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p");
+static const u8 sText_PlayerCarriedToOldLady[] = _("Somebody very big carried {PLAYER} all\nthe way down MT. VOR, very carefully…\p");
 static const u8 sText_PlayerRegroupHome[] = _("{PLAYER} scurried back home, to regroup\nand reconsider the battle strategy…\p");
 
 // data[0] is used universally by tasks in this file as a state for switches
@@ -1417,6 +1419,8 @@ static const u8 *GenerateRecoveryMessage(u8 taskId)
 
     if (GetSafariZoneFlag() && ShouldRetireFromSafariOnWhiteout())
         return sText_PlayerScurriedFromSafari;
+    if (IsLastHealLocation(HEAL_LOCATION_MT_VOR))
+        return sText_PlayerCarriedToOldLady;
     if (forfeitTrainer && destinationIsPlayersHouse)
         return sText_PlayerRegroupHome;
     else if (forfeitTrainer && !destinationIsPlayersHouse)
@@ -1485,6 +1489,10 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
                     StringCopy(gStringVar1, COMPOUND_STRING("DR. RICHARDS"));
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutMomHeal);
             }
+            else if (IsLastHealLocation(HEAL_LOCATION_MT_VOR))
+            {
+                ScriptContext_SetupScript(MtPyre_1F_EventScript_AfterWhiteOut);
+            }
             else if (IS_FRLG)
             {
                 ScriptContext_SetupScript(EventScript_AfterWhiteOutHeal_Frlg);
@@ -1502,6 +1510,7 @@ void FieldCB_RushInjuredPokemonToCenter(void)
 {
     u8 taskId;
 
+    HideMapNamePopUpWindow(); // you can wake up at MT. VOR, and that place has a name banner
     LockPlayerFieldControls();
     FillPalBufferBlack();
     taskId = CreateTask(Task_RushInjuredPokemonToCenter, 10);

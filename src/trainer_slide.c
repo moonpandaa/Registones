@@ -88,6 +88,21 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
             [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("NATHANIEL: Last page. DIALGA, keep the\nclock running for me.{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NATHANIEL: Wait. What do you do next?\pI don't know. I DON'T KNOW!{PAUSE_UNTIL_PRESS}"),
         },
+        // The last battle, whichever way the SOUL STONE went
+        [TRAINER_GRUNT_MAGMA_HIDEOUT_14] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("THANATOS: Please don't hold back.\pI won't.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("THANATOS: Oh, well done.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("THANATOS: This one isn't a stone's.\pIt's mine.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("THANATOS: Is this what it feels like?{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_GRUNT_MAGMA_HIDEOUT_15] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("THANATOS: Please don't hold back.\pI won't.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("THANATOS: Oh, well done.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("THANATOS: This one isn't a stone's.\pIt's mine.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("THANATOS: Is this what it feels like?{PAUSE_UNTIL_PRESS}"),
+        },
     },
 };
 

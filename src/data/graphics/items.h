@@ -1361,6 +1361,10 @@ const u16 gItemIconPalette_ExpShare[] = INCGFX_U16("graphics/items/icon_palettes
 
 const u32 gItemIcon_TommysSneakers[] = INCGFX_U32("graphics/items/icons/tommys_sneakers.png", ".4bpp.smol");
 const u16 gItemIconPalette_TommysSneakers[] = INCGFX_U16("graphics/items/icons/tommys_sneakers.png", ".gbapal");
+const u32 gItemIcon_SoulStone[] = INCGFX_U32("graphics/items/icons/soul_stone.png", ".4bpp.smol");
+const u16 gItemIconPalette_SoulStone[] = INCGFX_U16("graphics/items/icons/soul_stone.png", ".gbapal");
+const u32 gItemIcon_BrokenGauntlet[] = INCGFX_U32("graphics/items/icons/broken_gauntlet.png", ".4bpp.smol");
+const u16 gItemIconPalette_BrokenGauntlet[] = INCGFX_U16("graphics/items/icons/broken_gauntlet.png", ".gbapal");
 
 const u32 gItemIcon_MagnusHelmet[] = INCGFX_U32("graphics/items/icons/magnus_helmet.png", ".4bpp.smol");
 const u16 gItemIconPalette_MagnusHelmet[] = INCGFX_U16("graphics/items/icons/magnus_helmet.png", ".gbapal");

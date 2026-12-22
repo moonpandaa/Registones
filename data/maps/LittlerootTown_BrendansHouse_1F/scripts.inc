@@ -388,13 +388,14 @@ PlayersHouse_1F_Text_RunningShoesManual:
 
 PlayersHouse_1F_Text_TicketFromBrineyCameForYou:
 	.string "DAD: Hm?\p"
-	.string "Hey, it's {PLAYER}!\p"
-	.string "It's been a while since I saw you,\n"
-	.string "but you look…stronger, somehow.\p"
-	.string "That's the impression I get.\n"
-	.string "But your old man hasn't given up yet!\p"
-	.string "Oh, yes, I have something for you.\n"
-	.string "This came to you from someone named\l"
+	.string "DAD: Hey, it's {PLAYER}!\p"
+	.string "DAD: They won't stop talking about you\n"
+	.string "on the news. The sky turned orange, and\l"
+	.string "then it turned back, and they keep\l"
+	.string "showing your old school photo.\p"
+	.string "DAD: The one with the haircut.\p"
+	.string "DAD: …I'm proud of you, kid.\p"
+	.string "DAD: Oh! And this came for you, from a\n"
 	.string "MR. BRINEY.$"
 
 PlayersHouse_1F_Text_PortsInSlateportLilycove:
@@ -410,9 +411,12 @@ PlayersHouse_1F_Text_BetterGetBackToGym:
 
 PlayersHouse_1F_Text_DadShouldStayLonger:
 	.string "MOM: That DAD of yours…\p"
-	.string "He comes home for the first time in a\n"
-	.string "while, but all he talks about is work.\p"
-	.string "He should relax and stay a while.$"
+	.string "MOM: When the sky changed, he drove all\n"
+	.string "night to get here. He won't tell you\l"
+	.string "that, so I'm telling you.\p"
+	.string "MOM: And there's soup. SUSAN from next\n"
+	.string "door brought us some. She brought us a\l"
+	.string "LOT.$"
 
 PlayersHouse_1F_Text_IsThatABreakingStory:
 	.string "MOM: Is that a breaking news story?$"

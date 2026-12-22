@@ -26,7 +26,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtPyre_Summit_EventScript_OldMan",
-      "flag": "0"
+      "flag": "FLAG_TEMP_11"
     },
     {
       "local_id": "LOCALID_MT_PYRE_SUMMIT_OLD_LADY",
@@ -40,7 +40,231 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtPyre_Summit_EventScript_OldLady",
-      "flag": "0"
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_RICHARDS",
+      "graphics_id": "OBJ_EVENT_GFX_PROF_BIRCH",
+      "x": 22,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_EventScript_Richards",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_JAMES",
+      "graphics_id": "OBJ_EVENT_GFX_JAMES",
+      "x": 24,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_EventScript_James",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SCHMIDT",
+      "graphics_id": "OBJ_EVENT_GFX_SCHMIDT_SKULL",
+      "x": 23,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_STONE_HEAD",
+      "graphics_id": "OBJ_EVENT_GFX_SOUL_HEAD",
+      "x": 23,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_EventScript_StoneHead",
+      "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_HOLE",
+      "graphics_id": "OBJ_EVENT_GFX_THANATOS_HOLE",
+      "x": 23,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_15"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_THANATOS",
+      "graphics_id": "OBJ_EVENT_GFX_THANATOS",
+      "x": 23,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_EventScript_Thanatos",
+      "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SUMMIT_MORA",
+      "graphics_id": "OBJ_EVENT_GFX_DAUGHTER",
+      "x": 21,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_EventScript_Mora",
+      "flag": "FLAG_TEMP_17"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SUMMIT_NUCLEA",
+      "graphics_id": "OBJ_EVENT_GFX_NUCLEA",
+      "x": 20,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_EventScript_Nuclea",
+      "flag": "FLAG_TEMP_17"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_NAME_STONE",
+      "graphics_id": "OBJ_EVENT_GFX_NAME_STONE",
+      "x": 26,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MtPyre_Summit_EventScript_NameStone",
+      "flag": "FLAG_TEMP_18"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_POWER_STONE",
+      "graphics_id": "OBJ_EVENT_GFX_FLYING_POWER_STONE",
+      "x": 22,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SPACE_STONE",
+      "graphics_id": "OBJ_EVENT_GFX_FLYING_SPACE_STONE",
+      "x": 22,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_TIME_STONE",
+      "graphics_id": "OBJ_EVENT_GFX_FLYING_TIME_STONE",
+      "x": 22,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_MIND_STONE",
+      "graphics_id": "OBJ_EVENT_GFX_FLYING_MIND_STONE",
+      "x": 22,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_REALITY_STONE",
+      "graphics_id": "OBJ_EVENT_GFX_FLYING_REALITY_STONE",
+      "x": 22,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SOUL_STONE",
+      "graphics_id": "OBJ_EVENT_GFX_FLYING_SOUL_STONE",
+      "x": 22,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_GAUNTLET",
+      "graphics_id": "OBJ_EVENT_GFX_BROKEN_GAUNTLET",
+      "x": 23,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1A"
     }
   ],
   "warp_events": [
@@ -66,7 +290,107 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "2",
+      "script": "MtPyre_Summit_EventScript_FoundThem"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "2",
+      "script": "MtPyre_Summit_EventScript_FoundThem"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "2",
+      "script": "MtPyre_Summit_EventScript_FoundThem"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "2",
+      "script": "MtPyre_Summit_EventScript_FoundThem"
+    },
+    {
+      "type": "trigger",
+      "x": 25,
+      "y": 21,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "2",
+      "script": "MtPyre_Summit_EventScript_FoundThem"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "3",
+      "script": "MtPyre_Summit_EventScript_Schmidt"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "3",
+      "script": "MtPyre_Summit_EventScript_Schmidt"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_MT_VOR_STATE",
+      "var_value": "3",
+      "script": "MtPyre_Summit_EventScript_Schmidt"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "MtPyre_Summit_EventScript_StoneWakesUp"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "MtPyre_Summit_EventScript_StoneWakesUp"
+    },
+    {
+      "type": "trigger",
+      "x": 24,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "MtPyre_Summit_EventScript_StoneWakesUp"
+    }
+  ],
   "bg_events": [
     {
       "type": "hidden_item",

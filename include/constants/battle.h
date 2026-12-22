@@ -559,6 +559,7 @@ enum BattleEnvironments
     BATTLE_ENVIRONMENT_DISTORTION_WORLD,
     BATTLE_ENVIRONMENT_SPACE,
     BATTLE_ENVIRONMENT_ULTRA_SPACE,
+    BATTLE_ENVIRONMENT_MT_VOR, // Registones: the summit, in front of the eclipse
     BATTLE_ENVIRONMENT_COUNT,
 };
 

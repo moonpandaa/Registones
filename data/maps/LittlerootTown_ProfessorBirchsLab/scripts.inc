@@ -20,12 +20,25 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 5: Received pokedex
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	goto_if_eq VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NobodyHome
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
 	call LittlerootTown_ProfessorBirchsLab_EventScript_IsBruseAway
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_NobodyHome::
+	setflag FLAG_TEMP_11
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CYNDAQUIL
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_TOTODILE
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_POKEBALL_CHIKORITA
+	clearflag FLAG_TEMP_13
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter::
@@ -50,6 +63,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
+	map_script_2 VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NothingYet
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
@@ -97,6 +111,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnFrame:
+	map_script_2 VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NothingYet
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
@@ -196,7 +211,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex::
 	waitfanfare
 	setflag FLAG_SYS_NATIONAL_DEX
 	special EnableNationalPokedex
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrassyPatchWaiting2, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_WhereIsMyMask, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCH
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
@@ -674,6 +689,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CrewPhotoEnd::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_CrackedMask::
+	goto_if_ge VAR_MT_VOR_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_MaskIsGone
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrackedMask, MSGBOX_SIGN
 	end
 
@@ -880,35 +896,24 @@ LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead:
 	.string "It's a book that's too hard to read.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OtherRegionsUpgradeToNational:
-	.string "DR. RICHARDS: Now…\p"
-	.string "{PLAYER}{KUN} and {RIVAL}, I've had the two\n"
-	.string "of you help me study POKéMON.\p"
-	.string "Thanks to your help, new facts\n"
-	.string "are coming to light.\p"
-	.string "It appears that in the TITAN region,\n"
-	.string "there are also POKéMON from other\l"
-	.string "regions.\p"
-	.string "It goes to show how rich and varied\n"
-	.string "the natural environments of TITAN\l"
-	.string "happen to be.\p"
-	.string "That's why I think it's necessary for\n"
-	.string "me to upgrade your POKéDEX to\l"
-	.string "the NATIONAL Mode.\p"
-	.string "Here, let me see your POKéDEX units.$"
+	.string "DR. RICHARDS: There you both are! Come\n"
+	.string "in, come in.\p"
+	.string "DR. RICHARDS: Mind the wires. I've been\n"
+	.string "up all night. When something bothers\l"
+	.string "me, I upgrade things.\p"
+	.string "DR. RICHARDS: So now your POKéDEX has a\n"
+	.string "NATIONAL Mode! Give them here, both of\l"
+	.string "you.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MayUpgradeSoCool:
-	.string "JAMES: Eheheh!\p"
-	.string "It's so cool that even my POKéDEX\n"
-	.string "is getting updated!\p"
-	.string "It's because you went out and caught\n"
-	.string "so many POKéMON, {PLAYER}{KUN}!$"
+	.string "JAMES: So I'm the second person in\n"
+	.string "TITAN to get one?\p"
+	.string "JAMES: …That's basically first.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanYouCanThankMe:
-	.string "JAMES: I went out all over TITAN\n"
-	.string "and checked out POKéMON.\p"
-	.string "You can thank me for getting\n"
-	.string "the NATIONAL Mode POKéDEX.\p"
-	.string "Yep, you're lucky, {PLAYER}!$"
+	.string "JAMES: So I'm the second person in\n"
+	.string "TITAN to get one?\p"
+	.string "JAMES: …That's basically first.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OkayAllDone:
 	.string "DR. RICHARDS: Okay, all done!$"
@@ -1072,3 +1077,155 @@ LittlerootTown_ProfessorBirchsLab_Text_BruseGearHint:
 	.string "to reach its final form.\p"
 	.string "I'll start building it right away.\n"
 	.string "Find me after your sixth BADGE!$"
+
+@ ------------------------------------------------------------------ after the credits. src/mt_vor.c starts this one, and the screen is still black
+@ It has to do something, or the game skips it and goes on to the next line of the table
+LittlerootTown_ProfessorBirchsLab_EventScript_NothingYet::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_AfterCredits::
+	lockall
+	fadeoutbgm 0
+	delay 90
+	fadescreenspeed FADE_FROM_BLACK, 4
+	delay 60
+	playse SE_DOOR
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_BIRCHS_LAB_VISITOR
+	delay 40
+	applymovement LOCALID_BIRCHS_LAB_VISITOR, LittlerootTown_ProfessorBirchsLab_Movement_VisitorComesIn
+	waitmovement 0
+	delay 40
+	playbgm MUS_RG_POKE_TOWER, FALSE
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_SameCarpet, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_VISITOR, LittlerootTown_ProfessorBirchsLab_Movement_VisitorLooksAround
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_FoldedPhotograph, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	applymovement LOCALID_BIRCHS_LAB_VISITOR, LittlerootTown_ProfessorBirchsLab_Movement_VisitorGoesToMask
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_LikeBirds, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_KeptIt, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_CLICK
+	removeobject LOCALID_BIRCHS_LAB_MASK
+	delay 60
+	playse SE_VEND
+	delay 60
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MaskFits, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	applymovement LOCALID_BIRCHS_LAB_VISITOR, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 60
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_WhosInCharge, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BIRCHS_LAB_VISITOR
+	delay 80
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_WillReturn, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	special EndAfterCreditsScene
+	waitstate
+	end
+
+LittlerootTown_ProfessorBirchsLab_Movement_VisitorComesIn:
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Movement_VisitorLooksAround:
+	walk_in_place_faster_left
+	delay_16
+	delay_16
+	delay_16
+	walk_in_place_faster_right
+	delay_16
+	delay_16
+	delay_16
+	walk_in_place_faster_left
+	delay_16
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Movement_VisitorGoesToMask:
+	walk_in_place_faster_up
+	delay_16
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Text_SameCarpet:
+	.string "???: The same carpet. Twenty years, and\n"
+	.string "it's the same CARPET.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_FoldedPhotograph:
+	.string "???: And our photograph. He cut me out\n"
+	.string "of it.\p"
+	.string "???: …No. He only folded it. How\n"
+	.string "sentimental.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_LikeBirds:
+	.string "???: Six stones. The six most powerful\n"
+	.string "objects there are. And RICHARDS stood\l"
+	.string "there, and he let them fly away. Like\l"
+	.string "PIGEONS.\p"
+	.string "???: I would have caught them.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_KeptIt:
+	.string "???: He kept this, too. I wondered.\p"
+	.string "???: He never understood it. He thought\n"
+	.string "it was for hiding my face.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_MaskFits:
+	.string "The man in the green cloak puts on the\n"
+	.string "metal mask.\p"
+	.string "It fits him perfectly. He's the one who\n"
+	.string "made it.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_WhosInCharge:
+	.string "???: Now, then.\p"
+	.string "???: Who's in charge of this region?\p"
+	.string "???: … … …\p"
+	.string "???: Nobody? Nobody at ALL?\p"
+	.string "???: How convenient.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_WillReturn:
+	.string "VICTOR will return.\p"
+	.string "He asked us to write it bigger.\p"
+	.string "VICTOR WILL RETURN.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_WhereIsMyMask:
+	.string "DR. RICHARDS: The stones are home, the\n"
+	.string "sky's the right color, and you're the\l"
+	.string "CHAMPION. You could sit down for a\l"
+	.string "while, you know.\p"
+	.string "DR. RICHARDS: …You're not going to, are\n"
+	.string "you? Good. TITAN's still full of POKéMON\l"
+	.string "you haven't met.\p"
+	.string "DR. RICHARDS: Oh, and one more thing.\n"
+	.string "Neither of you has touched the old\l"
+	.string "metal mask behind my books, have you?\p"
+	.string "JAMES: No?\p"
+	.string "DR. RICHARDS: No. No, of course not.$"
+
+
+LittlerootTown_ProfessorBirchsLab_EventScript_MaskIsGone::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_MaskIsGone, MSGBOX_SIGN
+	end
+
+LittlerootTown_ProfessorBirchsLab_Text_MaskIsGone:
+	.string "There's an empty place behind the\n"
+	.string "books. The metal mask is gone.\p"
+	.string "Somebody left a note there, in very\n"
+	.string "neat handwriting.\p"
+	.string "“R. You may keep the photograph. - V.”$"

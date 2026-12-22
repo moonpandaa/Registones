@@ -153,6 +153,24 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TimeChair;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CainHole;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TimeDoor;
 // End of Registones League declarations
+// Registones mountain declarations
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Thanatos;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtSkull;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Onyx;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nuclea;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SoulHead;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ThanatosHole;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NameStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrokenGauntlet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MetalMask;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingPowerStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingSpaceStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingRealityStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingSoulStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingMindStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingTimeStone;
+// End of Registones mountain declarations
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreyMachamp; // Registones
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantHand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IvoryPiece;
@@ -722,6 +740,24 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_CAIN_HOLE] =                &gObjectEventGraphicsInfo_CainHole,
     [OBJ_EVENT_GFX_TIME_DOOR] =                &gObjectEventGraphicsInfo_TimeDoor,
     // End of Registones League
+    // Registones mountain
+    [OBJ_EVENT_GFX_THANATOS] = &gObjectEventGraphicsInfo_Thanatos,
+    [OBJ_EVENT_GFX_SCHMIDT_SKULL] = &gObjectEventGraphicsInfo_SchmidtSkull,
+    [OBJ_EVENT_GFX_ONYX] = &gObjectEventGraphicsInfo_Onyx,
+    [OBJ_EVENT_GFX_NUCLEA] = &gObjectEventGraphicsInfo_Nuclea,
+    [OBJ_EVENT_GFX_GREEN_CLOAK] = &gObjectEventGraphicsInfo_GreenCloak,
+    [OBJ_EVENT_GFX_SOUL_HEAD] = &gObjectEventGraphicsInfo_SoulHead,
+    [OBJ_EVENT_GFX_THANATOS_HOLE] = &gObjectEventGraphicsInfo_ThanatosHole,
+    [OBJ_EVENT_GFX_NAME_STONE] = &gObjectEventGraphicsInfo_NameStone,
+    [OBJ_EVENT_GFX_BROKEN_GAUNTLET] = &gObjectEventGraphicsInfo_BrokenGauntlet,
+    [OBJ_EVENT_GFX_METAL_MASK] = &gObjectEventGraphicsInfo_MetalMask,
+    [OBJ_EVENT_GFX_FLYING_POWER_STONE] = &gObjectEventGraphicsInfo_FlyingPowerStone,
+    [OBJ_EVENT_GFX_FLYING_SPACE_STONE] = &gObjectEventGraphicsInfo_FlyingSpaceStone,
+    [OBJ_EVENT_GFX_FLYING_REALITY_STONE] = &gObjectEventGraphicsInfo_FlyingRealityStone,
+    [OBJ_EVENT_GFX_FLYING_SOUL_STONE] = &gObjectEventGraphicsInfo_FlyingSoulStone,
+    [OBJ_EVENT_GFX_FLYING_MIND_STONE] = &gObjectEventGraphicsInfo_FlyingMindStone,
+    [OBJ_EVENT_GFX_FLYING_TIME_STONE] = &gObjectEventGraphicsInfo_FlyingTimeStone,
+    // End of Registones mountain
     [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
     [OBJ_EVENT_GFX_GIANT_HAND] = &gObjectEventGraphicsInfo_GiantHand, // Registones
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones

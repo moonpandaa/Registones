@@ -89,10 +89,10 @@
 #define FLAG_BEAT_JAMES_VICTORY_ROAD                        0x43 // Registones: JAMES lost his last battle at the end of VICTORY ROAD
 #define FLAG_GOT_KAMALA_GIFT                                0x44 // KAMALA in the Citadel Pokémon Center gave you a MAX REVIVE
 #define FLAG_BEAT_NATHANIEL                                  0x45 // Won against the CHAMPION; the League is closed until HE is stopped
-#define FLAG_UNUSED_0x046    0x46 // Unused Flag
-#define FLAG_UNUSED_0x047    0x47 // Unused Flag
-#define FLAG_UNUSED_0x048    0x48 // Unused Flag
-#define FLAG_UNUSED_0x049    0x49 // Unused Flag
+#define FLAG_PAID_THE_STONE      0x46 // Registones: gave up a POKéMON for the SOUL STONE
+#define FLAG_GAUNTLET_HAS_STONES 0x47 // Registones: HE took the stones out of the BAG
+#define FLAG_ONYX_GIFT           0x48 // Registones: ONYX gave you his ROCKY HELMET
+#define FLAG_HEARD_SCHMIDT       0x49 // Registones: SCHMIDT told you his story on MT. VOR already, so he keeps it short
 #define FLAG_UNUSED_0x04A    0x4A // Unused Flag
 #define FLAG_UNUSED_0x04B    0x4B // Unused Flag
 #define FLAG_UNUSED_0x04C    0x4C // Unused Flag

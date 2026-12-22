@@ -16378,6 +16378,38 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_FireStone,
     },
 
+    [ITEM_SOUL_STONE] =
+    {
+        .name = ITEM_NAME("Soul Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "An orange stone. It\n"
+            "remembers who you\n"
+            "gave up for it."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SoulStone,
+        .iconPalette = gItemIconPalette_SoulStone,
+    },
+
+    [ITEM_BROKEN_GAUNTLET] =
+    {
+        .name = ITEM_NAME("Broken Gauntlet"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A cracked black\n"
+            "glove with six empty\n"
+            "holes. Far too big."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_BrokenGauntlet,
+        .iconPalette = gItemIconPalette_BrokenGauntlet,
+    },
+
     [ITEM_TOMMYS_SNEAKERS] =
     {
         .name = ITEM_NAME("Tommy's Sneakers"),

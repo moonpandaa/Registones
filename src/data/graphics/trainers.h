@@ -511,6 +511,12 @@ const u16 gTrainerPalette_Rotron[] = INCGFX_U16("graphics/trainers/front_pics/ro
 const u32 gTrainerFrontPic_Nathaniel[] = INCGFX_U32("graphics/trainers/front_pics/nathaniel.png", ".4bpp.smol");
 const u16 gTrainerPalette_Nathaniel[] = INCGFX_U16("graphics/trainers/front_pics/nathaniel.png", ".gbapal");
 // End of Registones League pictures
+// Registones mountain pictures
+const u32 gTrainerFrontPic_Thanatos[] = INCGFX_U32("graphics/trainers/front_pics/thanatos.png", ".4bpp.smol");
+const u16 gTrainerPalette_Thanatos[] = INCGFX_U16("graphics/trainers/front_pics/thanatos.png", ".gbapal");
+const u32 gTrainerFrontPic_SchmidtSkull[] = INCGFX_U32("graphics/trainers/front_pics/schmidt_skull.png", ".4bpp.smol");
+const u16 gTrainerPalette_SchmidtSkull[] = INCGFX_U16("graphics/trainers/front_pics/schmidt_skull.png", ".gbapal");
+// End of Registones mountain pictures
 const u32 gTrainerFrontPic_Daughter[] = INCGFX_U32("graphics/trainers/front_pics/daughter.png", ".4bpp.smol");
 const u16 gTrainerPalette_Daughter[] = INCGFX_U16("graphics/trainers/front_pics/daughter.png", ".gbapal");
 
@@ -519,6 +525,8 @@ const u16 gTrainerBackPicPalette_Scarlet[] = INCGFX_U16("graphics/trainers/back_
 
 const u8 gTrainerBackPic_James[] = INCGFX_U8("graphics/trainers/back_pics/james.png", ".4bpp");
 const u16 gTrainerBackPicPalette_James[] = INCGFX_U16("graphics/trainers/back_pics/james.png", ".gbapal");
+const u8 gTrainerBackPic_JamesCoat[] = INCGFX_U8("graphics/trainers/back_pics/james_coat.png", ".4bpp");
+const u16 gTrainerBackPicPalette_JamesCoat[] = INCGFX_U16("graphics/trainers/back_pics/james_coat.png", ".gbapal");
 
 const u8 gTrainerBackPic_Steven[] = INCGFX_U8("graphics/trainers/back_pics/steven.png", ".4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCGFX_U8("graphics/trainers/back_pics/pokedude.png", ".4bpp");
@@ -1273,6 +1281,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_JAMES] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_James, gTrainerPalette_James),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_JamesCoat, gTrainerBackPicPalette_JamesCoat, sBackAnims_Hoenn), // on top of MT. VOR
     },
     [TRAINER_PIC_JAMES_MASKED] =
     {
@@ -1321,6 +1330,16 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Nathaniel, gTrainerPalette_Nathaniel),
     },
     // End of Registones League
+    // Registones mountain
+    [TRAINER_PIC_THANATOS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Thanatos, gTrainerPalette_Thanatos),
+    },
+    [TRAINER_PIC_SCHMIDT_SKULL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SchmidtSkull, gTrainerPalette_SchmidtSkull),
+    },
+    // End of Registones mountain
     [TRAINER_PIC_DR_RICHARDS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DrRichards, gTrainerPalette_DrRichards),

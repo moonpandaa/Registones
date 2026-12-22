@@ -1,6 +1,13 @@
 enum
 {
     PAGE_TITLE,
+    PAGE_REG_FAN_GAME,
+    PAGE_REG_STORY,
+    PAGE_REG_CODE,
+    PAGE_REG_ENGINE,
+    PAGE_REG_BACKGROUNDS,
+    PAGE_REG_SOUP,
+    PAGE_REG_EMERALD,
     PAGE_DIRECTOR,
     PAGE_ART_DIRECTOR,
     PAGE_WORLD_DIRECTOR,
@@ -63,7 +70,27 @@ enum
 #define ENTRIES_PER_PAGE 5
 
 static const u8 sCreditsText_EmptyString[]                    = _("");
-static const u8 sCreditsText_PkmnEmeraldVersion[]             = _("POKéMON EMERALD VERSION");
+static const u8 sCreditsText_PkmnEmeraldVersion[]             = _("POKéMON REGISTONES");
+static const u8 sCreditsText_RegAFreeFanGame[] = _("A free fan game");
+static const u8 sCreditsText_RegNeverForSale[] = _("Never for sale");
+static const u8 sCreditsText_RegNotByNintendoOrGameFreak[] = _("Not by Nintendo or GAME FREAK");
+static const u8 sCreditsText_RegStoryDesignPlaytesting[] = _("Story, Design & Playtesting");
+static const u8 sCreditsText_RegMoonpandaa[] = _("moonpandaa");
+static const u8 sCreditsText_RegCodeArtWriting[] = _("Code, Art & Writing");
+static const u8 sCreditsText_RegClaude[] = _("Claude");
+static const u8 sCreditsText_RegEngine[] = _("Engine");
+static const u8 sCreditsText_RegPokeemerald[] = _("pokeemerald");
+static const u8 sCreditsText_RegByPret[] = _("by pret");
+static const u8 sCreditsText_RegPokeemeraldExpansion[] = _("pokeemerald-expansion");
+static const u8 sCreditsText_RegByTheRhhTeam[] = _("by the RHH team");
+static const u8 sCreditsText_RegBattleBackgrounds[] = _("Battle Backgrounds");
+static const u8 sCreditsText_RegPokemonHeartSoul[] = _("POKéMON Heart & Soul");
+static const u8 sCreditsText_RegByLilDillAndTheHnsTeam[] = _("by Lil Dill and the HnS team");
+static const u8 sCreditsText_RegSoup[] = _("Soup");
+static const u8 sCreditsText_RegDrRichardsSWife[] = _("DR. RICHARDS's wife");
+static const u8 sCreditsText_RegAndEverybodyWhoMade[] = _("And everybody who made");
+static const u8 sCreditsText_RegPokemonEmerald[] = _("POKéMON EMERALD.");
+static const u8 sCreditsText_RegThankYou[] = _("Thank you.");
 static const u8 sCreditsText_Credits[]                        = _("Credits");
 static const u8 sCreditsText_ExecutiveDirector[]              = _("Executive Director");
 static const u8 sCreditsText_Director[]                       = _("Director");
@@ -223,6 +250,26 @@ static const u8 sCreditsText_ShellieDow[]                     = _("Shellie Dow")
 static const u8 sCreditsText_ErikJohnson[]                    = _("Erik Johnson");
 static const struct CreditsEntry sCreditsEntry_EmptyString                      = { 0, FALSE, sCreditsText_EmptyString};
 static const struct CreditsEntry sCreditsEntry_PkmnEmeraldVersion               = { 7,  TRUE, sCreditsText_PkmnEmeraldVersion};
+static const struct CreditsEntry sCreditsEntry_RegAFreeFanGame = { 0, TRUE, sCreditsText_RegAFreeFanGame};
+static const struct CreditsEntry sCreditsEntry_RegNeverForSale = { 0, FALSE, sCreditsText_RegNeverForSale};
+static const struct CreditsEntry sCreditsEntry_RegNotByNintendoOrGameFreak = { 0, FALSE, sCreditsText_RegNotByNintendoOrGameFreak};
+static const struct CreditsEntry sCreditsEntry_RegStoryDesignPlaytesting = { 0, TRUE, sCreditsText_RegStoryDesignPlaytesting};
+static const struct CreditsEntry sCreditsEntry_RegMoonpandaa = { 0, FALSE, sCreditsText_RegMoonpandaa};
+static const struct CreditsEntry sCreditsEntry_RegCodeArtWriting = { 0, TRUE, sCreditsText_RegCodeArtWriting};
+static const struct CreditsEntry sCreditsEntry_RegClaude = { 0, FALSE, sCreditsText_RegClaude};
+static const struct CreditsEntry sCreditsEntry_RegEngine = { 0, TRUE, sCreditsText_RegEngine};
+static const struct CreditsEntry sCreditsEntry_RegPokeemerald = { 0, FALSE, sCreditsText_RegPokeemerald};
+static const struct CreditsEntry sCreditsEntry_RegByPret = { 0, FALSE, sCreditsText_RegByPret};
+static const struct CreditsEntry sCreditsEntry_RegPokeemeraldExpansion = { 0, FALSE, sCreditsText_RegPokeemeraldExpansion};
+static const struct CreditsEntry sCreditsEntry_RegByTheRhhTeam = { 0, FALSE, sCreditsText_RegByTheRhhTeam};
+static const struct CreditsEntry sCreditsEntry_RegBattleBackgrounds = { 0, TRUE, sCreditsText_RegBattleBackgrounds};
+static const struct CreditsEntry sCreditsEntry_RegPokemonHeartSoul = { 0, FALSE, sCreditsText_RegPokemonHeartSoul};
+static const struct CreditsEntry sCreditsEntry_RegByLilDillAndTheHnsTeam = { 0, FALSE, sCreditsText_RegByLilDillAndTheHnsTeam};
+static const struct CreditsEntry sCreditsEntry_RegSoup = { 0, TRUE, sCreditsText_RegSoup};
+static const struct CreditsEntry sCreditsEntry_RegDrRichardsSWife = { 0, FALSE, sCreditsText_RegDrRichardsSWife};
+static const struct CreditsEntry sCreditsEntry_RegAndEverybodyWhoMade = { 0, FALSE, sCreditsText_RegAndEverybodyWhoMade};
+static const struct CreditsEntry sCreditsEntry_RegPokemonEmerald = { 0, FALSE, sCreditsText_RegPokemonEmerald};
+static const struct CreditsEntry sCreditsEntry_RegThankYou = { 0, FALSE, sCreditsText_RegThankYou};
 static const struct CreditsEntry sCreditsEntry_Credits                          = {11,  TRUE, sCreditsText_Credits};
 static const struct CreditsEntry sCreditsEntry_ExecutiveDirector                = { 8,  TRUE, sCreditsText_ExecutiveDirector};
 static const struct CreditsEntry sCreditsEntry_Director                         = {12,  TRUE, sCreditsText_Director};
@@ -390,6 +437,55 @@ static const struct CreditsEntry *const sCreditsEntryPointerTable[PAGE_COUNT][EN
         &sCreditsEntry_Credits,
         _,
         _
+    },
+    [PAGE_REG_FAN_GAME] = {
+        &sCreditsEntry_RegAFreeFanGame,
+        &sCreditsEntry_RegNeverForSale,
+        _,
+        _,
+        &sCreditsEntry_RegNotByNintendoOrGameFreak,
+    },
+    [PAGE_REG_STORY] = {
+        _,
+        &sCreditsEntry_RegStoryDesignPlaytesting,
+        &sCreditsEntry_RegMoonpandaa,
+        _,
+        _,
+    },
+    [PAGE_REG_CODE] = {
+        _,
+        &sCreditsEntry_RegCodeArtWriting,
+        &sCreditsEntry_RegClaude,
+        _,
+        _,
+    },
+    [PAGE_REG_ENGINE] = {
+        &sCreditsEntry_RegEngine,
+        &sCreditsEntry_RegPokeemerald,
+        &sCreditsEntry_RegByPret,
+        &sCreditsEntry_RegPokeemeraldExpansion,
+        &sCreditsEntry_RegByTheRhhTeam,
+    },
+    [PAGE_REG_BACKGROUNDS] = {
+        &sCreditsEntry_RegBattleBackgrounds,
+        &sCreditsEntry_RegPokemonHeartSoul,
+        &sCreditsEntry_RegByLilDillAndTheHnsTeam,
+        _,
+        _,
+    },
+    [PAGE_REG_SOUP] = {
+        _,
+        &sCreditsEntry_RegSoup,
+        &sCreditsEntry_RegDrRichardsSWife,
+        _,
+        _,
+    },
+    [PAGE_REG_EMERALD] = {
+        _,
+        &sCreditsEntry_RegAndEverybodyWhoMade,
+        &sCreditsEntry_RegPokemonEmerald,
+        &sCreditsEntry_RegThankYou,
+        _,
     },
     [PAGE_DIRECTOR] = {
         _,

@@ -58,6 +58,10 @@ static const struct StonePlace sStonePlaces[] =
     {MAP_SEAFLOOR_CAVERN_ROOM3, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 8},
     {MAP_SEAFLOOR_CAVERN_ROOM8, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 10},
     {MAP_SEAFLOOR_CAVERN_ROOM9, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_SEAFLOOR_CAVERN_HAND, HUE_STRENGTH_MAX},
+    // The top of MT. VOR stays orange until the stones fly home
+    {MAP_MT_PYRE_SUMMIT, VAR_MT_VOR_STATE, STONE_GLOW_SOUL, LOCALID_MT_VOR_STONE_HEAD, 12, .firstState = 2, .endState = 7},
+    // Not a stone: this is the kind of light VICTOR walks around in
+    {MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, VAR_AFTER_CREDITS, STONE_GLOW_VICTOR, LOCALID_NONE, 12, .firstState = 1, .endState = 2},
     // Not a stone: this is what the hole in the sky does to the light over the city
     {MAP_SOOTOPOLIS_CITY, VAR_EISEN_CITY_STATE, STONE_GLOW_BROKEN_SKY, LOCALID_NONE, 9, .firstState = 4, .endState = 6},
 };
@@ -229,6 +233,9 @@ static void SpriteCB_StoneGlow(struct Sprite *sprite)
 
     sprite->x = gSprites[object->spriteId].x + sprite->sCornerX;
     sprite->y = gSprites[object->spriteId].y + sprite->sCornerY;
+    // The stone face lies at the bottom of its big picture
+    if (object->graphicsId == OBJ_EVENT_GFX_SOUL_HEAD)
+        sprite->y += 18;
     // REGIREAL's stone is in the palm of its hand, so there's nothing to see until the hand is out of the water
     sprite->invisible = object->invisible || (object->graphicsId == OBJ_EVENT_GFX_GIANT_HAND && object->facingDirection != DIR_NORTH);
 }
@@ -260,7 +267,7 @@ static void CreateStoneGlow(u32 stone, u32 localId)
 
     for (i = 0; i < NUM_GLOW_CORNERS; i++)
     {
-        u32 spriteId = CreateSprite(&sSpriteTemplate_StoneGlow, 0, 0, 0xFF);
+        u32 spriteId = CreateSprite(&sSpriteTemplate_StoneGlow, 0, 0, 0xFE); // behind everybody, but in front of fog (0xFF)
         struct Sprite *sprite = &gSprites[spriteId];
 
         if (spriteId == MAX_SPRITES)
@@ -397,7 +404,7 @@ void DrainStoneHue(void)
         return;
     }
     taskId = CreateTask(Task_DrainStoneHue, 80);
-    gTasks[taskId].tStrength = HUE_STRENGTH_MAX;
+    gTasks[taskId].tStrength = GetCurrentStonePlace()->strength;
 }
 
 #undef tTimer

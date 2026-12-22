@@ -497,6 +497,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/registones_people.h"
 #include "data/object_events/registones_league.h"
+#include "data/object_events/registones_vor.h"
 #include "data/object_events/registones_mons.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 
@@ -536,6 +537,19 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_CainHole,              OBJ_EVENT_PAL_TAG_CAIN_HOLE},
     {gObjectEventPal_TimeDoor,              OBJ_EVENT_PAL_TAG_TIME_DOOR},
     // End of Registones League
+    // Registones mountain
+    {gObjectEventPal_Thanatos, OBJ_EVENT_PAL_TAG_THANATOS},
+    {gObjectEventPal_SchmidtSkull, OBJ_EVENT_PAL_TAG_SCHMIDT_SKULL},
+    {gObjectEventPal_Onyx, OBJ_EVENT_PAL_TAG_ONYX},
+    {gObjectEventPal_Nuclea, OBJ_EVENT_PAL_TAG_NUCLEA},
+    {gObjectEventPal_GreenCloak, OBJ_EVENT_PAL_TAG_GREEN_CLOAK},
+    {gObjectEventPal_SoulHead, OBJ_EVENT_PAL_TAG_SOUL_HEAD},
+    {gObjectEventPal_ThanatosHole, OBJ_EVENT_PAL_TAG_THANATOS_HOLE},
+    {gObjectEventPal_NameStone, OBJ_EVENT_PAL_TAG_NAME_STONE},
+    {gObjectEventPal_BrokenGauntlet, OBJ_EVENT_PAL_TAG_BROKEN_GAUNTLET},
+    {gObjectEventPal_MetalMask, OBJ_EVENT_PAL_TAG_METAL_MASK},
+    {gObjectEventPal_SixStones, OBJ_EVENT_PAL_TAG_SIX_STONES},
+    // End of Registones mountain
     {gObjectEventPal_GreyMachamp,OBJ_EVENT_PAL_TAG_GREY_MACHAMP}, // Registones
     {gObjectEventPal_GiantHand,             OBJ_EVENT_PAL_TAG_GIANT_HAND}, // Registones
     {gObjectEventPal_IvoryPiece,            OBJ_EVENT_PAL_TAG_IVORY_PIECE}, // Registones

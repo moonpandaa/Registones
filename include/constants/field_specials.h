@@ -136,4 +136,12 @@ enum RockSmashResult {
 #define STONE_GLOW_NONE     0xFF
 #define STONE_GLOW_BROKEN_SKY 7 // not a stone: the light over EISEN CITY during the invasion
 
+// Registones: what the stone on MT. VOR thinks of the POKéMON it is shown (CheckGiftForTheStone)
+#define GIFT_ACCEPTED     0
+#define GIFT_CANCELLED    1
+#define GIFT_EGG          2
+#define GIFT_REGIMON      3
+#define GIFT_TOO_FEW_LEFT 4
+#define GIFT_NOT_MISSED   5
+
 #endif // GUARD_CONSTANTS_FIELD_SPECIALS_H

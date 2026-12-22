@@ -1,0 +1,425 @@
+// Registones: MT. VOR and the end of the story. Drawn by scripts/art/vor
+
+const u32 gObjectEventPic_Thanatos[] = INCGFX_U32("graphics/object_events/pics/people/registones/thanatos.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_Thanatos[] = INCGFX_U16("graphics/object_events/palettes/registones/thanatos.pal", ".gbapal");
+const u32 gObjectEventPic_SchmidtSkull[] = INCGFX_U32("graphics/object_events/pics/people/registones/schmidt_skull.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_SchmidtSkull[] = INCGFX_U16("graphics/object_events/palettes/registones/schmidt_skull.pal", ".gbapal");
+const u32 gObjectEventPic_Onyx[] = INCGFX_U32("graphics/object_events/pics/people/registones/onyx.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Onyx[] = INCGFX_U16("graphics/object_events/palettes/registones/onyx.pal", ".gbapal");
+const u32 gObjectEventPic_Nuclea[] = INCGFX_U32("graphics/object_events/pics/people/registones/nuclea.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Nuclea[] = INCGFX_U16("graphics/object_events/palettes/registones/nuclea.pal", ".gbapal");
+const u32 gObjectEventPic_GreenCloak[] = INCGFX_U32("graphics/object_events/pics/people/registones/green_cloak.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_GreenCloak[] = INCGFX_U16("graphics/object_events/palettes/registones/green_cloak.pal", ".gbapal");
+const u32 gObjectEventPic_SoulHead[] = INCGFX_U32("graphics/object_events/pics/people/registones/soul_head.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_SoulHead[] = INCGFX_U16("graphics/object_events/palettes/registones/soul_head.pal", ".gbapal");
+const u32 gObjectEventPic_ThanatosHole[] = INCGFX_U32("graphics/object_events/pics/people/registones/thanatos_hole.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_ThanatosHole[] = INCGFX_U16("graphics/object_events/palettes/registones/thanatos_hole.pal", ".gbapal");
+const u32 gObjectEventPic_NameStone[] = INCGFX_U32("graphics/object_events/pics/people/registones/name_stone.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_NameStone[] = INCGFX_U16("graphics/object_events/palettes/registones/name_stone.pal", ".gbapal");
+const u32 gObjectEventPic_BrokenGauntlet[] = INCGFX_U32("graphics/object_events/pics/people/registones/broken_gauntlet.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_BrokenGauntlet[] = INCGFX_U16("graphics/object_events/palettes/registones/broken_gauntlet.pal", ".gbapal");
+const u32 gObjectEventPic_MetalMask[] = INCGFX_U32("graphics/object_events/pics/people/registones/metal_mask.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_MetalMask[] = INCGFX_U16("graphics/object_events/palettes/registones/metal_mask.pal", ".gbapal");
+const u32 gObjectEventPic_SixStones[] = INCGFX_U32("graphics/object_events/pics/people/registones/six_stones.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_SixStones[] = INCGFX_U16("graphics/object_events/palettes/registones/six_stones.pal", ".gbapal");
+
+// The hole HE comes and goes through never stops turning
+static const union AnimCmd sAnim_ThanatosHole[] = { ANIMCMD_FRAME(0, 7), ANIMCMD_FRAME(1, 7), ANIMCMD_FRAME(2, 7), ANIMCMD_FRAME(3, 7), ANIMCMD_JUMP(0) };
+
+static const union AnimCmd *const sAnimTable_ThanatosHole[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_ThanatosHole,
+    [ANIM_STD_FACE_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_FACE_WEST] = sAnim_ThanatosHole,
+    [ANIM_STD_FACE_EAST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_SOUTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_WEST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_EAST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_ThanatosHole,
+};
+
+static const struct SpriteFrameImage sPicTable_Thanatos[] = {
+    overworld_ascending_frames(gObjectEventPic_Thanatos, 8, 8),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Thanatos = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_THANATOS,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_L,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Thanatos,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_SchmidtSkull[] = {
+    overworld_ascending_frames(gObjectEventPic_SchmidtSkull, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtSkull = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SCHMIDT_SKULL,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_SchmidtSkull,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Onyx[] = {
+    overworld_ascending_frames(gObjectEventPic_Onyx, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Onyx = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ONYX,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_L,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Onyx,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Nuclea[] = {
+    overworld_ascending_frames(gObjectEventPic_Nuclea, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nuclea = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NUCLEA,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Nuclea,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_GreenCloak[] = {
+    overworld_ascending_frames(gObjectEventPic_GreenCloak, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_GREEN_CLOAK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_GreenCloak,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_SoulHead[] = {
+    overworld_frame(gObjectEventPic_SoulHead, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SoulHead, 8, 8, 1),
+    overworld_frame(gObjectEventPic_SoulHead, 8, 8, 2),
+    overworld_frame(gObjectEventPic_SoulHead, 8, 8, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SoulHead = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SOUL_HEAD,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_SoulHead,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_ThanatosHole[] = {
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 0),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 1),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 2),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ThanatosHole = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_THANATOS_HOLE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_ThanatosHole,
+    .images = sPicTable_ThanatosHole,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_NameStone[] = {
+    overworld_frame(gObjectEventPic_NameStone, 2, 2, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NameStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NAME_STONE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_NameStone,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_BrokenGauntlet[] = {
+    overworld_frame(gObjectEventPic_BrokenGauntlet, 4, 4, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BrokenGauntlet = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BROKEN_GAUNTLET,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_BrokenGauntlet,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_MetalMask[] = {
+    overworld_frame(gObjectEventPic_MetalMask, 2, 2, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MetalMask = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_METAL_MASK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_MetalMask,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_FlyingPowerStone[] = {
+    overworld_frame(gObjectEventPic_SixStones, 2, 2, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingPowerStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIX_STONES,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_FlyingPowerStone,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_FlyingSpaceStone[] = {
+    overworld_frame(gObjectEventPic_SixStones, 2, 2, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingSpaceStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIX_STONES,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_FlyingSpaceStone,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_FlyingRealityStone[] = {
+    overworld_frame(gObjectEventPic_SixStones, 2, 2, 2),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingRealityStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIX_STONES,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_FlyingRealityStone,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_FlyingSoulStone[] = {
+    overworld_frame(gObjectEventPic_SixStones, 2, 2, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingSoulStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIX_STONES,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_FlyingSoulStone,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_FlyingMindStone[] = {
+    overworld_frame(gObjectEventPic_SixStones, 2, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingMindStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIX_STONES,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_FlyingMindStone,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_FlyingTimeStone[] = {
+    overworld_frame(gObjectEventPic_SixStones, 2, 2, 5),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingTimeStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SIX_STONES,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_FlyingTimeStone,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+

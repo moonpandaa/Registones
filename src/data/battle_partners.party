@@ -171,3 +171,101 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Bullet Punch
 - Rock Slide
 
+=== PARTNER_JAMES_FINAL_ARMAROUGE ===
+Name: JAMES
+Class: Rival
+Pic: James
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Staraptor
+Level: 60
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Armarouge-Mark-II @ Sitrus Berry
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Flash Cannon
+- Psyshock
+- Aura Sphere
+
+Metagross
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+=== PARTNER_JAMES_FINAL_EMPOLEON ===
+Name: JAMES
+Class: Rival
+Pic: James
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Staraptor
+Level: 60
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Empoleon @ Sitrus Berry
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hydro Pump
+- Flash Cannon
+- Ice Beam
+- Drill Peck
+
+Metagross
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+=== PARTNER_JAMES_FINAL_CHESNAUGHT ===
+Name: JAMES
+Class: Rival
+Pic: James
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Staraptor
+Level: 60
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Chesnaught @ Sitrus Berry
+Level: 61
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Hammer Arm
+- Stone Edge
+- Spiky Shield
+
+Metagross
+Level: 60
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
