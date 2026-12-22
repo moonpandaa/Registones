@@ -16,21 +16,52 @@ MossdeepCity_PokemonCenter_1F_EventScript_Nurse::
 	end
 
 MossdeepCity_PokemonCenter_1F_EventScript_Woman::
-	msgbox MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE07_GET, MossdeepCity_PokemonCenter_1F_EventScript_WomanInColor
+	msgbox MossdeepCity_PokemonCenter_1F_Text_ScarletShow, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_PokemonCenter_1F_EventScript_WomanInColor::
+	msgbox MossdeepCity_PokemonCenter_1F_Text_ScarletInColor, MSGBOX_DEFAULT
+	release
 	end
 
 MossdeepCity_PokemonCenter_1F_EventScript_Girl::
-	msgbox MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE07_GET, MossdeepCity_PokemonCenter_1F_EventScript_GirlInColor
+	msgbox MossdeepCity_PokemonCenter_1F_Text_TerrainShow, MSGBOX_DEFAULT
+	release
 	end
 
-MossdeepCity_PokemonCenter_1F_Text_GymLeaderDuoFormidable:
-	.string "The GYM LEADERS in this town are\n"
-	.string "a formidable duo.\p"
-	.string "Their combination attacks are, like,\n"
-	.string "excellent and wow!$"
+MossdeepCity_PokemonCenter_1F_EventScript_GirlInColor::
+	msgbox MossdeepCity_PokemonCenter_1F_Text_TerrainInColor, MSGBOX_DEFAULT
+	release
+	end
 
-MossdeepCity_PokemonCenter_1F_Text_AbilitiesMightChangeMoves:
-	.string "Depending on the special abilities of\n"
-	.string "POKéMON, some moves might change\l"
-	.string "or not work at all.$"
+MossdeepCity_PokemonCenter_1F_Text_ScarletShow:
+	.string "Everybody just adores SCARLET!\p"
+	.string "When she smiles, we smile.\p"
+	.string "We don't get to pick.$"
 
+MossdeepCity_PokemonCenter_1F_Text_ScarletInColor:
+	.string "SCARLET went from door to door to say\n"
+	.string "she was sorry. To every single one\l"
+	.string "of us.\p"
+	.string "I'm still mad at her.\p"
+	.string "…She did bring soup, though. Not\n"
+	.string "a casserole. Smart.$"
+
+MossdeepCity_PokemonCenter_1F_Text_TerrainShow:
+	.string "The floor in the GYM goes all tingly!\p"
+	.string "Then the quick moves just don't work!\n"
+	.string "QUICK ATTACK, FAKE OUT, none of them!\p"
+	.string "And then the audience goes “Ohhh!”$"
+
+MossdeepCity_PokemonCenter_1F_Text_TerrainInColor:
+	.string "When SCARLET's INDEEDEE comes out, the\n"
+	.string "whole floor turns into PSYCHIC TERRAIN.\p"
+	.string "Moves that always strike first don't\n"
+	.string "work on it!$"

@@ -508,6 +508,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Husband,               OBJ_EVENT_PAL_TAG_HUSBAND},
     {gObjectEventPal_Tommy,                 OBJ_EVENT_PAL_TAG_TOMMY},
     {gObjectEventPal_Billy,                 OBJ_EVENT_PAL_TAG_BILLY},
+    {gObjectEventPal_James,                 OBJ_EVENT_PAL_TAG_JAMES},
+    {gObjectEventPal_JamesMasked,           OBJ_EVENT_PAL_TAG_JAMES_MASKED},
+    {gObjectEventPal_JamesSoldier,          OBJ_EVENT_PAL_TAG_JAMES_SOLDIER},
+    {gObjectEventPal_Ivory,                 OBJ_EVENT_PAL_TAG_IVORY},
+    {gObjectEventPal_BlackHandA,            OBJ_EVENT_PAL_TAG_BLACK_HAND_A},
+    {gObjectEventPal_BlackHandB,            OBJ_EVENT_PAL_TAG_BLACK_HAND_B},
     // End of Registones people
     {gObjectEventPal_Npc4,                  OBJ_EVENT_PAL_TAG_NPC_4},
     {gObjectEventPal_Npc1Reflection,        OBJ_EVENT_PAL_TAG_NPC_1_REFLECTION},

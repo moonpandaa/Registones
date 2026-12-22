@@ -418,6 +418,12 @@ enum
     OBJ_EVENT_GFX_HUSBAND,
     OBJ_EVENT_GFX_TOMMY,
     OBJ_EVENT_GFX_BILLY,
+    OBJ_EVENT_GFX_JAMES,
+    OBJ_EVENT_GFX_JAMES_MASKED,
+    OBJ_EVENT_GFX_JAMES_SOLDIER,
+    OBJ_EVENT_GFX_IVORY,
+    OBJ_EVENT_GFX_BLACK_HAND_A,
+    OBJ_EVENT_GFX_BLACK_HAND_B,
     // End of Registones people
     NUM_OBJ_EVENT_GFX,
 };
@@ -617,6 +623,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_HUSBAND                 0x1172
 #define OBJ_EVENT_PAL_TAG_TOMMY                   0x1173
 #define OBJ_EVENT_PAL_TAG_BILLY                   0x1174
+#define OBJ_EVENT_PAL_TAG_JAMES                   0x1175
+#define OBJ_EVENT_PAL_TAG_JAMES_MASKED            0x1176
+#define OBJ_EVENT_PAL_TAG_JAMES_SOLDIER           0x1177
+#define OBJ_EVENT_PAL_TAG_IVORY                   0x1178
+#define OBJ_EVENT_PAL_TAG_BLACK_HAND_A            0x1179
+#define OBJ_EVENT_PAL_TAG_BLACK_HAND_B            0x117A
 // End of Registones people palettes
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

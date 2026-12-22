@@ -2303,34 +2303,14 @@ MatchCall_Text_Wallace::
 	.string "But what is a rare stone exactly?\n"
 	.string "All I can think of is a METEORITE…$"
 
-MatchCall_Text_MayRayquazaCall:
+MatchCall_Text_JamesNoAnswer::
 	.string "… … … … … …\n"
 	.string "… … … … … Beep!\p"
-	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
-	.string "I was just in PACIFIDLOG a little\n"
-	.string "while ago.\p"
-	.string "I saw a giant green POKéMON\n"
-	.string "flying high in the sky.\p"
-	.string "I…\n"
-	.string "I've never seen anything like it.\p"
-	.string "I wonder what it was.\n"
-	.string "Is this maybe a major discovery?\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"
-
-MatchCall_Text_BrendanRayquazaCall:
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "JAMES: Hey, {PLAYER}!\n"
-	.string "I was in PACIFIDLOG just now.\p"
-	.string "I saw this huge green POKéMON\n"
-	.string "flying across the sky.\p"
-	.string "I've never seen anything that\n"
-	.string "amazing before.\p"
-	.string "I wish you could've seen it,\n"
-	.string "{PLAYER}.\p"
-	.string "… … … … … …\n"
-	.string "… … … … … Click!$"
+	.string "“Hey, it's JAMES! I can't pick up right\n"
+	.string "now. Leave me a message!”\p"
+	.string "… … … … … …\p"
+	.string "His mailbox is full. Every message in\n"
+	.string "it is from you.$"
 
 MatchCall_Text_May1::
 	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
@@ -2395,59 +2375,6 @@ MatchCall_Text_May8::
 	.string "whose lives have ended.\p"
 	.string "Maybe as a result, it's infested\n"
 	.string "with many GHOST-type POKéMON!$"
-
-MatchCall_Text_May9::
-	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
-	.string "I was thinking of going to the hot\n"
-	.string "spring in FRISCO SPRINGS.\p"
-	.string "But on the way, around JAGGED\n"
-	.string "PASS, I ran into some bad-looking\l"
-	.string "characters. The mood was ugly!$"
-
-MatchCall_Text_May10::
-	.string "JAMES: Hi, {PLAYER}{KUN}!\n"
-	.string "Did you see the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
-	.string "submarine expedition.$"
-
-MatchCall_Text_May11::
-	.string "JAMES: Hi, {PLAYER}{KUN}!\n"
-	.string "Don't you think it's neat?\p"
-	.string "Even if you don't have a boat,\n"
-	.string "you can cross the sea using\l"
-	.string "a POKéMON's move.\p"
-	.string "Did you know there's more?\p"
-	.string "There's a POKéMON move that lets\n"
-	.string "you go to the bottom of the sea.$"
-
-MatchCall_Text_May12::
-	.string "JAMES: Hi, {PLAYER}{KUN}!\n"
-	.string "Hope things are okay!\p"
-	.string "Have you been on the sea and\n"
-	.string "found your way to the other side\l"
-	.string "blocked?\p"
-	.string "Try diving deep underwater and\n"
-	.string "following trenches.\p"
-	.string "When you get to the other side,\n"
-	.string "come up to the surface. Easy!$"
-
-MatchCall_Text_May13::
-	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
-	.string "How's it going?\n"
-	.string "Are you filling your POKéDEX?\p"
-	.string "I heard a rumor that there are\n"
-	.string "super-ancient POKéMON out there.\l"
-	.string "And there are three of them!\p"
-	.string "I would love to see even one…$"
-
-MatchCall_Text_May14::
-	.string "JAMES: {PLAYER}{KUN}!\n"
-	.string "I heard the rumors!\p"
-	.string "You beat the EISEN GYM\n"
-	.string "LEADER?\p"
-	.string "That means you don't have far\n"
-	.string "to go, do you?$"
 
 MatchCall_Text_May15::
 	.string "JAMES: There isn't a single TRAINER\n"
@@ -2522,58 +2449,6 @@ MatchCall_Text_Brendan8::
 	.string "whose lives have ended.\p"
 	.string "That's probably why it's infested\n"
 	.string "with many GHOST-type POKéMON!$"
-
-MatchCall_Text_Brendan9::
-	.string "JAMES: Hey there, {PLAYER}.\p"
-	.string "I was on my way back to the hot\n"
-	.string "spring in FRISCO SPRINGS.\p"
-	.string "But around JAGGED PASS, I ran into\n"
-	.string "some nasty-looking characters.\p"
-	.string "Those creeps…\n"
-	.string "I think they were BLACK HAND.$"
-
-MatchCall_Text_Brendan10::
-	.string "JAMES: Hi, {PLAYER}!\n"
-	.string "Did you catch the news?\p"
-	.string "They say CAPT. STERN discovered\n"
-	.string "the SEAFLOOR CAVERN while on his\l"
-	.string "submarine expedition.$"
-
-MatchCall_Text_Brendan11::
-	.string "JAMES: Hey there, {PLAYER}!\n"
-	.string "Don't you think it's awesome?\p"
-	.string "Even if you don't have a boat,\n"
-	.string "you can cross the sea using\l"
-	.string "a POKéMON's move.\p"
-	.string "And, there's a move that lets you\n"
-	.string "travel to the bottom of the sea.\p"
-	.string "Man, POKéMON can do anything!$"
-
-MatchCall_Text_Brendan12::
-	.string "JAMES: Howdy, {PLAYER}!\n"
-	.string "How are you holding up?\p"
-	.string "Ever found your way to the other\n"
-	.string "side blocked while on the sea?\p"
-	.string "Try diving deep underwater and\n"
-	.string "following trenches at the bottom.\p"
-	.string "When you get to the other side,\n"
-	.string "come up to the surface. Simple!$"
-
-MatchCall_Text_Brendan13::
-	.string "JAMES: Hey there, {PLAYER}!\p"
-	.string "How's it going? Filling up your\n"
-	.string "POKéDEX successfully?\p"
-	.string "I heard a rumor that there are\n"
-	.string "super-ancient POKéMON out there.\l"
-	.string "And not just one--three!\p"
-	.string "I'd love to catch even one…$"
-
-MatchCall_Text_Brendan14::
-	.string "JAMES: {PLAYER}!\n"
-	.string "I heard the rumors!\p"
-	.string "You beat the EISEN GYM\n"
-	.string "LEADER? Awesome!\p"
-	.string "You're getting awful close now!$"
 
 MatchCall_Text_Brendan15::
 	.string "JAMES: There isn't a TRAINER in\n"

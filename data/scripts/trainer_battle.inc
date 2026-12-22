@@ -149,8 +149,13 @@ EventSnippet_TrainerApproach::
 	return
 
 EventSnippet_RevealTrainer::
+	goto_if_eq VAR_LAST_TALKED, LOCALID_NONE, EventSnippet_RevealNobody @ a scene started the battle, nobody was talked to
 	applymovement VAR_LAST_TALKED, Movement_RevealTrainer
 	waitmovement 0
+	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
+	return
+
+EventSnippet_RevealNobody:
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 

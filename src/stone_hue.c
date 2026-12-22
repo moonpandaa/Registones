@@ -357,3 +357,19 @@ void DrainStoneHue(void)
 
 #undef tTimer
 #undef tStrength
+
+// SCARLET's magic: the room and everybody in it turns red, but text boxes stay as they are.
+// Script use: special TurnRoomRed; delay 40   (special TurnRoomBack puts the colours back)
+#define PALETTES_ROOM (PALETTES_OBJECTS | 0x1FFF)
+#define RED_STRENGTH 9
+#define COLOR_SCARLET RGB(28, 0, 5)
+
+void TurnRoomRed(void)
+{
+    BeginNormalPaletteFade(PALETTES_ROOM, 2, 0, RED_STRENGTH, COLOR_SCARLET);
+}
+
+void TurnRoomBack(void)
+{
+    BeginNormalPaletteFade(PALETTES_ROOM, 2, RED_STRENGTH, 0, COLOR_SCARLET);
+}

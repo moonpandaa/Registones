@@ -477,6 +477,22 @@ const u8 gTrainerBackPic_Leaf[] = INCGFX_U8("graphics/trainers/back_pics/leaf.pn
 const u8 gTrainerBackPic_RubySapphireBrendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan_rs.png", ".4bpp");
 const u8 gTrainerBackPic_RubySapphireMay[] = INCGFX_U8("graphics/trainers/back_pics/may_rs.png", ".4bpp");
 const u8 gTrainerBackPic_Wally[] = INCGFX_U8("graphics/trainers/back_pics/wally.png", ".4bpp");
+// Registones
+const u32 gTrainerFrontPic_James[] = INCGFX_U32("graphics/trainers/front_pics/james.png", ".4bpp.smol");
+const u16 gTrainerPalette_James[] = INCGFX_U16("graphics/trainers/front_pics/james.png", ".gbapal");
+
+const u32 gTrainerFrontPic_JamesMasked[] = INCGFX_U32("graphics/trainers/front_pics/james_masked.png", ".4bpp.smol");
+const u16 gTrainerPalette_JamesMasked[] = INCGFX_U16("graphics/trainers/front_pics/james_masked.png", ".gbapal");
+
+const u32 gTrainerFrontPic_JamesSoldier[] = INCGFX_U32("graphics/trainers/front_pics/james_soldier.png", ".4bpp.smol");
+const u16 gTrainerPalette_JamesSoldier[] = INCGFX_U16("graphics/trainers/front_pics/james_soldier.png", ".gbapal");
+
+const u32 gTrainerFrontPic_Ivory[] = INCGFX_U32("graphics/trainers/front_pics/ivory.png", ".4bpp.smol");
+const u16 gTrainerPalette_Ivory[] = INCGFX_U16("graphics/trainers/front_pics/ivory.png", ".gbapal");
+
+const u8 gTrainerBackPic_Scarlet[] = INCGFX_U8("graphics/trainers/back_pics/scarlet.png", ".4bpp");
+const u16 gTrainerBackPicPalette_Scarlet[] = INCGFX_U16("graphics/trainers/back_pics/scarlet.png", ".gbapal");
+
 const u8 gTrainerBackPic_Steven[] = INCGFX_U8("graphics/trainers/back_pics/steven.png", ".4bpp");
 const u8 gTrainerBackPic_Pokedude[] = INCGFX_U8("graphics/trainers/back_pics/pokedude.png", ".4bpp");
 const u8 gTrainerBackPic_OldMan[] = INCGFX_U8("graphics/trainers/back_pics/old_man.png", ".4bpp");
@@ -825,6 +841,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_LEADER_TATE_AND_LIZA] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderTateAndLiza, gTrainerPalette_LeaderTateAndLiza),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Scarlet, gTrainerBackPicPalette_Scarlet, sBackAnims_Hoenn), // Scarlet, when she fights at your side
     },
     [TRAINER_PIC_LEADER_JUAN] =
     {
@@ -1225,5 +1242,21 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PAINTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    },
+    [TRAINER_PIC_JAMES] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_James, gTrainerPalette_James),
+    },
+    [TRAINER_PIC_JAMES_MASKED] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_JamesMasked, gTrainerPalette_JamesMasked),
+    },
+    [TRAINER_PIC_JAMES_SOLDIER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_JamesSoldier, gTrainerPalette_JamesSoldier),
+    },
+    [TRAINER_PIC_IVORY] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Ivory, gTrainerPalette_Ivory),
     },
 };

@@ -125,6 +125,12 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scarlet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Husband;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tommy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Billy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_James;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JamesMasked;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JamesSoldier;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ivory;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlackHandA;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlackHandB;
 // End of Registones people declarations
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drake;
@@ -525,10 +531,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_CABLE_CAR] =                &gObjectEventGraphicsInfo_CableCar,
     [OBJ_EVENT_GFX_SCIENTIST_2] =              &gObjectEventGraphicsInfo_Scientist2,
     [OBJ_EVENT_GFX_DEVON_EMPLOYEE] =           &gObjectEventGraphicsInfo_DevonEmployee,
-    [OBJ_EVENT_GFX_AQUA_MEMBER_M] =            &gObjectEventGraphicsInfo_AquaMemberM,
-    [OBJ_EVENT_GFX_AQUA_MEMBER_F] =            &gObjectEventGraphicsInfo_AquaMemberF,
-    [OBJ_EVENT_GFX_MAGMA_MEMBER_M] =           &gObjectEventGraphicsInfo_MagmaMemberM,
-    [OBJ_EVENT_GFX_MAGMA_MEMBER_F] =           &gObjectEventGraphicsInfo_MagmaMemberF,
+    [OBJ_EVENT_GFX_AQUA_MEMBER_M] =            &gObjectEventGraphicsInfo_BlackHandB,
+    [OBJ_EVENT_GFX_AQUA_MEMBER_F] =            &gObjectEventGraphicsInfo_BlackHandA,
+    [OBJ_EVENT_GFX_MAGMA_MEMBER_M] =           &gObjectEventGraphicsInfo_BlackHandA,
+    [OBJ_EVENT_GFX_MAGMA_MEMBER_F] =           &gObjectEventGraphicsInfo_BlackHandB,
     [OBJ_EVENT_GFX_SIDNEY] =                   &gObjectEventGraphicsInfo_Sidney,
     [OBJ_EVENT_GFX_PHOEBE] =                   &gObjectEventGraphicsInfo_Phoebe,
     [OBJ_EVENT_GFX_GLACIA] =                   &gObjectEventGraphicsInfo_Glacia,
@@ -656,6 +662,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_HUSBAND] =                  &gObjectEventGraphicsInfo_Husband,
     [OBJ_EVENT_GFX_TOMMY] =                    &gObjectEventGraphicsInfo_Tommy,
     [OBJ_EVENT_GFX_BILLY] =                    &gObjectEventGraphicsInfo_Billy,
+    [OBJ_EVENT_GFX_JAMES] =                    &gObjectEventGraphicsInfo_James,
+    [OBJ_EVENT_GFX_JAMES_MASKED] =             &gObjectEventGraphicsInfo_JamesMasked,
+    [OBJ_EVENT_GFX_JAMES_SOLDIER] =            &gObjectEventGraphicsInfo_JamesSoldier,
+    [OBJ_EVENT_GFX_IVORY] =                    &gObjectEventGraphicsInfo_Ivory,
+    [OBJ_EVENT_GFX_BLACK_HAND_A] =             &gObjectEventGraphicsInfo_BlackHandA,
+    [OBJ_EVENT_GFX_BLACK_HAND_B] =             &gObjectEventGraphicsInfo_BlackHandB,
     // End of Registones people
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,

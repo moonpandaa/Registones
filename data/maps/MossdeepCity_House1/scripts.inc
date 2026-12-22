@@ -18,7 +18,16 @@ MossdeepCity_House1_EventScript_NeutralNature::
 	end
 
 MossdeepCity_House1_EventScript_Woman::
-	msgbox MossdeepCity_House1_Text_HusbandCanTellPokeblockMonLikes, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE07_GET, MossdeepCity_House1_EventScript_WomanInColor
+	msgbox MossdeepCity_House1_Text_NewspaperShow, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_House1_EventScript_WomanInColor::
+	msgbox MossdeepCity_House1_Text_NewspaperInColor, MSGBOX_DEFAULT
+	release
 	end
 
 MossdeepCity_House1_Text_HmmYourPokemon:
@@ -35,7 +44,13 @@ MossdeepCity_House1_Text_DoesntLikeOrDislikePokeblocks:
 	.string "It doesn't appear to like or dislike\n"
 	.string "any {POKEBLOCK}S.$"
 
-MossdeepCity_House1_Text_HusbandCanTellPokeblockMonLikes:
-	.string "My husband can tell what kind of\n"
-	.string "{POKEBLOCK}S a POKéMON likes at a glance.$"
+MossdeepCity_House1_Text_NewspaperShow:
+	.string "My husband has been reading the same\n"
+	.string "newspaper all season!\p"
+	.string "There are no words in it.$"
 
+MossdeepCity_House1_Text_NewspaperInColor:
+	.string "My husband can tell which {POKEBLOCK}S\n"
+	.string "a POKéMON likes at a glance.\p"
+	.string "That part wasn't in the show. He's just\n"
+	.string "like that.$"

@@ -4,8 +4,14 @@ MossdeepCity_House4_MapScripts::
 MossdeepCity_House4_EventScript_Woman::
 	lock
 	faceplayer
+	goto_if_unset FLAG_BADGE07_GET, MossdeepCity_House4_EventScript_WomanInTheShow
 	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_House4_EventScript_CanBattleAtSecretBases
 	msgbox MossdeepCity_House4_Text_BrotherLikesToFindBases, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_House4_EventScript_WomanInTheShow::
+	msgbox MossdeepCity_House4_Text_TwoKitchens, MSGBOX_DEFAULT
 	release
 	end
 
@@ -59,3 +65,8 @@ MossdeepCity_House4_Text_MakeSecretBase:
 MossdeepCity_House4_Text_Skitty:
 	.string "SKITTY: Miyaan?$"
 
+MossdeepCity_House4_Text_TwoKitchens:
+	.string "My little brother had a bedroom last\n"
+	.string "night. This morning it was a kitchen.\p"
+	.string "We have two kitchens now!\p"
+	.string "…And nowhere to sleep.$"

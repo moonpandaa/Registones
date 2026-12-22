@@ -436,11 +436,23 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Numel
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Thievul
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Assurance
+- Nasty Plot
+- Snarl
+- Quick Attack
+
+Grumpig
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psybeam
+- Power Gem
+- Confuse Ray
+- Bounce
 
 === TRAINER_GRUNT_MT_PYRE_1 ===
 Name: GRUNT
@@ -2261,19 +2273,23 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Mightyena
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Malamar
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Night Slash
+- Psycho Cut
+- Hypnosis
+- Topsy-Turvy
 
-Mightyena
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Numel
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Hypno
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Headbutt
+- Poison Gas
+- Disable
 
 === TRAINER_CINDY_2 ===
 Name: CINDY
@@ -9676,26 +9692,38 @@ Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TABITHA_MOSSDEEP ===
-Name: TABITHA
-Class: Magma Admin
-Pic: Magma Admin
+Name: IVORY
+Class: Magma Leader
+Pic: Ivory
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 Multi Party: Half
 
-Camerupt
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Malamar
+Level: 43
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Night Slash
+- Psycho Cut
+- Hypnosis
+- Rock Slide
 
-Mightyena
-Level: 38
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Slowking
+Level: 43
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Surf
+- Psychic
+- Yawn
+- Slack Off
 
-Golbat
-Level: 40
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Alakazam @ Sitrus Berry
+Level: 44
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+- Psychic
+- Shadow Ball
+- Reflect
+- Recover
 
 === TRAINER_EDWIN_2 ===
 Name: EDWIN
@@ -9818,7 +9846,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -9831,7 +9859,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -9856,7 +9884,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_BRENDAN_ROUTE_119_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Items: Super Potion
@@ -9898,7 +9926,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_BRENDAN_ROUTE_103_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -9911,7 +9939,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -9936,7 +9964,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_BRENDAN_ROUTE_119_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Items: Super Potion
@@ -9978,7 +10006,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_BRENDAN_ROUTE_103_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -9991,7 +10019,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_BRENDAN_ROUTE_110_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -10016,7 +10044,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_BRENDAN_ROUTE_119_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Items: Super Potion
@@ -10058,9 +10086,9 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_MAY_ROUTE_103_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -10071,9 +10099,9 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -10096,9 +10124,9 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_MAY_ROUTE_119_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
@@ -10138,9 +10166,9 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_MAY_ROUTE_103_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -10151,9 +10179,9 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_MAY_ROUTE_110_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -10176,9 +10204,9 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_MAY_ROUTE_119_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
@@ -10218,9 +10246,9 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_MAY_ROUTE_103_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -10231,9 +10259,9 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_MAY_ROUTE_110_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -10256,9 +10284,9 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_MAY_ROUTE_119_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
@@ -11343,15 +11371,23 @@ Pic: Magma Grunt F
 Gender: Female
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zubat
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Sableye
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Claw
+- Fake Out
+- Confuse Ray
+- Foul Play
 
-Poochyena
-Level: 31
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Beheeyem
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psybeam
+- Hidden Power
+- Recover
+- Headbutt
 
 === TRAINER_GRUNT_SPACE_CENTER_4 ===
 Name: GRUNT
@@ -11360,11 +11396,23 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Baltoy
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Lunatone
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Rock Slide
+- Hypnosis
+- Moonblast
+
+Solrock
+Level: 40
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Zen Headbutt
+- Rock Slide
+- Fire Spin
+- Will-O-Wisp
 
 === TRAINER_GRUNT_SPACE_CENTER_5 ===
 Name: GRUNT
@@ -11373,11 +11421,15 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Zubat
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Orbeetle
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psybeam
+- Bug Buzz
+- Reflect
+- Hypnosis
 
 === TRAINER_GRUNT_SPACE_CENTER_6 ===
 Name: GRUNT
@@ -11386,11 +11438,15 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Mightyena
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Claydol
+Level: 41
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Extrasensory
+- Ancient Power
+- Rapid Spin
+- Cosmic Power
 
 === TRAINER_GRUNT_SPACE_CENTER_7 ===
 Name: GRUNT
@@ -11399,11 +11455,23 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Check Bad Move
+AI: Basic Trainer
 
-Baltoy
-Level: 32
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Beheeyem
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Psychic
+- Signal Beam
+- Recover
+- Calm Mind
+
+Thievul
+Level: 42
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Night Slash
+- Snarl
+- Parting Shot
+- Quick Attack
 
 === TRAINER_MACEY ===
 Name: MACEY
@@ -11433,7 +11501,7 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 === TRAINER_BRENDAN_RUSTBORO_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11454,7 +11522,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_BRENDAN_RUSTBORO_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11561,7 +11629,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 === TRAINER_BRENDAN_RUSTBORO_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -11582,9 +11650,9 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_MAY_RUSTBORO_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -12888,7 +12956,7 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 === TRAINER_BRENDAN_LILYCOVE_MUDKIP ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -12913,7 +12981,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_BRENDAN_LILYCOVE_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -12938,7 +13006,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 === TRAINER_BRENDAN_LILYCOVE_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: Brendan
+Pic: James
 Gender: Male
 Music: Male
 Double Battle: No
@@ -12962,78 +13030,105 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_MAY_LILYCOVE_MUDKIP ===
 Name: JAMES
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Magma
 Double Battle: No
 AI: Basic Trainer
+Multi Party: Half
 
-Tropius
-Level: 31
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Weavile
+Level: 43
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
 
-Slugma
-Level: 32
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Metagross
+Level: 44
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Bullet Punch
+- Zen Headbutt
+- Brick Break
+- Protect
 
-Pelipper
-Level: 32
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-
-Chesnaught
-Level: 34
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Chesnaught @ Sitrus Berry
+Level: 44
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Wood Hammer
+- Hammer Arm
+- Rock Slide
+- Spiky Shield
 
 === TRAINER_MAY_LILYCOVE_TREECKO ===
 Name: JAMES
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Magma
 Double Battle: No
 AI: Basic Trainer
+Multi Party: Half
 
-Tropius
-Level: 31
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Weavile
+Level: 43
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
 
-Pelipper
-Level: 32
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Metagross
+Level: 44
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Bullet Punch
+- Zen Headbutt
+- Brick Break
+- Protect
 
-Ludicolo
-Level: 32
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-
-Armarouge-Mark-II
-Level: 34
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Armarouge-Mark-II @ Sitrus Berry
+Level: 44
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Flamethrower
+- Flash Cannon
+- Aura Sphere
+- Protect
 
 === TRAINER_MAY_LILYCOVE_TORCHIC ===
 Name: JAMES
-Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Magma
 Double Battle: No
 AI: Basic Trainer
+Multi Party: Half
 
-Tropius
-Level: 31
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Weavile
+Level: 43
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
 
-Ludicolo
-Level: 32
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Metagross
+Level: 44
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Bullet Punch
+- Zen Headbutt
+- Brick Break
+- Protect
 
-Slugma
-Level: 32
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-
-Empoleon
-Level: 34
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Empoleon @ Sitrus Berry
+Level: 44
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Protect
 
 === TRAINER_JONAH ===
 Name: JONAH
@@ -14789,9 +14884,9 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 === TRAINER_MAY_RUSTBORO_TREECKO ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
@@ -14810,9 +14905,9 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 === TRAINER_MAY_RUSTBORO_TORCHIC ===
 Name: JAMES
 Class: Rival
-Pic: May
-Gender: Female
-Music: Female
+Pic: James
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 

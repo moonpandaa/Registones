@@ -205,8 +205,8 @@
       "flag": "FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA"
     },
     {
-      "local_id": "LOCALID_MOSSDEEP_MAXIE",
-      "graphics_id": "OBJ_EVENT_GFX_MAXIE",
+      "local_id": "LOCALID_WESTVILLE_JAMES",
+      "graphics_id": "OBJ_EVENT_GFX_JAMES_SOLDIER",
       "x": 45,
       "y": 25,
       "elevation": 5,
@@ -257,6 +257,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MossdeepCity_EventScript_BlackBelt",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_WESTVILLE_IVORY",
+      "graphics_id": "OBJ_EVENT_GFX_IVORY",
+      "x": 46,
+      "y": 25,
+      "elevation": 5,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA"
     }
   ],
   "warp_events": [

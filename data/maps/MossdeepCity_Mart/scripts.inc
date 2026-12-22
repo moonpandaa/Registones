@@ -25,34 +25,80 @@ MossdeepCity_Mart_Pokemart:
 	pokemartlistend
 
 MossdeepCity_Mart_EventScript_Woman::
-	msgbox MossdeepCity_Mart_Text_ReviveIsFantastic, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Mart_EventScript_WomanInColor
+	msgbox MossdeepCity_Mart_Text_ReviveShow, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_Mart_EventScript_WomanInColor::
+	msgbox MossdeepCity_Mart_Text_ReviveInColor, MSGBOX_DEFAULT
+	release
 	end
 
 MossdeepCity_Mart_EventScript_Boy::
-	msgbox MossdeepCity_Mart_Text_MaxRepelLastsLongest, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Mart_EventScript_BoyInColor
+	msgbox MossdeepCity_Mart_Text_ToasterShow, MSGBOX_DEFAULT
+	release
+	end
+
+MossdeepCity_Mart_EventScript_BoyInColor::
+	msgbox MossdeepCity_Mart_Text_ToasterInColor, MSGBOX_DEFAULT
+	release
 	end
 
 MossdeepCity_Mart_EventScript_Sailor::
-	msgbox MossdeepCity_Mart_Text_NetAndDiveBallsRare, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Mart_EventScript_SailorInColor
+	msgbox MossdeepCity_Mart_Text_BallsShow, MSGBOX_DEFAULT
+	release
 	end
 
-MossdeepCity_Mart_Text_ReviveIsFantastic:
-	.string "REVIVE is fantastic!\p"
-	.string "Give it to a fainted POKéMON,\n"
-	.string "and the POKéMON will arise.\p"
-	.string "But be careful, REVIVE doesn't restore\n"
-	.string "the used-up PP of moves.$"
+MossdeepCity_Mart_EventScript_SailorInColor::
+	msgbox MossdeepCity_Mart_Text_BallsInColor, MSGBOX_DEFAULT
+	release
+	end
 
-MossdeepCity_Mart_Text_MaxRepelLastsLongest:
-	.string "MAX REPEL keeps all weak POKéMON away.\p"
-	.string "Out of all the REPEL sprays, it lasts\n"
-	.string "the longest.$"
+MossdeepCity_Mart_Text_ReviveShow:
+	.string "Is your POKéMON down? Is it OUT?\n"
+	.string "Then you need REVIVE!\p"
+	.string "REVIVE! It's REVIVE-tastic!\p"
+	.string "…\p"
+	.string "Who am I talking to?$"
 
-MossdeepCity_Mart_Text_NetAndDiveBallsRare:
-	.string "The NET and DIVE BALLS are rare POKé\n"
-	.string "BALLS that are only made in WESTVILLE.\p"
-	.string "A NET BALL is effective against\n"
-	.string "BUG-type and WATER-type POKéMON.\p"
-	.string "A DIVE BALL works best on POKéMON\n"
-	.string "at the bottom of the sea.$"
+MossdeepCity_Mart_Text_ReviveInColor:
+	.string "I spent six weeks selling REVIVE to\n"
+	.string "a wall.\p"
+	.string "It really does bring a fainted POKéMON\n"
+	.string "back, though.$"
 
+MossdeepCity_Mart_Text_ToasterShow:
+	.string "Oh no, Mom! The toast is burning!\p"
+	.string "Never fear, son! It's the new toaster\n"
+	.string "from MR. TONY's company!\p"
+	.string "It blinks. It blinks faster.\n"
+	.string "It blinks faster.$"
+
+MossdeepCity_Mart_Text_ToasterInColor:
+	.string "I was in a commercial for a toaster.\p"
+	.string "I don't know what that thing was, but it\n"
+	.string "was NOT a toaster.$"
+
+MossdeepCity_Mart_Text_BallsShow:
+	.string "NET BALL! For the BUG in your life!\p"
+	.string "DIVE BALL! For the fish of your dreams!\p"
+	.string "Only at WESTVILLE MART! Buy two, get\n"
+	.string "clapped at!$"
+
+MossdeepCity_Mart_Text_BallsInColor:
+	.string "NET BALLS and DIVE BALLS are only made\n"
+	.string "here in WESTVILLE.\p"
+	.string "A NET BALL works best on BUG and WATER\n"
+	.string "types. A DIVE BALL works best on\l"
+	.string "POKéMON deep down in the sea.\p"
+	.string "Nobody claps when you buy one anymore.\n"
+	.string "I sort of miss it.$"

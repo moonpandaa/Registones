@@ -26,16 +26,15 @@ MossdeepCity_House3_EventScript_DeclineSuperRod::
 	end
 
 MossdeepCity_House3_Text_YouWantSuperRod:
-	.string "Hey there, TRAINER!\n"
-	.string "A SUPER ROD really is super!\p"
-	.string "Say all you want, but this baby can\n"
-	.string "catch POKéMON off the seafloor!\p"
-	.string "What do you think?\n"
-	.string "You want it, don't you?$"
+	.string "Hey there, TRAINER! Do you like to fish?\p"
+	.string "This is the SUPER ROD. It pulls POKéMON\n"
+	.string "right up off the seafloor!\p"
+	.string "It's yours if you want it. What do you\n"
+	.string "say?$"
 
 MossdeepCity_House3_Text_SuperRodIsSuper:
-	.string "You bet, you bet!\n"
-	.string "After all, a SUPER ROD is really super!$"
+	.string "That's what I like to hear! It isn't\n"
+	.string "called SUPER for nothing!$"
 
 MossdeepCity_House3_Text_TryDroppingRodInWater:
 	.string "If there's any water, try dropping in\n"
