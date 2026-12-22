@@ -289,8 +289,10 @@ PlayersHouse_1F_Text_IsntItNiceInHere:
 
 PlayersHouse_1F_Text_MoversPokemonGoSetClock:
 	.string "The mover's POKéMON do all the work\n"
-	.string "of moving us in and cleaning up after.\l"
-	.string "This is so convenient!\p"
+	.string "of moving us in and cleaning up after.\p"
+	.string "That one put the sofa on the roof this\n"
+	.string "morning, though. Something's making all\l"
+	.string "the POKéMON dizzy lately.\p"
 	.string "{PLAYER}, your room is upstairs.\n"
 	.string "Go check it out, dear!\p"
 	.string "DAD bought you a new clock to mark\n"

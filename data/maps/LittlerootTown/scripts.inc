@@ -987,8 +987,10 @@ LittlerootTown_Text_DangerousIfYouDontHavePokemon:
 
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 	.string "Um, hi!\p"
-	.string "There are scary POKéMON outside!\n"
-	.string "I can hear their cries!\p"
+	.string "There's a POKéMON out there, and it\n"
+	.string "sounds all mixed up!\p"
+	.string "And somebody's yelling! I think it's\n"
+	.string "DR. RICHARDS!\p"
 	.string "I want to go see what's going on,\n"
 	.string "but I don't have any POKéMON…\p"
 	.string "Can you go see what's happening\n"

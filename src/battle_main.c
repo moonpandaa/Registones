@@ -3448,6 +3448,16 @@ void InitializeStartingStatus()
     STARTING_STATUS_DEFINITIONS(UNPACK_STARTING_STATUS_TO_BATTLE);
 }
 
+// Registones: until the POWER STONE is found, its signal makes every wild Pokémon start the battle confused
+static bool32 AreWildMonsRestless(void)
+{
+    if (HasAnyBattleFlags(BATTLE_TYPE_TRAINER | BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_SAFARI | BATTLE_TYPE_CATCH_TUTORIAL))
+        return FALSE;
+    if (FlagGet(FLAG_BADGE03_GET) || FlagGet(FLAG_SYS_GAME_CLEAR))
+        return FALSE;
+    return VarGet(VAR_UNUSED_0x408B) < 2;
+}
+
 static void TryDoEventsBeforeFirstTurn(void)
 {
     s32 i;
@@ -3543,6 +3553,24 @@ static void TryDoEventsBeforeFirstTurn(void)
         for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
             gBattleStruct->battlerState[battler].switchIn = TRUE;
         BattleScriptPushCursorAndCallback(BattleScript_FirstTurnSwitchInEvents);
+        gBattleStruct->eventState.beforeFirstTurn++;
+        break;
+    case FIRST_TURN_EVENTS_RESTLESS_WILD_MONS:
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+        {
+            if (IsOnPlayerSide(battler)
+             || !IsBattlerAlive(battler)
+             || gBattleMons[battler].volatiles.confusionTimer != 0
+             || !AreWildMonsRestless()
+             || !CanBeConfused(battler, battler))
+                continue;
+
+            gBattlerAttacker = battler;
+            gEffectBattler = battler;
+            gBattleMons[battler].volatiles.confusionTimer = RandomUniform(RNG_CONFUSION_TURNS, 2, B_CONFUSION_TURNS);
+            BattleScriptPushCursorAndCallback(BattleScript_RestlessWildMon);
+            return;
+        }
         gBattleStruct->eventState.beforeFirstTurn++;
         break;
     case FIRST_TURN_FAINTED_BATTLERS:

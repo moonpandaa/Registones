@@ -666,3 +666,7 @@ gSpecials::
 	def_special SetArnimFace
 	def_special SetBunkerBlocks
 	def_special LeaveCompanionBehind
+	def_special ShowSignalMap
+	def_special LightNextSignal
+	def_special RingLoudestSignal
+	def_special HideSignalMap

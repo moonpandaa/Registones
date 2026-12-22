@@ -570,6 +570,43 @@ EventScript_RegisterProfBirch::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_PC_ON
+	setvar VAR_0x8004, FALSE
+	special ShowSignalMap
+	delay 40
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ThisIsTitan, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	call LittlerootTown_ProfessorBirchsLab_EventScript_LightTwoSignals
+	call LittlerootTown_ProfessorBirchsLab_EventScript_LightTwoSignals
+	call LittlerootTown_ProfessorBirchsLab_EventScript_LightTwoSignals
+	delay 20
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_SixSignals, MSGBOX_DEFAULT
+	special RingLoudestSignal
+	delay 60
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TheLoudest, MSGBOX_DEFAULT
+	closemessage
+	special HideSignalMap
+	delay 20
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_SoYoureGoingRight, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	delay 50
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ThreePeopleILove, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ISeeSomethingInYou, MSGBOX_YESNO
+	call_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_NotSure
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesIsComing, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_WhereToGo, MSGBOX_DEFAULT
 	call LittlerootTown_ProfessorBirchsLab_EventScript_ReceivePokedex
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex, MSGBOX_DEFAULT
 	closemessage
@@ -587,6 +624,18 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	setvar VAR_LITTLEROOT_TOWN_STATE, 3
 	releaseall
 	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_LightTwoSignals::
+	special LightNextSignal
+	delay 24
+	special LightNextSignal
+	delay 24
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_NotSure::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_NotSure, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_NotSure
+	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese, MSGBOX_DEFAULT
@@ -640,8 +689,36 @@ LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer:
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Machine::
 	goto_if_ge VAR_POST_GAME_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_RegiTracker
+	goto_if_set FLAG_RECEIVED_POKEDEX_FROM_BIRCH, LittlerootTown_ProfessorBirchsLab_EventScript_LookAtSignals
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine, MSGBOX_SIGN
 	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_LookAtSignals::
+	lockall
+	playse SE_PC_ON
+	setvar VAR_0x8004, TRUE
+	specialvar VAR_RESULT, ShowSignalMap
+	delay 30
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	call_if_eq VAR_RESULT, 0, LittlerootTown_ProfessorBirchsLab_EventScript_NoSignals
+	call_if_eq VAR_RESULT, 1, LittlerootTown_ProfessorBirchsLab_EventScript_OneSignal
+	call_if_ge VAR_RESULT, 2, LittlerootTown_ProfessorBirchsLab_EventScript_ManySignals
+	closemessage
+	special HideSignalMap
+	releaseall
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_NoSignals::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_NoSignals, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_OneSignal::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_OneSignal, MSGBOX_DEFAULT
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ManySignals::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ManySignals, MSGBOX_DEFAULT
+	return
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
 	lock
@@ -776,18 +853,21 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchEnjoysRivalsHelpToo:
 	.string "And stay calm out there. I do.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
-	.string "DR. RICHARDS: So, {PLAYER}{KUN}.\p"
-	.string "I've heard so much about you from\n"
-	.string "your father.\p"
-	.string "I've heard that you don't have your\n"
-	.string "own POKéMON yet.\p"
-	.string "But the way you battled earlier,\n"
-	.string "you pulled it off with aplomb!\p"
-	.string "I guess you have your father's blood\n"
-	.string "in your veins after all!\p"
-	.string "Oh, yes. As thanks for rescuing me,\n"
-	.string "I'd like you to have the POKéMON you\l"
-	.string "used earlier.\p"
+	.string "DR. RICHARDS: Come in! Mind the wires.\n"
+	.string "And the books. And the other wires.\p"
+	.string "For nine days, every wild POKéMON in\n"
+	.string "TITAN has been like that ZIGZAGOON.\l"
+	.string "Dizzy. Scared. Lost.\p"
+	.string "The three in my BAG haven't slept\n"
+	.string "either. They cried all night, every\l"
+	.string "night.\p"
+	.string "Then you picked up {STR_VAR_1}, and\n"
+	.string "it went quiet. All by itself.\p"
+	.string "I can't explain it. You have no idea\n"
+	.string "how much I hate saying that.\p"
+	.string "But I know what it looks like when a\n"
+	.string "POKéMON makes up its mind. That one\l"
+	.string "picked YOU.\p"
 	.string "{PLAYER} received the {STR_VAR_1}!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
@@ -795,23 +875,24 @@ LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "why not nickname that {STR_VAR_1}?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
-	.string "DR. RICHARDS: If you work at POKéMON\n"
-	.string "and gain experience, I think you'll make\l"
-	.string "an extremely good TRAINER.\p"
-	.string "Your old friend {RIVAL} has been\n"
-	.string "helping me at the LAB.\p"
-	.string "{PLAYER}{KUN}, why not go say hello\n"
-	.string "to {RIVAL}? He's on ROUTE 103.$"
+	.string "DR. RICHARDS: There's something I have\n"
+	.string "to show you. But JAMES should see it,\l"
+	.string "too.\p"
+	.string "He's on ROUTE 103 for me, counting how\n"
+	.string "many POKéMON are confused.\p"
+	.string "Would you go and get him?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
-	.string "DR. RICHARDS: Great!\n"
-	.string "{RIVAL} should be happy, too.\p"
-	.string "Get {RIVAL} to teach you what it\n"
-	.string "means to be a TRAINER.$"
+	.string "DR. RICHARDS: Thank you!\p"
+	.string "The wild ones out there will all be\n"
+	.string "confused. Be kind. They're having a\l"
+	.string "worse week than we are.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
-	.string "DR. RICHARDS: Oh, don't be that way.\n"
-	.string "He's missed you, you know.$"
+	.string "DR. RICHARDS: I'd go myself, but I was\n"
+	.string "just chased around a field by a\l"
+	.string "ZIGZAGOON.\p"
+	.string "I need to sit down. Please?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	.string "DR. RICHARDS: {RIVAL}?\n"
@@ -822,16 +903,12 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	.string "you should get some rest at home.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
-	.string "DR. RICHARDS: Oh, hi, {PLAYER}{KUN}!\p"
-	.string "I heard you beat {RIVAL} on\n"
-	.string "your first try. That's excellent!\p"
-	.string "{RIVAL}'s been helping with my research\n"
-	.string "for a long time.\p"
-	.string "{RIVAL} has an extensive history as\n"
-	.string "a TRAINER already.\p"
-	.string "Here, {PLAYER}{KUN}, I ordered this for my\n"
-	.string "research, but I think you should have\l"
-	.string "this POKéDEX.$"
+	.string "DR. RICHARDS: You're back! Both of you,\n"
+	.string "and nobody's been bitten.\p"
+	.string "JAMES: I counted thirty-one confused\n"
+	.string "POKéMON. Thirty-two, if you count me.\p"
+	.string "DR. RICHARDS: Then it's getting worse.\n"
+	.string "Look at this.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
 	.string "{PLAYER} received the POKéDEX!$"
@@ -851,24 +928,24 @@ LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
 	.string "even when I'm out on fieldwork.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
-	.string "DR. RICHARDS: Countless POKéMON\n"
-	.string "await you!\p"
-	.string "Argh, I'm getting the itch to get out\n"
-	.string "and do fieldwork again!$"
+	.string "DR. RICHARDS: The loudest signal is\n"
+	.string "near OAKTOWN. Start with EXPO CITY,\l"
+	.string "and get strong.\p"
+	.string "And {PLAYER}? If it gets too strange\n"
+	.string "out there, come home. Nobody will\l"
+	.string "think less of you.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
-	.string "JAMES: Oh, wow, {PLAYER}{KUN}!\n"
-	.string "You got a POKéDEX, too!\p"
-	.string "That's great! Just like me!\n"
-	.string "I've got something for you, too!$"
+	.string "JAMES: And you'll need these. Don't\n"
+	.string "throw them all at the first ZIGZAGOON\l"
+	.string "you see.\p"
+	.string "…I'm not saying I did that.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
-	.string "JAMES: It's fun if you can get a lot of\n"
-	.string "POKéMON!\p"
-	.string "I'm going to look all over the place\n"
-	.string "because I want different POKéMON.\p"
-	.string "If I find any cute POKéMON, I'll catch\n"
-	.string "them with POKé BALLS!$"
+	.string "JAMES: I'll take the long way around\n"
+	.string "and see how far this confused stuff\l"
+	.string "goes.\p"
+	.string "See you out there, hero!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
 	.string "Oh? Your BAG's full.$"
@@ -878,18 +955,16 @@ LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 	.string "for POKéMON next?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
-	.string "JAMES: Huh…\n"
-	.string "So you got a POKéDEX, too.\p"
-	.string "Well then, here.\n"
-	.string "I'll give you these.$"
+	.string "JAMES: And you'll need these. Don't\n"
+	.string "throw them all at the first ZIGZAGOON\l"
+	.string "you see.\p"
+	.string "…I'm not saying I did that.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
-	.string "JAMES: You know it's more fun to\n"
-	.string "have a whole bunch of POKéMON.\p"
-	.string "I'm going to explore all over the place\n"
-	.string "to find different POKéMON.\p"
-	.string "If I find any cool POKéMON, you bet\n"
-	.string "I'll try to get them with POKé BALLS.$"
+	.string "JAMES: I'll take the long way around\n"
+	.string "and see how far this confused stuff\l"
+	.string "goes.\p"
+	.string "See you out there, hero!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
 	.string "Hey, your BAG's full.$"
@@ -2160,3 +2235,83 @@ LittlerootTown_ProfessorBirchsLab_Text_Level80:
 	.string "can grow up to LEVEL 80!$"
 
 
+
+LittlerootTown_ProfessorBirchsLab_Text_ThisIsTitan:
+	.string "DR. RICHARDS: This is TITAN. And this\n"
+	.string "is what woke up, nine nights ago.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_SixSignals:
+	.string "DR. RICHARDS: Six signals. Six places.\n"
+	.string "All in the same minute.\p"
+	.string "JAMES: So what are they?\p"
+	.string "DR. RICHARDS: Old. Older than TITAN.\p"
+	.string "…That's it. That's all I have. I've\n"
+	.string "checked it four hundred times.\p"
+	.string "But the POKéMON can hear them. That's\n"
+	.string "what's making them so confused.\p"
+	.string "And one of them is much, much louder\n"
+	.string "than the rest.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_TheLoudest:
+	.string "DR. RICHARDS: There. Near OAKTOWN,\n"
+	.string "across the water.\p"
+	.string "If somebody can make that one stop, I\n"
+	.string "think the POKéMON will calm down.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_SoYoureGoingRight:
+	.string "JAMES: Great! So when are you leaving?$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ThreePeopleILove:
+	.string "DR. RICHARDS: …I'm not.\p"
+	.string "The last time I chased a signal I\n"
+	.string "didn't understand, I was in a rocket.\p"
+	.string "I took three people I love with me. We\n"
+	.string "all came home. But we didn't come home\l"
+	.string "the same.\p"
+	.string "So I made a promise. Never again.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ISeeSomethingInYou:
+	.string "DR. RICHARDS: Besides, they run from\n"
+	.string "me. They don't run from you, {PLAYER}.\p"
+	.string "I've met a lot of gifted people. I've\n"
+	.string "never seen a frightened POKéMON calm\l"
+	.string "down just because someone was there.\p"
+	.string "I don't know what that is. But I'd bet\n"
+	.string "all of TITAN on it.\p"
+	.string "I can't tell you to go. I can only ask.\n"
+	.string "Will you?$"
+
+LittlerootTown_ProfessorBirchsLab_Text_NotSure:
+	.string "JAMES: Come on, {PLAYER}! You ALWAYS\n"
+	.string "wanted to be the hero. You never let\l"
+	.string "me have a turn!\p"
+	.string "DR. RICHARDS: Take your time. It's a\n"
+	.string "big thing to ask.\p"
+	.string "…Will you go?$"
+
+LittlerootTown_ProfessorBirchsLab_Text_JamesIsComing:
+	.string "JAMES: Then I'm going, too!\p"
+	.string "{PLAYER} starts the fights. I finish\n"
+	.string "them. That's how it works.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_WhereToGo:
+	.string "DR. RICHARDS: Then listen, both of\n"
+	.string "you. Go through OCTAVIA to EXPO CITY,\l"
+	.string "and win a GYM BADGE there.\p"
+	.string "I don't know what's making that noise.\n"
+	.string "Whatever it is, I want your POKéMON to\l"
+	.string "be strong when you meet it.\p"
+	.string "And you'll need this.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_NoSignals:
+	.string "The map of TITAN is on the screen.\n"
+	.string "There isn't a single light on it.\p"
+	.string "It's quiet.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_OneSignal:
+	.string "The map of TITAN is on the screen.\n"
+	.string "One last signal is glowing on it.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ManySignals:
+	.string "The map of TITAN is on the screen.\n"
+	.string "{STR_VAR_1} signals are glowing on it.$"

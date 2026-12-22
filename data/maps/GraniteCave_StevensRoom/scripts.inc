@@ -240,6 +240,10 @@ GraniteCave_StevensRoom_Text_RegiCrumbled:
 GraniteCave_StevensRoom_Text_PowerStoneHums:
 	.string "The POWER STONE is humming.\n"
 	.string "It feels warm in your hand.\p"
+	.string "And the cave is… quiet. Somewhere in\n"
+	.string "the dark, a POKéMON yawns.\p"
+	.string "This is what was making them all so\n"
+	.string "confused! It's over!\p"
 	.string "This must be what the BLACK HAND\n"
 	.string "is after…$"
 

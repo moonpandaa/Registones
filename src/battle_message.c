@@ -907,6 +907,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
     [STRINGID_HELMETTOOKHIT]                        = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} rang like a bell! The hit did normal damage."),
     [STRINGID_HELMETISDENTED]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} is dented! It can't stop another one."),
+    [STRINGID_WILDMONISRESTLESS]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is acting strangely…"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

@@ -208,8 +208,20 @@ Route101_EventScript_Youngster::
 	end
 
 Route101_EventScript_Boy::
-	msgbox Route101_Text_WildPokemonInTallGrass, MSGBOX_NPC
+	lock
+	faceplayer
+	call_if_lt VAR_UNUSED_0x408B, 2, Route101_EventScript_BoyDizzyPokemon
+	call_if_ge VAR_UNUSED_0x408B, 2, Route101_EventScript_BoyCalmPokemon
+	release
 	end
+
+Route101_EventScript_BoyDizzyPokemon::
+	msgbox Route101_Text_DizzyPokemon, MSGBOX_DEFAULT
+	return
+
+Route101_EventScript_BoyCalmPokemon::
+	msgbox Route101_Text_WildPokemonInTallGrass, MSGBOX_DEFAULT
+	return
 
 Route101_EventScript_RouteSign::
 	msgbox Route101_Text_RouteSign, MSGBOX_SIGN
@@ -221,11 +233,25 @@ Route101_EventScript_BirchsBag::
 	setflag FLAG_SYS_POKEMON_GET
 	setflag FLAG_RESCUED_BIRCH
 	fadescreen FADE_TO_BLACK
-	removeobject LOCALID_ROUTE101_ZIGZAGOON
+	setobjectxy LOCALID_ROUTE101_ZIGZAGOON, 6, 12
+	turnobject LOCALID_ROUTE101_ZIGZAGOON, DIR_WEST
 	setobjectxy LOCALID_PLAYER, 6, 13
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	special ChooseStarter
+	@ The battle is over, and so is whatever was in its head
+	delay 30
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_ROUTE101_ZIGZAGOON, Route101_Movement_ZigzagoonWakesUp
+	waitmovement 0
+	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
+	msgbox Route101_Text_ZigzagoonLooksAtYou, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	applymovement LOCALID_ROUTE101_ZIGZAGOON, Route101_Movement_ZigzagoonGoesHome
+	waitmovement 0
+	removeobject LOCALID_ROUTE101_ZIGZAGOON
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
 	waitmovement 0
 	msgbox Route101_Text_YouSavedMe, MSGBOX_DEFAULT
@@ -252,33 +278,62 @@ Route101_EventScript_HideBrendanInBedroom::
 	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
 	return
 
+Route101_Movement_ZigzagoonWakesUp:
+	delay_16
+	face_right
+	delay_16
+	face_left
+	delay_16
+	face_right
+	delay_16
+	face_down
+	delay_16
+	emote_question_mark
+	delay_16
+	step_end
+
+Route101_Movement_ZigzagoonGoesHome:
+	jump_in_place_down
+	delay_16
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
 Route101_Movement_BirchApproachPlayer:
 	walk_right
 	step_end
 
 Route101_Text_HelpMe:
-	.string "H-help me!$"
+	.string "Easy! Easy, little one!\n"
+	.string "…H-help!$"
 
 Route101_Text_PleaseHelp:
-	.string "Hello! You over there!\n"
-	.string "Please! Help!\p"
-	.string "In my BAG!\n"
-	.string "There's a POKé BALL!$"
+	.string "You there! Please, help!\p"
+	.string "It isn't angry, it's confused! It\n"
+	.string "doesn't know what it's doing!\p"
+	.string "There are POKé BALLS in my BAG!\n"
+	.string "Pick one! Quickly!$"
 
 Route101_Text_DontLeaveMe:
 	.string "Wh-Where are you going?!\n"
 	.string "Don't leave me like this!$"
 
 Route101_Text_YouSavedMe:
-	.string "DR. RICHARDS: Whew…\p"
-	.string "I was in the tall grass studying wild\n"
-	.string "POKéMON when I was jumped.\p"
-	.string "You saved me.\n"
-	.string "Thanks a lot!\p"
-	.string "Oh?\p"
-	.string "Hi, you're {PLAYER}{KUN}!\p"
-	.string "This is not the place to chat, so come\n"
-	.string "by my POKéMON LAB later, okay?$"
+	.string "DR. RICHARDS: …It stopped.\p"
+	.string "I've been running from that POKéMON\n"
+	.string "for ten minutes. I tried food. I tried\l"
+	.string "reasoning with it.\p"
+	.string "You stood next to it, and it calmed\n"
+	.string "down.\p"
+	.string "…You're {PLAYER}! Of course you are.\n"
+	.string "JAMES said you'd be home today.\p"
+	.string "Come to my LAB, right away. I have a\n"
+	.string "lot to tell you, and I'd rather not\l"
+	.string "do it in tall grass.$"
 
 Route101_Text_TakeTiredPokemonToPokeCenter:
 	.string "If POKéMON get tired, take them to\n"
@@ -296,3 +351,16 @@ Route101_Text_RouteSign:
 	.string "ROUTE 101\n"
 	.string "{UP_ARROW} BRONXTON$"
 
+
+Route101_Text_ZigzagoonLooksAtYou:
+	.string "The ZIGZAGOON blinks, like it just\n"
+	.string "woke up from a bad dream.\p"
+	.string "It takes a long look at you.$"
+
+Route101_Text_DizzyPokemon:
+	.string "The wild POKéMON around here are all\n"
+	.string "confused. One of them challenged my\l"
+	.string "shoe.\p"
+	.string "They don't mean it! If one jumps out at\n"
+	.string "you, a good battle seems to clear its\l"
+	.string "head.$"

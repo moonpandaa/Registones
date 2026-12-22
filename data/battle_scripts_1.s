@@ -4416,6 +4416,16 @@ BattleScript_TotemBoost::
 	waitmessage B_WAIT_TIME_LONG
     end3
 
+@ Registones: a wild Pokemon that can hear the signals
+BattleScript_RestlessWildMon::
+	printstring STRINGID_WILDMONISRESTLESS
+	waitmessage B_WAIT_TIME_LONG
+	volatileanimation BS_EFFECT_BATTLER, VOLATILE_CONFUSION
+	printstring STRINGID_PKMNISCONFUSED
+	waitmessage B_WAIT_TIME_SHORT
+	tryactivateitem BS_EFFECT_BATTLER, ACTIVATION_ON_STATUS_CHANGE
+	end3
+
 BattleScript_AnnounceAirLockCloudNine::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_AIRLOCKACTIVATES

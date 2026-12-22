@@ -17,14 +17,14 @@ gText_Birch_Pokemon::
 gText_Birch_MainSpeech::
 	.string "We live with POKéMON, we work with\n"
 	.string "them, and we battle at their side.\p"
-	.string "I've studied them my whole life. But\n"
-	.string "lately, something here has been\l"
-	.string "waking up.\p"
-	.string "Six signals, from six places, all\n"
-	.string "over TITAN. I don't know what they\l"
-	.string "are yet.\p"
-	.string "I only know that they're very, very\n"
-	.string "old.\p"
+	.string "I've studied them my whole life. So\n"
+	.string "believe me when I say something is\l"
+	.string "very wrong.\p"
+	.string "Nine nights ago, every wild POKéMON\n"
+	.string "in TITAN woke up confused. They walk\l"
+	.string "in circles. They bump into trees.\p"
+	.string "Something old is waking up. And I\n"
+	.string "think they can hear it.\p"
 	.string "$"
 
 gText_Birch_AndYouAre::
