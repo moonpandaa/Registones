@@ -721,7 +721,7 @@
 #define FLAG_SAVED_OLD_MAN_SALEM        0x299 // Registones: "Old Man in Peril". Also hides him
 #define FLAG_SAVED_OLD_MAN_WESTVILLE    0x29A // Registones: "Old Man in Peril". Also hides him
 #define FLAG_GOT_LEGEND_OUTFIT          0x29B // Registones: saved the old man eight times
-#define FLAG_UNUSED_0x29C  0x29C // Unused Flag
+#define FLAG_DELIVERY_RUN_DONE          0x29C // Registones: PIET got his lunch and gave you his SCARF
 #define FLAG_UNUSED_0x29D  0x29D // Unused Flag
 #define FLAG_UNUSED_0x29E  0x29E // Unused Flag
 #define FLAG_UNUSED_0x29F  0x29F // Unused Flag
