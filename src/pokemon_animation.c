@@ -5363,40 +5363,42 @@ static void Anim_FilmRegireal(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmRegireal_Gfx, sSteps);
 }
 
-// Regireal seen from behind: every few seconds the six red eyes on the back of the hand blink, one after the other
-static const u32 sRegirealEyes_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/eyes.png", ".4bpp");
+// The void that Regireal reaches out of never stops turning. Only the two lowest rows of tiles of the picture change, so only those are kept
+#define VOID_PICTURES 24
+#define VOID_SIZE     (2 * 8 * TILE_SIZE_4BPP)
+static const u32 sRegirealVoidFront_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/void_front.png", ".4bpp");
+static const u32 sRegirealVoidBack_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/void_back.png", ".4bpp");
 
-void UpdateRegirealEyes(void)
+void UpdateRegirealVoid(void)
 {
-    enum { ALL_OPEN, BLINK_1, BLINK_2, BLINK_3, BLINK_4, BLINK_5, BLINK_6, LAST_ONE_OPENS };
-    static const u8 sBlinks[][2] = // picture, how long it stays
-    {
-        {ALL_OPEN, 150}, {BLINK_1, 9}, {BLINK_2, 9}, {BLINK_3, 9}, {BLINK_4, 9}, {BLINK_5, 9}, {BLINK_6, 9}, {LAST_ONE_OPENS, 9},
-    };
-    static EWRAM_DATA u8 sStep = 0;
+    static EWRAM_DATA u8 sPicture = 0;
     static EWRAM_DATA u8 sTimer = 0;
     enum BattlerId battler;
+    u32 next;
 
-    if (gMonSpritesGfxPtr == NULL || ++sTimer < sBlinks[sStep][1])
+    if (++sTimer < 3)
         return;
     sTimer = 0;
-    sStep = (sStep + 1) % ARRAY_COUNT(sBlinks);
+    next = (sPicture + 1) % VOID_PICTURES;
 
     for (battler = 0; battler < gBattlersCount; battler++)
     {
         struct Sprite *sprite = &gSprites[gBattlerSpriteIds[battler]];
+        const u8 *pictures = (const u8 *)(IsOnPlayerSide(battler) ? sRegirealVoidBack_Gfx : sRegirealVoidFront_Gfx);
+        u8 *vram;
 
-        if (gBattlerSpriteIds[battler] >= MAX_SPRITES || !sprite->inUse)
-            continue;
-        // A trainer who hasn't thrown a ball yet stands here too, with pictures of their own
-        if (sprite->images != gMonSpritesGfxPtr->frameImages[GetBattlerPosition(battler)])
-            continue;
-        // Whatever is loaded for this battler has to be the hand itself: not a substitute, and not what it transformed into
-        if (memcmp(sprite->images[0].data, sRegirealEyes_Gfx, MON_PIC_SIZE) != 0)
+        if (gBattlerSpriteIds[battler] >= MAX_SPRITES || !sprite->inUse || sprite->oam.shape != ST_OAM_SQUARE || sprite->oam.size != ST_OAM_SIZE_3)
             continue;
 
-        RequestSpriteCopy((const u8 *)sRegirealEyes_Gfx + sBlinks[sStep][0] * MON_PIC_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, MON_PIC_SIZE, FALSE, 0);
+        // It turns only where the void is on screen right now. Its entry animation, a substitute, a trainer,
+        // or whatever it transformed into has something else here, and stays as it is
+        vram = (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP + MON_PIC_SIZE - VOID_SIZE;
+        if (memcmp(vram, pictures + sPicture * VOID_SIZE, VOID_SIZE) != 0 && memcmp(vram, pictures, VOID_SIZE) != 0)
+            continue;
+
+        RequestSpriteCopy(pictures + next * VOID_SIZE, vram, VOID_SIZE, FALSE, 0);
     }
+    sPicture = next;
 }
 
 // These come out of their ball in their second picture, which is what their entry animation starts from
