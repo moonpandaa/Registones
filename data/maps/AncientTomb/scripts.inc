@@ -25,7 +25,7 @@ AncientTomb_EventScript_NucleaScene::
 	lockall
 	msgbox AncientTomb_Text_NucleaMuttering, MSGBOX_DEFAULT
 	closemessage
-	playmoncry SPECIES_REGIELEKI, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_REGISPACE, CRY_MODE_ENCOUNTER
 	special DoSealedChamberShakingEffect_Long
 	waitmoncry
 	applymovement LOCALID_ANCIENT_TOMB_NUCLEA, Common_Movement_FaceDown
@@ -60,12 +60,14 @@ AncientTomb_EventScript_Regispace::
 	msgbox AncientTomb_Text_RegiChallenge, MSGBOX_DEFAULT
 	closemessage
 	waitse
-	playmoncry SPECIES_REGIELEKI, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_REGISPACE, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
-	setwildbattle SPECIES_REGIELEKI, 35
+	setwildbattle SPECIES_REGISPACE, 35
+	@ Its own moves: no Destiny Bond or crit setups in a boss fight
+	createmon 1, 0, SPECIES_REGISPACE, 35, abilityNum=0, hpIv=15, atkIv=15, defIv=15, speedIv=15, spAtkIv=15, spDefIv=15, move1=MOVE_SHOCK_WAVE, move2=MOVE_AIR_CUTTER, move3=MOVE_SWIFT, move4=MOVE_THUNDER_WAVE
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -138,18 +140,18 @@ AncientTomb_Text_AirBending:
 	.string "Something in there is humming.$"
 
 AncientTomb_Text_RegiChallenge:
-	.string "A huge figure floats in the dark.\n"
-	.string "A blue light hums in its chest.\p"
+	.string "A galaxy is floating in the dark.\n"
+	.string "A blue stone hums underneath it.\p"
 	.string "The walls around it stretch and bend,\n"
 	.string "like the room is breathing.\p"
-	.string "It turns to face you!$"
+	.string "It has noticed you!$"
 
 AncientTomb_Text_RegiStillAwake:
-	.string "The giant's blue light keeps\n"
-	.string "humming. It's still waiting…$"
+	.string "The blue stone keeps humming.\n"
+	.string "REGISPACE is still waiting…$"
 
 AncientTomb_Text_RegiFolded:
-	.string "The giant folded in on itself and\n"
+	.string "The galaxy folded in on itself and\n"
 	.string "vanished…\p"
 	.string "Something blue and glowing was\n"
 	.string "left behind.$"

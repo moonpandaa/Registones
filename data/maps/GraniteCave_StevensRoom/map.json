@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_GRANITE_CAVE_REGIPOWER",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(REGIGIGAS)",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(REGIPOWER)",
       "x": 7,
       "y": 9,
       "elevation": 3,

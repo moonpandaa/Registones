@@ -5112,6 +5112,12 @@ u16 GetBattleBGM(void)
         case SPECIES_REGIGIGAS:
         case SPECIES_REGIELEKI:
         case SPECIES_REGIDRAGO:
+        case SPECIES_REGIPOWER:
+        case SPECIES_REGISPACE:
+        case SPECIES_REGITIME:
+        case SPECIES_REGIMIND:
+        case SPECIES_REGISOUL:
+        case SPECIES_REGIREAL:
             return MUS_VS_REGI;
         default:
             return MUS_RG_VS_LEGEND;

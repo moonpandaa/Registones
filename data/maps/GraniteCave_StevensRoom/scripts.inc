@@ -22,7 +22,7 @@ GraniteCave_StevensRoom_EventScript_OnyxScene::
 	lockall
 	msgbox GraniteCave_StevensRoom_Text_OnyxWakeUp, MSGBOX_DEFAULT
 	closemessage
-	playmoncry SPECIES_REGIGIGAS, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_REGIPOWER, CRY_MODE_ENCOUNTER
 	special DoSealedChamberShakingEffect_Long
 	waitmoncry
 	applymovement LOCALID_GRANITE_CAVE_ONYX, Common_Movement_FaceUp
@@ -51,15 +51,22 @@ GraniteCave_StevensRoom_EventScript_Regipower::
 	lock
 	faceplayer
 	goto_if_eq VAR_UNUSED_0x408B, 0, GraniteCave_StevensRoom_EventScript_RegiAsleep
+	setvar VAR_0x8004, STONE_GLOW_POWER
+	setvar VAR_0x8005, LOCALID_GRANITE_CAVE_REGIPOWER
+	playse SE_ORB
+	special DoStoneGlowEffect
+	waitstate
 	msgbox GraniteCave_StevensRoom_Text_RegiChallenge, MSGBOX_DEFAULT
 	closemessage
 	waitse
-	playmoncry SPECIES_REGIGIGAS, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_REGIPOWER, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
-	setwildbattle SPECIES_REGIGIGAS, 17
+	setwildbattle SPECIES_REGIPOWER, 17
+	@ Its own moves: no Destiny Bond or crit setups in a boss fight
+	createmon 1, 0, SPECIES_REGIPOWER, 17, abilityNum=0, hpIv=15, atkIv=15, defIv=15, speedIv=15, spAtkIv=15, spDefIv=15, move1=MOVE_DRAGON_BREATH, move2=MOVE_ROCK_THROW, move3=MOVE_BITE, move4=MOVE_LEER
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

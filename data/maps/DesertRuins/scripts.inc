@@ -48,7 +48,7 @@ DesertRuins_EventScript_CorbysScene::
 	lockall
 	msgbox DesertRuins_Text_CorbysMuttering, MSGBOX_DEFAULT
 	closemessage
-	playmoncry SPECIES_REGIDRAGO, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_REGITIME, CRY_MODE_ENCOUNTER
 	special DoSealedChamberShakingEffect_Long
 	waitmoncry
 	applymovement LOCALID_DESERT_RUINS_CORBYS, Common_Movement_FaceDown
@@ -83,12 +83,14 @@ DesertRuins_EventScript_Regitime::
 	msgbox DesertRuins_Text_RegiChallenge, MSGBOX_DEFAULT
 	closemessage
 	waitse
-	playmoncry SPECIES_REGIDRAGO, CRY_MODE_ENCOUNTER
+	playmoncry SPECIES_REGITIME, CRY_MODE_ENCOUNTER
 	delay 40
 	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
-	setwildbattle SPECIES_REGIDRAGO, 30
+	setwildbattle SPECIES_REGITIME, 30
+	@ Its own moves: no Destiny Bond or crit setups in a boss fight
+	createmon 1, 0, SPECIES_REGITIME, 30, abilityNum=0, hpIv=15, atkIv=15, defIv=15, speedIv=15, spAtkIv=15, spDefIv=15, move1=MOVE_SNARL, move2=MOVE_HEX, move3=MOVE_ANCIENT_POWER, move4=MOVE_CONFUSE_RAY
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartRegiBattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE
@@ -194,17 +196,18 @@ DesertRuins_Text_SomethingTicking:
 	.string "Tick… tock… tick… tock…$"
 
 DesertRuins_Text_RegiChallenge:
-	.string "A huge figure stands in the dark.\n"
-	.string "A green light pulses in its chest\l"
-	.string "like the hand of a clock.\p"
+	.string "A hooded figure floats in the dark.\n"
+	.string "A green stone swings from its hands\l"
+	.string "like the pendulum of a clock.\p"
 	.string "It turns to face you!$"
 
 DesertRuins_Text_RegiStillAwake:
-	.string "The giant's light keeps ticking.\n"
-	.string "It's still waiting…$"
+	.string "The green stone keeps ticking.\n"
+	.string "REGITIME is still waiting…$"
 
 DesertRuins_Text_RegiCrumbled:
-	.string "The giant crumbled into sand…\p"
+	.string "The cloak fell. There was nothing\n"
+	.string "inside it but sand…\p"
 	.string "Something green and glowing was\n"
 	.string "left behind.$"
 
