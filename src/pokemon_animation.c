@@ -206,6 +206,11 @@ static void Anim_ShakeGlowBlue_Slow(struct Sprite *sprite);
 static void Anim_ShakeGlowBlack_Slow(struct Sprite *sprite);
 static void Anim_ShakeGlowWhite_Slow(struct Sprite *sprite);
 static void Anim_EyeOpen(struct Sprite *sprite);
+static void Anim_FilmRegipower(struct Sprite *sprite);
+static void Anim_FilmRegispace(struct Sprite *sprite);
+static void Anim_FilmRegitime(struct Sprite *sprite);
+static void Anim_FilmRegisoul(struct Sprite *sprite);
+static void Anim_FilmRegireal(struct Sprite *sprite);
 static void Anim_ShakeGlowPurple_Slow(struct Sprite *sprite);
 
 static void WaitAnimEnd(struct Sprite *sprite);
@@ -398,6 +403,11 @@ static void (*const sMonAnimFunctions[])(struct Sprite *sprite) =
     [ANIM_SHAKE_GLOW_WHITE_SLOW]             = Anim_ShakeGlowWhite_Slow,
     [ANIM_SHAKE_GLOW_PURPLE_SLOW]            = Anim_ShakeGlowPurple_Slow,
     [ANIM_EYE_OPEN]                          = Anim_EyeOpen,
+    [ANIM_FILM_REGIPOWER]                    = Anim_FilmRegipower,
+    [ANIM_FILM_REGISPACE]                    = Anim_FilmRegispace,
+    [ANIM_FILM_REGITIME]                     = Anim_FilmRegitime,
+    [ANIM_FILM_REGISOUL]                     = Anim_FilmRegisoul,
+    [ANIM_FILM_REGIREAL]                     = Anim_FilmRegireal,
 };
 
 // Each back anim set has 3 possible animations depending on nature
@@ -5238,4 +5248,127 @@ static void Anim_EyeOpen(struct Sprite *sprite)
         sprite->callback = WaitAnimEnd;
     }
     TryFlipX(sprite);
+}
+
+// Film strips: entry animations with as many hand-drawn pictures as they need, instead of the usual two.
+// The pictures are uncompressed and are copied from the ROM straight over the sprite, so they cost no memory.
+// They have to use the species' own palette. The strip always comes to rest on the species' normal picture.
+struct FilmStep
+{
+    u8 picture;
+    u8 ticks; // 0 ends the strip
+    s8 shake; // trembles this far to either side
+    s8 lift;  // hangs this far above its usual place
+};
+
+static void PlayFilmStrip(struct Sprite *sprite, const u32 *pictures, const struct FilmStep *steps)
+{
+    const struct FilmStep *step = &steps[sprite->data[3]];
+
+    if (step->ticks == 0)
+    {
+        sprite->x2 = 0;
+        sprite->y2 = 0;
+        RequestSpriteFrameImageCopy(0, sprite->oam.tileNum, sprite->images, FALSE);
+        sprite->callback = WaitAnimEnd;
+        return;
+    }
+
+    if (sprite->data[2] == 0)
+        RequestSpriteCopy((const u8 *)pictures + step->picture * MON_PIC_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, MON_PIC_SIZE, FALSE, 0);
+
+    sprite->x2 = (sprite->data[2] & 2) ? step->shake : -step->shake;
+    sprite->y2 = -step->lift;
+    if (++sprite->data[2] >= step->ticks)
+    {
+        sprite->data[2] = 0;
+        sprite->data[3]++;
+    }
+}
+
+static const u32 sFilmRegipower_Gfx[] = INCGFX_U32("graphics/pokemon/regipower/film.png", ".4bpp");
+static const u32 sFilmRegispace_Gfx[] = INCGFX_U32("graphics/pokemon/regispace/film.png", ".4bpp");
+static const u32 sFilmRegitime_Gfx[] = INCGFX_U32("graphics/pokemon/regitime/film.png", ".4bpp");
+static const u32 sFilmRegisoul_Gfx[] = INCGFX_U32("graphics/pokemon/regisoul/film.png", ".4bpp");
+static const u32 sFilmRegireal_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/film.png", ".4bpp");
+
+// Regimon's stone head wakes, cracks and bursts, and the soul comes up out of it. The head stays where it is.
+// The smoke turns one way and the five dots spin round the stone the other way until both come to rest
+static void Anim_FilmRegisoul(struct Sprite *sprite)
+{
+    static const struct FilmStep sSteps[] =
+    {
+        {0, 26}, {1, 12}, {2, 12, 1}, {3, 12, 1},
+        {4, 4}, {5, 4}, {6, 5}, {7, 5},
+        {8, 4}, {9, 4}, {10, 4}, {11, 4}, {12, 4}, {13, 4}, {14, 4}, {15, 5}, {16, 5},
+        {17, 5}, {18, 5}, {19, 5}, {20, 6}, {21, 6}, {22, 7}, {23, 7}, {24, 8},
+        {0, 0},
+    };
+    PlayFilmStrip(sprite, sFilmRegisoul_Gfx, sSteps);
+}
+
+// The crystal swings on its chain, the eyes light one after the other, and it drifts up and down in the air
+static void Anim_FilmRegitime(struct Sprite *sprite)
+{
+    static const struct FilmStep sSteps[] =
+    {
+        {0, 10},
+        {1, 6, 0, 0}, {2, 6, 0, 1}, {3, 6, 0, 1}, {4, 6, 0, 1}, {5, 6, 0, 0}, {6, 6, 0, -1},
+        {7, 6, 0, -2}, {8, 6, 0, -3}, {9, 6, 0, -3}, {10, 6, 0, -3}, {11, 6, 0, -2}, {12, 6, 0, -1},
+        {1, 6, 0, 0}, {2, 6, 0, 1}, {3, 6, 0, 1}, {4, 6, 0, 1}, {5, 6, 0, 0}, {6, 6, 0, 0},
+        {0, 0},
+    };
+    PlayFilmStrip(sprite, sFilmRegitime_Gfx, sSteps);
+}
+// The surge starts at the tip of the tail, runs up the whole body and lights the jaws
+static void Anim_FilmRegipower(struct Sprite *sprite)
+{
+    static const struct FilmStep sSteps[] =
+    {
+        {0, 8},
+        {1, 4}, {2, 4}, {3, 4}, {4, 4}, {5, 4}, {6, 4}, {7, 4}, {8, 4}, {9, 4}, {10, 4},
+        {11, 6, 2}, {12, 4, 2}, {11, 6, 2}, {12, 4, 1}, {11, 6, 1}, {13, 8},
+        {0, 0},
+    };
+    PlayFilmStrip(sprite, sFilmRegipower_Gfx, sSteps);
+}
+
+// Only the stone at first. It cracks, and a galaxy pours up out of it and slowly stops turning
+static void Anim_FilmRegispace(struct Sprite *sprite)
+{
+    static const struct FilmStep sSteps[] =
+    {
+        {0, 18}, {1, 14, 1},
+        {2, 4}, {3, 4}, {4, 4}, {5, 4}, {6, 5},
+        {7, 5}, {8, 5}, {9, 5}, {10, 5}, {11, 5}, {12, 5}, {13, 6}, {14, 6}, {15, 6}, {16, 7}, {17, 7}, {18, 8}, {19, 8},
+        {0, 0},
+    };
+    PlayFilmStrip(sprite, sFilmRegispace_Gfx, sSteps);
+}
+
+// The mirror hangs shut. Its eyes light up two by two, then it shatters outward and the shards stay in the air like wings
+static void Anim_FilmRegireal(struct Sprite *sprite)
+{
+    static const struct FilmStep sSteps[] =
+    {
+        {0, 16}, {1, 8}, {2, 8}, {3, 16},
+        {4, 12, 1}, {5, 10, 1},
+        {6, 3}, {7, 3}, {8, 3}, {9, 4}, {10, 7}, {11, 5},
+        {0, 0},
+    };
+    PlayFilmStrip(sprite, sFilmRegireal_Gfx, sSteps);
+}
+
+// These come out of their ball in their second picture, which is what their entry animation starts from
+bool32 DoesMonEnterOnSecondPicture(enum Species species)
+{
+    switch (gSpeciesInfo[species].frontAnimId)
+    {
+    case ANIM_FILM_REGISPACE:
+    case ANIM_FILM_REGISOUL:
+    case ANIM_FILM_REGIREAL:
+        return TRUE;
+    default:
+        return FALSE;
+    }
 }

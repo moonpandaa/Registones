@@ -22783,6 +22783,167 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_VoltTackle,
     },
 
+    // Registones: Regipower's signature move
+    [MOVE_OVERLOAD] =
+    {
+        .name = COMPOUND_STRING("Overload"),
+        .description = COMPOUND_STRING(
+            "Strikes with raw power. High\n"
+            "critical-hit ratio."),
+        .effect = EFFECT_HIT,
+        .power = 110,
+        .type = TYPE_DRAGON,
+        .accuracy = 90,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .metronomeBanned = TRUE,
+        .criticalHitStage = 1,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Eternabeam,
+    },
+
+    // Registones: Regispace's signature move
+    [MOVE_WORMHOLE] =
+    {
+        .name = COMPOUND_STRING("Wormhole"),
+        .description = COMPOUND_STRING(
+            "Attacks from a hole in space.\n"
+            "Never misses. Beats Protect."),
+        .effect = EFFECT_HIT,
+        .power = 90,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .ignoresProtect = TRUE,
+        .ignoresSubstitute = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FEINT,
+            .argument.brokeProtect = B_MSG_BROKE_THROUGH_PROTECT,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_HyperspaceHole,
+    },
+
+    // Registones: Regitime's signature move
+    [MOVE_STOLEN_TIME] =
+    {
+        .name = COMPOUND_STRING("Stolen Time"),
+        .description = COMPOUND_STRING(
+            "Steals time from the foe. Heals\n"
+            "half the damage dealt."),
+        .effect = EFFECT_HIT,
+        .power = 85,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .healingMove = B_HEAL_BLOCKING >= GEN_6,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_ABSORB,
+            .argument.absorbPercentage = 50,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_RoarOfTime,
+    },
+
+    // Registones: Regimind's signature move
+    [MOVE_MIND_STARE] =
+    {
+        .name = COMPOUND_STRING("Mind Stare"),
+        .description = COMPOUND_STRING(
+            "An eye that sees everything.\n"
+            "Always lowers Sp. Atk."),
+        .effect = EFFECT_HIT,
+        .power = 85,
+        .type = TYPE_PSYCHIC,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .spAtk = 1,
+            .chance = 100,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_FreezingGlare,
+    },
+
+    // Registones: Regisoul's signature move
+    [MOVE_SOUL_FLARE] =
+    {
+        .name = COMPOUND_STRING("Soul Flare"),
+        .description = COMPOUND_STRING(
+            "Burns the foe with the fire\n"
+            "of a soul. May cause a burn."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .metronomeBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 30,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_COOL,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_InfernalParade,
+    },
+
+    // Registones: Regireal's signature move
+    [MOVE_REALITY_BREAK] =
+    {
+        .name = COMPOUND_STRING("Reality Break"),
+        .description = COMPOUND_STRING(
+            "Shatters what is real. Ignores\n"
+            "stat boosts and Abilities."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_FAIRY,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .ignoresTargetAbility = TRUE,
+        .ignoresTargetDefenseEvasionStages = TRUE,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_DiamondStorm,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

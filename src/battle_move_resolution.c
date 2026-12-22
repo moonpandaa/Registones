@@ -16,6 +16,7 @@
 #include "move.h"
 #include "test_runner.h"
 #include "overworld.h"
+#include "regimon.h"
 #include "constants/battle_move_resolution.h"
 #include "constants/songs.h"
 
@@ -3196,6 +3197,7 @@ static bool32 TryMoveDamageUpdate(struct BattleCalcValues *cv)
             hpLost = hpBefore - gBattleMons[cv->battlerDef].hp;
             if (hpLost != 0)
                 gBattleStruct->innardsOutHpLost[cv->battlerDef] += hpLost;
+            Regimon_NoteDamage(cv->battlerAtk, cv->battlerDef, cv->move, hpBefore, gBattleMons[cv->battlerDef].hp);
 
             gProtectStructs[cv->battlerDef].assuranceDoubled = TRUE;
             gProtectStructs[cv->battlerDef].revengeDoubled |= 1u << cv->battlerAtk;
@@ -4503,6 +4505,7 @@ static enum MoveEndResult MoveEndFaintBlock(struct BattleCalcValues *cv)
                  && !IsBattlerAlly(cv->battlerAtk, battlerDef))
                 {
                     gBattleStruct->passiveHpUpdate[cv->battlerAtk] = gBattleMons[cv->battlerAtk].hp;
+                    Regimon_NoteDestinyBond(battlerDef);
                     BattleScriptCall(BattleScript_DestinyBondTakesLife);
                     // Hack: don't change result here so that Faint Target's script plays first
                 }

@@ -18,6 +18,7 @@
 #include "battle_main.h"
 #include "battle_stat_change.h"
 #include "config_changes.h"
+#include "regimon.h"
 #include "constants/battle.h"
 #include "move.h"
 #include "party_menu.h"
@@ -11394,6 +11395,7 @@ void SetValuesOnFaint(enum BattlerId battler)
         if (gBattleResults.playerFaintCounter < 255)
             gBattleResults.playerFaintCounter++;
         AdjustFriendshipOnBattleFaint(battler);
+        Regimon_NoteFaint(battler);
         gSideTimers[B_SIDE_PLAYER].retaliateTimer = 2;
     }
     else

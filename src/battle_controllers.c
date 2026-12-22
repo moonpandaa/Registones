@@ -2046,7 +2046,11 @@ void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 
     gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
     gSprites[gBattlerSpriteIds[battler]].data[2] = species;
     gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
-    StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
+    // Some entry animations start on another picture than the one the Pokémon ends up in
+    if (!IsOnPlayerSide(battler) && DoesMonEnterOnSecondPicture(species))
+        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 1);
+    else
+        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
     gSprites[gBattlerSpriteIds[battler]].invisible = TRUE;
     gSprites[gBattlerSpriteIds[battler]].callback = SpriteCallbackDummy;
 

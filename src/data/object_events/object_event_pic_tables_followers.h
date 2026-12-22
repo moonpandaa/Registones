@@ -6697,5 +6697,23 @@ static const struct SpriteFrameImage sPicTable_Pecharunt[] = {
 static const struct SpriteFrameImage sPicTable_Regimon[] = {
     overworld_ascending_frames(gObjectEventPic_Regimon, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Regipower[] = {
+    overworld_ascending_frames(gObjectEventPic_Regipower, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Regispace[] = {
+    overworld_ascending_frames(gObjectEventPic_Regispace, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Regitime[] = {
+    overworld_ascending_frames(gObjectEventPic_Regitime, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Regimind[] = {
+    overworld_ascending_frames(gObjectEventPic_Regimind, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Regisoul[] = {
+    overworld_ascending_frames(gObjectEventPic_Regisoul, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_Regireal[] = {
+    overworld_ascending_frames(gObjectEventPic_Regireal, 4, 4),
+};
 
 #endif //OW_POKEMON_OBJECT_EVENTS

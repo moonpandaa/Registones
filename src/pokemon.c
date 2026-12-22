@@ -47,6 +47,7 @@
 #include "random.h"
 #include "random_mon_generation.h"
 #include "recorded_battle.h"
+#include "regimon.h"
 #include "regions.h"
 #include "rtc.h"
 #include "sound.h"
@@ -481,6 +482,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #endif
 
 #include "data/pokemon/teachable_learnsets.h"
+#include "data/pokemon/registones_teachables.h"
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"
 #include "data/pokemon/form_change_tables.h"
@@ -4373,6 +4375,11 @@ bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct Evoluti
             break;
         case IF_NOT_REGION:
             if (GetCurrentRegion() != params[i].arg1)
+                currentCondition = TRUE;
+            break;
+        // Registones
+        case IF_REGIMON_CHALLENGE:
+            if (Regimon_IsChallengeDone(params[i].arg1))
                 currentCondition = TRUE;
             break;
         case CONDITIONS_END:

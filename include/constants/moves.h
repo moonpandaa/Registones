@@ -910,6 +910,13 @@ enum __attribute__((packed)) Move
     MOVE_VIBRANIUM_REBOUND = MOVES_COUNT_GEN9,
     MOVE_ARC_BEAM,
     MOVE_STORM_HAMMER,
+    // Registones: what each of Regimon's forms learns as it evolves
+    MOVE_OVERLOAD,
+    MOVE_WORMHOLE,
+    MOVE_STOLEN_TIME,
+    MOVE_MIND_STARE,
+    MOVE_SOUL_FLARE,
+    MOVE_REALITY_BREAK,
     MOVES_COUNT_REGISTONES,
 
     MOVES_COUNT = MOVES_COUNT_REGISTONES,

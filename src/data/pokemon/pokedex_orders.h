@@ -734,9 +734,15 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_REGIDRAGO,
     NATIONAL_DEX_REGIELEKI,
     NATIONAL_DEX_REGIGIGAS,
+    NATIONAL_DEX_REGIMIND, // Registones
     NATIONAL_DEX_REGIMON, // Registones
+    NATIONAL_DEX_REGIPOWER, // Registones
+    NATIONAL_DEX_REGIREAL, // Registones
     NATIONAL_DEX_REGIROCK,
+    NATIONAL_DEX_REGISOUL, // Registones
+    NATIONAL_DEX_REGISPACE, // Registones
     NATIONAL_DEX_REGISTEEL,
+    NATIONAL_DEX_REGITIME, // Registones
     NATIONAL_DEX_RELICANTH,
     NATIONAL_DEX_RELLOR,
     NATIONAL_DEX_REMORAID,
@@ -1140,6 +1146,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_JIRACHI,
     NATIONAL_DEX_POLTCHAGEIST,
     // 2.6 lbs / 1.2 kg
+    NATIONAL_DEX_REGISPACE, // Registones
     NATIONAL_DEX_SHEDINJA,
     NATIONAL_DEX_SWABLU,
     NATIONAL_DEX_BUDEW,
@@ -1290,6 +1297,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_DOUBLADE,
     NATIONAL_DEX_SCORBUNNY,
     // 10.6 lbs / 4.8 kg
+    NATIONAL_DEX_REGITIME, // Registones
     NATIONAL_DEX_SALANDIT,
     NATIONAL_DEX_HATTREM,
     // 10.8 lbs / 4.9 kg
@@ -1469,6 +1477,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 18.3 lbs / 8.3 kg
     NATIONAL_DEX_CLAUNCHER,
     // 18.5 lbs / 8.4 kg
+    NATIONAL_DEX_REGIMIND, // Registones
     NATIONAL_DEX_SPEWPA,
     // 18.7 lbs / 8.5 kg
     NATIONAL_DEX_CHARMANDER,
@@ -2410,6 +2419,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_SLOWKING_GALARIAN,
     NATIONAL_DEX_ZEBSTRIKA,
     // 176.4 lbs / 80.0 kg
+    NATIONAL_DEX_REGISOUL, // Registones
     NATIONAL_DEX_REGIMON, // Registones
     NATIONAL_DEX_KANGASKHAN,
     NATIONAL_DEX_STARMIE,
@@ -2628,6 +2638,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 283.5 lbs / 128.6 kg
     NATIONAL_DEX_TANGROWTH,
     // 286.6 lbs / 130.0 kg
+    NATIONAL_DEX_REGIREAL, // Registones
     NATIONAL_DEX_MACHAMP,
     NATIONAL_DEX_WAILMER,
     // 287.3 lbs / 130.3 kg
@@ -2798,6 +2809,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_IRON_THORNS,
     NATIONAL_DEX_KORAIDON,
     // 672.4 lbs / 305.0 kg
+    NATIONAL_DEX_REGIPOWER, // Registones
     //NATIONAL_DEX_GYARADOS_MEGA,
     NATIONAL_DEX_ZYGARDE,//_50,
     //NATIONAL_DEX_ZYGARDE_50_POWER_CONSTRUCT,
@@ -4055,6 +4067,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_ESPATHRA,
     NATIONAL_DEX_CHIEN_PAO,
     // 6'07" / 2.0m
+    NATIONAL_DEX_REGIMIND, // Registones
     NATIONAL_DEX_VENUSAUR,
     NATIONAL_DEX_EKANS,
     //NATIONAL_DEX_ARCANINE_HISUIAN,
@@ -4154,6 +4167,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_CALYREX_SHADOW,
     NATIONAL_DEX_URSALUNA,
     // 8'02" / 2.5m
+    NATIONAL_DEX_REGITIME, // Registones
     NATIONAL_DEX_LAPRAS,
     //NATIONAL_DEX_TYRANITAR_MEGA,
     //NATIONAL_DEX_SHARPEDO_MEGA,
@@ -4178,6 +4192,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_AURORUS,
     NATIONAL_DEX_TING_LU,
     // 9'02" / 2.8m
+    NATIONAL_DEX_REGIREAL, // Registones
     NATIONAL_DEX_GOLURK,
     NATIONAL_DEX_COALOSSAL,
     NATIONAL_DEX_ZACIAN,//_HERO,
@@ -4187,6 +4202,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_ZAMAZENTA,//_HERO,
     //NATIONAL_DEX_ZAMAZENTA_CROWNED_SHIELD,
     // 9'10" / 3.0m
+    NATIONAL_DEX_REGISOUL, // Registones
     //NATIONAL_DEX_WEEZING_GALARIAN,
     //NATIONAL_DEX_THUNDURUS_THERIAN,
     NATIONAL_DEX_KYUREM,
@@ -4238,6 +4254,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_NAGANADEL,
     NATIONAL_DEX_DUDUNSPARCE,//_TWO_SEGMENT,
     // 12'02" / 3.7m
+    NATIONAL_DEX_REGIPOWER, // Registones
     NATIONAL_DEX_REGIGIGAS,
     // 12'06" / 3.8m
     NATIONAL_DEX_HO_OH,
@@ -4250,6 +4267,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_DRAGONAIR,
     NATIONAL_DEX_LUNALA,
     // 13'09" / 4.2m
+    NATIONAL_DEX_REGISPACE, // Registones
     NATIONAL_DEX_PALKIA,
     //NATIONAL_DEX_NECROZMA_DAWN_WINGS,
     // 14'09" / 4.5m

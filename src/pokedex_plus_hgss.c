@@ -44,6 +44,7 @@
 #include "trainer_pokemon_sprites.h"
 #include "trig.h"
 #include "window.h"
+#include "regimon.h"
 #include "constants/abilities.h"
 #include "constants/form_change_types.h"
 #include "constants/items.h"
@@ -3812,6 +3813,18 @@ static void PrintEvolutionTargetSpeciesAndMethod(u8 taskId, enum Species species
                 case IF_KNOWS_MOVE_TYPE:
                     StringAppend(gStringVar4, gTypesInfo[evolutions[i].params[j].arg1].name);
                     StringAppend(gStringVar4, COMPOUND_STRING(" move"));
+                    break;
+                // Registones
+                case IF_REGIMON_CHALLENGE:
+                    switch ((enum RegimonChallenge)evolutions[i].params[j].arg1)
+                    {
+                    case REGIMON_CHALLENGE_POWER: StringAppend(gStringVar4, COMPOUND_STRING("5 critical KOs")); break;
+                    case REGIMON_CHALLENGE_SPACE: StringAppend(gStringVar4, COMPOUND_STRING("10 first-strike KOs")); break;
+                    case REGIMON_CHALLENGE_TIME: StringAppend(gStringVar4, COMPOUND_STRING("at midnight")); break;
+                    case REGIMON_CHALLENGE_MIND: StringAppend(gStringVar4, COMPOUND_STRING("survive 10 special hits")); break;
+                    case REGIMON_CHALLENGE_SOUL: StringAppend(gStringVar4, COMPOUND_STRING("Destiny Bond KO")); break;
+                    case REGIMON_CHALLENGE_REALITY: StringAppend(gStringVar4, COMPOUND_STRING("win in 3 weathers")); break;
+                    }
                     break;
                 case IF_REGION:
                 case IF_NOT_REGION:

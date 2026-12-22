@@ -1695,6 +1695,13 @@ enum __attribute__((packed)) Species
     SPECIES_ARMAROUGE_MARK_II, // Registones: Iron Man final stage
     SPECIES_MUK_SYMBIOTE, // Registones: Eddy's (Venom) gym 4 ace
     SPECIES_REGIMON, // Registones: the plain Regi the player gets after gym 8
+    // Registones: the six forms Regimon can evolve into, one for each stone
+    SPECIES_REGIPOWER,
+    SPECIES_REGISPACE,
+    SPECIES_REGITIME,
+    SPECIES_REGIMIND,
+    SPECIES_REGISOUL,
+    SPECIES_REGIREAL,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

@@ -65,6 +65,7 @@
 #include "util.h"
 #include "wild_encounter.h"
 #include "window.h"
+#include "regimon.h"
 #include "constants/abilities.h"
 #include "constants/battle_ai.h"
 #include "constants/battle_move_effects.h"
@@ -5067,6 +5068,7 @@ static void RunTurnActionsFunctions(void)
 static void HandleEndTurn_BattleWon(void)
 {
     gCurrentActionFuncId = 0;
+    Regimon_NoteBattleWon();
 
     if (HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {

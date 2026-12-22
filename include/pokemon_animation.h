@@ -191,10 +191,16 @@ enum AnimFunctionIDs
     ANIM_SHAKE_GLOW_WHITE_SLOW,
     ANIM_SHAKE_GLOW_PURPLE_SLOW,
     ANIM_EYE_OPEN,
+    ANIM_FILM_REGIPOWER,
+    ANIM_FILM_REGISPACE,
+    ANIM_FILM_REGITIME,
+    ANIM_FILM_REGISOUL,
+    ANIM_FILM_REGIREAL,
     ANIM_COUNT,
 };
 
 enum BackAnim GetSpeciesBackAnimSet(enum Species species);
+bool32 DoesMonEnterOnSecondPicture(enum Species species);
 void LaunchAnimationTaskForFrontSprite(struct Sprite *sprite, enum AnimFunctionIDs frontAnimId);
 void StartMonSummaryAnimation(struct Sprite *sprite, enum AnimFunctionIDs frontAnimId);
 void LaunchAnimationTaskForBackSprite(struct Sprite *sprite, enum BackAnim backAnimSet);
