@@ -75,8 +75,8 @@
 #define FLAG_HIDE_WESTVILLE_GYM_SCARLET    0x35 // Registones: she is helping at the SPACE CENTER
 #define FLAG_HIDE_SHOAL_CAVE_BLACK_HAND    0x36 // Registones: IVORY, JAMES and two soldiers
 #define FLAG_HIDE_SHOAL_CAVE_REGIMIND      0x37 // Registones
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
+#define FLAG_HIDE_SALEM_MASKED_BOY    0x38 // Registones
+#define FLAG_HIDE_SALEM_JAMES         0x39 // Registones: the same boy without the mask
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag

@@ -8,8 +8,19 @@ LilycoveCity_OnTransition:
 	setvar VAR_CONTEST_HALL_STATE, 0
 	setflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
-	call Common_EventScript_SetupRivalGfxId
+	call LilycoveCity_EventScript_SetMaskedBoy
 	end
+
+@ Registones: JAMES went after the BLACK HAND alone. IVORY sends him back with a mask on.
+@ VAR_SALEM_STATE: 0 = the masked boy is waiting (from the sixth badge on), 1 = you know who he is
+LilycoveCity_EventScript_SetMaskedBoy::
+	setflag FLAG_HIDE_SALEM_MASKED_BOY
+	setflag FLAG_HIDE_SALEM_JAMES
+	setvar VAR_TEMP_1, 0
+	goto_if_unset FLAG_BADGE06_GET, Common_EventScript_NopReturn
+	goto_if_ge VAR_SALEM_STATE, 1, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 1
+	return
 
 LilycoveCity_OnLoad:
 	call_if_unset FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_SetWailmerMetatiles
@@ -224,171 +235,170 @@ LilycoveCity_EventScript_AquaGrunt4::
 	msgbox LilycoveCity_Text_IfWorldBecomesOurs, MSGBOX_NPC
 	end
 
-LilycoveCity_EventScript_Rival::
-	lock
-	faceplayer
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, LilycoveCity_EventScript_May
-	goto_if_eq VAR_RESULT, FEMALE, LilycoveCity_EventScript_Brendan
+LilycoveCity_EventScript_MaskedBoyTrigger1::
+	lockall
+	call LilycoveCity_EventScript_SomethingLands
+	applymovement LOCALID_PLAYER, LilycoveCity_Movement_PlayerToRoad1
+	goto LilycoveCity_EventScript_MaskedBoyScene
 	end
 
-LilycoveCity_EventScript_May::
-	playbgm MUS_ENCOUNTER_MAY, TRUE
-	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattleAgain
-	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_MayAskToBattle
-	goto_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DeclineMayBattle
-	msgbox LilycoveCity_Text_MayWontBeBeaten, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, LilycoveCity_EventScript_BattleMayTreecko
-	case 1, LilycoveCity_EventScript_BattleMayTorchic
-	case 2, LilycoveCity_EventScript_BattleMayMudkip
+LilycoveCity_EventScript_MaskedBoyTrigger2::
+	lockall
+	call LilycoveCity_EventScript_SomethingLands
+	applymovement LOCALID_PLAYER, LilycoveCity_Movement_PlayerToRoad2
+	goto LilycoveCity_EventScript_MaskedBoyScene
 	end
 
-LilycoveCity_EventScript_MayAskToBattleAgain::
-	msgbox LilycoveCity_Text_MayBattleMe, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_MayAskToBattle::
-	msgbox LilycoveCity_Text_MayShoppingLetsBattle, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_DeclineMayBattle::
-	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
-	msgbox LilycoveCity_Text_MayNotRaisingPokemon, MSGBOX_DEFAULT
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	release
+LilycoveCity_EventScript_MaskedBoyTrigger3::
+	lockall
+	call LilycoveCity_EventScript_SomethingLands
+	applymovement LOCALID_PLAYER, LilycoveCity_Movement_PlayerToRoad3
+	goto LilycoveCity_EventScript_MaskedBoyScene
 	end
 
-LilycoveCity_EventScript_Brendan::
-	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
-	call_if_set FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattleAgain
-	call_if_unset FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE, LilycoveCity_EventScript_BrendanAskToBattle
-	goto_if_eq VAR_RESULT, NO, LilycoveCity_EventScript_DeclineBrendanBattle
-	msgbox LilycoveCity_Text_BrendanWontBeBeaten, MSGBOX_DEFAULT
-	switch VAR_STARTER_MON
-	case 0, LilycoveCity_EventScript_BattleBrendanTreecko
-	case 1, LilycoveCity_EventScript_BattleBrendanTorchic
-	case 2, LilycoveCity_EventScript_BattleBrendanMudkip
+LilycoveCity_EventScript_MaskedBoyTrigger4::
+	lockall
+	call LilycoveCity_EventScript_SomethingLands
+	applymovement LOCALID_PLAYER, LilycoveCity_Movement_PlayerToRoad4
+	goto LilycoveCity_EventScript_MaskedBoyScene
 	end
 
-LilycoveCity_EventScript_BrendanAskToBattleAgain::
-	msgbox LilycoveCity_Text_BrendanBattleMe, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_BrendanAskToBattle::
-	msgbox LilycoveCity_Text_BrendanShoppingLetsBattle, MSGBOX_YESNO
-	return
-
-LilycoveCity_EventScript_DeclineBrendanBattle::
-	setflag FLAG_DECLINED_RIVAL_BATTLE_LILYCOVE
-	msgbox LilycoveCity_Text_BrendanNoConfidence, MSGBOX_DEFAULT
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	release
-	end
-
-LilycoveCity_EventScript_BattleMayTreecko::
-	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TREECKO, LilycoveCity_Text_MayDefeat
-	goto LilycoveCity_EventScript_DefeatedMay
-	end
-
-LilycoveCity_EventScript_BattleMayTorchic::
-	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_TORCHIC, LilycoveCity_Text_MayDefeat
-	goto LilycoveCity_EventScript_DefeatedMay
-	end
-
-LilycoveCity_EventScript_BattleMayMudkip::
-	trainerbattle_no_intro TRAINER_MAY_LILYCOVE_MUDKIP, LilycoveCity_Text_MayDefeat
-	goto LilycoveCity_EventScript_DefeatedMay
-	end
-
-LilycoveCity_EventScript_BattleBrendanTreecko::
-	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TREECKO, LilycoveCity_Text_BrendanDefeat
-	goto LilycoveCity_EventScript_DefeatedBrendan
-	end
-
-LilycoveCity_EventScript_BattleBrendanTorchic::
-	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TORCHIC, LilycoveCity_Text_BrendanDefeat
-	goto LilycoveCity_EventScript_DefeatedBrendan
-	end
-
-LilycoveCity_EventScript_BattleBrendanMudkip::
-	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_MUDKIP, LilycoveCity_Text_BrendanDefeat
-	goto LilycoveCity_EventScript_DefeatedBrendan
-	end
-
-LilycoveCity_EventScript_DefeatedMay::
-	msgbox LilycoveCity_Text_MayGoingBackToLittleroot, MSGBOX_DEFAULT
-	setvar VAR_RESULT, FALSE
-	call_if_set FLAG_BADGE06_GET, LilycoveCity_EventScript_CheckFinalBadge
-	call_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_MayCollectBadges
-	call_if_eq VAR_RESULT, TRUE, LilycoveCity_EventScript_MayPokemonLeague
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_RIVAL_BEDROOM
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_2F_PICHU_DOLL
-	goto LilycoveCity_EventScript_RivalFlyAway
-	end
-
-LilycoveCity_EventScript_CheckFinalBadge::
-	goto_if_set FLAG_BADGE08_GET, LilycoveCity_EventScript_HasFinalBadge
-	return
-
-LilycoveCity_EventScript_HasFinalBadge::
-	setvar VAR_RESULT, TRUE
-	return
-
-LilycoveCity_EventScript_MayCollectBadges::
-	msgbox LilycoveCity_Text_MayYouGoingToCollectBadges, MSGBOX_DEFAULT
-	return
-
-LilycoveCity_EventScript_MayPokemonLeague::
-	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_MayBattleFrontier
-	msgbox LilycoveCity_Text_MayYouGoingToPokemonLeague, MSGBOX_DEFAULT
-	return
-
-LilycoveCity_EventScript_MayBattleFrontier::
-	msgbox LilycoveCity_Text_MayYouGoingToBattleFrontier, MSGBOX_DEFAULT
-	return
-
-LilycoveCity_EventScript_DefeatedBrendan::
-	msgbox LilycoveCity_Text_BrendanGoingBackToLittleroot, MSGBOX_DEFAULT
-	setvar VAR_RESULT, FALSE
-	call_if_set FLAG_BADGE06_GET, LilycoveCity_EventScript_CheckFinalBadge
-	call_if_eq VAR_RESULT, FALSE, LilycoveCity_EventScript_BrendanCollectBadges
-	call_if_eq VAR_RESULT, TRUE, LilycoveCity_EventScript_BrendanPokemonLeague
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_RIVAL_BEDROOM
-	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F_SWABLU_DOLL
-	goto LilycoveCity_EventScript_RivalFlyAway
-	end
-
-LilycoveCity_EventScript_BrendanCollectBadges::
-	msgbox LilycoveCity_Text_BrendanYouGoingToCollectBadges, MSGBOX_DEFAULT
-	return
-
-LilycoveCity_EventScript_BrendanPokemonLeague::
-	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_EventScript_BrendanBattleFrontier
-	msgbox LilycoveCity_Text_BrendanYouGoingToPokemonLeague, MSGBOX_DEFAULT
-	return
-
-LilycoveCity_EventScript_BrendanBattleFrontier::
-	msgbox LilycoveCity_Text_BrendanYouGoingToBattleFrontier, MSGBOX_DEFAULT
-	return
-
-LilycoveCity_EventScript_RivalFlyAway::
-	closemessage
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
+LilycoveCity_EventScript_SomethingLands::
+	fadeoutbgm 1
+	playse SE_M_EXPLOSION
+	setvar VAR_0x8004, 2  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
+	setvar VAR_0x8006, 8  @ num shakes
+	setvar VAR_0x8007, 4  @ shake delay
+	special ShakeCamera
+	waitstate
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 	waitmovement 0
-	delay 50
-	setfieldeffectargument 0, 1
-	dofieldeffect FLDEFF_NPCFLY_OUT
-	delay 15
-	removeobject VAR_LAST_TALKED
-	waitfieldeffect FLDEFF_NPCFLY_OUT
-	savebgm MUS_DUMMY
-	fadedefaultbgm
-	setflag FLAG_MET_RIVAL_LILYCOVE
-	release
+	return
+
+LilycoveCity_EventScript_MaskedBoyScene::
+	waitmovement 0
+	msgbox LilycoveCity_Text_SomethingLanded, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_SELF_DESTRUCT
+	fadescreenspeed FADE_TO_WHITE, 2
+	clearflag FLAG_HIDE_SALEM_MASKED_BOY
+	addobject LOCALID_SALEM_MASKED_BOY
+	delay 20
+	fadescreenspeed FADE_FROM_WHITE, 2
+	playbgm MUS_ENCOUNTER_MAGMA, FALSE
+	delay 40
+	msgbox LilycoveCity_Text_BoyInAMask, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SALEM_MASKED_BOY, LilycoveCity_Movement_MaskedBoyComesCloser
+	waitmovement 0
+	delay 20
+	msgbox LilycoveCity_Text_TargetFound, MSGBOX_DEFAULT
+	switch VAR_STARTER_MON
+	case 0, LilycoveCity_EventScript_BattleMaskedBoyTreecko
+	case 1, LilycoveCity_EventScript_BattleMaskedBoyTorchic
+	case 2, LilycoveCity_EventScript_BattleMaskedBoyMudkip
 	end
+
+LilycoveCity_EventScript_BattleMaskedBoyTreecko::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TREECKO, LilycoveCity_Text_MaskedBoyDefeat
+	bufferspeciesname STR_VAR_1, SPECIES_ARMAROUGE
+	goto LilycoveCity_EventScript_MaskFalls
+	end
+
+LilycoveCity_EventScript_BattleMaskedBoyTorchic::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_TORCHIC, LilycoveCity_Text_MaskedBoyDefeat
+	bufferspeciesname STR_VAR_1, SPECIES_EMPOLEON
+	goto LilycoveCity_EventScript_MaskFalls
+	end
+
+LilycoveCity_EventScript_BattleMaskedBoyMudkip::
+	trainerbattle_no_intro TRAINER_BRENDAN_LILYCOVE_MUDKIP, LilycoveCity_Text_MaskedBoyDefeat
+	bufferspeciesname STR_VAR_1, SPECIES_CHESNAUGHT
+	goto LilycoveCity_EventScript_MaskFalls
+	end
+
+LilycoveCity_EventScript_MaskFalls::
+	fadeoutbgm 1
+	delay 20
+	msgbox LilycoveCity_Text_YouKnowThatPokemon, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	playse SE_ICE_CRACK
+	applymovement LOCALID_SALEM_MASKED_BOY, LilycoveCity_Movement_MaskCracks
+	waitmovement 0
+	msgbox LilycoveCity_Text_MaskCracks, MSGBOX_DEFAULT
+	closemessage
+	playse SE_ICE_BREAK
+	clearflag FLAG_HIDE_SALEM_JAMES
+	addobject LOCALID_SALEM_JAMES
+	removeobject LOCALID_SALEM_MASKED_BOY
+	setflag FLAG_HIDE_SALEM_MASKED_BOY
+	delay 60
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 30
+	msgbox LilycoveCity_Text_ItsJames, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	msgbox LilycoveCity_Text_WhosJames, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	playse SE_M_CONFUSE_RAY
+	applymovement LOCALID_SALEM_JAMES, LilycoveCity_Movement_JamesHearsIvory
+	waitmovement 0
+	msgbox LilycoveCity_Text_SoftVoice, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	fadescreenspeed FADE_TO_WHITE, 2
+	removeobject LOCALID_SALEM_JAMES
+	setflag FLAG_HIDE_SALEM_JAMES
+	setvar VAR_SALEM_STATE, 1
+	setvar VAR_TEMP_1, 0
+	delay 20
+	fadescreenspeed FADE_FROM_WHITE, 2
+	fadedefaultbgm
+	delay 90
+	pokenavcall LilycoveCity_Text_RichardsCall
+	waitmessage
+	releaseall
+	end
+
+LilycoveCity_Movement_PlayerToRoad1:
+	walk_down
+	walk_in_place_faster_right
+	step_end
+
+LilycoveCity_Movement_PlayerToRoad2:
+	walk_in_place_faster_right
+	step_end
+
+LilycoveCity_Movement_PlayerToRoad3:
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+LilycoveCity_Movement_PlayerToRoad4:
+	walk_up
+	walk_up
+	walk_in_place_faster_right
+	step_end
+
+LilycoveCity_Movement_MaskedBoyComesCloser:
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+LilycoveCity_Movement_MaskCracks:
+	walk_in_place_faster_left
+	walk_in_place_faster_left
+	step_end
+
+LilycoveCity_Movement_JamesHearsIvory:
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	step_end
 
 LilycoveCity_EventScript_SchoolKidM::
 	lock
@@ -406,139 +416,6 @@ LilycoveCity_EventScript_KnowAboutBerryBlender::
 LilycoveCity_EventScript_DontKnowAboutBerryBlender::
 	msgbox LilycoveCity_Text_ExplainBerryBlender, MSGBOX_DEFAULT
 	return
-
-LilycoveCity_Text_MayShoppingLetsBattle:
-	.string "JAMES: Oh, hey?\n"
-	.string "{PLAYER}{KUN}, are you shopping, too?\p"
-	.string "I bought a whole bunch of DOLLS and\n"
-	.string "POSTERS.\p"
-	.string "Of course, I've also caught a lot of\n"
-	.string "POKéMON, and I'm raising them\l"
-	.string "properly, too.\p"
-	.string "Actually, I'm more worried if you're\n"
-	.string "raising POKéMON properly, {PLAYER}{KUN}.\p"
-	.string "I'll battle with you, so you can show\n"
-	.string "me your POKéMON, {PLAYER}{KUN}.$"
-
-LilycoveCity_Text_MayNotRaisingPokemon:
-	.string "JAMES: Oh, why? {PLAYER}{KUN}, haven't you\n"
-	.string "been raising your POKéMON?\p"
-	.string "That's not a very good showing as a\n"
-	.string "TRAINER…$"
-
-LilycoveCity_Text_MayBattleMe:
-	.string "JAMES: Come on, battle with me, so I can\n"
-	.string "check out your POKéMON!$"
-
-LilycoveCity_Text_MayWontBeBeaten:
-	.string "JAMES: The POKéMON I raised won't be\n"
-	.string "beaten by your POKéMON, {PLAYER}{KUN}!$"
-
-LilycoveCity_Text_MayDefeat:
-	.string "… … … … … … … …\p"
-	.string "I remember the battle I had with you,\n"
-	.string "{PLAYER}{KUN}, on ROUTE 103.\p"
-	.string "That battle helped you become this\n"
-	.string "strong, {PLAYER}{KUN}, didn't it?$"
-
-LilycoveCity_Text_MayGoingBackToLittleroot:
-	.string "JAMES: I'm thinking of going back to\n"
-	.string "BROOKLET TOWN soon.\p"
-	.string "I've caught a decent group of POKéMON,\n"
-	.string "and my POKéDEX is coming along, so\l"
-	.string "I'm going to show DR. RICHARDS.$"
-
-LilycoveCity_Text_MayYouGoingToCollectBadges:
-	.string "{PLAYER}{KUN}, what are you going to do?\p"
-	.string "Collect all the GYM BADGES and take\n"
-	.string "the POKéMON LEAGUE challenge?\p"
-	.string "Well, while you're collecting BADGES,\n"
-	.string "{PLAYER}{KUN}, I'm going to work on my\l"
-	.string "POKéDEX. I'll complete it before you!\p"
-	.string "See you!$"
-
-LilycoveCity_Text_MayYouGoingToPokemonLeague:
-	.string "{PLAYER}{KUN}, what are you going to do?\p"
-	.string "Are you taking the POKéMON LEAGUE\n"
-	.string "challenge?\p"
-	.string "Or, are you going to complete your\n"
-	.string "POKéDEX?\p"
-	.string "I might've lost to you in battling,\n"
-	.string "but I'll finish my POKéDEX before you!\p"
-	.string "See you!$"
-
-LilycoveCity_Text_MayYouGoingToBattleFrontier:
-	.string "{PLAYER}{KUN}, what are you going to do?\p"
-	.string "Are you taking the BATTLE FRONTIER\n"
-	.string "challenge?\p"
-	.string "Or, are you going to complete your\n"
-	.string "POKéDEX?\p"
-	.string "I might've lost to you in battling,\n"
-	.string "but I'll finish my POKéDEX before you!\p"
-	.string "See you!$"
-
-LilycoveCity_Text_BrendanShoppingLetsBattle:
-	.string "JAMES: Oh, hey, it's {PLAYER}.\p"
-	.string "I'm running an errand for\n"
-	.string "DR. RICHARDS.\p"
-	.string "Anyways, it's been a while.\p"
-	.string "Want to have a battle to see who's been\n"
-	.string "raising POKéMON better?$"
-
-LilycoveCity_Text_BrendanNoConfidence:
-	.string "JAMES: Oh, what's the matter?\n"
-	.string "Don't have the confidence?$"
-
-LilycoveCity_Text_BrendanBattleMe:
-	.string "JAMES: Want to battle to see who's\n"
-	.string "been raising POKéMON better?$"
-
-LilycoveCity_Text_BrendanWontBeBeaten:
-	.string "JAMES: Aww, but you know I'm not\n"
-	.string "going to lose to no {PLAYER}.$"
-
-LilycoveCity_Text_BrendanDefeat:
-	.string "Humph…\n"
-	.string "You've done a lot of raising.\p"
-	.string "That stings a bit--I had a head start\n"
-	.string "on you as a TRAINER…$"
-
-LilycoveCity_Text_BrendanGoingBackToLittleroot:
-	.string "JAMES: I…\n"
-	.string "I plan on going home to BROOKLET TOWN.\p"
-	.string "You know I'm helping the DOCTOR\n"
-	.string "with his POKéDEX. It's coming together\l"
-	.string "pretty well, so I should go show him.$"
-
-LilycoveCity_Text_BrendanYouGoingToCollectBadges:
-	.string "{PLAYER}, what are you going to do?\p"
-	.string "Collect all the GYM BADGES and take\n"
-	.string "the POKéMON LEAGUE challenge?\p"
-	.string "Maybe I'll do that, too…\p"
-	.string "Well, anyway, hang in there!$"
-
-LilycoveCity_Text_BrendanYouGoingToPokemonLeague:
-	.string "{PLAYER}, what are you going to do?\p"
-	.string "Since you're that strong, are you\n"
-	.string "taking the POKéMON LEAGUE challenge?\p"
-	.string "Heh, even me--if I trained my POKéMON\n"
-	.string "a bit more, I should be stronger than\l"
-	.string "you, {PLAYER}.\p"
-	.string "Well, anyway, hang in there!$"
-
-LilycoveCity_Text_BrendanYouGoingToBattleFrontier:
-	.string "{PLAYER}, what are you going to do?\p"
-	.string "Are you taking the BATTLE FRONTIER\n"
-	.string "challenge?\p"
-	.string "Or, are you going to complete your\n"
-	.string "POKéDEX?\p"
-	.string "Since you're that strong, you should\n"
-	.string "consider the BATTLE FRONTIER.\p"
-	.string "Heh, if I train my POKéMON a bit more,\n"
-	.string "I'll get stronger than you, {PLAYER}.\p"
-	.string "Maybe I should go to the BATTLE\n"
-	.string "FRONTIER.\p"
-	.string "Well, anyway, hang in there!$"
 
 LilycoveCity_Text_MovedLootIntoHideoutToday:
 	.string "Fufufu…\p"
@@ -754,3 +631,62 @@ LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
 	.string "POKéMON as soon as we arrived.\p"
 	.string "I mean, we are totally happy!$"
 
+LilycoveCity_Text_SomethingLanded:
+	.string "Something just hit the road!\p"
+	.string "Every window in the street is shaking.\n"
+	.string "Somebody screams.$"
+
+LilycoveCity_Text_BoyInAMask:
+	.string "A boy in a mask gets up out of the\n"
+	.string "smoke. His left arm is solid metal.\p"
+	.string "He isn't running anywhere. He's\n"
+	.string "looking at you.$"
+
+LilycoveCity_Text_TargetFound:
+	.string "???: … … …\p"
+	.string "Target found.$"
+
+LilycoveCity_Text_MaskedBoyDefeat:
+	.string "… … …$"
+
+LilycoveCity_Text_YouKnowThatPokemon:
+	.string "You know that {STR_VAR_1}.\p"
+	.string "You were standing right there on the\n"
+	.string "day he picked it.$"
+
+LilycoveCity_Text_MaskCracks:
+	.string "The mask cracks down the middle.$"
+
+LilycoveCity_Text_ItsJames:
+	.string "It's JAMES.\p"
+	.string "You shout his name!$"
+
+LilycoveCity_Text_WhosJames:
+	.string "???: …Who's JAMES?$"
+
+LilycoveCity_Text_SoftVoice:
+	.string "A soft voice comes out of nowhere.\p"
+	.string "“That's enough noise for one day,\n"
+	.string "soldier. Come back to me.”$"
+
+LilycoveCity_Text_RichardsCall:
+	.string "… … … … … …\n"
+	.string "… … … … … Beep!\p"
+	.string "DR. RICHARDS: {PLAYER}! It's on\n"
+	.string "every channel! Are you hurt?\p"
+	.string "… … …\p"
+	.string "JAMES? No. No, that can't be right.\p"
+	.string "He went after the BLACK HAND on\n"
+	.string "his own. I kept telling everybody\l"
+	.string "he was just cooling off.\p"
+	.string "I should have listened to him.\p"
+	.string "… … …\p"
+	.string "{PLAYER}, if somebody got into his\n"
+	.string "head, somebody can get him out.\p"
+	.string "There's a woman in WESTVILLE,\n"
+	.string "across the sea. SCARLET.\p"
+	.string "They say she can hear what people\n"
+	.string "are thinking.\p"
+	.string "Find her. And please, be careful.\p"
+	.string "… … … … … …\n"
+	.string "… … … … … Click!$"

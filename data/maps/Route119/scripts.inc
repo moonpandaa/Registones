@@ -563,8 +563,8 @@ Route119_Text_BrendanExplainFly:
 
 Route119_Text_ScottWayToGoBeSeeingYou:
 	.string "SCOTT: Whoa! {PLAYER}{KUN}!\p"
-	.string "A kid on a BIKE nearly ran me over\n"
-	.string "just now. Didn't say a word.\p"
+	.string "A kid in a blue coat nearly ran me\n"
+	.string "over just now. Didn't say a word.\p"
 	.string "He looked like he'd just lost his\n"
 	.string "best friend.\p"
 	.string "… … …\p"

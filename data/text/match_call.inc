@@ -2304,13 +2304,10 @@ MatchCall_Text_Wallace::
 	.string "All I can think of is a METEORITE…$"
 
 MatchCall_Text_JamesNoAnswer::
-	.string "… … … … … …\n"
-	.string "… … … … … Beep!\p"
-	.string "“Hey, it's JAMES! I can't pick up right\n"
-	.string "now. Leave me a message!”\p"
-	.string "… … … … … …\p"
-	.string "His mailbox is full. Every message in\n"
-	.string "it is from you.$"
+	.string "“Hey, it's JAMES! I can't pick up\n"
+	.string "right now. Leave me a message!”\p"
+	.string "Beep! His mailbox is full.\p"
+	.string "Every message in it is from you.$"
 
 MatchCall_Text_May1::
 	.string "JAMES: Hi, {PLAYER}{KUN}!\p"

@@ -429,7 +429,7 @@ MossdeepCity_SpaceCenter_2F_Text_WhosJames:
 	.string "SCARLET: JAMES! Look who came for you!\n"
 	.string "It's {PLAYER}! It's your best friend!\p"
 	.string "JAMES: … … …\p"
-	.string "…Who's JAMES?$"
+	.string "People keep calling me that.$"
 
 MossdeepCity_SpaceCenter_2F_Text_ScarletBreakHisGrip:
 	.string "SCARLET: He's in there. I can feel him.\n"
