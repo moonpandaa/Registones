@@ -434,7 +434,7 @@ const struct SpeciesInfo gSpeciesInfoRegistones[] =
         .baseSpeed     = 100,
         .baseSpAttack  = 155,
         .baseSpDefense = 100,
-        .types = MON_TYPES(TYPE_FAIRY),
+        .types = MON_TYPES(TYPE_FAIRY, TYPE_FIRE),
         .catchRate = 3,
         .expYield = 290,
         .evYield_SpAttack = 3,
@@ -475,7 +475,7 @@ const struct SpeciesInfo gSpeciesInfoRegistones[] =
         .iconSprite = gMonIcon_Regireal,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
-        SHADOW(0, 14, SHADOW_SIZE_M)
+        NO_SHADOW // it stands in a hole in the ground
         FOOTPRINT(Regireal)
         OVERWORLD(
             sPicTable_Regireal,

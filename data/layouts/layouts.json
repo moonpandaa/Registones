@@ -1217,7 +1217,7 @@
       "width": 13,
       "height": 14,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
+      "secondary_tileset": "gTileset_LeagueCain",
       "border_filepath": "data/layouts/EverGrandeCity_SidneysRoom/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_SidneysRoom/map.bin",
       "layout_version": "emerald"
@@ -1228,7 +1228,7 @@
       "width": 13,
       "height": 14,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
+      "secondary_tileset": "gTileset_LeagueHela",
       "border_filepath": "data/layouts/EverGrandeCity_PhoebesRoom/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_PhoebesRoom/map.bin",
       "layout_version": "emerald"
@@ -1239,7 +1239,7 @@
       "width": 13,
       "height": 14,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
+      "secondary_tileset": "gTileset_LeagueArmageddon",
       "border_filepath": "data/layouts/EverGrandeCity_GlaciasRoom/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_GlaciasRoom/map.bin",
       "layout_version": "emerald"
@@ -1250,7 +1250,7 @@
       "width": 13,
       "height": 14,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
+      "secondary_tileset": "gTileset_LeagueRotron",
       "border_filepath": "data/layouts/EverGrandeCity_DrakesRoom/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_DrakesRoom/map.bin",
       "layout_version": "emerald"
@@ -1261,7 +1261,7 @@
       "width": 13,
       "height": 13,
       "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
+      "secondary_tileset": "gTileset_LeagueNathaniel",
       "border_filepath": "data/layouts/EverGrandeCity_ChampionsRoom/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_ChampionsRoom/map.bin",
       "layout_version": "emerald"

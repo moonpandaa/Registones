@@ -159,6 +159,22 @@ const u16 gMetatileAttributes_TrickHousePuzzle[] = INCBIN_U16("data/tilesets/sec
 const u16 gMetatiles_InsideShip[] = INCBIN_U16("data/tilesets/secondary/inside_ship/metatiles.bin");
 const u16 gMetatileAttributes_InsideShip[] = INCBIN_U16("data/tilesets/secondary/inside_ship/metatile_attributes.bin");
 
+// The five rooms of the League (scripts/art/rooms paints them, conv.py cuts them into tiles)
+const u16 gMetatiles_LeagueCain[] = INCBIN_U16("data/tilesets/secondary/league_cain/metatiles.bin");
+const u16 gMetatileAttributes_LeagueCain[] = INCBIN_U16("data/tilesets/secondary/league_cain/metatile_attributes.bin");
+
+const u16 gMetatiles_LeagueHela[] = INCBIN_U16("data/tilesets/secondary/league_hela/metatiles.bin");
+const u16 gMetatileAttributes_LeagueHela[] = INCBIN_U16("data/tilesets/secondary/league_hela/metatile_attributes.bin");
+
+const u16 gMetatiles_LeagueArmageddon[] = INCBIN_U16("data/tilesets/secondary/league_armageddon/metatiles.bin");
+const u16 gMetatileAttributes_LeagueArmageddon[] = INCBIN_U16("data/tilesets/secondary/league_armageddon/metatile_attributes.bin");
+
+const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
+const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
+
+const u16 gMetatiles_LeagueNathaniel[] = INCBIN_U16("data/tilesets/secondary/league_nathaniel/metatiles.bin");
+const u16 gMetatileAttributes_LeagueNathaniel[] = INCBIN_U16("data/tilesets/secondary/league_nathaniel/metatile_attributes.bin");
+
 const u16 gMetatiles_EliteFour[] = INCBIN_U16("data/tilesets/secondary/elite_four/metatiles.bin");
 const u16 gMetatileAttributes_EliteFour[] = INCBIN_U16("data/tilesets/secondary/elite_four/metatile_attributes.bin");
 

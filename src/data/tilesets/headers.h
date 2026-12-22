@@ -646,6 +646,61 @@ const struct Tileset gTileset_InsideShip =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_LeagueCain =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LeagueCain,
+    .palettes = gTilesetPalettes_LeagueCain,
+    .metatiles = gMetatiles_LeagueCain,
+    .metatileAttributes = gMetatileAttributes_LeagueCain,
+    .callback = InitTilesetAnim_LeagueCain,
+};
+
+const struct Tileset gTileset_LeagueHela =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LeagueHela,
+    .palettes = gTilesetPalettes_LeagueHela,
+    .metatiles = gMetatiles_LeagueHela,
+    .metatileAttributes = gMetatileAttributes_LeagueHela,
+    .callback = InitTilesetAnim_LeagueHela,
+};
+
+const struct Tileset gTileset_LeagueArmageddon =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LeagueArmageddon,
+    .palettes = gTilesetPalettes_LeagueArmageddon,
+    .metatiles = gMetatiles_LeagueArmageddon,
+    .metatileAttributes = gMetatileAttributes_LeagueArmageddon,
+    .callback = InitTilesetAnim_LeagueArmageddon,
+};
+
+const struct Tileset gTileset_LeagueRotron =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LeagueRotron,
+    .palettes = gTilesetPalettes_LeagueRotron,
+    .metatiles = gMetatiles_LeagueRotron,
+    .metatileAttributes = gMetatileAttributes_LeagueRotron,
+    .callback = InitTilesetAnim_LeagueRotron,
+};
+
+const struct Tileset gTileset_LeagueNathaniel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LeagueNathaniel,
+    .palettes = gTilesetPalettes_LeagueNathaniel,
+    .metatiles = gMetatiles_LeagueNathaniel,
+    .metatileAttributes = gMetatileAttributes_LeagueNathaniel,
+    .callback = InitTilesetAnim_LeagueNathaniel,
+};
+
 const struct Tileset gTileset_EliteFour =
 {
     .isCompressed = TRUE,

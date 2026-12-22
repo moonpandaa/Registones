@@ -9,6 +9,7 @@
 #include "field_effect.h"
 #include "field_weather.h"
 #include "gpu_regs.h"
+#include "item.h"
 #include "main.h"
 #include "malloc.h"
 #include "overworld.h"
@@ -22,6 +23,7 @@
 #include "util.h"
 #include "battle_setup.h"
 #include "data.h"
+#include "constants/items.h"
 #include "constants/field_effects.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
@@ -1378,6 +1380,29 @@ static void InitPatternWeaveTransition(struct Task *task)
     SetVBlankCallback(VBlankCB_PatternWeave);
 }
 
+// Registones: the BLACK HAND's sign is a black gauntlet with six holes. Every stone the player has won lights up its hole.
+static void LoadBlackHandPalette(void)
+{
+    // In the order the story hands them out, which is also the order of their colors in the palette
+    static const enum Item sStones[] =
+    {
+        ITEM_POWER_STONE,
+        ITEM_TIME_STONE,
+        ITEM_SPACE_STONE,
+        ITEM_MIND_STONE,
+        ITEM_REALITY_STONE,
+        ITEM_NONE, // The SOUL STONE isn't in the game yet
+    };
+    static const u16 sEmptyHole[] = { RGB(3, 3, 4), RGB(5, 5, 6) };
+
+    LoadPalette(sEvilTeam_Palette, BG_PLTT_ID(15), sizeof(sEvilTeam_Palette));
+    for (u32 i = 0; i < ARRAY_COUNT(sStones); i++)
+    {
+        if (sStones[i] == ITEM_NONE || !CheckBagHasItem(sStones[i], 1))
+            LoadPalette(sEmptyHole, BG_PLTT_ID(15) + 4 + i * 2, sizeof(sEmptyHole));
+    }
+}
+
 static bool8 Aqua_Init(struct Task *task)
 {
     u16 *tilemap, *tileset;
@@ -1387,7 +1412,7 @@ static bool8 Aqua_Init(struct Task *task)
     GetBg0TilesDst(&tilemap, &tileset);
     CpuFill16(0, tilemap, BG_SCREEN_SIZE);
     DecompressDataWithHeaderVram(sTeamAqua_Tileset, tileset);
-    LoadPalette(sEvilTeam_Palette, BG_PLTT_ID(15), sizeof(sEvilTeam_Palette));
+    LoadBlackHandPalette();
 
     task->tState++;
     return FALSE;
@@ -1402,7 +1427,7 @@ static bool8 Magma_Init(struct Task *task)
     GetBg0TilesDst(&tilemap, &tileset);
     CpuFill16(0, tilemap, BG_SCREEN_SIZE);
     DecompressDataWithHeaderVram(sTeamMagma_Tileset, tileset);
-    LoadPalette(sEvilTeam_Palette, BG_PLTT_ID(15), sizeof(sEvilTeam_Palette));
+    LoadBlackHandPalette();
 
     task->tState++;
     return FALSE;

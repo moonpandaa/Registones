@@ -176,6 +176,10 @@
 #define METATILE_Dewford_Door              0x225
 #define METATILE_Dewford_Door_BattleTower  0x25D
 
+// The rooms of the League: open door (3x3 from 5,0) and shut entrance (5x2 from 4,12)
+#define METATILE_League_DoorOpen                     0x2C0
+#define METATILE_League_EntryShut                    0x2D0
+
 // gTileset_EliteFour
 #define METATILE_EliteFour_EntryDoor_ClosedBottom    0x20E
 #define METATILE_EliteFour_EntryDoor_ClosedTop       0x206

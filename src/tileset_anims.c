@@ -799,6 +799,74 @@ void InitTilesetAnim_Cave(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_Cave;
 }
 
+// The rooms of the League. The moving tiles come first in each tileset, and anim.png holds the four pictures of them one after the other.
+struct LeagueRoomAnim
+{
+    const u16 *frames;
+    u16 numTiles;
+    u16 frameTiles; // numTiles rounded up to full rows of anim.png
+    u16 speed;
+    u8 order[8];
+};
+
+static const u16 sLeagueRoomFrames_Cain[] = INCGFX_U16("data/tilesets/secondary/league_cain/anim.png", ".4bpp");
+static const u16 sLeagueRoomFrames_Hela[] = INCGFX_U16("data/tilesets/secondary/league_hela/anim.png", ".4bpp");
+static const u16 sLeagueRoomFrames_Armageddon[] = INCGFX_U16("data/tilesets/secondary/league_armageddon/anim.png", ".4bpp");
+static const u16 sLeagueRoomFrames_Rotron[] = INCGFX_U16("data/tilesets/secondary/league_rotron/anim.png", ".4bpp");
+static const u16 sLeagueRoomFrames_Nathaniel[] = INCGFX_U16("data/tilesets/secondary/league_nathaniel/anim.png", ".4bpp");
+
+static const struct LeagueRoomAnim sLeagueRoomAnims[] =
+{
+    {sLeagueRoomFrames_Cain, 3, 16, 8, {0, 1, 2, 3, 0, 2, 1, 3}},
+    {sLeagueRoomFrames_Hela, 33, 48, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
+    {sLeagueRoomFrames_Armageddon, 12, 16, 8, {0, 1, 2, 3, 0, 2, 1, 3}},
+    {sLeagueRoomFrames_Rotron, 98, 112, 16, {0, 1, 2, 0, 1, 2, 1, 3}},
+    {sLeagueRoomFrames_Nathaniel, 26, 32, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
+};
+
+static const struct LeagueRoomAnim *sLeagueRoomAnim;
+
+static void TilesetAnim_LeagueRoom(u16 timer)
+{
+    const struct LeagueRoomAnim *anim = sLeagueRoomAnim;
+
+    if (timer % anim->speed == 1)
+        AppendTilesetAnimToBuffer(anim->frames + anim->order[(timer / anim->speed) % ARRAY_COUNT(anim->order)] * anim->frameTiles * TILE_SIZE_4BPP / sizeof(u16), (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY)), anim->numTiles * TILE_SIZE_4BPP);
+}
+
+static void InitLeagueRoomAnim(u32 room)
+{
+    sLeagueRoomAnim = &sLeagueRoomAnims[room];
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 128;
+    sSecondaryTilesetAnimCallback = TilesetAnim_LeagueRoom;
+}
+
+void InitTilesetAnim_LeagueCain(void)
+{
+    InitLeagueRoomAnim(0);
+}
+
+void InitTilesetAnim_LeagueHela(void)
+{
+    InitLeagueRoomAnim(1);
+}
+
+void InitTilesetAnim_LeagueArmageddon(void)
+{
+    InitLeagueRoomAnim(2);
+}
+
+void InitTilesetAnim_LeagueRotron(void)
+{
+    InitLeagueRoomAnim(3);
+}
+
+void InitTilesetAnim_LeagueNathaniel(void)
+{
+    InitLeagueRoomAnim(4);
+}
+
 void InitTilesetAnim_EliteFour(void)
 {
     sSecondaryTilesetAnimCounter = 0;

@@ -29,9 +29,17 @@ EverGrandeCity_ChampionsRoom_EventScript_EnterRoom::
 	setvar VAR_TEMP_1, 1
 	applymovement LOCALID_PLAYER, Common_Movement_WalkUp4
 	waitmovement 0
-	delay 40
+	delay 20
+	@ a look at the window behind him, where all of time runs past
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, EverGrandeCity_ChampionsRoom_Movement_LookAtTime
+	waitmovement 0
+	delay 70
 	msgbox EverGrandeCity_ChampionsRoom_Text_Late, MSGBOX_DEFAULT
 	closemessage
+	applymovement LOCALID_CAMERA, EverGrandeCity_ChampionsRoom_Movement_LookBack
+	waitmovement 0
+	special RemoveCameraObject
 	applymovement LOCALID_PLAYER, EverGrandeCity_ChampionsRoom_Movement_ComeCloser
 	waitmovement 0
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
@@ -134,6 +142,20 @@ EverGrandeCity_ChampionsRoom_EventScript_EnterRoom::
 	waitstate
 	releaseall
 	end
+
+EverGrandeCity_ChampionsRoom_Movement_LookAtTime:
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+EverGrandeCity_ChampionsRoom_Movement_LookBack:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
 EverGrandeCity_ChampionsRoom_Movement_ComeCloser:
 	walk_up
