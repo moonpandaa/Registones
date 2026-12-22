@@ -196,6 +196,10 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_THANATOS,
     TRAINER_PIC_SCHMIDT_SKULL,
     // End of Registones mountain
+    // Registones LERNA
+    TRAINER_PIC_LERNA_AGENT,
+    TRAINER_PIC_NUMBER_TWO,
+    TRAINER_PIC_ARNIM,
     TRAINER_PIC_COUNT,
 };
 
@@ -547,6 +551,9 @@ enum TrainerClassID
     TRAINER_CLASS_DR,         // Registones: DR. RICHARDS
     TRAINER_CLASS_WARLORD,    // Registones: THANATOS
     TRAINER_CLASS_GUIDE,      // Registones: what the CUBE made of SCHMIDT
+    TRAINER_CLASS_LERNA,      // Registones: the people under the lab
+    TRAINER_CLASS_LERNA_DR,   // Registones: DR. ARNIM
+    TRAINER_CLASS_NUMBER,     // Registones: NUMBER TWO
     TRAINER_CLASS_COUNT,
 };
 

@@ -33,6 +33,7 @@ void InitTilesetAnim_LeagueCain(void);
 void InitTilesetAnim_LeagueHela(void);
 void InitTilesetAnim_LeagueArmageddon(void);
 void InitTilesetAnim_LeagueRotron(void);
+void InitTilesetAnim_Bunker(void);
 void InitTilesetAnim_LeagueNathaniel(void);
 void InitTilesetAnim_BattleDome(void);
 void InitTilesetAnim_BattlePyramid(void);

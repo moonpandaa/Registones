@@ -144,4 +144,20 @@ enum RockSmashResult {
 #define GIFT_TOO_FEW_LEFT 4
 #define GIFT_NOT_MISSED   5
 
+// Registones: how the bunker under the lab changes. See SetBunkerBlocks
+#define BUNKER_BLOCKS_LIGHTS_OFF    0
+#define BUNKER_BLOCKS_MISSION_BOARD 1
+#define BUNKER_BLOCKS_BROKEN_CHAIR  2
+#define BUNKER_BLOCKS_UNPLUGGED     3
+#define BUNKER_BLOCKS_LIGHTS_ON     4
+
+// Registones: what the big screen shows. See SetArnimFace
+#define ARNIM_FACE_CALM     0
+#define ARNIM_FACE_TALKING  1
+#define ARNIM_FACE_SMILING  2
+#define ARNIM_FACE_ANGRY    3
+#define ARNIM_FACE_GLITCH   4
+#define ARNIM_FACE_STATIC   5
+#define ARNIM_FACE_OFF      6
+
 #endif // GUARD_CONSTANTS_FIELD_SPECIALS_H

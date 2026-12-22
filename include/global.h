@@ -285,9 +285,6 @@ struct SaveBlock3
 #if OW_USE_FAKE_RTC
     struct SiiRtcInfo fakeRTC;
 #endif
-#if FNPC_ENABLE_NPC_FOLLOWERS
-    struct NPCFollower NPCfollower;
-#endif
 #if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
     u8 itemFlags[ITEM_FLAGS_COUNT];
 #endif
@@ -311,6 +308,10 @@ struct SaveBlock3
     // Registones: who the player gave up on MT. VOR
     u16 givenUpSpecies;
     u8 givenUpName[POKEMON_NAME_LENGTH + 1];
+// Registones: last, so that saves from before there were companions still fit
+#if FNPC_ENABLE_NPC_FOLLOWERS
+    struct NPCFollower NPCfollower;
+#endif
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

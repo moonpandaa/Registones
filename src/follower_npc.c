@@ -134,6 +134,9 @@ static void PlayerLogCoordinates(struct ObjectEvent *player)
 const u8 *GetFollowerNPCScriptPointer(void)
 {
 #if FNPC_ENABLE_NPC_FOLLOWERS
+    // Registones: JAMES's script is looked up here instead of in the save, where its address would be wrong after an update
+    if (PlayerHasFollowerNPC() && GetFollowerNPCData(FNPC_DATA_GFX_ID) == OBJ_EVENT_GFX_JAMES)
+        return BrookletBunker_EventScript_JamesFollows;
     if (PlayerHasFollowerNPC())
         return gSaveBlock3Ptr->NPCfollower.script;
 

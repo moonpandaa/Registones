@@ -654,3 +654,6 @@ gSpecials::
 	def_special CountCaughtRegis
 	def_special BufferRegiTracker
 	def_special SetGauntletStones
+	def_special SetArnimFace
+	def_special SetBunkerBlocks
+	def_special LeaveCompanionBehind

@@ -1085,4 +1085,7 @@
 #define METATILE_RSMossdeepGym_Switch_Down           0x239
 #define METATILE_RSMossdeepGym_Switch_Up             0x238
 
+// Registones: gTileset_Lab
+#define METATILE_Lab_Hatch                              0x29E
+
 #endif // GUARD_METATILE_LABELS_H

@@ -9323,6 +9323,45 @@
       "border_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/OneIsland_KindleRoad_EmberSpa_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_BROOKLET_BUNKER_B1F",
+      "name": "BrookletBunker_B1F_Layout",
+      "width": 31,
+      "height": 21,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Bunker",
+      "border_filepath": "data/layouts/BrookletBunker_B1F/border.bin",
+      "blockdata_filepath": "data/layouts/BrookletBunker_B1F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BROOKLET_BUNKER_B2F",
+      "name": "BrookletBunker_B2F_Layout",
+      "width": 34,
+      "height": 23,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Bunker",
+      "border_filepath": "data/layouts/BrookletBunker_B2F/border.bin",
+      "blockdata_filepath": "data/layouts/BrookletBunker_B2F/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BROOKLET_BUNKER_B3F",
+      "name": "BrookletBunker_B3F_Layout",
+      "width": 23,
+      "height": 25,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Bunker",
+      "border_filepath": "data/layouts/BrookletBunker_B3F/border.bin",
+      "blockdata_filepath": "data/layouts/BrookletBunker_B3F/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

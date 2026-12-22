@@ -1,4 +1,5 @@
 LittlerootTown_ProfessorBirchsLab_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_ProfessorBirchsLab_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_ProfessorBirchsLab_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_ProfessorBirchsLab_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_ProfessorBirchsLab_OnFrame
@@ -19,8 +20,21 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 4: Defeated rival on Route 103
 	@ 5: Received pokedex
 
+LittlerootTown_ProfessorBirchsLab_OnLoad:
+	goto_if_eq VAR_POST_GAME_SCENE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_ReadyForTheFloor
+	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_HatchIsOpen
+	end
+
+@ Only the floor for now. JAMES opens it
+LittlerootTown_ProfessorBirchsLab_EventScript_ReadyForTheFloor::
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_HatchIsOpen::
+	setmetatile 10, 8, METATILE_Lab_Hatch, FALSE
+	return
+
 LittlerootTown_ProfessorBirchsLab_OnTransition:
-	@ TEMP_12 the visitor, 13 the mask, 14 the gauntlet, 15 to 1A the six REGIS
+	@ TEMP_12 the visitor, 13 the mask, 14 the gauntlet, 15 to 1A the six REGIS, 1B the gym guide
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
 	setflag FLAG_TEMP_14
@@ -30,12 +44,17 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 	setflag FLAG_TEMP_18
 	setflag FLAG_TEMP_19
 	setflag FLAG_TEMP_1A
+	setflag FLAG_TEMP_1B
+	special LeaveCompanionBehind
 	goto_if_eq VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NobodyHome
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
 	call LittlerootTown_ProfessorBirchsLab_EventScript_IsBruseAway
 	call_if_ge VAR_POST_GAME_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_GauntletOnTheDesk
 	goto_if_eq VAR_POST_GAME_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetUpAllSix
+	goto_if_eq VAR_POST_GAME_SCENE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetUpTheFloor
+	goto_if_eq VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_SetUpTheList
+	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
@@ -56,6 +75,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter::
 	goto_if_eq VAR_RESULT, TRUE, LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
+	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter::
@@ -70,11 +90,14 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	setmaplayoutindex LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_WITH_TABLE
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
+	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
 	map_script_2 VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NothingYet
 	map_script_2 VAR_POST_GAME_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
+	map_script_2 VAR_POST_GAME_SCENE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_FaceTheFloor
+	map_script_2 VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
@@ -124,6 +147,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 LittlerootTown_ProfessorBirchsLab_OnFrame:
 	map_script_2 VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NothingYet
 	map_script_2 VAR_POST_GAME_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_AllSixInTheLab
+	map_script_2 VAR_POST_GAME_SCENE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_LiftTheFloor
+	map_script_2 VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_TheList
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
@@ -305,6 +330,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_IsBruseAway::
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
 	lock
 	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 8, LittlerootTown_ProfessorBirchsLab_EventScript_BruseKeepsCalling
+	goto_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_BruseUpstairs
 	goto_if_set FLAG_RECEIVED_REGIMON, Regimon_EventScript_AskBruse
 	goto_if_ge VAR_BIRCH_LAB_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_AideReceivedStarter
 	goto_if_set FLAG_BIRCH_AIDE_MET, LittlerootTown_ProfessorBirchsLab_EventScript_AideAlreadyMet
@@ -1322,14 +1349,15 @@ LittlerootTown_ProfessorBirchsLab_EventScript_RegiTracker::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_MachineListens, MSGBOX_DEFAULT
 	special BufferRegiTracker
 	msgbox gStringVar4, MSGBOX_DEFAULT
-	call_if_ge VAR_POST_GAME_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_SeventhLight
+	goto_if_eq VAR_POST_GAME_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_SeventhLight
 	playse SE_PC_OFF
 	releaseall
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SeventhLight::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_SeventhLight, MSGBOX_DEFAULT
-	return
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_LookUnderTheFloor
+	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_JamesAfterTheStory::
 	goto_if_ge VAR_POST_GAME_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_JamesListens
@@ -1338,8 +1366,164 @@ LittlerootTown_ProfessorBirchsLab_EventScript_JamesAfterTheStory::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_JamesListens::
+	goto_if_ge VAR_POST_GAME_STATE, 8, LittlerootTown_ProfessorBirchsLab_EventScript_JamesHasABase
+	goto_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesIsReady
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesListens, MSGBOX_DEFAULT
+	goto LittlerootTown_ProfessorBirchsLab_EventScript_LookUnderTheFloor
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_JamesHasABase::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesHasABase, MSGBOX_DEFAULT
 	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_JamesIsReady::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesIsReady, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	release
+	end
+
+@ ------------------------------------------------------------------ part 2: the bunker under the lab
+LittlerootTown_ProfessorBirchsLab_EventScript_LookUnderTheFloor::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_LookUnderTheFloor, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootTown_ProfessorBirchsLab_EventScript_NotYet
+	closemessage
+	setvar VAR_POST_GAME_SCENE, 1
+	fadescreen FADE_TO_BLACK
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_HandsAndKnees, MSGBOX_DEFAULT
+	closemessage
+	warpsilent MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, 10, 9
+	waitstate
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_NotYet::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_NotYet, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_SetUpTheFloor::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	clearflag FLAG_TEMP_11
+	setobjectxyperm LOCALID_BIRCHS_LAB_BIRCH, 8, 7
+	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 9, 8
+	setobjectxyperm LOCALID_BIRCHS_LAB_AIDE, 8, 9
+	setobjectmovementtype LOCALID_BIRCHS_LAB_BIRCH, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectmovementtype LOCALID_BIRCHS_LAB_AIDE, MOVEMENT_TYPE_FACE_RIGHT
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_FaceTheFloor::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_LiftTheFloor::
+	lockall
+	delay 50
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_RightHere, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, LittlerootTown_ProfessorBirchsLab_Movement_JamesLifts
+	waitmovement 0
+	playse SE_BANG
+	setmetatile 10, 8, METATILE_Lab_Hatch, FALSE
+	special DrawWholeMapView
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 2
+	special ShakeCamera
+	waitstate
+	delay 40
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_AlreadyBroken, MSGBOX_DEFAULT
+	closemessage
+	delay 50
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ALadder, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BruseStaysUp, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_RIVAL, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_YouFirst, MSGBOX_DEFAULT
+	setvar VAR_POST_GAME_SCENE, 0
+	setvar VAR_POST_GAME_STATE, 4
+	releaseall
+	end
+
+@ Beside the hatch, until the bunker is yours
+LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits::
+	goto_if_ge VAR_POST_GAME_STATE, 7, Common_EventScript_NopReturn
+	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 9, 8
+	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectxyperm LOCALID_BIRCHS_LAB_AIDE, 5, 10
+	return
+
+@ ---- what came out of the machine
+LittlerootTown_ProfessorBirchsLab_EventScript_SetUpTheList::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	clearflag FLAG_TEMP_11
+	clearflag FLAG_TEMP_1B
+	setobjectxyperm LOCALID_BIRCHS_LAB_BIRCH, 6, 6
+	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 8
+	setobjectxyperm LOCALID_BIRCHS_LAB_AIDE, 8, 6
+	setobjectmovementtype LOCALID_BIRCHS_LAB_BIRCH, MOVEMENT_TYPE_FACE_DOWN
+	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_FACE_UP
+	setobjectmovementtype LOCALID_BIRCHS_LAB_AIDE, MOVEMENT_TYPE_FACE_LEFT
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_TheList::
+	lockall
+	delay 60
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_NoPaperInIt, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ItsAList, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_WhatTheyCanDo, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_BIRCHS_LAB_AIDE, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ImCalling, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_AIDE, Common_Movement_WalkInPlaceFasterRight
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	playse SE_POKENAV_CALL
+	waitse
+	delay 40
+	playse SE_POKENAV_CALL
+	waitse
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ItsRinging, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	playse SE_POKENAV_HANG_UP
+	applymovement LOCALID_BIRCHS_LAB_AIDE, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ItsASchool, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_FriendWithClaws, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_SomebodyShouldGo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_GYM_GUIDE, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_LookAfterIt, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_IHaveABasement, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_Level80, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_GYM_GUIDE, LittlerootTown_ProfessorBirchsLab_Movement_GuideGoesDown
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_BIRCHS_LAB_GYM_GUIDE
+	setvar VAR_POST_GAME_STATE, 8
+	releaseall
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_RichardsAfterTheStory::
@@ -1378,6 +1562,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_TheFirstOne::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_HeIsWorkingOnIt::
+	goto_if_ge VAR_POST_GAME_STATE, 8, LittlerootTown_ProfessorBirchsLab_EventScript_ShelvesPutIn
+	goto_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_NineYears
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_WorkingOnIt, MSGBOX_DEFAULT
 	release
 	end
@@ -1781,3 +1967,196 @@ LittlerootTown_ProfessorBirchsLab_Text_OptionPokedex:
 
 LittlerootTown_ProfessorBirchsLab_Text_OptionNothing:
 	.string "NOTHING$"
+
+LittlerootTown_ProfessorBirchsLab_EventScript_ShelvesPutIn::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ShelvesPutIn, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_NineYears::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_NineYears, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BruseKeepsCalling::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BruseKeepsCalling, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_REGIMON, Regimon_EventScript_AskBruse
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BruseUpstairs::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BruseUpstairs, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_REGIMON, Regimon_EventScript_AskBruse
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_Movement_JamesLifts:
+	walk_in_place_right
+	delay_16
+	walk_in_place_right
+	delay_16
+	jump_in_place_right
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Movement_GuideGoesDown:
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Text_LookUnderTheFloor:
+	.string "JAMES: It's coming from right HERE.\n"
+	.string "Under this one tile.\p"
+	.string "JAMES: Want to see what it is?$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_NotYet:
+	.string "JAMES: Okay. But I'm not sleeping until\n"
+	.string "I know.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_HandsAndKnees:
+	.string "JAMES crawls all over the lab with his\n"
+	.string "ear on the floor. It takes a while.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_RightHere:
+	.string "JAMES: Right here! This one! It's LOUD!\p"
+	.string "DR. RICHARDS: Careful, JAMES. That's\n"
+	.string "the original flo$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_AlreadyBroken:
+	.string "JAMES: It was already broken.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_ALadder:
+	.string "DR. RICHARDS: …There's a LADDER.\p"
+	.string "DR. RICHARDS: I've worked in this room\n"
+	.string "for nine years, and there's a LADDER.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_BruseStaysUp:
+	.string "DR. BRUSE: I'll stay up here. Small dark\n"
+	.string "rooms and I don't mix.\p"
+	.string "DR. BRUSE: Well. We mix. That's the\n"
+	.string "problem.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_YouFirst:
+	.string "JAMES: You go first. You're the\n"
+	.string "CHAMPION.\p"
+	.string "JAMES: I'll be right behind you. And I\n"
+	.string "brought POTIONS! Talk to me if you need\l"
+	.string "a breather.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_JamesIsReady:
+	.string "JAMES: I'm ready when you are! You go\n"
+	.string "first, and I'll be right behind you.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_JamesHasABase:
+	.string "JAMES: I told my mom that we have a\n"
+	.string "secret base now.\p"
+	.string "JAMES: …I know. I KNOW.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_NineYears:
+	.string "DR. RICHARDS: The gauntlet can wait.\n"
+	.string "Nine YEARS, {PLAYER}! I put a rug on it\l"
+	.string "once!$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_ShelvesPutIn:
+	.string "DR. RICHARDS: The gauntlet needs\n"
+	.string "better metal than this. I'll keep\l"
+	.string "looking.\p"
+	.string "DR. RICHARDS: But I'm having shelves\n"
+	.string "put in! In my BASEMENT!$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_BruseUpstairs:
+	.string "DR. BRUSE: If you find anything green\n"
+	.string "down there, please leave it down there.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_BruseKeepsCalling:
+	.string "DR. BRUSE: I keep calling the school. It\n"
+	.string "just rings.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_NoPaperInIt:
+	.string "DR. RICHARDS: {PLAYER}! The humming\n"
+	.string "stopped, and then THIS came out of the\l"
+	.string "big machine.\p"
+	.string "DR. RICHARDS: It doesn't have a\n"
+	.string "PRINTER.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_ItsAList:
+	.string "DR. RICHARDS: It's a list. Names, and\n"
+	.string "towns, and next to every name, what\l"
+	.string "they can do.\p"
+	.string "JAMES: What do you mean, what they can\n"
+	.string "DO?$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_WhatTheyCanDo:
+	.string "DR. RICHARDS: “Walks through doors. Age\n"
+	.string "eight.” “Makes it snow. Age nine.”\l"
+	.string "“Always knows what's for lunch. Age\l"
+	.string "six.”\p"
+	.string "DR. RICHARDS: These are the GIFTED\n"
+	.string "kids. From the school in SALEM CITY.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_ImCalling:
+	.string "DR. BRUSE: I'm calling the school.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_ItsRinging:
+	.string "DR. BRUSE: It's ringing.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_ItsASchool:
+	.string "DR. BRUSE: …It's still ringing.\p"
+	.string "DR. BRUSE: There are forty kids in\n"
+	.string "there. SOMEBODY always picks up.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_FriendWithClaws:
+	.string "GYM GUIDE: The face said that the list\n"
+	.string "went to an old friend. One whose claws\l"
+	.string "come off at night.\p"
+	.string "DR. BRUSE: STRIKE.\p"
+	.string "DR. BRUSE: …I'm calm. I'm very calm.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_SomebodyShouldGo:
+	.string "DR. RICHARDS: Then somebody should go\n"
+	.string "to SALEM CITY. Somebody with six very\l"
+	.string "good POKéMON.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_LookAfterIt:
+	.string "GYM GUIDE: Yo! And somebody should\n"
+	.string "look after that basement!\p"
+	.string "GYM GUIDE: It's got beds. It's got a\n"
+	.string "map. It's got a really weird smell. It's\l"
+	.string "PERFECT!\p"
+	.string "GYM GUIDE: I'll put up a board. Whenever\n"
+	.string "somebody in TITAN needs you, I'll pin it\l"
+	.string "on there.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_IHaveABasement:
+	.string "DR. RICHARDS: …I have a BASEMENT!$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_Level80:
+	.string "GYM GUIDE: One more tip, CHAMPION! You\n"
+	.string "know so much more now. Your POKéMON\l"
+	.string "can grow up to LEVEL 80!$"
+
+

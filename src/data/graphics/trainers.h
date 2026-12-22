@@ -517,6 +517,13 @@ const u16 gTrainerPalette_Thanatos[] = INCGFX_U16("graphics/trainers/front_pics/
 const u32 gTrainerFrontPic_SchmidtSkull[] = INCGFX_U32("graphics/trainers/front_pics/schmidt_skull.png", ".4bpp.smol");
 const u16 gTrainerPalette_SchmidtSkull[] = INCGFX_U16("graphics/trainers/front_pics/schmidt_skull.png", ".gbapal");
 // End of Registones mountain pictures
+// Registones LERNA pictures
+const u32 gTrainerFrontPic_LernaAgent[] = INCGFX_U32("graphics/trainers/front_pics/lerna_agent.png", ".4bpp.smol");
+const u16 gTrainerPalette_LernaAgent[] = INCGFX_U16("graphics/trainers/front_pics/lerna_agent.png", ".gbapal");
+const u32 gTrainerFrontPic_NumberTwo[] = INCGFX_U32("graphics/trainers/front_pics/number_two.png", ".4bpp.smol");
+const u16 gTrainerPalette_NumberTwo[] = INCGFX_U16("graphics/trainers/front_pics/number_two.png", ".gbapal");
+const u32 gTrainerFrontPic_Arnim[] = INCGFX_U32("graphics/trainers/front_pics/arnim.png", ".4bpp.smol");
+const u16 gTrainerPalette_Arnim[] = INCGFX_U16("graphics/trainers/front_pics/arnim.png", ".gbapal");
 const u32 gTrainerFrontPic_Daughter[] = INCGFX_U32("graphics/trainers/front_pics/daughter.png", ".4bpp.smol");
 const u16 gTrainerPalette_Daughter[] = INCGFX_U16("graphics/trainers/front_pics/daughter.png", ".gbapal");
 
@@ -1340,6 +1347,19 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SchmidtSkull, gTrainerPalette_SchmidtSkull),
     },
     // End of Registones mountain
+    // Registones LERNA
+    [TRAINER_PIC_LERNA_AGENT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LernaAgent, gTrainerPalette_LernaAgent),
+    },
+    [TRAINER_PIC_NUMBER_TWO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_NumberTwo, gTrainerPalette_NumberTwo),
+    },
+    [TRAINER_PIC_ARNIM] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Arnim, gTrainerPalette_Arnim),
+    },
     [TRAINER_PIC_DR_RICHARDS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DrRichards, gTrainerPalette_DrRichards),

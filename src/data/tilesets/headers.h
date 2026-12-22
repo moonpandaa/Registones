@@ -679,6 +679,17 @@ const struct Tileset gTileset_LeagueArmageddon =
     .callback = InitTilesetAnim_LeagueArmageddon,
 };
 
+const struct Tileset gTileset_Bunker =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Bunker,
+    .palettes = gTilesetPalettes_Bunker,
+    .metatiles = gMetatiles_Bunker,
+    .metatileAttributes = gMetatileAttributes_Bunker,
+    .callback = InitTilesetAnim_Bunker,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

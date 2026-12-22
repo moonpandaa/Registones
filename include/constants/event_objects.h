@@ -464,6 +464,10 @@ enum
     OBJ_EVENT_GFX_FLYING_MIND_STONE,
     OBJ_EVENT_GFX_FLYING_TIME_STONE,
     // End of Registones mountain
+    // Registones LERNA
+    OBJ_EVENT_GFX_LERNA_AGENT,
+    OBJ_EVENT_GFX_NUMBER_TWO,
+    OBJ_EVENT_GFX_ARNIM_FACE,
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones
@@ -712,6 +716,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_METAL_MASK               0x1196
 #define OBJ_EVENT_PAL_TAG_SIX_STONES               0x1193
 // End of Registones mountain palettes
+// Registones LERNA palettes
+#define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
+#define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198
+#define OBJ_EVENT_PAL_TAG_ARNIM_FACE               0x1199
 #define OBJ_EVENT_PAL_TAG_GREY_MACHAMP             0x11F0 // Registones
 #define OBJ_EVENT_PAL_TAG_GIANT_HAND               0x11F1 // Registones
 #define OBJ_EVENT_PAL_TAG_IVORY_PIECE              0x11F2 // Registones

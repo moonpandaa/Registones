@@ -169,6 +169,9 @@ const u16 gMetatileAttributes_LeagueHela[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_LeagueArmageddon[] = INCBIN_U16("data/tilesets/secondary/league_armageddon/metatiles.bin");
 const u16 gMetatileAttributes_LeagueArmageddon[] = INCBIN_U16("data/tilesets/secondary/league_armageddon/metatile_attributes.bin");
 
+const u16 gMetatiles_Bunker[] = INCBIN_U16("data/tilesets/secondary/bunker/metatiles.bin");
+const u16 gMetatileAttributes_Bunker[] = INCBIN_U16("data/tilesets/secondary/bunker/metatile_attributes.bin");
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

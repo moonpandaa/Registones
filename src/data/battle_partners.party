@@ -269,3 +269,126 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Zen Headbutt
 - Bullet Punch
 - Rock Slide
+
+=== PARTNER_JAMES_BUNKER_ARMAROUGE ===
+Name: JAMES
+Class: Rival
+Pic: James
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Staraptor
+Level: 73
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Lycanroc
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Accelerock
+- Rock Slide
+- Close Combat
+- Crunch
+
+Armarouge-Mark-II @ Sitrus Berry
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Flash Cannon
+- Psyshock
+- Aura Sphere
+
+Metagross @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+=== PARTNER_JAMES_BUNKER_EMPOLEON ===
+Name: JAMES
+Class: Rival
+Pic: James
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Staraptor
+Level: 73
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Lycanroc
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Accelerock
+- Rock Slide
+- Close Combat
+- Crunch
+
+Empoleon @ Sitrus Berry
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Drill Peck
+
+Metagross @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+=== PARTNER_JAMES_BUNKER_CHESNAUGHT ===
+Name: JAMES
+Class: Rival
+Pic: James
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Staraptor
+Level: 73
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Close Combat
+- U-turn
+- Quick Attack
+
+Lycanroc
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Accelerock
+- Rock Slide
+- Close Combat
+- Crunch
+
+Chesnaught @ Sitrus Berry
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Wood Hammer
+- Hammer Arm
+- Stone Edge
+- Spiky Shield
+
+Metagross @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide

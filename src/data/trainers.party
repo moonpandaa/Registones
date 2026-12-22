@@ -18618,3 +18618,282 @@ Double Battle: No
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_LERNA_AGENT_1 ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Dodrio
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Knock Off
+- High Jump Kick
+- Protect
+
+Weezing-Galar
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Strange Steam
+- Sludge Bomb
+- Flamethrower
+- Will-O-Wisp
+
+Dugtrio-Alola
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Sucker Punch
+
+Falinks
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Iron Head
+- Rock Slide
+- Knock Off
+
+Exeggutor @ Sitrus Berry
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Energy Ball
+- Psyshock
+- Sludge Bomb
+- Protect
+
+=== TRAINER_LERNA_AGENT_2 ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Klinklang
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gear Grind
+- Wild Charge
+- Iron Defense
+- Protect
+
+Barbaracle
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Razor Shell
+- Rock Slide
+- Cross Chop
+- Protect
+
+Maushold-Four
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Population Bomb
+- Super Fang
+- Crunch
+- Protect
+
+Dudunsparce-Three-Segment
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Hyper Drill
+- Rock Slide
+- Drill Run
+- Glare
+
+Hydrapple @ Leftovers
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fickle Beam
+- Giga Drain
+- Earth Power
+- Protect
+
+=== TRAINER_LERNA_AGENT_3 ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Farigiraf
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Twin Beam
+- Hyper Voice
+- Dazzling Gleam
+- Protect
+
+Vanilluxe
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Freeze-Dry
+- Ice Beam
+- Flash Cannon
+- Protect
+
+Wugtrio
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Triple Dive
+- Throat Chop
+- Sucker Punch
+- Aqua Jet
+
+Exeggutor-Alola @ Sitrus Berry
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Flamethrower
+- Giga Drain
+- Protect
+
+=== TRAINER_LERNA_AGENT_4 ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Vespiquen
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Attack Order
+- Air Slash
+- Power Gem
+- Protect
+
+Mawile
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Iron Head
+- Knock Off
+- Sucker Punch
+
+Weezing
+Level: 70
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Sludge Bomb
+- Flamethrower
+- Dark Pulse
+- Will-O-Wisp
+
+Magnezone @ Sitrus Berry
+Level: 71
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
+
+=== TRAINER_ARNIM ===
+Name: ARNIM
+Class: Lerna Dr
+Pic: Arnim
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Orbeetle
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Bug Buzz
+- Energy Ball
+- Protect
+
+Beheeyem
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Shadow Ball
+- Dark Pulse
+- Thunderbolt
+
+Rotom-Frost
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Blizzard
+- Shadow Ball
+- Will-O-Wisp
+
+Magnezone
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
+
+Iron Jugulis @ Sitrus Berry
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dark Pulse
+- Air Slash
+- Flash Cannon
+- Earth Power
+
+=== TRAINER_NUMBER_TWO ===
+Name: TWO
+Class: Number
+Pic: Number Two
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Liepard
+Level: 72
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Knock Off
+- Play Rough
+- U-turn
+
+Excadrill
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- High Horsepower
+- Rock Slide
+- Protect
+
+Clawitzer
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Water Pulse
+- Dark Pulse
+- Aura Sphere
+- Ice Beam
+
+Ceruledge
+Level: 73
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Shadow Sneak
+
+Aggron @ Leftovers
+Level: 74
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Heavy Slam
+- Rock Slide
+- Body Press
+- Protect

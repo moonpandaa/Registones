@@ -171,6 +171,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingSoulS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingMindStone;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingTimeStone;
 // End of Registones mountain declarations
+// Registones LERNA declarations
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LernaAgent;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NumberTwo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ArnimFace;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreyMachamp; // Registones
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantHand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IvoryPiece;
@@ -758,6 +762,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_FLYING_MIND_STONE] = &gObjectEventGraphicsInfo_FlyingMindStone,
     [OBJ_EVENT_GFX_FLYING_TIME_STONE] = &gObjectEventGraphicsInfo_FlyingTimeStone,
     // End of Registones mountain
+    // Registones LERNA
+    [OBJ_EVENT_GFX_LERNA_AGENT] = &gObjectEventGraphicsInfo_LernaAgent,
+    [OBJ_EVENT_GFX_NUMBER_TWO] = &gObjectEventGraphicsInfo_NumberTwo,
+    [OBJ_EVENT_GFX_ARNIM_FACE] = &gObjectEventGraphicsInfo_ArnimFace,
     [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
     [OBJ_EVENT_GFX_GIANT_HAND] = &gObjectEventGraphicsInfo_GiantHand, // Registones
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones

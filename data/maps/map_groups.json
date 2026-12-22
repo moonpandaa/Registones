@@ -140,7 +140,10 @@
     "LittlerootTown_BrendansHouse_2F",
     "LittlerootTown_MaysHouse_1F",
     "LittlerootTown_MaysHouse_2F",
-    "LittlerootTown_ProfessorBirchsLab"
+    "LittlerootTown_ProfessorBirchsLab",
+    "BrookletBunker_B1F",
+    "BrookletBunker_B2F",
+    "BrookletBunker_B3F"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

@@ -281,7 +281,7 @@
 #define VAR_AFTER_CREDITS                                0x40FC // Registones: 1 = the scene after the credits. Never saved
 #define VAR_POST_GAME_STATE                              0x40FD // Registones: what happens after the story. The states are in src/post_game.c
 #define VAR_REGITIME_REWINDS                             0x40FE // Registones: how often REGITIME has turned its hourglass over
-#define VAR_UNUSED_0x40FF                                0x40FF // Unused Var
+#define VAR_POST_GAME_SCENE                      0x40FF // Registones: 1 = JAMES is about to lift the floor of the lab
 
 #define VARS_END                                         0x40FF
 #define VARS_COUNT                                       (VARS_END - VARS_START + 1)

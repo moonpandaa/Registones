@@ -672,15 +672,15 @@
 #define FLAG_CAUGHT_REGIREAL   0x269 // Registones: after the story
 #define FLAG_PLAYED_TAG 0x26A // Registones: after the story
 #define FLAG_PLAYED_ROCK_PAPER_SCISSORS 0x26B // Registones: after the story
-#define FLAG_UNUSED_0x26C  0x26C // Unused Flag
-#define FLAG_UNUSED_0x26D  0x26D // Unused Flag
-#define FLAG_UNUSED_0x26E  0x26E // Unused Flag
-#define FLAG_UNUSED_0x26F  0x26F // Unused Flag
-#define FLAG_UNUSED_0x270  0x270 // Unused Flag
-#define FLAG_UNUSED_0x271  0x271 // Unused Flag
-#define FLAG_UNUSED_0x272  0x272 // Unused Flag
-#define FLAG_UNUSED_0x273  0x273 // Unused Flag
-#define FLAG_UNUSED_0x274  0x274 // Unused Flag
+#define FLAG_GYM_GUIDE_FOUND                            0x26C // Registones: under the lab. The man from every GYM is back home
+#define FLAG_MET_ARNIM                                  0x26D // Registones: under the lab. He has said his piece
+#define FLAG_RECEIVED_BUNKER_PORYGON                    0x26E // Registones: under the lab. It did all the work
+#define FLAG_ITEM_BUNKER_1                              0x26F // Registones: under the lab
+#define FLAG_ITEM_BUNKER_2                              0x270 // Registones: under the lab
+#define FLAG_ITEM_BUNKER_3                              0x271 // Registones: under the lab
+#define FLAG_ITEM_BUNKER_4                              0x272 // Registones: under the lab
+#define FLAG_ITEM_BUNKER_5                              0x273 // Registones: under the lab
+#define FLAG_HIDE_BUNKER_ELECTRODE                      0x274 // Registones: under the lab
 #define FLAG_UNUSED_0x275  0x275 // Unused Flag
 #define FLAG_UNUSED_0x276  0x276 // Unused Flag
 #define FLAG_UNUSED_0x277  0x277 // Unused Flag
