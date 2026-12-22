@@ -1177,6 +1177,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/suitcase.inc"
 	.include "data/scripts/dinner_at_last.inc"
 	.include "data/scripts/playtest.inc"
+	.include "data/scripts/signature_lessons.inc"
 
 @ scripts/notices.inc? signs.inc? See comment about text/notices.inc
 Common_EventScript_ShowPokemartSign::

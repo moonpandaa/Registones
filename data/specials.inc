@@ -670,4 +670,8 @@ gSpecials::
 	def_special LightNextSignal
 	def_special RingLoudestSignal
 	def_special IsPlayerNamedBoost
+	def_special CheckPupil
+	def_special LeavePupil
+	def_special GetLessonState
+	def_special TakePupilBack
 	def_special HideSignalMap

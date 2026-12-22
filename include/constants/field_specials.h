@@ -165,4 +165,20 @@ enum RockSmashResult {
 #define ARNIM_FACE_STATIC   5
 #define ARNIM_FACE_OFF      6
 
+// Registones: can this POKéMON learn a boss's ability from the HEADMASTER? See CheckPupil
+#define PUPIL_ACCEPTED      0
+#define PUPIL_CANCELLED     1
+#define PUPIL_EGG           2
+#define PUPIL_NO_LESSON     3
+#define PUPIL_FORBIDDEN     4
+#define PUPIL_ALREADY_KNOWS 5
+#define PUPIL_MAIL          6
+#define PUPIL_LAST_ONE      7
+
+// Registones: how far along it is. See GetLessonState
+#define LESSON_NOBODY   0
+#define LESSON_STARTED  1
+#define LESSON_HALFWAY  2
+#define LESSON_FINISHED 3
+
 #endif // GUARD_CONSTANTS_FIELD_SPECIALS_H

@@ -28,6 +28,7 @@
 #include "overworld.h"
 #include "pokemon.h"
 #include "safari_zone.h"
+#include "signature_lessons.h"
 #include "script.h"
 #include "secret_base.h"
 #include "sound.h"
@@ -759,6 +760,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
 
     IncrementRematchStepCounter();
     IncrementDaycareSteps();
+    CountLessonStep();
     UpdateFriendshipStepCounter();
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();

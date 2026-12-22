@@ -280,42 +280,6 @@ struct PokeblockFeeder
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
-struct SaveBlock3
-{
-#if OW_USE_FAKE_RTC
-    struct SiiRtcInfo fakeRTC;
-#endif
-#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
-    u8 itemFlags[ITEM_FLAGS_COUNT];
-#endif
-#if USE_DEXNAV_SEARCH_LEVELS == TRUE
-    u8 dexNavSearchLevels[NUM_SPECIES];
-#endif
-    u8 dexNavChain;
-#if APRICORN_TREE_COUNT > 0
-    u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
-#endif
-#if OW_ALLOW_SAFARI_SAVING
-    enum SafariEvents activeSafari:8;
-    u8 numSafariBalls;
-    u8 safariZoneCaughtMons;
-    u8 safariZonePkblkUses;
-    u16 safariZoneStepCounter;
-#if !OW_DISABLE_POKEFEEDERS
-    struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
-#endif // !OW_DISABLE_POKEFEEDERS
-#endif // OW_ALLOW_SAFARI_SAVING
-    // Registones: who the player gave up on MT. VOR
-    u16 givenUpSpecies;
-    u8 givenUpName[POKEMON_NAME_LENGTH + 1];
-// Registones: last, so that saves from before there were companions still fit
-#if FNPC_ENABLE_NPC_FOLLOWERS
-    struct NPCFollower NPCfollower;
-#endif
-}; /* max size 1624 bytes */
-
-extern struct SaveBlock3 *gSaveBlock3Ptr;
-
 struct Pokedex
 {
     /*0x00*/ u8 order;
@@ -703,6 +667,45 @@ struct SecretBase
 #include "global.berry.h"
 #include "global.tv.h"
 #include "pokemon.h"
+
+struct SaveBlock3
+{
+#if OW_USE_FAKE_RTC
+    struct SiiRtcInfo fakeRTC;
+#endif
+#if OW_SHOW_ITEM_DESCRIPTIONS == OW_ITEM_DESCRIPTIONS_FIRST_TIME
+    u8 itemFlags[ITEM_FLAGS_COUNT];
+#endif
+#if USE_DEXNAV_SEARCH_LEVELS == TRUE
+    u8 dexNavSearchLevels[NUM_SPECIES];
+#endif
+    u8 dexNavChain;
+#if APRICORN_TREE_COUNT > 0
+    u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
+#endif
+#if OW_ALLOW_SAFARI_SAVING
+    enum SafariEvents activeSafari:8;
+    u8 numSafariBalls;
+    u8 safariZoneCaughtMons;
+    u8 safariZonePkblkUses;
+    u16 safariZoneStepCounter;
+#if !OW_DISABLE_POKEFEEDERS
+    struct PokeblockFeeder pokeblockFeeders[NUM_POKEBLOCK_FEEDERS];
+#endif // !OW_DISABLE_POKEFEEDERS
+#endif // OW_ALLOW_SAFARI_SAVING
+    // Registones: who the player gave up on MT. VOR
+    u16 givenUpSpecies;
+    u8 givenUpName[POKEMON_NAME_LENGTH + 1];
+// Registones: last, so that saves from before there were companions still fit
+#if FNPC_ENABLE_NPC_FOLLOWERS
+    struct NPCFollower NPCfollower;
+#endif
+    // Registones: whoever is with the HEADMASTER, learning a boss's ability (new fields go after this one)
+    struct BoxPokemon pupil;
+    u16 pupilSteps;
+}; /* max size 1624 bytes */
+
+extern struct SaveBlock3 *gSaveBlock3Ptr;
 
 struct WarpData
 {
