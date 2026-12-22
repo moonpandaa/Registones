@@ -40,6 +40,48 @@
       "trainer_sight_or_berry_tree_id": "ITEM_NEVER_MELT_ICE",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_SHOAL_CAVE_ICE_ROOM_NEVER_MELT_ICE"
+    },
+    {
+      "local_id": "LOCALID_SHOAL_CAVE_REGIMIND",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(REGIMIND)",
+      "x": 8,
+      "y": 7,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "ShoalCave_LowTideIceRoom_EventScript_Regimind",
+      "flag": "FLAG_HIDE_SHOAL_CAVE_REGIMIND"
+    },
+    {
+      "local_id": "LOCALID_SHOAL_CAVE_IVORY",
+      "graphics_id": "OBJ_EVENT_GFX_IVORY",
+      "x": 8,
+      "y": 9,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_SHOAL_CAVE_BLACK_HAND"
+    },
+    {
+      "local_id": "LOCALID_SHOAL_CAVE_JAMES",
+      "graphics_id": "OBJ_EVENT_GFX_JAMES_SOLDIER",
+      "x": 7,
+      "y": 9,
+      "elevation": 4,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_HIDE_SHOAL_CAVE_BLACK_HAND"
     }
   ],
   "warp_events": [
@@ -51,6 +93,42 @@
       "dest_warp_id": "3"
     }
   ],
-  "coord_events": [],
-  "bg_events": []
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 10,
+      "elevation": 4,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ShoalCave_LowTideIceRoom_EventScript_IvorySceneUpper"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 11,
+      "elevation": 4,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "ShoalCave_LowTideIceRoom_EventScript_IvorySceneLower"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 6,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ShoalCave_LowTideIceRoom_EventScript_GoldenIce"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "ShoalCave_LowTideIceRoom_EventScript_GoldenIce"
+    }
+  ]
 }

@@ -44,6 +44,7 @@ static const struct StonePlace sStonePlaces[] =
     {MAP_GRANITE_CAVE_STEVENS_ROOM, VAR_UNUSED_0x408B, STONE_GLOW_POWER, LOCALID_GRANITE_CAVE_REGIPOWER},
     {MAP_DESERT_RUINS,              VAR_UNUSED_0x40B8, STONE_GLOW_TIME,  LOCALID_DESERT_RUINS_REGITIME},
     {MAP_ANCIENT_TOMB,              VAR_UNUSED_0x4091, STONE_GLOW_SPACE, LOCALID_ANCIENT_TOMB_REGISPACE},
+    {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, VAR_MIND_STONE_STATE, STONE_GLOW_MIND, LOCALID_SHOAL_CAVE_REGIMIND},
 };
 
 static const u16 sStoneColors[] =
@@ -247,13 +248,28 @@ static void CreateStoneGlow(u32 stone, u32 localId)
     }
 }
 
+// In a big room the stone's guardian only exists once it is near the screen, so keep looking for it
+static void Task_WaitForStoneGlow(u8 taskId)
+{
+    const struct StonePlace *place = GetCurrentStonePlace();
+
+    if (place == NULL || VarGet(place->stateVar) >= 2)
+        DestroyTask(taskId);
+    else if (++gTasks[taskId].data[0] % 8 == 0 && !IsStoneGlowOnScreen())
+        CreateStoneGlow(place->stone, place->localId);
+}
+
 // Called once the map's object events have been put in place
 void TryCreateStoneGlow(void)
 {
     const struct StonePlace *place = GetCurrentStonePlace();
 
-    if (place != NULL && VarGet(place->stateVar) < 2)
-        CreateStoneGlow(place->stone, place->localId);
+    if (place == NULL || VarGet(place->stateVar) >= 2)
+        return;
+
+    CreateStoneGlow(place->stone, place->localId);
+    if (!FuncIsActiveTask(Task_WaitForStoneGlow))
+        CreateTask(Task_WaitForStoneGlow, 80);
 }
 
 #define tTimer       data[0]

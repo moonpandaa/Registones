@@ -73,8 +73,8 @@
 #define FLAG_GOT_CREW_OUTFIT    0x33 // Found the spare blue suit behind the photo in the lab
 #define FLAG_MET_SCARLETS_HUSBAND    0x34 // Registones: the man who flickers in next to SCARLET
 #define FLAG_HIDE_WESTVILLE_GYM_SCARLET    0x35 // Registones: she is helping at the SPACE CENTER
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
+#define FLAG_HIDE_SHOAL_CAVE_BLACK_HAND    0x36 // Registones: IVORY, JAMES and two soldiers
+#define FLAG_HIDE_SHOAL_CAVE_REGIMIND      0x37 // Registones
 #define FLAG_UNUSED_0x038    0x38 // Unused Flag
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag

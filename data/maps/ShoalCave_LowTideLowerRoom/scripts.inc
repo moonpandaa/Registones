@@ -1,6 +1,11 @@
 ShoalCave_LowTideLowerRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, ShoalCave_LowTideLowerRoom_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, ShoalCave_LowTideLowerRoom_OnTransition
 	.byte 0
+
+ShoalCave_LowTideLowerRoom_OnTransition:
+	call ShoalCave_EventScript_SetBlackHand
+	end
 
 ShoalCave_LowTideLowerRoom_OnLoad:
 	call ShoalCave_LowTideLowerRoom_EventScript_SetShoalItemMetatiles
@@ -56,3 +61,20 @@ ShoalCave_LowTideLowerRoom_Text_CanOvercomeColdWithFocus:
 ShoalCave_LowTideLowerRoom_Text_EverythingStartsWithFocus:
 	.string "Everything starts with focus!$"
 
+ShoalCave_LowTideLowerRoom_EventScript_BlackHand::
+	trainerbattle_single TRAINER_MIKE_1, ShoalCave_LowTideLowerRoom_Text_BlackHandIntro, ShoalCave_LowTideLowerRoom_Text_BlackHandDefeat
+	msgbox ShoalCave_LowTideLowerRoom_Text_BlackHandPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ShoalCave_LowTideLowerRoom_Text_BlackHandIntro:
+	.string "There was a boulder here. IVORY looked\n"
+	.string "at it, and now there isn't.\p"
+	.string "You want to be next?$"
+
+ShoalCave_LowTideLowerRoom_Text_BlackHandDefeat:
+	.string "He's going to look at ME now…$"
+
+ShoalCave_LowTideLowerRoom_Text_BlackHandPostBattle:
+	.string "The boy didn't use to blink at all.\p"
+	.string "Since the SPACE CENTER, he blinks.\n"
+	.string "IVORY doesn't like it.$"

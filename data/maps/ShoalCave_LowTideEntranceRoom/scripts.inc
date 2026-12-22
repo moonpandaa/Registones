@@ -3,9 +3,26 @@ ShoalCave_LowTideEntranceRoom_MapScripts::
 	.byte 0
 
 ShoalCave_LowTideEntranceRoom_OnTransition:
+	call ShoalCave_EventScript_SetBlackHand
 	special UpdateShoalTideFlag
 	goto_if_set FLAG_SYS_SHOAL_TIDE, ShoalCave_LowTideEntranceRoom_EventScript_SetHighTide
 	goto ShoalCave_LowTideEntranceRoom_EventScript_SetLowTide
+
+@ Registones: the MIND STONE is under the ice in the last room.
+@ After the SPACE CENTER (VAR_MOSSDEEP_CITY_STATE 3) IVORY goes there, and SCARLET keeps the tide out.
+@ VAR_MIND_STONE_STATE: 0 = IVORY is after it, 1 = IVORY beaten (Regimind waiting), 2 = Mind Stone won
+ShoalCave_EventScript_SetBlackHand::
+	setflag FLAG_HIDE_SHOAL_CAVE_BLACK_HAND
+	setflag FLAG_HIDE_SHOAL_CAVE_REGIMIND
+	setvar VAR_TEMP_1, 0
+	goto_if_lt VAR_MOSSDEEP_CITY_STATE, 3, Common_EventScript_NopReturn
+	setflag FLAG_TEMP_11 @ IVORY threw the boulder out of the way
+	goto_if_ge VAR_MIND_STONE_STATE, 2, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SHOAL_CAVE_REGIMIND
+	goto_if_ge VAR_MIND_STONE_STATE, 1, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SHOAL_CAVE_BLACK_HAND
+	setvar VAR_TEMP_1, 1
+	return
 
 ShoalCave_LowTideEntranceRoom_EventScript_SetHighTide::
 	setmaplayoutindex LAYOUT_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM
@@ -18,6 +35,7 @@ ShoalCave_LowTideEntranceRoom_EventScript_SetLowTide::
 ShoalCave_LowTideEntranceRoom_EventScript_ShellBellExpert::
 	lock
 	faceplayer
+	goto_if_unset FLAG_HIDE_SHOAL_CAVE_BLACK_HAND, ShoalCave_LowTideEntranceRoom_EventScript_ExpertTideStopped
 	dotimebasedevents
 	call_if_set FLAG_SYS_SHOAL_ITEM, ShoalCave_LowTideEntranceRoom_EventScript_ResetShoalItems
 	checkitem ITEM_SHOAL_SALT, 4
@@ -89,3 +107,18 @@ ShoalCave_LowTideEntranceRoom_EventScript_ResetShoalItems::
 	clearflag FLAG_RECEIVED_SHOAL_SHELL_4
 	clearflag FLAG_SYS_SHOAL_ITEM
 	return
+
+ShoalCave_LowTideEntranceRoom_EventScript_ExpertTideStopped::
+	msgbox ShoalCave_LowTideEntranceRoom_Text_TideStopped, MSGBOX_DEFAULT
+	release
+	end
+
+ShoalCave_LowTideEntranceRoom_Text_TideStopped:
+	.string "The tide should have come in hours\n"
+	.string "ago. It just… stopped.\p"
+	.string "It's standing out there like a wall,\n"
+	.string "as if somebody told it to wait.\p"
+	.string "Then a pale man went past me with a\n"
+	.string "boy behind him.\p"
+	.string "The man's feet weren't touching the\n"
+	.string "ground.$"

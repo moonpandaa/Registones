@@ -4,6 +4,7 @@ ShoalCave_LowTideInnerRoom_MapScripts::
 	.byte 0
 
 ShoalCave_LowTideInnerRoom_OnTransition:
+	call ShoalCave_EventScript_SetBlackHand
 	goto_if_set FLAG_SYS_SHOAL_TIDE, ShoalCave_LowTideInnerRoom_EventScript_SetHighTide
 	goto ShoalCave_LowTideInnerRoom_EventScript_SetLowTide
 
@@ -134,3 +135,20 @@ ShoalCave_LowTideInnerRoom_EventScript_ShoalSalt2::
 	setflag FLAG_RECEIVED_SHOAL_SALT_2
 	releaseall
 	end
+
+ShoalCave_LowTideInnerRoom_EventScript_BlackHand::
+	trainerbattle_single TRAINER_DUDLEY, ShoalCave_LowTideInnerRoom_Text_BlackHandIntro, ShoalCave_LowTideInnerRoom_Text_BlackHandDefeat
+	msgbox ShoalCave_LowTideInnerRoom_Text_BlackHandPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+ShoalCave_LowTideInnerRoom_Text_BlackHandIntro:
+	.string "Shh. IVORY is listening to the ice.\p"
+	.string "He told us no noise. That means no\n"
+	.string "you.$"
+
+ShoalCave_LowTideInnerRoom_Text_BlackHandDefeat:
+	.string "That was so LOUD…$"
+
+ShoalCave_LowTideInnerRoom_Text_BlackHandPostBattle:
+	.string "You have three STONES in your bag.\p"
+	.string "HE can count them from here, you know.$"

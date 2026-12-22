@@ -16327,6 +16327,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Suitcase,
     },
 
+    [ITEM_MIND_STONE] =
+    {
+        .name = ITEM_NAME("Mind Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A golden stone. It\n"
+            "hums with thoughts\n"
+            "that aren't yours."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SunStone,
+        .iconPalette = gItemIconPalette_SunStone,
+    },
+
     [ITEM_TOMMYS_SNEAKERS] =
     {
         .name = ITEM_NAME("Tommy's Sneakers"),

@@ -84,6 +84,13 @@ void UpdateShoalTideFlag(void)
         1, // 23
     };
 
+    // Registones: SCARLET holds the sea back until the Mind Stone is safe
+    if (VarGet(VAR_MOSSDEEP_CITY_STATE) >= 3 && VarGet(VAR_MIND_STONE_STATE) < 2)
+    {
+        FlagClear(FLAG_SYS_SHOAL_TIDE);
+        return;
+    }
+
     if (IsMapTypeOutdoors(GetLastUsedWarpMapType()))
     {
         RtcCalcLocalTime();
