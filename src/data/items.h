@@ -16359,6 +16359,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LeafStone,
     },
 
+    [ITEM_REALITY_STONE] =
+    {
+        .name = ITEM_NAME("Reality Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A red stone. It\n"
+            "keeps asking if\n"
+            "you're sure."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_FireStone,
+        .iconPalette = gItemIconPalette_FireStone,
+    },
+
     [ITEM_TOMMYS_SNEAKERS] =
     {
         .name = ITEM_NAME("Tommy's Sneakers"),

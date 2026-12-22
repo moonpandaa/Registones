@@ -185,7 +185,7 @@
 #define VAR_MOSSDEEP_SPACE_CENTER_STATE                  0x409F
 #define VAR_SLATEPORT_HARBOR_STATE                       0x40A0
 #define VAR_UNUSED_0x40A1                                0x40A1 // Unused var
-#define VAR_SEAFLOOR_CAVERN_STATE                        0x40A2
+#define VAR_SEAFLOOR_CAVERN_STATE                        0x40A2 // Registones: 0 = IVORY is waking it, 1 = REGIREAL is waiting, 2 = the REALITY STONE is won
 #define VAR_CABLE_CAR_STATION_STATE                      0x40A3
 #define VAR_SAFARI_WARP_STATE                            0x40A4 // see include/constants/safaris.h
 #define VAR_TRICK_HOUSE_BEING_WATCHED_STATE              0x40A5

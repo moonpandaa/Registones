@@ -496,6 +496,9 @@ const u16 gTrainerPalette_Strike[] = INCGFX_U16("graphics/trainers/front_pics/st
 const u32 gTrainerFrontPic_LabGuard[] = INCGFX_U32("graphics/trainers/front_pics/lab_guard.png", ".4bpp.smol");
 const u16 gTrainerPalette_LabGuard[] = INCGFX_U16("graphics/trainers/front_pics/lab_guard.png", ".gbapal");
 
+const u32 gTrainerFrontPic_Daughter[] = INCGFX_U32("graphics/trainers/front_pics/daughter.png", ".4bpp.smol");
+const u16 gTrainerPalette_Daughter[] = INCGFX_U16("graphics/trainers/front_pics/daughter.png", ".gbapal");
+
 const u8 gTrainerBackPic_Scarlet[] = INCGFX_U8("graphics/trainers/back_pics/scarlet.png", ".4bpp");
 const u16 gTrainerBackPicPalette_Scarlet[] = INCGFX_U16("graphics/trainers/back_pics/scarlet.png", ".gbapal");
 
@@ -1272,5 +1275,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_LAB_GUARD] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LabGuard, gTrainerPalette_LabGuard),
+    },
+    [TRAINER_PIC_DAUGHTER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Daughter, gTrainerPalette_Daughter),
     },
 };

@@ -36,15 +36,26 @@ struct StonePlace
     u16 map;
     u16 stateVar; // 0 = the general is here, 1 = the Regi is waiting, 2 = the stone is won
     u8 stone;
-    u8 localId;
+    u8 localId; // LOCALID_NONE: only the light reaches this room, not the stone itself
+    u8 strength; // out of 16
 };
 
 static const struct StonePlace sStonePlaces[] =
 {
-    {MAP_GRANITE_CAVE_STEVENS_ROOM, VAR_UNUSED_0x408B, STONE_GLOW_POWER, LOCALID_GRANITE_CAVE_REGIPOWER},
-    {MAP_DESERT_RUINS,              VAR_UNUSED_0x40B8, STONE_GLOW_TIME,  LOCALID_DESERT_RUINS_REGITIME},
-    {MAP_ANCIENT_TOMB,              VAR_UNUSED_0x4091, STONE_GLOW_SPACE, LOCALID_ANCIENT_TOMB_REGISPACE},
-    {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, VAR_MIND_STONE_STATE, STONE_GLOW_MIND, LOCALID_SHOAL_CAVE_REGIMIND},
+    {MAP_GRANITE_CAVE_STEVENS_ROOM, VAR_UNUSED_0x408B, STONE_GLOW_POWER, LOCALID_GRANITE_CAVE_REGIPOWER, HUE_STRENGTH_MAX},
+    {MAP_DESERT_RUINS,              VAR_UNUSED_0x40B8, STONE_GLOW_TIME,  LOCALID_DESERT_RUINS_REGITIME, HUE_STRENGTH_MAX},
+    {MAP_ANCIENT_TOMB,              VAR_UNUSED_0x4091, STONE_GLOW_SPACE, LOCALID_ANCIENT_TOMB_REGISPACE, HUE_STRENGTH_MAX},
+    {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, VAR_MIND_STONE_STATE, STONE_GLOW_MIND, LOCALID_SHOAL_CAVE_REGIMIND, HUE_STRENGTH_MAX},
+    {MAP_SEAFLOOR_CAVERN_ENTRANCE, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 2},
+    {MAP_SEAFLOOR_CAVERN_ROOM1, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 4},
+    {MAP_SEAFLOOR_CAVERN_ROOM2, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 5},
+    {MAP_SEAFLOOR_CAVERN_ROOM4, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 5},
+    {MAP_SEAFLOOR_CAVERN_ROOM5, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 5},
+    {MAP_SEAFLOOR_CAVERN_ROOM6, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 6},
+    {MAP_SEAFLOOR_CAVERN_ROOM7, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 6},
+    {MAP_SEAFLOOR_CAVERN_ROOM3, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 8},
+    {MAP_SEAFLOOR_CAVERN_ROOM8, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 10},
+    {MAP_SEAFLOOR_CAVERN_ROOM9, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_SEAFLOOR_CAVERN_HAND, HUE_STRENGTH_MAX},
 };
 
 static const u16 sStoneColors[] =
@@ -141,9 +152,9 @@ void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
 
     for (i = offset; i < offset + count; i++)
     {
-        gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], HUE_STRENGTH_MAX);
+        gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], place->strength);
         if (!skipFaded)
-            gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], HUE_STRENGTH_MAX);
+            gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], place->strength);
     }
 }
 
@@ -201,7 +212,8 @@ static void SpriteCB_StoneGlow(struct Sprite *sprite)
 
     sprite->x = gSprites[object->spriteId].x + sprite->sCornerX;
     sprite->y = gSprites[object->spriteId].y + sprite->sCornerY;
-    sprite->invisible = object->invisible;
+    // REGIREAL's stone is in the palm of its hand, so there's nothing to see until the hand is out of the water
+    sprite->invisible = object->invisible || (object->graphicsId == OBJ_EVENT_GFX_GIANT_HAND && object->facingDirection != DIR_NORTH);
 }
 
 // Four copies of one corner. They blend with the map the same way overworld shadows and reflections do, so no register is touched
@@ -264,7 +276,7 @@ void TryCreateStoneGlow(void)
 {
     const struct StonePlace *place = GetCurrentStonePlace();
 
-    if (place == NULL || VarGet(place->stateVar) >= 2)
+    if (place == NULL || VarGet(place->stateVar) >= 2 || place->localId == LOCALID_NONE)
         return;
 
     CreateStoneGlow(place->stone, place->localId);

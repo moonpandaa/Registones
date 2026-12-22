@@ -7,80 +7,55 @@ SeafloorCavern_Entrance_OnResume:
 	setescapewarp MAP_UNDERWATER_SEAFLOOR_CAVERN, 6, 5
 	end
 
-SeafloorCavern_Entrance_EventScript_Grunt::
-	lockall
-	goto_if_eq VAR_HAS_TALKED_TO_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, 1, SeafloorCavern_Entrance_EventScript_GruntSpeechShort
-	waitse
-	playse SE_PIN
-	applymovement LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, Common_Movement_ExclamationMark
-	waitmovement 0
-	applymovement LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, Common_Movement_Delay48
-	waitmovement 0
-	delay 20
-	call_if_eq VAR_FACING, DIR_WEST, SeafloorCavern_Entrance_EventScript_GruntFacePlayerWest
-	call_if_eq VAR_FACING, DIR_EAST, SeafloorCavern_Entrance_EventScript_GruntFacePlayerEast
-	call_if_eq VAR_FACING, DIR_NORTH, SeafloorCavern_Entrance_EventScript_GruntFacePlayerNorth
-	delay 30
-	setvar VAR_HAS_TALKED_TO_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, 1
-	copyobjectxytoperm LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT
-	msgbox SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep, MSGBOX_DEFAULT
+@ Nothing in this cave is real, as long as the REALITY STONE is in it
+SeafloorCavern_Entrance_EventScript_Mom::
+	lock
+	faceplayer
+	msgbox SeafloorCavern_Entrance_Text_DinnersReady, MSGBOX_DEFAULT
 	closemessage
-	applymovement LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, Common_Movement_WalkInPlaceFasterUp
+	delay 60
+	msgbox SeafloorCavern_Entrance_Text_WhyLookLikeThat, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TELEPORT
+	applymovement LOCALID_SEAFLOOR_CAVERN_MOM, SeafloorCavern_Entrance_Movement_Flicker
 	waitmovement 0
-	releaseall
+	removeobject LOCALID_SEAFLOOR_CAVERN_MOM
+	delay 40
+	msgbox SeafloorCavern_Entrance_Text_NobodyThere, MSGBOX_DEFAULT
+	release
 	end
 
-SeafloorCavern_Entrance_EventScript_GruntSpeechShort::
-	call_if_eq VAR_FACING, DIR_WEST, SeafloorCavern_Entrance_EventScript_GruntFacePlayerWest
-	call_if_eq VAR_FACING, DIR_EAST, SeafloorCavern_Entrance_EventScript_GruntFacePlayerEast
-	call_if_eq VAR_FACING, DIR_NORTH, SeafloorCavern_Entrance_EventScript_GruntFacePlayerNorth
-	msgbox SeafloorCavern_Entrance_Text_HearMagmaNearMossdeepShort, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	releaseall
-	end
+SeafloorCavern_Entrance_Movement_Flicker::
+	set_invisible
+	delay_4
+	set_visible
+	delay_8
+	set_invisible
+	delay_4
+	set_visible
+	delay_4
+	set_invisible
+	delay_8
+	set_visible
+	delay_2
+	set_invisible
+	delay_2
+	set_visible
+	delay_2
+	set_invisible
+	step_end
 
-SeafloorCavern_Entrance_EventScript_GruntFacePlayerEast::
-	applymovement LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	return
+SeafloorCavern_Entrance_Text_DinnersReady:
+	.string "MOM: There you are! Dinner's on the\n"
+	.string "table.\p"
+	.string "Wash your hands first, please. You're\n"
+	.string "all wet.$"
 
-SeafloorCavern_Entrance_EventScript_GruntFacePlayerWest::
-	applymovement LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	return
+SeafloorCavern_Entrance_Text_WhyLookLikeThat:
+	.string "MOM: {PLAYER}? Why are you looking at me\n"
+	.string "like that?$"
 
-SeafloorCavern_Entrance_EventScript_GruntFacePlayerNorth::
-	applymovement LOCALID_SEAFLOOR_CAVERN_ENTRANCE_GRUNT, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	return
-
-SeafloorCavern_Entrance_Text_HearMagmaNearMossdeep:
-	.string "Hey!\n"
-	.string "I remember your face!\p"
-	.string "If you're here, it must mean that\n"
-	.string "you're about to mess with us again!\p"
-	.string "A punk like you, do you really think\n"
-	.string "you can take on the BLACK HAND?\p"
-	.string "I'd say you're too early by about\n"
-	.string "a trillion years!\p"
-	.string "You're a perfect fit for the likes of\n"
-	.string "BLACK HAND!\p"
-	.string "Speaking of BLACK HAND, I hear they\n"
-	.string "were spotted near WESTVILLE.\p"
-	.string "That bunch of goons, they sure don't\n"
-	.string "look good near the sea!$"
-
-SeafloorCavern_Entrance_Text_HearMagmaNearMossdeepShort:
-	.string "A punk like you, do you really think\n"
-	.string "you can take on the BLACK HAND?\p"
-	.string "I'd say you're too early by about\n"
-	.string "a trillion years!\p"
-	.string "You're a perfect fit for the likes of\n"
-	.string "BLACK HAND!\p"
-	.string "Speaking of BLACK HAND, I hear they\n"
-	.string "were spotted near WESTVILLE.\p"
-	.string "That bunch of goons, they sure don't\n"
-	.string "look good near the sea!$"
-
+SeafloorCavern_Entrance_Text_NobodyThere:
+	.string "Nobody's there. Your real MOM is at\n"
+	.string "home, a whole sea away.\p"
+	.string "It still smells like dinner.$"

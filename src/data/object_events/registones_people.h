@@ -53,6 +53,9 @@ const u16 gObjectEventPal_Magnus[] = INCGFX_U16("graphics/object_events/palettes
 const u32 gObjectEventPic_BruseTorn[] = INCGFX_U32("graphics/object_events/pics/people/registones/bruse_torn.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_BruseTorn[] = INCGFX_U16("graphics/object_events/palettes/registones/bruse_torn.pal", ".gbapal");
 
+const u32 gObjectEventPic_Daughter[] = INCGFX_U32("graphics/object_events/pics/people/registones/daughter.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Daughter[] = INCGFX_U16("graphics/object_events/palettes/registones/daughter.pal", ".gbapal");
+
 static const struct SpriteFrameImage sPicTable_Scarlet[] = {
     overworld_ascending_frames(gObjectEventPic_Scarlet, 2, 4),
 };
@@ -119,6 +122,10 @@ static const struct SpriteFrameImage sPicTable_Magnus[] = {
 
 static const struct SpriteFrameImage sPicTable_BruseTorn[] = {
     overworld_ascending_frames(gObjectEventPic_BruseTorn, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Daughter[] = {
+    overworld_ascending_frames(gObjectEventPic_Daughter, 2, 4),
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Scarlet = {
@@ -441,5 +448,24 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BruseTorn = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_BruseTorn,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Daughter = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_DAUGHTER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Daughter,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

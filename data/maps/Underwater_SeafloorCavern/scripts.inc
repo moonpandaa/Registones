@@ -6,7 +6,7 @@ Underwater_SeafloorCavern_MapScripts::
 
 Underwater_SeafloorCavern_OnTransition:
 	setflag FLAG_LANDMARK_SEAFLOOR_CAVERN
-	goto_if_set FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, Underwater_SeafloorCavern_EventScript_HideSubmarine
+	goto_if_ge VAR_EISEN_CITY_STATE, 2, Underwater_SeafloorCavern_EventScript_HideSubmarine @ MAGNUS pulled it out
 	end
 
 Underwater_SeafloorCavern_EventScript_HideSubmarine::
@@ -14,7 +14,7 @@ Underwater_SeafloorCavern_EventScript_HideSubmarine::
 	end
 
 Underwater_SeafloorCavern_OnLoad:
-	call_if_set FLAG_KYOGRE_ESCAPED_SEAFLOOR_CAVERN, Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles
+	call_if_ge VAR_EISEN_CITY_STATE, 2, Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles
 	end
 
 Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles::
@@ -32,7 +32,9 @@ Underwater_SeafloorCavern_EventScript_SetSubmarineGoneMetatiles::
 	setmetatile 8, 5, METATILE_Underwater_FloorShadow, FALSE
 	return
 
+@ The submarine is parked in the only way up until MAGNUS moves it
 Underwater_SeafloorCavern_OnResume:
+	goto_if_lt VAR_EISEN_CITY_STATE, 2, Underwater_SeafloorCavern_EventScript_NoWayUp
 	setdivewarp MAP_SEAFLOOR_CAVERN_ENTRANCE, 10, 17
 	end
 
@@ -40,11 +42,25 @@ Underwater_SeafloorCavern_EventScript_CheckStolenSub::
 	msgbox Underwater_SeafloorCavern_Text_SubExplorer1, MSGBOX_SIGN
 	end
 
-Underwater_SeafloorCavern_Text_SubExplorer1:
-	.string "“SUBMARINE EXPLORER 1” is painted\n"
-	.string "on the hull.\p"
-	.string "This is the submarine BLACK HAND\n"
-	.string "stole in HARBOURTON!\p"
-	.string "BLACK HAND must have gone\n"
-	.string "ashore here.$"
+Underwater_SeafloorCavern_EventScript_NoWayUp::
+	end
 
+Underwater_SeafloorCavern_EventScript_TornRock::
+	msgbox Underwater_SeafloorCavern_Text_TornRock, MSGBOX_SIGN
+	end
+
+Underwater_SeafloorCavern_Text_SubExplorer1:
+	.string "“SUBMARINE EXPLORER 1”\n"
+	.string "is painted on the hull.\p"
+	.string "Under that, somebody scratched\n"
+	.string "“PROPERTY OF STRIKE” with something\l"
+	.string "sharp.\p"
+	.string "It's jammed into the only way up.\n"
+	.string "There's no getting past it.$"
+
+Underwater_SeafloorCavern_Text_TornRock:
+	.string "The rock is torn open in the shape of a\n"
+	.string "submarine.\p"
+	.string "Somebody pulled it out from the other\n"
+	.string "side of the sea.\p"
+	.string "The way up is clear.$"

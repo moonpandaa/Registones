@@ -6,7 +6,7 @@
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_SEAFLOOR_CAVERN",
   "requires_flash": false,
-  "weather": "WEATHER_FOG_HORIZONTAL",
+  "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_UNDERGROUND",
   "allow_cycling": false,
   "allow_escaping": true,
@@ -15,76 +15,6 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": null,
   "object_events": [
-    {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_KYOGRE",
-      "graphics_id": "OBJ_EVENT_GFX_KYOGRE_FRONT",
-      "x": 17,
-      "y": 38,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE"
-    },
-    {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_ARCHIE",
-      "graphics_id": "OBJ_EVENT_GFX_ARCHIE",
-      "x": 9,
-      "y": 42,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_ARCHIE"
-    },
-    {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_MAXIE",
-      "graphics_id": "OBJ_EVENT_GFX_MAXIE",
-      "x": 9,
-      "y": 42,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAXIE"
-    },
-    {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_GRUNT_1",
-      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_M",
-      "x": 8,
-      "y": 41,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAGMA_GRUNTS"
-    },
-    {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_GRUNT_2",
-      "graphics_id": "OBJ_EVENT_GFX_MAGMA_MEMBER_F",
-      "x": 8,
-      "y": 42,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
-      "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_MAGMA_GRUNTS"
-    },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 14,
@@ -99,18 +29,60 @@
       "flag": "FLAG_ITEM_SEAFLOOR_CAVERN_ROOM_9_TM_EARTHQUAKE"
     },
     {
-      "local_id": "LOCALID_SEAFLOOR_CAVERN_KYOGRE_SLEEPING",
-      "graphics_id": "OBJ_EVENT_GFX_KYOGRE_ASLEEP",
-      "x": 17,
-      "y": 38,
+      "local_id": "LOCALID_SEAFLOOR_CAVERN_JAMES",
+      "graphics_id": "OBJ_EVENT_GFX_JAMES_SOLDIER",
+      "x": 16,
+      "y": 42,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SeafloorCavern_Room9_EventScript_James",
+      "flag": "FLAG_TEMP_1"
+    },
+    {
+      "local_id": "LOCALID_SEAFLOOR_CAVERN_IVORY",
+      "graphics_id": "OBJ_EVENT_GFX_IVORY",
+      "x": 18,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
-      "flag": "FLAG_HIDE_SEAFLOOR_CAVERN_ROOM_9_KYOGRE_ASLEEP"
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_SEAFLOOR_CAVERN_PIECE",
+      "graphics_id": "OBJ_EVENT_GFX_IVORY_PIECE",
+      "x": 18,
+      "y": 42,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "local_id": "LOCALID_SEAFLOOR_CAVERN_HAND",
+      "graphics_id": "OBJ_EVENT_GFX_GIANT_HAND",
+      "x": 17,
+      "y": 40,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_4"
     }
   ],
   "warp_events": [
@@ -125,13 +97,72 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 17,
+      "x": 12,
+      "y": 41,
+      "elevation": 3,
+      "var": "VAR_SEAFLOOR_CAVERN_STATE",
+      "var_value": "0",
+      "script": "SeafloorCavern_Room9_EventScript_Trigger41"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
       "y": 42,
       "elevation": 3,
       "var": "VAR_SEAFLOOR_CAVERN_STATE",
       "var_value": "0",
-      "script": "SeafloorCavern_Room9_EventScript_ArchieAwakenKyogre"
+      "script": "SeafloorCavern_Room9_EventScript_Trigger42"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_SEAFLOOR_CAVERN_STATE",
+      "var_value": "0",
+      "script": "SeafloorCavern_Room9_EventScript_Trigger43"
     }
   ],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 15,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SeafloorCavern_Room9_EventScript_Lake"
+    },
+    {
+      "type": "sign",
+      "x": 16,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SeafloorCavern_Room9_EventScript_Lake"
+    },
+    {
+      "type": "sign",
+      "x": 17,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SeafloorCavern_Room9_EventScript_Lake"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SeafloorCavern_Room9_EventScript_Lake"
+    },
+    {
+      "type": "sign",
+      "x": 19,
+      "y": 41,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "SeafloorCavern_Room9_EventScript_Lake"
+    }
+  ]
 }

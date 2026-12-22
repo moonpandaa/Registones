@@ -419,6 +419,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
     [TRAINER_CLASS_MAJOR] =                { _("MAJOR"), 25, BALL_ULTRA },
     [TRAINER_CLASS_LAB_GUARD] =            { _("LAB GUARD"), 9 },
+    [TRAINER_CLASS_HIS] =                  { _("HIS"), 25, BALL_ULTRA },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -5109,6 +5110,7 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_MAGMA_LEADER:
         case TRAINER_CLASS_MAJOR:
         case TRAINER_CLASS_LAB_GUARD:
+        case TRAINER_CLASS_HIS:
             PlayBGM(MUS_VICTORY_AQUA_MAGMA);
             break;
         case TRAINER_CLASS_LEADER:

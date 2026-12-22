@@ -1604,7 +1604,28 @@ static const union AffineAnimCmd *const sAffineAnimTable_KyogreGroudon[] = {
 };
 
 // For animations with alternating steps
+// REGIREAL's hand in the SEAFLOOR CAVERN
+static const union AnimCmd sAnim_GiantHand0[] = { ANIMCMD_FRAME(0, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GiantHand1[] = { ANIMCMD_FRAME(1, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GiantHand2[] = { ANIMCMD_FRAME(2, 8), ANIMCMD_JUMP(0) };
+static const union AnimCmd sAnim_GiantHand3[] = { ANIMCMD_FRAME(3, 8), ANIMCMD_JUMP(0) };
+
+static const union AnimCmd *const sAnimTable_GiantHand[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_GiantHand0,
+    [ANIM_STD_FACE_NORTH] = sAnim_GiantHand3,
+    [ANIM_STD_FACE_WEST] = sAnim_GiantHand1,
+    [ANIM_STD_FACE_EAST] = sAnim_GiantHand2,
+    [ANIM_STD_GO_SOUTH] = sAnim_GiantHand0,
+    [ANIM_STD_GO_NORTH] = sAnim_GiantHand3,
+    [ANIM_STD_GO_WEST] = sAnim_GiantHand1,
+    [ANIM_STD_GO_EAST] = sAnim_GiantHand2,
+};
+
 static const struct StepAnimTable sStepAnimTables[] = {
+    {
+        .anims = sAnimTable_GiantHand, // one frame per direction, each a little further out of the water
+        .animPos = {0, 0, 0, 0},
+    },
     {
         .anims = sAnimTable_QuintyPlump,
         .animPos = {1, 3, 0, 2},

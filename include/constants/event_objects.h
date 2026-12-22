@@ -431,8 +431,11 @@ enum
     OBJ_EVENT_GFX_NATASHA,
     OBJ_EVENT_GFX_MAGNUS,
     OBJ_EVENT_GFX_BRUSE_TORN,
+    OBJ_EVENT_GFX_DAUGHTER,
     // End of Registones people
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
+    OBJ_EVENT_GFX_GIANT_HAND, // Registones
+    OBJ_EVENT_GFX_IVORY_PIECE, // Registones
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -644,8 +647,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_NATASHA                 0x117F
 #define OBJ_EVENT_PAL_TAG_MAGNUS                  0x1180
 #define OBJ_EVENT_PAL_TAG_BRUSE_TORN              0x1181
+#define OBJ_EVENT_PAL_TAG_DAUGHTER                0x1182
 // End of Registones people palettes
 #define OBJ_EVENT_PAL_TAG_GREY_MACHAMP             0x11F0 // Registones
+#define OBJ_EVENT_PAL_TAG_GIANT_HAND               0x11F1 // Registones
+#define OBJ_EVENT_PAL_TAG_IVORY_PIECE              0x11F2 // Registones
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611
 #define OBJ_EVENT_PAL_TAG_LIGHT                   0x8001
