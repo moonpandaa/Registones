@@ -1,0 +1,57 @@
+// Registones: abilities that belong to one boss's POKéMON. A POKéMON has its signature ability
+// when its ability number is SIGNATURE_ABILITY_SLOT, and nothing in the wild ever does.
+// The rest of the family is listed too, so that it survives evolving.
+static const struct
+{
+    enum Species species;
+    enum Ability ability;
+} sSignatureAbilities[] =
+{
+    // The BLACKLIST
+    {SPECIES_KECLEON,           ABILITY_PHOTO_REFLEX},  // MASTERS
+    {SPECIES_PURRLOIN,          ABILITY_KINETIC_FUR},   // ERIK
+    {SPECIES_LIEPARD,           ABILITY_KINETIC_FUR},
+    {SPECIES_SANDSHREW,         ABILITY_SAND_BODY},     // FLINT
+    {SPECIES_SANDSLASH,         ABILITY_SAND_BODY},
+    {SPECIES_GRIMER,            ABILITY_SYMBIOTE},      // EDDY
+    {SPECIES_MUK,               ABILITY_SYMBIOTE},
+    {SPECIES_MUK_SYMBIOTE,      ABILITY_SYMBIOTE},
+    {SPECIES_REMORAID,          ABILITY_EXTRA_ARMS},    // OTTO
+    {SPECIES_OCTILLERY,         ABILITY_EXTRA_ARMS},
+    {SPECIES_CUBONE,            ABILITY_SKULL_TERROR},  // SCHMIDT
+    {SPECIES_MAROWAK,           ABILITY_SKULL_TERROR},
+    {SPECIES_MAROWAK_ALOLA,     ABILITY_SKULL_TERROR},
+    {SPECIES_FENNEKIN,          ABILITY_CHAOS_HEX},     // SCARLET
+    {SPECIES_BRAIXEN,           ABILITY_CHAOS_HEX},
+    {SPECIES_DELPHOX,           ABILITY_CHAOS_HEX},
+    {SPECIES_MAGNEMITE,         ABILITY_POLARITY},      // MAGNUS
+    {SPECIES_MAGNETON,          ABILITY_POLARITY},
+    {SPECIES_MAGNEZONE,         ABILITY_POLARITY},
+    // The LEAGUE
+    {SPECIES_BUZZWOLE,          ABILITY_UNSTOPPABLE},   // CAIN
+    {SPECIES_DUSKULL,           ABILITY_DEATHS_DUE},    // HELA
+    {SPECIES_DUSCLOPS,          ABILITY_DEATHS_DUE},
+    {SPECIES_DUSKNOIR,          ABILITY_DEATHS_DUE},
+    {SPECIES_LARVITAR,          ABILITY_FITTEST},       // ARMAGEDDON
+    {SPECIES_PUPITAR,           ABILITY_FITTEST},
+    {SPECIES_TYRANITAR,         ABILITY_FITTEST},
+    {SPECIES_TYRANITAR_MEGA,    ABILITY_FITTEST},
+    {SPECIES_GENESECT,          ABILITY_ADAPTIVE},      // ROTRON
+    {SPECIES_DIALGA,            ABILITY_TIME_LOOP},     // NATHANIEL, never for the player
+    // The BLACK HAND
+    {SPECIES_ONIX,              ABILITY_BEDROCK},       // ONYX
+    {SPECIES_STEELIX,           ABILITY_BEDROCK},
+    {SPECIES_MURKROW,           ABILITY_GLAIVE_EDGE},   // CORBYS
+    {SPECIES_HONCHKROW,         ABILITY_GLAIVE_EDGE},
+    {SPECIES_TINKATINK,         ABILITY_TRUE_SPEAR},    // PROXY
+    {SPECIES_TINKATUFF,         ABILITY_TRUE_SPEAR},
+    {SPECIES_TINKATON,          ABILITY_TRUE_SPEAR},
+    {SPECIES_DRILBUR,           ABILITY_REBUILD},       // NUCLEA
+    {SPECIES_EXCADRILL,         ABILITY_REBUILD},
+    {SPECIES_ABRA,              ABILITY_TELEKINETIC},   // IVORY
+    {SPECIES_KADABRA,           ABILITY_TELEKINETIC},
+    {SPECIES_ALAKAZAM,          ABILITY_TELEKINETIC},
+    {SPECIES_SCYTHER,           ABILITY_ADAMANTIUM},    // STRIKE
+    {SPECIES_SCIZOR,            ABILITY_ADAMANTIUM},
+    {SPECIES_KINGAMBIT,         ABILITY_THE_SNAP},      // THANATOS, never for the player
+};

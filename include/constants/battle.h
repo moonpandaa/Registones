@@ -316,7 +316,16 @@ enum CriticalHitBoost
     F(VOLATILE_UNABLE_TO_USE_MOVE,          unableToUseMove,               (u32, 1)) \
     F(VOLATILE_ACTIVATE_DANCER,             activateDancer,                (u32, 1)) \
     F(VOLATILE_TRACE_ACTIVATED,             traceActivated,                (u32, 1)) \
-    F(VOLATILE_SPEED_SWAP,                  speedSwapped,                  (u32, 1))
+    F(VOLATILE_SPEED_SWAP,                  speedSwapped,                  (u32, 1)) \
+    F(VOLATILE_SEEN_MOVE_1,                 seenMove1,                     (u32, MOVES_COUNT_ALL - 1)) \
+    F(VOLATILE_SEEN_MOVE_2,                 seenMove2,                     (u32, MOVES_COUNT_ALL - 1)) \
+    F(VOLATILE_SEEN_MOVE_3,                 seenMove3,                     (u32, MOVES_COUNT_ALL - 1)) \
+    F(VOLATILE_SEEN_MOVE_4,                 seenMove4,                     (u32, MOVES_COUNT_ALL - 1)) \
+    F(VOLATILE_KINETIC_CHARGE,              kineticCharge,                 (u32, 3)) \
+    F(VOLATILE_MOMENTUM,                    momentum,                      (u32, 5)) \
+    F(VOLATILE_ADAPTED_TYPE,                adaptedType,                   (enum Type, NUMBER_OF_MON_TYPES)) \
+    F(VOLATILE_HIT_WAS_HEXED,               hitWasHexed,                   (u32, 1)) \
+    F(VOLATILE_TIME_LOOPING,                timeLooping,                   (u32, 1))
 
 
 /* Use within a macro to get the maximum allowed value for a volatile. Requires _typeMaxValue as input. */

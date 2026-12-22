@@ -415,6 +415,7 @@ enum GeneratedMonOrigin
 #define SKIP_FRONT_ANIM (1 << 7)
 
 #define NUM_ABILITY_SLOTS (NUM_NORMAL_ABILITY_SLOTS + NUM_HIDDEN_ABILITY_SLOTS)
+#define SIGNATURE_ABILITY_SLOT NUM_ABILITY_SLOTS // Registones: see src/data/signature_abilities.h
 #define NUM_NORMAL_ABILITY_SLOTS 2
 #define NUM_HIDDEN_ABILITY_SLOTS 1
 

@@ -2564,4 +2564,159 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Ups Attack at half HP."),
         .aiRating = 6,
     },
+
+    // Registones: signature abilities of the BLACKLIST, the LEAGUE and the BLACK HAND
+    [ABILITY_PHOTO_REFLEX] =
+    {
+        .name = _("Photo Reflex"),
+        .description = COMPOUND_STRING("Halves moves it has seen."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_KINETIC_FUR] =
+    {
+        .name = _("Kinetic Fur"),
+        .description = COMPOUND_STRING("Hits taken power its next one."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_SAND_BODY] =
+    {
+        .name = _("Sand Body"),
+        .description = COMPOUND_STRING("Heals, is hurt less in sand."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_SYMBIOTE] =
+    {
+        .name = _("Symbiote"),
+        .description = COMPOUND_STRING("Contact heals. Hates sound."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_EXTRA_ARMS] =
+    {
+        .name = _("Extra Arms"),
+        .description = COMPOUND_STRING("Every attack hits twice."),
+        .aiRating = 9,
+    },
+
+    [ABILITY_SKULL_TERROR] =
+    {
+        .name = _("Skull Terror"),
+        .description = COMPOUND_STRING("Lowers the foe's attacks."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_CHAOS_HEX] =
+    {
+        .name = _("Chaos Hex"),
+        .description = COMPOUND_STRING("Bends super effective hits."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_POLARITY] =
+    {
+        .name = _("Polarity"),
+        .description = COMPOUND_STRING("Throws Steel moves back."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_UNSTOPPABLE] =
+    {
+        .name = _("Unstoppable"),
+        .description = COMPOUND_STRING("Hits harder every turn."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_DEATHS_DUE] =
+    {
+        .name = _("Death's Due"),
+        .description = COMPOUND_STRING("Heals if anything faints."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_FITTEST] =
+    {
+        .name = _("Fittest"),
+        .description = COMPOUND_STRING("Knockouts toughen it up."),
+        .aiRating = 8,
+    },
+
+    [ABILITY_ADAPTIVE] =
+    {
+        .name = _("Adaptive"),
+        .description = COMPOUND_STRING("Resists the last type taken."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_TIME_LOOP] =
+    {
+        .name = _("Time Loop"),
+        .description = COMPOUND_STRING("Rewinds a knockout once."),
+        .aiRating = 9,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
+    [ABILITY_THE_SNAP] =
+    {
+        .name = _("The Snap"),
+        .description = COMPOUND_STRING("Halves the HP of all others."),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
+    [ABILITY_BEDROCK] =
+    {
+        .name = _("Bedrock"),
+        .description = COMPOUND_STRING("No hit takes over half HP."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_GLAIVE_EDGE] =
+    {
+        .name = _("Glaive Edge"),
+        .description = COMPOUND_STRING("Always crits weakened foes."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_TRUE_SPEAR] =
+    {
+        .name = _("True Spear"),
+        .description = COMPOUND_STRING("Never misses. Fast start."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_REBUILD] =
+    {
+        .name = _("Rebuild"),
+        .description = COMPOUND_STRING("Upgrades itself at half HP."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_TELEKINETIC] =
+    {
+        .name = _("Telekinetic"),
+        .description = COMPOUND_STRING("Contact moves do half."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_ADAMANTIUM] =
+    {
+        .name = _("Adamantium"),
+        .description = COMPOUND_STRING("Claws back. No critical hits."),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
 };

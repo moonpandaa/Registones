@@ -606,7 +606,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Excadrill @ Sitrus Berry
 Level: 58
-Ability: Mold Breaker
+Ability: Rebuild
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Iron Head
 - Earthquake
@@ -721,6 +721,7 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 Scizor @ Sitrus Berry
 Level: 40
+Ability: Adamantium
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Bullet Punch
 - X-Scissor
@@ -5148,7 +5149,7 @@ Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer / Ace Pokemon
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Pink
 
 Hariyama
@@ -5193,7 +5194,7 @@ Adamant Nature
 
 Buzzwole @ Rocky Helmet
 Level: 54
-Ability: Beast Boost
+Ability: Unstoppable
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Adamant Nature
 - Hammer Arm
@@ -5209,7 +5210,7 @@ Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer / Ace Pokemon
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Green
 
 Houndstone
@@ -5232,9 +5233,9 @@ Adamant Nature
 - Rock Slide
 - Will-O-Wisp
 
-Dusknoir
+Dusknoir @ Leftovers
 Level: 54
-Ability: Pressure
+Ability: Death's Due
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Adamant Nature
 - Shadow Punch
@@ -5270,10 +5271,10 @@ Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer / Ace Pokemon
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Blue
 
-Hippowdon
+Hippowdon @ Smooth Rock
 Level: 54
 Ability: Sand Stream
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
@@ -5315,7 +5316,7 @@ Jolly Nature
 
 Tyranitar @ Tyranitarite
 Level: 56
-Ability: Sand Stream
+Ability: Fittest
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Adamant Nature
 - Stone Edge
@@ -5376,7 +5377,7 @@ Naive Nature
 
 Genesect @ Metal Coat
 Level: 57
-Ability: Download
+Ability: Adaptive
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 Hasty Nature
 - Flash Cannon
@@ -5392,29 +5393,31 @@ Gender: Male
 Music: Male
 Items: Potion / Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
 Smeargle
 Level: 12
+Ability: Technician
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Copycat
-- Tackle
-- Quick Attack
 - Fake Out
+- Copycat
+- Quick Attack
+- Sand Attack
 
-Ditto
+Ditto @ Oran Berry
 Level: 13
+Ability: Imposter
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Transform
 
 Kecleon @ Oran Berry
 Level: 15
-Ability: Color Change
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Ability: Photo Reflex
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Fury Swipes
 - Shadow Sneak
-- Lick
-- Feint
+- Aerial Ace
+- Fake Out
 
 === TRAINER_BRAWLY_1 ===
 Name: ERIK
@@ -5424,28 +5427,30 @@ Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
 Purrloin
 Level: 16
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Prankster
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 - Fake Out
 - Assurance
-- Fury Swipes
 - Sand Attack
+- Fury Swipes
 
 Meowth-Alola
 Level: 17
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Technician
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 - Bite
 - Taunt
 - Fury Swipes
 - Pay Day
 
-Liepard @ Scope Lens
+Liepard @ Sitrus Berry
 Level: 19
-Ability: Limber
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Ability: Kinetic Fur
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Night Slash
 - Fake Out
 - Assurance
@@ -5459,22 +5464,22 @@ Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Hippopotas
+Hippopotas @ Smooth Rock
 Level: 21
 Ability: Sand Stream
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
 - Sand Tomb
 - Bite
 - Yawn
 - Take Down
 
-Silicobra
+Silicobra @ Oran Berry
 Level: 22
-Ability: Shed Skin
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-- Sand Tomb
+Ability: Sand Spit
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bulldoze
 - Glare
 - Headbutt
 - Brutal Swing
@@ -5482,20 +5487,20 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 Drilbur
 Level: 22
 Ability: Sand Rush
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
-- Mud-Slap
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bulldoze
 - Metal Claw
 - Rapid Spin
 - Hone Claws
 
 Sandslash @ Sitrus Berry
 Level: 24
-Ability: Sand Rush
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Ability: Sand Body
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Bulldoze
 - Slash
 - Rollout
-- Rapid Spin
+- Defense Curl
 
 === TRAINER_FLANNERY_1 ===
 Name: EDDY
@@ -5505,12 +5510,12 @@ Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
 Croagunk
 Level: 26
 Ability: Dry Skin
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Poison Jab
 - Sucker Punch
 - Brick Break
@@ -5519,16 +5524,16 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 Salazzle
 Level: 27
 Ability: Corrosion
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Venoshock
 - Flame Burst
 - Toxic
 - Dragon Pulse
 
-Swalot
+Swalot @ Black Sludge
 Level: 27
-Ability: Sticky Hold
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Ability: Liquid Ooze
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Sludge Bomb
 - Body Slam
 - Yawn
@@ -5536,7 +5541,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Muk-Symbiote @ Sitrus Berry
 Level: 29
-Ability: Sticky Hold
+Ability: Symbiote
 IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 - Poison Jab
 - Knock Off
@@ -5551,12 +5556,12 @@ Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Tentacruel
+Tentacruel @ Black Sludge
 Level: 28
 Ability: Clear Body
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Water Pulse
 - Sludge Bomb
 - Toxic Spikes
@@ -5565,7 +5570,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Cloyster
 Level: 29
 Ability: Skill Link
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Icicle Spear
 - Rock Blast
 - Razor Shell
@@ -5574,7 +5579,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Barbaracle
 Level: 29
 Ability: Tough Claws
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Razor Shell
 - Rock Slide
 - Hone Claws
@@ -5583,7 +5588,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Clawitzer
 Level: 30
 Ability: Mega Launcher
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Water Pulse
 - Aura Sphere
 - Dark Pulse
@@ -5591,12 +5596,12 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 Octillery @ Sitrus Berry
 Level: 31
-Ability: Sniper
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Ability: Extra Arms
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Octazooka
-- Rock Blast
-- Bullet Seed
 - Ice Beam
+- Energy Ball
+- Psybeam
 
 === TRAINER_WINONA_1 ===
 Name: SCHMIDT
@@ -5606,21 +5611,21 @@ Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
 Houndoom
 Level: 30
 Ability: Flash Fire
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Fire Fang
 - Crunch
 - Thunder Fang
 - Sucker Punch
 
-Lampent
+Lampent @ Eviolite
 Level: 31
 Ability: Flash Fire
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Hex
 - Will-O-Wisp
 - Flame Burst
@@ -5629,7 +5634,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Ceruledge
 Level: 31
 Ability: Weak Armor
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Bitter Blade
 - Shadow Claw
 - Night Slash
@@ -5638,7 +5643,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Skeledirge
 Level: 32
 Ability: Unaware
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Torch Song
 - Shadow Ball
 - Snarl
@@ -5646,9 +5651,9 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 Marowak-Alola @ Sitrus Berry
 Level: 33
-Ability: Rock Head
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flare Blitz
+Ability: Skull Terror
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+- Fire Punch
 - Shadow Bone
 - Bonemerang
 - Rock Slide
@@ -5661,21 +5666,23 @@ Gender: Female
 Music: Female
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Indeedee-F
+Indeedee-F @ Terrain Extender
 Level: 39
 Ability: Psychic Surge
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Modest Nature
 - Psychic
 - Dazzling Gleam
 - Energy Ball
 - Healing Wish
 
-Mr. Mime
+Mr. Mime @ Light Clay
 Level: 40
 Ability: Filter
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Timid Nature
 - Psychic
 - Dazzling Gleam
 - Thunderbolt
@@ -5684,7 +5691,8 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Gothitelle
 Level: 41
 Ability: Competitive
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Modest Nature
 - Psychic
 - Thunderbolt
 - Shadow Ball
@@ -5693,7 +5701,8 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 Hatterene
 Level: 41
 Ability: Magic Bounce
-IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Quiet Nature
 - Psychic
 - Dazzling Gleam
 - Giga Drain
@@ -5701,8 +5710,9 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 Delphox @ Sitrus Berry
 Level: 42
-Ability: Blaze
+Ability: Chaos Hex
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
 - Flamethrower
 - Psychic
 - Dazzling Gleam
@@ -5716,21 +5726,23 @@ Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Skarmory
+Skarmory @ Rocky Helmet
 Level: 43
-Ability: Keen Eye
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+Ability: Sturdy
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Impish Nature
 - Steel Wing
 - Drill Peck
 - Night Slash
-- Rock Tomb
+- Spikes
 
-Bronzong
+Bronzong @ Light Clay
 Level: 43
 Ability: Levitate
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Sassy Nature
 - Gyro Ball
 - Extrasensory
 - Rock Slide
@@ -5739,15 +5751,17 @@ IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
 Aggron
 Level: 44
 Ability: Rock Head
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Adamant Nature
 - Iron Head
-- Rock Slide
+- Head Smash
 - Bulldoze
 - Avalanche
 
 Gholdengo
 Level: 44
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Modest Nature
 - Make It Rain
 - Shadow Ball
 - Thunderbolt
@@ -5755,7 +5769,9 @@ IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
 
 Metagross
 Level: 45
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+Ability: Clear Body
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Adamant Nature
 - Meteor Mash
 - Zen Headbutt
 - Bullet Punch
@@ -5763,8 +5779,9 @@ IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
 
 Magnezone @ ITEM_MAGNUS_HELMET
 Level: 46
-Ability: Magnet Pull
-IVs: 29 HP / 29 Atk / 29 Def / 29 SpA / 29 SpD / 29 Spe
+Ability: Polarity
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
 - Thunderbolt
 - Flash Cannon
 - Tri Attack
@@ -6971,7 +6988,7 @@ Timid Nature
 
 Dialga @ Lum Berry
 Level: 58
-Ability: Pressure
+Ability: Time Loop
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
 - Roar Of Time
@@ -9159,7 +9176,7 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 Excadrill @ Sitrus Berry
 Level: 36
-Ability: Mold Breaker
+Ability: Rebuild
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Iron Head
 - Drill Run
@@ -10115,6 +10132,7 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 Alakazam @ Sitrus Berry
 Level: 44
+Ability: Telekinetic
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Psychic
 - Shadow Ball
@@ -11426,7 +11444,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Onix @ Oran Berry
 Level: 17
-Ability: Sturdy
+Ability: Bedrock
 IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Rock Throw
 - Bind
@@ -11488,7 +11506,7 @@ IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
 
 Marowak-Alola @ Thick Club
 Level: 60
-Ability: Rock Head
+Ability: Skull Terror
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
 - Flare Blitz
@@ -11713,7 +11731,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 Honchkrow @ Sitrus Berry
 Level: 30
-Ability: Super Luck
+Ability: Glaive Edge
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Night Slash
 - Wing Attack
@@ -12144,6 +12162,7 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 Tinkaton @ Sitrus Berry
 Level: 46
+Ability: True Spear
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Gigaton Hammer
 - Play Rough
@@ -12187,7 +12206,7 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 
 Tinkatuff @ Sitrus Berry
 Level: 25
-Ability: Mold Breaker
+Ability: True Spear
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Play Rough
 - Metal Claw
@@ -15091,7 +15110,7 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 
 Kingambit @ Sitrus Berry
 Level: 62
-Ability: Supreme Overlord
+Ability: The Snap
 Shiny: Yes
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
@@ -15151,7 +15170,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Kingambit @ Leftovers
 Level: 64
-Ability: Supreme Overlord
+Ability: The Snap
 Shiny: Yes
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
@@ -15201,6 +15220,7 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 
 Honchkrow @ Sitrus Berry
 Level: 46
+Ability: Glaive Edge
 IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Night Slash
 - Drill Peck
@@ -15269,6 +15289,7 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 Alakazam @ Sitrus Berry
 Level: 46
+Ability: Telekinetic
 IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
 - Psychic
 - Shadow Ball
@@ -15903,39 +15924,70 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Golem
-Level: 32
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Smeargle @ Focus Sash
+Level: 60
+Ability: Technician
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 61
+Ability: Imposter
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 61
+Ability: Thick Fat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
 - Protect
-- Rollout
-- Magnitude
-- Explosion
 
-Kabuto @ Sitrus Berry
-Level: 35
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swords Dance
-- Ice Beam
-- Surf
-- Rock Slide
-
-Onix
-Level: 35
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Tail
-- Explosion
-- Roar
-- Rock Slide
-
-Nosepass @ Sitrus Berry
-Level: 37
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
-- Explosion
+Porygon-Z @ Life Orb
+Level: 62
+Ability: Adaptability
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
 - Protect
-- Rock Slide
+
+Ursaring @ Flame Orb
+Level: 62
+Ability: Guts
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
+- Protect
+
+Kecleon @ Sitrus Berry
+Level: 63
+Ability: Photo Reflex
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
 
 === TRAINER_ROXANNE_3 ===
 Name: MASTERS
@@ -15945,47 +15997,70 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Omanyte
-Level: 37
+Smeargle @ Focus Sash
+Level: 65
+Ability: Technician
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 66
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 66
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
 - Protect
-- Ice Beam
-- Rock Slide
-- Surf
 
-Golem
-Level: 37
+Porygon-Z @ Life Orb
+Level: 67
+Ability: Adaptability
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
 - Protect
-- Rollout
-- Magnitude
-- Explosion
 
-Kabutops @ Sitrus Berry
-Level: 40
+Ursaring @ Flame Orb
+Level: 67
+Ability: Guts
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swords Dance
-- Ice Beam
-- Surf
-- Rock Slide
-
-Onix
-Level: 40
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Tail
-- Explosion
-- Roar
-- Rock Slide
-
-Nosepass @ Sitrus Berry
-Level: 42
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
-- Explosion
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
 - Protect
-- Rock Slide
+
+Kecleon @ Sitrus Berry
+Level: 68
+Ability: Photo Reflex
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
 
 === TRAINER_ROXANNE_4 ===
 Name: MASTERS
@@ -15995,47 +16070,70 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Omastar
-Level: 42
+Smeargle @ Focus Sash
+Level: 71
+Ability: Technician
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 72
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 72
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
 - Protect
-- Ice Beam
-- Rock Slide
-- Surf
 
-Golem
-Level: 42
+Porygon-Z @ Life Orb
+Level: 73
+Ability: Adaptability
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
 - Protect
-- Rollout
-- Earthquake
-- Explosion
 
-Kabutops @ Sitrus Berry
-Level: 45
+Ursaring @ Flame Orb
+Level: 73
+Ability: Guts
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swords Dance
-- Ice Beam
-- Surf
-- Rock Slide
-
-Onix
-Level: 45
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Tail
-- Explosion
-- Roar
-- Rock Slide
-
-Nosepass @ Sitrus Berry
-Level: 47
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
-- Explosion
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
 - Protect
-- Rock Slide
+
+Kecleon @ Sitrus Berry
+Level: 74
+Ability: Photo Reflex
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
 
 === TRAINER_ROXANNE_5 ===
 Name: MASTERS
@@ -16045,55 +16143,70 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Aerodactyl
-Level: 47
+Smeargle @ Focus Sash
+Level: 78
+Ability: Technician
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rock Slide
-- Hyper Beam
-- Supersonic
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 79
+Ability: Imposter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 79
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
 - Protect
 
-Golem
-Level: 47
+Porygon-Z @ Life Orb
+Level: 80
+Ability: Adaptability
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Focus Punch
-- Rollout
-- Earthquake
-- Explosion
-
-Omastar
-Level: 47
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
 - Protect
-- Ice Beam
-- Rock Slide
-- Surf
 
-Kabutops @ Sitrus Berry
-Level: 50
+Ursaring @ Flame Orb
+Level: 80
+Ability: Guts
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swords Dance
-- Ice Beam
-- Surf
-- Rock Slide
-
-Steelix
-Level: 50
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Iron Tail
-- Explosion
-- Roar
-- Rock Slide
-
-Nosepass @ Sitrus Berry
-Level: 52
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Double Team
-- Explosion
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
 - Protect
-- Rock Slide
+
+Kecleon @ Sitrus Berry
+Level: 81
+Ability: Photo Reflex
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
 
 === TRAINER_BRAWLY_2 ===
 Name: ERIK
@@ -16103,39 +16216,73 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Machamp @ Sitrus Berry
-Level: 33
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Karate Chop
-- Rock Slide
-- Focus Punch
-- Bulk Up
-
-Meditite
-Level: 33
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Light Screen
-- Reflect
-- Focus Punch
-
-Hitmontop
-Level: 35
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Pursuit
-- Counter
-- Protect
-- Triple Kick
-
-Hariyama @ Sitrus Berry
-Level: 37
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Incineroar @ Sitrus Berry
+Level: 60
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Careful Nature
 - Fake Out
-- Focus Punch
-- Belly Drum
-- Earthquake
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 61
+Ability: Fur Coat
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 61
+Ability: Pressure
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 62
+Ability: Protean
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 62
+Ability: Defiant
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 63
+Ability: Kinetic Fur
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
 
 === TRAINER_BRAWLY_3 ===
 Name: ERIK
@@ -16145,39 +16292,73 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Machamp @ Sitrus Berry
-Level: 38
+Incineroar @ Sitrus Berry
+Level: 65
+Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Karate Chop
-- Rock Slide
-- Focus Punch
-- Bulk Up
-
-Medicham
-Level: 38
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Light Screen
-- Reflect
-- Focus Punch
-
-Hitmontop
-Level: 40
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Pursuit
-- Counter
-- Protect
-- Triple Kick
-
-Hariyama @ Sitrus Berry
-Level: 42
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Careful Nature
 - Fake Out
-- Focus Punch
-- Belly Drum
-- Earthquake
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 66
+Ability: Fur Coat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 66
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 67
+Ability: Protean
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 67
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 68
+Ability: Kinetic Fur
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
 
 === TRAINER_BRAWLY_4 ===
 Name: ERIK
@@ -16187,47 +16368,73 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Hitmonchan
-Level: 40
+Incineroar @ Sitrus Berry
+Level: 71
+Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sky Uppercut
-- Protect
-- Fire Punch
-- Ice Punch
-
-Machamp @ Sitrus Berry
-Level: 43
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Karate Chop
-- Rock Slide
-- Focus Punch
-- Bulk Up
-
-Medicham
-Level: 43
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Focus Punch
-- Light Screen
-- Reflect
-- Psychic
-
-Hitmontop
-Level: 45
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Pursuit
-- Counter
-- Protect
-- Triple Kick
-
-Hariyama @ Sitrus Berry
-Level: 47
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Careful Nature
 - Fake Out
-- Focus Punch
-- Belly Drum
-- Earthquake
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 72
+Ability: Fur Coat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 72
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 73
+Ability: Protean
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 73
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 74
+Ability: Kinetic Fur
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
 
 === TRAINER_BRAWLY_5 ===
 Name: ERIK
@@ -16237,55 +16444,73 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Hitmonlee
-Level: 46
+Incineroar @ Sitrus Berry
+Level: 78
+Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Mega Kick
-- Focus Punch
-- Earthquake
-- Bulk Up
-
-Hitmonchan
-Level: 46
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sky Uppercut
-- Protect
-- Fire Punch
-- Ice Punch
-
-Machamp @ Sitrus Berry
-Level: 48
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Cross Chop
-- Rock Slide
-- Focus Punch
-- Bulk Up
-
-Medicham
-Level: 48
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Focus Punch
-- Light Screen
-- Reflect
-- Psychic
-
-Hitmontop
-Level: 50
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Pursuit
-- Counter
-- Protect
-- Triple Kick
-
-Hariyama @ Sitrus Berry
-Level: 52
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Careful Nature
 - Fake Out
-- Focus Punch
-- Belly Drum
-- Earthquake
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 79
+Ability: Fur Coat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 79
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 80
+Ability: Protean
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 80
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 81
+Ability: Kinetic Fur
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
 
 === TRAINER_WATTSON_2 ===
 Name: FLINT
@@ -16295,39 +16520,73 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Mareep
-Level: 36
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
+Hippowdon @ Smooth Rock
+Level: 60
+Ability: Sand Stream
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
 - Protect
-- Thunder Wave
-- Light Screen
 
-Electrode
-Level: 36
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rollout
-- Thunder
-- Explosion
-- Rain Dance
-
-Magneton @ Sitrus Berry
-Level: 38
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Supersonic
+Sandaconda @ Sitrus Berry
+Level: 61
+Ability: Sand Spit
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
 - Protect
-- Thunder
-- Rain Dance
 
-Manectric @ Sitrus Berry
-Level: 40
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bite
-- Thunder Wave
-- Thunder
+Excadrill @ Life Orb
+Level: 61
+Ability: Sand Rush
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
 - Protect
+
+Garchomp @ Soft Sand
+Level: 62
+Ability: Rough Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Krookodile @ Black Glasses
+Level: 62
+Ability: Intimidate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 63
+Ability: Sand Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
 
 === TRAINER_WATTSON_3 ===
 Name: FLINT
@@ -16337,47 +16596,73 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Pikachu
-Level: 39
+Hippowdon @ Smooth Rock
+Level: 65
+Ability: Sand Stream
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
-- Slam
-- Rain Dance
-- Shock Wave
-
-Flaaffy
-Level: 41
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
+EVs: 84 HP / 84 Atk / 84 SpA
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
 - Protect
-- Thunder Wave
-- Light Screen
 
-Electrode
-Level: 41
+Sandaconda @ Sitrus Berry
+Level: 66
+Ability: Sand Spit
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rollout
-- Thunder
-- Explosion
-- Rain Dance
-
-Magneton @ Sitrus Berry
-Level: 43
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Supersonic
+EVs: 84 HP / 84 Atk / 84 SpA
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
 - Protect
-- Thunder
-- Rain Dance
 
-Manectric @ Sitrus Berry
-Level: 45
+Excadrill @ Life Orb
+Level: 66
+Ability: Sand Rush
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bite
-- Thunder Wave
-- Thunder
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
 - Protect
+
+Garchomp @ Soft Sand
+Level: 67
+Ability: Rough Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Krookodile @ Black Glasses
+Level: 67
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 68
+Ability: Sand Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
 
 === TRAINER_WATTSON_4 ===
 Name: FLINT
@@ -16387,47 +16672,73 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Raichu
-Level: 44
+Hippowdon @ Smooth Rock
+Level: 71
+Ability: Sand Stream
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
-- Slam
-- Rain Dance
+EVs: 168 HP / 168 Atk / 168 SpA
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
 - Protect
 
-Ampharos
-Level: 46
+Sandaconda @ Sitrus Berry
+Level: 72
+Ability: Sand Spit
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
+EVs: 168 HP / 168 Atk / 168 SpA
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
 - Protect
-- Thunder Wave
-- Light Screen
 
-Electrode
-Level: 46
+Excadrill @ Life Orb
+Level: 72
+Ability: Sand Rush
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rollout
-- Thunder
-- Explosion
-- Rain Dance
-
-Magneton @ Sitrus Berry
-Level: 48
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Supersonic
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
 - Protect
-- Thunder
-- Rain Dance
 
-Manectric @ Sitrus Berry
-Level: 50
+Garchomp @ Soft Sand
+Level: 73
+Ability: Rough Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bite
-- Thunder Wave
-- Thunder
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
 - Protect
+
+Krookodile @ Black Glasses
+Level: 73
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 74
+Ability: Sand Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
 
 === TRAINER_WATTSON_5 ===
 Name: FLINT
@@ -16437,1127 +16748,1589 @@ Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Electabuzz
-Level: 50
+Hippowdon @ Smooth Rock
+Level: 78
+Ability: Sand Stream
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Swift
-- Focus Punch
-- Thunder Punch
-- Light Screen
-
-Raichu
-Level: 51
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
-- Slam
-- Rain Dance
+EVs: 168 HP / 168 Atk / 168 SpA
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
 - Protect
 
-Ampharos
-Level: 51
+Sandaconda @ Sitrus Berry
+Level: 79
+Ability: Sand Spit
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
+EVs: 168 HP / 168 Atk / 168 SpA
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
 - Protect
-- Thunder Wave
-- Light Screen
 
-Electrode
-Level: 53
+Excadrill @ Life Orb
+Level: 79
+Ability: Sand Rush
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rollout
-- Thunder
-- Explosion
-- Rain Dance
-
-Magneton @ Sitrus Berry
-Level: 53
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Supersonic
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
 - Protect
-- Thunder
-- Rain Dance
 
-Manectric @ Sitrus Berry
-Level: 55
+Garchomp @ Soft Sand
+Level: 80
+Ability: Rough Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Bite
-- Thunder Wave
-- Thunder
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
 - Protect
+
+Krookodile @ Black Glasses
+Level: 80
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 81
+Ability: Sand Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
 
 === TRAINER_FLANNERY_2 ===
-Name: FLANNERY
+Name: EDDY
 Class: Leader
 Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Magcargo @ White Herb
-Level: 38
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Attract
-- Light Screen
-- Rock Slide
+Toxicroak @ Life Orb
+Level: 60
+Ability: Dry Skin
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
 
-Ponyta
-Level: 36
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flamethrower
-- Attract
-- Solar Beam
-- Bounce
+Salazzle @ Focus Sash
+Level: 61
+Ability: Corrosion
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
 
-Camerupt @ White Herb
-Level: 38
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Earthquake
-- Attract
+Swalot @ Black Sludge
+Level: 61
+Ability: Liquid Ooze
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
 
-Torkoal @ White Herb
-Level: 40
+Toxapex @ Black Sludge
+Level: 62
+Ability: Regenerator
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
+
+Gengar @ Life Orb
+Level: 62
+Ability: Cursed Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Muk-Symbiote @ Leftovers
+Level: 63
+Ability: Symbiote
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Explosion
-- Attract
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
 
 === TRAINER_FLANNERY_3 ===
-Name: FLANNERY
+Name: EDDY
 Class: Leader
 Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Growlithe
-Level: 41
+Toxicroak @ Life Orb
+Level: 65
+Ability: Dry Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Helping Hand
-- Flamethrower
-- Roar
-- Sunny Day
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
 
-Magcargo @ White Herb
-Level: 43
+Salazzle @ Focus Sash
+Level: 66
+Ability: Corrosion
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Attract
-- Light Screen
-- Rock Slide
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
 
-Ponyta
-Level: 41
+Swalot @ Black Sludge
+Level: 66
+Ability: Liquid Ooze
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flamethrower
-- Attract
-- Solar Beam
-- Bounce
+EVs: 84 HP / 84 Atk / 84 SpA
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
 
-Camerupt @ White Herb
-Level: 43
+Toxapex @ Black Sludge
+Level: 67
+Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Earthquake
-- Attract
+EVs: 84 HP / 84 Atk / 84 SpA
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
 
-Torkoal @ White Herb
-Level: 45
+Gengar @ Life Orb
+Level: 67
+Ability: Cursed Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Explosion
-- Attract
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Muk-Symbiote @ Leftovers
+Level: 68
+Ability: Symbiote
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
 
 === TRAINER_FLANNERY_4 ===
-Name: FLANNERY
+Name: EDDY
 Class: Leader
 Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Houndour
-Level: 46
+Toxicroak @ Life Orb
+Level: 71
+Ability: Dry Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Roar
-- Solar Beam
-- Taunt
-- Sunny Day
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
 
-Growlithe
-Level: 46
+Salazzle @ Focus Sash
+Level: 72
+Ability: Corrosion
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Helping Hand
-- Flamethrower
-- Sunny Day
-- Roar
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
 
-Magcargo @ White Herb
-Level: 48
+Swalot @ Black Sludge
+Level: 72
+Ability: Liquid Ooze
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Attract
-- Light Screen
-- Rock Slide
+EVs: 168 HP / 168 Atk / 168 SpA
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
 
-Rapidash
-Level: 46
+Toxapex @ Black Sludge
+Level: 73
+Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flamethrower
-- Attract
-- Solar Beam
-- Bounce
+EVs: 168 HP / 168 Atk / 168 SpA
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
 
-Camerupt @ White Herb
-Level: 48
+Gengar @ Life Orb
+Level: 73
+Ability: Cursed Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Earthquake
-- Attract
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
 
-Torkoal @ White Herb
-Level: 50
+Muk-Symbiote @ Leftovers
+Level: 74
+Ability: Symbiote
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Explosion
-- Attract
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
 
 === TRAINER_FLANNERY_5 ===
-Name: FLANNERY
+Name: EDDY
 Class: Leader
 Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Arcanine
-Level: 51
+Toxicroak @ Life Orb
+Level: 78
+Ability: Dry Skin
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Helping Hand
-- Flamethrower
-- Sunny Day
-- Roar
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
 
-Magcargo @ White Herb
-Level: 53
+Salazzle @ Focus Sash
+Level: 79
+Ability: Corrosion
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Attract
-- Light Screen
-- Rock Slide
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
 
-Houndoom
-Level: 51
+Swalot @ Black Sludge
+Level: 79
+Ability: Liquid Ooze
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Roar
-- Solar Beam
-- Taunt
-- Sunny Day
+EVs: 168 HP / 168 Atk / 168 SpA
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
 
-Rapidash
-Level: 51
+Toxapex @ Black Sludge
+Level: 80
+Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flamethrower
-- Attract
-- Solar Beam
-- Bounce
+EVs: 168 HP / 168 Atk / 168 SpA
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
 
-Camerupt @ White Herb
-Level: 53
+Gengar @ Life Orb
+Level: 80
+Ability: Cursed Body
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Earthquake
-- Attract
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
 
-Torkoal @ White Herb
-Level: 55
+Muk-Symbiote @ Leftovers
+Level: 81
+Ability: Symbiote
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Overheat
-- Sunny Day
-- Explosion
-- Attract
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
 
 === TRAINER_NORMAN_2 ===
-Name: NORMAN
+Name: OTTO
 Class: Leader
 Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Chansey
-Level: 42
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Light Screen
-- Sing
-- Skill Swap
-- Focus Punch
+Pelipper @ Damp Rock
+Level: 60
+Ability: Drizzle
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
 
-Slaking @ Sitrus Berry
-Level: 42
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Blizzard
-- Shadow Ball
-- Double Edge
-- Fire Blast
+Tentacruel @ Black Sludge
+Level: 61
+Ability: Rain Dish
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
+- Protect
 
-Spinda
-Level: 43
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Teeter Dance
-- Skill Swap
-- Facade
-- Hypnosis
+Cloyster @ Focus Sash
+Level: 61
+Ability: Skill Link
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
 
-Slaking @ Sitrus Berry
-Level: 45
+Barbaracle @ Life Orb
+Level: 62
+Ability: Tough Claws
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
+
+Clawitzer @ Assault Vest
+Level: 62
+Ability: Mega Launcher
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 63
+Ability: Extra Arms
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Hydro Pump
+- Ice Beam
 - Flamethrower
-- Thunderbolt
-- Shadow Ball
+- Energy Ball
 
 === TRAINER_NORMAN_3 ===
-Name: NORMAN
+Name: OTTO
 Class: Leader
 Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Slaking @ Sitrus Berry
-Level: 47
+Pelipper @ Damp Rock
+Level: 65
+Ability: Drizzle
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Blizzard
-- Shadow Ball
-- Double Edge
-- Fire Blast
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
 
-Chansey
-Level: 47
+Tentacruel @ Black Sludge
+Level: 66
+Ability: Rain Dish
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Light Screen
-- Sing
-- Skill Swap
-- Focus Punch
+EVs: 84 HP / 84 Atk / 84 SpA
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
+- Protect
 
-Kangaskhan
-Level: 45
+Cloyster @ Focus Sash
+Level: 66
+Ability: Skill Link
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fake Out
-- Dizzy Punch
-- Endure
-- Reversal
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
 
-Spinda
-Level: 48
+Barbaracle @ Life Orb
+Level: 67
+Ability: Tough Claws
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Teeter Dance
-- Skill Swap
-- Facade
-- Hypnosis
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
 
-Slaking @ Sitrus Berry
-Level: 50
+Clawitzer @ Assault Vest
+Level: 67
+Ability: Mega Launcher
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 68
+Ability: Extra Arms
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Hydro Pump
+- Ice Beam
 - Flamethrower
-- Thunderbolt
-- Shadow Ball
+- Energy Ball
 
 === TRAINER_NORMAN_4 ===
-Name: NORMAN
+Name: OTTO
 Class: Leader
 Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Slaking @ Sitrus Berry
-Level: 52
+Pelipper @ Damp Rock
+Level: 71
+Ability: Drizzle
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Blizzard
-- Shadow Ball
-- Double Edge
-- Fire Blast
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
 
-Blissey
-Level: 52
+Tentacruel @ Black Sludge
+Level: 72
+Ability: Rain Dish
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Light Screen
-- Sing
-- Skill Swap
-- Focus Punch
+EVs: 168 HP / 168 Atk / 168 SpA
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
+- Protect
 
-Kangaskhan
-Level: 50
+Cloyster @ Focus Sash
+Level: 72
+Ability: Skill Link
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fake Out
-- Dizzy Punch
-- Endure
-- Reversal
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
 
-Spinda
-Level: 53
+Barbaracle @ Life Orb
+Level: 73
+Ability: Tough Claws
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Teeter Dance
-- Skill Swap
-- Facade
-- Hypnosis
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
 
-Slaking @ Sitrus Berry
-Level: 55
+Clawitzer @ Assault Vest
+Level: 73
+Ability: Mega Launcher
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 74
+Ability: Extra Arms
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Hydro Pump
+- Ice Beam
 - Flamethrower
-- Thunderbolt
-- Shadow Ball
+- Energy Ball
 
 === TRAINER_NORMAN_5 ===
-Name: NORMAN
+Name: OTTO
 Class: Leader
 Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Slaking @ Sitrus Berry
-Level: 57
+Pelipper @ Damp Rock
+Level: 78
+Ability: Drizzle
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Blizzard
-- Shadow Ball
-- Double Edge
-- Fire Blast
-
-Blissey
-Level: 57
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
 - Protect
-- Sing
-- Skill Swap
-- Focus Punch
 
-Kangaskhan
-Level: 55
+Tentacruel @ Black Sludge
+Level: 79
+Ability: Rain Dish
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Fake Out
-- Dizzy Punch
-- Endure
-- Reversal
-
-Tauros
-Level: 57
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Take Down
+EVs: 168 HP / 168 Atk / 168 SpA
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
 - Protect
-- Fire Blast
-- Earthquake
 
-Spinda
-Level: 58
+Cloyster @ Focus Sash
+Level: 79
+Ability: Skill Link
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Teeter Dance
-- Skill Swap
-- Facade
-- Hypnosis
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
 
-Slaking @ Sitrus Berry
-Level: 60
+Barbaracle @ Life Orb
+Level: 80
+Ability: Tough Claws
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
+
+Clawitzer @ Assault Vest
+Level: 80
+Ability: Mega Launcher
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 81
+Ability: Extra Arms
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Hydro Pump
+- Ice Beam
 - Flamethrower
-- Thunderbolt
-- Shadow Ball
+- Energy Ball
 
 === TRAINER_WINONA_2 ===
-Name: WINONA
+Name: SCHMIDT
 Class: Leader
 Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Ace Pokemon
 
-Dratini @ Sitrus Berry
-Level: 40
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder Wave
-- Thunderbolt
+Torkoal @ Heat Rock
+Level: 60
+Ability: Drought
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
 - Protect
-- Ice Beam
 
-Tropius
-Level: 38
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Aerial Ace
-- Solar Beam
-- Earthquake
-
-Pelipper
-Level: 41
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Supersonic
+Houndoom @ Life Orb
+Level: 61
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
 - Protect
-- Aerial Ace
 
-Skarmory
-Level: 43
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Whirlwind
-- Spikes
-- Steel Wing
-- Aerial Ace
+Chandelure @ Focus Sash
+Level: 61
+Ability: Flash Fire
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
 
-Altaria @ Chesto Berry
-Level: 45
+Ceruledge @ Sitrus Berry
+Level: 62
+Ability: Weak Armor
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 62
+Ability: Unaware
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 63
+Ability: Skull Terror
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Rest
-- Dragon Dance
-- Earthquake
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
 
 === TRAINER_WINONA_3 ===
-Name: WINONA
+Name: SCHMIDT
 Class: Leader
 Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Ace Pokemon
 
-Hoothoot
-Level: 43
+Torkoal @ Heat Rock
+Level: 65
+Ability: Drought
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Psychic
-- Reflect
-- Dream Eater
-
-Tropius
-Level: 43
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Aerial Ace
-- Solar Beam
-- Earthquake
-
-Dragonair @ Sitrus Berry
-Level: 45
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder Wave
-- Thunderbolt
+EVs: 84 HP / 84 Atk / 84 SpA
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
 - Protect
-- Ice Beam
 
-Pelipper
-Level: 46
+Houndoom @ Life Orb
+Level: 66
+Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Supersonic
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
 - Protect
-- Aerial Ace
 
-Skarmory
-Level: 48
+Chandelure @ Focus Sash
+Level: 66
+Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Whirlwind
-- Spikes
-- Steel Wing
-- Aerial Ace
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
 
-Altaria @ Chesto Berry
-Level: 50
+Ceruledge @ Sitrus Berry
+Level: 67
+Ability: Weak Armor
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Rest
-- Dragon Dance
-- Earthquake
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 67
+Ability: Unaware
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 68
+Ability: Skull Terror
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
 
 === TRAINER_WINONA_4 ===
-Name: WINONA
+Name: SCHMIDT
 Class: Leader
 Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Ace Pokemon
 
-Noctowl
-Level: 48
+Torkoal @ Heat Rock
+Level: 71
+Ability: Drought
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Psychic
-- Reflect
-- Dream Eater
-
-Tropius
-Level: 49
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Aerial Ace
-- Solar Beam
-- Earthquake
-
-Dragonair @ Sitrus Berry
-Level: 50
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder Wave
-- Thunderbolt
+EVs: 168 HP / 168 Atk / 168 SpA
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
 - Protect
-- Ice Beam
 
-Pelipper
-Level: 51
+Houndoom @ Life Orb
+Level: 72
+Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Supersonic
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
 - Protect
-- Aerial Ace
 
-Skarmory
-Level: 53
+Chandelure @ Focus Sash
+Level: 72
+Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Whirlwind
-- Spikes
-- Steel Wing
-- Aerial Ace
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
 
-Altaria @ Chesto Berry
-Level: 55
+Ceruledge @ Sitrus Berry
+Level: 73
+Ability: Weak Armor
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Rest
-- Dragon Dance
-- Earthquake
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 73
+Ability: Unaware
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 74
+Ability: Skull Terror
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
 
 === TRAINER_WINONA_5 ===
-Name: WINONA
+Name: SCHMIDT
 Class: Leader
 Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer / Risky
+AI: Smart Trainer / Ace Pokemon
 
-Noctowl
-Level: 53
+Torkoal @ Heat Rock
+Level: 78
+Ability: Drought
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Psychic
-- Reflect
-- Dream Eater
-
-Tropius
-Level: 54
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Aerial Ace
-- Solar Beam
-- Earthquake
-
-Pelipper
-Level: 55
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Supersonic
+EVs: 168 HP / 168 Atk / 168 SpA
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
 - Protect
-- Aerial Ace
 
-Dragonite @ Sitrus Berry
-Level: 55
+Houndoom @ Life Orb
+Level: 79
+Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hyper Beam
-- Thunderbolt
-- Earthquake
-- Ice Beam
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
 
-Skarmory
-Level: 58
+Chandelure @ Focus Sash
+Level: 79
+Ability: Flash Fire
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Whirlwind
-- Spikes
-- Steel Wing
-- Aerial Ace
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
 
-Altaria @ Chesto Berry
-Level: 60
+Ceruledge @ Sitrus Berry
+Level: 80
+Ability: Weak Armor
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sky Attack
-- Rest
-- Dragon Dance
-- Earthquake
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 80
+Ability: Unaware
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 81
+Ability: Skull Terror
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
 
 === TRAINER_TATE_AND_LIZA_2 ===
-Name: TATE&LIZA
+Name: SCARLET
 Class: Leader
 Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Slowpoke
-Level: 48
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Yawn
+Indeedee-F @ Terrain Extender
+Level: 60
+Ability: Psychic Surge
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
+
+Mr. Mime @ Light Clay
+Level: 61
+Ability: Filter
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Reflect
+- Light Screen
+- Dazzling Gleam
 - Psychic
-- Calm Mind
+
+Gothitelle @ Leftovers
+Level: 61
+Ability: Shadow Tag
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
 - Protect
 
-Claydol
-Level: 49
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Ancient Power
-- Psychic
-- Light Screen
+Hatterene @ Life Orb
+Level: 62
+Ability: Magic Bounce
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
 
-Xatu @ Chesto Berry
-Level: 49
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Rest
-- Confuse Ray
-- Calm Mind
+Armarouge @ Sitrus Berry
+Level: 62
+Ability: Weak Armor
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
 
-Lunatone @ Chesto Berry
-Level: 50
+Delphox @ Leftovers
+Level: 63
+Ability: Chaos Hex
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Psychic
-- Rest
-- Calm Mind
-
-Solrock @ Sitrus Berry
-Level: 50
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Solar Beam
-- Psychic
-- Flamethrower
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
 
 === TRAINER_TATE_AND_LIZA_3 ===
-Name: TATE&LIZA
+Name: SCARLET
 Class: Leader
 Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Drowzee
-Level: 53
+Indeedee-F @ Terrain Extender
+Level: 65
+Ability: Psychic Surge
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Dream Eater
-- Headbutt
-- Protect
+EVs: 84 HP / 84 Atk / 84 SpA
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
 
-Slowpoke
-Level: 53
+Mr. Mime @ Light Clay
+Level: 66
+Ability: Filter
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Yawn
-- Psychic
-- Calm Mind
-- Protect
-
-Claydol
-Level: 54
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Explosion
-- Psychic
+EVs: 84 HP / 84 Atk / 84 SpA
+Timid Nature
+- Reflect
 - Light Screen
-
-Xatu @ Chesto Berry
-Level: 54
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dazzling Gleam
 - Psychic
-- Rest
-- Confuse Ray
-- Calm Mind
 
-Lunatone @ Chesto Berry
-Level: 55
+Gothitelle @ Leftovers
+Level: 66
+Ability: Shadow Tag
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Psychic
-- Rest
-- Calm Mind
+EVs: 84 HP / 84 Atk / 84 SpA
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
+- Protect
 
-Solrock @ Sitrus Berry
-Level: 55
+Hatterene @ Life Orb
+Level: 67
+Ability: Magic Bounce
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Solar Beam
-- Psychic
-- Flamethrower
+EVs: 84 HP / 84 Atk / 84 SpA
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
+
+Armarouge @ Sitrus Berry
+Level: 67
+Ability: Weak Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
+
+Delphox @ Leftovers
+Level: 68
+Ability: Chaos Hex
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
 
 === TRAINER_TATE_AND_LIZA_4 ===
-Name: TATE&LIZA
+Name: SCARLET
 Class: Leader
 Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Hypno
-Level: 58
+Indeedee-F @ Terrain Extender
+Level: 71
+Ability: Psychic Surge
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Dream Eater
-- Headbutt
-- Protect
+EVs: 168 HP / 168 Atk / 168 SpA
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
 
-Claydol
-Level: 59
+Mr. Mime @ Light Clay
+Level: 72
+Ability: Filter
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Explosion
-- Psychic
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Reflect
 - Light Screen
-
-Slowpoke
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Yawn
+- Dazzling Gleam
 - Psychic
-- Calm Mind
+
+Gothitelle @ Leftovers
+Level: 72
+Ability: Shadow Tag
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
 - Protect
 
-Xatu @ Chesto Berry
-Level: 59
+Hatterene @ Life Orb
+Level: 73
+Ability: Magic Bounce
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Rest
-- Confuse Ray
-- Calm Mind
+EVs: 168 HP / 168 Atk / 168 SpA
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
 
-Lunatone @ Chesto Berry
-Level: 60
+Armarouge @ Sitrus Berry
+Level: 73
+Ability: Weak Armor
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Psychic
-- Rest
-- Calm Mind
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
 
-Solrock @ Sitrus Berry
-Level: 60
+Delphox @ Leftovers
+Level: 74
+Ability: Chaos Hex
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Solar Beam
-- Psychic
-- Flamethrower
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
 
 === TRAINER_TATE_AND_LIZA_5 ===
-Name: TATE&LIZA
+Name: SCARLET
 Class: Leader
 Pic: Leader Tate And Liza
 Gender: Male
 Music: Female
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Hypno
-Level: 63
+Indeedee-F @ Terrain Extender
+Level: 78
+Ability: Psychic Surge
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Dream Eater
-- Headbutt
-- Protect
+EVs: 168 HP / 168 Atk / 168 SpA
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
 
-Claydol
-Level: 64
+Mr. Mime @ Light Clay
+Level: 79
+Ability: Filter
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Explosion
-- Psychic
+EVs: 168 HP / 168 Atk / 168 SpA
+Timid Nature
+- Reflect
 - Light Screen
-
-Slowking
-Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Yawn
+- Dazzling Gleam
 - Psychic
-- Calm Mind
+
+Gothitelle @ Leftovers
+Level: 79
+Ability: Shadow Tag
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
 - Protect
 
-Xatu @ Chesto Berry
-Level: 64
+Hatterene @ Life Orb
+Level: 80
+Ability: Magic Bounce
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Psychic
-- Rest
-- Confuse Ray
-- Calm Mind
+EVs: 168 HP / 168 Atk / 168 SpA
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
 
-Lunatone @ Chesto Berry
-Level: 65
+Armarouge @ Sitrus Berry
+Level: 80
+Ability: Weak Armor
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Psychic
-- Rest
-- Calm Mind
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
 
-Solrock @ Sitrus Berry
-Level: 65
+Delphox @ Leftovers
+Level: 81
+Ability: Chaos Hex
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Sunny Day
-- Solar Beam
-- Psychic
-- Flamethrower
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
 
 === TRAINER_JUAN_2 ===
-Name: JUAN
+Name: MAGNUS
 Class: Leader
 Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Poliwag
-Level: 46
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Rain Dance
+Skarmory @ Rocky Helmet
+Level: 60
+Ability: Sturdy
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
 - Protect
-- Hydro Pump
 
-Whiscash
-Level: 46
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Pulse
-- Double Team
-- Fissure
-
-Walrein
-Level: 48
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Body Slam
+Bronzong @ Leftovers
+Level: 61
+Ability: Levitate
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
 - Protect
-- Ice Beam
 
-Crawdaunt @ Chesto Berry
-Level: 48
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rest
-- Crabhammer
-- Taunt
-- Double Team
+Aggron @ Assault Vest
+Level: 61
+Ability: Rock Head
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
 
-Kingdra @ Chesto Berry
-Level: 51
+Gholdengo @ Life Orb
+Level: 62
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 62
+Ability: Clear Body
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 63
+Ability: Polarity
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
 
 === TRAINER_JUAN_3 ===
-Name: JUAN
+Name: MAGNUS
 Class: Leader
 Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Poliwhirl
-Level: 50
+Skarmory @ Rocky Helmet
+Level: 65
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Rain Dance
+EVs: 84 HP / 84 Atk / 84 SpA
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
 - Protect
-- Hydro Pump
 
-Whiscash
-Level: 51
+Bronzong @ Leftovers
+Level: 66
+Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Pulse
-- Double Team
-- Fissure
-
-Walrein
-Level: 53
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Body Slam
+EVs: 84 HP / 84 Atk / 84 SpA
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
 - Protect
-- Ice Beam
 
-Crawdaunt @ Chesto Berry
-Level: 53
+Aggron @ Assault Vest
+Level: 66
+Ability: Rock Head
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rest
-- Guillotine
-- Taunt
-- Double Team
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
 
-Kingdra @ Chesto Berry
-Level: 56
+Gholdengo @ Life Orb
+Level: 67
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 67
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 68
+Ability: Polarity
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 84 Atk / 84 SpA
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
 
 === TRAINER_JUAN_4 ===
-Name: JUAN
+Name: MAGNUS
 Class: Leader
 Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Lapras
-Level: 56
+Skarmory @ Rocky Helmet
+Level: 71
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Perish Song
-- Ice Beam
-- Confuse Ray
-
-Whiscash
-Level: 58
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Pulse
-- Double Team
-- Fissure
-
-Poliwhirl
-Level: 56
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Rain Dance
+EVs: 168 HP / 168 Atk / 168 SpA
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
 - Protect
-- Hydro Pump
 
-Walrein
-Level: 58
+Bronzong @ Leftovers
+Level: 72
+Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Body Slam
+EVs: 168 HP / 168 Atk / 168 SpA
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
 - Protect
-- Ice Beam
 
-Crawdaunt @ Chesto Berry
-Level: 58
+Aggron @ Assault Vest
+Level: 72
+Ability: Rock Head
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rest
-- Guillotine
-- Taunt
-- Double Team
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
 
-Kingdra @ Chesto Berry
-Level: 61
+Gholdengo @ Life Orb
+Level: 73
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 73
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 74
+Ability: Polarity
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
 
 === TRAINER_JUAN_5 ===
-Name: JUAN
+Name: MAGNUS
 Class: Leader
 Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Lapras
-Level: 61
+Skarmory @ Rocky Helmet
+Level: 78
+Ability: Sturdy
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hydro Pump
-- Perish Song
-- Ice Beam
-- Confuse Ray
-
-Whiscash
-Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Pulse
-- Double Team
-- Fissure
-
-Politoed
-Level: 61
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Hypnosis
-- Rain Dance
-- Hydro Pump
-- Perish Song
-
-Walrein
-Level: 63
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Body Slam
+EVs: 168 HP / 168 Atk / 168 SpA
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
 - Protect
-- Sheer Cold
 
-Crawdaunt @ Chesto Berry
-Level: 63
+Bronzong @ Leftovers
+Level: 79
+Ability: Levitate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rest
-- Guillotine
-- Taunt
-- Double Team
+EVs: 168 HP / 168 Atk / 168 SpA
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
+- Protect
 
-Kingdra @ Chesto Berry
-Level: 66
+Aggron @ Assault Vest
+Level: 79
+Ability: Rock Head
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
+
+Gholdengo @ Life Orb
+Level: 80
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 80
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 81
+Ability: Polarity
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 168 HP / 168 Atk / 168 SpA
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
 
 === TRAINER_ANGELO ===
 Name: ANGELO

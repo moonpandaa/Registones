@@ -796,7 +796,7 @@ static inline void CalcDynamicMoveDamage(struct DamageContext *ctx, struct Simul
             random *= RandomUniform(RNG_AI_DMG_ROLL_RANDOM, 2, 5);
         }
     }
-    else if (ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND
+    else if ((ctx->abilities[ctx->battlerAtk] == ABILITY_PARENTAL_BOND || ctx->abilities[ctx->battlerAtk] == ABILITY_EXTRA_ARMS)
           && strikeCount == 0
           && !AI_IsDoubleSpreadMove(ctx->battlerAtk, ctx->move))
     {

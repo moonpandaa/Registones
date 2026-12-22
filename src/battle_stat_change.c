@@ -839,6 +839,8 @@ static bool32 AbilityPreventsSpecificStatDrop(enum Ability ability, enum Stat st
         return stat == STAT_ATK;
     case ABILITY_BIG_PECKS:
         return stat == STAT_DEF;
+    case ABILITY_UNSTOPPABLE:
+        return stat == STAT_SPEED;
     default:
         return FALSE;
     }

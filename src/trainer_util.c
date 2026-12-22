@@ -81,6 +81,14 @@ bool32 SetCorrectAbilityNum(struct Pokemon *mon, enum Species species, enum Abil
     const struct SpeciesInfo *speciesInfo = &gSpeciesInfo[species];
     u32 abilityNum;
     u32 maxAbilityNum = ARRAY_COUNT(speciesInfo->abilities);
+
+    if (ability != ABILITY_NONE && GetSignatureAbility(species) == ability)
+    {
+        abilityNum = SIGNATURE_ABILITY_SLOT;
+        SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+        return TRUE;
+    }
+
     for (abilityNum = 0; abilityNum < maxAbilityNum; ++abilityNum)
     {
         if (speciesInfo->abilities[abilityNum] == ability)

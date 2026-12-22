@@ -4416,6 +4416,122 @@ BattleScript_TotemBoost::
 	waitmessage B_WAIT_TIME_LONG
     end3
 
+@ Registones: signature abilities
+BattleScript_PhotoReflexActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_MEMORIZEDTHEMOVE
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_KineticFurActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_SOAKEDUPTHEHIT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_SandBodyHeals::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_SANDPULLEDTOGETHER
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	waitanimation
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	return
+
+BattleScript_SymbioteHeals::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_SYMBIOTEFED
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	waitanimation
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	return
+
+BattleScript_ChaosHexActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_REALITYBENT
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_PolarityActivates::
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_STEELFLEWBACK
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	return
+
+BattleScript_UnstoppableActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_CANTBESTOPPED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_DeathsDueActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_DEATHPAIDITBACK
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	waitanimation
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	return
+
+BattleScript_AdaptiveActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_ADAPTEDTO
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_TimeLoopActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_TIMEREWOUND
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_SIMPLE_HEAL
+	waitanimation
+	healthbarupdate BS_SCRIPTING
+	datahpupdate BS_SCRIPTING, ASSURANCE_DOUBLE
+	return
+
+BattleScript_TheSnapActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_EVERYTHINGCUTINHALF
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_EFFECT_BATTLER
+	datahpupdate BS_EFFECT_BATTLER, ASSURANCE_DOUBLE
+	return
+
+BattleScript_TheSnapActivatesDoubles::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_EVERYTHINGCUTINHALF
+	waitmessage B_WAIT_TIME_LONG
+	jumpifhasnohp BS_PLAYER1, BattleScript_TheSnapDoubles_PLAYER1
+	healthbarupdate BS_PLAYER1
+	datahpupdate BS_PLAYER1, ASSURANCE_DOUBLE
+BattleScript_TheSnapDoubles_PLAYER1:
+	jumpifhasnohp BS_OPPONENT1, BattleScript_TheSnapDoubles_OPPONENT1
+	healthbarupdate BS_OPPONENT1
+	datahpupdate BS_OPPONENT1, ASSURANCE_DOUBLE
+BattleScript_TheSnapDoubles_OPPONENT1:
+	jumpifhasnohp BS_PLAYER2, BattleScript_TheSnapDoubles_PLAYER2
+	healthbarupdate BS_PLAYER2
+	datahpupdate BS_PLAYER2, ASSURANCE_DOUBLE
+BattleScript_TheSnapDoubles_PLAYER2:
+	jumpifhasnohp BS_OPPONENT2, BattleScript_TheSnapDoubles_OPPONENT2
+	healthbarupdate BS_OPPONENT2
+	datahpupdate BS_OPPONENT2, ASSURANCE_DOUBLE
+BattleScript_TheSnapDoubles_OPPONENT2:
+	return
+
+BattleScript_SkullTerrorActivates::
+	call BattleScript_AbilityPopUp
+	trystatchanges BS_EFFECT_BATTLER, STAT_CHANGE_IGNORE_SELF
+	destroyabilitypopup
+	return
+
 @ Registones: a wild Pokemon that can hear the signals
 BattleScript_RestlessWildMon::
 	printstring STRINGID_WILDMONISRESTLESS

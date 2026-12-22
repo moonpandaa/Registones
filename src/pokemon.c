@@ -491,6 +491,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/object_events/object_event_pic_tables_followers.h"
 
 #include "data/pokemon/species_info.h"
+#include "data/signature_abilities.h"
 
 #define PP_UP_SHIFTS(val)           val,        (val) << 2,        (val) << 4,        (val) << 6
 #define PP_UP_SHIFTS_INV(val) (u8)~(val), (u8)~((val) << 2), (u8)~((val) << 4), (u8)~((val) << 6)
@@ -3080,7 +3081,7 @@ enum Ability GetAbilityBySpecies(enum Species species, u8 abilityNum)
 {
     int i;
 
-    if (abilityNum < NUM_ABILITY_SLOTS)
+    if (abilityNum <= SIGNATURE_ABILITY_SLOT)
         gLastUsedAbility = GetSpeciesAbility(species, abilityNum);
     else
         gLastUsedAbility = ABILITY_NONE;
@@ -3214,8 +3215,22 @@ enum Type GetSpeciesType(enum Species species, u8 slot)
     return gSpeciesInfo[SanitizeSpeciesId(species)].types[slot];
 }
 
+// Registones: ABILITY_NONE for almost everybody
+enum Ability GetSignatureAbility(enum Species species)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sSignatureAbilities); i++)
+    {
+        if (sSignatureAbilities[i].species == species)
+            return sSignatureAbilities[i].ability;
+    }
+    return ABILITY_NONE;
+}
+
 enum Ability GetSpeciesAbility(enum Species species, u8 slot)
 {
+    if (slot == SIGNATURE_ABILITY_SLOT)
+        return GetSignatureAbility(species);
+
     return gSpeciesInfo[SanitizeSpeciesId(species)].abilities[slot];
 }
 
@@ -6799,7 +6814,7 @@ bool32 HasShedinjaHPHandling(enum Species species)
 
 static u32 ResolveAbility(enum Species species, u32 abilityNum)
 {
-    assertf(abilityNum < NUM_ABILITY_SLOTS && GetAbilityBySpecies(species, abilityNum) != ABILITY_NONE,
+    assertf(abilityNum <= SIGNATURE_ABILITY_SLOT && GetAbilityBySpecies(species, abilityNum) != ABILITY_NONE,
             "invalid ability num %d for species %d", abilityNum, species)
     {
         return 0;

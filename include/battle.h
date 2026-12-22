@@ -572,7 +572,7 @@ struct PartyState
     u32 isKnockedOff:1;
     u32 freezeTurns:2;
     u32 helmetHits:2; // Registones: super-effective hits that Magnus's Helmet has taken
-    u32 padding:1;
+    u32 timeLoopUsed:1; // Registones
     enum Item usedHeldItem;
 };
 

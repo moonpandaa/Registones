@@ -908,6 +908,17 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_HELMETTOOKHIT]                        = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} rang like a bell! The hit did normal damage."),
     [STRINGID_HELMETISDENTED]                       = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} is dented! It can't stop another one."),
     [STRINGID_WILDMONISRESTLESS]                    = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} is acting strangely…"),
+    [STRINGID_MEMORIZEDTHEMOVE] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} memorized the move!"),
+    [STRINGID_SOAKEDUPTHEHIT] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} soaked up the force of the hit!"),
+    [STRINGID_SANDPULLEDTOGETHER] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} pulled itself back together with sand!"),
+    [STRINGID_SYMBIOTEFED] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} took a bite!"),
+    [STRINGID_REALITYBENT] = COMPOUND_STRING("Reality bent around {B_SCR_NAME_WITH_PREFIX2}! The hit went wrong!"),
+    [STRINGID_STEELFLEWBACK] = COMPOUND_STRING("The steel turned around and flew back at {B_ATK_NAME_WITH_PREFIX2}!"),
+    [STRINGID_CANTBESTOPPED] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} is picking up speed!"),
+    [STRINGID_DEATHPAIDITBACK] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} collected what it was owed!"),
+    [STRINGID_ADAPTEDTO] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} adapted to {B_BUFF1}-type moves!"),
+    [STRINGID_TIMEREWOUND] = COMPOUND_STRING("Time rewound! That hit never happened!"),
+    [STRINGID_EVERYTHINGCUTINHALF] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} snapped! Everybody else was cut in half!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
