@@ -136,6 +136,11 @@ enum RockSmashResult {
 #define STONE_GLOW_NONE     0xFF
 #define STONE_GLOW_BROKEN_SKY 7 // not a stone: the light over EISEN CITY during the invasion
 
+// Registones: for ChangeEclipseLight (VAR_0x8004), at the end of the path on MT. VOR
+#define ECLIPSE_LIGHT_ORANGE  0 // the way it always is up there
+#define ECLIPSE_LIGHT_PORTAL  1 // while the eclipse is open
+#define ECLIPSE_LIGHT_MORNING 2 // the sun is back
+
 // Registones: what the stone on MT. VOR thinks of the POKéMON it is shown (CheckGiftForTheStone)
 #define GIFT_ACCEPTED     0
 #define GIFT_CANCELLED    1

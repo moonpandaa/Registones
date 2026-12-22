@@ -9362,6 +9362,32 @@
       "border_filepath": "data/layouts/BrookletBunker_B3F/border.bin",
       "blockdata_filepath": "data/layouts/BrookletBunker_B3F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_VOR_STILL_WATER",
+      "name": "MtVor_StillWater_Layout",
+      "width": 17,
+      "height": 14,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_StillWater",
+      "secondary_tileset": "gTileset_StillWaterFar",
+      "border_filepath": "data/layouts/MtVor_StillWater/border.bin",
+      "blockdata_filepath": "data/layouts/MtVor_StillWater/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_MT_VOR_PATH_END",
+      "name": "MtVor_PathEnd_Layout",
+      "width": 19,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_PathEnd",
+      "secondary_tileset": "gTileset_PathEndFar",
+      "border_filepath": "data/layouts/MtVor_PathEnd/border.bin",
+      "blockdata_filepath": "data/layouts/MtVor_PathEnd/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

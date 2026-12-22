@@ -15,18 +15,13 @@ MtPyre_Summit_EventScript_TryRemoveRegi::
 	removeobject LOCALID_MT_VOR_REGISOUL
 	return
 
-@ TEMP_11 the two old people, 12 JAMES and DR. RICHARDS, 13 SCHMIDT, 14 the stone face, 15 the hole, 16 HIM,
-@ 17 the sisters, 18 the stone with a name on it, 19 the six stones, 1A the gauntlet, 1B REGISOUL after the story
+@ TEMP_11 the two old people, 12 JAMES and DR. RICHARDS, 13 SCHMIDT, 14 the stone face, 18 the stone with a name on it,
+@ 1B REGISOUL after the story. What happens at the end of the path is in MtVor_PathEnd
 @ VAR_TEMP_2: 1 = the stone face will open its eyes when you come close
 MtPyre_Summit_OnTransition:
 	setflag FLAG_TEMP_13
 	setflag FLAG_TEMP_14
-	setflag FLAG_TEMP_15
-	setflag FLAG_TEMP_16
-	setflag FLAG_TEMP_17
 	setflag FLAG_TEMP_18
-	setflag FLAG_TEMP_19
-	setflag FLAG_TEMP_1A
 	setflag FLAG_TEMP_1B
 	goto_if_lt VAR_MT_VOR_STATE, 2, MtPyre_Summit_EventScript_JustTheOldPeople
 	goto_if_ge VAR_MT_VOR_STATE, 7, MtPyre_Summit_EventScript_AfterItAll
@@ -69,13 +64,8 @@ MtPyre_Summit_EventScript_BackUp::
 	end
 
 MtPyre_Summit_EventScript_EverybodyWaits::
-	setweather WEATHER_NONE
-	setobjectxyperm LOCALID_MT_VOR_JAMES, 24, 8
-	setobjectxyperm LOCALID_MT_VOR_RICHARDS, 25, 7
-	setobjectmovementtype LOCALID_MT_VOR_JAMES, MOVEMENT_TYPE_FACE_UP
-	setobjectmovementtype LOCALID_MT_VOR_RICHARDS, MOVEMENT_TYPE_FACE_LEFT
-	clearflag FLAG_TEMP_16
-	clearflag FLAG_TEMP_17
+	setweather WEATHER_FOG_HORIZONTAL
+	setflag FLAG_TEMP_12
 	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_ShowNameStone
 	end
 
@@ -294,7 +284,7 @@ MtPyre_Summit_EventScript_GiveSomebodyUp::
 	delay 60
 	fadescreen FADE_TO_BLACK
 	delay 90
-	warpsilent MAP_ROUTE122, 23, 31
+	warpsilent MAP_MT_VOR_STILL_WATER, 8, 8
 	waitstate
 	releaseall
 	end
@@ -442,8 +432,9 @@ MtPyre_Summit_EventScript_WalkBackUp::
 	goto MtPyre_Summit_EventScript_HeComes
 	end
 
-@ ------------------------------------------------------------------ HIM
+@ ------------------------------------------------------------------ the fog makes room, and there is more mountain than there was
 MtPyre_Summit_EventScript_HeComes::
+	setvar VAR_MT_VOR_STATE, 5
 	fadeoutbgm 2
 	delay 50
 	setweather WEATHER_NONE
@@ -451,192 +442,29 @@ MtPyre_Summit_EventScript_HeComes::
 	delay 60
 	msgbox MtPyre_Summit_Text_FogMakesRoom, MSGBOX_DEFAULT
 	closemessage
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, Common_Movement_WalkUp
+	delay 20
+	applymovement LOCALID_PLAYER, MtPyre_Summit_Movement_WalkUp2
+	applymovement LOCALID_MT_VOR_JAMES, MtPyre_Summit_Movement_WalkUp2
 	waitmovement 0
-	playse SE_M_HYPER_BEAM2
-	clearflag FLAG_TEMP_15
-	addobject LOCALID_MT_VOR_HOLE
-	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 18
-	setvar VAR_0x8007, 3
-	special ShakeCamera
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_MT_VOR_PATH_END, 9, 13
 	waitstate
-	delay 50
-	setobjectxyperm LOCALID_MT_VOR_THANATOS, 23, 4
-	clearflag FLAG_TEMP_16
-	addobject LOCALID_MT_VOR_THANATOS
-	applymovement LOCALID_MT_VOR_THANATOS, MtPyre_Summit_Movement_OneSlowStepDown
-	waitmovement 0
-	copyobjectxytoperm LOCALID_MT_VOR_THANATOS
-	delay 20
-	playse SE_M_SPIT_UP
-	removeobject LOCALID_MT_VOR_HOLE
-	delay 60
-	playbgm MUS_SEALED_CHAMBER, FALSE
-	msgbox MtPyre_Summit_Text_AllThatWay, MSGBOX_DEFAULT
-	closemessage
-	delay 50
-	msgbox MtPyre_Summit_Text_NotThatKindOfDay, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MT_VOR_JAMES, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_JamesThatsHim, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MT_VOR_JAMES, Common_Movement_WalkInPlaceFasterUp
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_SayMyName, MSGBOX_DEFAULT
-	closemessage
-	delay 20
-	msgbox MtPyre_Summit_Text_WhatDoYouWant, MSGBOX_DEFAULT
-	msgbox MtPyre_Summit_Text_JustEven, MSGBOX_DEFAULT
-	closemessage
-	@ the sisters
-	setobjectxyperm LOCALID_MT_VOR_SUMMIT_NUCLEA, 22, 12
-	setobjectxyperm LOCALID_MT_VOR_SUMMIT_MORA, 22, 13
-	clearflag FLAG_TEMP_17
-	addobject LOCALID_MT_VOR_SUMMIT_NUCLEA
-	addobject LOCALID_MT_VOR_SUMMIT_MORA
-	applymovement LOCALID_MT_VOR_SUMMIT_NUCLEA, MtPyre_Summit_Movement_NucleaRunsUp
-	applymovement LOCALID_MT_VOR_SUMMIT_MORA, MtPyre_Summit_Movement_MoraRunsUp
-	waitmovement 0
-	copyobjectxytoperm LOCALID_MT_VOR_SUMMIT_NUCLEA
-	copyobjectxytoperm LOCALID_MT_VOR_SUMMIT_MORA
-	copyobjectxytoperm LOCALID_MT_VOR_JAMES
-	copyobjectxytoperm LOCALID_MT_VOR_RICHARDS
-	msgbox MtPyre_Summit_Text_NotGoingToBeMe, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	delay 40
-	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_WhatWasItsName
-	call_if_unset FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_YouSaidNo
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	@ HE helps HIMSELF
-	msgbox MtPyre_Summit_Text_MayI, MSGBOX_DEFAULT
-	closemessage
-	removeitem ITEM_POWER_STONE
-	removeitem ITEM_SPACE_STONE
-	removeitem ITEM_TIME_STONE
-	removeitem ITEM_MIND_STONE
-	removeitem ITEM_REALITY_STONE
-	removeitem ITEM_SOUL_STONE
-	setflag FLAG_GAUNTLET_HAS_STONES
-	playse SE_M_TELEPORT
-	delay 40
-	msgbox MtPyre_Summit_Text_BagIsLighter, MSGBOX_DEFAULT
-	closemessage
-	setvar VAR_0x8004, STONE_GLOW_POWER
-	call MtPyre_Summit_EventScript_StoneGoesIn
-	setvar VAR_0x8004, STONE_GLOW_SPACE
-	call MtPyre_Summit_EventScript_StoneGoesIn
-	setvar VAR_0x8004, STONE_GLOW_TIME
-	call MtPyre_Summit_EventScript_StoneGoesIn
-	setvar VAR_0x8004, STONE_GLOW_MIND
-	call MtPyre_Summit_EventScript_StoneGoesIn
-	setvar VAR_0x8004, STONE_GLOW_REALITY
-	call MtPyre_Summit_EventScript_StoneGoesIn
-	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_StaysDark
-	call_if_unset FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_HePays
-	delay 30
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_CloseThisHand, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	applymovement LOCALID_CAMERA, Common_Movement_WalkDown
-	waitmovement 0
-	special RemoveCameraObject
-	applymovement LOCALID_MT_VOR_JAMES, Common_Movement_WalkInPlaceFasterLeft
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_IsThatAllowed, MSGBOX_DEFAULT
-	closemessage
-	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_ShowNameStone
-	setvar VAR_MT_VOR_STATE, 6
 	releaseall
 	end
 
-MtPyre_Summit_EventScript_StoneGoesIn::
-	setvar VAR_0x8005, LOCALID_MT_VOR_THANATOS
-	playse SE_ORB
-	special DoStoneGlowEffect
+@ They are all up there already, and HE is waiting
+MtPyre_Summit_EventScript_MoreStairs::
+	lockall
+	playse SE_EXIT
+	warpsilent MAP_MT_VOR_PATH_END, 9, 14
 	waitstate
-	return
-
-MtPyre_Summit_EventScript_WhatWasItsName::
-	msgbox MtPyre_Summit_Text_ThisChildMadeSure, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	delay 20
-	special BufferGivenUpMon
-	msgbox MtPyre_Summit_Text_WhatWasItsName, MSGBOX_DEFAULT
-	closemessage
-	return
-
-MtPyre_Summit_EventScript_YouSaidNo::
-	msgbox MtPyre_Summit_Text_IMeantItToBe, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	delay 20
-	msgbox MtPyre_Summit_Text_YouSaidNo, MSGBOX_DEFAULT
-	closemessage
-	return
-
-MtPyre_Summit_EventScript_StaysDark::
-	delay 40
-	msgbox MtPyre_Summit_Text_StaysDark, MSGBOX_DEFAULT
-	closemessage
-	return
-
-@ You refused, so HE has to pay for the stone HIMSELF
-MtPyre_Summit_EventScript_HePays::
-	delay 40
-	msgbox MtPyre_Summit_Text_ItWantsToBePaid, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	delay 40
-	msgbox MtPyre_Summit_Text_TheDayIFoundYou, MSGBOX_DEFAULT
-	closemessage
-	fadeoutbgm 1
-	setvar VAR_0x8004, STONE_GLOW_SOUL
-	call MtPyre_Summit_EventScript_StoneGoesIn
-	delay 90
-	msgbox MtPyre_Summit_Text_Father, MSGBOX_DEFAULT
-	closemessage
-	delay 60
-	msgbox MtPyre_Summit_Text_HaveWeMet, MSGBOX_DEFAULT
-	closemessage
-	delay 90
-	msgbox MtPyre_Summit_Text_HeDoesntKnowUs, MSGBOX_DEFAULT
-	closemessage
-	fadeinbgm 1
-	return
-
-MtPyre_Summit_EventScript_Mora::
-	lock
-	faceplayer
-	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_MoraPaid
-	call_if_unset FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_MoraRefused
-	release
+	releaseall
 	end
 
-MtPyre_Summit_EventScript_MoraPaid::
-	msgbox MtPyre_Summit_Text_MoraPaid, MSGBOX_DEFAULT
-	return
-
-MtPyre_Summit_EventScript_MoraRefused::
-	msgbox MtPyre_Summit_Text_MoraRefused, MSGBOX_DEFAULT
-	return
-
-MtPyre_Summit_EventScript_Nuclea::
-	msgbox MtPyre_Summit_Text_Nuclea, MSGBOX_NPC
-	end
+MtPyre_Summit_Movement_WalkUp2:
+	walk_up
+	walk_up
+	step_end
 
 MtPyre_Summit_EventScript_NameStone::
 	lockall
@@ -645,298 +473,6 @@ MtPyre_Summit_EventScript_NameStone::
 	closemessage
 	releaseall
 	end
-
-@ ------------------------------------------------------------------ the last battle
-MtPyre_Summit_EventScript_Thanatos::
-	lockall
-	getplayerxy VAR_TEMP_3, VAR_TEMP_4
-	call_if_eq VAR_TEMP_3, 22, MtPyre_Summit_EventScript_InFrontFromLeft
-	call_if_eq VAR_TEMP_3, 24, MtPyre_Summit_EventScript_InFrontFromRight
-	msgbox MtPyre_Summit_Text_AreYouReady, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, MtPyre_Summit_EventScript_TakeYourTime
-	closemessage
-	applymovement LOCALID_MT_VOR_JAMES, MtPyre_Summit_Movement_JamesStepsUp
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_LastStop, MSGBOX_DEFAULT
-	msgbox MtPyre_Summit_Text_ChooseThree, MSGBOX_DEFAULT
-	closemessage
-	special SavePlayerParty
-	fadescreen FADE_TO_BLACK
-	choosepartyforbattle 3
-	goto_if_ne VAR_RESULT, 0, MtPyre_Summit_EventScript_LastBattle
-	special LoadPlayerParty
-	lockall
-	applymovement LOCALID_MT_VOR_JAMES, MtPyre_Summit_Movement_JamesStepsBack
-	waitmovement 0
-MtPyre_Summit_EventScript_TakeYourTime::
-	msgbox MtPyre_Summit_Text_TakeYourTime, MSGBOX_DEFAULT
-	closemessage
-	releaseall
-	end
-
-MtPyre_Summit_EventScript_InFrontFromLeft::
-	applymovement LOCALID_PLAYER, MtPyre_Summit_Movement_InFrontFromLeft
-	waitmovement 0
-	return
-
-MtPyre_Summit_EventScript_InFrontFromRight::
-	applymovement LOCALID_PLAYER, MtPyre_Summit_Movement_InFrontFromRight
-	waitmovement 0
-	return
-
-MtPyre_Summit_EventScript_LastBattle::
-	goto_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_LastBattlePaid
-	switch VAR_STARTER_MON
-	case 0, MtPyre_Summit_EventScript_RefusedArmarouge
-	case 1, MtPyre_Summit_EventScript_RefusedEmpoleon
-	case 2, MtPyre_Summit_EventScript_RefusedChesnaught
-	end
-
-MtPyre_Summit_EventScript_RefusedArmarouge::
-	multi_2_vs_1 TRAINER_GRUNT_MAGMA_HIDEOUT_15, MtPyre_Summit_Text_ThanatosDefeat, PARTNER_JAMES_FINAL_ARMAROUGE
-	goto MtPyre_Summit_EventScript_AfterTheLastBattle
-	end
-
-MtPyre_Summit_EventScript_RefusedEmpoleon::
-	multi_2_vs_1 TRAINER_GRUNT_MAGMA_HIDEOUT_15, MtPyre_Summit_Text_ThanatosDefeat, PARTNER_JAMES_FINAL_EMPOLEON
-	goto MtPyre_Summit_EventScript_AfterTheLastBattle
-	end
-
-MtPyre_Summit_EventScript_RefusedChesnaught::
-	multi_2_vs_1 TRAINER_GRUNT_MAGMA_HIDEOUT_15, MtPyre_Summit_Text_ThanatosDefeat, PARTNER_JAMES_FINAL_CHESNAUGHT
-	goto MtPyre_Summit_EventScript_AfterTheLastBattle
-	end
-
-MtPyre_Summit_EventScript_LastBattlePaid::
-	switch VAR_STARTER_MON
-	case 0, MtPyre_Summit_EventScript_PaidArmarouge
-	case 1, MtPyre_Summit_EventScript_PaidEmpoleon
-	case 2, MtPyre_Summit_EventScript_PaidChesnaught
-	end
-
-MtPyre_Summit_EventScript_PaidArmarouge::
-	multi_2_vs_1 TRAINER_GRUNT_MAGMA_HIDEOUT_14, MtPyre_Summit_Text_ThanatosDefeat, PARTNER_JAMES_FINAL_ARMAROUGE
-	goto MtPyre_Summit_EventScript_AfterTheLastBattle
-	end
-
-MtPyre_Summit_EventScript_PaidEmpoleon::
-	multi_2_vs_1 TRAINER_GRUNT_MAGMA_HIDEOUT_14, MtPyre_Summit_Text_ThanatosDefeat, PARTNER_JAMES_FINAL_EMPOLEON
-	goto MtPyre_Summit_EventScript_AfterTheLastBattle
-	end
-
-MtPyre_Summit_EventScript_PaidChesnaught::
-	multi_2_vs_1 TRAINER_GRUNT_MAGMA_HIDEOUT_14, MtPyre_Summit_Text_ThanatosDefeat, PARTNER_JAMES_FINAL_CHESNAUGHT
-	goto MtPyre_Summit_EventScript_AfterTheLastBattle
-	end
-
-MtPyre_Summit_EventScript_AfterTheLastBattle::
-	switch VAR_RESULT
-	case 1, MtPyre_Summit_EventScript_TheEnd
-	fadescreen FADE_TO_BLACK
-	special SetCB2WhiteOut
-	waitstate
-	end
-
-@ ------------------------------------------------------------------ the end
-MtPyre_Summit_EventScript_TheEnd::
-	lockall
-	fadeoutbgm 1
-	delay 60
-	msgbox MtPyre_Summit_Text_NeverLostBefore, MSGBOX_DEFAULT
-	closemessage
-	delay 40
-	playse SE_ICE_CRACK
-	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 1
-	setvar VAR_0x8006, 10
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
-	delay 20
-	msgbox MtPyre_Summit_Text_GetBack, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, MtPyre_Summit_Movement_BackDown2
-	applymovement LOCALID_MT_VOR_JAMES, MtPyre_Summit_Movement_BackDown2
-	waitmovement 0
-	special SpawnCameraObject
-	applymovement LOCALID_CAMERA, Common_Movement_WalkUp
-	waitmovement 0
-	clearflag FLAG_TEMP_19
-	playse SE_ICE_CRACK
-	addobject LOCALID_MT_VOR_POWER_STONE
-	delay 8
-	playse SE_M_MORNING_SUN
-	applymovement LOCALID_MT_VOR_POWER_STONE, MtPyre_Summit_Movement_StoneFliesNorthWest
-	delay 44
-	playse SE_ICE_CRACK
-	addobject LOCALID_MT_VOR_SPACE_STONE
-	delay 8
-	playse SE_M_MORNING_SUN
-	applymovement LOCALID_MT_VOR_SPACE_STONE, MtPyre_Summit_Movement_StoneFliesNorth
-	delay 44
-	playse SE_ICE_CRACK
-	addobject LOCALID_MT_VOR_TIME_STONE
-	delay 8
-	playse SE_M_MORNING_SUN
-	applymovement LOCALID_MT_VOR_TIME_STONE, MtPyre_Summit_Movement_StoneFliesNorthEast
-	delay 44
-	playse SE_ICE_CRACK
-	addobject LOCALID_MT_VOR_MIND_STONE
-	delay 8
-	playse SE_M_MORNING_SUN
-	applymovement LOCALID_MT_VOR_MIND_STONE, MtPyre_Summit_Movement_StoneFliesWest
-	delay 44
-	playse SE_ICE_CRACK
-	addobject LOCALID_MT_VOR_REALITY_STONE
-	delay 8
-	playse SE_M_MORNING_SUN
-	applymovement LOCALID_MT_VOR_REALITY_STONE, MtPyre_Summit_Movement_StoneFliesEast
-	delay 44
-	waitmovement 0
-	removeobject LOCALID_MT_VOR_POWER_STONE
-	clearflag FLAG_TEMP_19
-	removeobject LOCALID_MT_VOR_SPACE_STONE
-	clearflag FLAG_TEMP_19
-	removeobject LOCALID_MT_VOR_TIME_STONE
-	clearflag FLAG_TEMP_19
-	removeobject LOCALID_MT_VOR_MIND_STONE
-	clearflag FLAG_TEMP_19
-	removeobject LOCALID_MT_VOR_REALITY_STONE
-	clearflag FLAG_TEMP_19
-	@ the last one is in no hurry
-	playse SE_ICE_CRACK
-	addobject LOCALID_MT_VOR_SOUL_STONE
-	delay 20
-	applymovement LOCALID_MT_VOR_SOUL_STONE, MtPyre_Summit_Movement_SoulStoneComesToYou
-	waitmovement 0
-	delay 40
-	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_YouHearIt
-	call_if_unset FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_ItLooksAtYou
-	playse SE_M_MORNING_SUN
-	applymovement LOCALID_MT_VOR_SOUL_STONE, MtPyre_Summit_Movement_SoulStoneGoesHome
-	waitmovement 0
-	removeobject LOCALID_MT_VOR_SOUL_STONE
-	clearflag FLAG_GAUNTLET_HAS_STONES
-	delay 20
-	@ the orange runs out of the mountain
-	special DrainStoneHue
-	waitstate
-	setvar VAR_MT_VOR_STATE, 7
-	setweather WEATHER_SUNNY
-	doweather
-	delay 40
-	playbgm MUS_MT_PYRE_EXTERIOR, FALSE
-	msgbox MtPyre_Summit_Text_TheyreGoingHome, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	playse SE_M_STRENGTH
-	clearflag FLAG_TEMP_1A
-	addobject LOCALID_MT_VOR_GAUNTLET
-	delay 40
-	msgbox MtPyre_Summit_Text_StillLoud, MSGBOX_DEFAULT
-	closemessage
-	delay 60
-	msgbox MtPyre_Summit_Text_ListenToIt, MSGBOX_DEFAULT
-	closemessage
-	delay 40
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterLeft
-	waitmovement 0
-	delay 30
-	call_if_set FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_GoodbyePaid
-	call_if_unset FLAG_PAID_THE_STONE, MtPyre_Summit_EventScript_GoodbyeRefused
-	delay 30
-	playse SE_M_HYPER_BEAM2
-	clearflag FLAG_TEMP_15
-	addobject LOCALID_MT_VOR_HOLE
-	delay 40
-	applymovement LOCALID_MT_VOR_THANATOS, MtPyre_Summit_Movement_HeLeaves
-	waitmovement 0
-	removeobject LOCALID_MT_VOR_THANATOS
-	delay 20
-	playse SE_M_SPIT_UP
-	removeobject LOCALID_MT_VOR_HOLE
-	delay 80
-	applymovement LOCALID_MT_VOR_SUMMIT_NUCLEA, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_WhatDoWeDoNow, MSGBOX_DEFAULT
-	closemessage
-	delay 20
-	@ what HE left behind
-	applymovement LOCALID_MT_VOR_RICHARDS, MtPyre_Summit_Movement_RichardsToGauntlet
-	waitmovement 0
-	delay 20
-	playse SE_CLICK
-	removeobject LOCALID_MT_VOR_GAUNTLET
-	delay 20
-	applymovement LOCALID_MT_VOR_RICHARDS, MtPyre_Summit_Movement_RichardsToYou
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_KeepThis, MSGBOX_DEFAULT
-	giveitem ITEM_BROKEN_GAUNTLET
-	msgbox MtPyre_Summit_Text_RatherItWasYou, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_CAMERA, Common_Movement_WalkDown
-	waitmovement 0
-	special RemoveCameraObject
-	delay 30
-	applymovement LOCALID_MT_VOR_JAMES, Common_Movement_WalkInPlaceFasterLeft
-	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_DidWeWin, MSGBOX_DEFAULT
-	closemessage
-	delay 40
-	msgbox MtPyre_Summit_Text_Soup, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	call EverGrandeCity_HallOfFame_EventScript_SetGameClearFlags
-	checkplayergender
-	goto_if_eq VAR_RESULT, MALE, MtPyre_Summit_EventScript_GameClearMale
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_MAYS_HOUSE_2F
-	goto MtPyre_Summit_EventScript_GameClear
-	end
-
-MtPyre_Summit_EventScript_GameClearMale::
-	setrespawn HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE_2F
-MtPyre_Summit_EventScript_GameClear::
-	fadescreenspeed FADE_TO_BLACK, 24
-	special GameClear
-	releaseall
-	end
-
-MtPyre_Summit_EventScript_YouHearIt::
-	special BufferGivenUpMon
-	copyvar VAR_0x8009, VAR_RESULT
-	msgbox MtPyre_Summit_Text_ItIsWarm, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	playmoncry VAR_0x8009, CRY_MODE_NORMAL
-	waitmoncry
-	delay 60
-	msgbox MtPyre_Summit_Text_ThenItGoes, MSGBOX_DEFAULT
-	closemessage
-	return
-
-MtPyre_Summit_EventScript_ItLooksAtYou::
-	msgbox MtPyre_Summit_Text_ItLooksAtYou, MSGBOX_DEFAULT
-	closemessage
-	return
-
-MtPyre_Summit_EventScript_GoodbyePaid::
-	msgbox MtPyre_Summit_Text_GoodbyePaid, MSGBOX_DEFAULT
-	closemessage
-	return
-
-MtPyre_Summit_EventScript_GoodbyeRefused::
-	msgbox MtPyre_Summit_Text_KindEyes, MSGBOX_DEFAULT
-	closemessage
-	delay 60
-	msgbox MtPyre_Summit_Text_IHadASister, MSGBOX_DEFAULT
-	closemessage
-	delay 30
-	applymovement LOCALID_MT_VOR_THANATOS, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
-	msgbox MtPyre_Summit_Text_SomewhereGreen, MSGBOX_DEFAULT
-	closemessage
-	return
 
 @ ------------------------------------------------------------------ the two old people. They only know the legend of the stone that asks a question
 MtPyre_Summit_EventScript_OldMan::
@@ -1507,7 +1043,9 @@ MtPyre_Summit_Text_RichardsYouPaid:
 
 MtPyre_Summit_Text_FogMakesRoom:
 	.string "All at once, the fog is gone.\p"
-	.string "It doesn't blow away. It makes room.$"
+	.string "It doesn't blow away. It makes room.\p"
+	.string "Behind the stone there are more stairs.\n"
+	.string "They weren't there before.$"
 
 MtPyre_Summit_Text_AllThatWay:
 	.string "???: You climbed all that way. Thank\n"

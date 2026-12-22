@@ -23,28 +23,50 @@ const u16 gObjectEventPal_MetalMask[] = INCGFX_U16("graphics/object_events/palet
 const u32 gObjectEventPic_SixStones[] = INCGFX_U32("graphics/object_events/pics/people/registones/six_stones.png", ".4bpp", "-mwidth 2 -mheight 2");
 const u16 gObjectEventPal_SixStones[] = INCGFX_U16("graphics/object_events/palettes/registones/six_stones.pal", ".gbapal");
 
-// The hole HE comes and goes through never stops turning
-static const union AnimCmd sAnim_ThanatosHole[] = { ANIMCMD_FRAME(0, 7), ANIMCMD_FRAME(1, 7), ANIMCMD_FRAME(2, 7), ANIMCMD_FRAME(3, 7), ANIMCMD_JUMP(0) };
+// The eclipse opens and HE comes through. Facing south it opens and keeps turning, facing north it closes
+static const union AnimCmd sAnim_ThanatosHole[] =
+{
+    ANIMCMD_FRAME(0, 6),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(2, 7),
+    ANIMCMD_FRAME(3, 8),
+    ANIMCMD_FRAME(4, 7),
+    ANIMCMD_FRAME(5, 7),
+    ANIMCMD_FRAME(6, 7),
+    ANIMCMD_FRAME(7, 7),
+    ANIMCMD_FRAME(8, 7),
+    ANIMCMD_FRAME(9, 7),
+    ANIMCMD_JUMP(4),
+};
+
+static const union AnimCmd sAnim_ThanatosHoleCloses[] =
+{
+    ANIMCMD_FRAME(3, 7),
+    ANIMCMD_FRAME(2, 6),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(0, 6),
+    ANIMCMD_END,
+};
 
 static const union AnimCmd *const sAnimTable_ThanatosHole[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_ThanatosHole,
-    [ANIM_STD_FACE_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_FACE_NORTH] = sAnim_ThanatosHoleCloses,
     [ANIM_STD_FACE_WEST] = sAnim_ThanatosHole,
     [ANIM_STD_FACE_EAST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_SOUTH] = sAnim_ThanatosHole,
-    [ANIM_STD_GO_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_NORTH] = sAnim_ThanatosHoleCloses,
     [ANIM_STD_GO_WEST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_EAST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_FAST_SOUTH] = sAnim_ThanatosHole,
-    [ANIM_STD_GO_FAST_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_ThanatosHoleCloses,
     [ANIM_STD_GO_FAST_WEST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_FAST_EAST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_FASTER_SOUTH] = sAnim_ThanatosHole,
-    [ANIM_STD_GO_FASTER_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_ThanatosHoleCloses,
     [ANIM_STD_GO_FASTER_WEST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_FASTER_EAST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_ThanatosHole,
-    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_ThanatosHole,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_ThanatosHoleCloses,
     [ANIM_STD_GO_FASTEST_WEST] = sAnim_ThanatosHole,
     [ANIM_STD_GO_FASTEST_EAST] = sAnim_ThanatosHole,
 };
@@ -195,6 +217,12 @@ static const struct SpriteFrameImage sPicTable_ThanatosHole[] = {
     overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 1),
     overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 2),
     overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 3),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 4),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 5),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 6),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 7),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 8),
+    overworld_frame(gObjectEventPic_ThanatosHole, 8, 8, 9),
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ThanatosHole = {

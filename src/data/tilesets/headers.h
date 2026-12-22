@@ -690,6 +690,50 @@ const struct Tileset gTileset_Bunker =
     .callback = InitTilesetAnim_Bunker,
 };
 
+const struct Tileset gTileset_StillWater =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_StillWater,
+    .palettes = gTilesetPalettes_StillWater,
+    .metatiles = gMetatiles_StillWater,
+    .metatileAttributes = gMetatileAttributes_StillWater,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_StillWaterFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_StillWaterFar,
+    .palettes = gTilesetPalettes_StillWaterFar,
+    .metatiles = gMetatiles_StillWaterFar,
+    .metatileAttributes = gMetatileAttributes_StillWaterFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PathEnd =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PathEnd,
+    .palettes = gTilesetPalettes_PathEnd,
+    .metatiles = gMetatiles_PathEnd,
+    .metatileAttributes = gMetatileAttributes_PathEnd,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PathEndFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PathEndFar,
+    .palettes = gTilesetPalettes_PathEndFar,
+    .metatiles = gMetatiles_PathEndFar,
+    .metatileAttributes = gMetatileAttributes_PathEndFar,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

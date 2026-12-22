@@ -172,6 +172,18 @@ const u16 gMetatileAttributes_LeagueArmageddon[] = INCBIN_U16("data/tilesets/sec
 const u16 gMetatiles_Bunker[] = INCBIN_U16("data/tilesets/secondary/bunker/metatiles.bin");
 const u16 gMetatileAttributes_Bunker[] = INCBIN_U16("data/tilesets/secondary/bunker/metatile_attributes.bin");
 
+const u16 gMetatiles_StillWater[] = INCBIN_U16("data/tilesets/primary/still_water/metatiles.bin");
+const u16 gMetatileAttributes_StillWater[] = INCBIN_U16("data/tilesets/primary/still_water/metatile_attributes.bin");
+
+const u16 gMetatiles_StillWaterFar[] = INCBIN_U16("data/tilesets/secondary/still_water/metatiles.bin");
+const u16 gMetatileAttributes_StillWaterFar[] = INCBIN_U16("data/tilesets/secondary/still_water/metatile_attributes.bin");
+
+const u16 gMetatiles_PathEnd[] = INCBIN_U16("data/tilesets/primary/path_end/metatiles.bin");
+const u16 gMetatileAttributes_PathEnd[] = INCBIN_U16("data/tilesets/primary/path_end/metatile_attributes.bin");
+
+const u16 gMetatiles_PathEndFar[] = INCBIN_U16("data/tilesets/secondary/path_end/metatiles.bin");
+const u16 gMetatileAttributes_PathEndFar[] = INCBIN_U16("data/tilesets/secondary/path_end/metatile_attributes.bin");
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

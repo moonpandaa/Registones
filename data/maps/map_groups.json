@@ -143,7 +143,9 @@
     "LittlerootTown_ProfessorBirchsLab",
     "BrookletBunker_B1F",
     "BrookletBunker_B2F",
-    "BrookletBunker_B3F"
+    "BrookletBunker_B3F",
+    "MtVor_StillWater",
+    "MtVor_PathEnd"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

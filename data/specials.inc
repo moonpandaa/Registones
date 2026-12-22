@@ -298,6 +298,15 @@ gSpecials::
 	def_special ShouldDoBrailleRegirockEffectOld
 	def_special DoOrbEffect
 	def_special DoStoneGlowEffect
+	def_special StartStillWater
+	def_special FlashEclipse
+	def_special StartPathEnd
+	def_special ChangeEclipseLight
+	def_special TurnPortal
+	def_special HeStepsOut
+	def_special HeStepsBack
+	def_special SetHisGauntlet
+	def_special SetHisGauntletStone
 	def_special DrainStoneHue
 	def_special ShiftRoomHue
 	def_special TurnRoomRed
