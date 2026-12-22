@@ -5363,19 +5363,15 @@ static void Anim_FilmRegireal(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmRegireal_Gfx, sSteps);
 }
 
-// Regireal seen from behind: the six red eyes on the back of the hand never stop blinking.
-// The light runs round them twice, all six flare up, go out, and come back on
+// Regireal seen from behind: every few seconds the six red eyes on the back of the hand blink, one after the other
 static const u32 sRegirealEyes_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/eyes.png", ".4bpp");
 
 void UpdateRegirealEyes(void)
 {
-    enum { ALL_GLOWING, FLARE_1, FLARE_2, FLARE_3, FLARE_4, FLARE_5, FLARE_6, ALL_FLARING, ALL_OUT };
+    enum { ALL_OPEN, BLINK_1, BLINK_2, BLINK_3, BLINK_4, BLINK_5, BLINK_6, LAST_ONE_OPENS };
     static const u8 sBlinks[][2] = // picture, how long it stays
     {
-        {ALL_GLOWING, 60},
-        {FLARE_1, 6}, {FLARE_2, 6}, {FLARE_3, 6}, {FLARE_4, 6}, {FLARE_5, 6}, {FLARE_6, 6},
-        {FLARE_1, 6}, {FLARE_2, 6}, {FLARE_3, 6}, {FLARE_4, 6}, {FLARE_5, 6}, {FLARE_6, 6},
-        {ALL_GLOWING, 14}, {ALL_FLARING, 12}, {ALL_OUT, 7}, {ALL_GLOWING, 9}, {ALL_OUT, 7},
+        {ALL_OPEN, 150}, {BLINK_1, 9}, {BLINK_2, 9}, {BLINK_3, 9}, {BLINK_4, 9}, {BLINK_5, 9}, {BLINK_6, 9}, {LAST_ONE_OPENS, 9},
     };
     static EWRAM_DATA u8 sStep = 0;
     static EWRAM_DATA u8 sTimer = 0;
