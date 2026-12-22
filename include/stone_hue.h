@@ -6,6 +6,7 @@ void TryCreateStoneGlow(void);
 void DoStoneGlowEffect(void);
 void DrainStoneHue(void);
 void TurnRoomRed(void);
+void KeepRoomRed(void);
 void TurnRoomBack(void);
 
 #endif // GUARD_STONE_HUE_H

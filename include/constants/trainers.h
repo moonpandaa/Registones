@@ -181,6 +181,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_JAMES_MASKED,
     TRAINER_PIC_JAMES_SOLDIER,
     TRAINER_PIC_IVORY,
+    TRAINER_PIC_STRIKE,
+    TRAINER_PIC_LAB_GUARD,
     TRAINER_PIC_COUNT,
 };
 
@@ -526,6 +528,8 @@ enum TrainerClassID
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
 
+    TRAINER_CLASS_MAJOR,      // Registones: MAJOR STRIKE
+    TRAINER_CLASS_LAB_GUARD,  // Registones: his guards
     TRAINER_CLASS_COUNT,
 };
 

@@ -9,7 +9,16 @@ LilycoveCity_OnTransition:
 	setflag FLAG_HIDE_LILYCOVE_CONTEST_HALL_REPORTER
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
 	call LilycoveCity_EventScript_SetMaskedBoy
+	call LilycoveCity_EventScript_SetBruse
 	end
+
+@ Registones: DR. BRUSE waits on the beach from the masked boy's attack until he has his GAMMA STONE back
+LilycoveCity_EventScript_SetBruse::
+	setflag FLAG_HIDE_SALEM_BRUSE
+	goto_if_lt VAR_SALEM_STATE, 1, Common_EventScript_NopReturn
+	goto_if_ge VAR_STRIKES_LAB_STATE, 2, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_SALEM_BRUSE
+	return
 
 @ Registones: JAMES went after the BLACK HAND alone. IVORY sends him back with a mask on.
 @ VAR_SALEM_STATE: 0 = the masked boy is waiting (from the sixth badge on), 1 = you know who he is
@@ -66,7 +75,7 @@ LilycoveCity_EventScript_Man3::
 LilycoveCity_EventScript_Girl::
 	lock
 	faceplayer
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_GirlAquaGone
+	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_GirlAquaGone
 	msgbox LilycoveCity_Text_StrangeCaveInCove, MSGBOX_DEFAULT
 	release
 	end
@@ -121,7 +130,7 @@ LilycoveCity_EventScript_ExpertF::
 LilycoveCity_EventScript_ExpertM2::
 	lock
 	faceplayer
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_EventScript_ExpertM2AquaGone
+	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_EventScript_ExpertM2AquaGone
 	msgbox LilycoveCity_Text_TeamAquaRenovatedCavern, MSGBOX_DEFAULT
 	release
 	end
@@ -234,6 +243,74 @@ LilycoveCity_EventScript_AquaGrunt3::
 LilycoveCity_EventScript_AquaGrunt4::
 	msgbox LilycoveCity_Text_IfWorldBecomesOurs, MSGBOX_NPC
 	end
+
+LilycoveCity_EventScript_Bruse::
+	lock
+	faceplayer
+	goto_if_unset FLAG_UNUSED_0x028, LilycoveCity_EventScript_BruseGearFirst
+	goto LilycoveCity_EventScript_BruseStone
+	end
+
+@ You walked past him in ALPENWALD: he hands over your starter's gear here
+LilycoveCity_EventScript_BruseGearFirst::
+	msgbox LilycoveCity_Text_BruseGearFirst, MSGBOX_DEFAULT
+	call LilycoveCity_EventScript_BruseGivesGear
+	setflag FLAG_UNUSED_0x028
+	setflag FLAG_UNUSED_0x027
+	msgbox LilycoveCity_Text_BruseGearUse, MSGBOX_DEFAULT
+LilycoveCity_EventScript_BruseStone::
+	goto_if_ge VAR_STRIKES_LAB_STATE, 1, LilycoveCity_EventScript_BruseGetsStone
+	msgbox LilycoveCity_Text_BruseRobbed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SALEM_BRUSE, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+LilycoveCity_EventScript_BruseGivesGear::
+	switch VAR_STARTER_MON
+	case 1, LilycoveCity_EventScript_BruseGivesArcCore
+	case 2, LilycoveCity_EventScript_BruseGivesThunderHammer
+	giveitem ITEM_STAR_SHIELD
+	return
+
+LilycoveCity_EventScript_BruseGivesArcCore::
+	giveitem ITEM_ARC_CORE
+	return
+
+LilycoveCity_EventScript_BruseGivesThunderHammer::
+	giveitem ITEM_THUNDER_HAMMER
+	return
+
+LilycoveCity_EventScript_BruseGetsStone::
+	msgbox LilycoveCity_Text_BruseYouGotIt, MSGBOX_DEFAULT
+	removeitem ITEM_GAMMA_STONE
+	playse SE_M_HARDEN
+	msgbox LilycoveCity_Text_HandedOverStone, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_STRIKES_LAB_STATE, 2
+	delay 40
+	playse SE_M_HARDEN
+	applymovement LOCALID_SALEM_BRUSE, LilycoveCity_Movement_BruseShivers
+	waitmovement 0
+	delay 20
+	msgbox LilycoveCity_Text_BruseIsFine, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_SALEM_BRUSE
+	setflag FLAG_HIDE_SALEM_BRUSE
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+LilycoveCity_Movement_BruseShivers:
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	face_player
+	step_end
 
 LilycoveCity_EventScript_MaskedBoyTrigger1::
 	lockall
@@ -355,6 +432,7 @@ LilycoveCity_EventScript_MaskFalls::
 	setflag FLAG_HIDE_SALEM_JAMES
 	setvar VAR_SALEM_STATE, 1
 	setvar VAR_TEMP_1, 0
+	call LilycoveCity_EventScript_SetBruse
 	delay 20
 	fadescreenspeed FADE_FROM_WHITE, 2
 	fadedefaultbgm
@@ -417,40 +495,76 @@ LilycoveCity_EventScript_DontKnowAboutBerryBlender::
 	msgbox LilycoveCity_Text_ExplainBerryBlender, MSGBOX_DEFAULT
 	return
 
+LilycoveCity_Text_BruseGearFirst:
+	.string "DR. BRUSE: {PLAYER}! You walked right\n"
+	.string "past me in ALPENWALD!\p"
+	.string "Six BADGES. A promise is a promise. This\n"
+	.string "is for your partner.$"
+
+LilycoveCity_Text_BruseGearUse:
+	.string "DR. BRUSE: Use it on your partner from\n"
+	.string "the BAG when you're ready.$"
+
+LilycoveCity_Text_BruseRobbed:
+	.string "DR. BRUSE: {PLAYER}! Don't worry about\n"
+	.string "me. I'm calm. I'm so calm.\p"
+	.string "Somebody took my GAMMA STONE. Right\n"
+	.string "out of my bag. I closed my eyes for one\l"
+	.string "minute!\p"
+	.string "They took it into that cave across the\n"
+	.string "water. A man called MAJOR STRIKE runs a\l"
+	.string "lab in there.\p"
+	.string "I can't go in. It's all glass and\n"
+	.string "shouting. If I get upset in a room like\l"
+	.string "that…\p"
+	.string "Please don't make me finish that\n"
+	.string "sentence.$"
+
+LilycoveCity_Text_BruseYouGotIt:
+	.string "DR. BRUSE: You're back! Did you… you\n"
+	.string "did! You got it!$"
+
+LilycoveCity_Text_HandedOverStone:
+	.string "{PLAYER} handed over the GAMMA STONE.$"
+
+LilycoveCity_Text_BruseIsFine:
+	.string "DR. BRUSE: Huh. It's warm. It's never\n"
+	.string "been warm before.\p"
+	.string "No, no, I'm fine. I'm taking it to EISEN\n"
+	.string "CITY. MAGNUS has a vault with walls as\l"
+	.string "thick as a house.\p"
+	.string "Thank you, {PLAYER}. Go find SCARLET.\n"
+	.string "The sea's open now.\p"
+	.string "…Is this shirt getting smaller?$"
+
 LilycoveCity_Text_MovedLootIntoHideoutToday:
-	.string "Fufufu…\p"
-	.string "We moved more loot into our secret\n"
-	.string "HIDEOUT today…\p"
-	.string "Wh-who are you?!\n"
-	.string "I was just talking to myself!$"
+	.string "GUARD: We moved a heavy one tonight. It\n"
+	.string "bent the truck from the inside.\p"
+	.string "…I mean, hello. I am a normal citizen.\n"
+	.string "With a normal helmet.$"
 
 LilycoveCity_Text_ChanceToDoBigThings:
-	.string "I'm just a GRUNT, so I don't know what\n"
-	.string "the BOSS is thinking…\p"
-	.string "But in the BLACK HAND, I know\n"
-	.string "I'll get the chance to do big things!\p"
-	.string "Wh-who are you?!\n"
-	.string "I was just talking to myself!$"
+	.string "GUARD: Don't talk to me. I'm a tree.$"
 
 LilycoveCity_Text_DontGoNearCaveInCove:
-	.string "Hey, you!\p"
-	.string "Don't go near the cave in the cove!\p"
-	.string "Why? You don't need a reason why!\n"
-	.string "I'm an adult, so you just listen to me!$"
+	.string "GUARD: The cove is closed. Gas leak.\p"
+	.string "What kind of gas? The kind that makes\n"
+	.string "people stop asking.$"
 
 LilycoveCity_Text_IfWorldBecomesOurs:
-	.string "If this whole wide world becomes ours,\n"
-	.string "BLACK HAND's, it will be a happier\l"
-	.string "place for POKéMON, too.$"
+	.string "GUARD: The MAJOR says they aren't\n"
+	.string "POKéMON. They're assets.\p"
+	.string "You have to write ASSET on the form, or\n"
+	.string "he sends it back.$"
 
 LilycoveCity_Text_WailmerLeapOutOfWater:
-	.string "There! WAILMER!\n"
-	.string "Leap out of the water now!$"
+	.string "GUARD: Hold the line, WAILMER! Nobody\n"
+	.string "sails past a wall of WAILMER!$"
 
 LilycoveCity_Text_GetLostMessingUpTraining:
-	.string "Hunh? What do you want?\p"
-	.string "You're messing up our training,\n"
-	.string "so can you, like, get lost?$"
+	.string "What? Go away! If they fall asleep,\n"
+	.string "they float off.\p"
+	.string "And if they float off, I lose my job!$"
 
 LilycoveCity_Text_ContestHallInTown:
 	.string "There's a POKéMON CONTEST HALL\n"
@@ -460,14 +574,14 @@ LilycoveCity_Text_ContestHallInTown:
 	.string "My heart swells with excitement!$"
 
 LilycoveCity_Text_StrangeCaveInCove:
-	.string "Have you seen that strange cave in\n"
-	.string "the cove at the edge of town?$"
+	.string "Don't swim near the cave in the cove. My\n"
+	.string "cousin did.\p"
+	.string "A man in a helmet wrote down her name.$"
 
 LilycoveCity_Text_GoingToMoveDeleterForHMs:
-	.string "I'm going to teach my POKéMON some new\n"
-	.string "moves for entering a CONTEST.\p"
-	.string "So, I'm going to see the MOVE DELETER\n"
-	.string "and make it forget HM moves.$"
+	.string "The men in the helmets all ran past my\n"
+	.string "house last night.\p"
+	.string "One of them was crying. I waved.$"
 
 LilycoveCity_Text_ImFromKanto:
 	.string "I came from KANTO.\p"
@@ -478,28 +592,32 @@ LilycoveCity_Text_ImFromKanto:
 	.string "only in this area?$"
 
 LilycoveCity_Text_TeamAquaBeenTrainingWailmer:
-	.string "BLACK HAND's been training their\n"
-	.string "WAILMER in the cove.\p"
-	.string "We SAILORS can't get our boats out\n"
-	.string "to sea with them in the way!$"
+	.string "Nobody's sailing east. Those guards\n"
+	.string "made a wall out of WAILMER.\p"
+	.string "The poor things haven't slept in days.\n"
+	.string "There's a noise under the water, and\l"
+	.string "it's coming from that cave.$"
 
 LilycoveCity_Text_SomeonePuntedTeamAquaOut:
-	.string "Ahoy, did you know?\p"
-	.string "Someone punted BLACK HAND out of\n"
-	.string "the way for us!\p"
-	.string "That got the WAILMER out of the cove,\n"
-	.string "so we can get our boats out again.$"
+	.string "The noise stopped, and the WAILMER\n"
+	.string "rolled over and swam off singing!\p"
+	.string "The way to WESTVILLE is open. Whoever\n"
+	.string "did that, I owe them a boat.$"
 
 LilycoveCity_Text_SomeoneStoleMyPokemon:
-	.string "I was taking a relaxing snooze at the\n"
-	.string "seaside inn to the sound of waves…\p"
-	.string "When someone stole my POKéMON!\p"
-	.string "Who's the abductor?\n"
-	.string "BLACK HAND? Is it BLACK HAND?$"
+	.string "Somebody took my POKéMON right off\n"
+	.string "the porch.\p"
+	.string "It can hear me from three streets away.\n"
+	.string "I thought that was cute.\p"
+	.string "I guess somebody else thought it was\n"
+	.string "useful.$"
 
 LilycoveCity_Text_MissingPokemonCameBack:
-	.string "My missing POKéMON…\n"
-	.string "It came back without me noticing!$"
+	.string "It came home! It walked in the front\n"
+	.string "door with a tag on its ear and slept for\l"
+	.string "a whole day.\p"
+	.string "I'm never going to ask what happened in\n"
+	.string "there. But if it was you, thank you.$"
 
 LilycoveCity_Text_ImArtDealer:
 	.string "I'm an ART DEALER.\p"
@@ -521,22 +639,16 @@ LilycoveCity_Text_SixtyYearsAgoHusbandProposed:
 	.string "Mufufufu mufufufufufu…$"
 
 LilycoveCity_Text_TeamAquaRenovatedCavern:
-	.string "Hm, you know of the peculiar cavern\n"
-	.string "in this cove?\p"
-	.string "That had been a natural formation,\n"
-	.string "but then that BLACK HAND lot came\l"
-	.string "along and made their renovations.\p"
-	.string "They call themselves\n"
-	.string "the “nature-loving BLACK HAND”!\p"
-	.string "But what they do and what they say\n"
-	.string "don't match at all!$"
+	.string "I've fished that cove for fifty years.\n"
+	.string "It used to be a cave.\p"
+	.string "Now it has a door. The door has a guard.\n"
+	.string "And the guard has a guard.$"
 
 LilycoveCity_Text_TeamAquaLotGoneForGood:
-	.string "That cave in the cove…\p"
-	.string "I didn't notice it right away,\n"
-	.string "but it's completely empty now.\p"
-	.string "That BLACK HAND lot, they must\n"
-	.string "have gone away for good.$"
+	.string "The cave's quiet again. Just water and\n"
+	.string "wind.\p"
+	.string "They say somebody opened all the cages\n"
+	.string "at once. Good.$"
 
 LilycoveCity_Text_CitySign:
 	.string "SALEM CITY\p"
@@ -688,5 +800,9 @@ LilycoveCity_Text_RichardsCall:
 	.string "They say she can hear what people\n"
 	.string "are thinking.\p"
 	.string "Find her. And please, be careful.\p"
+	.string "And if you see BRUSE on the beach,\n"
+	.string "be gentle with him.\p"
+	.string "Somebody robbed him, and he is\n"
+	.string "trying very hard to stay calm.\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"

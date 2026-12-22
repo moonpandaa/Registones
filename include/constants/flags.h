@@ -77,10 +77,10 @@
 #define FLAG_HIDE_SHOAL_CAVE_REGIMIND      0x37 // Registones
 #define FLAG_HIDE_SALEM_MASKED_BOY    0x38 // Registones
 #define FLAG_HIDE_SALEM_JAMES         0x39 // Registones: the same boy without the mask
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
-#define FLAG_UNUSED_0x03B    0x3B // Unused Flag
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
+#define FLAG_HIDE_SALEM_BRUSE         0x3A // Registones: DR. BRUSE on the beach, worried about his GAMMA STONE
+#define FLAG_HIDE_LAB_LOGAN           0x3B // Registones: he walks into the lab when STRIKE loses
+#define FLAG_HIDE_LAB_WEAVILE         0x3C // Registones: LOGAN's WEAVILE
+#define FLAG_MET_WADE                 0x3D // Registones: he already gave you his “taco”
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag

@@ -287,7 +287,7 @@ SlateportCity_Harbor_EventScript_CaptStern::
 	goto_if_set FLAG_BADGE07_GET, SlateportCity_Harbor_EventScript_CaptSternFerryOrScannerComment
 	goto_if_set FLAG_EVIL_TEAM_ESCAPED_STERN_SPOKE, SlateportCity_Harbor_EventScript_NeedDive
 	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, SlateportCity_Harbor_EventScript_TeamAquaLeftNeedDive
-	goto_if_eq VAR_SLATEPORT_HARBOR_STATE, 2, SlateportCity_Harbor_EventScript_WhyStealSubmarine
+	goto_if_set FLAG_BADGE06_GET, SlateportCity_Harbor_EventScript_WhyStealSubmarine
 	msgbox SlateportCity_Harbor_Text_SameThugsTriedToRobAtMuseum, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
@@ -456,38 +456,32 @@ SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
 	.string "Fwahahahaha…$"
 
 SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine:
-	.string "CAPT. STERN: Why…\p"
-	.string "Why would BLACK HAND steal my\n"
-	.string "SUBMARINE EXPLORER 1?\p"
-	.string "They can't be after the slumbering\n"
-	.string "POKéMON at the bottom of the sea…\p"
-	.string "But even if I were to chase them,\n"
-	.string "I don't stand a chance against them…$"
+	.string "CAPT. STERN: A MAJOR walked in here with\n"
+	.string "a paper that said my SUBMARINE was his\l"
+	.string "now.\p"
+	.string "The ink was still wet! I know because it\n"
+	.string "came off on my hands.\p"
+	.string "And he smiled the whole time. Who smiles\n"
+	.string "while they're robbing somebody?$"
 
 SlateportCity_Harbor_Text_TeamAquaLeftNeedDive:
-	.string "CAPT. STERN: Oh, {PLAYER}{KUN}…\p"
-	.string "Okay… So BLACK HAND left before you\n"
-	.string "could stop them…\p"
-	.string "Oh, no, don't blame yourself.\n"
-	.string "You're not responsible for this.\p"
-	.string "Trying to catch a submarine…\n"
-	.string "It's impossible for most people.\p"
-	.string "You would need a POKéMON that knows\n"
-	.string "how to DIVE…\p"
-	.string "Perhaps if you went out to\n"
-	.string "WESTVILLE…\p"
-	.string "A lot of divers live out there, so\n"
-	.string "someone might teach you…$"
+	.string "CAPT. STERN: You saw my SUBMARINE? In\n"
+	.string "a cave under SALEM CITY?\p"
+	.string "And it went down and never came back\n"
+	.string "up. Then it's still out there, somewhere\l"
+	.string "deep.\p"
+	.string "You'd need a POKéMON that can DIVE to\n"
+	.string "go after it.\p"
+	.string "Somebody in WESTVILLE should know how.\n"
+	.string "Half that town lives on the water.$"
 
 SlateportCity_Harbor_Text_NeedDiveToCatchSub:
-	.string "CAPT. STERN: Trying to catch a\n"
-	.string "submarine… It's impossible.\p"
-	.string "You would need a POKéMON that knows\n"
-	.string "how to DIVE…\p"
-	.string "Perhaps if you went out to\n"
-	.string "WESTVILLE…\p"
-	.string "A lot of divers live out there, so\n"
-	.string "someone might teach you…$"
+	.string "CAPT. STERN: My poor SUBMARINE is still\n"
+	.string "down there somewhere.\p"
+	.string "You'd need a POKéMON that can DIVE to\n"
+	.string "go after it.\p"
+	.string "Somebody in WESTVILLE should know how.\n"
+	.string "Half that town lives on the water.$"
 
 SlateportCity_Harbor_Text_WontBeLongBeforeWeFinishFerry:
 	.string "CAPT. STERN: Oh, yes.\n"

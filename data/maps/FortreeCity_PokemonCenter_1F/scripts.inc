@@ -10,6 +10,7 @@ FortreeCity_PokemonCenter_1F_OnTransition:
 	setflag FLAG_UNUSED_0x027
 	goto_if_unset FLAG_BADGE06_GET, FortreeCity_PokemonCenter_1F_EventScript_TransitionEnd
 	goto_if_set FLAG_UNUSED_0x028, FortreeCity_PokemonCenter_1F_EventScript_TransitionEnd
+	goto_if_ge VAR_SALEM_STATE, 1, FortreeCity_PokemonCenter_1F_EventScript_TransitionEnd
 	clearflag FLAG_UNUSED_0x027
 FortreeCity_PokemonCenter_1F_EventScript_TransitionEnd:
 	end

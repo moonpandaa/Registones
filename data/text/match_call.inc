@@ -2549,11 +2549,10 @@ MatchCall_Text_Scott4::
 
 MatchCall_Text_Scott5::
 	.string "SCOTT: Oh, hi, {PLAYER}{KUN}.\p"
-	.string "Might there be tough TRAINERS\n"
-	.string "at the bottom of the sea?\p"
-	.string "I can't go check for myself.\n"
-	.string "I can't swim, for one.\l"
-	.string "And I don't raise POKéMON…$"
+	.string "Forty POKéMON just walked past me\n"
+	.string "in a line. No TRAINER. Nobody.\p"
+	.string "They looked happy! I took off my\n"
+	.string "hat. It seemed right.$"
 
 MatchCall_Text_Scott6::
 	.string "SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
@@ -2670,12 +2669,12 @@ MatchCall_Text_Steven3::
 	.string "adventure's significance changes.$"
 
 MatchCall_Text_Steven4::
-	.string "STEVEN: Hello?\n"
-	.string "{PLAYER}{KUN}?\p"
-	.string "I'm involved in a spot of trouble\n"
-	.string "at the SPACE CENTER.\p"
-	.string "I'm sorry, but I can't talk now.\n"
-	.string "Bye!$"
+	.string "STEVEN: {PLAYER}{KUN}. I heard somebody\n"
+	.string "opened every cage in SALEM CITY.\p"
+	.string "Funny. I always thought that lab\n"
+	.string "would close on its own one day.\p"
+	.string "I suppose somebody had to walk in\n"
+	.string "and close it.$"
 
 MatchCall_Text_Steven5::
 	.string "STEVEN: Oh!\n"
@@ -2796,9 +2795,8 @@ MatchCall_Text_MrStone8::
 
 MatchCall_Text_MrStone9::
 	.string "…Huh? …What's that?\p"
-	.string "Seaflo… Yes? …Caver…?\p"
-	.string "You're breaking up…\n"
-	.string "…can't hear…\p"
+	.string "A lab… Yes? …Under SALEM…?\p"
+	.string "You're breaking up… …can't hear…\p"
 	.string "BZZZZ…$"
 
 MatchCall_Text_MrStone10::

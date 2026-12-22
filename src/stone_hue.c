@@ -385,6 +385,12 @@ void TurnRoomRed(void)
     BeginNormalPaletteFade(PALETTES_ROOM, 2, 0, RED_STRENGTH, COLOR_SCARLET);
 }
 
+// Somebody walked in while the room was red: colours them too, without a flash
+void KeepRoomRed(void)
+{
+    BeginNormalPaletteFade(PALETTES_ROOM, 0, RED_STRENGTH, RED_STRENGTH, COLOR_SCARLET);
+}
+
 void TurnRoomBack(void)
 {
     BeginNormalPaletteFade(PALETTES_ROOM, 2, RED_STRENGTH, 0, COLOR_SCARLET);

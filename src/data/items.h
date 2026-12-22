@@ -16343,6 +16343,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SunStone,
     },
 
+    [ITEM_GAMMA_STONE] =
+    {
+        .name = ITEM_NAME("Gamma Stone"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "DR. BRUSE's green\n"
+            "rock. It gets warm\n"
+            "when people shout."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_LeafStone,
+        .iconPalette = gItemIconPalette_LeafStone,
+    },
+
     [ITEM_TOMMYS_SNEAKERS] =
     {
         .name = ITEM_NAME("Tommy's Sneakers"),

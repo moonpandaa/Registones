@@ -131,6 +131,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JamesSoldie
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ivory;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlackHandA;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlackHandB;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Strike;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabGuard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Logan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wade;
 // End of Registones people declarations
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drake;
@@ -668,6 +672,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_IVORY] =                    &gObjectEventGraphicsInfo_Ivory,
     [OBJ_EVENT_GFX_BLACK_HAND_A] =             &gObjectEventGraphicsInfo_BlackHandA,
     [OBJ_EVENT_GFX_BLACK_HAND_B] =             &gObjectEventGraphicsInfo_BlackHandB,
+    [OBJ_EVENT_GFX_STRIKE] =                   &gObjectEventGraphicsInfo_Strike,
+    [OBJ_EVENT_GFX_LAB_GUARD] =                &gObjectEventGraphicsInfo_LabGuard,
+    [OBJ_EVENT_GFX_LOGAN] =                    &gObjectEventGraphicsInfo_Logan,
+    [OBJ_EVENT_GFX_WADE] =                     &gObjectEventGraphicsInfo_Wade,
     // End of Registones people
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,

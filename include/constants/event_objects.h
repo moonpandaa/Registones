@@ -424,6 +424,10 @@ enum
     OBJ_EVENT_GFX_IVORY,
     OBJ_EVENT_GFX_BLACK_HAND_A,
     OBJ_EVENT_GFX_BLACK_HAND_B,
+    OBJ_EVENT_GFX_STRIKE,
+    OBJ_EVENT_GFX_LAB_GUARD,
+    OBJ_EVENT_GFX_LOGAN,
+    OBJ_EVENT_GFX_WADE,
     // End of Registones people
     NUM_OBJ_EVENT_GFX,
 };
@@ -629,6 +633,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_IVORY                   0x1178
 #define OBJ_EVENT_PAL_TAG_BLACK_HAND_A            0x1179
 #define OBJ_EVENT_PAL_TAG_BLACK_HAND_B            0x117A
+#define OBJ_EVENT_PAL_TAG_STRIKE                  0x117B
+#define OBJ_EVENT_PAL_TAG_LAB_GUARD               0x117C
+#define OBJ_EVENT_PAL_TAG_LOGAN                   0x117D
+#define OBJ_EVENT_PAL_TAG_WADE                    0x117E
 // End of Registones people palettes
 // Used as a placeholder follower graphic
 #define OBJ_EVENT_PAL_TAG_SUBSTITUTE              0x7611

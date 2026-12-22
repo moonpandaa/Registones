@@ -106,55 +106,159 @@ AquaHideout_B1F_EventScript_Grunt7::
 	msgbox AquaHideout_B1F_Text_Grunt7PostBattle, MSGBOX_AUTOCLOSE
 	end
 
+@ Registones: a man in a red mask who knows more than he should
+AquaHideout_B1F_EventScript_Wade::
+	lock
+	faceplayer
+	goto_if_set FLAG_MET_WADE, AquaHideout_B1F_EventScript_WadeAgain
+	msgbox AquaHideout_B1F_Text_WadeHello, MSGBOX_DEFAULT
+	giveitem ITEM_FULL_RESTORE
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_MET_WADE
+	msgbox AquaHideout_B1F_Text_WadeTaco, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_B1F_EventScript_WadeAgain::
+	msgbox AquaHideout_B1F_Text_WadeAgain, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_B1F_EventScript_Riolu::
+	lock
+	waitse
+	playmoncry SPECIES_RIOLU, CRY_MODE_WEAK
+	msgbox AquaHideout_B1F_Text_Riolu, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+AquaHideout_B1F_EventScript_Kirlia::
+	lock
+	waitse
+	playmoncry SPECIES_KIRLIA, CRY_MODE_WEAK
+	msgbox AquaHideout_B1F_Text_Kirlia, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+AquaHideout_B1F_EventScript_Subject17File::
+	lockall
+	playse SE_PC_ON
+	msgbox AquaHideout_B1F_Text_Subject17File, MSGBOX_DEFAULT
+	releaseall
+	end
+
+AquaHideout_B1F_EventScript_LabNotes::
+	msgbox AquaHideout_B1F_Text_LabNotes, MSGBOX_SIGN
+	end
+
+AquaHideout_B1F_Text_WadeHello:
+	.string "Oh, good. The main character. I thought\n"
+	.string "you'd turned the game off.\p"
+	.string "I'm WADE. Red suit, great smile, tragic\n"
+	.string "past.\p"
+	.string "You can't see the smile. Or the past.\n"
+	.string "They only give me two lines at a time.\p"
+	.string "So! Two pads. The left one goes to the\n"
+	.string "plot.\p"
+	.string "The right one goes to a free item and a\n"
+	.string "wall.\p"
+	.string "And because I like you, here. It's a\n"
+	.string "taco.$"
+
+AquaHideout_B1F_Text_WadeTaco:
+	.string "WADE: The game says that's a FULL\n"
+	.string "RESTORE. The game is lying to you. Taco.\p"
+	.string "No, I'm not locked up. I'm waiting for my\n"
+	.string "scene. I think this was it.$"
+
+AquaHideout_B1F_Text_WadeAgain:
+	.string "WADE: Why don't I come with you? They\n"
+	.string "only drew me in four directions, that's\l"
+	.string "why.\p"
+	.string "Go on. STRIKE has a whole speech ready.\n"
+	.string "Don't mash the button, he worked hard\l"
+	.string "on it.$"
+
+AquaHideout_B1F_Text_Riolu:
+	.string "RIOLU has a collar with a number on it.\n"
+	.string "23.\p"
+	.string "Its cage is full of deep scratches. Its\n"
+	.string "paws don't have a mark on them.$"
+
+AquaHideout_B1F_Text_Kirlia:
+	.string "KIRLIA is holding its own hands.\p"
+	.string "The tag on the cage says: HEARS YOU\n"
+	.string "THINKING. DO NOT THINK NEAR THIS ONE.$"
+
+AquaHideout_B1F_Text_Subject17File:
+	.string "The screen is still on.\p"
+	.string "“SUBJECT 17. A boy. Brought in by the\n"
+	.string "pale man after the fight at sea.\p"
+	.string "“Left arm: replaced. Memory: being\n"
+	.string "removed. Answers to: SOLDIER.\p"
+	.string "“Note: talks in his sleep. “Why do I\n"
+	.string "always have to be the villain?””$"
+
+AquaHideout_B1F_Text_LabNotes:
+	.string "“Reminder from the MAJOR: we do not say\n"
+	.string "POKéMON on the forms. We say ASSET.\p"
+	.string "“Also, somebody keeps putting tacos in\n"
+	.string "the specimen fridge. Stop it.”$"
+
 AquaHideout_B1F_Text_Grunt2Intro:
-	.string "If you want to know the secret about\n"
-	.string "our HIDEOUT, you have me to beat!$"
+	.string "These pads throw you all over the\n"
+	.string "building. It took me a week to find the\l"
+	.string "break room.$"
 
 AquaHideout_B1F_Text_Grunt2Defeat:
-	.string "I can't win at all…$"
+	.string "And now I've found the floor.$"
 
 AquaHideout_B1F_Text_Grunt2PostBattle:
-	.string "Our HIDEOUT's secret?\p"
-	.string "Well, let's just say…\n"
-	.string "There's a submarine at the far end!\p"
-	.string "But, by now…\n"
-	.string "Kekekeke…$"
+	.string "The pads aren't there to keep you out,\n"
+	.string "you know.\p"
+	.string "They're there to keep things in.$"
 
 AquaHideout_B1F_Text_Grunt3Intro:
-	.string "Fuel supply loaded A-OK!\n"
-	.string "In-cruise snacks loaded A-OK!\p"
-	.string "Nothing left to do but KO a pesky\n"
-	.string "meddler!$"
+	.string "I built the arm! The best thing I ever\n"
+	.string "made! And that pale man didn't even say\l"
+	.string "thank you!$"
 
 AquaHideout_B1F_Text_Grunt3Defeat:
-	.string "I took a serious licking!$"
+	.string "You should see what it does to a door…$"
 
 AquaHideout_B1F_Text_Grunt3PostBattle:
-	.string "Humph!\n"
-	.string "This was supposed to happen!\p"
-	.string "My mission was to just hold you up!$"
+	.string "The boy woke up halfway through.\p"
+	.string "He wasn't scared of us. He just kept\n"
+	.string "asking where his friend was.\p"
+	.string "…I went home early that day.$"
 
 AquaHideout_B1F_Text_Grunt5Intro:
-	.string "Yawn… Keeping watch over the\n"
-	.string "HIDEOUT bores me. I'll take you on.$"
+	.string "Careful! You're dripping seawater on\n"
+	.string "ten years of work!$"
 
 AquaHideout_B1F_Text_Grunt5Defeat:
-	.string "Yawn…\n"
-	.string "Oh, I lost…$"
+	.string "Ten years…$"
 
 AquaHideout_B1F_Text_Grunt5PostBattle:
-	.string "If you scurry too much, other TEAM\n"
-	.string "AQUA members might get you.$"
+	.string "We only take the GIFTED ones.\p"
+	.string "A normal RIOLU gets hurt and cries.\n"
+	.string "This one was fine by lunch.\p"
+	.string "Don't you want to know why? The MAJOR\n"
+	.string "does. He wants to know very badly.$"
 
 AquaHideout_B1F_Text_Grunt7Intro:
-	.string "Hey!\n"
-	.string "You there!\p"
-	.string "Which do you think is cooler?\n"
-	.string "BLACK HAND's uniform or BLACK HAND's?$"
+	.string "The red light on my helmet means I'm\n"
+	.string "angry!\p"
+	.string "It's always on. The switch is broken.$"
 
 AquaHideout_B1F_Text_Grunt7Defeat:
-	.string "I lost in a cool way…$"
+	.string "Now it means I'm embarrassed.$"
 
 AquaHideout_B1F_Text_Grunt7PostBattle:
-	.string "If you have a cool uniform, you look\n"
-	.string "good even in a loss, don't you think?$"
+	.string "A man broke out of here once, fifteen\n"
+	.string "years ago. He cut through that wall like\l"
+	.string "it was cheese.\p"
+	.string "They never fixed the wall. They just\n"
+	.string "tell you not to stand next to it.$"

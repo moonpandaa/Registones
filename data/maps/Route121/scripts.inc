@@ -169,8 +169,15 @@ Route121_EventScript_RematchCristin::
 	end
 
 Route121_Text_OkayMoveOutToMtPyre:
-	.string "Okay!\n"
-	.string "We're to move out to MT. VOR!$"
+	.string "GUARD: Careful with that crate! If the\n"
+	.string "rock leaks, you turn green!\p"
+	.string "OTHER GUARD: That's not a real thing.\p"
+	.string "GUARD: The doctor said, “You wouldn't\n"
+	.string "like it.” He looked scared. And not of\l"
+	.string "us.\p"
+	.string "THIRD GUARD: The boat's at the pier. It\n"
+	.string "has to be in SALEM CITY before dark.\l"
+	.string "Move!$"
 
 Route121_Text_AheadLoomsMtPyre:
 	.string "Ahead looms MT. VOR…\p"

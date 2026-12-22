@@ -38,7 +38,7 @@ LilycoveCity_PokemonCenter_1F_EventScript_Boy::
 LilycoveCity_PokemonCenter_1F_EventScript_Maniac::
 	lock
 	faceplayer
-	goto_if_set FLAG_BADGE07_GET, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
+	goto_if_set FLAG_TEAM_AQUA_ESCAPED_IN_SUBMARINE, LilycoveCity_PokemonCenter_1F_EventScript_ManiacBadTeamGone
 	msgbox LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels, MSGBOX_DEFAULT
 	release
 	end
@@ -56,12 +56,15 @@ LilycoveCity_PokemonCenter_1F_Text_HowManyKindsOfPokemon:
 	.string "tomato.$"
 
 LilycoveCity_PokemonCenter_1F_Text_HeardAboutRottenScoundrels:
-	.string "I've been hearing about some rotten\n"
-	.string "scoundrels who steal POKéMON and rip\l"
-	.string "off METEORITES.$"
+	.string "The nurse says POKéMON keep coming in\n"
+	.string "with little numbers on their ears.\p"
+	.string "She asked MAJOR STRIKE about it. He\n"
+	.string "smiled and sent her flowers.\p"
+	.string "She threw them out of the window.$"
 
 LilycoveCity_PokemonCenter_1F_Text_HaventSeenRottenScoundrels:
-	.string "Those rotten scoundrels who steal\n"
-	.string "POKéMON and rip off METEORITES…\p"
-	.string "I haven't seen them around recently.$"
+	.string "Forty POKéMON walked in here last\n"
+	.string "night, all by themselves, in a line.\p"
+	.string "The nurse hasn't slept. She says it was\n"
+	.string "the best night of her life.$"
 

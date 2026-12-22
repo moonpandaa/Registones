@@ -176,7 +176,7 @@
     },
     {
       "local_id": "LOCALID_ROUTE121_GRUNT_1",
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_GUARD",
       "x": 30,
       "y": 8,
       "elevation": 3,
@@ -190,7 +190,7 @@
     },
     {
       "local_id": "LOCALID_ROUTE121_GRUNT_2",
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_GUARD",
       "x": 30,
       "y": 7,
       "elevation": 3,
@@ -204,7 +204,7 @@
     },
     {
       "local_id": "LOCALID_ROUTE121_GRUNT_3",
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_GUARD",
       "x": 31,
       "y": 7,
       "elevation": 3,

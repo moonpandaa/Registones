@@ -16,7 +16,8 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "local_id": "LOCALID_LAB_DOOR_GUARD_1",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_GUARD",
       "x": 13,
       "y": 11,
       "elevation": 3,
@@ -29,7 +30,8 @@
       "flag": "FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_1_BLOCKING_ENTRANCE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "local_id": "LOCALID_LAB_DOOR_GUARD_2",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_GUARD",
       "x": 14,
       "y": 11,
       "elevation": 3,
@@ -42,7 +44,7 @@
       "flag": "FLAG_HIDE_AQUA_HIDEOUT_1F_GRUNT_2_BLOCKING_ENTRANCE"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "graphics_id": "OBJ_EVENT_GFX_LAB_GUARD",
       "x": 20,
       "y": 4,
       "elevation": 3,
@@ -79,5 +81,14 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "AquaHideout_1F_EventScript_BreathingMachine"
+    }
+  ]
 }
