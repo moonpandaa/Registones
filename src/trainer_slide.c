@@ -61,6 +61,33 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
 {
     [DIFFICULTY_NORMAL] =
     {
+        [TRAINER_SIDNEY] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("CAIN: Still moving!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("CAIN: Why am I slowing down?\pI don't slow down!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_PHOEBE] =
+        {
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("HELA: I have one more blade.\pI always have one more blade.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HELA: You're supposed to be kneeling by\nnow.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_GLACIA] =
+        {
+            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("ARMAGEDDON: EVOLVE!\pIt's the only rule I ever made!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("ARMAGEDDON: Good! Only the strong stay\nstanding!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_DRAKE] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("ROTRON: I ran this battle nine million\ntimes while you were blinking.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("ROTRON: Fine. You won some of the nine\nmillion.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_WALLACE] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("NATHANIEL: I know which move you're\nabout to pick. Go on. Pick it.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("NATHANIEL: Right on time.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("NATHANIEL: Last page. DIALGA, keep the\nclock running for me.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NATHANIEL: Wait. What do you do next?\pI don't know. I DON'T KNOW!{PAUSE_UNTIL_PRESS}"),
+        },
     },
 };
 

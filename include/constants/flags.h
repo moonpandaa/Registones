@@ -88,7 +88,7 @@
 #define FLAG_OPENED_SIX_DOT_DOOR                            0x42 // Registones: REGIMON opened the stone door in front of VICTORY ROAD
 #define FLAG_BEAT_JAMES_VICTORY_ROAD                        0x43 // Registones: JAMES lost his last battle at the end of VICTORY ROAD
 #define FLAG_GOT_KAMALA_GIFT                                0x44 // KAMALA in the Citadel Pokémon Center gave you a MAX REVIVE
-#define FLAG_UNUSED_0x045    0x45 // Unused Flag
+#define FLAG_BEAT_NATHANIEL                                  0x45 // Won against the CHAMPION; the League is closed until HE is stopped
 #define FLAG_UNUSED_0x046    0x46 // Unused Flag
 #define FLAG_UNUSED_0x047    0x47 // Unused Flag
 #define FLAG_UNUSED_0x048    0x48 // Unused Flag

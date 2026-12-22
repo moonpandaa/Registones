@@ -7,6 +7,7 @@ EverGrandeCity_PokemonLeague_1F_OnTransition:
 	setrespawn HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
 	call_if_unset FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor
+	call_if_set FLAG_BEAT_NATHANIEL, EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor
 	end
 
 EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor::
@@ -47,6 +48,7 @@ EverGrandeCity_PokemonLeague_1F_Pokemart:
 @ Its assumed the player has the remaining badges
 EverGrandeCity_PokemonLeague_1F_EventScript_DoorGuard::
 	lockall
+	goto_if_set FLAG_BEAT_NATHANIEL, EverGrandeCity_PokemonLeague_1F_EventScript_Closed
 	goto_if_set FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GoForth
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	call_if_ge VAR_TEMP_0, 11, EverGrandeCity_PokemonLeague_1F_EventScript_PlayerMoveToFrontFromRight
@@ -138,3 +140,20 @@ EverGrandeCity_PokemonLeague_1F_Text_GoForth:
 	.string "There's no way back out until it's\n"
 	.string "over. Good luck!$"
 
+@ NATHANIEL walked out after losing, so nobody can go in until HE is dealt with
+EverGrandeCity_PokemonLeague_1F_EventScript_Closed::
+	applymovement VAR_LAST_TALKED, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_Closed, MSGBOX_DEFAULT
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	releaseall
+	end
+
+EverGrandeCity_PokemonLeague_1F_Text_Closed:
+	.string "The LEAGUE is closed. The CHAMPION\n"
+	.string "left a note on his chair.\p"
+	.string "“Back in a minute, or in a thousand\n"
+	.string "years. Please don't sit here.”\p"
+	.string "…He wrote your name on the back.$"

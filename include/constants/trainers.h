@@ -185,6 +185,13 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_LAB_GUARD,
     TRAINER_PIC_DAUGHTER,
     TRAINER_PIC_DR_RICHARDS,
+    // Registones League
+    TRAINER_PIC_CAIN,
+    TRAINER_PIC_HELA,
+    TRAINER_PIC_ARMAGEDDON,
+    TRAINER_PIC_ROTRON,
+    TRAINER_PIC_NATHANIEL,
+    // End of Registones League
     TRAINER_PIC_COUNT,
 };
 

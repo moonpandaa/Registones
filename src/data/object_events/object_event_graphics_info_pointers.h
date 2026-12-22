@@ -142,6 +142,17 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Daughter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Proxy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Corbys;
 // End of Registones people declarations
+// Registones League declarations
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Cain;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hela;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Armageddon;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Rotron;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nathaniel;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NathanielSeated;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TimeChair;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CainHole;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TimeDoor;
+// End of Registones League declarations
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreyMachamp; // Registones
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantHand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IvoryPiece;
@@ -700,6 +711,17 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_PROXY] =                    &gObjectEventGraphicsInfo_Proxy,
     [OBJ_EVENT_GFX_CORBYS] =                   &gObjectEventGraphicsInfo_Corbys,
     // End of Registones people
+    // Registones League
+    [OBJ_EVENT_GFX_CAIN] =                     &gObjectEventGraphicsInfo_Cain,
+    [OBJ_EVENT_GFX_HELA] =                     &gObjectEventGraphicsInfo_Hela,
+    [OBJ_EVENT_GFX_ARMAGEDDON] =               &gObjectEventGraphicsInfo_Armageddon,
+    [OBJ_EVENT_GFX_ROTRON] =                   &gObjectEventGraphicsInfo_Rotron,
+    [OBJ_EVENT_GFX_NATHANIEL] =                &gObjectEventGraphicsInfo_Nathaniel,
+    [OBJ_EVENT_GFX_NATHANIEL_SEATED] =         &gObjectEventGraphicsInfo_NathanielSeated,
+    [OBJ_EVENT_GFX_TIME_CHAIR] =               &gObjectEventGraphicsInfo_TimeChair,
+    [OBJ_EVENT_GFX_CAIN_HOLE] =                &gObjectEventGraphicsInfo_CainHole,
+    [OBJ_EVENT_GFX_TIME_DOOR] =                &gObjectEventGraphicsInfo_TimeDoor,
+    // End of Registones League
     [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
     [OBJ_EVENT_GFX_GIANT_HAND] = &gObjectEventGraphicsInfo_GiantHand, // Registones
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones

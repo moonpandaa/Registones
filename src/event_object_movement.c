@@ -496,6 +496,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/registones_people.h"
+#include "data/object_events/registones_league.h"
 #include "data/object_events/registones_mons.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 
@@ -526,6 +527,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Proxy,                 OBJ_EVENT_PAL_TAG_PROXY},
     {gObjectEventPal_Corbys,                OBJ_EVENT_PAL_TAG_CORBYS},
     // End of Registones people
+    // Registones League
+    {gObjectEventPal_Cain,                  OBJ_EVENT_PAL_TAG_CAIN},
+    {gObjectEventPal_Hela,                  OBJ_EVENT_PAL_TAG_HELA},
+    {gObjectEventPal_Armageddon,            OBJ_EVENT_PAL_TAG_ARMAGEDDON},
+    {gObjectEventPal_Rotron,                OBJ_EVENT_PAL_TAG_ROTRON},
+    {gObjectEventPal_Nathaniel,             OBJ_EVENT_PAL_TAG_NATHANIEL},
+    {gObjectEventPal_CainHole,              OBJ_EVENT_PAL_TAG_CAIN_HOLE},
+    {gObjectEventPal_TimeDoor,              OBJ_EVENT_PAL_TAG_TIME_DOOR},
+    // End of Registones League
     {gObjectEventPal_GreyMachamp,OBJ_EVENT_PAL_TAG_GREY_MACHAMP}, // Registones
     {gObjectEventPal_GiantHand,             OBJ_EVENT_PAL_TAG_GIANT_HAND}, // Registones
     {gObjectEventPal_IvoryPiece,            OBJ_EVENT_PAL_TAG_IVORY_PIECE}, // Registones

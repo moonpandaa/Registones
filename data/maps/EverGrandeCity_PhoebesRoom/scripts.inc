@@ -59,26 +59,47 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	.string "Ahahaha!\p"
-	.string "I'm PHOEBE of the ELITE FOUR.\n"
-	.string "I did my training on MT. VOR.\p"
-	.string "While I trained, I gained the ability\n"
-	.string "to commune with GHOST-type POKéMON.\p"
-	.string "Yes, the bond I developed with POKéMON\n"
-	.string "is extremely tight.\p"
-	.string "So, come on, just try and see if you can\n"
-	.string "even inflict damage on my POKéMON!$"
+	.string "HELA: Kneel.\p"
+	.string "…\p"
+	.string "HELA: No? They never do the first time.\p"
+	.string "HELA: I am HELA. I helped build this\n"
+	.string "POKéMON LEAGUE. I was in the painting\l"
+	.string "on the ceiling. Right in the middle.\p"
+	.string "HELA: They painted over me. With\n"
+	.string "CLOUDS.\p"
+	.string "HELA: Do you know how that feels? To be\n"
+	.string "replaced by WEATHER?\p"
+	.string "HELA: Every TRAINER meets me in the\n"
+	.string "end, little one. You're only early.$"
 
 EverGrandeCity_PhoebesRoom_Text_Defeat:
-	.string "Oh, darn.\n"
-	.string "I've gone and lost.$"
+	.string "The CHAMPION told me I'd lose today.\p"
+	.string "He told me at BREAKFAST. I threw a\n"
+	.string "spoon at him. He ducked before I picked\l"
+	.string "it up.$"
 
 EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-	.string "There's a definite bond between you\n"
-	.string "and your POKéMON, too.\p"
-	.string "I didn't recognize it, so it's only\n"
-	.string "natural that I lost.\p"
-	.string "Yup, I'd like to see how far your bond\n"
-	.string "will carry you.\p"
-	.string "Go ahead, move on to the next room.$"
+	.string "HELA: Go on, then. When you reach his\n"
+	.string "room, look up and tell me what's on the\l"
+	.string "ceiling. He won't let me see.\p"
+	.string "HELA: One more thing. The graves on MT.\n"
+	.string "VOR are restless tonight. HE is on that\l"
+	.string "mountain.\p"
+	.string "HELA: HE used to send me flowers. I\n"
+	.string "never wrote back.$"
 
+EverGrandeCity_PhoebesRoom_EventScript_Houndstone::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_HOUNDSTONE, CRY_MODE_NORMAL
+	msgbox EverGrandeCity_PhoebesRoom_Text_Houndstone, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+EverGrandeCity_PhoebesRoom_Text_Houndstone:
+	.string "HOUNDSTONE: Hrrrf.\p"
+	.string "She's been gone for four hundred years,\n"
+	.string "and she still sits better than most\l"
+	.string "dogs.$"

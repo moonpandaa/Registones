@@ -499,6 +499,18 @@ const u16 gTrainerPalette_DrRichards[] = INCGFX_U16("graphics/trainers/front_pic
 const u32 gTrainerFrontPic_LabGuard[] = INCGFX_U32("graphics/trainers/front_pics/lab_guard.png", ".4bpp.smol");
 const u16 gTrainerPalette_LabGuard[] = INCGFX_U16("graphics/trainers/front_pics/lab_guard.png", ".gbapal");
 
+// Registones League pictures
+const u32 gTrainerFrontPic_Cain[] = INCGFX_U32("graphics/trainers/front_pics/cain.png", ".4bpp.smol");
+const u16 gTrainerPalette_Cain[] = INCGFX_U16("graphics/trainers/front_pics/cain.png", ".gbapal");
+const u32 gTrainerFrontPic_Hela[] = INCGFX_U32("graphics/trainers/front_pics/hela.png", ".4bpp.smol");
+const u16 gTrainerPalette_Hela[] = INCGFX_U16("graphics/trainers/front_pics/hela.png", ".gbapal");
+const u32 gTrainerFrontPic_Armageddon[] = INCGFX_U32("graphics/trainers/front_pics/armageddon.png", ".4bpp.smol");
+const u16 gTrainerPalette_Armageddon[] = INCGFX_U16("graphics/trainers/front_pics/armageddon.png", ".gbapal");
+const u32 gTrainerFrontPic_Rotron[] = INCGFX_U32("graphics/trainers/front_pics/rotron.png", ".4bpp.smol");
+const u16 gTrainerPalette_Rotron[] = INCGFX_U16("graphics/trainers/front_pics/rotron.png", ".gbapal");
+const u32 gTrainerFrontPic_Nathaniel[] = INCGFX_U32("graphics/trainers/front_pics/nathaniel.png", ".4bpp.smol");
+const u16 gTrainerPalette_Nathaniel[] = INCGFX_U16("graphics/trainers/front_pics/nathaniel.png", ".gbapal");
+// End of Registones League pictures
 const u32 gTrainerFrontPic_Daughter[] = INCGFX_U32("graphics/trainers/front_pics/daughter.png", ".4bpp.smol");
 const u16 gTrainerPalette_Daughter[] = INCGFX_U16("graphics/trainers/front_pics/daughter.png", ".gbapal");
 
@@ -1287,6 +1299,28 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Daughter, gTrainerPalette_Daughter),
     },
+    // Registones League
+    [TRAINER_PIC_CAIN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Cain, gTrainerPalette_Cain),
+    },
+    [TRAINER_PIC_HELA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Hela, gTrainerPalette_Hela),
+    },
+    [TRAINER_PIC_ARMAGEDDON] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Armageddon, gTrainerPalette_Armageddon),
+    },
+    [TRAINER_PIC_ROTRON] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Rotron, gTrainerPalette_Rotron),
+    },
+    [TRAINER_PIC_NATHANIEL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Nathaniel, gTrainerPalette_Nathaniel),
+    },
+    // End of Registones League
     [TRAINER_PIC_DR_RICHARDS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_DrRichards, gTrainerPalette_DrRichards),

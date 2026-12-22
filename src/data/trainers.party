@@ -5065,208 +5065,248 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 - Roar
 
 === TRAINER_SIDNEY ===
-Name: SIDNEY
+Name: CAIN
 Class: Elite Four
-Pic: Elite Four Sidney
+Pic: Cain
 Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer / Force Setup First Turn
-Mugshot: Purple
-
-Mightyena
-Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Roar
-- Double Edge
-- Sand Attack
-- Crunch
-
-Shiftry
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Torment
-- Double Team
-- Swagger
-- Extrasensory
-
-Cacturne
-Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Leech Seed
-- Feint Attack
-- Needle Arm
-- Cotton Spore
-
-Crawdaunt
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Surf
-- Swords Dance
-- Strength
-- Facade
-
-Absol @ Sitrus Berry
-Level: 49
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Rock Slide
-- Swords Dance
-- Slash
-
-=== TRAINER_PHOEBE ===
-Name: PHOEBE
-Class: Elite Four
-Pic: Elite Four Phoebe
-Gender: Female
-Music: Elite Four
-Items: Full Restore / Full Restore
-Double Battle: No
-AI: Basic Trainer
-Mugshot: Green
-
-Dusclops
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Punch
-- Confuse Ray
-- Curse
-- Protect
-
-Banette
-Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Grudge
-- Will O Wisp
-- Feint Attack
-
-Sableye
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Double Team
-- Night Shade
-- Feint Attack
-
-Banette
-Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Psychic
-- Thunderbolt
-- Facade
-
-Dusclops @ Sitrus Berry
-Level: 51
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
-- Ice Beam
-- Rock Slide
-- Earthquake
-
-=== TRAINER_GLACIA ===
-Name: GLACIA
-Class: Elite Four
-Pic: Elite Four Glacia
-Gender: Female
-Music: Elite Four
-Items: Full Restore / Full Restore
-Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Ace Pokemon
 Mugshot: Pink
 
-Sealeo
-Level: 50
+Hariyama
+Level: 52
+Ability: Thick Fat
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Encore
+Adamant Nature
+- Brick Break
+- Knock Off
+- Bullet Punch
+- Rock Slide
+
+Bewear
+Level: 52
+Ability: Fluffy
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Hammer Arm
 - Body Slam
-- Hail
-- Ice Ball
+- Shadow Claw
+- Bulldoze
 
-Glalie
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Light Screen
-- Crunch
-- Icy Wind
-- Ice Beam
-
-Sealeo
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Attract
-- Double Edge
-- Hail
-- Blizzard
-
-Glalie
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Explosion
-- Hail
-- Ice Beam
-
-Walrein @ Sitrus Berry
+Kommo-o
 Level: 53
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Body Slam
-- Ice Beam
-- Sheer Cold
+Ability: Bulletproof
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Sky Uppercut
+- Dragon Claw
+- Iron Head
+- Rock Slide
 
-=== TRAINER_DRAKE ===
-Name: DRAKE
+Conkeldurr
+Level: 53
+Ability: Iron Fist
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Drain Punch
+- Mach Punch
+- Thunder Punch
+- Stone Edge
+
+Buzzwole @ Rocky Helmet
+Level: 54
+Ability: Beast Boost
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Hammer Arm
+- Lunge
+- Ice Punch
+- Thunder Punch
+
+=== TRAINER_PHOEBE ===
+Name: HELA
 Class: Elite Four
-Pic: Elite Four Drake
+Pic: Hela
+Gender: Female
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Basic Trainer / Ace Pokemon
+Mugshot: Green
+
+Houndstone
+Level: 53
+Ability: Fluffy
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Phantom Force
+- Play Rough
+- Crunch
+- Body Press
+
+Trevenant
+Level: 53
+Ability: Natural Cure
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Horn Leech
+- Shadow Claw
+- Rock Slide
+- Will-O-Wisp
+
+Dusknoir
+Level: 54
+Ability: Pressure
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Shadow Punch
+- Ice Punch
+- Fire Punch
+- Brick Break
+
+Ceruledge
+Level: 54
+Ability: Flash Fire
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Psycho Cut
+- Swords Dance
+
+Aegislash @ Spell Tag
+Level: 55
+Ability: Stance Change
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Quiet Nature
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Sacred Sword
+
+=== TRAINER_GLACIA ===
+Name: ARMAGEDDON
+Class: Elite Four
+Pic: Armageddon
 Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Ace Pokemon
 Mugshot: Blue
 
-Shelgon
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Rock Tomb
-- Dragon Claw
-- Protect
-- Double Edge
-
-Altaria
+Hippowdon
 Level: 54
+Ability: Sand Stream
 IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Edge
-- Dragon Breath
-- Dragon Dance
-- Aerial Ace
-
-Kingdra
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Smokescreen
-- Dragon Dance
-- Surf
-- Body Slam
-
-Flygon
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Flamethrower
-- Crunch
-- Dragon Breath
+Impish Nature
 - Earthquake
-
-Salamence @ Sitrus Berry
-Level: 55
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flamethrower
-- Dragon Claw
 - Rock Slide
 - Crunch
+- Slack Off
+
+Aerodactyl
+Level: 54
+Ability: Rock Head
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Crunch
+- Thunder Fang
+
+Rhyperior
+Level: 55
+Ability: Solid Rock
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Stone Edge
+- High Horsepower
+- Megahorn
+- Hammer Arm
+
+Garchomp
+Level: 55
+Ability: Rough Skin
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Fire Fang
+- Rock Slide
+
+Tyranitar @ Tyranitarite
+Level: 56
+Ability: Sand Stream
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Stone Edge
+- Crunch
+- Earthquake
+- Ice Punch
+
+=== TRAINER_DRAKE ===
+Name: ROTRON
+Class: Elite Four
+Pic: Rotron
+Gender: Male
+Music: Elite Four
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+
+Klinklang
+Level: 55
+Ability: Clear Body
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Gear Grind
+- Wild Charge
+- Charge Beam
+- Screech
+
+Porygon-Z
+Level: 55
+Ability: Download
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Modest Nature
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Shadow Ball
+
+Iron Treads
+Level: 56
+Ability: Quark Drive
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Adamant Nature
+- Iron Head
+- Earthquake
+- Rock Slide
+- Ice Spinner
+
+Iron Valiant
+Level: 56
+Ability: Quark Drive
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Naive Nature
+- Moonblast
+- Psycho Cut
+- Brick Break
+- Shadow Ball
+
+Genesect @ Metal Coat
+Level: 57
+Ability: Download
+IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+Hasty Nature
+- Flash Cannon
+- X-Scissor
+- Thunderbolt
+- Flamethrower
 
 === TRAINER_ROXANNE_1 ===
 Name: MASTERS
@@ -6793,63 +6833,75 @@ Level: 13
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_WALLACE ===
-Name: WALLACE
+Name: NATHANIEL
 Class: Champion
-Pic: Champion Wallace
+Pic: Nathaniel
 Gender: Male
 Music: Male
-Items: Full Restore / Full Restore / Full Restore / Full Restore
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Wailord
+Slowking
+Level: 56
+Ability: Own Tempo
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Trick Room
+- Surf
+- Psychic
+- Slack Off
+
+Drampa
+Level: 56
+Ability: Berserk
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Dragon Pulse
+- Hyper Voice
+- Flamethrower
+- Thunderbolt
+
+Goodra-Hisui
 Level: 57
+Ability: Shell Armor
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Spout
-- Double Edge
-- Blizzard
-
-Tentacruel
-Level: 55
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Toxic
-- Hydro Pump
+Modest Nature
+- Dragon Pulse
+- Flash Cannon
+- Thunderbolt
 - Sludge Bomb
-- Ice Beam
 
-Ludicolo
-Level: 56
+Roaring Moon
+Level: 57
+Ability: Protosynthesis
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Surf
-- Leech Seed
-- Double Team
+Jolly Nature
+- Dragon Claw
+- Crunch
+- Acrobatics
+- X-Scissor
 
-Whiscash
-Level: 56
+Iron Jugulis
+Level: 57
+Ability: Quark Drive
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Surf
-- Amnesia
-- Hyper Beam
+Timid Nature
+- Dark Pulse
+- Air Slash
+- Flash Cannon
+- Earth Power
 
-Gyarados
-Level: 56
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Dance
-- Earthquake
-- Hyper Beam
-- Surf
-
-Milotic @ Sitrus Berry
+Dialga @ Lum Berry
 Level: 58
+Ability: Pressure
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Recover
-- Surf
-- Ice Beam
-- Toxic
+Modest Nature
+- Roar Of Time
+- Flash Cannon
+- Aura Sphere
+- Earth Power
 
 === TRAINER_ANDREW ===
 Name: ANDREW

@@ -65,23 +65,45 @@ EverGrandeCity_SidneysRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_SidneysRoom_Text_IntroSpeech:
-	.string "Welcome, challenger!\n"
-	.string "I'm SIDNEY of the ELITE FOUR.\p"
-	.string "I like that look you're giving me.\n"
-	.string "I guess you'll give me a good match.\l"
-	.string "That's good! Looking real good!\p"
-	.string "All right! You and me, let's enjoy\n"
-	.string "a battle that can only be staged\l"
-	.string "here in the POKéMON LEAGUE!$"
+	.string "CAIN: You came in through the DOOR?\p"
+	.string "CAIN: Weird. I never use those.\p"
+	.string "CAIN: I'm CAIN. My brother FLINT says\n"
+	.string "you walked all over him.\p"
+	.string "CAIN: Everybody walks all over FLINT.\n"
+	.string "He's SAND.\p"
+	.string "CAIN: Nobody gets past me. When I start\n"
+	.string "moving, I don't stop. That's it. That's\l"
+	.string "the whole plan.\p"
+	.string "CAIN: You ready? Doesn't matter! I'm\n"
+	.string "already moving!$"
 
 EverGrandeCity_SidneysRoom_Text_Defeat:
-	.string "Well, how do you like that? I lost!\n"
-	.string "Eh, it was fun, so it doesn't matter.$"
+	.string "I… stopped.\p"
+	.string "I've never stopped before. It's kind of\n"
+	.string "nice.$"
 
 EverGrandeCity_SidneysRoom_Text_PostBattleSpeech:
-	.string "Well, listen to what this loser has\n"
-	.string "to say.\p"
-	.string "You've got what it takes to go far.\n"
-	.string "Now, go on to the next room and enjoy\l"
-	.string "your next battle!$"
+	.string "CAIN: The door behind me is open. I'm\n"
+	.string "told that's how people get to the next\l"
+	.string "room.\p"
+	.string "CAIN: If you see FLINT, tell him I said\n"
+	.string "hi. And tell him you were taller.$"
 
+EverGrandeCity_SidneysRoom_EventScript_Hole::
+	msgbox EverGrandeCity_SidneysRoom_Text_Hole, MSGBOX_SIGN
+	end
+
+EverGrandeCity_SidneysRoom_Text_Hole:
+	.string "It's a hole in the wall, in the exact\n"
+	.string "shape of CAIN.\p"
+	.string "The real door is three steps away.$"
+
+
+EverGrandeCity_SidneysRoom_EventScript_OtherHole::
+	msgbox EverGrandeCity_SidneysRoom_Text_OtherHole, MSGBOX_SIGN
+	end
+
+EverGrandeCity_SidneysRoom_Text_OtherHole:
+	.string "Another hole in the shape of CAIN.\p"
+	.string "This one goes back INTO the room. He\n"
+	.string "must have forgotten something.$"

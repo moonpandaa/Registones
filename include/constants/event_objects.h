@@ -435,6 +435,17 @@ enum
     OBJ_EVENT_GFX_PROXY,
     OBJ_EVENT_GFX_CORBYS,
     // End of Registones people
+    // Registones League
+    OBJ_EVENT_GFX_CAIN,
+    OBJ_EVENT_GFX_HELA,
+    OBJ_EVENT_GFX_ARMAGEDDON,
+    OBJ_EVENT_GFX_ROTRON,
+    OBJ_EVENT_GFX_NATHANIEL,
+    OBJ_EVENT_GFX_NATHANIEL_SEATED,
+    OBJ_EVENT_GFX_TIME_CHAIR,
+    OBJ_EVENT_GFX_CAIN_HOLE,
+    OBJ_EVENT_GFX_TIME_DOOR,
+    // End of Registones League
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones
@@ -661,6 +672,15 @@ enum
 #define OBJ_EVENT_PAL_TAG_PROXY                   0x1183
 #define OBJ_EVENT_PAL_TAG_CORBYS                  0x1184
 // End of Registones people palettes
+// Registones League palettes
+#define OBJ_EVENT_PAL_TAG_CAIN                    0x1185
+#define OBJ_EVENT_PAL_TAG_HELA                    0x1186
+#define OBJ_EVENT_PAL_TAG_ARMAGEDDON              0x1187
+#define OBJ_EVENT_PAL_TAG_ROTRON                  0x1188
+#define OBJ_EVENT_PAL_TAG_NATHANIEL               0x1189
+#define OBJ_EVENT_PAL_TAG_CAIN_HOLE               0x118A
+#define OBJ_EVENT_PAL_TAG_TIME_DOOR               0x118B
+// End of Registones League palettes
 #define OBJ_EVENT_PAL_TAG_GREY_MACHAMP             0x11F0 // Registones
 #define OBJ_EVENT_PAL_TAG_GIANT_HAND               0x11F1 // Registones
 #define OBJ_EVENT_PAL_TAG_IVORY_PIECE              0x11F2 // Registones
