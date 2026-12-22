@@ -205,6 +205,7 @@ static void Anim_ShakeGlowBlue(struct Sprite *sprite);
 static void Anim_ShakeGlowBlue_Slow(struct Sprite *sprite);
 static void Anim_ShakeGlowBlack_Slow(struct Sprite *sprite);
 static void Anim_ShakeGlowWhite_Slow(struct Sprite *sprite);
+static void Anim_EyeOpen(struct Sprite *sprite);
 static void Anim_ShakeGlowPurple_Slow(struct Sprite *sprite);
 
 static void WaitAnimEnd(struct Sprite *sprite);
@@ -395,7 +396,8 @@ static void (*const sMonAnimFunctions[])(struct Sprite *sprite) =
     [ANIM_SHAKE_GLOW_BLUE_SLOW]              = Anim_ShakeGlowBlue_Slow,
     [ANIM_SHAKE_GLOW_BLACK_SLOW]             = Anim_ShakeGlowBlack_Slow,
     [ANIM_SHAKE_GLOW_WHITE_SLOW]             = Anim_ShakeGlowWhite_Slow,
-    [ANIM_SHAKE_GLOW_PURPLE_SLOW]            = Anim_ShakeGlowPurple_Slow
+    [ANIM_SHAKE_GLOW_PURPLE_SLOW]            = Anim_ShakeGlowPurple_Slow,
+    [ANIM_EYE_OPEN]                          = Anim_EyeOpen,
 };
 
 // Each back anim set has 3 possible animations depending on nature
@@ -5206,4 +5208,34 @@ static void WaitAnimEnd(struct Sprite *sprite)
 {
     if (sprite->animEnded)
         sprite->callback = SpriteCallbackDummy;
+}
+
+// An eye that opens out of nothing, then blinks once. Frame 1 of the species' picture has to be the shut eye, with
+// .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 30), ANIMCMD_FRAME(0, 46), ANIMCMD_FRAME(1, 5), ANIMCMD_FRAME(0, 10),)
+static void Anim_EyeOpen(struct Sprite *sprite)
+{
+    // How tall the eye is while it opens, out of 16
+    static const u8 sOpening[] = {3, 5, 8, 11, 14, 16, 17, 17, 16};
+    static const u8 sBlink[] = {12, 7, 3, 16, 16, 16, 16, 16, 4, 9, 14};
+    u32 height = 16;
+    u32 timer;
+
+    TryFlipX(sprite);
+    if (sprite->data[2] == 0)
+        HandleStartAffineAnim(sprite);
+
+    timer = sprite->data[2]++;
+    if (timer >= 30 && timer < 30 + ARRAY_COUNT(sOpening))
+        height = sOpening[timer - 30];
+    else if (timer >= 73 && timer < 73 + ARRAY_COUNT(sBlink))
+        height = sBlink[timer - 73];
+
+    HandleSetAffineData(sprite, 256, 256 * 16 / height, 0);
+    if (timer >= 73 + ARRAY_COUNT(sBlink))
+    {
+        HandleSetAffineData(sprite, 256, 256, 0);
+        ResetSpriteAfterAnim(sprite);
+        sprite->callback = WaitAnimEnd;
+    }
+    TryFlipX(sprite);
 }
