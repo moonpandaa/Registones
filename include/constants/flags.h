@@ -706,12 +706,12 @@
 #define FLAG_DINNER_MET_JONNY          0x28A // Registones: "Dinner at Last"
 #define FLAG_DINNER_JONNY_RACED        0x28B // Registones: "Dinner at Last"
 #define FLAG_DINNER_JONNY_SAID_YES     0x28C // Registones: "Dinner at Last"
-#define FLAG_UNUSED_0x28D  0x28D // Unused Flag
-#define FLAG_UNUSED_0x28E  0x28E // Unused Flag
-#define FLAG_UNUSED_0x28F  0x28F // Unused Flag
-#define FLAG_UNUSED_0x290  0x290 // Unused Flag
-#define FLAG_UNUSED_0x291  0x291 // Unused Flag
-#define FLAG_UNUSED_0x292  0x292 // Unused Flag
+#define FLAG_DINNER_SUSAN_FOUND_1      0x28D // Registones: "Dinner at Last"
+#define FLAG_DINNER_SUSAN_FOUND_2      0x28E // Registones: "Dinner at Last"
+#define FLAG_DINNER_SUSAN_FOUND_3      0x28F // Registones: "Dinner at Last"
+#define FLAG_DINNER_SUSAN_SAID_YES     0x290 // Registones: "Dinner at Last"
+#define FLAG_WEARING_THE_VEIL          0x291 // Registones: SUSAN's VANISHING VEIL is on, no wild POKéMON
+#define FLAG_DINNER_DONE               0x292 // Registones: "Dinner at Last" is over, and you have the FAMILY outfit
 #define FLAG_UNUSED_0x293  0x293 // Unused Flag
 #define FLAG_UNUSED_0x294  0x294 // Unused Flag
 #define FLAG_UNUSED_0x295  0x295 // Unused Flag

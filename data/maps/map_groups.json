@@ -145,7 +145,8 @@
     "BrookletBunker_B2F",
     "BrookletBunker_B3F",
     "MtVor_StillWater",
-    "MtVor_PathEnd"
+    "MtVor_PathEnd",
+    "Lab_Dinner"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

@@ -734,6 +734,28 @@ const struct Tileset gTileset_PathEndFar =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Dinner =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Dinner,
+    .palettes = gTilesetPalettes_Dinner,
+    .metatiles = gMetatiles_Dinner,
+    .metatileAttributes = gMetatileAttributes_Dinner,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_DinnerFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_DinnerFar,
+    .palettes = gTilesetPalettes_DinnerFar,
+    .metatiles = gMetatiles_DinnerFar,
+    .metatileAttributes = gMetatileAttributes_DinnerFar,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

@@ -1282,6 +1282,8 @@ extern const u32 gItemIcon_SoulStone[];
 extern const u16 gItemIconPalette_SoulStone[];
 extern const u32 gItemIcon_BrokenGauntlet[];
 extern const u16 gItemIconPalette_BrokenGauntlet[];
+extern const u32 gItemIcon_VanishingVeil[];
+extern const u16 gItemIconPalette_VanishingVeil[];
 extern const u32 gItemIcon_MagnusHelmet[];
 extern const u16 gItemIconPalette_MagnusHelmet[];
 extern const u16 gItemIconPalette_QuickClaw[];

@@ -119,6 +119,7 @@ DinnerAtLast_EventScript_ThreeKids::
 	call DinnerAtLast_EventScript_GotAPokemon
 	setflag FLAG_DINNER_BEN_SAID_YES
 	msgbox DinnerAtLast_Text_AboutThatDinner, MSGBOX_DEFAULT
+	call DinnerAtLast_EventScript_IsThatEverybody
 	closemessage
 	@ The kids live here, so they go home
 	clearflag FLAG_DINNER_KID_TENT
@@ -571,6 +572,7 @@ DinnerAtLast_EventScript_JonnyGift::
 	call DinnerAtLast_EventScript_GotAPokemon
 	setflag FLAG_DINNER_JONNY_SAID_YES
 	msgbox DinnerAtLast_Text_TellHimYes, MSGBOX_DEFAULT
+	call DinnerAtLast_EventScript_IsThatEverybody
 	closemessage
 	releaseall
 	end
@@ -796,8 +798,8 @@ DinnerAtLast_Text_JonnyLost:
 DinnerAtLast_Text_MissedDinner:
 	.string "JONNY: You know what I said before we\n"
 	.string "took off? “Back in time for dinner!”\p"
-	.string "It was MY joke. I wrote it on the\n"
-	.string "photo.\p"
+	.string "It was MY joke. RICHARDS even wrote it\n"
+	.string "on the photo.\p"
 	.string "I make a lot of jokes, so nobody asks\n"
 	.string "how I'm doing.$"
 
@@ -820,3 +822,302 @@ DinnerAtLast_Text_JonnyNoRoom:
 DinnerAtLast_Text_JonnyAfter:
 	.string "JONNY: How's the little guy? Is he on\n"
 	.string "fire yet? His tail doesn't count.$"
+
+@ ------------------------------------------------------------------ part 3: SUSAN
+@ She is invisible. Her footprints (src/crew_trail.c) lead to where she stands
+DinnerAtLast_EventScript_PlaceSusan::
+	callnative PlaceSusan
+	goto_if_unset FLAG_DINNER_SUSAN_SAID_YES, Common_EventScript_NopReturn
+	setobjectmovementtype LOCALID_FORTREE_SUSAN, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+DinnerAtLast_EventScript_SusansTrail::
+	goto_if_set FLAG_DINNER_SUSAN_SAID_YES, Common_EventScript_NopReturn
+	callnative LeaveSusansTrail
+	return
+
+DinnerAtLast_EventScript_Susan::
+	lockall
+	goto_if_set FLAG_DINNER_SUSAN_SAID_YES, DinnerAtLast_EventScript_SusanAfter
+	goto_if_set FLAG_DINNER_SUSAN_FOUND_3, DinnerAtLast_EventScript_SusanGivesUp
+	goto_if_set FLAG_DINNER_SUSAN_FOUND_2, DinnerAtLast_EventScript_SusanThirdTime
+	goto_if_set FLAG_DINNER_SUSAN_FOUND_1, DinnerAtLast_EventScript_SusanSecondTime
+	playse SE_WALL_HIT
+	msgbox DinnerAtLast_Text_ThatWasMyEye, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_DINNER_SUSAN_FOUND_1
+	applymovement LOCALID_FORTREE_GAMEBOY_KID, DinnerAtLast_Movement_GetsPushed
+	callnative SusanRuns
+	waitstate
+	waitmovement 0
+	msgbox DinnerAtLast_Text_IWasWinning, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+DinnerAtLast_EventScript_SusanSecondTime::
+	playse SE_WALL_HIT
+	msgbox DinnerAtLast_Text_NotPlayingTag, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_DINNER_SUSAN_FOUND_2
+	applymovement LOCALID_FORTREE_BOY, DinnerAtLast_Movement_FeelsTheBridge
+	callnative SusanRuns
+	waitstate
+	waitmovement 0
+	releaseall
+	end
+
+DinnerAtLast_EventScript_SusanThirdTime::
+	playse SE_WALL_HIT
+	msgbox DinnerAtLast_Text_JonnyToldYou, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_DINNER_SUSAN_FOUND_3
+	callnative SusanRuns
+	waitstate
+	releaseall
+	end
+
+DinnerAtLast_EventScript_SusanGivesUp::
+	msgbox DinnerAtLast_Text_OutOfBreath, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_MORNING_SUN
+	applymovement LOCALID_FORTREE_SUSAN, DinnerAtLast_Movement_SusanAppears
+	waitmovement 0
+	callnative CleanUpSusansTrail
+	applymovement LOCALID_FORTREE_SUSAN, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox DinnerAtLast_Text_ImSusan, MSGBOX_DEFAULT
+	msgbox DinnerAtLast_Text_NobodyLooked, MSGBOX_DEFAULT
+	msgbox DinnerAtLast_Text_TakeTheVeil, MSGBOX_DEFAULT
+	giveitem ITEM_VANISHING_VEIL
+	msgbox DinnerAtLast_Text_HowItWorks, MSGBOX_DEFAULT
+	setflag FLAG_DINNER_SUSAN_SAID_YES
+	setobjectmovementtype LOCALID_FORTREE_SUSAN, MOVEMENT_TYPE_FACE_DOWN
+	msgbox DinnerAtLast_Text_TellHimSeven, MSGBOX_DEFAULT
+	call DinnerAtLast_EventScript_IsThatEverybody
+	closemessage
+	releaseall
+	end
+
+DinnerAtLast_EventScript_SusanAfter::
+	applymovement LOCALID_FORTREE_SUSAN, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox DinnerAtLast_Text_SusanAfter, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+@ After each of the three says yes
+DinnerAtLast_EventScript_IsThatEverybody::
+	goto_if_unset FLAG_DINNER_BEN_SAID_YES, Common_EventScript_NopReturn
+	goto_if_unset FLAG_DINNER_JONNY_SAID_YES, Common_EventScript_NopReturn
+	goto_if_unset FLAG_DINNER_SUSAN_SAID_YES, Common_EventScript_NopReturn
+	playfanfare MUS_OBTAIN_ITEM
+	message DinnerAtLast_Text_ThatsEverybody
+	waitmessage
+	waitfanfare
+	return
+
+@ What people in ALPENWALD say while she is running around
+DinnerAtLast_EventScript_AlpenwaldOldMan::
+	msgbox DinnerAtLast_Text_ExcuseMe, MSGBOX_NPC
+	end
+
+DinnerAtLast_EventScript_AlpenwaldGameboyKid::
+	msgbox DinnerAtLast_Text_NobodyPushedMe, MSGBOX_NPC
+	end
+
+DinnerAtLast_EventScript_AlpenwaldBoy::
+	msgbox DinnerAtLast_Text_TheBridgeBounced, MSGBOX_NPC
+	end
+
+DinnerAtLast_EventScript_AlpenwaldGirl::
+	msgbox DinnerAtLast_Text_FootprintsUnderTheBridge, MSGBOX_NPC
+	end
+
+DinnerAtLast_Movement_GetsPushed:
+	delay_16
+	delay_8
+	jump_in_place_down
+	emote_exclamation_mark
+	walk_in_place_faster_left
+	delay_16
+	walk_in_place_faster_right
+	delay_16
+	face_down
+	step_end
+
+DinnerAtLast_Movement_FeelsTheBridge:
+	delay_16
+	delay_16
+	delay_16
+	jump_in_place_right
+	emote_question_mark
+	step_end
+
+DinnerAtLast_Movement_SusanAppears:
+	face_player
+	set_visible
+	delay_2
+	set_invisible
+	delay_16
+	set_visible
+	delay_4
+	set_invisible
+	delay_8
+	set_visible
+	delay_8
+	set_invisible
+	delay_4
+	set_visible
+	delay_16
+	set_invisible
+	delay_2
+	set_visible
+	delay_16
+	step_end
+
+DinnerAtLast_Text_ThatWasMyEye:
+	.string "There's nobody here.\p"
+	.string "You poke the nobody.\p"
+	.string "???: OW! That was my EYE!\p"
+	.string "How did you find me? I'm INVISIBLE!\p"
+	.string "…The footprints. Nine years, and I\n"
+	.string "ALWAYS forget the footprints.\p"
+	.string "You saw nothing. Goodbye!$"
+
+DinnerAtLast_Text_IWasWinning:
+	.string "GAMER: HEY! Who pushed me?!\n"
+	.string "I was WINNING!$"
+
+DinnerAtLast_Text_NotPlayingTag:
+	.string "???: Eep! You again?\p"
+	.string "I'm not playing tag with you. I'm a\n"
+	.string "grown woman, and I'm very busy.\p"
+	.string "…With standing here. How are you with\n"
+	.string "ladders?$"
+
+DinnerAtLast_Text_JonnyToldYou:
+	.string "???: Oh, come ON.\p"
+	.string "It was JONNY, wasn't it? “Good luck\n"
+	.string "SEEING her!” He's told that joke for\l"
+	.string "nine years.\p"
+	.string "Did he set himself on fire? He did,\n"
+	.string "didn't he. I'm leaving!$"
+
+DinnerAtLast_Text_OutOfBreath:
+	.string "The nobody is out of breath.\p"
+	.string "???: Okay… okay! You win.\p"
+	.string "You're as stubborn as RICHARDS.\n"
+	.string "Hold on. I haven't done this in a\l"
+	.string "while.$"
+
+DinnerAtLast_Text_ImSusan:
+	.string "SUSAN: There. I'm SUSAN.\n"
+	.string "Is my hair okay? I can't check.\p"
+	.string "He sent you about the dinner, right?\n"
+	.string "I SET that table. I ironed napkins.\p"
+	.string "Then we came home on four stretchers,\n"
+	.string "and nobody was hungry.$"
+
+DinnerAtLast_Text_NobodyLooked:
+	.string "SUSAN: People stared at BEN. They took\n"
+	.string "pictures of JONNY.\p"
+	.string "And RICHARDS shut the door of his lab\n"
+	.string "and tried to fix us. All day. Every\l"
+	.string "day.\p"
+	.string "I stood right next to him once for an\n"
+	.string "hour. I wasn't even invisible.\p"
+	.string "So I stopped showing up. You're the\n"
+	.string "first one who came looking.$"
+
+DinnerAtLast_Text_TakeTheVeil:
+	.string "SUSAN: Here. I made this so I could\n"
+	.string "sleep outside.\p"
+	.string "I think I'm done hiding.$"
+
+DinnerAtLast_Text_HowItWorks:
+	.string "SUSAN: Wear it, and wild POKéMON walk\n"
+	.string "right past you. Take it off when you\l"
+	.string "want them back.\p"
+	.string "It does nothing about footprints.$"
+
+DinnerAtLast_Text_TellHimSeven:
+	.string "SUSAN: Tell RICHARDS I'll come.\n"
+	.string "Dinner is at SEVEN.\p"
+	.string "If he's late, I'll disappear. And I'm\n"
+	.string "extremely good at it.$"
+
+DinnerAtLast_Text_SusanAfter:
+	.string "SUSAN: A man just said good morning to\n"
+	.string "me. I almost fell over.$"
+
+DinnerAtLast_Text_ThatsEverybody:
+	.string "BEN, JONNY and SUSAN all said yes!\n"
+	.string "DR. RICHARDS should hear about this!$"
+
+DinnerAtLast_Text_ExcuseMe:
+	.string "Somebody just told me “Excuse me!”\n"
+	.string "Very polite. Very not there.\p"
+	.string "But look at the ground, will you?\n"
+	.string "Those are FOOTPRINTS!$"
+
+DinnerAtLast_Text_NobodyPushedMe:
+	.string "Nobody pushed me! I mean it! I turned\n"
+	.string "around, and it was NOBODY!$"
+
+DinnerAtLast_Text_TheBridgeBounced:
+	.string "The long bridge just went boing, boing,\n"
+	.string "boing, all the way EAST!\p"
+	.string "And there was nobody on it!$"
+
+DinnerAtLast_Text_FootprintsUnderTheBridge:
+	.string "Footprints! They went right past me,\n"
+	.string "under the bridge and up the hill!\p"
+	.string "One of them said “sorry.”$"
+
+@ ------------------------------------------------------------------ the finale. The dinner itself is in data/maps/Lab_Dinner
+@ Called first when you talk to DR. RICHARDS in his lab
+DinnerAtLast_EventScript_TryDinner::
+	goto_if_set FLAG_DINNER_DONE, Common_EventScript_NopReturn
+	goto_if_unset FLAG_DINNER_BEN_SAID_YES, Common_EventScript_NopReturn
+	goto_if_unset FLAG_DINNER_JONNY_SAID_YES, Common_EventScript_NopReturn
+	goto_if_unset FLAG_DINNER_SUSAN_SAID_YES, Common_EventScript_NopReturn
+	msgbox DinnerAtLast_Text_AllThree, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+	waitmovement 0
+	delay 50
+	msgbox DinnerAtLast_Text_WhatTimeIsIt, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 4
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_LAB_DINNER, 7, 10
+	waitstate
+	end
+
+DinnerAtLast_EventScript_TheNewPhoto::
+	msgbox DinnerAtLast_Text_TheNewPhoto, MSGBOX_DEFAULT
+	return
+
+DinnerAtLast_Text_AllThree:
+	.string "DR. RICHARDS: You saw BEN? He's well?\n"
+	.string "And JONNY? And…\p"
+	.string "You found SUSAN? How did you… Never\n"
+	.string "mind. How IS she?\p"
+	.string "They want to have DINNER?\p"
+	.string "All of them? With ME?$"
+
+DinnerAtLast_Text_WhatTimeIsIt:
+	.string "DR. RICHARDS: Wait. When? At SEVEN?\n"
+	.string "What time is it now?\p"
+	.string "…Ten to SEVEN.\p"
+	.string "I can weigh a star, {PLAYER}. I have\n"
+	.string "never once cooked rice.$"
+
+DinnerAtLast_Text_TheNewPhoto:
+	.string "Next to it is a new one. Five people\n"
+	.string "around a table, and too much pizza.\p"
+	.string "On the back, someone wrote: “Nine years\n"
+	.string "late.”$"

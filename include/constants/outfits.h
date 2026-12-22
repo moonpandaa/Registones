@@ -11,6 +11,7 @@
 #define OUTFIT_SLIME      6
 #define OUTFIT_GAMMA      7
 #define OUTFIT_CREW       8
-#define OUTFIT_COUNT      9
+#define OUTFIT_FAMILY     9
+#define OUTFIT_COUNT      10
 
 #endif // GUARD_CONSTANTS_OUTFITS_H

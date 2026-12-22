@@ -1,10 +1,16 @@
 FortreeCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, FortreeCity_OnResume
+	map_script MAP_SCRIPT_ON_LOAD, FortreeCity_OnLoad
 	.byte 0
 
 FortreeCity_OnTransition:
 	setflag FLAG_VISITED_FORTREE_CITY
+	call DinnerAtLast_EventScript_PlaceSusan
+	end
+
+FortreeCity_OnLoad:
+	call DinnerAtLast_EventScript_SusansTrail
 	end
 
 FortreeCity_OnResume:
@@ -29,18 +35,37 @@ FortreeCity_EventScript_WomanGymAccessible::
 	end
 
 FortreeCity_EventScript_Girl::
+	goto_if_set FLAG_DINNER_SUSAN_SAID_YES, FortreeCity_EventScript_Girl_Usual
+	goto_if_unset FLAG_DINNER_SUSAN_FOUND_3, FortreeCity_EventScript_Girl_Usual
+	goto DinnerAtLast_EventScript_AlpenwaldGirl
+
+FortreeCity_EventScript_Girl_Usual::
 	msgbox FortreeCity_Text_TreesGrowByDrinkingRainwater, MSGBOX_NPC
 	end
 
 FortreeCity_EventScript_OldMan::
+	goto_if_set FLAG_DINNER_SUSAN_FOUND_1, FortreeCity_EventScript_OldMan_Usual
+	goto DinnerAtLast_EventScript_AlpenwaldOldMan
+
+FortreeCity_EventScript_OldMan_Usual::
 	msgbox FortreeCity_Text_EveryoneHealthyAndLively, MSGBOX_NPC
 	end
 
 FortreeCity_EventScript_Boy::
+	goto_if_set FLAG_DINNER_SUSAN_FOUND_3, FortreeCity_EventScript_Boy_Usual
+	goto_if_unset FLAG_DINNER_SUSAN_FOUND_2, FortreeCity_EventScript_Boy_Usual
+	goto DinnerAtLast_EventScript_AlpenwaldBoy
+
+FortreeCity_EventScript_Boy_Usual::
 	msgbox FortreeCity_Text_BugPokemonComeThroughWindow, MSGBOX_NPC
 	end
 
 FortreeCity_EventScript_GameboyKid::
+	goto_if_set FLAG_DINNER_SUSAN_FOUND_2, FortreeCity_EventScript_GameboyKid_Usual
+	goto_if_unset FLAG_DINNER_SUSAN_FOUND_1, FortreeCity_EventScript_GameboyKid_Usual
+	goto DinnerAtLast_EventScript_AlpenwaldGameboyKid
+
+FortreeCity_EventScript_GameboyKid_Usual::
 	msgbox FortreeCity_Text_PokemonThatEvolveWhenTraded, MSGBOX_NPC
 	end
 

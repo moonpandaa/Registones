@@ -12,6 +12,7 @@ EventScript_Suitcase::
 	call_if_set FLAG_BADGE04_GET, Suitcase_EventScript_PushSlime
 	call_if_set FLAG_BADGE05_GET, Suitcase_EventScript_PushGamma
 	call_if_set FLAG_GOT_CREW_OUTFIT, Suitcase_EventScript_PushCrew
+	call_if_set FLAG_DINNER_DONE, Suitcase_EventScript_PushFamily
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	closemessage
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Suitcase_EventScript_Close
@@ -52,6 +53,10 @@ Suitcase_EventScript_PushCrew:
 	dynmultipush Suitcase_Text_Crew, OUTFIT_CREW
 	return
 
+Suitcase_EventScript_PushFamily:
+	dynmultipush Suitcase_Text_Family, OUTFIT_FAMILY
+	return
+
 Suitcase_EventScript_BufferOutfit:
 	call_if_eq VAR_OUTFIT, OUTFIT_CLASSIC, Suitcase_EventScript_BufferClassic
 	call_if_eq VAR_OUTFIT, OUTFIT_SHIELD, Suitcase_EventScript_BufferShield
@@ -62,6 +67,7 @@ Suitcase_EventScript_BufferOutfit:
 	call_if_eq VAR_OUTFIT, OUTFIT_SLIME, Suitcase_EventScript_BufferSlime
 	call_if_eq VAR_OUTFIT, OUTFIT_GAMMA, Suitcase_EventScript_BufferGamma
 	call_if_eq VAR_OUTFIT, OUTFIT_CREW, Suitcase_EventScript_BufferCrew
+	call_if_eq VAR_OUTFIT, OUTFIT_FAMILY, Suitcase_EventScript_BufferFamily
 	return
 
 Suitcase_EventScript_BufferClassic:
@@ -100,6 +106,10 @@ Suitcase_EventScript_BufferCrew:
 	bufferstring STR_VAR_1, Suitcase_Text_Crew
 	return
 
+Suitcase_EventScript_BufferFamily:
+	bufferstring STR_VAR_1, Suitcase_Text_Family
+	return
+
 Suitcase_Text_Classic:
 	.string "CLASSIC$"
 
@@ -126,6 +136,9 @@ Suitcase_Text_Gamma:
 
 Suitcase_Text_Crew:
 	.string "CREW$"
+
+Suitcase_Text_Family:
+	.string "FAMILY$"
 
 Suitcase_Text_WhichOutfit:
 	.string "The SUITCASE clicks open. Which\n"

@@ -198,6 +198,7 @@ gStdScripts_End::
 	.include "data/maps/BrookletBunker_B1F/scripts.inc"
 	.include "data/maps/BrookletBunker_B2F/scripts.inc"
 	.include "data/maps/BrookletBunker_B3F/scripts.inc"
+	.include "data/maps/Lab_Dinner/scripts.inc"
 	.include "data/maps/MtVor_PathEnd/scripts.inc"
 	.include "data/maps/MtVor_StillWater/scripts.inc"
 	.include "data/maps/OldaleTown_House1/scripts.inc"

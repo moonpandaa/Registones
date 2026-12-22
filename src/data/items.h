@@ -16394,6 +16394,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SoulStone,
     },
 
+    [ITEM_VANISHING_VEIL] =
+    {
+        .name = ITEM_NAME("Vanishing Veil"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Made by SUSAN. Wear\n"
+            "it to hide from wild\n"
+            "Pokémon."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_VanishingVeil,
+        .iconPic = gItemIcon_VanishingVeil,
+        .iconPalette = gItemIconPalette_VanishingVeil,
+    },
+
     [ITEM_BROKEN_GAUNTLET] =
     {
         .name = ITEM_NAME("Broken Gauntlet"),

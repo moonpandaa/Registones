@@ -184,6 +184,12 @@ const u16 gMetatileAttributes_PathEnd[] = INCBIN_U16("data/tilesets/primary/path
 const u16 gMetatiles_PathEndFar[] = INCBIN_U16("data/tilesets/secondary/path_end/metatiles.bin");
 const u16 gMetatileAttributes_PathEndFar[] = INCBIN_U16("data/tilesets/secondary/path_end/metatile_attributes.bin");
 
+const u16 gMetatiles_Dinner[] = INCBIN_U16("data/tilesets/primary/dinner/metatiles.bin");
+const u16 gMetatileAttributes_Dinner[] = INCBIN_U16("data/tilesets/primary/dinner/metatile_attributes.bin");
+
+const u16 gMetatiles_DinnerFar[] = INCBIN_U16("data/tilesets/secondary/dinner/metatiles.bin");
+const u16 gMetatileAttributes_DinnerFar[] = INCBIN_U16("data/tilesets/secondary/dinner/metatile_attributes.bin");
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

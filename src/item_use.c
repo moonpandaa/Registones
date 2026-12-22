@@ -88,6 +88,8 @@ static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!
 static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderNothing[] = _("… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_CoinCase[] = _("Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}");
+static const u8 sText_VeilOn[] = _("You put on the VANISHING VEIL.\nWild POKéMON can't see you!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_VeilOff[] = _("You took off the VANISHING VEIL.\nWild POKéMON can see you again.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_PowderQty[] = _("POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}");
 static const u8 sText_BootedUpTM[] = _("Booted up a TM.");
 static const u8 sText_BootedUpHM[] = _("Booted up an HM.");
@@ -757,6 +759,22 @@ void ItemUseOutOfBattle_Suitcase(u8 taskId)
 {
     sItemUseOnFieldCB = Task_OpenSuitcase;
     SetUpItemUseOnFieldCallback(taskId);
+}
+
+// Registones: SUSAN's veil. No wild POKéMON while it is on, for as long as you like
+void ItemUseOutOfBattle_VanishingVeil(u8 taskId)
+{
+    FlagToggle(FLAG_WEARING_THE_VEIL);
+    PlaySE(SE_M_MORNING_SUN);
+    if (FlagGet(FLAG_WEARING_THE_VEIL))
+        StringExpandPlaceholders(gStringVar4, sText_VeilOn);
+    else
+        StringExpandPlaceholders(gStringVar4, sText_VeilOff);
+
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessage(taskId, FONT_NORMAL, gStringVar4, CloseItemMessage);
+    else
+        DisplayItemMessageOnField(taskId, gStringVar4, Task_CloseCantUseKeyItemMessage);
 }
 
 void ItemUseOutOfBattle_CoinCase(u8 taskId)

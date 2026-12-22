@@ -416,8 +416,8 @@ PlayersHouse_1F_Text_DadShouldStayLonger:
 	.string "MOM: When the sky changed, he drove all\n"
 	.string "night to get here. He won't tell you\l"
 	.string "that, so I'm telling you.\p"
-	.string "MOM: And there's soup. SUSAN from next\n"
-	.string "door brought us some. She brought us a\l"
+	.string "MOM: And there's soup. The neighbors\n"
+	.string "brought us some. They brought us a\l"
 	.string "LOT.$"
 
 PlayersHouse_1F_Text_IsThatABreakingStory:

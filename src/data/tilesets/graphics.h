@@ -198,7 +198,7 @@ const u16 gTilesetPalettes_Fallarbor[][16] =
     INCGFX_U16("data/tilesets/secondary/fallarbor/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Fortree[] = INCGFX_U32("data/tilesets/secondary/fortree/tiles.png", ".4bpp.fastSmol", "-num_tiles 493 -Wnum_tiles");
+const u32 gTilesetTiles_Fortree[] = INCGFX_U32("data/tilesets/secondary/fortree/tiles.png", ".4bpp.fastSmol", "-num_tiles 495 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Fortree[][16] =
 {
@@ -1433,6 +1433,53 @@ const u16 gTilesetPalettes_PathEndFar[][16] =
 };
 
 // end PathEnd
+
+// Registones: Dinner
+const u32 gTilesetTiles_Dinner[] = INCGFX_U32("data/tilesets/primary/dinner/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Dinner[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/dinner/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_DinnerFar[] = INCGFX_U32("data/tilesets/secondary/dinner/tiles.png", ".4bpp.fastSmol", "-num_tiles 31 -Wnum_tiles");
+
+const u16 gTilesetPalettes_DinnerFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/dinner/palettes/15.pal", ".gbapal"),
+};
+
+// end Dinner
 
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
