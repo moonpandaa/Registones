@@ -1849,6 +1849,8 @@ const u16 gItemIconPalette_VsSeeker[] = INCGFX_U16("graphics/items/icon_palettes
 
 const u32 gItemIcon_TMCase[] = INCGFX_U32("graphics/items/icons/tm_case.png", ".4bpp.smol");
 const u16 gItemIconPalette_TMCase[] = INCGFX_U16("graphics/items/icon_palettes/tm_case.pal", ".gbapal");
+const u32 gItemIcon_Suitcase[] = INCGFX_U32("graphics/items/icons/suitcase.png", ".4bpp.smol");
+const u16 gItemIconPalette_Suitcase[] = INCGFX_U16("graphics/items/icon_palettes/suitcase.pal", ".gbapal");
 
 const u32 gItemIcon_BerryPouch[] = INCGFX_U32("graphics/items/icons/berry_pouch.png", ".4bpp.smol");
 const u16 gItemIconPalette_BerryPouch[] = INCGFX_U16("graphics/items/icon_palettes/berry_pouch.pal", ".gbapal");

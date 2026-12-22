@@ -25,6 +25,7 @@
 #include "item.h"
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
+#include "outfits.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -3083,18 +3084,20 @@ static void SetPlayerAvatarObjectEventIdAndObjectId(u8 objectEventId, u8 spriteI
 // Update sprite's palette, freeing old palette if necessary
 static u8 UpdateSpritePalette(const struct SpritePalette *spritePalette, struct Sprite *sprite)
 {
+    const struct SpritePalette palette = {GetOutfitObjectEventPalette(spritePalette->tag, spritePalette->data), spritePalette->tag};
+
     // Free palette if otherwise unused
     sprite->inUse = FALSE;
     FieldEffectFreePaletteIfUnused(sprite->oam.paletteNum);
     sprite->inUse = TRUE;
     if (IndexOfSpritePaletteTag(spritePalette->tag) == 0xFF)
     {
-        sprite->oam.paletteNum = LoadSpritePalette(spritePalette);
+        sprite->oam.paletteNum = LoadSpritePalette(&palette);
         UpdateSpritePaletteWithWeather(sprite->oam.paletteNum, FALSE);
     }
     else
     {
-        sprite->oam.paletteNum = LoadSpritePalette(spritePalette);
+        sprite->oam.paletteNum = LoadSpritePalette(&palette);
     }
 
     return sprite->oam.paletteNum;
@@ -3351,10 +3354,11 @@ static void UNUSED LoadObjectEventPaletteSet(u16 *paletteTags)
 // Really just loads the palette and applies weather fade
 static u8 LoadSpritePaletteIfTagExists(const struct SpritePalette *spritePalette)
 {
+    const struct SpritePalette palette = {GetOutfitObjectEventPalette(spritePalette->tag, spritePalette->data), spritePalette->tag};
     u8 paletteNum = IndexOfSpritePaletteTag(spritePalette->tag);
     if (paletteNum != 0xFF) // don't load twice; return
         return paletteNum;
-    paletteNum = LoadSpritePalette(spritePalette);
+    paletteNum = LoadSpritePalette(&palette);
     if (paletteNum != 0xFF)
         UpdateSpritePaletteWithWeather(paletteNum, FALSE);
     return paletteNum;

@@ -342,7 +342,18 @@ PlayersHouse_1F_EventScript_TryGiveAmuletCoin::
 	release
 	end
 
+PlayersHouse_1F_EventScript_GiveSuitcase:
+	msgbox PlayersHouse_1F_Text_ForgotSuitcase, MSGBOX_DEFAULT
+	giveitem ITEM_SUITCASE
+	return
+
+PlayersHouse_1F_Text_ForgotSuitcase:
+	.string "MOM: {PLAYER}! You left without your\n"
+	.string "SUITCASE! All your outfits are in it.$"
+
 PlayersHouse_1F_EventScript_MomHealsParty::
+	checkitem ITEM_SUITCASE
+	call_if_eq VAR_RESULT, FALSE, PlayersHouse_1F_EventScript_GiveSuitcase
 	msgbox PlayersHouse_1F_Text_YouShouldRestABit, MSGBOX_DEFAULT
 	goto PlayersHouse_1F_EventScript_HealParty
 	end

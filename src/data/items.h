@@ -16310,6 +16310,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_WaterStone,
         .iconPalette = gItemIconPalette_WaterStone,
     },
+
+    [ITEM_SUITCASE] =
+    {
+        .name = ITEM_NAME("Suitcase"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Holds your outfits.\n"
+            "Use it to change on\n"
+            "the spot."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Suitcase,
+        .iconPic = gItemIcon_Suitcase,
+        .iconPalette = gItemIconPalette_Suitcase,
+    },
 };
 
 #undef ITEM_NAME

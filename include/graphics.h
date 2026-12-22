@@ -1584,6 +1584,8 @@ extern const u32 gItemIcon_VsSeeker[];
 extern const u16 gItemIconPalette_VsSeeker[];
 extern const u32 gItemIcon_TMCase[];
 extern const u16 gItemIconPalette_TMCase[];
+extern const u32 gItemIcon_Suitcase[];
+extern const u16 gItemIconPalette_Suitcase[];
 extern const u32 gItemIcon_BerryPouch[];
 extern const u16 gItemIconPalette_BerryPouch[];
 extern const u32 gItemIcon_PokemonBoxLink[];

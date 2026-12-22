@@ -651,7 +651,17 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_CrewPhoto::
-	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrewPhoto, MSGBOX_SIGN
+	lockall
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrewPhoto, MSGBOX_DEFAULT
+	goto_if_set FLAG_GOT_CREW_OUTFIT, LittlerootTown_ProfessorBirchsLab_EventScript_CrewPhotoEnd
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_SpareSuit, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message LittlerootTown_ProfessorBirchsLab_Text_GotCrewOutfit
+	waitfanfare
+	waitmessage
+	setflag FLAG_GOT_CREW_OUTFIT
+LittlerootTown_ProfessorBirchsLab_EventScript_CrewPhotoEnd::
+	releaseall
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_CrackedMask::
@@ -840,6 +850,16 @@ LittlerootTown_ProfessorBirchsLab_Text_CrewPhoto:
 	.string "On the back, someone wrote: “Me,\n"
 	.string "SUSAN, JONNY and BEN. Back in time\l"
 	.string "for dinner!”$"
+
+LittlerootTown_ProfessorBirchsLab_Text_SpareSuit:
+	.string "A spare blue suit is folded up behind\n"
+	.string "the frame. There's a note pinned to\l"
+	.string "it.\p"
+	.string "“{PLAYER}, take it. It never did fit\n"
+	.string "JONNY. - R.”$"
+
+LittlerootTown_ProfessorBirchsLab_Text_GotCrewOutfit:
+	.string "{PLAYER} got the CREW outfit!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CrackedMask:
 	.string "A metal mask is hidden behind the\n"

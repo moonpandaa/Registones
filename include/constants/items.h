@@ -1065,6 +1065,7 @@ enum __attribute__((packed)) Item
     ITEM_TENTACLE_ARM = 883,
     ITEM_CUBE_SHARD = 884,
     ITEM_SPACE_STONE = 885,
+    ITEM_SUITCASE = 886,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

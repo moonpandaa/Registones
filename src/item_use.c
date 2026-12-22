@@ -747,6 +747,18 @@ static void Task_AccessPokemonBoxLink(u8 taskId)
     DestroyTask(taskId);
 }
 
+static void Task_OpenSuitcase(u8 taskId)
+{
+    ScriptContext_SetupScript(EventScript_Suitcase);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_Suitcase(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_OpenSuitcase;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);
