@@ -867,6 +867,7 @@ static const u16 sGalladeFormSpeciesIdTable[] = {
 #if P_MEGA_EVOLUTIONS
     SPECIES_GALLADE_MEGA,
 #endif
+    SPECIES_GALLADE_WADE, // Registones
     FORM_SPECIES_END,
 };
 #endif //P_GEN_4_CROSS_EVOS

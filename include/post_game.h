@@ -9,5 +9,8 @@ void SetGauntletStones(void);
 void SetArnimFace(void);
 void SetBunkerBlocks(void);
 void LeaveCompanionBehind(void);
+void SetSchoolBlocks(void);
+void KeepMoving(void);
+u16 BringOutHiddenGift(void);
 
 #endif // GUARD_POST_GAME_H

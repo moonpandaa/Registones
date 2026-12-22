@@ -816,6 +816,9 @@ static const u16 sLeagueRoomFrames_Rotron[] = INCGFX_U16("data/tilesets/secondar
 static const u16 sLeagueRoomFrames_Nathaniel[] = INCGFX_U16("data/tilesets/secondary/league_nathaniel/anim.png", ".4bpp");
 
 static const u16 sLeagueRoomFrames_Bunker[] = INCGFX_U16("data/tilesets/secondary/bunker/anim.png", ".4bpp"); // the tape computers under the lab
+static const u16 sLeagueRoomFrames_SalemSchool[] = INCGFX_U16("data/tilesets/secondary/salem_school/anim.png", ".4bpp"); // the fire in the study
+static const u16 sLeagueRoomFrames_StrikesSchool[] = INCGFX_U16("data/tilesets/secondary/strikes_school/anim.png", ".4bpp"); // the steam in front of the vault
+static const u16 sLeagueRoomFrames_RoundRoom[] = INCGFX_U16("data/tilesets/secondary/round_room/anim.png", ".4bpp"); // a light for everybody
 
 static const struct LeagueRoomAnim sLeagueRoomAnims[] =
 {
@@ -825,6 +828,9 @@ static const struct LeagueRoomAnim sLeagueRoomAnims[] =
     {sLeagueRoomFrames_Rotron, 98, 112, 16, {0, 1, 2, 0, 1, 2, 1, 3}},
     {sLeagueRoomFrames_Nathaniel, 26, 32, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
     {sLeagueRoomFrames_Bunker, 58, 64, 16, {0, 1, 2, 3, 0, 1, 2, 3}},
+    {sLeagueRoomFrames_SalemSchool, 6, 16, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
+    {sLeagueRoomFrames_StrikesSchool, 24, 32, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
+    {sLeagueRoomFrames_RoundRoom, 8, 16, 16, {0, 1, 2, 3, 0, 1, 2, 3}},
 };
 
 static const struct LeagueRoomAnim *sLeagueRoomAnim;
@@ -873,6 +879,21 @@ void InitTilesetAnim_LeagueNathaniel(void)
 void InitTilesetAnim_Bunker(void)
 {
     InitLeagueRoomAnim(5);
+}
+
+void InitTilesetAnim_SalemSchool(void)
+{
+    InitLeagueRoomAnim(6);
+}
+
+void InitTilesetAnim_StrikesSchool(void)
+{
+    InitLeagueRoomAnim(7);
+}
+
+void InitTilesetAnim_RoundRoom(void)
+{
+    InitLeagueRoomAnim(8);
 }
 
 void InitTilesetAnim_EliteFour(void)

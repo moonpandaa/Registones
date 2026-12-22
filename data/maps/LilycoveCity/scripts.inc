@@ -10,7 +10,92 @@ LilycoveCity_OnTransition:
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
 	call LilycoveCity_EventScript_SetMaskedBoy
 	call LilycoveCity_EventScript_SetBruse
+	setflag FLAG_TEMP_11 @ WADE, in front of the school
+	call_if_eq VAR_POST_GAME_STATE, 8, LilycoveCity_EventScript_WadeIsKnocking
 	end
+
+LilycoveCity_EventScript_WadeIsKnocking::
+	clearflag FLAG_TEMP_11
+	setvar VAR_TEMP_2, 1
+	return
+
+@ Registones: the school doesn't answer, and neither does the door
+LilycoveCity_EventScript_WadeAtTheDoor11::
+	lockall
+	setvar VAR_TEMP_2, 0
+	call LilycoveCity_EventScript_Knocking
+	applymovement LOCALID_SALEM_WADE, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	goto LilycoveCity_EventScript_WadeTalks
+	end
+
+LilycoveCity_EventScript_WadeAtTheDoor12::
+	lockall
+	setvar VAR_TEMP_2, 0
+	call LilycoveCity_EventScript_Knocking
+	applymovement LOCALID_SALEM_WADE, LilycoveCity_Movement_WadeStepsOver
+	waitmovement 0
+	goto LilycoveCity_EventScript_WadeTalks
+	end
+
+LilycoveCity_EventScript_Knocking::
+	playse SE_WALL_HIT
+	delay 16
+	playse SE_WALL_HIT
+	delay 16
+	playse SE_WALL_HIT
+	delay 30
+	msgbox LilycoveCity_Text_WadeKnocks, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	applymovement LOCALID_SALEM_WADE, Common_Movement_ExclamationMark
+	waitmovement 0
+	return
+
+LilycoveCity_EventScript_WadeTalks::
+	msgbox LilycoveCity_Text_WadeAgain, MSGBOX_DEFAULT
+	msgbox LilycoveCity_Text_WadeSeriousFace, MSGBOX_DEFAULT
+	msgbox LilycoveCity_Text_WadeTruck, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	msgbox LilycoveCity_Text_WadeFoughtThem, MSGBOX_DEFAULT
+	msgbox LilycoveCity_Text_WadeClue, MSGBOX_DEFAULT
+	closemessage
+	delay 10
+	applymovement LOCALID_PLAYER, LilycoveCity_Movement_LetWadePast
+	applymovement LOCALID_SALEM_WADE, LilycoveCity_Movement_WadeRuns
+	waitmovement 0
+	removeobject LOCALID_SALEM_WADE
+	setvar VAR_POST_GAME_STATE, 9
+	setvar VAR_TEMP_2, 0
+	releaseall
+	end
+
+LilycoveCity_Movement_WadeStepsOver:
+	walk_right
+	walk_in_place_faster_down
+	step_end
+
+LilycoveCity_Movement_LetWadePast:
+	lock_facing_direction
+	walk_in_place_faster_down
+	unlock_facing_direction
+	step_end
+
+LilycoveCity_Movement_WadeRuns:
+	jump_2_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	walk_faster_right
+	step_end
+
 
 @ Registones: DR. BRUSE waits on the beach from the masked boy's attack until he has his GAMMA STONE back
 LilycoveCity_EventScript_SetBruse::
@@ -623,8 +708,8 @@ LilycoveCity_Text_ImArtDealer:
 	.string "I'm an ART DEALER.\p"
 	.string "I am a buyer and seller of fine art,\n"
 	.string "especially paintings.\p"
-	.string "I've heard that the MUSEUM here has\n"
-	.string "magnificent works on exhibit…$"
+	.string "They say the school on the hill has a\n"
+	.string "whole floor of them. In a SCHOOL!$"
 
 LilycoveCity_Text_SeaRemainsForeverYoung:
 	.string "Even as we grow old and wrinkled,\n"
@@ -665,14 +750,14 @@ LilycoveCity_Text_MotelSign:
 	.string "SALEM CITY.”$"
 
 LilycoveCity_Text_MuseumSign:
-	.string "SALEM MUSEUM\p"
-	.string "“POKéMON Masterpiece Collection\n"
-	.string "on exhibit!”$"
+	.string "SALEM SCHOOL\p"
+	.string "“Everybody is good at something.”$"
 
 LilycoveCity_Text_MuseumSignPlayersExhibit:
-	.string "SALEM MUSEUM\p"
-	.string "“{PLAYER}'s POKéMON Collection\n"
-	.string "on exhibit!”$"
+	.string "SALEM SCHOOL\p"
+	.string "“Everybody is good at something.”\p"
+	.string "“Upstairs in the ART ROOM this week:\n"
+	.string "{PLAYER}'s POKéMON!”$"
 
 LilycoveCity_Text_HarborSignUnderConstruction:
 	.string "SALEM CITY HARBOR\p"
@@ -806,3 +891,47 @@ LilycoveCity_Text_RichardsCall:
 	.string "trying very hard to stay calm.\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+LilycoveCity_Text_WadeKnocks:
+	.string "WADE: Hello? Little pig, little pig? Room\n"
+	.string "service? Girl Scouts?$"
+
+
+LilycoveCity_Text_WadeAgain:
+	.string "WADE: Oh, GOOD. The main character!\p"
+	.string "WADE: I've been standing here since you\n"
+	.string "unplugged that TV. That was AGES ago.\l"
+	.string "Did you go FISHING?$"
+
+
+LilycoveCity_Text_WadeSeriousFace:
+	.string "WADE: Okay. Serious face. You can't see\n"
+	.string "it, but I'm doing it.\p"
+	.string "WADE: STRIKE is back. He's a COLONEL\n"
+	.string "now. New hat. Same everything.$"
+
+
+LilycoveCity_Text_WadeTruck:
+	.string "WADE: He came at breakfast, with a\n"
+	.string "truck. The big kids are off camping, so\l"
+	.string "he took all of the little ones.\p"
+	.string "WADE: And the bald man with the wheels.$"
+
+
+LilycoveCity_Text_WadeFoughtThem:
+	.string "WADE: I did fight them. All of them, on\n"
+	.string "my own. It was really cool, and you\l"
+	.string "missed it.\p"
+	.string "WADE: …I lost. I've grown most of it\n"
+	.string "back.$"
+
+
+LilycoveCity_Text_WadeClue:
+	.string "WADE: You go in and look for a clue.\n"
+	.string "There's always one. I'll find a door and\l"
+	.string "kick it.\p"
+	.string "WADE: Save first! I always save first.\n"
+	.string "It took me four tries to get this\l"
+	.string "speech right.$"
+
+

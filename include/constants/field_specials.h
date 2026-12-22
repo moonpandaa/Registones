@@ -160,4 +160,20 @@ enum RockSmashResult {
 #define ARNIM_FACE_STATIC   5
 #define ARNIM_FACE_OFF      6
 
+// Registones: how the school in SALEM CITY and its steel copy change. See SetSchoolBlocks
+#define SCHOOL_BLOCKS_EMPTY_SCHOOL       0
+#define SCHOOL_BLOCKS_GATE_OPEN          1
+#define SCHOOL_BLOCKS_STEAM_GONE         2
+#define SCHOOL_BLOCKS_VAULT_OPEN         3
+#define SCHOOL_BLOCKS_LOUDSPEAKER_BROKEN 4
+#define SCHOOL_BLOCKS_FREEZER_OPEN       5
+#define SCHOOL_BLOCKS_WAY_OUT            6
+#define SCHOOL_BLOCKS_MACHINE_OFF        7
+
+// Registones: what the headmaster finds. See BringOutHiddenGift
+#define HIDDEN_GIFT_DONE    0
+#define HIDDEN_GIFT_NONE    1
+#define HIDDEN_GIFT_ALREADY 2
+#define HIDDEN_GIFT_EGG     3
+
 #endif // GUARD_CONSTANTS_FIELD_SPECIALS_H

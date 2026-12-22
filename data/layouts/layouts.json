@@ -9362,6 +9362,45 @@
       "border_filepath": "data/layouts/BrookletBunker_B3F/border.bin",
       "blockdata_filepath": "data/layouts/BrookletBunker_B3F/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SALEM_SCHOOL",
+      "name": "SalemSchool_Layout",
+      "width": 36,
+      "height": 25,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_SalemSchool",
+      "border_filepath": "data/layouts/SalemSchool/border.bin",
+      "blockdata_filepath": "data/layouts/SalemSchool/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STRIKES_SCHOOL",
+      "name": "StrikesSchool_Layout",
+      "width": 36,
+      "height": 25,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_StrikesSchool",
+      "border_filepath": "data/layouts/StrikesSchool/border.bin",
+      "blockdata_filepath": "data/layouts/StrikesSchool/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STRIKES_ROUND_ROOM",
+      "name": "StrikesRoundRoom_Layout",
+      "width": 21,
+      "height": 24,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_RoundRoom",
+      "border_filepath": "data/layouts/StrikesRoundRoom/border.bin",
+      "blockdata_filepath": "data/layouts/StrikesRoundRoom/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

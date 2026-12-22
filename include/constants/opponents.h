@@ -38,7 +38,7 @@
 #define TRAINER_ZANDER                       31
 #define TRAINER_SHELLY_WEATHER_INSTITUTE     32
 #define TRAINER_SHELLY_SEAFLOOR_CAVERN       33
-#define TRAINER_ARCHIE                       34
+#define TRAINER_WADE_IN_SALEM               34 // Registones: was ARCHIE, who is never fought
 #define TRAINER_LEAH                         35
 #define TRAINER_DAISY                        36
 #define TRAINER_ROSE_1                       37
@@ -121,7 +121,7 @@
 #define TRAINER_CINDY_1                     114
 #define TRAINER_DAPHNE                      115
 #define TRAINER_GRUNT_SPACE_CENTER_2        116
-#define TRAINER_CINDY_2                     117
+#define TRAINER_SCHOOL_GUARD_STUDY          117 // Registones: was CINDY_2, who is never fought
 #define TRAINER_BRIANNA                     118
 #define TRAINER_NAOMI                       119
 #define TRAINER_CINDY_3                     120
@@ -489,8 +489,8 @@
 #define TRAINER_AMY_AND_LIV_2               482
 #define TRAINER_GINA_AND_MIA_1              483
 #define TRAINER_MIU_AND_YUKI                484
-#define TRAINER_AMY_AND_LIV_3               485
-#define TRAINER_GINA_AND_MIA_2              486
+#define TRAINER_SCHOOL_GUARD_DOUG           485 // Registones: was AMY_AND_LIV_3, who is never fought
+#define TRAINER_SCHOOL_GUARD_LEN            486 // Registones: was GINA_AND_MIA_2, who is never fought
 #define TRAINER_AMY_AND_LIV_4               487
 #define TRAINER_AMY_AND_LIV_5               488
 #define TRAINER_AMY_AND_LIV_6               489
@@ -866,12 +866,16 @@
 #define TRAINER_LERNA_AGENT_4               858
 #define TRAINER_ARNIM                       859
 #define TRAINER_NUMBER_TWO                  860
+// Registones: the school in SALEM CITY
+#define TRAINER_SUBSTITUTE_GARY             861
+#define TRAINER_SCHOOL_GUARD_DINNER         862
+#define TRAINER_COLONEL_STRIKE              863
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 3 additional trainers before trainer flag space overflows
+// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is no space for additional trainers before trainer flag space overflows
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     861
+#define TRAINERS_COUNT_EMERALD     864
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

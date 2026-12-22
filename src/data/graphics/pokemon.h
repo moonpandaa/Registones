@@ -10777,6 +10777,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonBackPic_Gallade[] = INCGFX_U32("graphics/pokemon/gallade/back.png", ".4bpp.smol");
     const u16 gMonShinyPalette_Gallade[] = INCGFX_U16("graphics/pokemon/gallade/shiny.pal", ".gbapal");
     const u8 gMonIcon_Gallade[] = INCGFX_U8("graphics/pokemon/gallade/icon.png", ".4bpp.rlfast");
+    // Registones: WADE's
+    const u16 gMonPalette_GalladeWade[] = INCGFX_U16("graphics/pokemon/gallade/wade/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_GalladeWade[] = INCGFX_U16("graphics/pokemon/gallade/wade/shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_GalladeWade[] = INCGFX_U16("graphics/pokemon/gallade/wade/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_GalladeWade[] = INCGFX_U16("graphics/pokemon/gallade/wade/overworld_shiny.pal", ".gbapal");
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Gallade[] = INCGFX_U8("graphics/pokemon/gallade/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS

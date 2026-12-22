@@ -681,21 +681,21 @@
 #define FLAG_ITEM_BUNKER_4                              0x272 // Registones: under the lab
 #define FLAG_ITEM_BUNKER_5                              0x273 // Registones: under the lab
 #define FLAG_HIDE_BUNKER_ELECTRODE                      0x274 // Registones: under the lab
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
+#define FLAG_MET_HEADMASTER                             0x275 // Registones: the school in SALEM CITY. He knew your name before you said it
+#define FLAG_STEEL_SCHOOL_WELCOME                       0x276 // Registones: the school in SALEM CITY. WADE has found the front door
+#define FLAG_STEEL_SCHOOL_TURNED_AROUND                 0x277 // Registones: the school in SALEM CITY. Your feet did what the loudspeaker said
+#define FLAG_STEEL_SCHOOL_CODE                          0x278 // Registones: the school in SALEM CITY. JEAN has read the number
+#define FLAG_STEEL_SCHOOL_GATE_OPEN                     0x279 // Registones: the school in SALEM CITY
+#define FLAG_STEEL_SCHOOL_QUIET                         0x27A // Registones: the school in SALEM CITY. WADE has seen to the loudspeaker
+#define FLAG_STEEL_SCHOOL_BOBBY                         0x27B // Registones: the school in SALEM CITY. He is out of the freezer
+#define FLAG_STEEL_SCHOOL_STEAM_GONE                    0x27C // Registones: the school in SALEM CITY
+#define FLAG_STEEL_SCHOOL_VAULT_OPEN                    0x27D // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_1                        0x27E // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_2                        0x27F // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_3                        0x280 // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_4                        0x281 // Registones: the school in SALEM CITY
+#define FLAG_RECEIVED_WADE_LEFTOVERS                    0x282 // Registones: the school in SALEM CITY. Half a taco
+#define FLAG_ASKED_ABOUT_HIDDEN_GIFTS                   0x283 // Registones: the school in SALEM CITY. The headmaster has explained it
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
 #define FLAG_UNUSED_0x285  0x285 // Unused Flag
 #define FLAG_UNUSED_0x286  0x286 // Unused Flag

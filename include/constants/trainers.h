@@ -200,6 +200,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_LERNA_AGENT,
     TRAINER_PIC_NUMBER_TWO,
     TRAINER_PIC_ARNIM,
+    TRAINER_PIC_WADE, // Registones
     TRAINER_PIC_COUNT,
 };
 
@@ -554,6 +555,9 @@ enum TrainerClassID
     TRAINER_CLASS_LERNA,      // Registones: the people under the lab
     TRAINER_CLASS_LERNA_DR,   // Registones: DR. ARNIM
     TRAINER_CLASS_NUMBER,     // Registones: NUMBER TWO
+    TRAINER_CLASS_SUBSTITUTE, // Registones: GARY
+    TRAINER_CLASS_COLONEL,    // Registones: STRIKE again
+    TRAINER_CLASS_MERC,       // Registones: WADE
     TRAINER_CLASS_COUNT,
 };
 

@@ -657,3 +657,6 @@ gSpecials::
 	def_special SetArnimFace
 	def_special SetBunkerBlocks
 	def_special LeaveCompanionBehind
+	def_special SetSchoolBlocks
+	def_special KeepMoving
+	def_special BringOutHiddenGift

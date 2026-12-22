@@ -1703,6 +1703,7 @@ enum __attribute__((packed)) Species
     SPECIES_REGISOUL,
     SPECIES_REGIREAL,
     SPECIES_MACHOLK, // Registones: DR. BRUSE when the GAMMA STONE gets loud
+    SPECIES_GALLADE_WADE, // Registones: red and black, and it always gets back up
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

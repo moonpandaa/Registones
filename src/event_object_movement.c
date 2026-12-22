@@ -499,6 +499,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/registones_league.h"
 #include "data/object_events/registones_vor.h"
 #include "data/object_events/registones_lerna.h"
+#include "data/object_events/registones_school.h"
 #include "data/object_events/registones_mons.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 
@@ -555,6 +556,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_LernaAgent, OBJ_EVENT_PAL_TAG_LERNA_AGENT},
     {gObjectEventPal_NumberTwo, OBJ_EVENT_PAL_TAG_NUMBER_TWO},
     {gObjectEventPal_ArnimFace, OBJ_EVENT_PAL_TAG_ARNIM_FACE},
+    // Registones: the school in SALEM CITY
+    {gObjectEventPal_Kitty, OBJ_EVENT_PAL_TAG_KITTY},
+    {gObjectEventPal_Bobby, OBJ_EVENT_PAL_TAG_BOBBY},
+    {gObjectEventPal_Jean, OBJ_EVENT_PAL_TAG_JEAN},
+    {gObjectEventPal_WarHero, OBJ_EVENT_PAL_TAG_WAR_HERO},
+    {gObjectEventPal_Headmaster, OBJ_EVENT_PAL_TAG_HEADMASTER},
+    {gObjectEventPal_Sneaker, OBJ_EVENT_PAL_TAG_SNEAKER},
+    {gObjectEventPal_Shield, OBJ_EVENT_PAL_TAG_SHIELD},
+    {gObjectEventPal_Found, OBJ_EVENT_PAL_TAG_FOUND},
     {gObjectEventPal_GreyMachamp,OBJ_EVENT_PAL_TAG_GREY_MACHAMP}, // Registones
     {gObjectEventPal_GiantHand,             OBJ_EVENT_PAL_TAG_GIANT_HAND}, // Registones
     {gObjectEventPal_IvoryPiece,            OBJ_EVENT_PAL_TAG_IVORY_PIECE}, // Registones

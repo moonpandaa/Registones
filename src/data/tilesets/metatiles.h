@@ -169,6 +169,15 @@ const u16 gMetatileAttributes_LeagueHela[] = INCBIN_U16("data/tilesets/secondary
 const u16 gMetatiles_LeagueArmageddon[] = INCBIN_U16("data/tilesets/secondary/league_armageddon/metatiles.bin");
 const u16 gMetatileAttributes_LeagueArmageddon[] = INCBIN_U16("data/tilesets/secondary/league_armageddon/metatile_attributes.bin");
 
+const u16 gMetatiles_SalemSchool[] = INCBIN_U16("data/tilesets/secondary/salem_school/metatiles.bin");
+const u16 gMetatileAttributes_SalemSchool[] = INCBIN_U16("data/tilesets/secondary/salem_school/metatile_attributes.bin");
+
+const u16 gMetatiles_StrikesSchool[] = INCBIN_U16("data/tilesets/secondary/strikes_school/metatiles.bin");
+const u16 gMetatileAttributes_StrikesSchool[] = INCBIN_U16("data/tilesets/secondary/strikes_school/metatile_attributes.bin");
+
+const u16 gMetatiles_RoundRoom[] = INCBIN_U16("data/tilesets/secondary/round_room/metatiles.bin");
+const u16 gMetatileAttributes_RoundRoom[] = INCBIN_U16("data/tilesets/secondary/round_room/metatile_attributes.bin");
+
 const u16 gMetatiles_Bunker[] = INCBIN_U16("data/tilesets/secondary/bunker/metatiles.bin");
 const u16 gMetatileAttributes_Bunker[] = INCBIN_U16("data/tilesets/secondary/bunker/metatile_attributes.bin");
 

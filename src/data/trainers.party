@@ -816,27 +816,67 @@ IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
 - Play Rough
 - U-turn
 
-=== TRAINER_ARCHIE ===
-Name: ARCHIE
-Class: Aqua Leader
-Pic: Aqua Leader Archie
+=== TRAINER_WADE_IN_SALEM ===
+Name: WADE
+Class: Merc
+Pic: Wade
 Gender: Male
 Music: Aqua
-Items: Super Potion / Super Potion
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Mightyena
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Mienshao
+Level: 80
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- U-turn
+- Stone Edge
+- Fake Out
 
-Crobat
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Toxapex
+Level: 80
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Sludge Bomb
+- Recover
+- Toxic
 
-Sharpedo
-Level: 43
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Slowbro
+Level: 80
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Psychic
+- Slack Off
+- Ice Beam
+
+Tangrowth
+Level: 81
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Whip
+- Knock Off
+- Earthquake
+- Leech Seed
+
+Reuniclus
+Level: 81
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Focus Blast
+- Shadow Ball
+- Recover
+
+Gallade-Wade @ Life Orb
+Level: 83
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psycho Cut
+- Close Combat
+- Night Slash
+- Swords Dance
 
 === TRAINER_LEAH ===
 Name: LEAH
@@ -2577,21 +2617,58 @@ IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
 - Poison Gas
 - Disable
 
-=== TRAINER_CINDY_2 ===
-Name: CINDY
-Class: Lady
-Pic: Lady
-Gender: Female
-Music: Female
-Items: Full Restore
+=== TRAINER_SCHOOL_GUARD_STUDY ===
+Name: GUS
+Class: Lab Guard
+Pic: Lab Guard
+Gender: Male
+Music: Aqua
 Double Battle: No
-AI: Check Bad Move
+AI: Smart Trainer
 
-Zigzagoon @ Nugget
-Level: 11
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Tail Whip
+Perrserker
+Level: 76
+Ability: Tough Claws
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Fake Out
+- Iron Head
+- Play Rough
+- U-turn
+
+Weavile
+Level: 77
+Ability: Pressure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Drapion
+Level: 76
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Knock Off
+- Poison Jab
+- Earthquake
+- Protect
+
+Ursaluna
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Headlong Rush
+- Facade
+- Crunch
+- Protect
+
+Barbaracle @ Sitrus Berry
+Level: 76
+Ability: Tough Claws
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Razor Shell
+- Stone Edge
+- Cross Chop
+- Protect
 
 === TRAINER_BRIANNA ===
 Name: RAVEN
@@ -9552,43 +9629,92 @@ Dustox
 Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_AMY_AND_LIV_3 ===
-Name: AMY & LIV
-Class: Twins
-Pic: Twins
+=== TRAINER_SCHOOL_GUARD_DOUG ===
+Name: DOUG
+Class: Lab Guard
+Pic: Lab Guard
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
 
-Plusle
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bastiodon
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Body Press
+- Iron Head
+- Protect
 
-Minun
-Level: 9
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Bronzong
+Level: 76
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Gyro Ball
+- Zen Headbutt
+- Body Press
+- Trick Room
 
-=== TRAINER_GINA_AND_MIA_2 ===
-Name: GINA & MIA
-Class: Twins
-Pic: Twins
+Stonjourner
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Body Press
+- Heat Crash
+- Protect
+
+Copperajah @ Sitrus Berry
+Level: 77
+Ability: Sheer Force
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Iron Head
+- High Horsepower
+- Play Rough
+- Protect
+
+=== TRAINER_SCHOOL_GUARD_LEN ===
+Name: LEN
+Class: Lab Guard
+Pic: Lab Guard
 Gender: Male
-Music: Twins
-Double Battle: Yes
-AI: Check Bad Move
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
 
-Duskull
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Night Shade
-- Disable
+Corviknight
+Level: 76
+Ability: Mirror Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Brave Bird
+- Body Press
+- Iron Head
+- Roost
 
-Shroomish
-Level: 10
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Absorb
-- Leech Seed
+Golurk
+Level: 76
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Poltergeist
+- High Horsepower
+- Ice Punch
+- Protect
+
+Probopass
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Gem
+- Flash Cannon
+- Thunderbolt
+- Protect
+
+Garganacl @ Leftovers
+Level: 77
+Ability: Purifying Salt
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Rock Slide
+- Body Press
+- Recover
+- Protect
 
 === TRAINER_AMY_AND_LIV_4 ===
 Name: AMY & LIV
@@ -18897,3 +19023,170 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Body Press
 - Protect
+
+=== TRAINER_SUBSTITUTE_GARY ===
+Name: GARY
+Class: Substitute
+Pic: Scientist Frlg
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Oranguru
+Level: 76
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Foul Play
+- Focus Blast
+- Protect
+
+Noctowl
+Level: 75
+Ability: Tinted Lens
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Air Slash
+- Moonblast
+- Hyper Voice
+- Roost
+
+Porygon-Z
+Level: 76
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Tri Attack
+- Dark Pulse
+- Ice Beam
+- Protect
+
+Alakazam
+Level: 76
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Protect
+
+Slowking-Galar @ Leftovers
+Level: 77
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psyshock
+- Sludge Bomb
+- Flamethrower
+- Protect
+
+=== TRAINER_SCHOOL_GUARD_DINNER ===
+Name: PHIL
+Class: Lab Guard
+Pic: Lab Guard
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Alcremie
+Level: 75
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dazzling Gleam
+- Mystical Fire
+- Psychic
+- Protect
+
+Appletun
+Level: 76
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dragon Pulse
+- Energy Ball
+- Earth Power
+- Recover
+
+Dachsbun
+Level: 75
+Ability: Well-Baked Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Play Rough
+- Body Press
+- Crunch
+- Protect
+
+Scovillain
+Level: 76
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Flamethrower
+- Energy Ball
+- Protect
+- Will-O-Wisp
+
+Snorlax @ Sitrus Berry
+Level: 77
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Body Slam
+- High Horsepower
+- Crunch
+- Protect
+
+=== TRAINER_COLONEL_STRIKE ===
+Name: STRIKE
+Class: Colonel
+Pic: Strike
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Excadrill
+Level: 78
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Swords Dance
+
+Sandslash-Alola
+Level: 78
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Triple Axel
+- Iron Head
+- Knock Off
+- Rapid Spin
+
+Sneasler @ Black Sludge
+Level: 79
+Ability: Poison Touch
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Dire Claw
+- Close Combat
+- Throat Chop
+- Fake Out
+
+Kleavor
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Stone Axe
+- X-Scissor
+- Close Combat
+- U-turn
+
+Metagross @ Leftovers
+Level: 79
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Earthquake
+
+Scizor @ Occa Berry
+Level: 80
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bullet Punch
+- U-turn
+- Close Combat
+- Swords Dance
