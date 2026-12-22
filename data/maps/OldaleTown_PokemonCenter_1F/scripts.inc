@@ -38,16 +38,18 @@ OldaleTown_PokemonCenter_1F_EventScript_WirelessClubAvailable::
 	end
 
 OldaleTown_PokemonCenter_1F_Text_TrainersCanUsePC:
-	.string "That PC in the corner there is\n"
-	.string "for any POKéMON TRAINER to use.\p"
-	.string "Naturally, that means you're welcome\n"
-	.string "to use it, too.$"
+	.string "The news keeps talking about strange\n"
+	.string "energy waking up all over TITAN.\p"
+	.string "Six spots on the map, all glowing. My\n"
+	.string "TV went purple for a whole minute.$"
 
 OldaleTown_PokemonCenter_1F_Text_PokemonCentersAreGreat:
-	.string "POKéMON CENTERS are great!\p"
-	.string "You can use their services as much\n"
-	.string "as you like, and it's all for free.\l"
-	.string "You never have to worry!$"
+	.string "My cousin works at the docks. She\n"
+	.string "says HARBOURTON is full of strangers\l"
+	.string "in hoods lately.\p"
+	.string "They don't eat. They don't blink. And\n"
+	.string "they all say the same thing…\p"
+	.string "“HE is coming.”$"
 
 OldaleTown_PokemonCenter_1F_Text_WirelessClubNotAvailable:
 	.string "The POKéMON WIRELESS CLUB on\n"

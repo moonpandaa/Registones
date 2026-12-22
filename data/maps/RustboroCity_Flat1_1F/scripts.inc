@@ -10,9 +10,13 @@ RustboroCity_Flat1_1F_EventScript_Woman::
 	end
 
 RustboroCity_Flat1_1F_Text_EveryPokemonHasAbility:
-	.string "Every POKéMON has a special ability\n"
-	.string "that it can use.$"
+	.string "Somebody in a hood offered my\n"
+	.string "neighbor gold for a map of GRANITE\l"
+	.string "CAVE.$"
 
 RustboroCity_Flat1_1F_Text_PokemonStrange:
-	.string "POKéMON are such strange creatures.$"
+	.string "I took the gold. It had a face\n"
+	.string "stamped on it.\p"
+	.string "I put it down facing the wall. In the\n"
+	.string "morning, it was facing me.$"
 

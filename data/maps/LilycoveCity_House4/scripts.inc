@@ -10,9 +10,11 @@ LilycoveCity_House4_EventScript_Man2::
 	end
 
 LilycoveCity_House4_Text_MysteriesAtBottomOfSea:
-	.string "This planet's biggest mysteries are\n"
-	.string "at the bottom of the sea.\p"
-	.string "Somebody said that, but I don't know…$"
+	.string "Trucks drive down to the cove at\n"
+	.string "night, full of POKéMON.\p"
+	.string "They always come out empty. Some\n"
+	.string "MAJOR runs the place. He smiles too\l"
+	.string "much.$"
 
 LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis:
 	.string "There's a deep underwater trench\n"

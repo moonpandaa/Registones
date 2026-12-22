@@ -53,42 +53,41 @@ PetalburgCity_PokemonCenter_1F_EventScript_SayMudkipType::
 	return
 
 PetalburgCity_PokemonCenter_1F_Text_PCStorageSystem:
-	.string "That PC-based POKéMON Storage\n"
-	.string "System…\p"
-	.string "Whoever made it must be some kind\n"
-	.string "of a scientific wizard!$"
+	.string "DR. OTTO built half the machines in\n"
+	.string "this town. Then he built himself four\l"
+	.string "extra arms.\p"
+	.string "He says they're just for holding\n"
+	.string "tools. But one of them waved at me.$"
 
 PetalburgCity_PokemonCenter_1F_Text_OranBerryRegainedHP:
-	.string "When my POKéMON ate an\n"
-	.string "ORAN BERRY, it regained HP!$"
+	.string "I saw him! In QUEEN CITY! The kid in\n"
+	.string "red and blue, stuck to the side of a\l"
+	.string "building!\p"
+	.string "He said, “Good evening, citizen!”\n"
+	.string "Then he fell into a trash can.$"
 
 PetalburgCity_PokemonCenter_1F_Text_ManyTypesOfPokemon:
-	.string "There are many types of POKéMON.\p"
-	.string "All types have their strengths and\n"
-	.string "weaknesses against other types.\p"
-	.string "Depending on the types of POKéMON,\n"
-	.string "a battle could be easy or hard.$"
+	.string "I have a gift, you know. I look at a\n"
+	.string "POKéMON, and I see what it's going to\l"
+	.string "be.$"
 
 PetalburgCity_PokemonCenter_1F_Text_TreeckoIsGrassType:
-	.string "For example, your TREECKO\n"
-	.string "is a GRASS type.\p"
-	.string "It's strong against the WATER and\n"
-	.string "GROUND types.\p"
-	.string "But, it's weak against FIRE-type\n"
-	.string "POKéMON.$"
+	.string "Your little green one…\p"
+	.string "It stands in front of its friends\n"
+	.string "like it's holding a shield.\p"
+	.string "One day, it will be.$"
 
 PetalburgCity_PokemonCenter_1F_Text_TorchicIsFireType:
-	.string "For example, your TORCHIC\n"
-	.string "is a FIRE type.\p"
-	.string "It's strong against the GRASS and\n"
-	.string "BUG types.\p"
-	.string "But, it's weak against WATER-type\n"
-	.string "POKéMON.$"
+	.string "Your little fiery one…\p"
+	.string "It already walks like it's wearing\n"
+	.string "armor. And it thinks it's very, very\l"
+	.string "funny.\p"
+	.string "One day, it will fly.$"
 
 PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType:
-	.string "For example, your MUDKIP\n"
-	.string "is a WATER type.\p"
-	.string "It's strong against the FIRE type.\p"
-	.string "But, it's weak against GRASS-type\n"
-	.string "and ELECTRIC-type POKéMON.$"
+	.string "Your little blue one…\p"
+	.string "Have you noticed? Whenever there's\n"
+	.string "thunder, it looks up. Like somebody's\l"
+	.string "calling it home.\p"
+	.string "One day, it will answer.$"
 

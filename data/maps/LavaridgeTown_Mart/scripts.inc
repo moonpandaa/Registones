@@ -33,10 +33,11 @@ LavaridgeTown_Mart_EventScript_OldWoman::
 	end
 
 LavaridgeTown_Mart_Text_XSpeedFirstStrike:
-	.string "Use X SPEED to add to a POKéMON's\n"
-	.string "SPEED in battle.\p"
-	.string "That will help it get in the first\n"
-	.string "strike--a decided advantage!$"
+	.string "Clocks don't work out in the desert.\n"
+	.string "They never have.\p"
+	.string "I went in for an hour once. I came\n"
+	.string "home on my birthday. It wasn't my\l"
+	.string "birthday when I left.$"
 
 LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney:
 	.string "On MT. MUSPEL's peak, there's a local\n"

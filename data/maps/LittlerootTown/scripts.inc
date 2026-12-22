@@ -953,16 +953,20 @@ LittlerootTown_Text_ComeHomeIfAnythingHappens:
 	.string "Go on, go get them, honey!$"
 
 LittlerootTown_Text_CanUsePCToStoreItems:
-	.string "If you use a PC, you can store items\n"
-	.string "and POKéMON.\p"
-	.string "The power of science is staggering!$"
+	.string "My grandson says he saw DR. RICHARDS\n"
+	.string "get a book off the top shelf without\l"
+	.string "standing up.\p"
+	.string "From across the room! I told him to\n"
+	.string "stop making up stories.$"
 
 LittlerootTown_Text_BirchSpendsDaysInLab:
-	.string "DR. RICHARDS spends days in his LAB\n"
-	.string "studying, then he'll suddenly go out in\l"
-	.string "the wild to do more research…\p"
-	.string "When does DR. RICHARDS spend time\n"
-	.string "at home?$"
+	.string "DR. RICHARDS is the smartest man in\n"
+	.string "TITAN. Just ask him!\p"
+	.string "He had a roommate in college who was\n"
+	.string "almost as smart. Something went wrong\l"
+	.string "between those two.\p"
+	.string "Don't say that name in the LAB. He\n"
+	.string "goes very quiet.$"
 
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
 	.string "Um, um, um!\p"

@@ -1072,19 +1072,17 @@ RustboroCity_Text_CatchRarePokemonIfIGoToSchool:
 	.string "to catch rare POKéMON easily?$"
 
 RustboroCity_Text_PokemonCanChangeLookFromExp:
-	.string "If a POKéMON gains experience in\n"
-	.string "battles, it can sometimes change in\l"
-	.string "the way it looks.$"
+	.string "If you put all six magic stones\n"
+	.string "together, do you get one giant stone?$"
 
 RustboroCity_Text_PokemonChangeShape:
-	.string "A POKéMON changes shape?\n"
-	.string "If one did that, I would be shocked!$"
+	.string "No, silly! You get one giant problem!$"
 
 RustboroCity_Text_TradePokemonGrowFast:
-	.string "A POKéMON you get in a trade from\n"
-	.string "someone grows fast.\p"
-	.string "But if you don't have certain GYM\n"
-	.string "BADGES, it may not obey you…$"
+	.string "MASTERS watched me tie my shoes once.\n"
+	.string "Just once.\p"
+	.string "Now he ties his exactly the same way.\n"
+	.string "He even gets the same knot wrong.$"
 
 RustboroCity_Text_OutOfTheWay:
 	.string "Get out!\n"

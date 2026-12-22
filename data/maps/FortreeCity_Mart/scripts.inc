@@ -38,18 +38,21 @@ FortreeCity_Mart_EventScript_Boy::
 	end
 
 FortreeCity_Mart_Text_SuperRepelBetter:
-	.string "SUPER REPEL lasts a long time,\n"
-	.string "and it gets the job done.\p"
-	.string "It's much better than an ordinary\n"
-	.string "REPEL.$"
+	.string "I said “excuse me” to an empty aisle.\p"
+	.string "The empty aisle said, “Oh, no, dear,\n"
+	.string "you go ahead.” Lovely voice.$"
 
 FortreeCity_Mart_Text_StockUpOnItems:
-	.string "I always stock up on more items than\n"
-	.string "I'm sure I'll need.\p"
-	.string "You never know what might happen.\n"
-	.string "Better to be safe than sorry!$"
+	.string "If you could bring back everyone in\n"
+	.string "ZANDAHR, would you? What if it cost\l"
+	.string "you something you love?\p"
+	.string "My teacher asked us that. We were\n"
+	.string "supposed to be building birdhouses.$"
 
 FortreeCity_Mart_Text_RareCandyMakesMonGrow:
-	.string "A RARE CANDY makes a POKéMON grow\n"
-	.string "immediately by one level.$"
+	.string "My mom has a song about the six\n"
+	.string "stones. POWER, SPACE, TIME, MIND,\l"
+	.string "SOUL, and…\p"
+	.string "Huh. I always forget the last one.\n"
+	.string "It's like it keeps changing.$"
 

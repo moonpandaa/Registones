@@ -121,14 +121,18 @@ FortreeCity_Text_EveryoneHealthyAndLively:
 	.string "grown thirty years younger.$"
 
 FortreeCity_Text_BugPokemonComeThroughWindow:
-	.string "Living on top of trees is okay.\p"
-	.string "But sometimes BUG POKéMON come in\n"
-	.string "through windows.\l"
-	.string "It can be really startling.$"
+	.string "Something with black wings sat\n"
+	.string "outside my window all night. It had a\l"
+	.string "spear, and very nice manners.\p"
+	.string "It said, “Tell the child HE is\n"
+	.string "counting.” Are you the child?$"
 
 FortreeCity_Text_PokemonThatEvolveWhenTraded:
-	.string "There are POKéMON that evolve when\n"
-	.string "you trade them! That's what I heard.$"
+	.string "A thin man was asking around about\n"
+	.string "your friend. JAMES, was it?\p"
+	.string "He had such a soft voice. It took me\n"
+	.string "a minute to notice his mouth wasn't\l"
+	.string "moving.$"
 
 FortreeCity_Text_SomethingUnseeable:
 	.string "Something unseeable is in the way.$"

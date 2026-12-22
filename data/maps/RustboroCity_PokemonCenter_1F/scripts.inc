@@ -29,16 +29,18 @@ RustboroCity_PokemonCenter_1F_EventScript_Girl::
 	end
 
 RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities:
-	.string "My POKéMON has a NAIVE nature, and my\n"
-	.string "friend's has a JOLLY nature.\p"
-	.string "It's fascinating how POKéMON have\n"
-	.string "personalities!$"
+	.string "I keep dreaming about a giant on a\n"
+	.string "stone chair. So does my friend. So\l"
+	.string "does my mom.\p"
+	.string "It's always the same dream. And he's\n"
+	.string "always just about to stand up.$"
 
 RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon:
-	.string "Just like people, there are male and\n"
-	.string "female POKéMON.\p"
-	.string "But no one seems to have any idea how\n"
-	.string "they're different.$"
+	.string "There's a tall building downtown with\n"
+	.string "the top floors boarded up. Four\l"
+	.string "friends used to live there.\p"
+	.string "You could see their lights from the\n"
+	.string "sea. My mom says it was fantastic.$"
 
 RustboroCity_PokemonCenter_1F_Text_HMCutNextDoor:
 	.string "The man next door gave me an HM!\p"

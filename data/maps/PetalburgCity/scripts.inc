@@ -725,10 +725,13 @@ PetalburgCity_Text_WaterReflection:
 	.string "What do you see reflected in your face?$"
 
 PetalburgCity_Text_FullPartyExplanation:
-	.string "Let's say you have six POKéMON.\n"
-	.string "If you catch another one…\p"
-	.string "It is automatically sent to a STORAGE\n"
-	.string "BOX over a PC connection.$"
+	.string "My brother drew every hero in TITAN\n"
+	.string "in his notebook. The first page has\l"
+	.string "four of them.\p"
+	.string "One's made of rock, one's on fire,\n"
+	.string "and one's all stretchy.\p"
+	.string "I said, “That's only three.” He said\n"
+	.string "the fourth one's right there.$"
 
 PetalburgCity_Text_GymSign:
 	.string "OCTAVIA POKéMON GYM\n"

@@ -63,20 +63,19 @@ PetalburgCity_Mart_EventScript_Man::
 	end
 
 PetalburgCity_Mart_Text_WeakWillGrowStronger:
-	.string "Even if a POKéMON is weak now,\n"
-	.string "it will grow stronger.\p"
-	.string "The most important thing is love!\n"
-	.string "Love for your POKéMON!$"
+	.string "My son wants to be a hero when he\n"
+	.string "grows up. I said, “Like who?”\p"
+	.string "He pointed at you. No offense, dear,\n"
+	.string "but you're buying a POTION.$"
 
 PetalburgCity_Mart_Text_RepelIsUseful:
-	.string "Do you use REPEL?\n"
-	.string "It keeps POKéMON away, so it's\l"
-	.string "useful when you're in a hurry.$"
+	.string "Is there a REPEL that works on men in\n"
+	.string "hoods?\p"
+	.string "I'll take ten.$"
 
 PetalburgCity_Mart_Text_TakeSomeAntidotesWithYou:
-	.string "Do you have any ANTIDOTES with\n"
-	.string "you?\p"
-	.string "If you walk around with a poisoned\n"
-	.string "POKéMON, it will lose HP until it faints.\l"
-	.string "Take some ANTIDOTES with you.$"
+	.string "There's a man in FRISCO SPRINGS who\n"
+	.string "says “we” when he means “I.”\p"
+	.string "Buy some ANTIDOTES before you go\n"
+	.string "there. That's all I'm saying.$"
 

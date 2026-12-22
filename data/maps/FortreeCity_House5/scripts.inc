@@ -20,9 +20,12 @@ FortreeCity_House5_EventScript_Zigzagoon::
 	end
 
 FortreeCity_House5_Text_TreeHousesAreGreat:
-	.string "The tree houses of ALPENWALD are great!\p"
-	.string "I think it's the number one town for\n"
-	.string "living together with POKéMON.$"
+	.string "My grandfather hid up here from\n"
+	.string "soldiers with a red skull on their\l"
+	.string "caps.\p"
+	.string "He carved a star in the trunk, so the\n"
+	.string "good ones could find him. It's still\l"
+	.string "there.$"
 
 FortreeCity_House5_Text_AdaptedToNature:
 	.string "POKéMON and people have adapted to\n"

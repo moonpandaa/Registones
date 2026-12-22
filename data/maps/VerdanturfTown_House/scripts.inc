@@ -10,16 +10,15 @@ VerdanturfTown_House_EventScript_Woman2::
 	end
 
 VerdanturfTown_House_Text_TrainersGatherAtPokemonLeague:
-	.string "Far away, deep in EVER GRANDE CITY,\n"
-	.string "is the POKéMON LEAGUE.\p"
-	.string "The TRAINERS who gather there are\n"
-	.string "all frighteningly well skilled.$"
+	.string "My grandmother used to say there's a\n"
+	.string "man in a castle at the end of time.\p"
+	.string "He already knows how everything ends.\n"
+	.string "She said he was very polite about it.$"
 
 VerdanturfTown_House_Text_DefeatEliteFourInARow:
-	.string "In the POKéMON LEAGUE, I think the\n"
-	.string "rules say that you have to battle the\l"
-	.string "ELITE FOUR all in a row.\p"
-	.string "If you lose to any of them, you have\n"
-	.string "to begin your challenge again from the\l"
-	.string "first one.$"
+	.string "A doctor moved in here after he hurt\n"
+	.string "his hands. Now he studies magic, if\l"
+	.string "you can believe it.\p"
+	.string "His cape waved at me yesterday. He\n"
+	.string "wasn't wearing it.$"
 

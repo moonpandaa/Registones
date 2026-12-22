@@ -650,6 +650,14 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Bookshelf::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon, MSGBOX_SIGN
 	end
 
+LittlerootTown_ProfessorBirchsLab_EventScript_CrewPhoto::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrewPhoto, MSGBOX_SIGN
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_CrackedMask::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_CrackedMask, MSGBOX_SIGN
+	end
+
 LittlerootTown_ProfessorBirchsLab_EventScript_Book::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead, MSGBOX_SIGN
 	end
@@ -822,6 +830,22 @@ LittlerootTown_ProfessorBirchsLab_Text_PCUsedForResearch:
 
 LittlerootTown_ProfessorBirchsLab_Text_CrammedWithBooksOnPokemon:
 	.string "It's crammed with books on POKéMON.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_CrewPhoto:
+	.string "There's a framed photo between the\n"
+	.string "books. Four people in blue suits,\l"
+	.string "standing in front of a rocket.\p"
+	.string "DR. RICHARDS is on the left, with a\n"
+	.string "lot less grey in his hair.\p"
+	.string "On the back, someone wrote: “Me,\n"
+	.string "SUSAN, JONNY and BEN. Back in time\l"
+	.string "for dinner!”$"
+
+LittlerootTown_ProfessorBirchsLab_Text_CrackedMask:
+	.string "A metal mask is hidden behind the\n"
+	.string "books. It's cracked down the middle.\p"
+	.string "It feels like it's looking at you.\p"
+	.string "A tag on it says “V. Do not touch.”$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BookTooHardToRead:
 	.string "It's a book that's too hard to read.$"

@@ -64,18 +64,18 @@ FortreeCity_PokemonCenter_1F_EventScript_Boy::
 	end
 
 FortreeCity_PokemonCenter_1F_Text_GoToSafariZone:
-	.string "Listen, kid, are you working\n"
-	.string "on a POKéDEX?\p"
-	.string "Hmm… Go to the SAFARI ZONE.\n"
-	.string "That's my suggestion.$"
+	.string "SCHMIDT pays well for old things.\n"
+	.string "Cups, spears, books with no words in\l"
+	.string "them.\p"
+	.string "I asked him what he's collecting for.\n"
+	.string "He said, “A better world.” So I gave\l"
+	.string "him his money back.$"
 
 FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat:
-	.string "Have you done anything at\n"
-	.string "the RECORD CORNER?\p"
-	.string "It's pretty neat. It mixes and matches\n"
-	.string "the records of TRAINERS.\p"
-	.string "I don't know quite how it works,\n"
-	.string "but it's cool. It's exciting, even!$"
+	.string "There's a blue light in SCHMIDT's\n"
+	.string "window at night. It hums.\p"
+	.string "The birds stopped singing the day he\n"
+	.string "turned it on.$"
 
 FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav:
 	.string "Oh, wow, you have a POKéNAV!\n"

@@ -65,20 +65,19 @@ RustboroCity_Mart_EventScript_BugCatcher::
 	end
 
 RustboroCity_Mart_Text_BuyingHealsInCaseOfShroomish:
-	.string "I'm buying some PARLYZ HEALS and\n"
-	.string "ANTIDOTES.\p"
-	.string "Just in case I run into SHROOMISH\n"
-	.string "in OCTAVIA WOODS.$"
+	.string "One of those hoods bumped into me\n"
+	.string "outside. Its hand was blue.\p"
+	.string "Not “cold” blue. BLUE blue.$"
 
 RustboroCity_Mart_Text_ShouldBuySuperPotionsInstead:
-	.string "My POKéMON evolved.\n"
-	.string "It has a lot of HP now.\p"
-	.string "I should buy SUPER POTIONS for it\n"
-	.string "instead of ordinary POTIONS.$"
+	.string "MR. TONY's company says their new\n"
+	.string "suit can fly.\p"
+	.string "So far it goes up. They're still\n"
+	.string "working on the down part.$"
 
 RustboroCity_Mart_Text_GettingEscapeRopeJustInCase:
-	.string "I'm getting an ESCAPE ROPE just in\n"
-	.string "case I get lost in a cave.\p"
-	.string "I just need to use it to get back to\n"
-	.string "the entrance.$"
+	.string "I'm buying an ESCAPE ROPE. I don't\n"
+	.string "even go in caves.\p"
+	.string "With everything on the news, I just\n"
+	.string "like knowing there's a way out.$"
 

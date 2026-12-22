@@ -25,13 +25,15 @@ DewfordTown_PokemonCenter_1F_EventScript_Man::
 	end
 
 DewfordTown_PokemonCenter_1F_Text_StoneCavern:
-	.string "There's a stone cavern at the edge\n"
-	.string "of town.\p"
-	.string "I've heard you can find rare stones\n"
-	.string "there.$"
+	.string "My dad heard something breathing in\n"
+	.string "the cave at the edge of town.\p"
+	.string "Not a person, he said. Not an animal,\n"
+	.string "either. “Like a mountain, breathing.”$"
 
 DewfordTown_PokemonCenter_1F_Text_FaintedMonCanUseHM:
-	.string "Even if a POKéMON faints and can't\n"
-	.string "battle, it can still use a move learned\l"
-	.string "from a HIDDEN MACHINE (HM).$"
+	.string "They say there's a hidden city, far\n"
+	.string "away, made of a metal nobody can\l"
+	.string "break.\p"
+	.string "ERIK says it's his by right. Nobody\n"
+	.string "here laughs when he says it.$"
 

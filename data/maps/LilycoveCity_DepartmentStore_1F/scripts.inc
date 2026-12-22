@@ -168,13 +168,12 @@ LilycoveCity_DepartmentStore_1F_Text_FloorNamesSign:
 
 @ Unused
 LilycoveCity_DepartmentStore_1F_Text_WirelessCommIsFun:
-	.string "Wireless Communication is a\n"
-	.string "lot of fun, isn't it?\p"
-	.string "I think it lets you do things that\n"
-	.string "weren't possible before.\p"
-	.string "For instance, you can now trade\n"
-	.string "with people you couldn't before.\p"
-	.string "I think it's going to be exciting!$"
+	.string "A man in red and black told me I'm a\n"
+	.string "“minor character.” Then he bought\l"
+	.string "nine burritos.\p"
+	.string "He looked at the ceiling and said,\n"
+	.string "“They'll cut this line later.” Who\l"
+	.string "was he talking to?$"
 
 @ Unused
 LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm:

@@ -25,12 +25,11 @@ VerdanturfTown_PokemonCenter_1F_EventScript_ExpertM::
 	end
 
 VerdanturfTown_PokemonCenter_1F_Text_FaithInYourPokemon:
-	.string "You can't consider yourself a real\n"
-	.string "TRAINER if you don't have faith\l"
-	.string "in your POKéMON.\p"
-	.string "Only those people who can believe\n"
-	.string "in their battling POKéMON can win\l"
-	.string "through to the very end.$"
+	.string "WALLY keeps asking me if he's strong\n"
+	.string "enough to be a hero.\p"
+	.string "I told him what I'll tell you. The\n"
+	.string "ones who have to ask are usually the\l"
+	.string "good ones.$"
 
 VerdanturfTown_PokemonCenter_1F_Text_VisitForBattleTent:
 	.string "The reason why anyone would visit\n"

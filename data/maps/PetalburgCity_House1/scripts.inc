@@ -10,9 +10,13 @@ PetalburgCity_House1_EventScript_Woman::
 	end
 
 PetalburgCity_House1_Text_TravelingIsWonderful:
-	.string "Traveling is wonderful!\p"
-	.string "When I was young, I roamed the seas\n"
-	.string "and the mountains!$"
+	.string "I've sailed every sea in TITAN, and\n"
+	.string "I've only been scared once.\p"
+	.string "A silver man went by on the water,\n"
+	.string "standing on a board. No sail. No\l"
+	.string "sound.\p"
+	.string "He looked at me like he was sorry for\n"
+	.string "something that hadn't happened yet.$"
 
 PetalburgCity_House1_Text_GoOnAdventure:
 	.string "Sigh…\p"

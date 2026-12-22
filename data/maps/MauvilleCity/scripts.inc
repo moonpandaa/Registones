@@ -631,8 +631,11 @@ MauvilleCity_Text_RydelVeryGenerous:
 	.string "man.$"
 
 MauvilleCity_Text_PokemonCanJumpYouOnBike:
-	.string "Even if you're riding a BIKE,\n"
-	.string "wild POKéMON could jump you.$"
+	.string "There's sand in my shoes. There's\n"
+	.string "sand in my bed. We're nowhere near a\l"
+	.string "beach!\p"
+	.string "It's FLINT, I'm telling you. I swear\n"
+	.string "I saw a pile of it wink.$"
 
 MauvilleCity_Text_CitySign:
 	.string "QUEEN CITY\n"

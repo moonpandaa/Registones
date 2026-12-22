@@ -10,9 +10,11 @@ RustboroCity_House2_EventScript_LittleGirl::
 	end
 
 RustboroCity_House2_Text_TrainerSchoolExcellent:
-	.string "The TRAINER'S SCHOOL is excellent.\p"
-	.string "If you study there, you could even\n"
-	.string "become a GYM LEADER.$"
+	.string "MASTERS taught at the TRAINER'S\n"
+	.string "SCHOOL for a day. By lunch he could\l"
+	.string "copy every kid's handwriting.\p"
+	.string "My report card says I'm a genius.\n"
+	.string "It's very convincing.$"
 
 RustboroCity_House2_Text_RoxanneKnowsALot:
 	.string "MASTERS, the GYM LEADER, uses\n"

@@ -29,16 +29,17 @@ LavaridgeTown_PokemonCenter_1F_EventScript_Gentleman::
 	end
 
 LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether:
-	.string "I think POKéMON get closer to their\n"
-	.string "TRAINERS if they spend time together.\p"
-	.string "The longer the better.\n"
-	.string "That's what I think.$"
+	.string "EDDY orders two dinners every night.\n"
+	.string "Sits alone. Talks the whole time.\p"
+	.string "The second plate always goes back\n"
+	.string "empty.$"
 
 LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate:
-	.string "It's sort of magical how just sitting\n"
-	.string "in a hot-spring pool can invigorate.\p"
-	.string "I wish I could let my POKéMON\n"
-	.string "soak, too.$"
+	.string "A blond boy jumped in the hot spring\n"
+	.string "and the whole thing BOILED!\p"
+	.string "Then I heard a woman say, “JONNY!\n"
+	.string "Out!” I looked all over. There was no\l"
+	.string "woman.$"
 
 LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo:
 	.string "Hohoho! Hey, kid, you can reach\n"
