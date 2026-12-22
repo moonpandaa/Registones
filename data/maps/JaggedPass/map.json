@@ -106,6 +106,20 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "JaggedPass_EventScript_Julio",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JAGGED_PASS_JONNY",
+      "graphics_id": "OBJ_EVENT_GFX_JONNY",
+      "x": 16,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DinnerAtLast_EventScript_Jonny",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [
@@ -225,6 +239,42 @@
       "var": "VAR_JAGGED_PASS_STATE",
       "var_value": "1",
       "script": "JaggedPass_EventScript_OpenMagmaHideout"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "DinnerAtLast_EventScript_FinishLine"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "DinnerAtLast_EventScript_FinishLine"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "DinnerAtLast_EventScript_FinishLine"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 36,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "DinnerAtLast_EventScript_FinishLine"
     }
   ],
   "bg_events": [

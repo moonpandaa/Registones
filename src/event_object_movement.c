@@ -3026,6 +3026,10 @@ void RemoveObjectEventsOutsideView(void)
 
 static void RemoveObjectEventIfOutsideView(struct ObjectEvent *objectEvent)
 {
+    // Registones: JONNY keeps flying when you race him, wherever you are
+    if (objectEvent->graphicsId == OBJ_EVENT_GFX_JONNY_FIRE)
+        return;
+
     s16 left =   gSaveBlock1Ptr->pos.x - 2;
     s16 right =  gSaveBlock1Ptr->pos.x + 17;
     s16 top =    gSaveBlock1Ptr->pos.y;

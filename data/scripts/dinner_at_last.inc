@@ -384,3 +384,439 @@ DinnerAtLast_Text_MarketKidWithBen:
 DinnerAtLast_Text_FanClubKidWithBen:
 	.string "LITTLE GIRL: I'm going to ask if I can\n"
 	.string "keep him.$"
+
+@ ------------------------------------------------------------------ part 2: JONNY
+@ He waits at the top of the path down MT. MUSPEL once you have beaten EDDY.
+@ VAR_TEMP_1 is 1 during the race, FLAG_NOBODY_IN_THE_WAY keeps trainers and wild POKéMON out of it
+DinnerAtLast_EventScript_PlaceJonny::
+	setflag FLAG_TEMP_11
+	goto_if_unset FLAG_BADGE04_GET, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_11
+	return
+
+DinnerAtLast_EventScript_Jonny::
+	lock
+	faceplayer
+	goto_if_set FLAG_DINNER_JONNY_SAID_YES, DinnerAtLast_EventScript_JonnyAfter
+	getplayerxy VAR_TEMP_3, VAR_TEMP_4
+	goto_if_ge VAR_TEMP_4, 11, DinnerAtLast_EventScript_JonnyAtTheBottom
+	goto_if_set FLAG_DINNER_JONNY_RACED, DinnerAtLast_EventScript_JonnyFightAgain
+	goto_if_set FLAG_DINNER_MET_JONNY, DinnerAtLast_EventScript_JonnyRaceAgain
+	msgbox DinnerAtLast_Text_FlameOn, MSGBOX_DEFAULT
+	setflag FLAG_DINNER_MET_JONNY
+	msgbox DinnerAtLast_Text_RaceMe, MSGBOX_YESNO
+	goto DinnerAtLast_EventScript_JonnyRaceAnswer
+
+DinnerAtLast_EventScript_JonnyRaceAgain::
+	msgbox DinnerAtLast_Text_RaceAgain, MSGBOX_YESNO
+DinnerAtLast_EventScript_JonnyRaceAnswer::
+	goto_if_eq VAR_RESULT, NO, DinnerAtLast_EventScript_JonnyScared
+	msgbox DinnerAtLast_Text_TheRules, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_JAGGED_PASS_JONNY, Common_Movement_FaceDown
+	waitmovement 0
+	delay 20
+	playse SE_M_FLAME_WHEEL
+	setvar VAR_0x8004, TRUE
+	setvar VAR_0x8005, LOCALID_JAGGED_PASS_JONNY
+	special SetJonnyOnFire
+	applymovement LOCALID_JAGGED_PASS_JONNY, DinnerAtLast_Movement_JonnyReady
+	waitmovement 0
+	playse SE_BALL
+	message DinnerAtLast_Text_Three
+	waitmessage
+	delay 30
+	playse SE_BALL
+	message DinnerAtLast_Text_Two
+	waitmessage
+	delay 30
+	playse SE_BALL
+	message DinnerAtLast_Text_One
+	waitmessage
+	delay 30
+	playse SE_M_FLAMETHROWER
+	message DinnerAtLast_Text_Go
+	waitmessage
+	delay 15
+	closemessage
+	setflag FLAG_NOBODY_IN_THE_WAY
+	setvar VAR_TEMP_1, 1
+	savebgm MUS_ENCOUNTER_COOL
+	playbgm MUS_ENCOUNTER_COOL, FALSE
+	release
+	@ After release, which stops every movement a script has started
+	applymovement LOCALID_JAGGED_PASS_JONNY, DinnerAtLast_Movement_JonnyFlies
+	end
+
+DinnerAtLast_EventScript_JonnyScared::
+	msgbox DinnerAtLast_Text_Scared, MSGBOX_DEFAULT
+	release
+	end
+
+@ He lands at the bottom whether you are there or not
+DinnerAtLast_EventScript_JonnyAtTheBottom::
+	msgbox DinnerAtLast_Text_WantALift, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DinnerAtLast_EventScript_JonnyScared
+	goto DinnerAtLast_EventScript_Lift
+
+DinnerAtLast_EventScript_FinishLine::
+	lockall
+	setvar VAR_TEMP_1, 0
+	clearflag FLAG_NOBODY_IN_THE_WAY
+	applymovement LOCALID_PLAYER, DinnerAtLast_Movement_LookUp
+	waitmovement LOCALID_PLAYER
+	getplayerxy VAR_TEMP_3, VAR_TEMP_4
+	call_if_eq VAR_TEMP_3, 16, DinnerAtLast_EventScript_OutOfTheHikersWay
+	setvar VAR_0x8005, LOCALID_JAGGED_PASS_JONNY
+	specialvar VAR_RESULT, IsJonnyAtTheBottom
+	goto_if_eq VAR_RESULT, TRUE, DinnerAtLast_EventScript_JonnyWon
+	@ You were faster
+	playfanfare MUS_OBTAIN_BADGE
+	message DinnerAtLast_Text_YouWon
+	waitmessage
+	waitfanfare
+	closemessage
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	waitmovement LOCALID_JAGGED_PASS_JONNY
+	setobjectxy LOCALID_JAGGED_PASS_JONNY, VAR_TEMP_3, 30
+	playse SE_FALL
+	applymovement LOCALID_JAGGED_PASS_JONNY, DinnerAtLast_Movement_JonnyArrives
+	waitmovement 0
+	call DinnerAtLast_EventScript_JonnyFlameOff
+	msgbox DinnerAtLast_Text_NoWay, MSGBOX_DEFAULT
+	special GetPlayerAvatarBike
+	call_if_ne VAR_RESULT, 0, DinnerAtLast_EventScript_ABike
+	setflag FLAG_DINNER_JONNY_RACED
+	msgbox DinnerAtLast_Text_NowFight, MSGBOX_DEFAULT
+	goto DinnerAtLast_EventScript_JonnyBattle
+
+@ A hiker stands above the last tile of the finish line, and JONNY wants that spot
+DinnerAtLast_EventScript_OutOfTheHikersWay::
+	applymovement LOCALID_PLAYER, DinnerAtLast_Movement_StepLeft
+	waitmovement LOCALID_PLAYER
+	setvar VAR_TEMP_3, 15
+	return
+
+DinnerAtLast_EventScript_ABike::
+	msgbox DinnerAtLast_Text_ABike, MSGBOX_DEFAULT
+	return
+
+DinnerAtLast_EventScript_JonnyWon::
+	savebgm MUS_DUMMY
+	fadedefaultbgm
+	subvar VAR_TEMP_3, 12
+DinnerAtLast_EventScript_JonnyComesOver::
+	applymovement LOCALID_JAGGED_PASS_JONNY, DinnerAtLast_Movement_StepRight
+	waitmovement 0
+	subvar VAR_TEMP_3, 1
+	goto_if_ne VAR_TEMP_3, 0, DinnerAtLast_EventScript_JonnyComesOver
+	applymovement LOCALID_JAGGED_PASS_JONNY, Common_Movement_FaceDown
+	waitmovement 0
+	call DinnerAtLast_EventScript_JonnyFlameOff
+	msgbox DinnerAtLast_Text_IWon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DinnerAtLast_EventScript_JonnyGloats
+	goto DinnerAtLast_EventScript_Lift
+
+DinnerAtLast_EventScript_JonnyGloats::
+	msgbox DinnerAtLast_Text_FindMe, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+DinnerAtLast_EventScript_JonnyFlameOff::
+	playse SE_M_EMBER
+	setvar VAR_0x8004, FALSE
+	setvar VAR_0x8005, LOCALID_JAGGED_PASS_JONNY
+	special SetJonnyOnFire
+	delay 20
+	return
+
+@ Nobody can climb back up there on foot
+DinnerAtLast_EventScript_Lift::
+	msgbox DinnerAtLast_Text_HoldOn, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FLAMETHROWER
+	setvar VAR_0x8004, TRUE
+	setvar VAR_0x8005, LOCALID_JAGGED_PASS_JONNY
+	special SetJonnyOnFire
+	delay 30
+	playse SE_M_FLY
+	warpsilent MAP_JAGGED_PASS, 15, 8
+	waitstate
+	releaseall
+	end
+
+DinnerAtLast_EventScript_JonnyFightAgain::
+	@ Beaten already, but there was no room for the present
+	goto_if_defeated TRAINER_JONNY, DinnerAtLast_EventScript_JonnyGift
+	msgbox DinnerAtLast_Text_FightAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DinnerAtLast_EventScript_JonnyScared
+DinnerAtLast_EventScript_JonnyBattle::
+	closemessage
+	cleartrainerflag TRAINER_JONNY
+	trainerbattle_no_intro TRAINER_JONNY, DinnerAtLast_Text_JonnyDefeat
+	msgbox DinnerAtLast_Text_JonnyLost, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox DinnerAtLast_Text_MissedDinner, MSGBOX_DEFAULT
+	goto DinnerAtLast_EventScript_JonnyGift
+
+DinnerAtLast_EventScript_JonnyGift::
+	msgbox DinnerAtLast_Text_ThisOne, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_CHARMANDER
+	givemon SPECIES_CHARMANDER, 20, ITEM_CHARCOAL
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, DinnerAtLast_EventScript_JonnyNoRoom
+	call DinnerAtLast_EventScript_GotAPokemon
+	setflag FLAG_DINNER_JONNY_SAID_YES
+	msgbox DinnerAtLast_Text_TellHimYes, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+DinnerAtLast_EventScript_JonnyNoRoom::
+	msgbox DinnerAtLast_Text_JonnyNoRoom, MSGBOX_DEFAULT
+	closemessage
+	releaseall
+	end
+
+DinnerAtLast_EventScript_JonnyAfter::
+	msgbox DinnerAtLast_Text_JonnyAfter, MSGBOX_DEFAULT
+	release
+	end
+
+DinnerAtLast_Movement_JonnyReady:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+
+@ Down the mountain in his own way: he can't pass a hiker or a ledge without showing off
+DinnerAtLast_Movement_JonnyFlies:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	jump_in_place_down
+	jump_in_place_down
+	emote_heart
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_right
+	walk_faster_right
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	jump_in_place_up
+	emote_heart
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_left
+	walk_faster_left
+	walk_faster_left
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	walk_in_place_faster_left
+	walk_in_place_faster_up
+	walk_in_place_faster_right
+	walk_in_place_faster_down
+	jump_in_place_down
+	jump_in_place_down
+	emote_heart
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	face_right
+	step_end
+
+DinnerAtLast_Movement_JonnyArrives:
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	walk_faster_down
+	jump_in_place_down
+	step_end
+
+DinnerAtLast_Movement_LookUp:
+	walk_in_place_faster_up
+	step_end
+
+DinnerAtLast_Movement_StepLeft:
+	walk_left
+	walk_in_place_faster_up
+	step_end
+
+DinnerAtLast_Movement_StepRight:
+	walk_right
+	step_end
+
+DinnerAtLast_Text_FlameOn:
+	.string "???: Hey! You're the kid with the blue\n"
+	.string "suit guy! I'm JONNY!\p"
+	.string "JONNY: I went up in the same rocket.\n"
+	.string "He got stretchy. I got THIS.\p"
+	.string "Watch my hand. Wait for it…\p"
+	.string "Fwoosh! See? Ladies love it.\n"
+	.string "Hikers, not so much.$"
+
+DinnerAtLast_Text_RaceMe:
+	.string "JONNY: You want something. Everybody\n"
+	.string "who climbs up here wants something.\p"
+	.string "Beat me to the bottom, and I'll listen.\n"
+	.string "Deal?$"
+
+DinnerAtLast_Text_RaceAgain:
+	.string "JONNY: You're back! Same deal. First\n"
+	.string "one to the bottom. Ready?$"
+
+DinnerAtLast_Text_TheRules:
+	.string "JONNY: No rules! Hop the ledges, dodge\n"
+	.string "the hikers, try to keep up.\p"
+	.string "I'll even stop and pose, so you get a\n"
+	.string "good look at me. FLAME ON!$"
+
+DinnerAtLast_Text_Three:
+	.string "JONNY: Three…$"
+
+DinnerAtLast_Text_Two:
+	.string "JONNY: Two…$"
+
+DinnerAtLast_Text_One:
+	.string "JONNY: One…$"
+
+DinnerAtLast_Text_Go:
+	.string "JONNY: GO!$"
+
+DinnerAtLast_Text_Scared:
+	.string "JONNY: Too hot for you? I get that a\n"
+	.string "lot.$"
+
+DinnerAtLast_Text_YouWon:
+	.string "{PLAYER} won the race!$"
+
+DinnerAtLast_Text_NoWay:
+	.string "JONNY: No. No way. I only stopped to\n"
+	.string "wave at somebody!\p"
+	.string "…Okay, twice. I waved twice.$"
+
+DinnerAtLast_Text_ABike:
+	.string "JONNY: And is that a BIKE?!\p"
+	.string "…I was flying. I guess we're even.$"
+
+DinnerAtLast_Text_NowFight:
+	.string "JONNY: Fine, you're fast. But are you\n"
+	.string "any good? One battle. Come on!$"
+
+DinnerAtLast_Text_IWon:
+	.string "JONNY: Oh, there you are! I had time to\n"
+	.string "do my hair.\p"
+	.string "It's on fire. I had to do it four times.\p"
+	.string "Want to go again?$"
+
+DinnerAtLast_Text_FindMe:
+	.string "JONNY: I'll be up top. Bring water.$"
+
+DinnerAtLast_Text_WantALift:
+	.string "JONNY: The race starts at the TOP.\n"
+	.string "Want a lift?$"
+
+DinnerAtLast_Text_HoldOn:
+	.string "JONNY: Hold on to my belt. NOT the\n"
+	.string "hot part!$"
+
+DinnerAtLast_Text_FightAgain:
+	.string "JONNY: You already won the race. You\n"
+	.string "still owe me a battle! Now?$"
+
+DinnerAtLast_Text_JonnyDefeat:
+	.string "JONNY: And… flame off.$"
+
+DinnerAtLast_Text_JonnyLost:
+	.string "JONNY: Ha! You're all right, kid.\p"
+	.string "So what does RICHARDS want? Did he send\n"
+	.string "you to say sorry for him?\p"
+	.string "He wants to have DINNER?$"
+
+DinnerAtLast_Text_MissedDinner:
+	.string "JONNY: You know what I said before we\n"
+	.string "took off? “Back in time for dinner!”\p"
+	.string "It was MY joke. I wrote it on the\n"
+	.string "photo.\p"
+	.string "I make a lot of jokes, so nobody asks\n"
+	.string "how I'm doing.$"
+
+DinnerAtLast_Text_ThisOne:
+	.string "JONNY: Here. This little guy keeps\n"
+	.string "following me. He thinks I'm his DAD.\p"
+	.string "He'll fly too, when he's big. Go and\n"
+	.string "show him the world.$"
+
+DinnerAtLast_Text_TellHimYes:
+	.string "JONNY: Tell RICHARDS I'm in. If he\n"
+	.string "cooks, I'm bringing pizza.\p"
+	.string "My sister? SUSAN's up in ALPENWALD.\n"
+	.string "Good luck SEEING her!$"
+
+DinnerAtLast_Text_JonnyNoRoom:
+	.string "JONNY: You've got no room for him!\n"
+	.string "Clear some space and come see me.$"
+
+DinnerAtLast_Text_JonnyAfter:
+	.string "JONNY: How's the little guy? Is he on\n"
+	.string "fire yet? His tail doesn't count.$"

@@ -42,6 +42,7 @@
 #define FLAG_TEMP_1D     (TEMP_FLAGS_START + 0x1D)
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
+#define FLAG_NOBODY_IN_THE_WAY FLAG_TEMP_1F // Registones: no trainers and no wild POKéMON during a race
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
@@ -702,9 +703,9 @@
 #define FLAG_DINNER_KID_MARKET         0x287 // Registones: "Dinner at Last"
 #define FLAG_DINNER_KID_FAN_CLUB       0x288 // Registones: "Dinner at Last"
 #define FLAG_DINNER_BEN_SAID_YES       0x289 // Registones: "Dinner at Last"
-#define FLAG_UNUSED_0x28A  0x28A // Unused Flag
-#define FLAG_UNUSED_0x28B  0x28B // Unused Flag
-#define FLAG_UNUSED_0x28C  0x28C // Unused Flag
+#define FLAG_DINNER_MET_JONNY          0x28A // Registones: "Dinner at Last"
+#define FLAG_DINNER_JONNY_RACED        0x28B // Registones: "Dinner at Last"
+#define FLAG_DINNER_JONNY_SAID_YES     0x28C // Registones: "Dinner at Last"
 #define FLAG_UNUSED_0x28D  0x28D // Unused Flag
 #define FLAG_UNUSED_0x28E  0x28E // Unused Flag
 #define FLAG_UNUSED_0x28F  0x28F // Unused Flag

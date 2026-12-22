@@ -19344,17 +19344,55 @@ Wobbuffet
 Level: 41
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-=== TRAINER_RED ===
-Name: RED
-Class: Rival
-Pic: Red
+=== TRAINER_JONNY ===
+Name: JONNY
+Class: Hothead
+Pic: Jonny
 Gender: Male
-Music: Male
+Music: Cool
+Items: Super Potion / Super Potion
 Double Battle: No
+AI: Smart Trainer / Ace Pokemon
 
-Charmander
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Rapidash
+Level: 29
+Ability: Flash Fire
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Flame Wheel
+- Stomp
+- Quick Attack
+- Will-O-Wisp
+
+Magmar
+Level: 30
+Ability: Flame Body
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Lava Plume
+- Thunder Punch
+- Confuse Ray
+- Low Kick
+
+Monferno
+Level: 30
+Ability: Iron Fist
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Mach Punch
+- Flame Wheel
+- Acrobatics
+- Taunt
+
+Talonflame @ Sitrus Berry
+Level: 32
+Ability: Gale Wings
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Acrobatics
+- Flame Charge
+- Quick Attack
+- Roost
 
 === TRAINER_LEAF ===
 Name: LEAF

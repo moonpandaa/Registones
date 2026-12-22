@@ -19,6 +19,7 @@ JaggedPass_EventScript_SetReadyToOpenHideout::
 	return
 
 JaggedPass_OnTransition:
+	call DinnerAtLast_EventScript_PlaceJonny
 	call_if_eq VAR_JAGGED_PASS_ASH_WEATHER, 1, JaggedPass_EventScript_SetWeatherAsh
 	end
 
@@ -28,6 +29,9 @@ JaggedPass_EventScript_SetWeatherAsh::
 	return
 
 JaggedPass_OnLoad:
+	@ In case somebody saved in the middle of a race
+	clearflag FLAG_NOBODY_IN_THE_WAY
+	setvar VAR_TEMP_1, 0
 	goto_if_le VAR_JAGGED_PASS_STATE, 1, JaggedPass_EventScript_ConcealHideoutEntrance
 	end
 

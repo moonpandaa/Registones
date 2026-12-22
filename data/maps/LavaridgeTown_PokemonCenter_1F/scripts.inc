@@ -39,7 +39,9 @@ LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate:
 	.string "and the whole thing BOILED!\p"
 	.string "Then I heard a woman say, “JONNY!\n"
 	.string "Out!” I looked all over. There was no\l"
-	.string "woman.$"
+	.string "woman.\p"
+	.string "Now he's at the top of the path down\n"
+	.string "MT. MUSPEL, asking people to race.$"
 
 LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo:
 	.string "Hohoho! Hey, kid, you can reach\n"

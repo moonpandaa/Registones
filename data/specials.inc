@@ -670,6 +670,8 @@ gSpecials::
 	def_special LightNextSignal
 	def_special RingLoudestSignal
 	def_special IsPlayerNamedBoost
+	def_special SetJonnyOnFire
+	def_special IsJonnyAtTheBottom
 	def_special CheckPupil
 	def_special LeavePupil
 	def_special GetLessonState
