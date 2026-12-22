@@ -385,12 +385,12 @@ BrookletBunker_B2F_Text_Tape:
 
 
 BrookletBunker_B2F_Text_LernaPoster:
-	.string "“TWO MORE! LERNA needs YOU. Bring a\n"
+	.string "“TWO MORE! ABYSS needs YOU. Bring a\n"
 	.string "friend. Bring two.”$"
 
 
 BrookletBunker_B2F_Text_Banner:
-	.string "It's the flag of LERNA. There are a lot\n"
+	.string "It's the flag of ABYSS. There are a lot\n"
 	.string "of necks on it.$"
 
 

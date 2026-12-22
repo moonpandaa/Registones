@@ -424,7 +424,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_DR] =                   { _("DR."), 25, BALL_ULTRA },
     [TRAINER_CLASS_WARLORD] = { _("WARLORD"), 60 },
     [TRAINER_CLASS_GUIDE] = { _("STONEKEEPER"), 30 },
-    [TRAINER_CLASS_LERNA] =                { _("LERNA"), 14 },
+    [TRAINER_CLASS_LERNA] =                { _("ABYSS"), 14 },
     [TRAINER_CLASS_LERNA_DR] =             { _("DR."), 30, BALL_ULTRA },
     [TRAINER_CLASS_NUMBER] =               { _("NUMBER"), 30, BALL_ULTRA },
 };

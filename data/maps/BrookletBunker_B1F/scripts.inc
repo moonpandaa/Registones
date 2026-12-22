@@ -316,7 +316,7 @@ BrookletBunker_B1F_Text_MessyBed:
 
 BrookletBunker_B1F_Text_LernaPoster:
 	.string "There's a DODUO on it. “KNOCK ONE HEAD\n"
-	.string "DOWN, AND TWO MORE COME BACK. LERNA.”\p"
+	.string "DOWN, AND TWO MORE COME BACK. ABYSS.”\p"
 	.string "It's glued over something older.$"
 
 
