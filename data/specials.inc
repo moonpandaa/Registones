@@ -669,4 +669,5 @@ gSpecials::
 	def_special ShowSignalMap
 	def_special LightNextSignal
 	def_special RingLoudestSignal
+	def_special IsPlayerNamedBoost
 	def_special HideSignalMap
