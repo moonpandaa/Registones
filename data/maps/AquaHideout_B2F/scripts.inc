@@ -330,6 +330,7 @@ AquaHideout_B2F_Text_LoganAndStrike:
 	.string "STRIKE: LOGAN! You look terrible. The\n"
 	.string "claws. Do they still hurt?\p"
 	.string "LOGAN: Every time.\p"
+	.string "STRIKE: Mine come off at night.\p"
 	.string "STRIKE: We should catch up. But I have\n"
 	.string "a boat waiting.\p"
 	.string "Here, kid. Keep the rock. We finished\n"
