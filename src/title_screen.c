@@ -57,7 +57,9 @@ enum {
 #define ORBIT_SPEED 64
 #define ORBIT_START 0xC000 // The top
 
-#define PAL_SLOT_EYES (BG_PLTT_ID(14) + 12) // Two for Thanatos, then two for Victor
+// The faces sit in a layer wider than the screen, which drifts from one to the other and back
+#define DRIFT_RANGE 18 // Pixels each way. Has to match P in faces.py, which draws the layer
+#define DRIFT_FRAMES 512 // There and back. Has to divide into the frames a lap takes
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
 #define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
@@ -71,7 +73,7 @@ static void CB2_GoToClearSaveDataScreen(void);
 static void CB2_GoToResetRtcScreen(void);
 static void CB2_GoToBerryFixScreen(void);
 static void CB2_GoToCopyrightScreen(void);
-static void UpdateEyes(u8);
+static void DriftBetweenFaces(u16);
 
 static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite);
 static void SpriteCB_TitleRegimon(struct Sprite *sprite);
@@ -602,6 +604,7 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BG2X_H, -1);
         SetGpuReg(REG_OFFSET_BG2Y_L, LOGO_Y * 256);
         SetGpuReg(REG_OFFSET_BG2Y_H, 0);
+        SetGpuReg(REG_OFFSET_BG1HOFS, DRIFT_RANGE);
         SetGpuReg(REG_OFFSET_WININ, 0);
         SetGpuReg(REG_OFFSET_WINOUT, 0);
         // Only the stones' glow sprites blend
@@ -609,7 +612,7 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(8, 16));
         SetGpuReg(REG_OFFSET_BLDY, 0);
         SetGpuReg(REG_OFFSET_BG0CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(26) | BGCNT_16COLOR | BGCNT_TXT256x256);
-        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT256x256);
+        SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_SCREENBASE(27) | BGCNT_16COLOR | BGCNT_TXT512x256);
         SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(9) | BGCNT_256COLOR | BGCNT_AFF256x256);
         EnableInterrupts(INTR_FLAG_VBLANK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_1
@@ -670,7 +673,7 @@ static void Task_TitleScreen(u8 taskId)
         u32 glow = 8 + Sin(++gTasks[taskId].tCounter * 2 & 0xFF, 4);
 
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(glow, 16));
-        UpdateEyes(gTasks[taskId].tCounter);
+        DriftBetweenFaces(gTasks[taskId].tCounter);
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
@@ -712,27 +715,42 @@ static void CB2_GoToBerryFixScreen(void)
     }
 }
 
-// Thanatos (left) and Victor (right) take turns, one pair of eyes burning while the other dies down
-static void UpdateEyes(u8 frameNum)
+// Thanatos (left) and Victor (right) are nearly black, so it's their eyes that give them away.
+// Whichever one the screen is drifting towards has his eyes burning, while the other's die down.
+static void DriftBetweenFaces(u16 frame)
 {
-    static const u16 sEyeColors[] = { RGB(31, 30, 25), RGB(27, 12, 5), RGB(28, 31, 27), RGB(5, 21, 10) };
-    static const u16 sSocketColor = RGB(2, 1, 4);
+    static const struct {
+        u8 palSlot;
+        bool8 isVictor;
+        u16 lit;
+        u16 unlit;
+    } sEyeColors[] =
+    {
+        { 12, FALSE, RGB(31, 30, 25), RGB(1, 0, 2) }, // Eye
+        { 13, FALSE, RGB(28, 12, 5),  RGB(1, 0, 2) }, // Edge of the eye
+        { 4,  FALSE, RGB(10, 4, 5),   RGB(4, 2, 6) }, // Light it throws on his face
+        { 14, TRUE,  RGB(28, 31, 27), RGB(1, 0, 2) },
+        { 15, TRUE,  RGB(5, 22, 10),  RGB(1, 0, 2) },
+        { 6,  TRUE,  RGB(2, 9, 6),    RGB(3, 4, 5) },
+    };
+    s32 drift = -SmoothSin(frame * (0x10000 / DRIFT_FRAMES)); // -256 is all the way to Thanatos, 256 to Victor
     u32 i;
 
-    if ((frameNum % 4) != 0) // Change color every 4th frame
+    SetGpuReg(REG_OFFSET_BG1HOFS, DRIFT_RANGE + ((drift * DRIFT_RANGE + 128) >> 8));
+
+    if (frame % 4 != 0) // Change colors every 4th frame
         return;
 
     for (i = 0; i < ARRAY_COUNT(sEyeColors); i++)
     {
-        s32 wave = Cos((i < 2) ? frameNum : (u8)(frameNum + 128), 7); // -7 to 7
-        u32 dim = 7 - wave;                                     // 0 = burning, 14 = almost out
-        u16 color = sEyeColors[i];
+        u32 glow = (256 + (sEyeColors[i].isVictor ? drift : -drift)) / 32; // 0 to 16
+        u16 lit = sEyeColors[i].lit;
+        u16 unlit = sEyeColors[i].unlit;
+        u32 r = (GET_R(lit) * glow + GET_R(unlit) * (16 - glow)) / 16;
+        u32 g = (GET_G(lit) * glow + GET_G(unlit) * (16 - glow)) / 16;
+        u32 b = (GET_B(lit) * glow + GET_B(unlit) * (16 - glow)) / 16;
+        u16 color = RGB(r, g, b);
 
-        u32 r = (GET_R(color) * (16 - dim) + GET_R(sSocketColor) * dim) / 16;
-        u32 g = (GET_G(color) * (16 - dim) + GET_G(sSocketColor) * dim) / 16;
-        u32 b = (GET_B(color) * (16 - dim) + GET_B(sSocketColor) * dim) / 16;
-
-        color = RGB(r, g, b);
-        LoadPalette(&color, PAL_SLOT_EYES + i, sizeof(color));
+        LoadPalette(&color, BG_PLTT_ID(14) + sEyeColors[i].palSlot, sizeof(color));
     }
 }
