@@ -8,6 +8,7 @@ SlateportCity_OnTransition:
 	call SlateportCity_EventScript_EnterSlateport
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_MovePeopleForSternInterview
 	call_if_eq VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_SetReadyForScottScene
+	call DinnerAtLast_EventScript_PlaceBensKids
 	end
 
 SlateportCity_EventScript_EnterSlateport::
@@ -191,6 +192,10 @@ SlateportCity_EventScript_Girl::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_GirlSternInterview
+	goto_if_unset FLAG_DINNER_MET_BEN, SlateportCity_EventScript_Girl_NotAsked
+	setvar VAR_0x8003, 1
+	goto_if_unset FLAG_DINNER_BEN_SAID_YES, DinnerAtLast_EventScript_AskMarketKid
+SlateportCity_EventScript_Girl_NotAsked::
 	goto_if_set FLAG_RECEIVED_SECRET_POWER, SlateportCity_EventScript_GirlSecretBase
 	msgbox SlateportCity_Text_SlateportWonderfulPlace, MSGBOX_DEFAULT
 	release
@@ -210,6 +215,10 @@ SlateportCity_EventScript_RichBoy::
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_RichBoySternInterview
+	goto_if_unset FLAG_DINNER_MET_BEN, SlateportCity_EventScript_RichBoy_NotAsked
+	setvar VAR_0x8003, 1
+	goto_if_unset FLAG_DINNER_BEN_SAID_YES, DinnerAtLast_EventScript_AskTentKid
+SlateportCity_EventScript_RichBoy_NotAsked::
 	msgbox SlateportCity_Text_GoingToCompeteInBattleTent, MSGBOX_DEFAULT
 	release
 	end

@@ -32,9 +32,9 @@ SlateportCity_PokemonCenter_1F_Text_RaiseDifferentTypesOfPokemon:
 	.string "been so scared.$"
 
 SlateportCity_PokemonCenter_1F_Text_TradedMonWithFriend:
-	.string "MR. TONY in EXPO CITY throws the best\n"
-	.string "parties in TITAN!\p"
-	.string "You need an invitation, though. And a\n"
-	.string "suit. And JOY at the door has to like\l"
-	.string "you.$"
+	.string "There's something big and orange behind\n"
+	.string "the HARBOR. It just looks at the sea.\p"
+	.string "I dropped my sandwich and ran.\p"
+	.string "…It said “sorry” after me. I keep\n"
+	.string "thinking about that.$"
 

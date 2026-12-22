@@ -71,7 +71,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SlateportCity_EventScript_RichBoy",
-      "flag": "0"
+      "flag": "FLAG_DINNER_KID_TENT"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_4",
@@ -140,7 +140,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SlateportCity_EventScript_Girl",
-      "flag": "0"
+      "flag": "FLAG_DINNER_KID_MARKET"
     },
     {
       "local_id": "LOCALID_SLATEPORT_TY",
@@ -506,6 +506,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "0x0",
       "flag": "FLAG_HIDE_SLATEPORT_CITY_SCOTT"
+    },
+    {
+      "local_id": "LOCALID_SLATEPORT_BEN",
+      "graphics_id": "OBJ_EVENT_GFX_BEN",
+      "x": 34,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DinnerAtLast_EventScript_Ben",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SLATEPORT_BEN_KID_TENT",
+      "graphics_id": "OBJ_EVENT_GFX_RICH_BOY",
+      "x": 32,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DinnerAtLast_EventScript_TentKidWithBen",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_SLATEPORT_BEN_KID_MARKET",
+      "graphics_id": "OBJ_EVENT_GFX_GIRL_1",
+      "x": 31,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DinnerAtLast_EventScript_MarketKidWithBen",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_SLATEPORT_BEN_KID_FAN_CLUB",
+      "graphics_id": "OBJ_EVENT_GFX_TWIN",
+      "x": 32,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "DinnerAtLast_EventScript_FanClubKidWithBen",
+      "flag": "FLAG_TEMP_13"
     }
   ],
   "warp_events": [

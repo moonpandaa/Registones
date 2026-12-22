@@ -697,11 +697,11 @@
 #define FLAG_UNUSED_0x282  0x282 // Unused Flag
 #define FLAG_UNUSED_0x283  0x283 // Unused Flag
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
-#define FLAG_UNUSED_0x285  0x285 // Unused Flag
-#define FLAG_UNUSED_0x286  0x286 // Unused Flag
-#define FLAG_UNUSED_0x287  0x287 // Unused Flag
-#define FLAG_UNUSED_0x288  0x288 // Unused Flag
-#define FLAG_UNUSED_0x289  0x289 // Unused Flag
+#define FLAG_DINNER_MET_BEN            0x285 // Registones: "Dinner at Last"
+#define FLAG_DINNER_KID_TENT           0x286 // Registones: "Dinner at Last"
+#define FLAG_DINNER_KID_MARKET         0x287 // Registones: "Dinner at Last"
+#define FLAG_DINNER_KID_FAN_CLUB       0x288 // Registones: "Dinner at Last"
+#define FLAG_DINNER_BEN_SAID_YES       0x289 // Registones: "Dinner at Last"
 #define FLAG_UNUSED_0x28A  0x28A // Unused Flag
 #define FLAG_UNUSED_0x28B  0x28B // Unused Flag
 #define FLAG_UNUSED_0x28C  0x28C // Unused Flag

@@ -219,7 +219,14 @@ SlateportCity_PokemonFanClub_EventScript_Man::
 	end
 
 SlateportCity_PokemonFanClub_EventScript_Twin::
-	msgbox SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_unset FLAG_DINNER_MET_BEN, SlateportCity_PokemonFanClub_EventScript_Twin_NotAsked
+	setvar VAR_0x8003, 0
+	goto_if_unset FLAG_DINNER_BEN_SAID_YES, DinnerAtLast_EventScript_AskFanClubKid
+SlateportCity_PokemonFanClub_EventScript_Twin_NotAsked::
+	msgbox SlateportCity_PokemonFanClub_Text_MonEnjoyedProtein, MSGBOX_DEFAULT
+	release
 	end
 
 SlateportCity_PokemonFanClub_EventScript_Skitty::

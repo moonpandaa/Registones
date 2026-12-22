@@ -468,6 +468,10 @@ enum
     OBJ_EVENT_GFX_LERNA_AGENT,
     OBJ_EVENT_GFX_NUMBER_TWO,
     OBJ_EVENT_GFX_ARNIM_FACE,
+    OBJ_EVENT_GFX_BEN, // Registones: the crew
+    OBJ_EVENT_GFX_JONNY, // Registones: the crew
+    OBJ_EVENT_GFX_JONNY_FIRE, // Registones: the crew
+    OBJ_EVENT_GFX_SUSAN, // Registones: the crew
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones
@@ -716,6 +720,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_METAL_MASK               0x1196
 #define OBJ_EVENT_PAL_TAG_SIX_STONES               0x1193
 // End of Registones mountain palettes
+// Registones: the crew
+#define OBJ_EVENT_PAL_TAG_BEN                        0x11A2
+#define OBJ_EVENT_PAL_TAG_JONNY                      0x11A3
+#define OBJ_EVENT_PAL_TAG_JONNY_FIRE                 0x11A4
+#define OBJ_EVENT_PAL_TAG_SUSAN                      0x11A5
 // Registones LERNA palettes
 #define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
 #define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198

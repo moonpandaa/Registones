@@ -158,6 +158,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Thanatos;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtSkull;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Onyx;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nuclea;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ben;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jonny;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JonnyFire;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Susan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SoulHead;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ThanatosHole;
@@ -766,6 +770,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LERNA_AGENT] = &gObjectEventGraphicsInfo_LernaAgent,
     [OBJ_EVENT_GFX_NUMBER_TWO] = &gObjectEventGraphicsInfo_NumberTwo,
     [OBJ_EVENT_GFX_ARNIM_FACE] = &gObjectEventGraphicsInfo_ArnimFace,
+    [OBJ_EVENT_GFX_BEN] = &gObjectEventGraphicsInfo_Ben,
+    [OBJ_EVENT_GFX_JONNY] = &gObjectEventGraphicsInfo_Jonny,
+    [OBJ_EVENT_GFX_JONNY_FIRE] = &gObjectEventGraphicsInfo_JonnyFire,
+    [OBJ_EVENT_GFX_SUSAN] = &gObjectEventGraphicsInfo_Susan,
     [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
     [OBJ_EVENT_GFX_GIANT_HAND] = &gObjectEventGraphicsInfo_GiantHand, // Registones
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones
