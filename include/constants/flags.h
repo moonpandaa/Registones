@@ -1243,12 +1243,12 @@
 #define FLAG_BOB_IS_BACK                    0x4A2 // Registones: set for one map load: BOB wakes up by the fountain
 #define FLAG_SAW_THE_GARDEN                 0x4A3 // Registones: you have reached the VOID once
 #define FLAG_GOT_DARKRAI                    0x4A4 // Registones: it wanted to go with somebody
-#define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
-#define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
-#define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8                                           0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9                                           0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA                                           0x4AA // Unused Flag
+#define FLAG_HEARD_THE_CONQUEROR            0x4A5 // Registones: he has told you what he saw
+#define FLAG_WENT_OUT_THE_WAY_IN            0x4A6 // Registones: you found the way behind his chair
+#define FLAG_FACED_THE_CONQUEROR            0x4A7 // Registones: the fight has started once
+#define FLAG_GOT_DIALGA                     0x4A8 // Registones: it wanted to go forwards
+#define FLAG_HALL_WENT_ROUND                0x4A9 // Registones: you have been sent back to the door
+#define FLAG_HALL_WENT_ROUND_AGAIN          0x4AA // Registones: twice
 #define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
 #define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
 #define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag

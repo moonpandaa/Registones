@@ -79,6 +79,10 @@ void InitTilesetAnim_HouseAtTheEnd(void);
 void InitTilesetAnim_TheVoid(void);
 // end of TheVoid
 
+// Blacklist room: EveryChair
+void InitTilesetAnim_EveryChair(void);
+// end of EveryChair
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

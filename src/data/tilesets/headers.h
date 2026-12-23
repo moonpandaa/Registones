@@ -1494,6 +1494,31 @@ const struct Tileset gTileset_TheVoidFar =
 
 // end of TheVoid
 
+// Blacklist room: EveryChair
+const struct Tileset gTileset_EveryChair =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EveryChair,
+    .palettes = gTilesetPalettes_EveryChair,
+    .metatiles = gMetatiles_EveryChair,
+    .metatileAttributes = gMetatileAttributes_EveryChair,
+    .callback = InitTilesetAnim_EveryChair,
+};
+
+const struct Tileset gTileset_EveryChairFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EveryChairFar,
+    .palettes = gTilesetPalettes_EveryChairFar,
+    .metatiles = gMetatiles_EveryChairFar,
+    .metatileAttributes = gMetatileAttributes_EveryChairFar,
+    .callback = NULL,
+};
+
+// end of EveryChair
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

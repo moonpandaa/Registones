@@ -1974,6 +1974,27 @@ BattleScript_TailwindEnds::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_TheClockTicks::
+	playse SE_CLICK
+	printstring STRINGID_THECLOCKTICKS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_TimeRunsBackwards::
+	playanimation BS_ATTACKER, B_ANIM_TRICK_ROOM
+	waitanimation
+	printstring STRINGID_TIMEBACKWARDS
+	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_TryRoomServiceLoop
+	return
+
+BattleScript_TimeRunsForwards::
+	playanimation BS_ATTACKER, B_ANIM_TRICK_ROOM
+	waitanimation
+	printstring STRINGID_TIMEFORWARDS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_TrickRoomEnds::
 	printstring STRINGID_TRICKROOMENDS
 	waitmessage B_WAIT_TIME_LONG

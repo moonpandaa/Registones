@@ -1049,6 +1049,15 @@ void InitTilesetAnim_TheVoid(void)
 }
 // end of TheVoid
 
+// Blacklist room: EveryChair
+static const u16 sBlacklistRoomFrames_EveryChair[] = INCGFX_U16("data/tilesets/primary/every_chair/anim.png", ".4bpp");
+
+void InitTilesetAnim_EveryChair(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_EveryChair, 86, 4, 10);
+}
+// end of EveryChair
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

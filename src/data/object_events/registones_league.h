@@ -9,8 +9,12 @@ const u16 gObjectEventPal_Armageddon[] = INCGFX_U16("graphics/object_events/pale
 const u32 gObjectEventPic_Rotron[] = INCGFX_U32("graphics/object_events/pics/people/registones/rotron.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Rotron[] = INCGFX_U16("graphics/object_events/palettes/registones/rotron.pal", ".gbapal");
 const u32 gObjectEventPic_Nathaniel[] = INCGFX_U32("graphics/object_events/pics/people/registones/nathaniel.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Conqueror[] = INCGFX_U32("graphics/object_events/pics/people/registones/conqueror.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Conqueror[] = INCGFX_U16("graphics/object_events/palettes/registones/conqueror.pal", ".gbapal");
 const u16 gObjectEventPal_Nathaniel[] = INCGFX_U16("graphics/object_events/palettes/registones/nathaniel.pal", ".gbapal");
 const u32 gObjectEventPic_NathanielSeated[] = INCGFX_U32("graphics/object_events/pics/people/registones/nathaniel_seated.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_ConquerorSeated[] = INCGFX_U32("graphics/object_events/pics/people/registones/conqueror_seated.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_ConquerorSeated[] = INCGFX_U16("graphics/object_events/palettes/registones/conqueror_seated.pal", ".gbapal");
 const u32 gObjectEventPic_TimeChair[] = INCGFX_U32("graphics/object_events/pics/people/registones/time_chair.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_CainHole[] = INCGFX_U32("graphics/object_events/pics/people/registones/cain_hole.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_CainHole[] = INCGFX_U16("graphics/object_events/palettes/registones/cain_hole.pal", ".gbapal");
@@ -37,8 +41,16 @@ static const struct SpriteFrameImage sPicTable_Nathaniel[] = {
     overworld_ascending_frames(gObjectEventPic_Nathaniel, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Conqueror[] = {
+    overworld_ascending_frames(gObjectEventPic_Conqueror, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_NathanielSeated[] = {
     overworld_frame(gObjectEventPic_NathanielSeated, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_ConquerorSeated[] = {
+    overworld_frame(gObjectEventPic_ConquerorSeated, 4, 4, 0),
 };
 
 static const struct SpriteFrameImage sPicTable_TimeChair[] = {
@@ -151,6 +163,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nathaniel = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Conqueror = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_CONQUEROR,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Conqueror,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NathanielSeated = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_NATHANIEL,
@@ -167,6 +198,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NathanielSeated = 
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Inanimate,
     .images = sPicTable_NathanielSeated,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ConquerorSeated = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_CONQUEROR_SEATED,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_L,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_ConquerorSeated,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 

@@ -2957,6 +2957,53 @@ const u16 gTilesetPalettes_TheVoidFar[][16] =
 
 // end of TheVoid
 
+// Blacklist room: EveryChair
+const u32 gTilesetTiles_EveryChair[] = INCGFX_U32("data/tilesets/primary/every_chair/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_EveryChair[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/every_chair/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_EveryChairFar[] = INCGFX_U32("data/tilesets/secondary/every_chair/tiles.png", ".4bpp.fastSmol", "-num_tiles 123 -Wnum_tiles");
+
+const u16 gTilesetPalettes_EveryChairFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/every_chair/palettes/15.pal", ".gbapal"),
+};
+
+// end of EveryChair
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

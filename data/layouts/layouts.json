@@ -9734,6 +9734,17 @@
       "border_filepath": "data/layouts/TheVoid/border.bin",
       "blockdata_filepath": "data/layouts/TheVoid/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_EVERY_CHAIR",
+      "name": "EveryChair_Layout",
+      "width": 15,
+      "height": 42,
+      "primary_tileset": "gTileset_EveryChair",
+      "secondary_tileset": "gTileset_EveryChairFar",
+      "border_filepath": "data/layouts/EveryChair/border.bin",
+      "blockdata_filepath": "data/layouts/EveryChair/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

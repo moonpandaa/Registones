@@ -252,6 +252,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "DinnerAtLast_EventScript_Franklin",
       "flag": "FLAG_TEMP_1C"
+    },
+    {
+      "local_id": "LOCALID_CONQ_LAB",
+      "graphics_id": "OBJ_EVENT_GFX_NATHANIEL",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_1D"
     }
   ],
   "warp_events": [

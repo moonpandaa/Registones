@@ -10,6 +10,7 @@
 #include "battle_scripts.h"
 #include "battle_move_resolution.h"
 #include "constants/battle.h"
+#include "constants/opponents.h"
 #include "constants/battle_string_ids.h"
 #include "constants/abilities.h"
 #include "constants/items.h"
@@ -1191,11 +1192,34 @@ static bool32 HandleEndTurnSecondEventBlock(struct BattleCalcValues *cv, enum Ba
     return effect;
 }
 
+// Registones: in the CONQUEROR's hall time turns round every third turn, and a clock warns you one turn before
+static bool32 TryTurnTimeAround(void)
+{
+    u32 turn = gBattleResults.battleTurnCounter + 1;
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || TRAINER_BATTLE_PARAM.opponentA != TRAINER_CONQUEROR || turn % 3 == 1)
+        return FALSE;
+
+    if (turn % 3 == 2)
+    {
+        BattleScriptCall(BattleScript_TheClockTicks);
+        return TRUE;
+    }
+
+    gFieldTimers.trickRoomTimer = 0;
+    gFieldStatuses ^= STATUS_FIELD_TRICK_ROOM;
+    BattleScriptCall((gFieldStatuses & STATUS_FIELD_TRICK_ROOM) ? BattleScript_TimeRunsBackwards : BattleScript_TimeRunsForwards);
+    return TRUE;
+}
+
 static bool32 HandleEndTurnTrickRoom(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
 
     gBattleStruct->eventState.endTurn++;
+
+    if (TryTurnTimeAround())
+        return TRUE;
 
     if (gFieldTimers.trickRoomTimer > 0 && --gFieldTimers.trickRoomTimer == 0)
     {

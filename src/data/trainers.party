@@ -21977,6 +21977,77 @@ Timid Nature
 - Sludge Bomb
 - Nasty Plot
 
+=== TRAINER_CONQUEROR ===
+Name: NATHANIEL
+Class: Conqueror
+Pic: Conqueror
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+
+Iron Bundle @ Focus Sash
+Level: 97
+Ability: Quark Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Freeze-Dry
+- Hydro Pump
+- Icy Wind
+- Encore
+
+Runerigus @ Leftovers
+Level: 97
+Ability: Wandering Spirit
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Relaxed Nature
+- Earthquake
+- Shadow Claw
+- Will-O-Wisp
+- Protect
+
+Blaziken @ Life Orb
+Level: 98
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Thunder Punch
+- Protect
+
+Dusknoir @ Sitrus Berry
+Level: 98
+Ability: Deaths Due
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Brave Nature
+- Shadow Punch
+- Earthquake
+- Ice Punch
+- Pain Split
+
+Slowking @ Assault Vest
+Level: 98
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Quiet Nature
+- Future Sight
+- Surf
+- Flamethrower
+- Ice Beam
+
+Dialga @ Lum Berry
+Level: 99
+Ability: Time Loop
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Roar Of Time
+- Flash Cannon
+- Aura Sphere
+- Earth Power
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -28325,6 +28396,78 @@ Timid Nature
 - Ice Beam
 - Sludge Bomb
 - Nasty Plot
+
+=== TRAINER_CONQUEROR ===
+Name: NATHANIEL
+Class: Conqueror
+Pic: Conqueror
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+Difficulty: Easy
+
+Iron Bundle @ Focus Sash
+Level: 97
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Freeze-Dry
+- Hydro Pump
+- Icy Wind
+- Encore
+
+Runerigus @ Leftovers
+Level: 97
+Ability: Wandering Spirit
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 0 Spe
+Relaxed Nature
+- Earthquake
+- Shadow Claw
+- Will-O-Wisp
+- Protect
+
+Blaziken @ Life Orb
+Level: 98
+Ability: Speed Boost
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Thunder Punch
+- Protect
+
+Dusknoir @ Sitrus Berry
+Level: 98
+Ability: Deaths Due
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 0 Spe
+Brave Nature
+- Shadow Punch
+- Earthquake
+- Ice Punch
+- Pain Split
+
+Slowking @ Assault Vest
+Level: 98
+Ability: Regenerator
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 0 Spe
+Quiet Nature
+- Future Sight
+- Surf
+- Flamethrower
+- Ice Beam
+
+Dialga @ Lum Berry
+Level: 99
+Ability: Time Loop
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Roar Of Time
+- Flash Cannon
+- Aura Sphere
+- Earth Power
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

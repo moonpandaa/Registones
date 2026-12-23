@@ -424,6 +424,15 @@ const u16 gMetatileAttributes_TheVoidFar[] = INCBIN_U16("data/tilesets/secondary
 
 // end of TheVoid
 
+// Blacklist room: EveryChair
+const u16 gMetatiles_EveryChair[] = INCBIN_U16("data/tilesets/primary/every_chair/metatiles.bin");
+const u16 gMetatileAttributes_EveryChair[] = INCBIN_U16("data/tilesets/primary/every_chair/metatile_attributes.bin");
+
+const u16 gMetatiles_EveryChairFar[] = INCBIN_U16("data/tilesets/secondary/every_chair/metatiles.bin");
+const u16 gMetatileAttributes_EveryChairFar[] = INCBIN_U16("data/tilesets/secondary/every_chair/metatile_attributes.bin");
+
+// end of EveryChair
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 
