@@ -82,7 +82,35 @@ EventScript_ObtainedSomeonesItem::
 	setvar VAR_RESULT, TRUE
 	return
 
+@ Registones: a present never gets lost. If the BAG is full, it goes to the PC
 EventScript_NoRoomForItem::
+	addpcitem VAR_0x8006, VAR_0x8001
+	goto_if_eq VAR_RESULT, FALSE, EventScript_NoRoomAnywhere
+	playfanfare MUS_OBTAIN_ITEM
+	compare VAR_0x8001, TRUE
+	goto_if_eq EventScript_NoRoomForItemMessage
+	buffernumberstring 0, VAR_0x8001
+	message gText_ObtainedTheItems
+	goto EventScript_SentItemToPC
+EventScript_NoRoomForItemMessage:
+	goto_if_eq VAR_0x8006, ITEM_MASTERS_MASK, EventScript_SentSomeonesItemToPC
+	goto_if_eq VAR_0x8006, ITEM_ERIKS_RING, EventScript_SentSomeonesItemToPC
+	goto_if_eq VAR_0x8006, ITEM_TOMMYS_SNEAKERS, EventScript_SentSomeonesItemToPC
+	goto_if_eq VAR_0x8006, ITEM_MAGNUS_HELMET, EventScript_SentSomeonesItemToPC
+	message gText_ObtainedTheItem
+	goto EventScript_SentItemToPC
+EventScript_SentSomeonesItemToPC:
+	message gText_ObtainedSomeonesItem
+EventScript_SentItemToPC:
+	delay 10
+	showitemdescription
+	waitfanfare
+	msgbox gText_ItemWentToThePC, MSGBOX_DEFAULT
+	hideitemdescription
+	setvar VAR_RESULT, TRUE
+	return
+
+EventScript_NoRoomAnywhere::
 	setvar VAR_RESULT, FALSE
 	return
 

@@ -572,7 +572,7 @@ MossdeepCity_Text_TwinsInColor:
 	.string "TOMMY says he'll run backwards.$"
 
 MossdeepCity_Text_ExpertShow:
-	.string "I've lived here for forty years, sonny!\p"
+	.string "I've lived here for forty years, kid!\p"
 	.string "Or was it since Tuesday?$"
 
 MossdeepCity_Text_ExpertInColor:

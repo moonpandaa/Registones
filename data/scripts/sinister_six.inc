@@ -1600,7 +1600,7 @@ SixQuest_Text_HawkIn:
 	.string "a very big wingspan, and it's wheezing.$"
 
 SixQuest_Text_Hawk:
-	.string "HAWK: Hold it there, sonny.\p"
+	.string "HAWK: Hold it there, kid.\p"
 	.string "Twenty-six years I built engines for\n"
 	.string "MR. TONY's father. The kid takes over\l"
 	.string "and gets robots. You know what they\l"

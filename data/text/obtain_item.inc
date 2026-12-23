@@ -18,6 +18,10 @@ gText_PutItemInPocket::
 gText_PlayerFoundOneItem::
 	.string "{PLAYER} found one {STR_VAR_2}!$"
 
+gText_ItemWentToThePC::
+	.string "Your BAG is full, so it went\n"
+	.string "to your PC.$"
+
 gText_TooBadBagIsFull::
 	.string "Too bad!\n"
 	.string "The BAG is full…$"

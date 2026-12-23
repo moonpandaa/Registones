@@ -495,6 +495,30 @@ void RemovePCItem(u8 index, u16 count)
         BagPocket_CompactItems(&dummyPocket);
 }
 
+// Registones: takes an item out of the PC by name, for scripts
+bool32 TakePCItem(enum Item itemId, u16 count)
+{
+    struct BagPocket dummyPocket = DUMMY_PC_BAG_POCKET;
+
+    for (u32 i = 0; i < dummyPocket.capacity; i++)
+    {
+        struct ItemSlot slot = BagPocket_GetSlotData(&dummyPocket, i);
+        if (slot.itemId != itemId || slot.quantity < count)
+            continue;
+        if (slot.quantity == count)
+        {
+            BagPocket_SetSlotItemIdAndCount(&dummyPocket, i, ITEM_NONE, 0);
+            BagPocket_CompactItems(&dummyPocket);
+        }
+        else
+        {
+            BagPocket_SetSlotItemIdAndCount(&dummyPocket, i, itemId, slot.quantity - count);
+        }
+        return TRUE;
+    }
+    return FALSE;
+}
+
 void CompactPCItems(void)
 {
     struct BagPocket dummyPocket = DUMMY_PC_BAG_POCKET;

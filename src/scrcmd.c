@@ -637,6 +637,8 @@ bool8 ScrCmd_removeitem(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
 
     gSpecialVar_Result = RemoveBagItem(itemId, quantity);
+    if (!gSpecialVar_Result && GetItemPocket(itemId) == POCKET_KEY_ITEMS) // Registones: it may have gone to the PC
+        gSpecialVar_Result = TakePCItem(itemId, quantity);
     return FALSE;
 }
 
@@ -659,6 +661,8 @@ bool8 ScrCmd_checkitem(struct ScriptContext *ctx)
     Script_RequestEffects(SCREFF_V1);
 
     gSpecialVar_Result = CheckBagHasItem(itemId, quantity);
+    if (!gSpecialVar_Result && GetItemPocket(itemId) == POCKET_KEY_ITEMS) // Registones: it may have gone to the PC
+        gSpecialVar_Result = CheckPCHasItem(itemId, quantity);
     return FALSE;
 }
 
