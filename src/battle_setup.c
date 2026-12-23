@@ -10,6 +10,7 @@
 #include "battle_partner.h"
 #include "battle_tower.h"
 #include "battle_transition.h"
+#include "boss_intro.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -273,6 +274,11 @@ static void Task_BattleStart(u8 taskId)
         }
         break;
     }
+}
+
+bool32 IsBattleStartTask(TaskFunc func)
+{
+    return func == Task_BattleStart;
 }
 
 static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
@@ -942,6 +948,9 @@ enum BattleTransition GetTrainerBattleTransition(void)
     u8 playerLevel;
     u32 trainerId = SanitizeTrainerId(TRAINER_BATTLE_PARAM.opponentA);
     enum TrainerClassID trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
+
+    if (HasBossIntro(TRAINER_BATTLE_PARAM.opponentA))
+        return B_TRANSITION_BOSS;
 
     if (DoesTrainerHaveMugshot(trainerId))
         return B_TRANSITION_MUGSHOT;

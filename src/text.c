@@ -1334,6 +1334,7 @@ static void PrintHugeGlyph(struct TextPrinter *textPrinter)
     struct Window *window = &gWindows[printer->windowId];
     u32 windowWidth = window->window.width * 8;
     u32 windowHeight = window->window.height * 8;
+    u32 top = textPrinter->isHuge == TRUE ? 0 : printer->currentY; // in the message box it fills the box
 
     if (printer->type != WINDOW_TEXT_PRINTER)
     {
@@ -1341,7 +1342,7 @@ static void PrintHugeGlyph(struct TextPrinter *textPrinter)
         return;
     }
 
-    for (u32 y = 0; y < gCurGlyph.height * 2u && y < windowHeight; y++)
+    for (u32 y = 0; y < gCurGlyph.height * 2u && top + y < windowHeight; y++)
     {
         const u32 *rows = (y / 2 < 8) ? gCurGlyph.gfxBufferTop : gCurGlyph.gfxBufferBottom;
 
@@ -1349,7 +1350,7 @@ static void PrintHugeGlyph(struct TextPrinter *textPrinter)
         {
             u32 pixel = (rows[(x / 16) * 8 + (y / 2) % 8] >> ((x / 2) % 8 * 4)) & 0xF;
             u32 left = printer->currentX + x;
-            u8 *dest = &window->tileData[(left / 8 + y / 8 * window->window.width) * TILE_SIZE_4BPP + (y % 8) * 4 + (left % 8) / 2];
+            u8 *dest = &window->tileData[(left / 8 + (top + y) / 8 * window->window.width) * TILE_SIZE_4BPP + ((top + y) % 8) * 4 + (left % 8) / 2];
 
             if (left & 1)
                 *dest = (*dest & 0x0F) | (pixel << 4);
@@ -1587,7 +1588,7 @@ static u16 RenderText(struct TextPrinter *textPrinter)
                 }
             case EXT_CTRL_CODE_HUGE:
                 textPrinter->isHuge = *textPrinter->printerTemplate.currentChar++;
-                if (textPrinter->isHuge)
+                if (textPrinter->isHuge == TRUE) // 2: huge, but from the left
                     CenterHugeLine(textPrinter);
                 return RENDER_REPEAT;
             }

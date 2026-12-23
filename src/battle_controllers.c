@@ -3,6 +3,7 @@
 #include "battle_ai_main.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
+#include "boss_intro.h"
 #include "battle_arena.h"
 #include "battle_controllers.h"
 #include "battle_gfx_sfx_util.h"
@@ -2244,8 +2245,14 @@ static void Controller_WaitForStatusAnimation(enum BattlerId battler)
 
 static void Controller_WaitForTrainerPic(enum BattlerId battler)
 {
-    if (gSprites[gBattleStruct->trainerSlideSpriteIds[battler]].callback == SpriteCallbackDummy)
+    struct Sprite *sprite = &gSprites[gBattleStruct->trainerSlideSpriteIds[battler]];
+
+    if (sprite->callback == SpriteCallbackDummy)
+    {
+        if (!IsOnPlayerSide(battler))
+            TryStartBossMove(sprite, battler);
         BtlController_Complete(battler);
+    }
 }
 
 void Controller_WaitForString(enum BattlerId battler)

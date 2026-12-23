@@ -3,6 +3,7 @@
 #include "battle_transition.h"
 #include "battle_transition_frontier.h"
 #include "bg.h"
+#include "boss_intro.h"
 #include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
@@ -361,6 +362,7 @@ static const TaskFunc sTasks_Main[B_TRANSITION_COUNT] =
     [B_TRANSITION_GRID_SQUARES] = Task_GridSquares,
     [B_TRANSITION_ANGLED_WIPES] = Task_AngledWipes,
     [B_TRANSITION_MUGSHOT] = Task_Mugshot,
+    [B_TRANSITION_BOSS] = Task_BossIntro,
     [B_TRANSITION_AQUA] = Task_Aqua,
     [B_TRANSITION_MAGMA] = Task_Magma,
     [B_TRANSITION_REGICE] = Task_Regice,
@@ -1039,6 +1041,11 @@ static void LaunchBattleTransitionTask(u8 transitionId)
     u8 taskId = CreateTask(Task_BattleTransition, 2);
     gTasks[taskId].tTransitionId = transitionId;
     sTransitionData = AllocZeroed(sizeof(*sTransitionData));
+}
+
+bool32 IsBattleTransitionTask(TaskFunc func)
+{
+    return func == Task_BattleTransition;
 }
 
 static void Task_BattleTransition(u8 taskId)
