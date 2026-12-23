@@ -539,6 +539,17 @@ enum
     OBJ_EVENT_GFX_MAN_IN_PERIL_HEAD, // Registones: "Old Man in Peril"
     OBJ_EVENT_GFX_PIET, // Registones: "Delivery Run"
     OBJ_EVENT_GFX_FRANKLIN, // Registones: the baby in the lab
+    // Registones: the school in SALEM CITY
+    OBJ_EVENT_GFX_KITTY,
+    OBJ_EVENT_GFX_BOBBY,
+    OBJ_EVENT_GFX_JEAN,
+    OBJ_EVENT_GFX_WAR_HERO,
+    OBJ_EVENT_GFX_HEADMASTER,
+    OBJ_EVENT_GFX_HEADMASTER_WIRED,
+    OBJ_EVENT_GFX_WADE_SIT,
+    OBJ_EVENT_GFX_SNEAKER,
+    OBJ_EVENT_GFX_SHIELD,
+    OBJ_EVENT_GFX_FOUND,
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones
@@ -853,6 +864,15 @@ enum
 #define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
 #define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198
 #define OBJ_EVENT_PAL_TAG_ARNIM_FACE               0x1199
+// Registones: palettes for the school in SALEM CITY
+#define OBJ_EVENT_PAL_TAG_KITTY                    0x119A
+#define OBJ_EVENT_PAL_TAG_BOBBY                    0x119B
+#define OBJ_EVENT_PAL_TAG_JEAN                     0x119C
+#define OBJ_EVENT_PAL_TAG_WAR_HERO                 0x119D
+#define OBJ_EVENT_PAL_TAG_HEADMASTER               0x119E
+#define OBJ_EVENT_PAL_TAG_SNEAKER                  0x119F
+#define OBJ_EVENT_PAL_TAG_SHIELD                   0x11A0
+#define OBJ_EVENT_PAL_TAG_FOUND                    0x11A1
 #define OBJ_EVENT_PAL_TAG_GREY_MACHAMP             0x11F0 // Registones
 #define OBJ_EVENT_PAL_TAG_GIANT_HAND               0x11F1 // Registones
 #define OBJ_EVENT_PAL_TAG_IVORY_PIECE              0x11F2 // Registones

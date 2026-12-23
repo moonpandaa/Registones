@@ -684,21 +684,21 @@
 #define FLAG_ITEM_BUNKER_4                              0x272 // Registones: under the lab
 #define FLAG_ITEM_BUNKER_5                              0x273 // Registones: under the lab
 #define FLAG_HIDE_BUNKER_ELECTRODE                      0x274 // Registones: under the lab
-#define FLAG_UNUSED_0x275  0x275 // Unused Flag
-#define FLAG_UNUSED_0x276  0x276 // Unused Flag
-#define FLAG_UNUSED_0x277  0x277 // Unused Flag
-#define FLAG_UNUSED_0x278  0x278 // Unused Flag
-#define FLAG_UNUSED_0x279  0x279 // Unused Flag
-#define FLAG_UNUSED_0x27A  0x27A // Unused Flag
-#define FLAG_UNUSED_0x27B  0x27B // Unused Flag
-#define FLAG_UNUSED_0x27C  0x27C // Unused Flag
-#define FLAG_UNUSED_0x27D  0x27D // Unused Flag
-#define FLAG_UNUSED_0x27E  0x27E // Unused Flag
-#define FLAG_UNUSED_0x27F  0x27F // Unused Flag
-#define FLAG_UNUSED_0x280  0x280 // Unused Flag
-#define FLAG_UNUSED_0x281  0x281 // Unused Flag
-#define FLAG_UNUSED_0x282  0x282 // Unused Flag
-#define FLAG_UNUSED_0x283  0x283 // Unused Flag
+#define FLAG_MET_HEADMASTER                             0x275 // Registones: the school in SALEM CITY. He knew your name before you said it
+#define FLAG_STEEL_SCHOOL_WELCOME                       0x276 // Registones: the school in SALEM CITY. WADE has found the front door
+#define FLAG_STEEL_SCHOOL_TURNED_AROUND                 0x277 // Registones: the school in SALEM CITY. Your feet did what the loudspeaker said
+#define FLAG_STEEL_SCHOOL_CODE                          0x278 // Registones: the school in SALEM CITY. JEAN has read the number
+#define FLAG_STEEL_SCHOOL_GATE_OPEN                     0x279 // Registones: the school in SALEM CITY
+#define FLAG_STEEL_SCHOOL_QUIET                         0x27A // Registones: the school in SALEM CITY. WADE has seen to the loudspeaker
+#define FLAG_STEEL_SCHOOL_BOBBY                         0x27B // Registones: the school in SALEM CITY. He is out of the freezer
+#define FLAG_STEEL_SCHOOL_STEAM_GONE                    0x27C // Registones: the school in SALEM CITY
+#define FLAG_STEEL_SCHOOL_VAULT_OPEN                    0x27D // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_1                        0x27E // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_2                        0x27F // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_3                        0x280 // Registones: the school in SALEM CITY
+#define FLAG_ITEM_STEEL_SCHOOL_4                        0x281 // Registones: the school in SALEM CITY
+#define FLAG_RECEIVED_WADE_LEFTOVERS                    0x282 // Registones: the school in SALEM CITY. Half a taco
+#define FLAG_ASKED_ABOUT_HIDDEN_GIFTS                   0x283 // Registones: the school in SALEM CITY. The headmaster has explained it
 #define FLAG_UNUSED_0x284  0x284 // Unused Flag
 #define FLAG_DINNER_MET_BEN            0x285 // Registones: "Dinner at Last"
 #define FLAG_DINNER_KID_TENT           0x286 // Registones: "Dinner at Last"
@@ -1262,13 +1262,13 @@
 #define FLAG_NAMOOR_PEARL                   0x4B5 // Registones: you carry the pearl for SUSAN
 #define FLAG_NAMOOR_ANSWER                  0x4B6 // Registones: you carry her answer
 #define FLAG_NAMOOR_DONE                    0x4B7 // Registones: he gave you LAPRAS
-#define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
-#define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
-#define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag
-#define FLAG_UNUSED_0x4BB                                           0x4BB // Unused Flag
-#define FLAG_UNUSED_0x4BC                                           0x4BC // Unused Flag
-#define FLAG_UNUSED_0x4BD                                           0x4BD // Unused Flag
-#define FLAG_UNUSED_0x4BE                                           0x4BE // Unused Flag
+#define FLAG_SCHOOL_DAY                     0x4B8 // Registones: CHARLES asked you to help on a hard TUESDAY
+#define FLAG_KITTY_LEFT_CLOCK               0x4B9 // Registones: she giggled in the clock
+#define FLAG_KITTY_LEFT_SOUP                0x4BA // Registones: she giggled in the soup
+#define FLAG_KITTY_FOUND                    0x4BB // Registones: you kept looking
+#define FLAG_BOBBY_LET_IT_OUT               0x4BC // Registones: the battle in the bedroom
+#define FLAG_JEAN_IS_QUIET                  0x4BD // Registones: you thought of one quiet thing
+#define FLAG_SCHOOL_GIFT_USED               0x4BE // Registones: CHARLES brought out one hidden GIFT
 #define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
 #define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
 #define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag

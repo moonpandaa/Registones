@@ -692,3 +692,6 @@ gSpecials::
 	def_special GetPersonAt
 	def_special DidPlayerLeavePimmsLab
 	def_special HideFrontPage
+	def_special SetSchoolBlocks
+	def_special KeepMoving
+	def_special BringOutHiddenGift

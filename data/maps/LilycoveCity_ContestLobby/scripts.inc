@@ -994,9 +994,9 @@ LilycoveCity_ContestLobby_Text_ShouldITakePaintingToMuseum:
 	.string "What do you think? I'm confident in\n"
 	.string "what I've done, but do you like it?\p"
 	.string "A work of this caliber, it wouldn't look\n"
-	.string "out of place in an art museum.\p"
-	.string "Huh? An art museum really is looking\n"
-	.string "for paintings?\p"
+	.string "out of place on a wall!\p"
+	.string "Huh? The school on the hill really is\n"
+	.string "looking for paintings?\p"
 	.string "Do you think I should take this there?$"
 
 LilycoveCity_ContestLobby_Text_IllTakePaintingToMuseum:
@@ -1027,7 +1027,7 @@ LilycoveCity_ContestLobby_Text_TakeHomeButIdLikeToTakeToMuseum:
 	.string "Oh… Then, I guess I'll just take\n"
 	.string "this home with me…\p"
 	.string "But, you know, I would like to take\n"
-	.string "this to the art museum… Okay?$"
+	.string "this to the school… Okay?$"
 
 LilycoveCity_ContestLobby_Text_FineThatsTheWayItIs:
 	.string "Oh, fine, that's the way it is.\n"

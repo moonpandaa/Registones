@@ -15,7 +15,8 @@
 #define PARTNER_JAMES_BUNKER_ARMAROUGE 9
 #define PARTNER_JAMES_BUNKER_EMPOLEON 10
 #define PARTNER_JAMES_BUNKER_CHESNAUGHT 11
-// 12 belongs to the post-game
+// Registones: WADE, in the steel school
+#define PARTNER_WADE 12
 #define PARTNER_PETER 13
 #define PARTNER_EDDY 14
 #define PARTNER_COUNT 15

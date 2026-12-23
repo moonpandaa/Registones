@@ -3050,6 +3050,80 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .formChangeTable = sGalladeFormChangeTable,
     },
 
+    // Registones: WADE's. The colours were its own idea
+    [SPECIES_GALLADE_WADE] =
+    {
+        .baseHP        = 68,
+        .baseAttack    = 125,
+        .baseDefense   = 65,
+        .baseSpeed     = 80,
+        .baseSpAttack  = 65,
+        .baseSpDefense = 115,
+        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_FIGHTING),
+        .catchRate = 3,
+    #if P_UPDATED_EXP_YIELDS >= GEN_8
+        .expYield = 259,
+    #elif P_UPDATED_EXP_YIELDS >= GEN_5
+        .expYield = 233,
+    #else
+        .expYield = 208,
+    #endif
+        .evYield_Attack = 3,
+        .genderRatio = MON_MALE,
+        .eggCycles = 20,
+        .friendship = 35,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = RALTS_FAMILY_EGG_GROUPS,
+        .abilities = { ABILITY_REGENERATOR, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Gallade"),
+        .cryId = CRY_GALLADE,
+        .natDexNum = NATIONAL_DEX_GALLADE,
+        .categoryName = _("Blade"),
+        .height = 16,
+        .weight = 520,
+        .description = COMPOUND_STRING(
+            "A Gallade with a red mask and terrible\n"
+            "manners. Cut it and it heals. Beat it\n"
+            "and it gets up again and bows. Nobody\n"
+            "has ever asked it to bow."),
+        .pokemonScale = 259,
+        .pokemonOffset = 1,
+        .trainerScale = 296,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_Gallade,
+        .frontPicSize = MON_COORDS_SIZE(56, 64),
+        .frontPicYOffset = 1,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 20),
+        ),
+        .frontAnimId = ANIM_H_VIBRATE,
+        .backPic = gMonBackPic_Gallade,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 5,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_GalladeWade,
+        .shinyPalette = gMonShinyPalette_GalladeWade,
+        .iconSprite = gMonIcon_Gallade,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(4, 13, SHADOW_SIZE_L)
+        FOOTPRINT(Gallade)
+        OVERWORLD(
+            sPicTable_Gallade,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_GalladeWade,
+            gShinyOverworldPalette_GalladeWade
+        )
+        .levelUpLearnset = sGalladeLevelUpLearnset,
+        .teachableLearnset = sGalladeTeachableLearnset,
+        .formSpeciesIdTable = sGalladeFormSpeciesIdTable,
+    },
+
 #if P_MEGA_EVOLUTIONS
     [SPECIES_GALLADE_MEGA] =
     {

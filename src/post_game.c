@@ -22,7 +22,12 @@
 // 5 = the lights are on, and somebody knows you are there
 // 6 = JAMES has said goodbye to the chair
 // 7 = ARNIM is unplugged (only until the scene in the lab)
-// 8 = the bunker is yours
+// 8 = the bunker is yours, and WADE is knocking on a door in SALEM CITY
+// 9 = the school is empty
+// 10 = KITTY came out of the wall
+// 11 = you have been in STRIKE's steel school. WADE comes along whenever you go in, until 12
+// 12 = STRIKE has said his last word (only until the scene in the real school)
+// 13 = everybody is home
 
 struct RegiHome
 {
@@ -66,7 +71,9 @@ u32 GetPostGameLevelCap(void)
         return 70;
     if (VarGet(VAR_POST_GAME_STATE) < 7)
         return 75;
-    return 80;
+    if (VarGet(VAR_POST_GAME_STATE) < 12)
+        return 80;
+    return 85;
 }
 
 // Script use: specialvar VAR_RESULT, CountCaughtRegis. STR_VAR_1 = how many came along, STR_VAR_2 = how many are still out there
@@ -206,4 +213,126 @@ void SetArnimFace(void)
 void LeaveCompanionBehind(void)
 {
     ClearFollowerNPCData();
+}
+
+// STRIKE's men were here
+static const struct BunkerBlock sBlocks_EmptySchool[] =
+{
+    {29, 2, 0x6A8}, {30, 2, 0x6A9}, {29, 3, 0x6AA}, {30, 3, 0x6AB}, {14, 12, 0x6AC}, {14, 13, 0x6AD},
+    {14, 14, 0x2AE}, {4, 18, 0x6AF}, {7, 18, 0x6B0}, {27, 18, 0x6B1}, {28, 18, 0x6B2}, {30, 18, 0x6B3},
+    {4, 19, 0x6B4}, {7, 19, 0x6B5}, {7, 20, 0x6B0}, {9, 20, 0x6B0}, {7, 21, 0x6B5}, {9, 21, 0x6B5},
+};
+
+// The gate is up
+static const struct BunkerBlock sBlocks_GateOpen[] =
+{
+    {16, 11, 0x2A4}, {17, 11, 0x2A5}, {18, 11, 0x2A6}, {19, 11, 0x2A7}, {16, 12, 0x2A8}, {17, 12, 0x231},
+    {18, 12, 0x225}, {19, 12, 0x2A9},
+};
+
+// BOBBY had an idea about the steam
+static const struct BunkerBlock sBlocks_SteamGone[] =
+{
+    {17, 6, 0x2AA}, {18, 6, 0x2AB}, {19, 6, 0x2AC}, {17, 7, 0x2AD}, {18, 7, 0x2AE}, {19, 7, 0x2AF},
+};
+
+// Somebody said the magic word (the steam is gone here too)
+static const struct BunkerBlock sBlocks_VaultOpen[] =
+{
+    {17, 4, 0x6B0}, {18, 4, 0x6B1}, {19, 4, 0x6B2}, {17, 5, 0x6B3}, {18, 5, 0x2B4}, {19, 5, 0x6B5},
+    {17, 6, 0x2AA}, {18, 6, 0x2AB}, {19, 6, 0x2AC}, {17, 7, 0x2AD}, {18, 7, 0x2AE}, {19, 7, 0x2AF},
+};
+
+// What is left of the loudspeaker
+static const struct BunkerBlock sBlocks_LoudspeakerBroken[] =
+{
+    {16, 5, 0x6B6},
+};
+
+// The freezer is open
+static const struct BunkerBlock sBlocks_FreezerOpen[] =
+{
+    {25, 13, 0x6B7}, {26, 13, 0x6B8}, {25, 14, 0x6B9}, {26, 14, 0x6BA},
+};
+
+// LOGAN's door
+static const struct BunkerBlock sBlocks_WayOut[] =
+{
+    {17, 22, 0x2BB}, {18, 22, 0x2BC}, {17, 23, 0x6BD}, {18, 23, 0x6BE},
+};
+
+// Every light on the wall is out
+static const struct BunkerBlock sBlocks_MachineOff[] =
+{
+    {7, 1, 0x728}, {11, 1, 0x729}, {6, 2, 0x72A}, {7, 2, 0x72B}, {12, 2, 0x72C}, {13, 2, 0x72D},
+    {15, 2, 0x72E}, {4, 3, 0x72F}, {5, 3, 0x730}, {7, 3, 0x731}, {8, 3, 0x732}, {9, 3, 0x733},
+    {12, 3, 0x734}, {15, 3, 0x735}, {16, 3, 0x736}, {3, 4, 0x737}, {4, 4, 0x738}, {7, 4, 0x739},
+    {14, 4, 0x73A}, {16, 4, 0x73B}, {3, 5, 0x73C}, {14, 5, 0x73D}, {17, 5, 0x73E}, {2, 6, 0x73F},
+    {3, 6, 0x740}, {5, 6, 0x741}, {7, 6, 0x742}, {8, 6, 0x743}, {9, 6, 0x744}, {11, 6, 0x745},
+    {12, 6, 0x746}, {13, 6, 0x747}, {14, 6, 0x748}, {15, 6, 0x749}, {16, 6, 0x74A}, {17, 6, 0x74B},
+    {2, 7, 0x74C}, {3, 7, 0x74D}, {5, 7, 0x74E}, {8, 7, 0x74F}, {9, 7, 0x750}, {10, 7, 0x751},
+    {11, 7, 0x752}, {12, 7, 0x753}, {3, 8, 0x754}, {5, 8, 0x755}, {16, 8, 0x756}, {2, 9, 0x757},
+    {4, 9, 0x758}, {17, 9, 0x694}, {17, 10, 0x759}, {18, 10, 0x75A}, {3, 11, 0x75B}, {4, 11, 0x75C},
+    {17, 11, 0x75D}, {18, 11, 0x75E}, {3, 12, 0x75F}, {4, 12, 0x760}, {16, 12, 0x761}, {17, 12, 0x762},
+    {3, 13, 0x763}, {6, 13, 0x764}, {7, 13, 0x765}, {14, 13, 0x766}, {4, 14, 0x767}, {5, 14, 0x768},
+    {7, 14, 0x769}, {15, 14, 0x76A}, {6, 15, 0x76B}, {8, 15, 0x76C}, {14, 16, 0x76D},
+};
+
+// Script use: setvar VAR_0x8004, <SCHOOL_BLOCKS_...>; special SetSchoolBlocks. Needs special DrawWholeMapView after it when the map is on screen
+void SetSchoolBlocks(void)
+{
+    static const struct
+    {
+        const struct BunkerBlock *blocks;
+        u32 count;
+    } sChanges[] =
+    {
+        [SCHOOL_BLOCKS_EMPTY_SCHOOL]       = {sBlocks_EmptySchool, ARRAY_COUNT(sBlocks_EmptySchool)},
+        [SCHOOL_BLOCKS_GATE_OPEN]          = {sBlocks_GateOpen, ARRAY_COUNT(sBlocks_GateOpen)},
+        [SCHOOL_BLOCKS_STEAM_GONE]         = {sBlocks_SteamGone, ARRAY_COUNT(sBlocks_SteamGone)},
+        [SCHOOL_BLOCKS_VAULT_OPEN]         = {sBlocks_VaultOpen, ARRAY_COUNT(sBlocks_VaultOpen)},
+        [SCHOOL_BLOCKS_LOUDSPEAKER_BROKEN] = {sBlocks_LoudspeakerBroken, ARRAY_COUNT(sBlocks_LoudspeakerBroken)},
+        [SCHOOL_BLOCKS_FREEZER_OPEN]       = {sBlocks_FreezerOpen, ARRAY_COUNT(sBlocks_FreezerOpen)},
+        [SCHOOL_BLOCKS_WAY_OUT]            = {sBlocks_WayOut, ARRAY_COUNT(sBlocks_WayOut)},
+        [SCHOOL_BLOCKS_MACHINE_OFF]        = {sBlocks_MachineOff, ARRAY_COUNT(sBlocks_MachineOff)},
+    };
+    u32 i;
+
+    for (i = 0; i < sChanges[gSpecialVar_0x8004].count; i++)
+    {
+        const struct BunkerBlock *block = &sChanges[gSpecialVar_0x8004].blocks[i];
+        MapGridSetMetatileIdAt(block->x + MAP_OFFSET, block->y + MAP_OFFSET, block->metatile);
+    }
+}
+
+// Script use: setvar VAR_0x8005, <local id>; special KeepMoving. That object's own animation goes on while a script has everybody else standing still
+void KeepMoving(void)
+{
+    u32 objectId = GetObjectEventIdByLocalId(gSpecialVar_0x8005);
+
+    if (objectId < OBJECT_EVENTS_COUNT)
+        gSprites[gObjectEvents[objectId].spriteId].animPaused = FALSE;
+}
+
+// Script use: setvar VAR_0x8004, <party slot>; specialvar VAR_RESULT, BringOutHiddenGift
+// STR_VAR_1 = the POKeMON, STR_VAR_2 = its ability from now on
+u16 BringOutHiddenGift(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    enum Ability hidden = gSpeciesInfo[species].abilities[NUM_NORMAL_ABILITY_SLOTS];
+    u32 abilityNum = NUM_NORMAL_ABILITY_SLOTS;
+
+    if (GetMonData(mon, MON_DATA_IS_EGG))
+        return HIDDEN_GIFT_EGG;
+    GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    if (hidden == ABILITY_NONE)
+        return HIDDEN_GIFT_NONE;
+    StringCopy(gStringVar2, gAbilitiesInfo[hidden].name);
+    if (GetMonAbility(mon) == hidden)
+        return HIDDEN_GIFT_ALREADY;
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+    CalculateMonStats(mon);
+    return HIDDEN_GIFT_DONE;
 }

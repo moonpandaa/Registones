@@ -1709,6 +1709,7 @@ enum __attribute__((packed)) Species
     SPECIES_ANTON, // Registones: DR. PIMM's DURANT
     SPECIES_EGO, // Registones: the living planet
     SPECIES_TRUNK, // Registones: the SUDOWOODO of QUILL's crew
+    SPECIES_GALLADE_WADE, // Registones: red and black, and it always gets back up
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

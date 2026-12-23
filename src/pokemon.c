@@ -5158,6 +5158,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
         case TRAINER_CLASS_MAJOR:
+        case TRAINER_CLASS_COLONEL:
         case TRAINER_CLASS_HIS:
             return MUS_RS_VS_GENERAL;
         case TRAINER_CLASS_LERNA_DR:
@@ -5184,6 +5185,7 @@ u16 GetBattleBGM(void)
             return MUS_RS_MISCHIEF;
         case TRAINER_CLASS_LERNA:
         case TRAINER_CLASS_LAB_GUARD:
+        case TRAINER_CLASS_SUBSTITUTE:
             return MUS_VS_AQUA_MAGMA;
         case TRAINER_CLASS_WARLORD:
             return MUS_RS_VS_HE;

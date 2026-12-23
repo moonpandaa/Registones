@@ -105,7 +105,7 @@ SignatureLessons_EventScript_Finished::
 	end
 
 SignatureLessons_Text_Offer:
-	.string "HEADMASTER: The people you fought\n"
+	.string "CHARLES: The people you fought\n"
 	.string "taught their POKéMON strange things.\p"
 	.string "I've been inside most of their heads.\n"
 	.string "I know how they did it.\p"
@@ -113,73 +113,73 @@ SignatureLessons_Text_Offer:
 	.string "and I'll teach it. Shall we?$"
 
 SignatureLessons_Text_WhoWillStay:
-	.string "HEADMASTER: Who will stay for class?$"
+	.string "CHARLES: Who will stay for class?$"
 
 SignatureLessons_Text_ICanTeach:
-	.string "HEADMASTER: Ah, {STR_VAR_1}! This is\n"
+	.string "CHARLES: Ah, {STR_VAR_1}! This is\n"
 	.string "what {STR_VAR_3}'s could do.\p"
 	.string "{STR_VAR_2}. It will take\n"
 	.string "about 1000 of your steps.\p"
 	.string "Will you leave {STR_VAR_1} here?$"
 
 SignatureLessons_Text_ComeBack:
-	.string "HEADMASTER: Go for a long walk.\n"
+	.string "CHARLES: Go for a long walk.\n"
 	.string "{STR_VAR_1} is already in its seat.$"
 
 SignatureLessons_Text_NotToday:
-	.string "HEADMASTER: Another day, then.\n"
+	.string "CHARLES: Another day, then.\n"
 	.string "I knew you'd say that.$"
 
 SignatureLessons_Text_Egg:
-	.string "HEADMASTER: It's asleep in there.\n"
+	.string "CHARLES: It's asleep in there.\n"
 	.string "It's dreaming about soup.$"
 
 SignatureLessons_Text_NoLesson:
-	.string "HEADMASTER: Nobody you fought ever\n"
+	.string "CHARLES: Nobody you fought ever\n"
 	.string "taught one like {STR_VAR_1} a trick.\p"
 	.string "Think of the LEADERS, the LEAGUE and\n"
 	.string "the BLACK HAND. Who was their best?$"
 
 SignatureLessons_Text_Forbidden:
-	.string "HEADMASTER: …No.\p"
+	.string "CHARLES: …No.\p"
 	.string "I looked at how that one was done.\n"
 	.string "I won't teach it to anybody.$"
 
 SignatureLessons_Text_AlreadyKnows:
-	.string "HEADMASTER: {STR_VAR_1} already knows\n"
+	.string "CHARLES: {STR_VAR_1} already knows\n"
 	.string "it. It's quite proud of itself.$"
 
 SignatureLessons_Text_Mail:
-	.string "HEADMASTER: It's carrying a letter.\n"
+	.string "CHARLES: It's carrying a letter.\n"
 	.string "Take that off, and I won't peek.$"
 
 SignatureLessons_Text_LastOne:
-	.string "HEADMASTER: Then who would walk home\n"
+	.string "CHARLES: Then who would walk home\n"
 	.string "with you? Bring one more POKéMON.$"
 
 SignatureLessons_Text_Started:
-	.string "HEADMASTER: {STR_VAR_1} has only just\n"
+	.string "CHARLES: {STR_VAR_1} has only just\n"
 	.string "started. It thinks about you a lot.\p"
 	.string "Do you want it back already?$"
 
 SignatureLessons_Text_Halfway:
-	.string "HEADMASTER: {STR_VAR_1} nearly has it.\n"
+	.string "CHARLES: {STR_VAR_1} nearly has it.\n"
 	.string "It broke a window this morning!\p"
 	.string "Do you want it back already?$"
 
 SignatureLessons_Text_BackEarly:
-	.string "HEADMASTER: Off you go, {STR_VAR_1}.\n"
+	.string "CHARLES: Off you go, {STR_VAR_1}.\n"
 	.string "Next time we start from page one.$"
 
 SignatureLessons_Text_KeepAtIt:
-	.string "HEADMASTER: Good. Back to class!$"
+	.string "CHARLES: Good. Back to class!$"
 
 SignatureLessons_Text_NoRoom:
-	.string "HEADMASTER: {STR_VAR_1} wants to come,\n"
+	.string "CHARLES: {STR_VAR_1} wants to come,\n"
 	.string "but your party is full.$"
 
 SignatureLessons_Text_ItIsReady:
-	.string "HEADMASTER: You're just in time.\n"
+	.string "CHARLES: You're just in time.\n"
 	.string "{STR_VAR_1} wants to show you.$"
 
 SignatureLessons_Text_Learned:
@@ -187,5 +187,5 @@ SignatureLessons_Text_Learned:
 	.string "ability, {STR_VAR_2}!$"
 
 SignatureLessons_Text_UseItWell:
-	.string "HEADMASTER: {STR_VAR_3} used it to win.\n"
+	.string "CHARLES: {STR_VAR_3} used it to win.\n"
 	.string "I think you'll use it better.$"

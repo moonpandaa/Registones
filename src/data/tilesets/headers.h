@@ -679,6 +679,39 @@ const struct Tileset gTileset_LeagueArmageddon =
     .callback = InitTilesetAnim_LeagueArmageddon,
 };
 
+const struct Tileset gTileset_SalemSchool =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SalemSchool,
+    .palettes = gTilesetPalettes_SalemSchool,
+    .metatiles = gMetatiles_SalemSchool,
+    .metatileAttributes = gMetatileAttributes_SalemSchool,
+    .callback = InitTilesetAnim_SalemSchool,
+};
+
+const struct Tileset gTileset_StrikesSchool =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_StrikesSchool,
+    .palettes = gTilesetPalettes_StrikesSchool,
+    .metatiles = gMetatiles_StrikesSchool,
+    .metatileAttributes = gMetatileAttributes_StrikesSchool,
+    .callback = InitTilesetAnim_StrikesSchool,
+};
+
+const struct Tileset gTileset_RoundRoom =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoundRoom,
+    .palettes = gTilesetPalettes_RoundRoom,
+    .metatiles = gMetatiles_RoundRoom,
+    .metatileAttributes = gMetatileAttributes_RoundRoom,
+    .callback = InitTilesetAnim_RoundRoom,
+};
+
 const struct Tileset gTileset_Bunker =
 {
     .isCompressed = TRUE,

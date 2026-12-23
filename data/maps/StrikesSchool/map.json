@@ -1,0 +1,43 @@
+{
+  "id": "MAP_STRIKES_SCHOOL",
+  "name": "StrikesSchool",
+  "layout": "LAYOUT_STRIKES_SCHOOL",
+  "music": "MUS_SCHOOL",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_LILYCOVE_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 18,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_STRIKES_ROUND_ROOM",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 17,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_AQUA_HIDEOUT_1F",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 18,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_AQUA_HIDEOUT_1F",
+      "dest_warp_id": "3"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

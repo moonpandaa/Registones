@@ -1698,7 +1698,66 @@ static const union AnimCmd *const sAnimTable_BrokenGauntlet[] = {
     [ANIM_GAUNTLET_STONES + 6] = sAnim_GauntletStones6,
 };
 
+// Registones: the round shield turns while it flies, and the machine's light breathes
+static const union AnimCmd sAnim_SpinningShield[] = { ANIMCMD_FRAME(0, 2), ANIMCMD_FRAME(1, 2), ANIMCMD_FRAME(2, 2), ANIMCMD_FRAME(3, 2), ANIMCMD_JUMP(0) };
+
+static const union AnimCmd *const sAnimTable_SpinningShield[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_SpinningShield,
+    [ANIM_STD_FACE_NORTH] = sAnim_SpinningShield,
+    [ANIM_STD_FACE_WEST] = sAnim_SpinningShield,
+    [ANIM_STD_FACE_EAST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_SOUTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_NORTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_WEST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_EAST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_SpinningShield,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_SpinningShield,
+};
+
+static const union AnimCmd sAnim_Found[] = { ANIMCMD_FRAME(0, 9), ANIMCMD_FRAME(1, 7), ANIMCMD_FRAME(2, 9), ANIMCMD_FRAME(1, 7), ANIMCMD_JUMP(0) };
+
+static const union AnimCmd *const sAnimTable_Found[] = {
+    [ANIM_STD_FACE_SOUTH] = sAnim_Found,
+    [ANIM_STD_FACE_NORTH] = sAnim_Found,
+    [ANIM_STD_FACE_WEST] = sAnim_Found,
+    [ANIM_STD_FACE_EAST] = sAnim_Found,
+    [ANIM_STD_GO_SOUTH] = sAnim_Found,
+    [ANIM_STD_GO_NORTH] = sAnim_Found,
+    [ANIM_STD_GO_WEST] = sAnim_Found,
+    [ANIM_STD_GO_EAST] = sAnim_Found,
+    [ANIM_STD_GO_FAST_SOUTH] = sAnim_Found,
+    [ANIM_STD_GO_FAST_NORTH] = sAnim_Found,
+    [ANIM_STD_GO_FAST_WEST] = sAnim_Found,
+    [ANIM_STD_GO_FAST_EAST] = sAnim_Found,
+    [ANIM_STD_GO_FASTER_SOUTH] = sAnim_Found,
+    [ANIM_STD_GO_FASTER_NORTH] = sAnim_Found,
+    [ANIM_STD_GO_FASTER_WEST] = sAnim_Found,
+    [ANIM_STD_GO_FASTER_EAST] = sAnim_Found,
+    [ANIM_STD_GO_FASTEST_SOUTH] = sAnim_Found,
+    [ANIM_STD_GO_FASTEST_NORTH] = sAnim_Found,
+    [ANIM_STD_GO_FASTEST_WEST] = sAnim_Found,
+    [ANIM_STD_GO_FASTEST_EAST] = sAnim_Found,
+};
+
 static const struct StepAnimTable sStepAnimTables[] = {
+    {
+        .anims = sAnimTable_SpinningShield,
+        .animPos = {0, 0, 0, 0},
+    },
+    {
+        .anims = sAnimTable_Found,
+        .animPos = {0, 0, 0, 0},
+    },
     {
         .anims = sAnimTable_BrokenGauntlet,
         .animPos = {0, 0, 0, 0},

@@ -452,6 +452,49 @@ Modest Nature
 - Thunderbolt
 - Recover
 
+=== PARTNER_WADE ===
+Name: WADE
+Class: Merc
+Pic: Wade
+Gender: Male
+Music: Aqua
+AI: Smart Trainer
+
+Mienshao
+Level: 77
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- U-turn
+- Rock Slide
+- Fake Out
+
+Slowbro @ Leftovers
+Level: 77
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Scald
+- Psychic
+- Ice Beam
+- Flamethrower
+
+Tangrowth
+Level: 77
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Power Whip
+- Knock Off
+- Rock Slide
+- Brick Break
+
+Gallade-Wade @ Life Orb
+Level: 79
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Psycho Cut
+- Close Combat
+- Leaf Blade
+- Night Slash
+
 === PARTNER_EDDY ===
 Name: EDDY
 Class: Leader

@@ -624,8 +624,8 @@ LilycoveCity_Text_ImArtDealer:
 	.string "I'm an ART DEALER.\p"
 	.string "I am a buyer and seller of fine art,\n"
 	.string "especially paintings.\p"
-	.string "I've heard that the MUSEUM here has\n"
-	.string "magnificent works on exhibit…$"
+	.string "They say the school on the hill has a\n"
+	.string "whole floor of them. In a SCHOOL!$"
 
 LilycoveCity_Text_SeaRemainsForeverYoung:
 	.string "Even as we grow old and wrinkled,\n"
@@ -666,14 +666,14 @@ LilycoveCity_Text_MotelSign:
 	.string "SALEM CITY.”$"
 
 LilycoveCity_Text_MuseumSign:
-	.string "SALEM MUSEUM\p"
-	.string "“POKéMON Masterpiece Collection\n"
-	.string "on exhibit!”$"
+	.string "SALEM SCHOOL\p"
+	.string "“Everybody is good at something.”$"
 
 LilycoveCity_Text_MuseumSignPlayersExhibit:
-	.string "SALEM MUSEUM\p"
-	.string "“{PLAYER}'s POKéMON Collection\n"
-	.string "on exhibit!”$"
+	.string "SALEM SCHOOL\p"
+	.string "“Everybody is good at something.”\p"
+	.string "“Upstairs in the ART ROOM this week:\n"
+	.string "{PLAYER}'s POKéMON!”$"
 
 LilycoveCity_Text_HarborSignUnderConstruction:
 	.string "SALEM CITY HARBOR\p"

@@ -246,6 +246,17 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingTimeS
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LernaAgent;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NumberTwo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ArnimFace;
+// Registones: the school in SALEM CITY
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Headmaster;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HeadmasterWired;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WadeSit;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Sneaker;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Shield;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Found;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreyMachamp; // Registones
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GiantHand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_IvoryPiece;
@@ -908,6 +919,17 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAN_IN_PERIL_HEAD] = &gObjectEventGraphicsInfo_ManInPerilHead,
     [OBJ_EVENT_GFX_PIET] = &gObjectEventGraphicsInfo_Piet,
     [OBJ_EVENT_GFX_FRANKLIN] = &gObjectEventGraphicsInfo_Franklin,
+    // Registones: the school in SALEM CITY
+    [OBJ_EVENT_GFX_KITTY] = &gObjectEventGraphicsInfo_Kitty,
+    [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
+    [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
+    [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_HEADMASTER] = &gObjectEventGraphicsInfo_Headmaster,
+    [OBJ_EVENT_GFX_HEADMASTER_WIRED] = &gObjectEventGraphicsInfo_HeadmasterWired,
+    [OBJ_EVENT_GFX_WADE_SIT] = &gObjectEventGraphicsInfo_WadeSit,
+    [OBJ_EVENT_GFX_SNEAKER] = &gObjectEventGraphicsInfo_Sneaker,
+    [OBJ_EVENT_GFX_SHIELD] = &gObjectEventGraphicsInfo_Shield,
+    [OBJ_EVENT_GFX_FOUND] = &gObjectEventGraphicsInfo_Found,
     [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
     [OBJ_EVENT_GFX_GIANT_HAND] = &gObjectEventGraphicsInfo_GiantHand, // Registones
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones

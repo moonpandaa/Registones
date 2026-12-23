@@ -1453,7 +1453,13 @@ LittlerootTown_ProfessorBirchsLab_EventScript_JamesListens::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_JamesHasABase::
+	goto_if_ge VAR_POST_GAME_STATE, 13, LittlerootTown_ProfessorBirchsLab_EventScript_JamesHeardAboutWade
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesHasABase, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_JamesHeardAboutWade::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesHeardAboutWade, MSGBOX_DEFAULT
 	release
 	end
 
@@ -2059,7 +2065,14 @@ LittlerootTown_ProfessorBirchsLab_EventScript_NineYears::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_BruseKeepsCalling::
+	goto_if_ge VAR_POST_GAME_STATE, 13, LittlerootTown_ProfessorBirchsLab_EventScript_BrusePickedUp
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_BruseKeepsCalling, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_REGIMON, Regimon_EventScript_AskBruse
+	release
+	end
+
+LittlerootTown_ProfessorBirchsLab_EventScript_BrusePickedUp::
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrusePickedUp, MSGBOX_DEFAULT
 	goto_if_set FLAG_RECEIVED_REGIMON, Regimon_EventScript_AskBruse
 	release
 	end
@@ -2238,6 +2251,20 @@ LittlerootTown_ProfessorBirchsLab_Text_Level80:
 	.string "GUIDE: One more tip, CHAMPION! You know\n"
 	.string "so much more now. Your POKéMON can\l"
 	.string "grow up to LEVEL 80!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_BrusePickedUp:
+	.string "DR. BRUSE: I called the school.\n"
+	.string "Somebody picked up before it even\l"
+	.string "rang.\p"
+	.string "DR. BRUSE: She said “It's for me, he's\n"
+	.string "going to cry.”\p"
+	.string "DR. BRUSE: …She was right.$"
+
+
+LittlerootTown_ProfessorBirchsLab_Text_JamesHeardAboutWade:
+	.string "JAMES: You took WADE? Instead of ME?\p"
+	.string "JAMES: …Was he funny?\p"
+	.string "JAMES: Don't answer that.$"
 
 
 

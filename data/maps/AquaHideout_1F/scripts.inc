@@ -1,5 +1,70 @@
 AquaHideout_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, AquaHideout_1F_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, AquaHideout_1F_OnTransition
 	.byte 0
+
+@ Registones: LOGAN cuts his own doors
+AquaHideout_1F_OnLoad:
+	call_if_ge VAR_POST_GAME_STATE, 12, AquaHideout_1F_EventScript_ClawMarks
+	end
+
+AquaHideout_1F_EventScript_ClawMarks::
+	setmetatile 12, 0, METATILE_Facility_ClawMarks_Top, TRUE
+	setmetatile 12, 1, METATILE_Facility_ClawMarks_Way, FALSE
+	return
+
+@ TEMP_11: KITTY waits in front of the new wall
+AquaHideout_1F_OnTransition:
+	special LeaveCompanionBehind
+	setflag FLAG_TEMP_11
+	goto_if_lt VAR_POST_GAME_STATE, 10, Common_EventScript_NopReturn
+	goto_if_ge VAR_POST_GAME_STATE, 12, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_11
+	end
+
+AquaHideout_1F_EventScript_Kitty::
+	lock
+	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 11, AquaHideout_1F_EventScript_KittyAgain
+	msgbox AquaHideout_1F_Text_Kitty, MSGBOX_YESNO
+	goto AquaHideout_1F_EventScript_ThroughTheWall
+	end
+
+AquaHideout_1F_EventScript_KittyAgain::
+	msgbox AquaHideout_1F_Text_KittyAgain, MSGBOX_YESNO
+	goto AquaHideout_1F_EventScript_ThroughTheWall
+	end
+
+AquaHideout_1F_EventScript_ThroughTheWall::
+	goto_if_eq VAR_RESULT, NO, AquaHideout_1F_EventScript_NotYet
+	msgbox AquaHideout_1F_Text_HoldYourBreath, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LAB_KITTY, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	delay 20
+	playse SE_M_TELEPORT
+	fadescreen FADE_TO_BLACK
+	delay 30
+	warpsilent MAP_STRIKES_SCHOOL, 17, 17
+	waitstate
+	end
+
+AquaHideout_1F_EventScript_NotYet::
+	msgbox AquaHideout_1F_Text_NotYet, MSGBOX_DEFAULT
+	release
+	end
+
+AquaHideout_1F_EventScript_NewWall::
+	lockall
+	goto_if_ge VAR_POST_GAME_STATE, 9, AquaHideout_1F_EventScript_NewWallCold
+	msgbox AquaHideout_1F_Text_OldWall, MSGBOX_DEFAULT
+	releaseall
+	end
+
+AquaHideout_1F_EventScript_NewWallCold::
+	msgbox AquaHideout_1F_Text_NewWall, MSGBOX_DEFAULT
+	releaseall
+	end
 
 @ Registones: MAJOR STRIKE's lab. Two guards stand at the top of the steps, one of them fights
 AquaHideout_1F_EventScript_HideoutEntranceGrunt1::
@@ -77,4 +142,37 @@ AquaHideout_1F_Text_Grunt1PostBattle:
 	.string "a weapon nobody has picked up yet.\p"
 	.string "I used to think that was a nice thing\n"
 	.string "to say.$"
+
+AquaHideout_1F_Text_Kitty:
+	.string "KITTY: You came! This is the wall. It\n"
+	.string "wasn't here before.\p"
+	.string "KITTY: Everybody's on the other side.\n"
+	.string "It goes on for AGES.\p"
+	.string "KITTY: Do you want to hold my hand?$"
+
+
+AquaHideout_1F_Text_KittyAgain:
+	.string "KITTY: Do you want to go back in? I'm a\n"
+	.string "good door.$"
+
+
+AquaHideout_1F_Text_HoldYourBreath:
+	.string "KITTY: Hold your breath. And don't stop\n"
+	.string "in the middle.\p"
+	.string "KITTY: NEVER stop in the middle.$"
+
+
+AquaHideout_1F_Text_NotYet:
+	.string "KITTY: That's okay. I'll count to a\n"
+	.string "hundred.$"
+
+
+AquaHideout_1F_Text_OldWall:
+	.string "A steel wall.$"
+
+
+AquaHideout_1F_Text_NewWall:
+	.string "This wall is newer than the others. It's\n"
+	.string "ice cold.$"
+
 

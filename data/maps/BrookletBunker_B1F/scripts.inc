@@ -239,6 +239,7 @@ BrookletBunker_B1F_EventScript_BoardOnly::
 	end
 
 BrookletBunker_B1F_EventScript_Board::
+	goto_if_ge VAR_POST_GAME_STATE, 13, BrookletBunker_B1F_EventScript_BoardAfterSalem
 	msgbox BrookletBunker_B1F_Text_Board, MSGBOX_SIGN
 	end
 
@@ -476,5 +477,16 @@ BrookletBunker_B1F_Text_Computer:
 BrookletBunker_B1F_Text_ComputerListens:
 	.string "The tape's turning, all by itself. It\n"
 	.string "stops when you stop talking.$"
+
+BrookletBunker_B1F_EventScript_BoardAfterSalem::
+	msgbox BrookletBunker_B1F_Text_BoardAfterSalem, MSGBOX_SIGN
+	end
+
+BrookletBunker_B1F_Text_BoardAfterSalem:
+	.string "MISSIONS. The card about SALEM CITY\n"
+	.string "has a big green tick on it.\p"
+	.string "Under it is a child's drawing of you,\n"
+	.string "holding hands with a wall.\p"
+	.string "There's no new card yet.$"
 
 

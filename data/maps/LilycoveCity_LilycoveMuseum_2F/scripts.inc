@@ -1,5 +1,6 @@
 LilycoveCity_LilycoveMuseum_2F_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, LilycoveCity_LilycoveMuseum_2F_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, LilycoveCity_LilycoveMuseum_2F_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LilycoveCity_LilycoveMuseum_2F_OnFrame
 	.byte 0
 
@@ -56,12 +57,39 @@ LilycoveCity_LilycoveMuseum_2F_EventScript_SetToughPainting::
 	setmetatile 3, 6, METATILE_LilycoveMuseum_Painting4_Right, TRUE
 	end
 
+@ Registones: the ART ROOM of the school. TEMP_11 the art teacher, 12 and 13 visitors. VAR_TEMP_1: 1 = he hasn't shown you round yet
+LilycoveCity_LilycoveMuseum_2F_OnTransition:
+	call_if_set FLAG_HIDE_LILYCOVE_MUSEUM_PATRON_2, LilycoveCity_LilycoveMuseum_2F_EventScript_NoGirl
+	call_if_set FLAG_HIDE_LILYCOVE_MUSEUM_TOURISTS, LilycoveCity_LilycoveMuseum_2F_EventScript_NoTourists
+	goto_if_ge VAR_POST_GAME_STATE, 12, LilycoveCity_LilycoveMuseum_2F_EventScript_SchoolIsOpen
+	goto_if_ge VAR_POST_GAME_STATE, 8, LilycoveCity_LilycoveMuseum_2F_EventScript_NobodyIsHere
+LilycoveCity_LilycoveMuseum_2F_EventScript_SchoolIsOpen::
+	goto_if_ne VAR_LILYCOVE_MUSEUM_2F_STATE, 0, Common_EventScript_NopReturn
+	setvar VAR_TEMP_1, 1
+	end
+
+LilycoveCity_LilycoveMuseum_2F_EventScript_NobodyIsHere::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	setflag FLAG_TEMP_13
+	savebgm MUS_SEALED_CHAMBER
+	end
+
+LilycoveCity_LilycoveMuseum_2F_EventScript_NoGirl::
+	setflag FLAG_TEMP_12
+	return
+
+LilycoveCity_LilycoveMuseum_2F_EventScript_NoTourists::
+	setflag FLAG_TEMP_13
+	return
+
 LilycoveCity_LilycoveMuseum_2F_OnFrame:
-	map_script_2 VAR_LILYCOVE_MUSEUM_2F_STATE, 0, LilycoveCity_LilycoveMuseum_2F_EventScript_ShowExhibitHall
+	map_script_2 VAR_TEMP_1, 1, LilycoveCity_LilycoveMuseum_2F_EventScript_ShowExhibitHall
 	.2byte 0
 
 LilycoveCity_LilycoveMuseum_2F_EventScript_ShowExhibitHall::
 	lockall
+	setvar VAR_TEMP_1, 0
 	applymovement LOCALID_MUSEUM_2F_CURATOR, Common_Movement_FacePlayer
 	applymovement LOCALID_PLAYER, LilycoveCity_LilycoveMuseum_2F_Movement_PlayerWalkInPlaceLeft
 	waitmovement 0
@@ -219,75 +247,59 @@ LilycoveCity_LilycoveMuseum_2F_EventScript_ShowToughPainting::
 	end
 
 LilycoveCity_LilycoveMuseum_2F_Text_ThisIsExhibitHall:
-	.string "This is our special exhibit hall.$"
+	.string "This is the ART ROOM! It has the best\n"
+	.string "light in the house.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ExplainExhibitHall:
-	.string "As you can plainly see, there is not\n"
-	.string "a single painting on exhibit.\p"
-	.string "Here, I don't wish to exhibit works of\n"
-	.string "so-called classical art.\p"
-	.string "Such classical works you can see on\n"
-	.string "our ground floor.\p"
-	.string "I wish to exhibit work that is far\n"
-	.string "different from the classics.\p"
-	.string "Art, after all, is not restricted to old,\n"
-	.string "famous works!\p"
-	.string "This exhibit hall, I wish to fill it with…\p"
-	.string "Modern and vibrant artworks of\n"
-	.string "POKéMON seemingly ready to spring\l"
-	.string "forth into glorious life!$"
+	.string "…And there isn't one painting in it.\p"
+	.string "The children draw on everything else.\n"
+	.string "The walls, the tables, a SNORLAX.\p"
+	.string "But I want them to see what a real\n"
+	.string "painter sees, when a POKéMON walks on\l"
+	.string "stage and everybody goes quiet.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_PleaseObtainPaintingsForExhibit:
-	.string "I beg your pardon. I didn't intend\n"
-	.string "to monopolize the conversation.\p"
-	.string "Now, as you are young, and yet\n"
-	.string "obviously well traveled…\p"
-	.string "You must encounter lively POKéMON\n"
-	.string "and works of art depicting them.\p"
-	.string "If you were to come across such\n"
-	.string "a painting, may we ask you to obtain\l"
-	.string "the artist's permission to exhibit\l"
-	.string "it here?$"
+	.string "You travel. You must know POKéMON that\n"
+	.string "somebody would want to paint.\p"
+	.string "They say that the artist at the\n"
+	.string "CONTEST HALL paints the winners. If he\l"
+	.string "ever paints yours, would you let it hang\l"
+	.string "here?$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_WishToFillExhibit:
-	.string "I wish to fill this exhibit hall with\n"
-	.string "modern and vibrant paintings of\l"
-	.string "POKéMON.$"
+	.string "Five frames, and nothing in them. The\n"
+	.string "artist at the CONTEST HALL paints the\l"
+	.string "winners, you know.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ThanksAddedNewPainting:
-	.string "Thanks to you, we've added a new\n"
-	.string "painting to our collection!\p"
-	.string "I've heard it depicts your POKéMON.\n"
-	.string "Truly magnificent!\p"
-	.string "Thank you so very, very much!$"
+	.string "There's a new painting on the wall! And\n"
+	.string "it's YOUR POKéMON!\p"
+	.string "The children walk past it more slowly\n"
+	.string "now. One of them even stopped.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsYouPlayer:
 	.string "Ah! It's you!\n"
 	.string "{PLAYER}!$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_PaintingsAttractedMoreGuests:
-	.string "Isn't this marvelous?\n"
-	.string "This collection of paintings!\p"
-	.string "Each one of them flawless!\n"
-	.string "None better than another!\p"
-	.string "These paintings have attracted\n"
-	.string "more guests to our ART MUSEUM.\p"
-	.string "Sincerely, I thank you, {PLAYER}.\n"
-	.string "This is my dream come true!$"
+	.string "All five! Look at them! Grown-ups come\n"
+	.string "up here now. They stand next to our\l"
+	.string "children and nobody even stares.\p"
+	.string "You did that, {PLAYER}. With paint.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_TokenOfGratitude:
-	.string "This is merely a token of my gratitude.$"
+	.string "The whole class made this for you.\n"
+	.string "BOBBY did the cold part.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_KeepThisForYou:
 	.string "I will keep this for you until we\n"
 	.string "meet again.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_HonorToHaveYouVisit:
-	.string "Ah, so good to see you, {PLAYER}!\p"
-	.string "It's an honor to have you visit us\n"
-	.string "on your busy journeys.\p"
-	.string "Please, relax and do enjoy your\n"
-	.string "visit with us.$"
+	.string "{PLAYER}! Come in, look around! Tell me\n"
+	.string "which one is your favorite.\p"
+	.string "You're not allowed to say “all of them”.\n"
+	.string "That's what everybody says.$"
 
 LilycoveCity_LilycoveMuseum_2F_Text_ItsPinkPictureFrame:
 	.string "It's a picture frame with pink-colored\n"
@@ -329,4 +341,15 @@ LilycoveCity_LilycoveMuseum_2F_Text_ThesePaintingsOfYourPokemon:
 	.string "These paintings are of your POKéMON.\p"
 	.string "Isn't that just the ultimate joy for\n"
 	.string "a TRAINER?$"
+
+LilycoveCity_LilycoveMuseum_EventScript_BirdSculpture::
+	msgbox LilycoveCity_LilycoveMuseum_2F_Text_BirdSculpture, MSGBOX_SIGN
+	end
+
+LilycoveCity_LilycoveMuseum_2F_Text_BirdSculpture:
+	.string "A big bird made out of papier-mâché. It\n"
+	.string "says “DO NOT TOUCH, STILL WET.”\p"
+	.string "It isn't wet. Somebody just didn't want\n"
+	.string "it touched.$"
+
 
