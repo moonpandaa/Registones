@@ -22191,11 +22191,11 @@ Spidantula @ Life Orb
 Level: 100
 Ability: Spider Sense
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-Timid Nature
-- Thunderbolt
-- Bug Buzz
-- Energy Ball
-- Volt Switch
+Jolly Nature
+- Close Combat
+- Leech Life
+- Thunder Punch
+- U-turn
 
 === TRAINER_PIT_LOKI ===
 Name: LOKI

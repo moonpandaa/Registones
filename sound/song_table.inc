@@ -686,6 +686,17 @@ gSongTable::
 	song mus_rs_breeze, MUSIC_PLAYER_BGM, 0
 	song mus_rs_long_road, MUSIC_PLAYER_BGM, 0
 	song mus_rs_rain_road, MUSIC_PLAYER_BGM, 0
+	song mus_rs_empty_town, MUSIC_PLAYER_BGM, 0
+	song mus_rs_zandahr_home, MUSIC_PLAYER_BGM, 0
+	song mus_rs_cave, MUSIC_PLAYER_BGM, 0
+	song mus_rs_surf, MUSIC_PLAYER_BGM, 0
+	song mus_rs_center, MUSIC_PLAYER_BGM, 0
+	song mus_rs_shop, MUSIC_PLAYER_BGM, 0
+	song mus_rs_cape_town, MUSIC_PLAYER_BGM, 0
+	song mus_rs_eisen_city, MUSIC_PLAYER_BGM, 0
+	song mus_rs_lair, MUSIC_PLAYER_BGM, 0
+	song mus_rs_ash_road, MUSIC_PLAYER_BGM, 0
+	song mus_rs_sea_road, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

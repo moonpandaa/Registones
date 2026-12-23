@@ -9312,12 +9312,12 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_SPIDANTULA] =
     {
         .baseHP        = 80,
-        .baseAttack    = 90,
+        .baseAttack    = 110,
         .baseDefense   = 75,
         .baseSpeed     = 118,
-        .baseSpAttack  = 105,
+        .baseSpAttack  = 85,
         .baseSpDefense = 72,
-        .types = MON_TYPES(TYPE_BUG, TYPE_ELECTRIC),
+        .types = MON_TYPES(TYPE_BUG, TYPE_FIGHTING),
         .catchRate = 90,
         .expYield = 165,
         .evYield_Speed = 2,
@@ -9369,7 +9369,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gShinyOverworldPalette_Spidantula
         )
         .levelUpLearnset = sSpidantulaLevelUpLearnset,
-        .teachableLearnset = sGalvantulaTeachableLearnset,
+        .teachableLearnset = sSpidantulaTeachableLearnset,
         .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
         .formChangeTable = sSpidantulaFormChangeTable,
     },
@@ -9377,10 +9377,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
     [SPECIES_SPIDANTULA_NANO] =
     {
         .baseHP        = 80,
-        .baseAttack    = 105,
+        .baseAttack    = 120,
         .baseDefense   = 100,
         .baseSpeed     = 118,
-        .baseSpAttack  = 110,
+        .baseSpAttack  = 95,
         .baseSpDefense = 87,
         .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
         .catchRate = 90,
@@ -9438,7 +9438,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gShinyOverworldPalette_SpidantulaNano
         )
         .levelUpLearnset = sSpidantulaLevelUpLearnset,
-        .teachableLearnset = sGalvantulaTeachableLearnset,
+        .teachableLearnset = sSpidantulaTeachableLearnset,
         .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
         .formChangeTable = sSpidantulaFormChangeTable,
     },

@@ -16198,9 +16198,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Arc Core"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Lab-made gear. Lets\n"
-            "Armarouge suit up\n"
-            "as Mark II."),
+            "Lab-made gear. Turns\n"
+            "Armarouge into\n"
+            "Armacannon."),
         .pocket = POCKET_KEY_ITEMS,
         .importance = 1,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,

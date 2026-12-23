@@ -1274,6 +1274,14 @@ u16 GetLocationMusic(struct WarpData *warp)
     return mapHeader->music;
 }
 
+// Registones: ZANDAHR gets its happy song back once its people are home
+static u16 GetZandahrMusic(u16 music)
+{
+    if (music == MUS_RS_EMPTY_TOWN && VarGet(VAR_UNUSED_0x40A8) != 0)
+        return MUS_RS_ZANDAHR_HOME;
+    return music;
+}
+
 u16 GetCurrLocationDefaultMusic(void)
 {
     u16 music;
@@ -1284,7 +1292,7 @@ u16 GetCurrLocationDefaultMusic(void)
      && GetSavedWeather() == WEATHER_SANDSTORM)
         return MUS_DESERT;
 
-    music = GetLocationMusic(&gSaveBlock1Ptr->location);
+    music = GetZandahrMusic(GetLocationMusic(&gSaveBlock1Ptr->location));
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MOSSDEEP_CITY)
      && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MOSSDEEP_CITY)
      && !FlagGet(FLAG_BADGE07_GET))
@@ -1304,7 +1312,7 @@ u16 GetCurrLocationDefaultMusic(void)
 
 u16 GetWarpDestinationMusic(void)
 {
-    u16 music = GetLocationMusic(&sWarpDestination);
+    u16 music = GetZandahrMusic(GetLocationMusic(&sWarpDestination));
 
     if (sWarpDestination.mapGroup == MAP_GROUP(MAP_MOSSDEEP_CITY)
      && sWarpDestination.mapNum == MAP_NUM(MAP_MOSSDEEP_CITY)
@@ -1348,7 +1356,7 @@ void Overworld_PlaySpecialMapMusic(void)
         else if (GetCurrentMapType() == MAP_TYPE_UNDERWATER)
             music = MUS_UNDERWATER;
         else if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-            music = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+            music = (IS_FRLG ? MUS_RG_SURF : MUS_RS_SURF);
     }
 
     music = GetNightMusicFromTrack(music);
@@ -1383,10 +1391,10 @@ static void TransitionMapMusic(void)
         u16 currentMusic = GetCurrentMapMusic();
         if (newMusic != MUS_ABNORMAL_WEATHER && newMusic != MUS_NONE)
         {
-            if (currentMusic == MUS_UNDERWATER || currentMusic == (IS_FRLG ? MUS_RG_SURF : MUS_SURF))
+            if (currentMusic == MUS_UNDERWATER || currentMusic == (IS_FRLG ? MUS_RG_SURF : MUS_RS_SURF))
                 return;
             if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-                newMusic = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
+                newMusic = (IS_FRLG ? MUS_RG_SURF : MUS_RS_SURF);
         }
         newMusic = GetNightMusicFromTrack(newMusic);
         if (newMusic != currentMusic)
@@ -1428,7 +1436,7 @@ void TryFadeOutOldMapMusic(void)
     u16 warpMusic = GetNightMusicFromTrack(GetWarpDestinationMusic());
     if (FlagGet(FLAG_DONT_TRANSITION_MUSIC) != TRUE && warpMusic != GetCurrentMapMusic())
     {
-        if (currentMusic == MUS_SURF
+        if (currentMusic == MUS_RS_SURF
             && VarGet(VAR_SKY_PILLAR_STATE) == 2
             && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
             && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)

@@ -553,7 +553,7 @@ SpiderGotOut_EventScript_HangingSpider::
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_SPIDANTULA, 27
-	createmon 1, 0, SPECIES_SPIDANTULA, 27, abilityNum=0, move1=MOVE_WEB_SLINGER, move2=MOVE_ELECTRO_BALL, move3=MOVE_THUNDER_WAVE, move4=MOVE_QUICK_ATTACK
+	createmon 1, 0, SPECIES_SPIDANTULA, 27, abilityNum=0, move1=MOVE_WEB_SLINGER, move2=MOVE_FORCE_PALM, move3=MOVE_THUNDER_WAVE, move4=MOVE_QUICK_ATTACK
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	dowildbattle
 	clearflag FLAG_SYS_CTRL_OBJ_DELETE

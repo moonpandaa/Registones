@@ -620,6 +620,17 @@
 #define MUS_RS_BREEZE               677
 #define MUS_RS_LONG_ROAD            678
 #define MUS_RS_RAIN_ROAD            679
+#define MUS_RS_EMPTY_TOWN           680
+#define MUS_RS_ZANDAHR_HOME         681
+#define MUS_RS_CAVE                 682
+#define MUS_RS_SURF                 683
+#define MUS_RS_CENTER               684
+#define MUS_RS_SHOP                 685
+#define MUS_RS_CAPE_TOWN            686
+#define MUS_RS_EISEN_CITY           687
+#define MUS_RS_LAIR                 688
+#define MUS_RS_ASH_ROAD             689
+#define MUS_RS_SEA_ROAD             690
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF
