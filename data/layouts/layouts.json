@@ -9657,6 +9657,28 @@
       "border_filepath": "data/layouts/StrikesRoundRoom/border.bin",
       "blockdata_filepath": "data/layouts/StrikesRoundRoom/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PHARAOHS_TOMB_THEN",
+      "name": "PharaohsTombThen_Layout",
+      "width": 17,
+      "height": 44,
+      "primary_tileset": "gTileset_TombThen",
+      "secondary_tileset": "gTileset_TombThenFar",
+      "border_filepath": "data/layouts/PharaohsTombThen/border.bin",
+      "blockdata_filepath": "data/layouts/PharaohsTombThen/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PHARAOHS_TOMB_NOW",
+      "name": "PharaohsTombNow_Layout",
+      "width": 17,
+      "height": 44,
+      "primary_tileset": "gTileset_TombNow",
+      "secondary_tileset": "gTileset_TombNowFar",
+      "border_filepath": "data/layouts/PharaohsTombNow/border.bin",
+      "blockdata_filepath": "data/layouts/PharaohsTombNow/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

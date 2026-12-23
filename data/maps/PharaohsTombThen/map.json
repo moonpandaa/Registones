@@ -1,0 +1,505 @@
+{
+  "id": "MAP_PHARAOHS_TOMB_THEN",
+  "name": "PharaohsTombThen",
+  "layout": "LAYOUT_PHARAOHS_TOMB_THEN",
+  "music": "MUS_RS_TOMB",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MAUVILLE_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_TOMB_SERVANT",
+      "graphics_id": "OBJ_EVENT_GFX_PHARAOH_GUARD",
+      "x": 5,
+      "y": 40,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Tomb_EventScript_Servant",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TOMB_SCRIBE",
+      "graphics_id": "OBJ_EVENT_GFX_PHARAOH_GUARD",
+      "x": 8,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Tomb_EventScript_Scribe",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TOMB_PRIEST",
+      "graphics_id": "OBJ_EVENT_GFX_PHARAOH_GUARD",
+      "x": 9,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Tomb_EventScript_Priest",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TOMB_GUARD",
+      "graphics_id": "OBJ_EVENT_GFX_PHARAOH_GUARD",
+      "x": 9,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Tomb_EventScript_Guard",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TOMB_NEFER",
+      "graphics_id": "OBJ_EVENT_GFX_NEFER",
+      "x": 12,
+      "y": 23,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Tomb_EventScript_Nefer",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TOMB_TUT",
+      "graphics_id": "OBJ_EVENT_GFX_PHARAOH",
+      "x": 8,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_TOMB_TUT_BARE",
+      "graphics_id": "OBJ_EVENT_GFX_TUT",
+      "x": 8,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_TOMB_HEAP",
+      "graphics_id": "OBJ_EVENT_GFX_SAND_HEAP",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_TOMB_FLINT",
+      "graphics_id": "OBJ_EVENT_GFX_FLINT",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_13"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 0,
+      "y": 0,
+      "elevation": 0,
+      "dest_map": "MAP_MAUVILLE_CITY_GYM",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 28,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Tomb_EventScript_ScribeSees"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 17,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "Tomb_EventScript_PriestSees"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 18,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "Tomb_EventScript_PriestSees"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "Tomb_EventScript_PriestSees"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_TEMP_3",
+      "var_value": "1",
+      "script": "Tomb_EventScript_GuardSees"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_TEMP_3",
+      "var_value": "1",
+      "script": "Tomb_EventScript_GuardSees"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_TEMP_3",
+      "var_value": "1",
+      "script": "Tomb_EventScript_GuardSees"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 18,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 24,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 37,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_HourglassThen"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 39,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_GoHome"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_MuralThen"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_MuralThen"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 22,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_MuralThen"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_AltarThen"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 35,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 35,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 35,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Tomb_EventScript_Gate"
+    }
+  ]
+}

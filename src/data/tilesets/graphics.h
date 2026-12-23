@@ -2628,6 +2628,100 @@ const u16 gTilesetPalettes_EgoCoreFar[][16] =
 
 // end EgoCore
 
+// Blacklist room: TombThen
+const u32 gTilesetTiles_TombThen[] = INCGFX_U32("data/tilesets/primary/tomb_then/tiles.png", ".4bpp.fastSmol", "-num_tiles 233 -Wnum_tiles");
+
+const u16 gTilesetPalettes_TombThen[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_then/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_TombThenFar[] = INCGFX_U32("data/tilesets/secondary/tomb_then/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_TombThenFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_then/palettes/15.pal", ".gbapal"),
+};
+
+// end of TombThen
+
+// Blacklist room: TombNow
+const u32 gTilesetTiles_TombNow[] = INCGFX_U32("data/tilesets/primary/tomb_now/tiles.png", ".4bpp.fastSmol", "-num_tiles 340 -Wnum_tiles");
+
+const u16 gTilesetPalettes_TombNow[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/tomb_now/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_TombNowFar[] = INCGFX_U32("data/tilesets/secondary/tomb_now/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_TombNowFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/tomb_now/palettes/15.pal", ".gbapal"),
+};
+
+// end of TombNow
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

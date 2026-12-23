@@ -21272,6 +21272,193 @@ Modest Nature
 - Earth Power
 - Nasty Plot
 
+=== TRAINER_TOMB_SCRIBE ===
+Name: SCRIBE
+Class: Servant
+Pic: Pharaoh Guard
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Lucario @ Life Orb
+Level: 86
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Aura Sphere
+- Flash Cannon
+- Dark Pulse
+- Vacuum Wave
+
+Xatu @ Light Clay
+Level: 86
+Ability: Magic Bounce
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Psychic
+- Air Slash
+- Reflect
+- Roost
+
+Smeargle @ Focus Sash
+Level: 87
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Spore
+- Spikes
+- Nuzzle
+- Whirlwind
+
+=== TRAINER_TOMB_PRIEST ===
+Name: PRIEST
+Class: Servant
+Pic: Pharaoh Guard
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Solrock @ Leftovers
+Level: 86
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Rock Slide
+- Zen Headbutt
+- Will-O-Wisp
+- Explosion
+
+Volcarona @ Heavy-Duty Boots
+Level: 87
+Ability: Flame Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+- Quiver Dance
+
+Heliolisk @ Expert Belt
+Level: 87
+Ability: Dry Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Thunderbolt
+- Hyper Voice
+- Dark Pulse
+- Volt Switch
+
+=== TRAINER_TOMB_GUARD ===
+Name: GUARD
+Class: Servant
+Pic: Pharaoh Guard
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Houndoom @ Black Glasses
+Level: 87
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Dark Pulse
+- Flamethrower
+- Sludge Bomb
+- Nasty Plot
+
+Krookodile @ Soft Sand
+Level: 87
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Earthquake
+- Crunch
+- Stone Edge
+- Taunt
+
+Golurk @ Sitrus Berry
+Level: 88
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Shadow Punch
+- Earthquake
+- Ice Punch
+- Drain Punch
+
+=== TRAINER_PHARAOH ===
+Name: TUT
+Class: Pharaoh
+Pic: Pharaoh
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Hippowdon @ Smooth Rock
+Level: 88
+Ability: Sand Stream
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Earthquake
+- Slack Off
+- Stealth Rock
+- Whirlwind
+
+Sigilyph @ Life Orb
+Level: 88
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Air Slash
+- Psychic
+- Ice Beam
+- Heat Wave
+
+Runerigus @ Leftovers
+Level: 88
+Ability: Wandering Spirit
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Relaxed Nature
+- Earthquake
+- Shadow Claw
+- Will-O-Wisp
+- Protect
+
+Espathra @ Sitrus Berry
+Level: 89
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Lumina Crash
+- Dazzling Gleam
+- Shadow Ball
+- Calm Mind
+
+Claydol @ Light Clay
+Level: 89
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Earth Power
+- Psychic
+- Reflect
+- Rapid Spin
+
+Cofagrigus @ Spell Tag
+Level: 90
+Ability: Mummy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Shadow Ball
+- Energy Ball
+- Will-O-Wisp
+- Nasty Plot
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -27262,6 +27449,77 @@ Modest Nature
 - Fickle Beam
 - Giga Drain
 - Earth Power
+- Nasty Plot
+
+=== TRAINER_PHARAOH ===
+Name: TUT
+Class: Pharaoh
+Pic: Pharaoh
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Hippowdon @ Smooth Rock
+Level: 88
+Ability: Sand Stream
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Earthquake
+- Slack Off
+- Stealth Rock
+- Whirlwind
+
+Sigilyph @ Life Orb
+Level: 88
+Ability: Magic Guard
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Air Slash
+- Psychic
+- Ice Beam
+- Heat Wave
+
+Runerigus @ Leftovers
+Level: 88
+Ability: Wandering Spirit
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Relaxed Nature
+- Earthquake
+- Shadow Claw
+- Will-O-Wisp
+- Protect
+
+Espathra @ Sitrus Berry
+Level: 89
+Ability: Speed Boost
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Lumina Crash
+- Dazzling Gleam
+- Shadow Ball
+- Calm Mind
+
+Claydol @ Light Clay
+Level: 89
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Earth Power
+- Psychic
+- Reflect
+- Rapid Spin
+
+Cofagrigus @ Spell Tag
+Level: 90
+Ability: Mummy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Shadow Ball
+- Energy Ball
+- Will-O-Wisp
 - Nasty Plot
 
 === TRAINER_CARNAGE ===

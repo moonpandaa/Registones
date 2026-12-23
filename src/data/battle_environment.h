@@ -895,6 +895,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_PHARAOH] =
+    {
+        .name = _("The Sun Room"),
+        .naturePower = MOVE_EARTH_POWER,
+        .secretPowerAnimation = gBattleAnimMove_AncientPower,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_GROUND,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlacePharaoh),
+        .palette = gBattleEnvironmentPalette_PlacePharaoh,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

@@ -16,6 +16,7 @@ MauvilleCity_OnTransition:
 	call_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_MoveWattsonBackToGym
 	call SixQuest_EventScript_SetUpCity
 	call Wilson_EventScript_SetUpCity
+	call Tomb_EventScript_SetUpCity
 	end
 
 MauvilleCity_EventScript_MoveWattsonBackToGym::

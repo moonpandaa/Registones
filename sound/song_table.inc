@@ -644,6 +644,9 @@ gSongTable::
 	song mus_rs_vs_wilson, MUSIC_PLAYER_BGM, 0
 	song mus_rs_abyss, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_abyss, MUSIC_PLAYER_BGM, 0
+	song mus_rs_tomb, MUSIC_PLAYER_BGM, 0
+	song mus_rs_tomb_old, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_pharaoh, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

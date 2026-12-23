@@ -361,6 +361,24 @@ const u16 gMetatileAttributes_EgoCore[] = INCBIN_U16("data/tilesets/primary/egoc
 const u16 gMetatiles_EgoCoreFar[] = INCBIN_U16("data/tilesets/secondary/egocore/metatiles.bin");
 const u16 gMetatileAttributes_EgoCoreFar[] = INCBIN_U16("data/tilesets/secondary/egocore/metatile_attributes.bin");
 
+// Blacklist room: TombThen
+const u16 gMetatiles_TombThen[] = INCBIN_U16("data/tilesets/primary/tomb_then/metatiles.bin");
+const u16 gMetatileAttributes_TombThen[] = INCBIN_U16("data/tilesets/primary/tomb_then/metatile_attributes.bin");
+
+const u16 gMetatiles_TombThenFar[] = INCBIN_U16("data/tilesets/secondary/tomb_then/metatiles.bin");
+const u16 gMetatileAttributes_TombThenFar[] = INCBIN_U16("data/tilesets/secondary/tomb_then/metatile_attributes.bin");
+
+// end of TombThen
+
+// Blacklist room: TombNow
+const u16 gMetatiles_TombNow[] = INCBIN_U16("data/tilesets/primary/tomb_now/metatiles.bin");
+const u16 gMetatileAttributes_TombNow[] = INCBIN_U16("data/tilesets/primary/tomb_now/metatile_attributes.bin");
+
+const u16 gMetatiles_TombNowFar[] = INCBIN_U16("data/tilesets/secondary/tomb_now/metatiles.bin");
+const u16 gMetatileAttributes_TombNowFar[] = INCBIN_U16("data/tilesets/secondary/tomb_now/metatile_attributes.bin");
+
+// end of TombNow
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

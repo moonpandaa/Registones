@@ -569,6 +569,10 @@ const u32 gTrainerFrontPic_AbyssAsp[] = INCGFX_U32("graphics/trainers/front_pics
 const u16 gTrainerPalette_AbyssAsp[] = INCGFX_U16("graphics/trainers/front_pics/abyss_asp.png", ".gbapal");
 const u8 gTrainerBackPic_Captain[] = INCGFX_U8("graphics/trainers/back_pics/captain.png", ".4bpp");
 const u16 gTrainerBackPicPalette_Captain[] = INCGFX_U16("graphics/trainers/back_pics/captain.png", ".gbapal");
+const u32 gTrainerFrontPic_Pharaoh[] = INCGFX_U32("graphics/trainers/front_pics/pharaoh.png", ".4bpp.smol");
+const u16 gTrainerPalette_Pharaoh[] = INCGFX_U16("graphics/trainers/front_pics/pharaoh.png", ".gbapal");
+const u32 gTrainerFrontPic_PharaohGuard[] = INCGFX_U32("graphics/trainers/front_pics/pharaoh_guard.png", ".4bpp.smol");
+const u16 gTrainerPalette_PharaohGuard[] = INCGFX_U16("graphics/trainers/front_pics/pharaoh_guard.png", ".gbapal");
 const u32 gTrainerFrontPic_Captain[] = INCGFX_U32("graphics/trainers/front_pics/captain.png", ".4bpp.smol");
 const u16 gTrainerPalette_Captain[] = INCGFX_U16("graphics/trainers/front_pics/captain.png", ".gbapal");
 const u32 gTrainerFrontPic_Wade[] = INCGFX_U32("graphics/trainers/front_pics/wade.png", ".4bpp.smol");
@@ -1439,6 +1443,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ABYSS_ASP] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AbyssAsp, gTrainerPalette_AbyssAsp),
+    },
+    [TRAINER_PIC_PHARAOH] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Pharaoh, gTrainerPalette_Pharaoh),
+    },
+    [TRAINER_PIC_PHARAOH_GUARD] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PharaohGuard, gTrainerPalette_PharaohGuard),
     },
     [TRAINER_PIC_CAPTAIN] =
     {

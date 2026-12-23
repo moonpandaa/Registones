@@ -170,4 +170,7 @@ const u32 gBattleEnvironmentTilemap_PlaceRoom[] = INCGFX_U32("graphics/battle_en
 const u32 gBattleEnvironmentTiles_PlaceDeck[] = INCGFX_U32("graphics/battle_environment/place_deck/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_PlaceDeck[] = INCGFX_U16("graphics/battle_environment/place_deck/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_PlaceDeck[] = INCGFX_U32("graphics/battle_environment/place_deck/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_PlacePharaoh[] = INCGFX_U32("graphics/battle_environment/place_pharaoh/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_PlacePharaoh[] = INCGFX_U16("graphics/battle_environment/place_pharaoh/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_PlacePharaoh[] = INCGFX_U32("graphics/battle_environment/place_pharaoh/map.bin", ".smolTM");
 // PLACES END

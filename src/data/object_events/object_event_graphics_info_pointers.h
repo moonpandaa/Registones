@@ -252,6 +252,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tut;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hourglass;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nefer;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PharaohGuard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pharaoh;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mast;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pip;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Asp;
@@ -933,6 +938,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
     [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
     [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_TUT] = &gObjectEventGraphicsInfo_Tut,
+    [OBJ_EVENT_GFX_HOURGLASS] = &gObjectEventGraphicsInfo_Hourglass,
+    [OBJ_EVENT_GFX_NEFER] = &gObjectEventGraphicsInfo_Nefer,
+    [OBJ_EVENT_GFX_PHARAOH_GUARD] = &gObjectEventGraphicsInfo_PharaohGuard,
+    [OBJ_EVENT_GFX_PHARAOH] = &gObjectEventGraphicsInfo_Pharaoh,
     [OBJ_EVENT_GFX_MAST] = &gObjectEventGraphicsInfo_Mast,
     [OBJ_EVENT_GFX_PIP] = &gObjectEventGraphicsInfo_Pip,
     [OBJ_EVENT_GFX_ASP] = &gObjectEventGraphicsInfo_Asp,

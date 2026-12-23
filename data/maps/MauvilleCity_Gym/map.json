@@ -26,7 +26,8 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MauvilleCity_Gym_EventScript_Wattson",
-      "flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON"
+      "flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON",
+      "local_id": "LOCALID_QUEEN_GYM_FLINT"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
@@ -105,6 +106,34 @@
       "trainer_sight_or_berry_tree_id": "1",
       "script": "MauvilleCity_Gym_EventScript_Angelo",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_TOMB_GREAT_GLASS",
+      "graphics_id": "OBJ_EVENT_GFX_HOURGLASS",
+      "x": 5,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Tomb_EventScript_GreatGlass",
+      "flag": "FLAG_TEMP_11"
+    },
+    {
+      "local_id": "LOCALID_TOMB_FLINT_HOME",
+      "graphics_id": "OBJ_EVENT_GFX_FLINT",
+      "x": 5,
+      "y": 2,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Tomb_EventScript_FlintHome",
+      "flag": "FLAG_TEMP_12"
     }
   ],
   "warp_events": [

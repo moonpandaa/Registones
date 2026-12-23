@@ -7,6 +7,11 @@ const u16 gObjectEventPal_Bobby[] = INCGFX_U16("graphics/object_events/palettes/
 const u32 gObjectEventPic_Jean[] = INCGFX_U32("graphics/object_events/pics/people/registones/jean.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Jean[] = INCGFX_U16("graphics/object_events/palettes/registones/jean.pal", ".gbapal");
 const u32 gObjectEventPic_WarHero[] = INCGFX_U32("graphics/object_events/pics/people/registones/captain.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Tut[] = INCGFX_U32("graphics/object_events/pics/people/registones/tut.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Hourglass[] = INCGFX_U32("graphics/object_events/pics/people/registones/hourglass.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Nefer[] = INCGFX_U32("graphics/object_events/pics/people/registones/nefer.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_PharaohGuard[] = INCGFX_U32("graphics/object_events/pics/people/registones/pharaoh_guard.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Pharaoh[] = INCGFX_U32("graphics/object_events/pics/people/registones/pharaoh.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Mast[] = INCGFX_U32("graphics/object_events/pics/people/registones/mast.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Pip[] = INCGFX_U32("graphics/object_events/pics/people/registones/pip.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Asp[] = INCGFX_U32("graphics/object_events/pics/people/registones/asp.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -15,6 +20,11 @@ const u32 gObjectEventPic_WilsonCollector[] = INCGFX_U32("graphics/object_events
 const u32 gObjectEventPic_Wilson[] = INCGFX_U32("graphics/object_events/pics/people/registones/wilson.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_WarHeroBare[] = INCGFX_U32("graphics/object_events/pics/people/registones/captain_bare.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_WarHero[] = INCGFX_U16("graphics/object_events/palettes/registones/captain.pal", ".gbapal");
+const u16 gObjectEventPal_Tut[] = INCGFX_U16("graphics/object_events/palettes/registones/tut.pal", ".gbapal");
+const u16 gObjectEventPal_Hourglass[] = INCGFX_U16("graphics/object_events/palettes/registones/hourglass.pal", ".gbapal");
+const u16 gObjectEventPal_Nefer[] = INCGFX_U16("graphics/object_events/palettes/registones/nefer.pal", ".gbapal");
+const u16 gObjectEventPal_PharaohGuard[] = INCGFX_U16("graphics/object_events/palettes/registones/pharaoh_guard.pal", ".gbapal");
+const u16 gObjectEventPal_Pharaoh[] = INCGFX_U16("graphics/object_events/palettes/registones/pharaoh.pal", ".gbapal");
 const u16 gObjectEventPal_Mast[] = INCGFX_U16("graphics/object_events/palettes/registones/mast.pal", ".gbapal");
 const u16 gObjectEventPal_Pip[] = INCGFX_U16("graphics/object_events/palettes/registones/pip.pal", ".gbapal");
 const u16 gObjectEventPal_Asp[] = INCGFX_U16("graphics/object_events/palettes/registones/asp.pal", ".gbapal");
@@ -120,6 +130,121 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_WarHero,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Tut[] = {
+    overworld_ascending_frames(gObjectEventPic_Tut, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tut = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_TUT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Tut,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Hourglass[] = {
+    overworld_ascending_frames(gObjectEventPic_Hourglass, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hourglass = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HOURGLASS,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Hourglass,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Nefer[] = {
+    overworld_ascending_frames(gObjectEventPic_Nefer, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nefer = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NEFER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Nefer,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_PharaohGuard[] = {
+    overworld_ascending_frames(gObjectEventPic_PharaohGuard, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PharaohGuard = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PHARAOH_GUARD,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_PharaohGuard,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Pharaoh[] = {
+    overworld_ascending_frames(gObjectEventPic_Pharaoh, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pharaoh = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PHARAOH,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Pharaoh,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 

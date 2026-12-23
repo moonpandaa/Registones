@@ -1319,6 +1319,56 @@ const struct Tileset gTileset_EgoCoreFar =
     .callback = NULL,
 };
 
+// Blacklist room: TombThen
+const struct Tileset gTileset_TombThen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_TombThen,
+    .palettes = gTilesetPalettes_TombThen,
+    .metatiles = gMetatiles_TombThen,
+    .metatileAttributes = gMetatileAttributes_TombThen,
+    .callback = InitTilesetAnim_TombThen,
+};
+
+const struct Tileset gTileset_TombThenFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TombThenFar,
+    .palettes = gTilesetPalettes_TombThenFar,
+    .metatiles = gMetatiles_TombThenFar,
+    .metatileAttributes = gMetatileAttributes_TombThenFar,
+    .callback = NULL,
+};
+
+// end of TombThen
+
+// Blacklist room: TombNow
+const struct Tileset gTileset_TombNow =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_TombNow,
+    .palettes = gTilesetPalettes_TombNow,
+    .metatiles = gMetatiles_TombNow,
+    .metatileAttributes = gMetatileAttributes_TombNow,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_TombNowFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TombNowFar,
+    .palettes = gTilesetPalettes_TombNowFar,
+    .metatiles = gMetatiles_TombNowFar,
+    .metatileAttributes = gMetatileAttributes_TombNowFar,
+    .callback = NULL,
+};
+
+// end of TombNow
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

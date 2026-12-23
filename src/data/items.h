@@ -3151,7 +3151,7 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_RELIC_CROWN] =
     {
         .name = ITEM_NAME("Relic Crown"),
-        .price = 0,
+        .price = 400000,
         .description = COMPOUND_STRING(
             "A heavy crown made\n"
             "by a civilization\n"

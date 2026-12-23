@@ -578,6 +578,9 @@
 #define MUS_RS_VS_WILSON            635
 #define MUS_RS_ABYSS                636
 #define MUS_RS_VS_ABYSS             637
+#define MUS_RS_TOMB                 638
+#define MUS_RS_TOMB_OLD             639
+#define MUS_RS_VS_PHARAOH           640
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

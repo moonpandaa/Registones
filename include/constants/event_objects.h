@@ -569,6 +569,11 @@ enum
     OBJ_EVENT_GFX_ASP, // Registones: ABYSS
     OBJ_EVENT_GFX_PIP, // Registones: ABYSS
     OBJ_EVENT_GFX_MAST, // Registones: ABYSS
+    OBJ_EVENT_GFX_PHARAOH, // Registones: the PHARAOH
+    OBJ_EVENT_GFX_PHARAOH_GUARD, // Registones: the PHARAOH
+    OBJ_EVENT_GFX_NEFER, // Registones: the PHARAOH
+    OBJ_EVENT_GFX_HOURGLASS, // Registones: the PHARAOH
+    OBJ_EVENT_GFX_TUT, // Registones: the PHARAOH
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -851,6 +856,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_TUT                        0x11E9
+#define OBJ_EVENT_PAL_TAG_HOURGLASS                  0x11E8
+#define OBJ_EVENT_PAL_TAG_NEFER                      0x11E7
+#define OBJ_EVENT_PAL_TAG_PHARAOH_GUARD              0x11E6
+#define OBJ_EVENT_PAL_TAG_PHARAOH                    0x11E5
 #define OBJ_EVENT_PAL_TAG_MAST                       0x11E4
 #define OBJ_EVENT_PAL_TAG_PIP                        0x11E3
 #define OBJ_EVENT_PAL_TAG_ASP                        0x11E2

@@ -1294,14 +1294,14 @@
 #define FLAG_SAW_HIM_MISS                   0x4D5 // Registones: the agent who fell over
 #define FLAG_SAW_THE_CAPTAIN                0x4D6 // Registones: you saw what he did on the ship
 #define FLAG_FACING_ASP                0x4D7 // Registones: set for one map load, she finds you on the deck
-#define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
-#define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
-#define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag
-#define FLAG_UNUSED_0x4DB                                           0x4DB // Unused Flag
-#define FLAG_UNUSED_0x4DC                                           0x4DC // Unused Flag
-#define FLAG_UNUSED_0x4DD                                           0x4DD // Unused Flag
-#define FLAG_UNUSED_0x4DE                                           0x4DE // Unused Flag
-#define FLAG_UNUSED_0x4DF                                           0x4DF // Unused Flag
+#define FLAG_BEAT_TOMB_SCRIBE               0x4D8 // Registones: it is in STONE now
+#define FLAG_BEAT_TOMB_PRIEST               0x4D9 // Registones: no SOCKET
+#define FLAG_BEAT_TOMB_GUARD                0x4DA // Registones: he is not at home
+#define FLAG_MET_THE_PHARAOH                0x4DB // Registones: the great hourglass takes you all the way
+#define FLAG_SAW_THE_TOMB_THEN              0x4DC // Registones: 4,000 years ago
+#define FLAG_SAW_THE_TOMB_NOW               0x4DD // Registones: now
+#define FLAG_FLINT_IN_THE_TOMB              0x4DE // Registones: he followed you under the door
+#define FLAG_HEARD_ABOUT_THE_SANDAL         0x4DF // Registones: FLINT kept it
 #define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
 #define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
 #define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag

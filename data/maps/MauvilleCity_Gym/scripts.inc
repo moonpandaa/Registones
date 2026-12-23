@@ -1,4 +1,7 @@
 MauvilleCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Tomb_EventScript_SetUpHideout
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Tomb_EventScript_HideoutFacing
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Tomb_EventScript_HideoutOnFrame
 	map_script MAP_SCRIPT_ON_LOAD, MauvilleCity_Gym_OnLoad
 	.byte 0
 
@@ -74,6 +77,7 @@ MauvilleCity_Gym_EventScript_DeactivatePuzzle::
 	end
 
 MauvilleCity_Gym_EventScript_Wattson::
+	call_if_ge VAR_POST_GAME_STATE, 20, Tomb_EventScript_Sandal
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	goto_if_defeated TRAINER_WATTSON_1, MauvilleCity_Gym_EventScript_WattsonBattle
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons

@@ -1004,6 +1004,15 @@ void InitTilesetAnim_RoomSchmidt(void)
 }
 // end of RoomSchmidt
 
+// Blacklist room: TombThen
+static const u16 sBlacklistRoomFrames_TombThen[] = INCGFX_U16("data/tilesets/primary/tomb_then/anim.png", ".4bpp");
+
+void InitTilesetAnim_TombThen(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_TombThen, 31, 4, 10);
+}
+// end of TombThen
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

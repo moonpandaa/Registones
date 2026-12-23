@@ -151,7 +151,9 @@
     "WadesStory_Lava",
     "WadesStory_WrongWay",
     "WadesStory_Maze",
-    "WadesStory_Castle"
+    "WadesStory_Castle",
+    "PharaohsTombThen",
+    "PharaohsTombNow"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

@@ -901,6 +901,10 @@
 #define TRAINER_COLLECTOR_DOT               901
 #define TRAINER_COLLECTOR_RED               902
 #define TRAINER_WILSON                      903
+#define TRAINER_TOMB_SCRIBE                 915
+#define TRAINER_TOMB_PRIEST                 916
+#define TRAINER_TOMB_GUARD                  917
+#define TRAINER_PHARAOH                     918
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906
