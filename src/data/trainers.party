@@ -19457,6 +19457,156 @@ Quiet Nature
 - Sludge Bomb
 - Taunt
 
+=== TRAINER_LOKI_1 ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Zoroark @ Muscle Band
+Level: 22
+Ability: Illusion
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hasty Nature
+- Snarl
+- Hone Claws
+- Fury Swipes
+- Fake Tears
+
+Liepard @ Oran Berry
+Level: 21
+Ability: Limber
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Jolly Nature
+- Fake Out
+- Assurance
+- Sand Attack
+- Fury Swipes
+
+Croagunk @ Sitrus Berry
+Level: 22
+Ability: Dry Skin
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Adamant Nature
+- Poison Sting
+- Revenge
+- Sucker Punch
+- Taunt
+
+=== TRAINER_LOKI_2 ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Items: Super Potion / Super Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Zoroark @ Expert Belt
+Level: 31
+Ability: Illusion
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Night Daze
+- Flamethrower
+- Extrasensory
+- Taunt
+
+Morgrem @ Eviolite
+Level: 29
+Ability: Prankster
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Spirit Break
+- Thunder Wave
+- Bulk Up
+- Sucker Punch
+
+Mismagius @ Sitrus Berry
+Level: 30
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Hex
+- Will-O-Wisp
+- Psybeam
+- Confuse Ray
+
+Medicham @ Muscle Band
+Level: 30
+Ability: Pure Power
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Force Palm
+- Fake Out
+- Zen Headbutt
+- Ice Punch
+
+=== TRAINER_LOKI_3 ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Zoroark @ Life Orb
+Level: 42
+Ability: Illusion
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Night Daze
+- Flamethrower
+- Sludge Bomb
+- U-turn
+
+Grimmsnarl @ Light Clay
+Level: 41
+Ability: Prankster
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Sucker Punch
+
+Mimikyu @ Sitrus Berry
+Level: 41
+Ability: Disguise
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Malamar @ Leftovers
+Level: 41
+Ability: Contrary
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Superpower
+- Night Slash
+- Psycho Cut
+- Topsy-Turvy
+
+Toxicroak @ Black Sludge
+Level: 42
+Ability: Dry Skin
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Drain Punch
+- Poison Jab
+- Ice Punch
+- Swords Dance
+
 === TRAINER_BRENDAN_PLACEHOLDER ===
 Name: BRENDAN
 Class: RS Protag

@@ -22971,6 +22971,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_WebSlinger,
     },
 
+    [MOVE_VANISHING_ACT] =
+    {
+        .name = COMPOUND_STRING("Vanishing Act"),
+        .description = COMPOUND_STRING(
+            "Hits, then swaps places with\n"
+            "a party Pokémon in the smoke."),
+        .effect = EFFECT_HIT_ESCAPE,
+        .power = 75,
+        .type = TYPE_DARK,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_AVOID_STARTLE,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_NightDaze,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

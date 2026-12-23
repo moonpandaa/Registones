@@ -5,6 +5,7 @@ LavaridgeTown_MapScripts::
 
 LavaridgeTown_OnTransition:
 	setflag FLAG_VISITED_LAVARIDGE_TOWN
+	call LokiQuest_EventScript_PlaceOldWoman
 	call_if_set FLAG_WHITEOUT_TO_LAVARIDGE, LavaridgeTown_EventScript_ClearLavaridgeWhiteOut
 	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_EventScript_ShowMtChimneyTrainers
 	call Common_EventScript_SetupRivalGfxId
@@ -222,6 +223,7 @@ LavaridgeTown_EventScript_HotSpringsOldWoman1::
 	end
 
 LavaridgeTown_EventScript_HotSpringsOldWoman2::
+	goto_if_unset FLAG_TEMP_15, LokiQuest_EventScript_RealOldWoman
 	msgbox LavaridgeTown_Text_HotSpringsClaims, MSGBOX_NPC
 	end
 

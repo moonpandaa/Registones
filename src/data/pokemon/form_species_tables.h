@@ -1413,6 +1413,7 @@ static const u16 sZoruaFormSpeciesIdTable[] = {
 #if P_HISUIAN_FORMS
     SPECIES_ZORUA_HISUI,
 #endif
+    SPECIES_ZOROKI, // Registones
     FORM_SPECIES_END,
 };
 

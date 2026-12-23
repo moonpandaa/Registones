@@ -857,7 +857,7 @@
 #define TRAINER_EVERETT                     850
 #define TRAINER_JONNY                       851 // Registones
 #define TRAINER_WADE_POOL                   852 // Registones: WADE in his own story
-#define TRAINER_BRENDAN_PLACEHOLDER         853
+#define TRAINER_BRENDAN_PLACEHOLDER         853 // Registones: never fought, its flag belongs to the side quests
 #define TRAINER_MAY_PLACEHOLDER             854
 // Registones: the bunker under the lab
 #define TRAINER_LERNA_AGENT_1               855
@@ -871,7 +871,16 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     861
+// Registones: side quest trainers. Numbers 864 to 875 are the battle partners. Saved games have no trainer flags for these, so they share the flag of trainer 853:
+// use cleartrainerflag before the battle and give the quest its own flag
+#define TRAINER_LOKI_1                      880
+#define TRAINER_LOKI_2                      881
+#define TRAINER_LOKI_3                      882
+#define FIRST_QUEST_TRAINER                 880
+#define TRAINER_SHARED_BY_QUESTS            853
+#define TRAINER_FLAG_NUMBER(trainer)        ((trainer) >= FIRST_QUEST_TRAINER ? TRAINER_SHARED_BY_QUESTS : (trainer))
+
+#define TRAINERS_COUNT_EMERALD     944
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

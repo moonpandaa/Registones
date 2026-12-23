@@ -6815,6 +6815,78 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .evolutions = EVOLUTION({EVO_LEVEL, 30, SPECIES_ZOROARK}),
     },
 
+    // Registones: one of a kind, given by LOKI
+    [SPECIES_ZOROKI] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 80,
+        .baseDefense   = 70,
+        .baseSpeed     = 115,
+        .baseSpAttack  = 120,
+        .baseSpDefense = 75,
+        .types = MON_TYPES(TYPE_DARK, TYPE_FAIRY),
+        .catchRate = 75,
+        .expYield = 180,
+        .evYield_SpAttack = 1,
+        .genderRatio = PERCENT_FEMALE(12.5),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_ILLUSION, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_GREEN,
+        .speciesName = _("Zoroki"),
+        .cryId = CRY_ZORUA,
+        .natDexNum = NATIONAL_DEX_ZORUA,
+        .categoryName = _("Mischief"),
+        .height = 7,
+        .weight = 125,
+        .description = COMPOUND_STRING(
+            "It walked beside a liar for years and\n"
+            "learned every trick he had. Nobody has\n"
+            "ever proved that the horns are real.\n"
+            "It smiles when they try."),
+        .pokemonScale = 365,
+        .pokemonOffset = 12,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Zoroki,
+        .frontPicSize = MON_COORDS_SIZE(48, 56),
+        .frontPicYOffset = 8,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 15),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_CIRCULAR_VIBRATE,
+        .backPic = gMonBackPic_Zoroki,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 3,
+        .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
+        .palette = gMonPalette_Zoroki,
+        .shinyPalette = gMonShinyPalette_Zoroki,
+        .iconSprite = gMonIcon_Zoroki,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(0, 2, SHADOW_SIZE_S)
+        FOOTPRINT(Zorua)
+        OVERWORLD(
+            sPicTable_Zoroki,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Zoroki,
+            gShinyOverworldPalette_Zoroki
+        )
+        .levelUpLearnset = sZorokiLevelUpLearnset,
+        .teachableLearnset = sZoruaTeachableLearnset,
+        .eggMoveLearnset = sZoruaEggMoveLearnset,
+        .formSpeciesIdTable = sZoruaFormSpeciesIdTable,
+    },
+
     [SPECIES_ZOROARK] =
     {
         .baseHP        = 60,

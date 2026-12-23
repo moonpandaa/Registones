@@ -1186,6 +1186,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/delivery_run.inc"
 	.include "data/scripts/wades_story.inc"
 	.include "data/scripts/spider_got_out.inc"
+	.include "data/scripts/loki.inc"
 	.include "data/scripts/playtest.inc"
 	.include "data/scripts/signature_lessons.inc"
 

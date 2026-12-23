@@ -5,6 +5,7 @@ FortreeCity_PokemonCenter_1F_MapScripts::
 
 FortreeCity_PokemonCenter_1F_OnTransition:
 	setrespawn HEAL_LOCATION_FORTREE_CITY
+	call LokiQuest_EventScript_PlaceYou
 	@ Registones: DR. BRUSE waits here with the starter gear after the sixth badge.
 	@ FLAG_UNUSED_0x027 hides him, FLAG_UNUSED_0x028 = gear received.
 	setflag FLAG_UNUSED_0x027
@@ -61,6 +62,7 @@ FortreeCity_PokemonCenter_1F_EventScript_Man::
 	end
 
 FortreeCity_PokemonCenter_1F_EventScript_Boy::
+	goto_if_unset FLAG_TEMP_15, LokiQuest_EventScript_ScaredBoy
 	msgbox FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav, MSGBOX_NPC
 	end
 

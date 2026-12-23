@@ -9,6 +9,7 @@ SlateportCity_OnTransition:
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_MovePeopleForSternInterview
 	call_if_eq VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_SetReadyForScottScene
 	call DinnerAtLast_EventScript_PlaceBensKids
+	call LokiQuest_EventScript_PlaceFatMan
 	end
 
 SlateportCity_EventScript_EnterSlateport::
@@ -230,6 +231,7 @@ SlateportCity_EventScript_RichBoySternInterview::
 
 SlateportCity_EventScript_FatMan::
 	goto_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_FatManSternInterview
+	goto_if_unset FLAG_TEMP_15, LokiQuest_EventScript_RealFatMan
 	msgbox SlateportCity_Text_BushedHikingFromMauville, MSGBOX_NPC
 	end
 

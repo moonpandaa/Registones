@@ -81,6 +81,20 @@
       "script": "FortreeCity_PokemonCenter_1F_EventScript_Bruse",
       "flag": "FLAG_UNUSED_0x027",
       "local_id": "LOCALID_ALPENWALD_BRUSE"
+    },
+    {
+      "local_id": "LOCALID_FORTREE_LOKI",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 7,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_COPY_PLAYER_OPPOSITE",
+      "movement_range_x": 3,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LokiQuest_EventScript_You",
+      "flag": "FLAG_TEMP_15"
     }
   ],
   "warp_events": [

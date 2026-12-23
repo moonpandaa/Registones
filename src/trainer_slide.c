@@ -57,7 +57,7 @@ static void SetTrainerSlideParameters(enum BattlerId battler, u32* lastId, u32* 
 static bool32 IsSlideInitalizedOrPlayed(enum BattlerId battler, enum TrainerSlideType slideId);
 
 // Partner trainers must be added as TRAINER_PARTNER(PARTNER_XXXX)
-static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] =
+static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
 {
     [DIFFICULTY_NORMAL] =
     {
@@ -87,6 +87,22 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_
             [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("NATHANIEL: Right on time.{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("NATHANIEL: Last page. DIALGA, keep the\nclock running for me.{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NATHANIEL: Wait. What do you do next?\pI don't know. I DON'T KNOW!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_LOKI_1] =
+        {
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: Were you aiming at that one,\nor at the other one?{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("LOKI: This one is real.\pProbably.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_LOKI_2] =
+        {
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: Do your eyes hurt?\pMine would.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("LOKI: I can explain the smoke.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_LOKI_3] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("LOKI: Go on. Pick the real one.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: That one felt it.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("LOKI: Oh, I LIKE you.{PAUSE_UNTIL_PRESS}"),
         },
         [TRAINER_WADE_POOL] =
         {

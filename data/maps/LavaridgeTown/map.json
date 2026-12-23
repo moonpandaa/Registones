@@ -153,6 +153,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "OldManInPeril_EventScript_Frisco",
       "flag": "FLAG_SAVED_OLD_MAN_FRISCO"
+    },
+    {
+      "local_id": "LOCALID_LAVARIDGE_LOKI",
+      "graphics_id": "OBJ_EVENT_GFX_HOT_SPRINGS_OLD_WOMAN",
+      "x": 5,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LokiQuest_EventScript_OldWoman",
+      "flag": "FLAG_TEMP_15"
     }
   ],
   "warp_events": [

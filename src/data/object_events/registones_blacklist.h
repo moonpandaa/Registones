@@ -29,6 +29,8 @@ const u32 gObjectEventPic_JJ[] = INCGFX_U32("graphics/object_events/pics/people/
 const u16 gObjectEventPal_JJ[] = INCGFX_U16("graphics/object_events/palettes/registones/jj.pal", ".gbapal");
 const u32 gObjectEventPic_Max[] = INCGFX_U32("graphics/object_events/pics/people/registones/maxd.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Max[] = INCGFX_U16("graphics/object_events/palettes/registones/maxd.pal", ".gbapal");
+const u32 gObjectEventPic_Loki[] = INCGFX_U32("graphics/object_events/pics/people/registones/loki.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Loki[] = INCGFX_U16("graphics/object_events/palettes/registones/loki.pal", ".gbapal");
 
 static const struct SpriteFrameImage sPicTable_Masters[] = {
     overworld_ascending_frames(gObjectEventPic_Masters, 4, 4),
@@ -372,5 +374,28 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Max = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_Max,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Loki[] = {
+    overworld_ascending_frames(gObjectEventPic_Loki, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Loki = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_LOKI,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Loki,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

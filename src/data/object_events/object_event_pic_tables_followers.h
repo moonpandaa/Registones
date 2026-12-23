@@ -4047,6 +4047,9 @@ static const struct SpriteFrameImage sPicTable_Garbodor[] = {
 static const struct SpriteFrameImage sPicTable_Zorua[] = {
     overworld_ascending_frames(gObjectEventPic_Zorua, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Zoroki[] = { // Registones
+    overworld_ascending_frames(gObjectEventPic_Zoroki, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Zoroark[] = {
     overworld_ascending_frames(gObjectEventPic_Zoroark, 4, 4),
 };

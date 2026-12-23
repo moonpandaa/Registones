@@ -487,6 +487,7 @@ enum
     OBJ_EVENT_GFX_SPIDER_TANK_BROKEN, // Registones: QUEEN CITY
     OBJ_EVENT_GFX_WEBBED_MAN, // Registones: QUEEN CITY
     OBJ_EVENT_GFX_HANGING_SPIDER, // Registones: QUEEN CITY
+    OBJ_EVENT_GFX_LOKI, // Registones: side quests
     OBJ_EVENT_GFX_BEN, // Registones: the crew
     OBJ_EVENT_GFX_JONNY, // Registones: the crew
     OBJ_EVENT_GFX_JONNY_FIRE, // Registones: the crew
@@ -762,6 +763,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SPIDER_TANK                0x11B7
 #define OBJ_EVENT_PAL_TAG_WEBBED_MAN                 0x11B8
 #define OBJ_EVENT_PAL_TAG_HANGING_SPIDER             0x11B9
+#define OBJ_EVENT_PAL_TAG_LOKI                       0x11BA
 // Registones: the crew
 #define OBJ_EVENT_PAL_TAG_BEN                        0x11A2
 #define OBJ_EVENT_PAL_TAG_JONNY                      0x11A3

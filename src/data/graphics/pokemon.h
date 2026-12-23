@@ -17817,6 +17817,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_TRUBBISH
 
 #if P_FAMILY_ZORUA
+    // Registones: ZOROKI
+    const u32 gMonFrontPic_Zoroki[] = INCGFX_U32("graphics/pokemon/zorua/zoroki/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Zoroki[] = INCGFX_U16("graphics/pokemon/zorua/zoroki/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Zoroki[] = INCGFX_U32("graphics/pokemon/zorua/zoroki/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Zoroki[] = INCGFX_U16("graphics/pokemon/zorua/zoroki/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Zoroki[] = INCGFX_U8("graphics/pokemon/zorua/zoroki/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_Zoroki[] = INCGFX_COMP("graphics/pokemon/zorua/zoroki/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Zoroki[] = INCGFX_U16("graphics/pokemon/zorua/zoroki/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Zoroki[] = INCGFX_U16("graphics/pokemon/zorua/zoroki/overworld_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Zorua[] = INCGFX_U32("graphics/pokemon/zorua/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Zorua[] = INCGFX_U16("graphics/pokemon/zorua/normal.pal", ".gbapal");
     const u32 gMonBackPic_Zorua[] = INCGFX_U32("graphics/pokemon/zorua/back.png", ".4bpp.smol");

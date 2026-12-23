@@ -739,9 +739,9 @@
 #define FLAG_SPIDER_PETER_THANKED           0x2AA // Registones: PETER gave you his MAGNET
 #define FLAG_SPIDER_LAST_PAGE               0x2AB // Registones: J.J. printed the page about you
 #define FLAG_REMEMBERED_MAX                 0x2AC // Registones: you knew MAX's name. He won't forget it
-#define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
-#define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
-#define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag
+#define FLAG_LOKI_BATH                      0x2AD // Registones: you found LOKI in HARBOURTON
+#define FLAG_LOKI_MIRROR                    0x2AE // Registones: you found LOKI in FRISCO
+#define FLAG_LOKI_DONE                      0x2AF // Registones: you found LOKI in ALPENWALD and have ZOROKI
 #define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
 #define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
