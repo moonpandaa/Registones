@@ -45,6 +45,9 @@ static const u32 sCrack_Gfx[] = INCGFX_U32("graphics/boss_intros/crack.png", ".4
 static const u16 sCrack_Pal[] = INCGFX_U16("graphics/boss_intros/crack.png", ".gbapal");
 static const u16 sCrack1_Map[] = INCBIN_U16("graphics/boss_intros/crack1.bin");
 static const u16 sCrack2_Map[] = INCBIN_U16("graphics/boss_intros/crack2.bin");
+static const u32 sHex_Gfx[] = INCGFX_U32("graphics/boss_intros/hex.png", ".4bpp.smol");
+static const u16 sHex_Map[] = INCBIN_U16("graphics/boss_intros/hex.bin");
+static const u8 sHex_Order[] = INCBIN_U8("graphics/boss_intros/hex_order.bin"); // when every tile gets drawn, 255 for never
 static const u32 sSpace_Gfx[] = INCGFX_U32("graphics/boss_intros/space.png", ".4bpp.smol");
 static const u16 sSpace_Pal[] = INCGFX_U16("graphics/boss_intros/space.png", ".gbapal");
 static const u16 sSpace_Map[] = INCBIN_U16("graphics/boss_intros/space.bin");
@@ -135,6 +138,8 @@ struct BossCard
     u8 lettersOut:1;
     u8 thrown:1;
     u8 flash;
+    u8 hex:1;
+    u16 hexTimer;
     s8 fromX, fromY, toX, toY;       // the boss moves over the card
     u8 stepLength;
     u8 letterCount;
@@ -492,6 +497,16 @@ static void LoadExtraMap(u32 mapBase, const u16 *src)
 
 static void LoadStory(void)
 {
+    if (CardHasEffect(CARD_HEX))
+    {
+        u32 color = sCard->boss->color;
+        u16 *pal = &sCard->colors[BG_PLTT_ID(PAL_EXTRA)];
+
+        DecompressDataWithHeaderVram(sHex_Gfx, (void *)BG_CHAR_ADDR(CHAR_EXTRA)); // the map stays empty until the hex is drawn
+        pal[7] = MixColor(color, RGB_BLACK, 12);
+        pal[8] = MixColor(color, RGB_WHITE, 13);
+        return;
+    }
     if (CardHasEffect(CARD_THROW))
     {
         DecompressDataWithHeaderVram(sCrack_Gfx, (void *)BG_CHAR_ADDR(CHAR_EXTRA));
@@ -682,6 +697,44 @@ static void FloatLetters(void)
     }
 }
 
+// The hex is drawn tile by tile, first round the ring and then inwards. After that light runs along its lines
+#define HEX_DRAWN   70
+#define HEX_COLORS  6
+
+static u32 GlowColor(u32 color) // as bright as this color can get
+{
+    u32 most = max(max(GET_R(color), GET_G(color)), max(GET_B(color), 1));
+
+    return RGB(GET_R(color) * 31 / most, GET_G(color) * 31 / most, GET_B(color) * 31 / most);
+}
+
+static void RunHex(void)
+{
+    u16 *map = (u16 *)BG_SCREEN_ADDR(MAP_EXTRA);
+    u16 *pal = &sCard->colors[BG_PLTT_ID(PAL_EXTRA)];
+    u32 before = sCard->hexTimer;
+
+    if (!sCard->hex)
+        return;
+    sCard->hexTimer += sCard->passed;
+    if (before <= HEX_DRAWN)
+    {
+        for (u32 i = 0; i < 32 * 20; i++)
+        {
+            if (sHex_Order[i] >= before && sHex_Order[i] < sCard->hexTimer)
+                map[i] = sHex_Map[i] | (PAL_EXTRA << 12);
+        }
+        if (sCard->hexTimer > HEX_DRAWN)
+        {
+            PlaySE(SE_M_HYPER_BEAM);
+            sCard->flash = 12;
+            sCard->shakeTimer = SHAKE_TIME;
+        }
+    }
+    for (u32 i = 0; i < HEX_COLORS; i++)
+        pal[1 + i] = MixColor(GlowColor(sCard->boss->color), RGB_WHITE, (i + HEX_COLORS * 64 - sCard->hexTimer / 4) % HEX_COLORS * 2);
+}
+
 static void StartSpace(void)
 {
     sCard->space = TRUE;
@@ -778,6 +831,10 @@ static void RunCardSteps(void)
         break;
     case CARD_SPACE:
         StartSpace();
+        break;
+    case CARD_HEX:
+        sCard->hex = TRUE;
+        ShowExtraBg(MAP_EXTRA, 0);
         break;
     }
     if (sCard->boss->cardSteps != NULL && steps[sCard->step].sound != 0)
@@ -898,6 +955,7 @@ void Task_BossIntro(u8 taskId)
                 sCard->timer = sCard->cardEnd;
         }
         RunLetters();
+        RunHex();
         PlacePortrait();
         PlaceLetters();
         if (sCard->space)

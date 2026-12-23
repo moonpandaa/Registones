@@ -19836,7 +19836,7 @@ Adamant Nature
 - Swords Dance
 
 === TRAINER_VENOM_ALONE ===
-Name: VENOM
+Name: VILE
 Class: Symbiote
 Pic: Six Venom
 Gender: Male
@@ -20166,7 +20166,7 @@ Naive Nature
 - Rock Slide
 
 === TRAINER_SIX_NORMAN ===
-Name: NORMAN
+Name: GNORMAN
 Class: Sinister
 Pic: Six Norman
 Gender: Male
@@ -20216,7 +20216,7 @@ Modest Nature
 - Sleep Powder
 
 === TRAINER_SIX_NORMAN_POWERED ===
-Name: NORMAN
+Name: GNORMAN
 Class: Sinister
 Pic: Six Norman
 Gender: Male
@@ -22806,7 +22806,7 @@ Quiet Nature
 - Recover
 
 === TRAINER_CARNAGE ===
-Name: CARNAGE
+Name: HEMORAGE
 Class: Symbiote
 Pic: Carnage
 Gender: Male
@@ -27792,7 +27792,7 @@ Adamant Nature
 - Swords Dance
 
 === TRAINER_VENOM_ALONE ===
-Name: VENOM
+Name: VILE
 Class: Symbiote
 Pic: Six Venom
 Gender: Male
@@ -28129,7 +28129,7 @@ Naive Nature
 - Rock Slide
 
 === TRAINER_SIX_NORMAN ===
-Name: NORMAN
+Name: GNORMAN
 Class: Sinister
 Pic: Six Norman
 Gender: Male
@@ -28180,7 +28180,7 @@ Modest Nature
 - Sleep Powder
 
 === TRAINER_SIX_NORMAN_POWERED ===
-Name: NORMAN
+Name: GNORMAN
 Class: Sinister
 Pic: Six Norman
 Gender: Male
@@ -29408,7 +29408,7 @@ Quiet Nature
 - Recover
 
 === TRAINER_CARNAGE ===
-Name: CARNAGE
+Name: HEMORAGE
 Class: Symbiote
 Pic: Carnage
 Gender: Male

@@ -5168,7 +5168,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_SINISTER:
             return MUS_RS_VS_SIX;
         case TRAINER_CLASS_SYMBIOTE:
-            if (!StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), COMPOUND_STRING("CARNAGE")))
+            if (!StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), COMPOUND_STRING("HEMORAGE")))
                 return MUS_RS_VS_CARNAGE;
             return MUS_RS_VS_SIX;
         case TRAINER_CLASS_HERALD:

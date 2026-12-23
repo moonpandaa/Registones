@@ -23,6 +23,7 @@ enum
     CARD_GRAY,  // no colors, like an old television
     CARD_GRIP,  // the V and the S tremble
     CARD_THROW, // and are thrown at the screen, which cracks
+    CARD_HEX,   // a hex draws itself over the screen
     CARD_SPACE, // the card turns into space, and everything that was written on it floats away
 };
 

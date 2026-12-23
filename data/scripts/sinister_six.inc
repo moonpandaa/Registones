@@ -1217,26 +1217,26 @@ SixQuest_Text_Rises:
 	.string "We were never cold with EDDY.$"
 
 SixQuest_Text_Venom:
-	.string "VENOM: There's nobody in here. Do you\n"
+	.string "VILE: There's nobody in here. Do you\n"
 	.string "see?\p"
 	.string "Nobody is so LOUD.\p"
 	.string "Hold still. We only need somebody to\n"
 	.string "stand up in.$"
 
 SixQuest_Text_VenomLost:
-	.string "VENOM: No! No, no, it's cold out THERE!$"
+	.string "VILE: No! No, no, it's cold out THERE!$"
 
 SixQuest_Text_VenomWon:
-	.string "VENOM: Warm…$"
+	.string "VILE: Warm…$"
 
 SixQuest_Text_VenomAgain:
-	.string "VENOM: You don't fit either. You're too\n"
+	.string "VILE: You don't fit either. You're too\n"
 	.string "full already.\p"
 	.string "Come back. Come back when you're\n"
 	.string "lonely.$"
 
 SixQuest_Text_VenomGone:
-	.string "VENOM: He used to put the radio on for\n"
+	.string "VILE: He used to put the radio on for\n"
 	.string "us. When it got quiet.\p"
 	.string "…He put the radio on.$"
 
@@ -1776,7 +1776,9 @@ SixQuest_Text_Norman4:
 SixQuest_Text_Norman5:
 	.string "NORMAN: It doesn't matter! He knows.\n"
 	.string "The OTHER one knows. He's so much\l"
-	.string "better at PARTIES!$"
+	.string "better at PARTIES!\p"
+	.string "GNORMAN: And it's GNORMAN now. The G is\n"
+	.string "for GOBLIN!$"
 
 SixQuest_Text_Lizard:
 	.string "PETER looks at SPIDANTULA. SPIDANTULA\n"
@@ -1785,7 +1787,7 @@ SixQuest_Text_Lizard:
 	.string "…Is that MY old gym shirt?$"
 
 SixQuest_Text_MaxTurns:
-	.string "NORMAN: MAX! More power! Give me ALL of\n"
+	.string "GNORMAN: MAX! More power! Give me ALL of\n"
 	.string "it!\p"
 	.string "…\p"
 	.string "MAX? Is it MAX? Matt?$"
@@ -1796,7 +1798,7 @@ SixQuest_Text_MaxTurns2:
 	.string "{NARRATOR}Every light on the glider goes out.$"
 
 SixQuest_Text_Powered:
-	.string "NORMAN: Do you hear that hum? He still\n"
+	.string "GNORMAN: Do you hear that hum? He still\n"
 	.string "thinks I'm his friend. That's every\l"
 	.string "light in QUEEN CITY, and I'm WEARING it!$"
 
@@ -1810,7 +1812,7 @@ SixQuest_Text_NotReady:
 	.string "pipe, I think we've got a minute.$"
 
 SixQuest_Text_NormanLost:
-	.string "NORMAN: Which of us… is losing?$"
+	.string "GNORMAN: Which of us… is losing?$"
 
 SixQuest_Text_Lost:
 	.string "PETER drags you both behind a machine\n"

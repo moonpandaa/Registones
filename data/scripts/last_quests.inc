@@ -558,7 +558,7 @@ LastQuests_Text_EddyCalls:
 	.string "humming. It's not a song. It's\l"
 	.string "what's left of one.\p"
 	.string "It's the drop, {PLAYER}. The one\n"
-	.string "that crawled off when VENOM came\l"
+	.string "that crawled off when VILE came\l"
 	.string "apart. I can feel where it is, like\l"
 	.string "you feel a tooth.\p"
 	.string "It's in ULKA HOLLOW, down the\n"
@@ -929,7 +929,7 @@ LastQuests_Text_Ulka6:
 	.string "isn't black any more.$"
 
 LastQuests_Text_Ulka7:
-	.string "CARNAGE: {HUGE}CARNAGE!\p"
+	.string "HEMORAGE: {HUGE}HEMORAGE!\p"
 	.string "Say it with us! It's such a HAPPY word!$"
 
 LastQuests_Text_Ulka8:
@@ -951,7 +951,7 @@ LastQuests_Text_UlkaNo:
 	.string "lovely day.$"
 
 LastQuests_Text_CarnageLost:
-	.string "CARNAGE: Why aren't you LAUGHING?$"
+	.string "HEMORAGE: Why aren't you LAUGHING?$"
 
 LastQuests_Text_UlkaLost:
 	.string "EDDY dragged you behind a rock and\n"
@@ -1002,10 +1002,10 @@ LastQuests_Text_Drop3:
 	.string "idiot.$"
 
 LastQuests_Text_Drop4:
-	.string "VENOM: The red one had our LAUGH, EDDY.\p"
+	.string "VILE: The red one had our LAUGH, EDDY.\p"
 	.string "EDDY: It had your laugh. I don't laugh\n"
 	.string "like that.\p"
-	.string "VENOM: …We are a TERRIBLE father.\p"
+	.string "VILE: …We are a TERRIBLE father.\p"
 	.string "EDDY: We're going to talk about it at\n"
 	.string "home.$"
 
@@ -1017,7 +1017,7 @@ LastQuests_Text_Drop5:
 	.string "Just don't hum near it.$"
 
 LastQuests_Text_Drop6:
-	.string "VENOM: Goodbye, small loud one. You may\n"
+	.string "VILE: Goodbye, small loud one. You may\n"
 	.string "visit. Bring CHOCOLATE.\p"
 	.string "EDDY: He means thank you.$"
 
@@ -1029,4 +1029,4 @@ LastQuests_Text_EddyHome:
 	.string "EDDY: We're fine. We're doing FINE. He\n"
 	.string "does the dishes now. He eats some of\l"
 	.string "them.\p"
-	.string "VENOM: THE BLUE ONES WERE BEST.$"
+	.string "VILE: THE BLUE ONES WERE BEST.$"
