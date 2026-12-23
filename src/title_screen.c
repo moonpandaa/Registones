@@ -54,14 +54,19 @@ enum {
 #define ORBIT_Y 112
 #define ORBIT_RADIUS_X 47
 #define ORBIT_RADIUS_Y 24
-// 0x10000 is one lap. The glow and the eyes both repeat within the 1024 frames (17 seconds) a lap takes,
+// 0x10000 is one lap. The glow repeats within the 1024 frames (17 seconds) a lap takes,
 // so the whole screen loops seamlessly every time the first stone is back at the top.
 #define ORBIT_SPEED 64
 #define ORBIT_START 0xC000 // The top
 
-// The faces sit in a layer wider than the screen, which drifts from one to the other and back
-#define DRIFT_RANGE 18 // Pixels each way. Has to match P in faces.py, which draws the layer
-#define DRIFT_FRAMES 512 // There and back. Has to divide into the frames a lap takes
+// Every THANATOS_PERIOD frames, Thanatos crosses the screen behind the logo. The layer he is painted on is 512 pixels wide
+// with him in the middle (scripts/title_thanatos.py). The period has to be a power of two, so the counter can wrap around.
+#define THANATOS_PERIOD 2048 // 34 seconds
+#define THANATOS_ENTERS 480 // The first time is after 8 seconds
+#define THANATOS_CROSSING 840 // 14 seconds
+#define THANATOS_LAYER_X 256
+#define THANATOS_START_X (-96)
+#define THANATOS_END_X (DISPLAY_WIDTH + 96)
 
 #define CLEAR_SAVE_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_UP)
 #define RESET_RTC_BUTTON_COMBO (B_BUTTON | SELECT_BUTTON | DPAD_LEFT)
@@ -75,7 +80,7 @@ static void CB2_GoToClearSaveDataScreen(void);
 static void CB2_GoToResetRtcScreen(void);
 static void CB2_GoToBerryFixScreen(void);
 static void CB2_GoToCopyrightScreen(void);
-static void DriftBetweenFaces(u16);
+static void SendThanatosAcross(u32);
 
 static void SpriteCB_PressStartCopyrightBanner(struct Sprite *sprite);
 static void SpriteCB_TitleRegimon(struct Sprite *sprite);
@@ -678,7 +683,7 @@ void CB2_InitTitleScreen(void)
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoGfx, (void *)(BG_CHAR_ADDR(0)));
         DecompressDataWithHeaderVram(gTitleScreenPokemonLogoTilemap, (void *)(BG_SCREEN_ADDR(9)));
         LoadPalette(gTitleScreenBgPalettes, BG_PLTT_ID(0), 14 * PLTT_SIZE_4BPP);
-        // bg0 is the sky, bg1 is the two faces
+        // bg0 is the sky, bg1 is Thanatos
         DecompressDataWithHeaderVram(sTitleScreenBgGfx, (void *)(BG_CHAR_ADDR(2)));
         DecompressDataWithHeaderVram(sTitleScreenSkyTilemap, (void *)(BG_SCREEN_ADDR(26)));
         DecompressDataWithHeaderVram(sTitleScreenFacesTilemap, (void *)(BG_SCREEN_ADDR(27)));
@@ -720,7 +725,7 @@ void CB2_InitTitleScreen(void)
         SetGpuReg(REG_OFFSET_BG2X_H, -1);
         SetGpuReg(REG_OFFSET_BG2Y_L, LOGO_Y * 256);
         SetGpuReg(REG_OFFSET_BG2Y_H, 0);
-        SetGpuReg(REG_OFFSET_BG1HOFS, DRIFT_RANGE);
+        SetGpuReg(REG_OFFSET_BG1HOFS, THANATOS_LAYER_X - THANATOS_START_X);
         SetGpuReg(REG_OFFSET_WININ, 0);
         SetGpuReg(REG_OFFSET_WINOUT, 0);
         // Only the stones' glow sprites blend
@@ -789,7 +794,7 @@ static void Task_TitleScreen(u8 taskId)
         u32 glow = 8 + Sin(++gTasks[taskId].tCounter * 2 & 0xFF, 4);
 
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(glow, 16));
-        DriftBetweenFaces(gTasks[taskId].tCounter);
+        SendThanatosAcross((u16)gTasks[taskId].tCounter);
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
@@ -831,35 +836,35 @@ static void CB2_GoToBerryFixScreen(void)
     }
 }
 
-// Thanatos (left) and Victor (right) are nearly black, so it's their eyes that give them away.
-// Whichever one the screen is drifting towards has his eyes burning, while the other's die down.
-static void DriftBetweenFaces(u16 frame)
+// He is almost black. Only when he passes the stones do his eyes open.
+static void SendThanatosAcross(u32 frame)
 {
     static const struct {
         u8 palSlot;
-        bool8 isVictor;
         u16 lit;
         u16 unlit;
     } sEyeColors[] =
     {
-        { 12, FALSE, RGB(31, 30, 25), RGB(1, 0, 2) }, // Eye
-        { 13, FALSE, RGB(28, 12, 5),  RGB(1, 0, 2) }, // Edge of the eye
-        { 4,  FALSE, RGB(10, 4, 5),   RGB(4, 2, 6) }, // Light it throws on his face
-        { 14, TRUE,  RGB(28, 31, 27), RGB(1, 0, 2) },
-        { 15, TRUE,  RGB(5, 22, 10),  RGB(1, 0, 2) },
-        { 6,  TRUE,  RGB(2, 9, 6),    RGB(3, 4, 5) },
+        { 12, RGB(31, 30, 25), RGB(0, 0, 0) }, // Eye
+        { 13, RGB(28, 12, 5),  RGB(0, 0, 0) }, // Edge of the eye
+        { 4,  RGB(9, 3, 4),    RGB(2, 0, 3) }, // Light it throws on his face
     };
-    s32 drift = -SmoothSin(frame * (0x10000 / DRIFT_FRAMES)); // -256 is all the way to Thanatos, 256 to Victor
+    s32 x = THANATOS_START_X;
+    s32 glow;
     u32 i;
 
-    SetGpuReg(REG_OFFSET_BG1HOFS, DRIFT_RANGE + ((drift * DRIFT_RANGE + 128) >> 8));
+    frame %= THANATOS_PERIOD;
+    if (frame >= THANATOS_ENTERS && frame < THANATOS_ENTERS + THANATOS_CROSSING)
+        x += (s32)(frame - THANATOS_ENTERS) * (THANATOS_END_X - THANATOS_START_X) / THANATOS_CROSSING;
+    SetGpuReg(REG_OFFSET_BG1HOFS, (THANATOS_LAYER_X - x) & 0x1FF);
 
     if (frame % 4 != 0) // Change colors every 4th frame
         return;
 
+    glow = (88 - abs(x - DISPLAY_WIDTH / 2)) / 3;
+    glow = max(0, min(glow, 16));
     for (i = 0; i < ARRAY_COUNT(sEyeColors); i++)
     {
-        u32 glow = (256 + (sEyeColors[i].isVictor ? drift : -drift)) / 32; // 0 to 16
         u16 lit = sEyeColors[i].lit;
         u16 unlit = sEyeColors[i].unlit;
         u32 r = (GET_R(lit) * glow + GET_R(unlit) * (16 - glow)) / 16;
