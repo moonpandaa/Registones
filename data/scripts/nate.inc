@@ -372,7 +372,7 @@ Nate_EventScript_Again::
 	msgbox Nate_Text_Again, MSGBOX_DEFAULT
 	closemessage
 Nate_EventScript_Battle::
-	trainerbattle_no_intro TRAINER_NATE, Nate_Text_Defeat
+	trainerbattle_no_intro TRAINER_YOUNG_NATE, Nate_Text_Defeat
 	lockall
 	delay 30
 	playse SE_M_STRENGTH

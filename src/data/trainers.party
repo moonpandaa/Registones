@@ -11876,6 +11876,23 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Sucker Punch
 - Swagger
 
+=== TRAINER_NATE ===
+Name: NATE
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Basic Trainer
+
+Slowking
+Level: 39
+IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
+- Psychic
+- Surf
+- Slack Off
+- Swagger
+
 === TRAINER_KATHLEEN ===
 Name: KATHLEEN
 Class: Hex Maniac
@@ -21819,7 +21836,7 @@ Adamant Nature
 - Thunder Punch
 - Protect
 
-=== TRAINER_NATE ===
+=== TRAINER_YOUNG_NATE ===
 Name: NATE
 Class: Young One
 Pic: Nate Armour
@@ -28166,7 +28183,7 @@ Adamant Nature
 - Thunder Punch
 - Protect
 
-=== TRAINER_NATE ===
+=== TRAINER_YOUNG_NATE ===
 Name: NATE
 Class: Young One
 Pic: Nate Armour
