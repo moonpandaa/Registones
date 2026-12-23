@@ -962,7 +962,7 @@
 #define METATILE_Sootopolis_Door             0x21E
 #define METATILE_Sootopolis_Door_Closed      0x248
 #define METATILE_Sootopolis_Door_PeakedRoof  0x21C
-#define METATILE_Sootopolis_GymDoor_Closed   0x250
+#define METATILE_Sootopolis_GymDoor_Closed   0x278
 #define METATILE_Sootopolis_RoughWater       0x290
 
 // gTileset_SootopolisGym
