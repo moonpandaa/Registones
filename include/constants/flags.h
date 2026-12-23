@@ -1250,9 +1250,9 @@
 #define FLAG_HALL_WENT_ROUND                0x4A9 // Registones: you have been sent back to the door
 #define FLAG_HALL_WENT_ROUND_AGAIN          0x4AA // Registones: twice
 #define FLAG_SAW_WESTVILLE_FADE             0x4AB // Registones: the colours went again
-#define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
-#define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
-#define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
+#define FLAG_WENT_TO_THE_CASTLE             0x4AC // Registones: NATE has opened his door once
+#define FLAG_BEAT_THE_GATE                  0x4AD // Registones: the two iron men who are the door
+#define FLAG_FACED_VICTOR                   0x4AE // Registones: he has explained
 #define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
 #define FLAG_EDDY_CALLED                    0x4B0 // Registones: EDDY rang about ULKA HOLLOW
 #define FLAG_CARNAGE_BEATEN                 0x4B1 // Registones: CARNAGE is beaten, EDDY has VENOM back

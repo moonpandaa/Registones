@@ -175,6 +175,7 @@ Victor_EventScript_SetUpLabAfter::
 	setobjectmovementtype LOCALID_BIRCHS_LAB_BIRCH, MOVEMENT_TYPE_FACE_UP
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 6
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_FACE_RIGHT
+	goto_if_ge VAR_POST_GAME_STATE, 32, VictorsCastle_EventScript_SetUpLab
 	return
 
 Victor_EventScript_NewBruse::
@@ -242,7 +243,7 @@ Victor_EventScript_LabMark::
 	end
 
 Victor_EventScript_LabRichards::
-	goto_if_ge VAR_POST_GAME_STATE, 32, Victor_EventScript_LabSoon
+	goto_if_ge VAR_POST_GAME_STATE, 32, VictorsCastle_EventScript_LabRich
 	msgbox Victor_Text_LabBusyR, MSGBOX_DEFAULT
 	release
 	end
@@ -254,7 +255,7 @@ Victor_EventScript_LabSoon::
 
 Victor_EventScript_LabJames::
 	faceplayer
-	goto_if_ge VAR_POST_GAME_STATE, 32, Victor_EventScript_LabSoonJames
+	goto_if_ge VAR_POST_GAME_STATE, 32, VictorsCastle_EventScript_LabJames
 	msgbox Victor_Text_LabBusyJ, MSGBOX_DEFAULT
 	release
 	end

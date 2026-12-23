@@ -1016,6 +1016,7 @@ static const struct {
     {MAP_HOUSE_AT_THE_END, BATTLE_ENVIRONMENT_LASTPAGE},
     {MAP_THE_VOID, BATTLE_ENVIRONMENT_THEVOID},
     {MAP_EVERY_CHAIR, BATTLE_ENVIRONMENT_EVERYCHAIR},
+    {MAP_VICTORS_CASTLE, BATTLE_ENVIRONMENT_CASTLE},
     {MAP_SS_TIDAL_LOWER_DECK, BATTLE_ENVIRONMENT_SHIP},
     {MAP_SS_TIDAL_ROOMS, BATTLE_ENVIRONMENT_SHIP},
     {MAP_SS_TIDAL_CORRIDOR, BATTLE_ENVIRONMENT_SHIP},
@@ -1103,6 +1104,8 @@ static u8 GetBattleEnvironmentOverride(void)
             return BATTLE_ENVIRONMENT_KYOGRE;
         case SPECIES_RAYQUAZA:
             return BATTLE_ENVIRONMENT_RAYQUAZA;
+        case SPECIES_SENTINEL: // Registones: in the place where it stands
+            break;
         default:
             return gBattleEnvironment;
         }

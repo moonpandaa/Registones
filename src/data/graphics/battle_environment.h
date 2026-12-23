@@ -191,4 +191,7 @@ const u32 gBattleEnvironmentTilemap_PlaceThevoid[] = INCGFX_U32("graphics/battle
 const u32 gBattleEnvironmentTiles_PlaceEverychair[] = INCGFX_U32("graphics/battle_environment/place_everychair/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_PlaceEverychair[] = INCGFX_U16("graphics/battle_environment/place_everychair/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_PlaceEverychair[] = INCGFX_U32("graphics/battle_environment/place_everychair/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_PlaceCastle[] = INCGFX_U32("graphics/battle_environment/place_castle/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_PlaceCastle[] = INCGFX_U16("graphics/battle_environment/place_castle/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_PlaceCastle[] = INCGFX_U32("graphics/battle_environment/place_castle/map.bin", ".smolTM");
 // PLACES END

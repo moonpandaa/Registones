@@ -9,6 +9,9 @@ const u16 gObjectEventPal_Onyx[] = INCGFX_U16("graphics/object_events/palettes/r
 const u32 gObjectEventPic_Nuclea[] = INCGFX_U32("graphics/object_events/pics/people/registones/nuclea.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Nuclea[] = INCGFX_U16("graphics/object_events/palettes/registones/nuclea.pal", ".gbapal");
 const u32 gObjectEventPic_GreenCloak[] = INCGFX_U32("graphics/object_events/pics/people/registones/green_cloak.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_VictorKneel[] = INCGFX_U32("graphics/object_events/pics/people/registones/victor_kneel.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_Victor[] = INCGFX_U32("graphics/object_events/pics/people/registones/victor.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Victor[] = INCGFX_U16("graphics/object_events/palettes/registones/victor.pal", ".gbapal");
 const u16 gObjectEventPal_GreenCloak[] = INCGFX_U16("graphics/object_events/palettes/registones/green_cloak.pal", ".gbapal");
 const u32 gObjectEventPic_SoulHead[] = INCGFX_U32("graphics/object_events/pics/people/registones/soul_head.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u16 gObjectEventPal_SoulHead[] = INCGFX_U16("graphics/object_events/palettes/registones/soul_head.pal", ".gbapal");
@@ -167,6 +170,22 @@ static const struct SpriteFrameImage sPicTable_GreenCloak[] = {
     overworld_ascending_frames(gObjectEventPic_GreenCloak, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_VictorKneel[] = {
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_Victor[] = {
+    overworld_ascending_frames(gObjectEventPic_Victor, 2, 4),
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_GREEN_CLOAK,
@@ -183,6 +202,44 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_GreenCloak,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VictorKneel = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_VICTOR,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_VictorKneel,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Victor = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_VICTOR,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Victor,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 

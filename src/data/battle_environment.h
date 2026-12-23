@@ -993,6 +993,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_CASTLE] =
+    {
+        .name = _("The Throne Room"),
+        .naturePower = MOVE_FLASH_CANNON,
+        .secretPowerAnimation = gBattleAnimMove_AncientPower,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_STEEL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceCastle),
+        .palette = gBattleEnvironmentPalette_PlaceCastle,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

@@ -916,6 +916,7 @@
 #define TRAINER_YOUNG_NATE                  927
 #define TRAINER_BOBS_SHADOW                 928
 #define TRAINER_CONQUEROR                   929
+#define TRAINER_KING_VICTOR                 930
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906

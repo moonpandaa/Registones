@@ -1519,6 +1519,31 @@ const struct Tileset gTileset_EveryChairFar =
 
 // end of EveryChair
 
+// Blacklist room: VictorsCastle
+const struct Tileset gTileset_VictorsCastle =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_VictorsCastle,
+    .palettes = gTilesetPalettes_VictorsCastle,
+    .metatiles = gMetatiles_VictorsCastle,
+    .metatileAttributes = gMetatileAttributes_VictorsCastle,
+    .callback = InitTilesetAnim_VictorsCastle,
+};
+
+const struct Tileset gTileset_VictorsCastleFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_VictorsCastleFar,
+    .palettes = gTilesetPalettes_VictorsCastleFar,
+    .metatiles = gMetatiles_VictorsCastleFar,
+    .metatileAttributes = gMetatileAttributes_VictorsCastleFar,
+    .callback = NULL,
+};
+
+// end of VictorsCastle
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

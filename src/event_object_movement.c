@@ -552,6 +552,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Onyx, OBJ_EVENT_PAL_TAG_ONYX},
     {gObjectEventPal_Nuclea, OBJ_EVENT_PAL_TAG_NUCLEA},
     {gObjectEventPal_GreenCloak, OBJ_EVENT_PAL_TAG_GREEN_CLOAK},
+    {gObjectEventPal_Victor, OBJ_EVENT_PAL_TAG_VICTOR},
     {gObjectEventPal_SoulHead, OBJ_EVENT_PAL_TAG_SOUL_HEAD},
     {gObjectEventPal_ThanatosHole, OBJ_EVENT_PAL_TAG_THANATOS_HOLE},
     {gObjectEventPal_NameStone, OBJ_EVENT_PAL_TAG_NAME_STONE},

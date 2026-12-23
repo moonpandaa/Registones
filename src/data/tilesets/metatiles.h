@@ -433,6 +433,15 @@ const u16 gMetatileAttributes_EveryChairFar[] = INCBIN_U16("data/tilesets/second
 
 // end of EveryChair
 
+// Blacklist room: VictorsCastle
+const u16 gMetatiles_VictorsCastle[] = INCBIN_U16("data/tilesets/primary/victors_castle/metatiles.bin");
+const u16 gMetatileAttributes_VictorsCastle[] = INCBIN_U16("data/tilesets/primary/victors_castle/metatile_attributes.bin");
+
+const u16 gMetatiles_VictorsCastleFar[] = INCBIN_U16("data/tilesets/secondary/victors_castle/metatiles.bin");
+const u16 gMetatileAttributes_VictorsCastleFar[] = INCBIN_U16("data/tilesets/secondary/victors_castle/metatile_attributes.bin");
+
+// end of VictorsCastle
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

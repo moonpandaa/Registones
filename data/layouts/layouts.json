@@ -9745,6 +9745,17 @@
       "border_filepath": "data/layouts/EveryChair/border.bin",
       "blockdata_filepath": "data/layouts/EveryChair/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_VICTORS_CASTLE",
+      "name": "VictorsCastle_Layout",
+      "width": 15,
+      "height": 44,
+      "primary_tileset": "gTileset_VictorsCastle",
+      "secondary_tileset": "gTileset_VictorsCastleFar",
+      "border_filepath": "data/layouts/VictorsCastle/border.bin",
+      "blockdata_filepath": "data/layouts/VictorsCastle/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

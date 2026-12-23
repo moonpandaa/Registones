@@ -22048,6 +22048,77 @@ Modest Nature
 - Aura Sphere
 - Earth Power
 
+=== TRAINER_KING_VICTOR ===
+Name: VICTOR
+Class: Iron King
+Pic: Victor
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Green
+
+Sentinel @ Leftovers
+Level: 100
+Ability: Countermeasure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Heavy Slam
+- Thunder Punch
+- Ice Punch
+- Earthquake
+
+Hatterene @ Focus Sash
+Level: 100
+Ability: Magic Bounce
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Dazzling Gleam
+- Psychic
+- Mystical Fire
+- Calm Mind
+
+Aegislash @ Life Orb
+Level: 100
+Ability: Stance Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+
+Volcanion @ Assault Vest
+Level: 100
+Ability: Water Absorb
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Steam Eruption
+- Flamethrower
+- Earth Power
+- Sludge Bomb
+
+Goodra-Hisui @ Sitrus Berry
+Level: 100
+Ability: Shell Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Dragon Pulse
+- Flash Cannon
+- Thunderbolt
+- Acid Armor
+
+Zygarde-50-Power-Construct @ Lum Berry
+Level: 100
+Ability: Power Construct
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Thousand Arrows
+- Dragon Claw
+- Extreme Speed
+- Dragon Dance
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote

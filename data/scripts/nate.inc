@@ -2,6 +2,7 @@
 @ ------------------------------------------------------------------ your bedroom: TEMP_11 he's at the GameCube, VAR_TEMP_4 3 = he's just come home with you
 Nate_EventScript_SetUpBrendans::
 	setflag FLAG_TEMP_11
+	goto_if_eq VAR_POST_GAME_STATE, 32, Common_EventScript_NopReturn
 	goto_if_eq VAR_POST_GAME_STATE, 26, Conqueror_EventScript_IsNateOut
 	goto_if_lt VAR_POST_GAME_STATE, 22, Common_EventScript_NopReturn
 	checkplayergender
@@ -102,6 +103,7 @@ Nate_EventScript_HomeMays::
 	end
 
 Nate_EventScript_MomFirst::
+	goto_if_eq VAR_POST_GAME_STATE, 33, VictorsCastle_EventScript_MomLater
 	goto_if_ge VAR_POST_GAME_STATE, 25, Conqueror_EventScript_Mom
 	goto_if_lt VAR_POST_GAME_STATE, 22, Common_EventScript_NopReturn
 	lock

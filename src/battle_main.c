@@ -442,6 +442,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_MERC] =                 { _("PROTAGONIST"), 20, BALL_LUXURY },
     [TRAINER_CLASS_CAPTAIN] =              { _("CAPTAIN"), 60, BALL_LUXURY },
     [TRAINER_CLASS_CONQUEROR] =            { _("CONQUEROR"), 120, BALL_TIMER },
+    [TRAINER_CLASS_IRON_KING] =            { _("IRON KING"), 150, BALL_LUXURY },
     [TRAINER_CLASS_THE_VOID] =             { _("BOB'S"), 120, BALL_DUSK },
     [TRAINER_CLASS_YOUNG_ONE] =            { _("YOUNG ONE"), 120, BALL_PREMIER },
     [TRAINER_CLASS_CENTURION] =            { _("CENTURION"), 120, BALL_ULTRA },
@@ -5185,6 +5186,7 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_COLONEL:
         case TRAINER_CLASS_CAPTAIN:
         case TRAINER_CLASS_CONQUEROR:
+        case TRAINER_CLASS_IRON_KING:
         case TRAINER_CLASS_THE_VOID:
         case TRAINER_CLASS_YOUNG_ONE:
         case TRAINER_CLASS_CENTURION:

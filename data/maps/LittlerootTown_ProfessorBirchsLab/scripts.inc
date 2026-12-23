@@ -50,6 +50,7 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 	call Conqueror_EventScript_SetUpLab
 	setflag FLAG_TEMP_6
 	setflag FLAG_TEMP_7
+	setflag FLAG_TEMP_8
 	goto_if_eq VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NobodyHome
 	call_if_set FLAG_DINNER_DONE, DinnerAtLast_EventScript_PlaceFranklin
 	call Common_EventScript_SetupRivalGfxId
@@ -162,6 +163,7 @@ LittlerootTown_ProfessorBirchsLab_OnFrame:
 	map_script_2 VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_TheList
 	map_script_2 VAR_POST_GAME_STATE, 27, Conqueror_EventScript_Grandson
 	map_script_2 VAR_POST_GAME_STATE, 29, Victor_EventScript_NewBruse
+	map_script_2 VAR_TEMP_5, 1, VictorsCastle_EventScript_LabFinished
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex

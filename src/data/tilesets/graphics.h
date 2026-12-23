@@ -3004,6 +3004,53 @@ const u16 gTilesetPalettes_EveryChairFar[][16] =
 
 // end of EveryChair
 
+// Blacklist room: VictorsCastle
+const u32 gTilesetTiles_VictorsCastle[] = INCGFX_U32("data/tilesets/primary/victors_castle/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_VictorsCastle[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/victors_castle/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_VictorsCastleFar[] = INCGFX_U32("data/tilesets/secondary/victors_castle/tiles.png", ".4bpp.fastSmol", "-num_tiles 4 -Wnum_tiles");
+
+const u16 gTilesetPalettes_VictorsCastleFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/victors_castle/palettes/15.pal", ".gbapal"),
+};
+
+// end of VictorsCastle
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =
