@@ -2,6 +2,8 @@ RustboroCity_Gym_MapScripts::
 	.byte 0
 
 RustboroCity_Gym_EventScript_Roxanne::
+	goto_if_ge VAR_POST_GAME_STATE, 22, Arena_EventScript_MastersAfter
+RustboroCity_Gym_EventScript_RoxanneBefore::
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	goto_if_defeated TRAINER_ROXANNE_1, RustboroCity_Gym_EventScript_RoxanneBattle
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons

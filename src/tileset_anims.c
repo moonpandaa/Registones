@@ -1022,6 +1022,15 @@ void InitTilesetAnim_StrongholdRunning(void)
 }
 // end of StrongholdRunning
 
+// Blacklist room: CenturionsArena
+static const u16 sBlacklistRoomFrames_CenturionsArena[] = INCGFX_U16("data/tilesets/primary/centurions_arena/anim.png", ".4bpp");
+
+void InitTilesetAnim_CenturionsArena(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_CenturionsArena, 422, 4, 14);
+}
+// end of CenturionsArena
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

@@ -5175,6 +5175,8 @@ u16 GetBattleBGM(void)
             return MUS_RS_VS_NAMOOR;
         case TRAINER_CLASS_CAPTAIN:
             return MUS_RS_VS_CAPTAIN;
+        case TRAINER_CLASS_CENTURION:
+            return MUS_RS_VS_CENTURION;
         case TRAINER_CLASS_IMMORTAL:
             return MUS_RS_VS_IMMORTAL;
         case TRAINER_CLASS_PHARAOH:

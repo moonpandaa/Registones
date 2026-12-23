@@ -1,0 +1,5 @@
+CenturionsArena_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Arena_EventScript_SetUp
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Arena_EventScript_Facing
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Arena_EventScript_OnFrame
+	.byte 0

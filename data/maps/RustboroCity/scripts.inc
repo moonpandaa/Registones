@@ -10,6 +10,7 @@ RustboroCity_OnLoad:
 
 RustboroCity_OnTransition:
 	setflag FLAG_VISITED_RUSTBORO_CITY
+	call Arena_EventScript_SetUpTown
 	call Gala_EventScript_PlaceTheDoor
 	call QuillQuest_EventScript_PlaceShip
 	call Common_EventScript_SetupRivalGfxId

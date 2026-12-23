@@ -584,6 +584,10 @@ enum
     OBJ_EVENT_GFX_FROZEN_GUARD, // Registones: the IMMORTAL
     OBJ_EVENT_GFX_FROZEN_GIRL, // Registones: the IMMORTAL
     OBJ_EVENT_GFX_FROZEN_TUT, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_CENTURION, // Registones: the CENTURION
+    OBJ_EVENT_GFX_FOURTH, // Registones: the CENTURION
+    OBJ_EVENT_GFX_BRONZE, // Registones: the CENTURION
+    OBJ_EVENT_GFX_SILVER, // Registones: the CENTURION
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -866,6 +870,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_SILVER                     0x11FB
+#define OBJ_EVENT_PAL_TAG_BRONZE                     0x11FA
+#define OBJ_EVENT_PAL_TAG_FOURTH                     0x11EF
+#define OBJ_EVENT_PAL_TAG_CENTURION                  0x11EE
 #define OBJ_EVENT_PAL_TAG_FROZEN                     0x11ED
 #define OBJ_EVENT_PAL_TAG_BUTLER                     0x11EC
 #define OBJ_EVENT_PAL_TAG_OLD_TUT                    0x11EB

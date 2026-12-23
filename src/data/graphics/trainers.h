@@ -581,6 +581,14 @@ const u32 gTrainerFrontPic_ButlerMinute[] = INCGFX_U32("graphics/trainers/front_
 const u16 gTrainerPalette_ButlerMinute[] = INCGFX_U16("graphics/trainers/front_pics/butler_minute.png", ".gbapal");
 const u32 gTrainerFrontPic_ButlerHour[] = INCGFX_U32("graphics/trainers/front_pics/butler_hour.png", ".4bpp.smol");
 const u16 gTrainerPalette_ButlerHour[] = INCGFX_U16("graphics/trainers/front_pics/butler_hour.png", ".gbapal");
+const u32 gTrainerFrontPic_Fourth[] = INCGFX_U32("graphics/trainers/front_pics/fourth.png", ".4bpp.smol");
+const u16 gTrainerPalette_Fourth[] = INCGFX_U16("graphics/trainers/front_pics/fourth.png", ".gbapal");
+const u32 gTrainerFrontPic_Bronze[] = INCGFX_U32("graphics/trainers/front_pics/bronze.png", ".4bpp.smol");
+const u16 gTrainerPalette_Bronze[] = INCGFX_U16("graphics/trainers/front_pics/bronze.png", ".gbapal");
+const u32 gTrainerFrontPic_Silver[] = INCGFX_U32("graphics/trainers/front_pics/silver.png", ".4bpp.smol");
+const u16 gTrainerPalette_Silver[] = INCGFX_U16("graphics/trainers/front_pics/silver.png", ".gbapal");
+const u32 gTrainerFrontPic_Centurion[] = INCGFX_U32("graphics/trainers/front_pics/centurion.png", ".4bpp.smol");
+const u16 gTrainerPalette_Centurion[] = INCGFX_U16("graphics/trainers/front_pics/centurion.png", ".gbapal");
 const u32 gTrainerFrontPic_Captain[] = INCGFX_U32("graphics/trainers/front_pics/captain.png", ".4bpp.smol");
 const u16 gTrainerPalette_Captain[] = INCGFX_U16("graphics/trainers/front_pics/captain.png", ".gbapal");
 const u32 gTrainerFrontPic_Wade[] = INCGFX_U32("graphics/trainers/front_pics/wade.png", ".4bpp.smol");
@@ -1475,6 +1483,22 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_BUTLER_HOUR] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ButlerHour, gTrainerPalette_ButlerHour),
+    },
+    [TRAINER_PIC_FOURTH] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Fourth, gTrainerPalette_Fourth),
+    },
+    [TRAINER_PIC_BRONZE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Bronze, gTrainerPalette_Bronze),
+    },
+    [TRAINER_PIC_SILVER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Silver, gTrainerPalette_Silver),
+    },
+    [TRAINER_PIC_CENTURION] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Centurion, gTrainerPalette_Centurion),
     },
     [TRAINER_PIC_CAPTAIN] =
     {

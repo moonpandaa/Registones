@@ -2816,6 +2816,53 @@ const u16 gTilesetPalettes_StrongholdRunningFar[][16] =
 
 // end of StrongholdRunning
 
+// Blacklist room: CenturionsArena
+const u32 gTilesetTiles_CenturionsArena[] = INCGFX_U32("data/tilesets/primary/centurions_arena/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_CenturionsArena[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/centurions_arena/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_CenturionsArenaFar[] = INCGFX_U32("data/tilesets/secondary/centurions_arena/tiles.png", ".4bpp.fastSmol", "-num_tiles 162 -Wnum_tiles");
+
+const u16 gTilesetPalettes_CenturionsArenaFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/centurions_arena/palettes/15.pal", ".gbapal"),
+};
+
+// end of CenturionsArena
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

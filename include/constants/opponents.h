@@ -909,6 +909,10 @@
 #define TRAINER_BUTLER_MINUTE               920
 #define TRAINER_BUTLER_HOUR                 921
 #define TRAINER_IMMORTAL                    922
+#define TRAINER_FOURTH                      923
+#define TRAINER_BRONZE                      924
+#define TRAINER_SILVER                      925
+#define TRAINER_CENTURION                   926
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906

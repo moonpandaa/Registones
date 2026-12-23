@@ -67,6 +67,10 @@ void InitTilesetAnim_TombThen(void);
 void InitTilesetAnim_StrongholdRunning(void);
 // end of StrongholdRunning
 
+// Blacklist room: CenturionsArena
+void InitTilesetAnim_CenturionsArena(void);
+// end of CenturionsArena
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

@@ -584,6 +584,8 @@
 #define MUS_RS_STOPPED              641
 #define MUS_RS_DINNER               642
 #define MUS_RS_VS_IMMORTAL          643
+#define MUS_RS_ARENA                644
+#define MUS_RS_VS_CENTURION         645
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

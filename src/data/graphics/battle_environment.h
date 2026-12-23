@@ -179,4 +179,7 @@ const u32 gBattleEnvironmentTilemap_PlaceStopped[] = INCGFX_U32("graphics/battle
 const u32 gBattleEnvironmentTiles_PlaceRunning[] = INCGFX_U32("graphics/battle_environment/place_running/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_PlaceRunning[] = INCGFX_U16("graphics/battle_environment/place_running/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_PlaceRunning[] = INCGFX_U32("graphics/battle_environment/place_running/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_PlaceArena[] = INCGFX_U32("graphics/battle_environment/place_arena/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_PlaceArena[] = INCGFX_U16("graphics/battle_environment/place_arena/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_PlaceArena[] = INCGFX_U32("graphics/battle_environment/place_arena/map.bin", ".smolTM");
 // PLACES END

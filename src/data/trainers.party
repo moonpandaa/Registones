@@ -21649,6 +21649,193 @@ Brave Nature
 - Earthquake
 - Pain Split
 
+=== TRAINER_FOURTH ===
+Name: FOURTH
+Class: Gladiator
+Pic: Fourth
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Hitmonlee @ White Herb
+Level: 90
+Ability: Unburden
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Close Combat
+- Blaze Kick
+- Knock Off
+- Mach Punch
+
+Hitmonchan @ Punching Glove
+Level: 90
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Drain Punch
+- Ice Punch
+- Thunder Punch
+- Bullet Punch
+
+Hitmontop @ Leftovers
+Level: 91
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Triple Axel
+- Mach Punch
+- Close Combat
+- Sucker Punch
+
+=== TRAINER_BRONZE ===
+Name: BRONZE
+Class: Gladiator
+Pic: Bronze
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Arcanine @ Sitrus Berry
+Level: 90
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Flare Blitz
+- Extreme Speed
+- Close Combat
+- Wild Charge
+
+Magmortar @ Assault Vest
+Level: 90
+Ability: Vital Spirit
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Flamethrower
+- Thunderbolt
+- Focus Blast
+- Psychic
+
+Coalossal @ Leftovers
+Level: 91
+Ability: Steam Engine
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Heat Wave
+- Power Gem
+- Earth Power
+- Stealth Rock
+
+=== TRAINER_SILVER ===
+Name: SILVER
+Class: Gladiator
+Pic: Silver
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer
+
+Gallade @ Muscle Band
+Level: 90
+Ability: Justified
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Sacred Sword
+- Psycho Cut
+- Leaf Blade
+- Swords Dance
+
+Kommo-o @ Leftovers
+Level: 91
+Ability: Bulletproof
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Close Combat
+- Dragon Claw
+- Poison Jab
+- Dragon Dance
+
+Lucario @ Life Orb
+Level: 91
+Ability: Inner Focus
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Aura Sphere
+- Flash Cannon
+- Vacuum Wave
+- Dark Pulse
+
+=== TRAINER_CENTURION ===
+Name: NATHANIEL
+Class: Centurion
+Pic: Centurion
+Gender: Male
+Music: Cool
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Falinks @ Leftovers
+Level: 92
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Close Combat
+- Megahorn
+- Rock Slide
+- No Retreat
+
+Incineroar @ Sitrus Berry
+Level: 92
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Darkest Lariat
+- Drain Punch
+- Fake Out
+
+Infernape @ Life Orb
+Level: 93
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Close Combat
+- Flare Blitz
+- Thunder Punch
+- Mach Punch
+
+Emboar @ Assault Vest
+Level: 93
+Ability: Reckless
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Hammer Arm
+- Wild Charge
+- Sucker Punch
+
+Ceruledge @ Focus Sash
+Level: 93
+Ability: Weak Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Shadow Sneak
+
+Blaziken @ Expert Belt
+Level: 94
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Thunder Punch
+- Protect
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -27783,6 +27970,77 @@ Brave Nature
 - Ice Punch
 - Earthquake
 - Pain Split
+
+=== TRAINER_CENTURION ===
+Name: NATHANIEL
+Class: Centurion
+Pic: Centurion
+Gender: Male
+Music: Cool
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Falinks @ Leftovers
+Level: 92
+Ability: Defiant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Close Combat
+- Megahorn
+- Rock Slide
+- No Retreat
+
+Incineroar @ Sitrus Berry
+Level: 92
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Darkest Lariat
+- Drain Punch
+- Fake Out
+
+Infernape @ Life Orb
+Level: 93
+Ability: Iron Fist
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Close Combat
+- Flare Blitz
+- Thunder Punch
+- Mach Punch
+
+Emboar @ Assault Vest
+Level: 93
+Ability: Reckless
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Hammer Arm
+- Wild Charge
+- Sucker Punch
+
+Ceruledge @ Focus Sash
+Level: 93
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Shadow Sneak
+
+Blaziken @ Expert Belt
+Level: 94
+Ability: Speed Boost
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Thunder Punch
+- Protect
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

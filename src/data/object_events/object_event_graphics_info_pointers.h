@@ -252,6 +252,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silver;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bronze;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fourth;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Centurion;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrozenTut;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrozenGirl;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrozenGuard;
@@ -948,6 +952,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
     [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
     [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_SILVER] = &gObjectEventGraphicsInfo_Silver,
+    [OBJ_EVENT_GFX_BRONZE] = &gObjectEventGraphicsInfo_Bronze,
+    [OBJ_EVENT_GFX_FOURTH] = &gObjectEventGraphicsInfo_Fourth,
+    [OBJ_EVENT_GFX_CENTURION] = &gObjectEventGraphicsInfo_Centurion,
     [OBJ_EVENT_GFX_FROZEN_TUT] = &gObjectEventGraphicsInfo_FrozenTut,
     [OBJ_EVENT_GFX_FROZEN_GIRL] = &gObjectEventGraphicsInfo_FrozenGirl,
     [OBJ_EVENT_GFX_FROZEN_GUARD] = &gObjectEventGraphicsInfo_FrozenGuard,

@@ -9701,6 +9701,17 @@
       "border_filepath": "data/layouts/StrongholdRunning/border.bin",
       "blockdata_filepath": "data/layouts/StrongholdRunning/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CENTURIONS_ARENA",
+      "name": "CenturionsArena_Layout",
+      "width": 19,
+      "height": 24,
+      "primary_tileset": "gTileset_CenturionsArena",
+      "secondary_tileset": "gTileset_CenturionsArenaFar",
+      "border_filepath": "data/layouts/CenturionsArena/border.bin",
+      "blockdata_filepath": "data/layouts/CenturionsArena/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

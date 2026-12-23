@@ -1308,13 +1308,13 @@
 #define FLAG_CAUGHT_THE_GLASS               0x4E3 // Registones: she did not drop it
 #define FLAG_SAW_THE_STOPPED_HALL           0x4E4 // Registones: ice everywhere
 #define FLAG_MET_THE_IMMORTAL               0x4E5 // Registones: he pulls the hands off again if you lose
-#define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
-#define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
-#define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag
-#define FLAG_UNUSED_0x4E9                                           0x4E9 // Unused Flag
-#define FLAG_UNUSED_0x4EA                                           0x4EA // Unused Flag
-#define FLAG_UNUSED_0x4EB                                           0x4EB // Unused Flag
-#define FLAG_UNUSED_0x4EC                                           0x4EC // Unused Flag
+#define FLAG_BEAT_FOURTH                    0x4E6 // Registones: round one
+#define FLAG_BEAT_BRONZE                    0x4E7 // Registones: round two
+#define FLAG_BEAT_SILVER                    0x4E8 // Registones: round three
+#define FLAG_SAW_THE_ARENA                  0x4E9 // Registones: the speaker has said hello
+#define FLAG_MET_THE_CENTURION              0x4EA // Registones: he has made his speech
+#define FLAG_THE_GAMES_REWOUND              0x4EB // Registones: set for one map load: he has turned it back
+#define FLAG_MASTERS_ASKED                  0x4EC // Registones: MASTERS has told you about his hall
 #define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
 #define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
 #define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag

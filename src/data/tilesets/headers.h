@@ -1419,6 +1419,31 @@ const struct Tileset gTileset_StrongholdRunningFar =
 
 // end of StrongholdRunning
 
+// Blacklist room: CenturionsArena
+const struct Tileset gTileset_CenturionsArena =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_CenturionsArena,
+    .palettes = gTilesetPalettes_CenturionsArena,
+    .metatiles = gMetatiles_CenturionsArena,
+    .metatileAttributes = gMetatileAttributes_CenturionsArena,
+    .callback = InitTilesetAnim_CenturionsArena,
+};
+
+const struct Tileset gTileset_CenturionsArenaFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_CenturionsArenaFar,
+    .palettes = gTilesetPalettes_CenturionsArenaFar,
+    .metatiles = gMetatiles_CenturionsArenaFar,
+    .metatileAttributes = gMetatileAttributes_CenturionsArenaFar,
+    .callback = NULL,
+};
+
+// end of CenturionsArena
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

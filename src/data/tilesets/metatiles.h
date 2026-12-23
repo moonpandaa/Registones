@@ -397,6 +397,15 @@ const u16 gMetatileAttributes_StrongholdRunningFar[] = INCBIN_U16("data/tilesets
 
 // end of StrongholdRunning
 
+// Blacklist room: CenturionsArena
+const u16 gMetatiles_CenturionsArena[] = INCBIN_U16("data/tilesets/primary/centurions_arena/metatiles.bin");
+const u16 gMetatileAttributes_CenturionsArena[] = INCBIN_U16("data/tilesets/primary/centurions_arena/metatile_attributes.bin");
+
+const u16 gMetatiles_CenturionsArenaFar[] = INCBIN_U16("data/tilesets/secondary/centurions_arena/metatiles.bin");
+const u16 gMetatileAttributes_CenturionsArenaFar[] = INCBIN_U16("data/tilesets/secondary/centurions_arena/metatile_attributes.bin");
+
+// end of CenturionsArena
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 
