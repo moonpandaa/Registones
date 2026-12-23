@@ -6,8 +6,9 @@
 #define GENDER_RANDOM            2
 
 // Quickstart Settings
-#define ENABLE_QUICKSTART            TRUE  // If TRUE press SELECT to start a new game from the titlescreen (Disabled on Release Builds)
-#define QUICKSTART_HUD               TRUE  // Displays a small hud element on the titlescreen when Quickstart is enabled
+#define ENABLE_QUICKSTART            TRUE  // If TRUE hold QUICKSTART_BUTTONS to start a new game from the titlescreen (Disabled on Release Builds)
+#define QUICKSTART_BUTTONS           (L_BUTTON | R_BUTTON | SELECT_BUTTON) // Registones: for tests only. SELECT alone skipped the intro by accident
+#define QUICKSTART_HUD               FALSE // Displays a small hud element on the titlescreen when Quickstart is enabled
 #define QUICKSTART_GENDER            GENDER_RANDOM
 
 #define QUICKSTART_HUD_X             (DISPLAY_WIDTH - 32) // Quickstart HUD X Position

@@ -690,7 +690,7 @@ static void SetTitleScreenScene_Run(s16 *data)
         {
             SetTitleScreenScene(data, TITLESCREENSCENE_CRY);
         }
-        else if (QUICKSTART && JOY_NEW(SELECT_BUTTON))
+        else if (QUICKSTART && JOY_HELD(QUICKSTART_BUTTONS) == QUICKSTART_BUTTONS)
         {
             Quickstart();
         }

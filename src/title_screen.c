@@ -759,7 +759,7 @@ static void MainCB2(void)
 // Animate the stones and the eyes, and process main title screen input
 static void Task_TitleScreen(u8 taskId)
 {
-    if (QUICKSTART && JOY_NEW(SELECT_BUTTON))
+    if (QUICKSTART && JOY_HELD(QUICKSTART_BUTTONS) == QUICKSTART_BUTTONS)
         Quickstart();
 
     // Let the fade in finish first, or the fade out below would be ignored
