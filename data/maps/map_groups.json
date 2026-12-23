@@ -153,7 +153,9 @@
     "WadesStory_Maze",
     "WadesStory_Castle",
     "PharaohsTombThen",
-    "PharaohsTombNow"
+    "PharaohsTombNow",
+    "StrongholdStopped",
+    "StrongholdRunning"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

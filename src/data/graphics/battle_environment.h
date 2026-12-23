@@ -173,4 +173,10 @@ const u32 gBattleEnvironmentTilemap_PlaceDeck[] = INCGFX_U32("graphics/battle_en
 const u32 gBattleEnvironmentTiles_PlacePharaoh[] = INCGFX_U32("graphics/battle_environment/place_pharaoh/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_PlacePharaoh[] = INCGFX_U16("graphics/battle_environment/place_pharaoh/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_PlacePharaoh[] = INCGFX_U32("graphics/battle_environment/place_pharaoh/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_PlaceStopped[] = INCGFX_U32("graphics/battle_environment/place_stopped/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_PlaceStopped[] = INCGFX_U16("graphics/battle_environment/place_stopped/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_PlaceStopped[] = INCGFX_U32("graphics/battle_environment/place_stopped/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_PlaceRunning[] = INCGFX_U32("graphics/battle_environment/place_running/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_PlaceRunning[] = INCGFX_U16("graphics/battle_environment/place_running/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_PlaceRunning[] = INCGFX_U32("graphics/battle_environment/place_running/map.bin", ".smolTM");
 // PLACES END

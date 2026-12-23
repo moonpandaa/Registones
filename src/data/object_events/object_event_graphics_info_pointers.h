@@ -252,6 +252,16 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrozenTut;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrozenGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrozenGuard;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrozenErik;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ButlerBlank;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ButlerHour;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ButlerMinute;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ButlerSecond;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OldTut;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Immortal;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tut;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hourglass;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nefer;
@@ -938,6 +948,16 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
     [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
     [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_FROZEN_TUT] = &gObjectEventGraphicsInfo_FrozenTut,
+    [OBJ_EVENT_GFX_FROZEN_GIRL] = &gObjectEventGraphicsInfo_FrozenGirl,
+    [OBJ_EVENT_GFX_FROZEN_GUARD] = &gObjectEventGraphicsInfo_FrozenGuard,
+    [OBJ_EVENT_GFX_FROZEN_ERIK] = &gObjectEventGraphicsInfo_FrozenErik,
+    [OBJ_EVENT_GFX_BUTLER_BLANK] = &gObjectEventGraphicsInfo_ButlerBlank,
+    [OBJ_EVENT_GFX_BUTLER_HOUR] = &gObjectEventGraphicsInfo_ButlerHour,
+    [OBJ_EVENT_GFX_BUTLER_MINUTE] = &gObjectEventGraphicsInfo_ButlerMinute,
+    [OBJ_EVENT_GFX_BUTLER_SECOND] = &gObjectEventGraphicsInfo_ButlerSecond,
+    [OBJ_EVENT_GFX_OLD_TUT] = &gObjectEventGraphicsInfo_OldTut,
+    [OBJ_EVENT_GFX_IMMORTAL] = &gObjectEventGraphicsInfo_Immortal,
     [OBJ_EVENT_GFX_TUT] = &gObjectEventGraphicsInfo_Tut,
     [OBJ_EVENT_GFX_HOURGLASS] = &gObjectEventGraphicsInfo_Hourglass,
     [OBJ_EVENT_GFX_NEFER] = &gObjectEventGraphicsInfo_Nefer,

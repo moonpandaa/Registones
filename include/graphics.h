@@ -337,6 +337,12 @@ extern const u32 gBattleEnvironmentTilemap_PlaceDeck[];
 extern const u32 gBattleEnvironmentTiles_PlacePharaoh[];
 extern const u16 gBattleEnvironmentPalette_PlacePharaoh[];
 extern const u32 gBattleEnvironmentTilemap_PlacePharaoh[];
+extern const u32 gBattleEnvironmentTiles_PlaceStopped[];
+extern const u16 gBattleEnvironmentPalette_PlaceStopped[];
+extern const u32 gBattleEnvironmentTilemap_PlaceStopped[];
+extern const u32 gBattleEnvironmentTiles_PlaceRunning[];
+extern const u16 gBattleEnvironmentPalette_PlaceRunning[];
+extern const u32 gBattleEnvironmentTilemap_PlaceRunning[];
 // PLACES END
 extern const u32 gBattleEnvironmentTiles_Space[];
 extern const u16 gBattleEnvironmentPalette_Space[];

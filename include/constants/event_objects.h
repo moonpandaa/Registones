@@ -574,6 +574,16 @@ enum
     OBJ_EVENT_GFX_NEFER, // Registones: the PHARAOH
     OBJ_EVENT_GFX_HOURGLASS, // Registones: the PHARAOH
     OBJ_EVENT_GFX_TUT, // Registones: the PHARAOH
+    OBJ_EVENT_GFX_IMMORTAL, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_OLD_TUT, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_BUTLER_SECOND, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_BUTLER_MINUTE, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_BUTLER_HOUR, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_BUTLER_BLANK, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_FROZEN_ERIK, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_FROZEN_GUARD, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_FROZEN_GIRL, // Registones: the IMMORTAL
+    OBJ_EVENT_GFX_FROZEN_TUT, // Registones: the IMMORTAL
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -856,6 +866,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_FROZEN                     0x11ED
+#define OBJ_EVENT_PAL_TAG_BUTLER                     0x11EC
+#define OBJ_EVENT_PAL_TAG_OLD_TUT                    0x11EB
+#define OBJ_EVENT_PAL_TAG_IMMORTAL                   0x11EA
 #define OBJ_EVENT_PAL_TAG_TUT                        0x11E9
 #define OBJ_EVENT_PAL_TAG_HOURGLASS                  0x11E8
 #define OBJ_EVENT_PAL_TAG_NEFER                      0x11E7

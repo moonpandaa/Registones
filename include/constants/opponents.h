@@ -905,6 +905,10 @@
 #define TRAINER_TOMB_PRIEST                 916
 #define TRAINER_TOMB_GUARD                  917
 #define TRAINER_PHARAOH                     918
+#define TRAINER_BUTLER_SECOND               919
+#define TRAINER_BUTLER_MINUTE               920
+#define TRAINER_BUTLER_HOUR                 921
+#define TRAINER_IMMORTAL                    922
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906

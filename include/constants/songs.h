@@ -581,6 +581,9 @@
 #define MUS_RS_TOMB                 638
 #define MUS_RS_TOMB_OLD             639
 #define MUS_RS_VS_PHARAOH           640
+#define MUS_RS_STOPPED              641
+#define MUS_RS_DINNER               642
+#define MUS_RS_VS_IMMORTAL          643
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

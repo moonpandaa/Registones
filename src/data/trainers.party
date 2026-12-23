@@ -21459,6 +21459,196 @@ Modest Nature
 - Will-O-Wisp
 - Nasty Plot
 
+=== TRAINER_BUTLER_SECOND ===
+Name: SECOND
+Class: Butler
+Pic: Butler Second
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+Starting Status: Tailwind Opponent Temporary
+
+Ninjask @ Focus Sash
+Level: 88
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Leech Life
+- Acrobatics
+- Swords Dance
+- Night Slash
+
+Electrode @ Life Orb
+Level: 88
+Ability: Static
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Thunderbolt
+- Volt Switch
+- Swift
+- Explosion
+
+Dragapult @ Leftovers
+Level: 89
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Shadow Ball
+- Draco Meteor
+- Flamethrower
+- U-turn
+
+=== TRAINER_BUTLER_MINUTE ===
+Name: MINUTE
+Class: Butler
+Pic: Butler Minute
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Noctowl @ Leftovers
+Level: 88
+Ability: Tinted Lens
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Hyper Voice
+- Air Slash
+- Heat Wave
+- Roost
+
+Klinklang @ Sitrus Berry
+Level: 88
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Protect
+
+Kricketune @ Metronome
+Level: 89
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Fury Cutter
+- Leech Life
+- Knock Off
+- Sticky Web
+
+=== TRAINER_BUTLER_HOUR ===
+Name: HOUR
+Class: Butler
+Pic: Butler Hour
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+Starting Status: Trick Room Temporary
+
+Torkoal @ Heat Rock
+Level: 88
+Ability: Drought
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Quiet Nature
+- Lava Plume
+- Earth Power
+- Solar Beam
+- Body Press
+
+Slowbro @ Leftovers
+Level: 88
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Relaxed Nature
+- Scald
+- Psychic
+- Slack Off
+- Trick Room
+
+Rhyperior @ Sitrus Berry
+Level: 89
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Brave Nature
+- Rock Slide
+- Earthquake
+- Megahorn
+- Ice Punch
+
+=== TRAINER_IMMORTAL ===
+Name: NATHANIEL
+Class: Immortal
+Pic: Immortal
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Starting Status: Trick Room Temporary
+
+Bronzong @ Leftovers
+Level: 90
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Sassy Nature
+- Gyro Ball
+- Psychic
+- Trick Room
+- Earthquake
+
+Trevenant @ Sitrus Berry
+Level: 90
+Ability: Harvest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Horn Leech
+- Shadow Claw
+- Earthquake
+- Leech Seed
+
+Sinistcha @ Leftovers
+Level: 90
+Ability: Hospitality
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Quiet Nature
+- Matcha Gotcha
+- Shadow Ball
+- Strength Sap
+- Trick Room
+
+Cursola @ Colbur Berry
+Level: 91
+Ability: Weak Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Quiet Nature
+- Shadow Ball
+- Ice Beam
+- Power Gem
+- Strength Sap
+
+Gholdengo @ Air Balloon
+Level: 91
+Ability: Good as Gold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Recover
+
+Dusknoir @ Leftovers
+Level: 92
+Ability: Deaths Due
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+Brave Nature
+- Shadow Punch
+- Ice Punch
+- Earthquake
+- Pain Split
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -27521,6 +27711,78 @@ Modest Nature
 - Energy Ball
 - Will-O-Wisp
 - Nasty Plot
+
+=== TRAINER_IMMORTAL ===
+Name: NATHANIEL
+Class: Immortal
+Pic: Immortal
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Starting Status: Trick Room Temporary
+Difficulty: Easy
+
+Bronzong @ Leftovers
+Level: 90
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 0 Spe
+Sassy Nature
+- Gyro Ball
+- Psychic
+- Trick Room
+- Earthquake
+
+Trevenant @ Sitrus Berry
+Level: 90
+Ability: Harvest
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Horn Leech
+- Shadow Claw
+- Earthquake
+- Leech Seed
+
+Sinistcha @ Leftovers
+Level: 90
+Ability: Hospitality
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 0 Spe
+Quiet Nature
+- Matcha Gotcha
+- Shadow Ball
+- Strength Sap
+- Trick Room
+
+Cursola @ Colbur Berry
+Level: 91
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 0 Spe
+Quiet Nature
+- Shadow Ball
+- Ice Beam
+- Power Gem
+- Strength Sap
+
+Gholdengo @ Air Balloon
+Level: 91
+Ability: Good as Gold
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Recover
+
+Dusknoir @ Leftovers
+Level: 92
+Ability: Deaths Due
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 0 Spe
+Brave Nature
+- Shadow Punch
+- Ice Punch
+- Earthquake
+- Pain Split
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

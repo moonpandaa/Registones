@@ -63,6 +63,10 @@ void InitTilesetAnim_RoomSchmidt(void);
 void InitTilesetAnim_TombThen(void);
 // end of TombThen
 
+// Blacklist room: StrongholdRunning
+void InitTilesetAnim_StrongholdRunning(void);
+// end of StrongholdRunning
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

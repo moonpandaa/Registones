@@ -133,6 +133,8 @@ DewfordTown_Gym_EventScript_StopCountingTrainers::
 	return
 
 DewfordTown_Gym_EventScript_Brawly::
+	goto_if_ge VAR_POST_GAME_STATE, 21, Clock_EventScript_ErikAfter
+DewfordTown_Gym_EventScript_BrawlyBefore::
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	goto_if_defeated TRAINER_BRAWLY_1, DewfordTown_Gym_EventScript_BrawlyBattle
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons

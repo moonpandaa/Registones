@@ -1,0 +1,5 @@
+StrongholdRunning_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Clock_EventScript_SetUpRunning
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Clock_EventScript_FacingRunning
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Clock_EventScript_OnFrameRunning
+	.byte 0

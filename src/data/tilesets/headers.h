@@ -1369,6 +1369,56 @@ const struct Tileset gTileset_TombNowFar =
 
 // end of TombNow
 
+// Blacklist room: StrongholdStopped
+const struct Tileset gTileset_StrongholdStopped =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_StrongholdStopped,
+    .palettes = gTilesetPalettes_StrongholdStopped,
+    .metatiles = gMetatiles_StrongholdStopped,
+    .metatileAttributes = gMetatileAttributes_StrongholdStopped,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_StrongholdStoppedFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_StrongholdStoppedFar,
+    .palettes = gTilesetPalettes_StrongholdStoppedFar,
+    .metatiles = gMetatiles_StrongholdStoppedFar,
+    .metatileAttributes = gMetatileAttributes_StrongholdStoppedFar,
+    .callback = NULL,
+};
+
+// end of StrongholdStopped
+
+// Blacklist room: StrongholdRunning
+const struct Tileset gTileset_StrongholdRunning =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_StrongholdRunning,
+    .palettes = gTilesetPalettes_StrongholdRunning,
+    .metatiles = gMetatiles_StrongholdRunning,
+    .metatileAttributes = gMetatileAttributes_StrongholdRunning,
+    .callback = InitTilesetAnim_StrongholdRunning,
+};
+
+const struct Tileset gTileset_StrongholdRunningFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_StrongholdRunningFar,
+    .palettes = gTilesetPalettes_StrongholdRunningFar,
+    .metatiles = gMetatiles_StrongholdRunningFar,
+    .metatileAttributes = gMetatileAttributes_StrongholdRunningFar,
+    .callback = NULL,
+};
+
+// end of StrongholdRunning
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

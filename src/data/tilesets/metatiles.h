@@ -379,6 +379,24 @@ const u16 gMetatileAttributes_TombNowFar[] = INCBIN_U16("data/tilesets/secondary
 
 // end of TombNow
 
+// Blacklist room: StrongholdStopped
+const u16 gMetatiles_StrongholdStopped[] = INCBIN_U16("data/tilesets/primary/stronghold_stopped/metatiles.bin");
+const u16 gMetatileAttributes_StrongholdStopped[] = INCBIN_U16("data/tilesets/primary/stronghold_stopped/metatile_attributes.bin");
+
+const u16 gMetatiles_StrongholdStoppedFar[] = INCBIN_U16("data/tilesets/secondary/stronghold_stopped/metatiles.bin");
+const u16 gMetatileAttributes_StrongholdStoppedFar[] = INCBIN_U16("data/tilesets/secondary/stronghold_stopped/metatile_attributes.bin");
+
+// end of StrongholdStopped
+
+// Blacklist room: StrongholdRunning
+const u16 gMetatiles_StrongholdRunning[] = INCBIN_U16("data/tilesets/primary/stronghold_running/metatiles.bin");
+const u16 gMetatileAttributes_StrongholdRunning[] = INCBIN_U16("data/tilesets/primary/stronghold_running/metatile_attributes.bin");
+
+const u16 gMetatiles_StrongholdRunningFar[] = INCBIN_U16("data/tilesets/secondary/stronghold_running/metatiles.bin");
+const u16 gMetatileAttributes_StrongholdRunningFar[] = INCBIN_U16("data/tilesets/secondary/stronghold_running/metatile_attributes.bin");
+
+// end of StrongholdRunning
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

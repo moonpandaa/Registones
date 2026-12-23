@@ -9679,6 +9679,28 @@
       "border_filepath": "data/layouts/PharaohsTombNow/border.bin",
       "blockdata_filepath": "data/layouts/PharaohsTombNow/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STRONGHOLD_STOPPED",
+      "name": "StrongholdStopped_Layout",
+      "width": 18,
+      "height": 28,
+      "primary_tileset": "gTileset_StrongholdStopped",
+      "secondary_tileset": "gTileset_StrongholdStoppedFar",
+      "border_filepath": "data/layouts/StrongholdStopped/border.bin",
+      "blockdata_filepath": "data/layouts/StrongholdStopped/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STRONGHOLD_RUNNING",
+      "name": "StrongholdRunning_Layout",
+      "width": 18,
+      "height": 28,
+      "primary_tileset": "gTileset_StrongholdRunning",
+      "secondary_tileset": "gTileset_StrongholdRunningFar",
+      "border_filepath": "data/layouts/StrongholdRunning/border.bin",
+      "blockdata_filepath": "data/layouts/StrongholdRunning/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

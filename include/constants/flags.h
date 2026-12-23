@@ -1302,12 +1302,12 @@
 #define FLAG_SAW_THE_TOMB_NOW               0x4DD // Registones: now
 #define FLAG_FLINT_IN_THE_TOMB              0x4DE // Registones: he followed you under the door
 #define FLAG_HEARD_ABOUT_THE_SANDAL         0x4DF // Registones: FLINT kept it
-#define FLAG_UNUSED_0x4E0                                           0x4E0 // Unused Flag
-#define FLAG_UNUSED_0x4E1                                           0x4E1 // Unused Flag
-#define FLAG_UNUSED_0x4E2                                           0x4E2 // Unused Flag
-#define FLAG_UNUSED_0x4E3                                           0x4E3 // Unused Flag
-#define FLAG_UNUSED_0x4E4                                           0x4E4 // Unused Flag
-#define FLAG_UNUSED_0x4E5                                           0x4E5 // Unused Flag
+#define FLAG_BEAT_BUTLER_SECOND             0x4E0 // Registones: you have the second hand
+#define FLAG_BEAT_BUTLER_MINUTE             0x4E1 // Registones: you have the minute hand
+#define FLAG_BEAT_BUTLER_HOUR               0x4E2 // Registones: you have the hour hand
+#define FLAG_CAUGHT_THE_GLASS               0x4E3 // Registones: she did not drop it
+#define FLAG_SAW_THE_STOPPED_HALL           0x4E4 // Registones: ice everywhere
+#define FLAG_MET_THE_IMMORTAL               0x4E5 // Registones: he pulls the hands off again if you lose
 #define FLAG_UNUSED_0x4E6                                           0x4E6 // Unused Flag
 #define FLAG_UNUSED_0x4E7                                           0x4E7 // Unused Flag
 #define FLAG_UNUSED_0x4E8                                           0x4E8 // Unused Flag

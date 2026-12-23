@@ -1013,6 +1013,15 @@ void InitTilesetAnim_TombThen(void)
 }
 // end of TombThen
 
+// Blacklist room: StrongholdRunning
+static const u16 sBlacklistRoomFrames_StrongholdRunning[] = INCGFX_U16("data/tilesets/primary/stronghold_running/anim.png", ".4bpp");
+
+void InitTilesetAnim_StrongholdRunning(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_StrongholdRunning, 120, 4, 12);
+}
+// end of StrongholdRunning
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

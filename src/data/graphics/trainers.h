@@ -573,6 +573,14 @@ const u32 gTrainerFrontPic_Pharaoh[] = INCGFX_U32("graphics/trainers/front_pics/
 const u16 gTrainerPalette_Pharaoh[] = INCGFX_U16("graphics/trainers/front_pics/pharaoh.png", ".gbapal");
 const u32 gTrainerFrontPic_PharaohGuard[] = INCGFX_U32("graphics/trainers/front_pics/pharaoh_guard.png", ".4bpp.smol");
 const u16 gTrainerPalette_PharaohGuard[] = INCGFX_U16("graphics/trainers/front_pics/pharaoh_guard.png", ".gbapal");
+const u32 gTrainerFrontPic_Immortal[] = INCGFX_U32("graphics/trainers/front_pics/immortal.png", ".4bpp.smol");
+const u16 gTrainerPalette_Immortal[] = INCGFX_U16("graphics/trainers/front_pics/immortal.png", ".gbapal");
+const u32 gTrainerFrontPic_ButlerSecond[] = INCGFX_U32("graphics/trainers/front_pics/butler_second.png", ".4bpp.smol");
+const u16 gTrainerPalette_ButlerSecond[] = INCGFX_U16("graphics/trainers/front_pics/butler_second.png", ".gbapal");
+const u32 gTrainerFrontPic_ButlerMinute[] = INCGFX_U32("graphics/trainers/front_pics/butler_minute.png", ".4bpp.smol");
+const u16 gTrainerPalette_ButlerMinute[] = INCGFX_U16("graphics/trainers/front_pics/butler_minute.png", ".gbapal");
+const u32 gTrainerFrontPic_ButlerHour[] = INCGFX_U32("graphics/trainers/front_pics/butler_hour.png", ".4bpp.smol");
+const u16 gTrainerPalette_ButlerHour[] = INCGFX_U16("graphics/trainers/front_pics/butler_hour.png", ".gbapal");
 const u32 gTrainerFrontPic_Captain[] = INCGFX_U32("graphics/trainers/front_pics/captain.png", ".4bpp.smol");
 const u16 gTrainerPalette_Captain[] = INCGFX_U16("graphics/trainers/front_pics/captain.png", ".gbapal");
 const u32 gTrainerFrontPic_Wade[] = INCGFX_U32("graphics/trainers/front_pics/wade.png", ".4bpp.smol");
@@ -1451,6 +1459,22 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PHARAOH_GUARD] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PharaohGuard, gTrainerPalette_PharaohGuard),
+    },
+    [TRAINER_PIC_IMMORTAL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Immortal, gTrainerPalette_Immortal),
+    },
+    [TRAINER_PIC_BUTLER_SECOND] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ButlerSecond, gTrainerPalette_ButlerSecond),
+    },
+    [TRAINER_PIC_BUTLER_MINUTE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ButlerMinute, gTrainerPalette_ButlerMinute),
+    },
+    [TRAINER_PIC_BUTLER_HOUR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_ButlerHour, gTrainerPalette_ButlerHour),
     },
     [TRAINER_PIC_CAPTAIN] =
     {
