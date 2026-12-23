@@ -602,6 +602,11 @@
 #define MUS_RS_VS_KAISER            659
 #define MUS_RS_SEVEN_OCLOCK         660
 #define MUS_RS_VS_ALDRICH           661
+#define MUS_RS_VS_WILD              662
+#define MUS_RS_VS_TRAINER           663
+#define MUS_RS_JAMES                664
+#define MUS_RS_VS_JAMES             665
+#define MUS_RS_VS_FOUR              666
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

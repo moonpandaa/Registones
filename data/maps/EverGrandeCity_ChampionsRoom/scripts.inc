@@ -78,7 +78,7 @@ EverGrandeCity_ChampionsRoom_EventScript_EnterRoom::
 	waitmovement 0
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
-	playbgm MUS_ENCOUNTER_MAY, FALSE
+	playbgm MUS_RS_JAMES, FALSE
 	msgbox EverGrandeCity_ChampionsRoom_Text_JamesNote, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_CHAMPIONS_ROOM_NATHANIEL, Common_Movement_WalkInPlaceFasterLeft

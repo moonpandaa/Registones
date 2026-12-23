@@ -63,11 +63,11 @@ Route119_EventScript_RivalEncounter::
 	end
 
 Route119_EventScript_PlayMayMusic::
-	playbgm MUS_ENCOUNTER_MAY, TRUE
+	playbgm MUS_RS_JAMES, TRUE
 	return
 
 Route119_EventScript_PlayBrendanMusic::
-	playbgm MUS_ENCOUNTER_BRENDAN, TRUE
+	playbgm MUS_RS_JAMES, TRUE
 	return
 
 Route119_EventScript_BattleMay::
