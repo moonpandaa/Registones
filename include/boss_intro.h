@@ -10,6 +10,14 @@ struct BossFrame
     u8 frame;  // 0 is the normal picture, 1 the first extra one; or BOSS_LOOP
     u8 time;   // for BOSS_LOOP: the step to go back to
     u16 sound;
+    u16 effect; // only on the card
+};
+
+enum
+{
+    CARD_NONE,
+    CARD_SHAKE, // the screen shakes
+    CARD_GRAY,  // no colors, like an old television
 };
 
 #define BOSS_LOOP 0xFF
@@ -19,9 +27,11 @@ struct BossIntro
     u16 trainerPic;
     u16 trainerId; // 0: everyone with this picture
     u16 color;
-    const u8 *title;
+    const u8 *title; // NULL: no card at all; empty: only the name
     const u32 *const *frames;
     const struct BossFrame *steps;
+    const struct BossFrame *cardSteps; // what happens on the card, if that is something else
+    const u16 *cardPalette;            // for a card in other colors than the picture in the battle
 };
 
 bool32 HasBossIntro(u32 trainerId);

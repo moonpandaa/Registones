@@ -54,7 +54,14 @@ static const u32 sMoveFlint5[] = INCGFX_U32("graphics/boss_intros/move_flint_5.p
 static const u32 sMoveFlint6[] = INCGFX_U32("graphics/boss_intros/move_flint_6.png", ".4bpp.smol");
 static const u32 sMoveFlint7[] = INCGFX_U32("graphics/boss_intros/move_flint_7.png", ".4bpp.smol");
 static const u32 sMoveFlint8[] = INCGFX_U32("graphics/boss_intros/move_flint_8.png", ".4bpp.smol");
-static const u32 *const sFramesFlint[] = {sMoveFlint1, sMoveFlint2, sMoveFlint3, sMoveFlint4, sMoveFlint5, sMoveFlint6, sMoveFlint7, sMoveFlint8};
+static const u32 sMoveFlint9[] = INCGFX_U32("graphics/boss_intros/move_flint_9.png", ".4bpp.smol");
+static const u32 sMoveFlint10[] = INCGFX_U32("graphics/boss_intros/move_flint_10.png", ".4bpp.smol");
+static const u32 sMoveFlint11[] = INCGFX_U32("graphics/boss_intros/move_flint_11.png", ".4bpp.smol");
+static const u32 sMoveFlint12[] = INCGFX_U32("graphics/boss_intros/move_flint_12.png", ".4bpp.smol");
+static const u32 sMoveFlint13[] = INCGFX_U32("graphics/boss_intros/move_flint_13.png", ".4bpp.smol");
+static const u32 sMoveFlint14[] = INCGFX_U32("graphics/boss_intros/move_flint_14.png", ".4bpp.smol");
+static const u32 sMoveFlint15[] = INCGFX_U32("graphics/boss_intros/move_flint_15.png", ".4bpp.smol");
+static const u32 *const sFramesFlint[] = {sMoveFlint1, sMoveFlint2, sMoveFlint3, sMoveFlint4, sMoveFlint5, sMoveFlint6, sMoveFlint7, sMoveFlint8, sMoveFlint9, sMoveFlint10, sMoveFlint11, sMoveFlint12, sMoveFlint13, sMoveFlint14, sMoveFlint15};
 static const struct BossFrame sStepsFlint[] =
 {
     {5, 6},
@@ -69,6 +76,26 @@ static const struct BossFrame sStepsFlint[] =
     {4, 9},
     {BOSS_LOOP, 6},
 };
+static const struct BossFrame sCardFlint[] =
+{
+    {9, 10},
+    {10, 10},
+    {9, 10},
+    {10, 10},
+    {11, 26, SE_M_LOCK_ON},
+    {12, 6, SE_M_SAND_TOMB, CARD_SHAKE},
+    {13, 6},
+    {14, 6, 0, CARD_SHAKE},
+    {15, 6},
+    {0, 10},
+    {6, 8},
+    {7, 10, SE_M_SAND_TOMB, CARD_SHAKE},
+    {1, 9},
+    {2, 9},
+    {3, 9},
+    {4, 9},
+    {BOSS_LOOP, 12},
+};
 static const u32 sMoveEddy1[] = INCGFX_U32("graphics/boss_intros/move_eddy_1.png", ".4bpp.smol");
 static const u32 sMoveEddy2[] = INCGFX_U32("graphics/boss_intros/move_eddy_2.png", ".4bpp.smol");
 static const u32 sMoveEddy3[] = INCGFX_U32("graphics/boss_intros/move_eddy_3.png", ".4bpp.smol");
@@ -77,7 +104,15 @@ static const u32 sMoveEddy5[] = INCGFX_U32("graphics/boss_intros/move_eddy_5.png
 static const u32 sMoveEddy6[] = INCGFX_U32("graphics/boss_intros/move_eddy_6.png", ".4bpp.smol");
 static const u32 sMoveEddy7[] = INCGFX_U32("graphics/boss_intros/move_eddy_7.png", ".4bpp.smol");
 static const u32 sMoveEddy8[] = INCGFX_U32("graphics/boss_intros/move_eddy_8.png", ".4bpp.smol");
-static const u32 *const sFramesEddy[] = {sMoveEddy1, sMoveEddy2, sMoveEddy3, sMoveEddy4, sMoveEddy5, sMoveEddy6, sMoveEddy7, sMoveEddy8};
+static const u32 sMoveEddy9[] = INCGFX_U32("graphics/boss_intros/move_eddy_9.png", ".4bpp.smol");
+static const u32 sMoveEddy10[] = INCGFX_U32("graphics/boss_intros/move_eddy_10.png", ".4bpp.smol");
+static const u32 sMoveEddy11[] = INCGFX_U32("graphics/boss_intros/move_eddy_11.png", ".4bpp.smol");
+static const u32 sMoveEddy12[] = INCGFX_U32("graphics/boss_intros/move_eddy_12.png", ".4bpp.smol");
+static const u32 sMoveEddy13[] = INCGFX_U32("graphics/boss_intros/move_eddy_13.png", ".4bpp.smol");
+static const u32 sMoveEddy14[] = INCGFX_U32("graphics/boss_intros/move_eddy_14.png", ".4bpp.smol");
+static const u32 sMoveEddy15[] = INCGFX_U32("graphics/boss_intros/move_eddy_15.png", ".4bpp.smol");
+static const u32 sMoveEddy16[] = INCGFX_U32("graphics/boss_intros/move_eddy_16.png", ".4bpp.smol");
+static const u32 *const sFramesEddy[] = {sMoveEddy1, sMoveEddy2, sMoveEddy3, sMoveEddy4, sMoveEddy5, sMoveEddy6, sMoveEddy7, sMoveEddy8, sMoveEddy9, sMoveEddy10, sMoveEddy11, sMoveEddy12, sMoveEddy13, sMoveEddy14, sMoveEddy15, sMoveEddy16};
 static const struct BossFrame sStepsEddy[] =
 {
     {5, 5},
@@ -94,6 +129,23 @@ static const struct BossFrame sStepsEddy[] =
     {4, 8},
     {BOSS_LOOP, 8},
 };
+static const struct BossFrame sCardEddy[] =
+{
+    {9, 16},
+    {10, 12},
+    {9, 12},
+    {11, 8, SE_M_ACID_ARMOR},
+    {12, 7},
+    {13, 7, 0, CARD_SHAKE},
+    {14, 7},
+    {15, 7, SE_M_ACID_ARMOR},
+    {16, 8},
+    {1, 8},
+    {2, 8},
+    {3, 8},
+    {4, 8},
+    {BOSS_LOOP, 9},
+};
 static const u32 sMoveOtto1[] = INCGFX_U32("graphics/boss_intros/move_otto_1.png", ".4bpp.smol");
 static const u32 sMoveOtto2[] = INCGFX_U32("graphics/boss_intros/move_otto_2.png", ".4bpp.smol");
 static const u32 sMoveOtto3[] = INCGFX_U32("graphics/boss_intros/move_otto_3.png", ".4bpp.smol");
@@ -102,7 +154,14 @@ static const u32 sMoveOtto5[] = INCGFX_U32("graphics/boss_intros/move_otto_5.png
 static const u32 sMoveOtto6[] = INCGFX_U32("graphics/boss_intros/move_otto_6.png", ".4bpp.smol");
 static const u32 sMoveOtto7[] = INCGFX_U32("graphics/boss_intros/move_otto_7.png", ".4bpp.smol");
 static const u32 sMoveOtto8[] = INCGFX_U32("graphics/boss_intros/move_otto_8.png", ".4bpp.smol");
-static const u32 *const sFramesOtto[] = {sMoveOtto1, sMoveOtto2, sMoveOtto3, sMoveOtto4, sMoveOtto5, sMoveOtto6, sMoveOtto7, sMoveOtto8};
+static const u32 sMoveOtto9[] = INCGFX_U32("graphics/boss_intros/move_otto_9.png", ".4bpp.smol");
+static const u32 sMoveOtto10[] = INCGFX_U32("graphics/boss_intros/move_otto_10.png", ".4bpp.smol");
+static const u32 sMoveOtto11[] = INCGFX_U32("graphics/boss_intros/move_otto_11.png", ".4bpp.smol");
+static const u32 sMoveOtto12[] = INCGFX_U32("graphics/boss_intros/move_otto_12.png", ".4bpp.smol");
+static const u32 sMoveOtto13[] = INCGFX_U32("graphics/boss_intros/move_otto_13.png", ".4bpp.smol");
+static const u32 sMoveOtto14[] = INCGFX_U32("graphics/boss_intros/move_otto_14.png", ".4bpp.smol");
+static const u32 sMoveOtto15[] = INCGFX_U32("graphics/boss_intros/move_otto_15.png", ".4bpp.smol");
+static const u32 *const sFramesOtto[] = {sMoveOtto1, sMoveOtto2, sMoveOtto3, sMoveOtto4, sMoveOtto5, sMoveOtto6, sMoveOtto7, sMoveOtto8, sMoveOtto9, sMoveOtto10, sMoveOtto11, sMoveOtto12, sMoveOtto13, sMoveOtto14, sMoveOtto15};
 static const struct BossFrame sStepsOtto[] =
 {
     {5, 6, SE_M_LOCK_ON},
@@ -117,13 +176,48 @@ static const struct BossFrame sStepsOtto[] =
     {4, 8},
     {BOSS_LOOP, 6},
 };
+static const struct BossFrame sCardOtto[] =
+{
+    {9, 14, SE_M_VITAL_THROW2},
+    {10, 9, SE_M_VITAL_THROW2},
+    {11, 14},
+    {10, 9, SE_M_VITAL_THROW2},
+    {9, 12},
+    {12, 8},
+    {13, 6, SE_M_RAZOR_WIND2},
+    {14, 6, SE_M_EARTHQUAKE, CARD_SHAKE},
+    {15, 8},
+    {0, 10},
+    {5, 6, SE_M_LOCK_ON},
+    {6, 8},
+    {1, 8},
+    {2, 8},
+    {3, 8},
+    {4, 8},
+    {BOSS_LOOP, 12},
+};
 static const u32 sMoveSchmidt1[] = INCGFX_U32("graphics/boss_intros/move_schmidt_1.png", ".4bpp.smol");
 static const u32 sMoveSchmidt2[] = INCGFX_U32("graphics/boss_intros/move_schmidt_2.png", ".4bpp.smol");
 static const u32 sMoveSchmidt3[] = INCGFX_U32("graphics/boss_intros/move_schmidt_3.png", ".4bpp.smol");
 static const u32 sMoveSchmidt4[] = INCGFX_U32("graphics/boss_intros/move_schmidt_4.png", ".4bpp.smol");
 static const u32 sMoveSchmidt5[] = INCGFX_U32("graphics/boss_intros/move_schmidt_5.png", ".4bpp.smol");
 static const u32 sMoveSchmidt6[] = INCGFX_U32("graphics/boss_intros/move_schmidt_6.png", ".4bpp.smol");
-static const u32 *const sFramesSchmidt[] = {sMoveSchmidt1, sMoveSchmidt2, sMoveSchmidt3, sMoveSchmidt4, sMoveSchmidt5, sMoveSchmidt6};
+static const u32 sMoveSchmidt7[] = INCGFX_U32("graphics/boss_intros/move_schmidt_7.png", ".4bpp.smol");
+static const u32 sMoveSchmidt8[] = INCGFX_U32("graphics/boss_intros/move_schmidt_8.png", ".4bpp.smol");
+static const u32 sMoveSchmidt9[] = INCGFX_U32("graphics/boss_intros/move_schmidt_9.png", ".4bpp.smol");
+static const u32 sMoveSchmidt10[] = INCGFX_U32("graphics/boss_intros/move_schmidt_10.png", ".4bpp.smol");
+static const u32 sMoveSchmidt11[] = INCGFX_U32("graphics/boss_intros/move_schmidt_11.png", ".4bpp.smol");
+static const u32 sMoveSchmidt12[] = INCGFX_U32("graphics/boss_intros/move_schmidt_12.png", ".4bpp.smol");
+static const u32 sMoveSchmidt13[] = INCGFX_U32("graphics/boss_intros/move_schmidt_13.png", ".4bpp.smol");
+static const u32 sMoveSchmidt14[] = INCGFX_U32("graphics/boss_intros/move_schmidt_14.png", ".4bpp.smol");
+static const u32 sMoveSchmidt15[] = INCGFX_U32("graphics/boss_intros/move_schmidt_15.png", ".4bpp.smol");
+static const u32 sMoveSchmidt16[] = INCGFX_U32("graphics/boss_intros/move_schmidt_16.png", ".4bpp.smol");
+static const u32 sMoveSchmidt17[] = INCGFX_U32("graphics/boss_intros/move_schmidt_17.png", ".4bpp.smol");
+static const u32 sMoveSchmidt18[] = INCGFX_U32("graphics/boss_intros/move_schmidt_18.png", ".4bpp.smol");
+static const u32 sMoveSchmidt19[] = INCGFX_U32("graphics/boss_intros/move_schmidt_19.png", ".4bpp.smol");
+static const u32 sMoveSchmidt20[] = INCGFX_U32("graphics/boss_intros/move_schmidt_20.png", ".4bpp.smol");
+static const u32 sMoveSchmidt21[] = INCGFX_U32("graphics/boss_intros/move_schmidt_21.png", ".4bpp.smol");
+static const u32 *const sFramesSchmidt[] = {sMoveSchmidt1, sMoveSchmidt2, sMoveSchmidt3, sMoveSchmidt4, sMoveSchmidt5, sMoveSchmidt6, sMoveSchmidt7, sMoveSchmidt8, sMoveSchmidt9, sMoveSchmidt10, sMoveSchmidt11, sMoveSchmidt12, sMoveSchmidt13, sMoveSchmidt14, sMoveSchmidt15, sMoveSchmidt16, sMoveSchmidt17, sMoveSchmidt18, sMoveSchmidt19, sMoveSchmidt20, sMoveSchmidt21};
 static const struct BossFrame sStepsSchmidt[] =
 {
     {5, 6, SE_M_COSMIC_POWER},
@@ -139,6 +233,29 @@ static const struct BossFrame sStepsSchmidt[] =
     {4, 10},
     {BOSS_LOOP, 7},
 };
+static const struct BossFrame sCardSchmidt[] =
+{
+    {7, 16},
+    {8, 12},
+    {7, 8},
+    {9, 16},
+    {10, 10, SE_M_RAZOR_WIND2},
+    {11, 7},
+    {12, 7},
+    {13, 7, SE_M_RAZOR_WIND2},
+    {14, 9},
+    {15, 6},
+    {16, 5},
+    {17, 5},
+    {18, 6, SE_M_COSMIC_POWER, CARD_SHAKE},
+    {19, 6},
+    {18, 6},
+    {19, 6},
+    {20, 12},
+    {21, 12},
+    {BOSS_LOOP, 16},
+};
+static const u16 sPaletteSchmidt[] = {RGB(14, 24, 20), RGB(0, 0, 0), RGB(2, 2, 3), RGB(4, 4, 6), RGB(12, 1, 4), RGB(8, 8, 11), RGB(20, 3, 5), RGB(27, 7, 6), RGB(22, 14, 11), RGB(6, 15, 27), RGB(31, 16, 12), RGB(12, 21, 31), RGB(31, 27, 25), RGB(29, 22, 18), RGB(25, 30, 31), RGB(31, 31, 31)};
 static const u32 sMoveScarlet1[] = INCGFX_U32("graphics/boss_intros/move_scarlet_1.png", ".4bpp.smol");
 static const u32 sMoveScarlet2[] = INCGFX_U32("graphics/boss_intros/move_scarlet_2.png", ".4bpp.smol");
 static const u32 sMoveScarlet3[] = INCGFX_U32("graphics/boss_intros/move_scarlet_3.png", ".4bpp.smol");
@@ -146,7 +263,13 @@ static const u32 sMoveScarlet4[] = INCGFX_U32("graphics/boss_intros/move_scarlet
 static const u32 sMoveScarlet5[] = INCGFX_U32("graphics/boss_intros/move_scarlet_5.png", ".4bpp.smol");
 static const u32 sMoveScarlet6[] = INCGFX_U32("graphics/boss_intros/move_scarlet_6.png", ".4bpp.smol");
 static const u32 sMoveScarlet7[] = INCGFX_U32("graphics/boss_intros/move_scarlet_7.png", ".4bpp.smol");
-static const u32 *const sFramesScarlet[] = {sMoveScarlet1, sMoveScarlet2, sMoveScarlet3, sMoveScarlet4, sMoveScarlet5, sMoveScarlet6, sMoveScarlet7};
+static const u32 sMoveScarlet8[] = INCGFX_U32("graphics/boss_intros/move_scarlet_8.png", ".4bpp.smol");
+static const u32 sMoveScarlet9[] = INCGFX_U32("graphics/boss_intros/move_scarlet_9.png", ".4bpp.smol");
+static const u32 sMoveScarlet10[] = INCGFX_U32("graphics/boss_intros/move_scarlet_10.png", ".4bpp.smol");
+static const u32 sMoveScarlet11[] = INCGFX_U32("graphics/boss_intros/move_scarlet_11.png", ".4bpp.smol");
+static const u32 sMoveScarlet12[] = INCGFX_U32("graphics/boss_intros/move_scarlet_12.png", ".4bpp.smol");
+static const u32 sMoveScarlet13[] = INCGFX_U32("graphics/boss_intros/move_scarlet_13.png", ".4bpp.smol");
+static const u32 *const sFramesScarlet[] = {sMoveScarlet1, sMoveScarlet2, sMoveScarlet3, sMoveScarlet4, sMoveScarlet5, sMoveScarlet6, sMoveScarlet7, sMoveScarlet8, sMoveScarlet9, sMoveScarlet10, sMoveScarlet11, sMoveScarlet12, sMoveScarlet13};
 static const struct BossFrame sStepsScarlet[] =
 {
     {5, 6, SE_M_MOONLIGHT},
@@ -160,6 +283,29 @@ static const struct BossFrame sStepsScarlet[] =
     {3, 8},
     {4, 8},
     {BOSS_LOOP, 6},
+};
+static const struct BossFrame sCardScarlet[] =
+{
+    {8, 12, 0, CARD_GRAY},
+    {9, 12, 0, CARD_GRAY},
+    {8, 10, 0, CARD_GRAY},
+    {10, 5, SE_M_TELEPORT},
+    {8, 10, 0, CARD_GRAY},
+    {11, 5, SE_M_TELEPORT},
+    {13, 5, 0, CARD_GRAY},
+    {12, 5, SE_M_MOONLIGHT, CARD_SHAKE},
+    {5, 6},
+    {6, 7},
+    {7, 7},
+    {6, 7},
+    {7, 7},
+    {6, 7},
+    {11, 5, SE_M_TELEPORT},
+    {13, 5, 0, CARD_GRAY},
+    {10, 5, 0, CARD_GRAY},
+    {8, 14, 0, CARD_GRAY},
+    {9, 14, 0, CARD_GRAY},
+    {BOSS_LOOP, 17},
 };
 static const u32 sMoveMagnus1[] = INCGFX_U32("graphics/boss_intros/move_magnus_1.png", ".4bpp.smol");
 static const u32 sMoveMagnus2[] = INCGFX_U32("graphics/boss_intros/move_magnus_2.png", ".4bpp.smol");
@@ -190,7 +336,17 @@ static const u32 sMoveCain4[] = INCGFX_U32("graphics/boss_intros/move_cain_4.png
 static const u32 sMoveCain5[] = INCGFX_U32("graphics/boss_intros/move_cain_5.png", ".4bpp.smol");
 static const u32 sMoveCain6[] = INCGFX_U32("graphics/boss_intros/move_cain_6.png", ".4bpp.smol");
 static const u32 sMoveCain7[] = INCGFX_U32("graphics/boss_intros/move_cain_7.png", ".4bpp.smol");
-static const u32 *const sFramesCain[] = {sMoveCain1, sMoveCain2, sMoveCain3, sMoveCain4, sMoveCain5, sMoveCain6, sMoveCain7};
+static const u32 sMoveCain8[] = INCGFX_U32("graphics/boss_intros/move_cain_8.png", ".4bpp.smol");
+static const u32 sMoveCain9[] = INCGFX_U32("graphics/boss_intros/move_cain_9.png", ".4bpp.smol");
+static const u32 sMoveCain10[] = INCGFX_U32("graphics/boss_intros/move_cain_10.png", ".4bpp.smol");
+static const u32 sMoveCain11[] = INCGFX_U32("graphics/boss_intros/move_cain_11.png", ".4bpp.smol");
+static const u32 sMoveCain12[] = INCGFX_U32("graphics/boss_intros/move_cain_12.png", ".4bpp.smol");
+static const u32 sMoveCain13[] = INCGFX_U32("graphics/boss_intros/move_cain_13.png", ".4bpp.smol");
+static const u32 sMoveCain14[] = INCGFX_U32("graphics/boss_intros/move_cain_14.png", ".4bpp.smol");
+static const u32 sMoveCain15[] = INCGFX_U32("graphics/boss_intros/move_cain_15.png", ".4bpp.smol");
+static const u32 sMoveCain16[] = INCGFX_U32("graphics/boss_intros/move_cain_16.png", ".4bpp.smol");
+static const u32 sMoveCain17[] = INCGFX_U32("graphics/boss_intros/move_cain_17.png", ".4bpp.smol");
+static const u32 *const sFramesCain[] = {sMoveCain1, sMoveCain2, sMoveCain3, sMoveCain4, sMoveCain5, sMoveCain6, sMoveCain7, sMoveCain8, sMoveCain9, sMoveCain10, sMoveCain11, sMoveCain12, sMoveCain13, sMoveCain14, sMoveCain15, sMoveCain16, sMoveCain17};
 static const struct BossFrame sStepsCain[] =
 {
     {4, 8},
@@ -207,6 +363,20 @@ static const struct BossFrame sStepsCain[] =
     {2, 10},
     {1, 10},
     {BOSS_LOOP, 9},
+};
+static const struct BossFrame sCardCain[] =
+{
+    {8, 16},
+    {9, 12, SE_M_EARTHQUAKE, CARD_SHAKE},
+    {10, 14, SE_M_EARTHQUAKE, CARD_SHAKE},
+    {11, 6, SE_M_EXPLOSION, CARD_SHAKE},
+    {12, 6},
+    {13, 6, 0, CARD_SHAKE},
+    {14, 7, 0, CARD_SHAKE},
+    {15, 8, SE_M_EARTHQUAKE, CARD_SHAKE},
+    {16, 12},
+    {17, 12},
+    {BOSS_LOOP, 8},
 };
 static const u32 sMoveHela1[] = INCGFX_U32("graphics/boss_intros/move_hela_1.png", ".4bpp.smol");
 static const u32 sMoveHela2[] = INCGFX_U32("graphics/boss_intros/move_hela_2.png", ".4bpp.smol");
@@ -237,7 +407,17 @@ static const u32 sMoveArmageddon4[] = INCGFX_U32("graphics/boss_intros/move_arma
 static const u32 sMoveArmageddon5[] = INCGFX_U32("graphics/boss_intros/move_armageddon_5.png", ".4bpp.smol");
 static const u32 sMoveArmageddon6[] = INCGFX_U32("graphics/boss_intros/move_armageddon_6.png", ".4bpp.smol");
 static const u32 sMoveArmageddon7[] = INCGFX_U32("graphics/boss_intros/move_armageddon_7.png", ".4bpp.smol");
-static const u32 *const sFramesArmageddon[] = {sMoveArmageddon1, sMoveArmageddon2, sMoveArmageddon3, sMoveArmageddon4, sMoveArmageddon5, sMoveArmageddon6, sMoveArmageddon7};
+static const u32 sMoveArmageddon8[] = INCGFX_U32("graphics/boss_intros/move_armageddon_8.png", ".4bpp.smol");
+static const u32 sMoveArmageddon9[] = INCGFX_U32("graphics/boss_intros/move_armageddon_9.png", ".4bpp.smol");
+static const u32 sMoveArmageddon10[] = INCGFX_U32("graphics/boss_intros/move_armageddon_10.png", ".4bpp.smol");
+static const u32 sMoveArmageddon11[] = INCGFX_U32("graphics/boss_intros/move_armageddon_11.png", ".4bpp.smol");
+static const u32 sMoveArmageddon12[] = INCGFX_U32("graphics/boss_intros/move_armageddon_12.png", ".4bpp.smol");
+static const u32 sMoveArmageddon13[] = INCGFX_U32("graphics/boss_intros/move_armageddon_13.png", ".4bpp.smol");
+static const u32 sMoveArmageddon14[] = INCGFX_U32("graphics/boss_intros/move_armageddon_14.png", ".4bpp.smol");
+static const u32 sMoveArmageddon15[] = INCGFX_U32("graphics/boss_intros/move_armageddon_15.png", ".4bpp.smol");
+static const u32 sMoveArmageddon16[] = INCGFX_U32("graphics/boss_intros/move_armageddon_16.png", ".4bpp.smol");
+static const u32 sMoveArmageddon17[] = INCGFX_U32("graphics/boss_intros/move_armageddon_17.png", ".4bpp.smol");
+static const u32 *const sFramesArmageddon[] = {sMoveArmageddon1, sMoveArmageddon2, sMoveArmageddon3, sMoveArmageddon4, sMoveArmageddon5, sMoveArmageddon6, sMoveArmageddon7, sMoveArmageddon8, sMoveArmageddon9, sMoveArmageddon10, sMoveArmageddon11, sMoveArmageddon12, sMoveArmageddon13, sMoveArmageddon14, sMoveArmageddon15, sMoveArmageddon16, sMoveArmageddon17};
 static const struct BossFrame sStepsArmageddon[] =
 {
     {4, 8, SE_M_SWAGGER},
@@ -255,6 +435,25 @@ static const struct BossFrame sStepsArmageddon[] =
     {2, 10},
     {3, 10},
     {BOSS_LOOP, 10},
+};
+static const struct BossFrame sCardArmageddon[] =
+{
+    {8, 7},
+    {9, 7},
+    {10, 7, SE_M_ACID_ARMOR},
+    {11, 9},
+    {12, 9},
+    {13, 9, SE_M_ACID_ARMOR},
+    {14, 12},
+    {15, 8},
+    {16, 8},
+    {17, 8, SE_M_ACID_ARMOR},
+    {0, 10},
+    {4, 6},
+    {5, 8, SE_M_EARTHQUAKE, CARD_SHAKE},
+    {0, 10},
+    {1, 10},
+    {BOSS_LOOP, 13},
 };
 static const u32 sMoveRotron1[] = INCGFX_U32("graphics/boss_intros/move_rotron_1.png", ".4bpp.smol");
 static const u32 sMoveRotron2[] = INCGFX_U32("graphics/boss_intros/move_rotron_2.png", ".4bpp.smol");
@@ -371,7 +570,18 @@ static const u32 sMoveSchmidtSkull4[] = INCGFX_U32("graphics/boss_intros/move_sc
 static const u32 sMoveSchmidtSkull5[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_5.png", ".4bpp.smol");
 static const u32 sMoveSchmidtSkull6[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_6.png", ".4bpp.smol");
 static const u32 sMoveSchmidtSkull7[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_7.png", ".4bpp.smol");
-static const u32 *const sFramesSchmidtSkull[] = {sMoveSchmidtSkull1, sMoveSchmidtSkull2, sMoveSchmidtSkull3, sMoveSchmidtSkull4, sMoveSchmidtSkull5, sMoveSchmidtSkull6, sMoveSchmidtSkull7};
+static const u32 sMoveSchmidtSkull8[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_8.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull9[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_9.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull10[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_10.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull11[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_11.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull12[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_12.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull13[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_13.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull14[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_14.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull15[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_15.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull16[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_16.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull17[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_17.png", ".4bpp.smol");
+static const u32 sMoveSchmidtSkull18[] = INCGFX_U32("graphics/boss_intros/move_schmidt_skull_18.png", ".4bpp.smol");
+static const u32 *const sFramesSchmidtSkull[] = {sMoveSchmidtSkull1, sMoveSchmidtSkull2, sMoveSchmidtSkull3, sMoveSchmidtSkull4, sMoveSchmidtSkull5, sMoveSchmidtSkull6, sMoveSchmidtSkull7, sMoveSchmidtSkull8, sMoveSchmidtSkull9, sMoveSchmidtSkull10, sMoveSchmidtSkull11, sMoveSchmidtSkull12, sMoveSchmidtSkull13, sMoveSchmidtSkull14, sMoveSchmidtSkull15, sMoveSchmidtSkull16, sMoveSchmidtSkull17, sMoveSchmidtSkull18};
 static const struct BossFrame sStepsSchmidtSkull[] =
 {
     {5, 7, SE_M_FLAME_WHEEL},
@@ -385,6 +595,24 @@ static const struct BossFrame sStepsSchmidtSkull[] =
     {3, 9},
     {4, 9},
     {BOSS_LOOP, 6},
+};
+static const struct BossFrame sCardSchmidtSkull[] =
+{
+    {8, 11},
+    {9, 11},
+    {10, 11},
+    {11, 11},
+    {8, 11},
+    {9, 11},
+    {12, 9, SE_M_NIGHTMARE},
+    {13, 9},
+    {14, 9},
+    {15, 11, SE_M_FLAME_WHEEL},
+    {16, 11},
+    {17, 11},
+    {18, 11},
+    {15, 11},
+    {BOSS_LOOP, 10},
 };
 static const u32 sMoveStrike1[] = INCGFX_U32("graphics/boss_intros/move_strike_1.png", ".4bpp.smol");
 static const u32 sMoveStrike2[] = INCGFX_U32("graphics/boss_intros/move_strike_2.png", ".4bpp.smol");
@@ -1079,20 +1307,20 @@ static const struct BossIntro sBossIntros[] =
 {
     {TRAINER_PIC_LEADER_ROXANNE, 0, RGB(9, 14, 25), COMPOUND_STRING("NO. 8 ON THE BLACKLIST"), sFramesMasters, sStepsMasters},
     {TRAINER_PIC_LEADER_BRAWLY, 0, RGB(26, 17, 5), COMPOUND_STRING("NO. 7 ON THE BLACKLIST"), sFramesErik, sStepsErik},
-    {TRAINER_PIC_LEADER_WATTSON, 0, RGB(22, 16, 8), COMPOUND_STRING("NO. 6 ON THE BLACKLIST"), sFramesFlint, sStepsFlint},
-    {TRAINER_PIC_LEADER_FLANNERY, 0, RGB(12, 12, 17), COMPOUND_STRING("NO. 5 ON THE BLACKLIST"), sFramesEddy, sStepsEddy},
-    {TRAINER_PIC_LEADER_NORMAN, 0, RGB(15, 19, 7), COMPOUND_STRING("NO. 4 ON THE BLACKLIST"), sFramesOtto, sStepsOtto},
-    {TRAINER_PIC_LEADER_GIOVANNI_FRLG, 0, RGB(7, 16, 27), COMPOUND_STRING("NO. 3 ON THE BLACKLIST"), sFramesSchmidt, sStepsSchmidt},
-    {TRAINER_PIC_LEADER_TATE_AND_LIZA, 0, RGB(24, 4, 9), COMPOUND_STRING("NO. 2 ON THE BLACKLIST"), sFramesScarlet, sStepsScarlet},
+    {TRAINER_PIC_LEADER_WATTSON, 0, RGB(22, 16, 8), COMPOUND_STRING("NO. 6 ON THE BLACKLIST"), sFramesFlint, sStepsFlint, sCardFlint},
+    {TRAINER_PIC_LEADER_FLANNERY, 0, RGB(12, 12, 17), COMPOUND_STRING("NO. 5 ON THE BLACKLIST"), sFramesEddy, sStepsEddy, sCardEddy},
+    {TRAINER_PIC_LEADER_NORMAN, 0, RGB(15, 19, 7), COMPOUND_STRING("NO. 4 ON THE BLACKLIST"), sFramesOtto, sStepsOtto, sCardOtto},
+    {TRAINER_PIC_LEADER_GIOVANNI_FRLG, 0, RGB(7, 16, 27), COMPOUND_STRING("NO. 3 ON THE BLACKLIST"), sFramesSchmidt, sStepsSchmidt, sCardSchmidt, sPaletteSchmidt},
+    {TRAINER_PIC_LEADER_TATE_AND_LIZA, 0, RGB(24, 4, 9), COMPOUND_STRING("NO. 2 ON THE BLACKLIST"), sFramesScarlet, sStepsScarlet, sCardScarlet},
     {TRAINER_PIC_LEADER_JUAN, 0, RGB(17, 9, 19), COMPOUND_STRING("NO. 1 ON THE BLACKLIST"), sFramesMagnus, sStepsMagnus},
-    {TRAINER_PIC_CAIN, 0, RGB(25, 7, 5), COMPOUND_STRING("ELITE FOUR   NOTHING STOPS HIM"), sFramesCain, sStepsCain},
+    {TRAINER_PIC_CAIN, 0, RGB(25, 7, 5), COMPOUND_STRING("ELITE FOUR   NOTHING STOPS HIM"), sFramesCain, sStepsCain, sCardCain},
     {TRAINER_PIC_HELA, 0, RGB(4, 17, 11), COMPOUND_STRING("ELITE FOUR   QUEEN OF THE DEAD"), sFramesHela, sStepsHela},
-    {TRAINER_PIC_ARMAGEDDON, 0, RGB(8, 13, 25), COMPOUND_STRING("ELITE FOUR   THE FIRST ONE"), sFramesArmageddon, sStepsArmageddon},
+    {TRAINER_PIC_ARMAGEDDON, 0, RGB(8, 13, 25), COMPOUND_STRING("ELITE FOUR   THE FIRST ONE"), sFramesArmageddon, sStepsArmageddon, sCardArmageddon},
     {TRAINER_PIC_ROTRON, 0, RGB(22, 5, 6), COMPOUND_STRING("ELITE FOUR   NO STRINGS ON HIM"), sFramesRotron, sStepsRotron},
     {TRAINER_PIC_NATHANIEL, 0, RGB(13, 9, 22), COMPOUND_STRING("THE CHAMPION   HE WHO REMAINS"), sFramesNathaniel, sStepsNathaniel},
     {TRAINER_PIC_NATHANIEL, TRAINER_STEVEN, RGB(7, 9, 17), COMPOUND_STRING("HE KNOWS HOW THIS ENDS"), sFramesTimely, sStepsTimely},
     {TRAINER_PIC_THANATOS, 0, RGB(15, 9, 22), COMPOUND_STRING("BALANCE HAS COME FOR YOU"), sFramesThanatos, sStepsThanatos},
-    {TRAINER_PIC_SCHMIDT_SKULL, 0, RGB(24, 11, 4), COMPOUND_STRING("KEEPER OF THE SOUL STONE"), sFramesSchmidtSkull, sStepsSchmidtSkull},
+    {TRAINER_PIC_SCHMIDT_SKULL, 0, RGB(24, 11, 4), COMPOUND_STRING("THE SOULKEEPER"), sFramesSchmidtSkull, sStepsSchmidtSkull, sCardSchmidtSkull},
     {TRAINER_PIC_STRIKE, 0, RGB(14, 16, 8), COMPOUND_STRING("HE HATES WHAT HE FEARS"), sFramesStrike, sStepsStrike},
     {TRAINER_PIC_MAGMA_ADMIN, 0, RGB(18, 5, 7), COMPOUND_STRING("THE BLACK HAND"), sFramesCorbys, sStepsCorbys},
     {TRAINER_PIC_MAGMA_LEADER_MAXIE, 0, RGB(7, 12, 24), COMPOUND_STRING("THE BLACK HAND"), sFramesProxy, sStepsProxy},
@@ -1104,10 +1332,10 @@ static const struct BossIntro sBossIntros[] =
     {TRAINER_PIC_SIX_VENOM, 0, RGB(9, 9, 16), COMPOUND_STRING("EDDY IS NOT HOME"), sFramesVenom, sStepsVenom},
     {TRAINER_PIC_CARNAGE, 0, RGB(23, 3, 5), COMPOUND_STRING("NOBODY IS SAFE"), sFramesCarnage, sStepsCarnage},
     {TRAINER_PIC_SIX_NORMAN, 0, RGB(12, 20, 7), COMPOUND_STRING("BOSS OF THE SINISTER SIX"), sFramesNorman, sStepsNorman},
-    {TRAINER_PIC_SIX_MAX, 0, RGB(6, 15, 27), COMPOUND_STRING("THE WHOLE CITY WENT DARK"), sFramesMax, sStepsMax},
+    {TRAINER_PIC_SIX_MAX, 0, RGB(6, 15, 27), COMPOUND_STRING("LIGHTS OUT"), sFramesMax, sStepsMax},
     {TRAINER_PIC_NAMOOR, 0, RGB(4, 17, 16), COMPOUND_STRING("KING OF THE DEEP"), sFramesNamoor, sStepsNamoor},
     {TRAINER_PIC_IMMORTAL, 0, RGB(13, 8, 20), COMPOUND_STRING("THE ONE WHO NEVER DIED"), sFramesImmortal, sStepsImmortal},
-    {TRAINER_PIC_PHARAOH, 0, RGB(26, 20, 6), COMPOUND_STRING("HE BUILT THE TOMB FOR HIMSELF"), sFramesPharaoh, sStepsPharaoh},
+    {TRAINER_PIC_PHARAOH, 0, RGB(26, 20, 6), COMPOUND_STRING("THE PHARAOH"), sFramesPharaoh, sStepsPharaoh},
     {TRAINER_PIC_CENTURION, 0, RGB(21, 5, 5), COMPOUND_STRING("ROME NEVER FELL"), sFramesCenturion, sStepsCenturion},
     {TRAINER_PIC_CONQUEROR, 0, RGB(13, 7, 23), COMPOUND_STRING("HE HAS ALREADY WON"), sFramesConqueror, sStepsConqueror},
     {TRAINER_PIC_THE_VOID, 0, RGB(9, 9, 13), COMPOUND_STRING("THE VOID"), sFramesTheVoid, sStepsTheVoid},
@@ -1115,12 +1343,12 @@ static const struct BossIntro sBossIntros[] =
     {TRAINER_PIC_KAISER, 0, RGB(25, 18, 6), COMPOUND_STRING("THE WORLD IS HIS NOW"), sFramesKaiser, sStepsKaiser},
     {TRAINER_PIC_STERN, 0, RGB(11, 19, 8), COMPOUND_STRING("THE LEADER"), sFramesStern, sStepsStern},
     {TRAINER_PIC_ALDRICH, 0, RGB(28, 12, 4), COMPOUND_STRING("BETTER THAN EVER"), sFramesAldrich, sStepsAldrich},
-    {TRAINER_PIC_WILSON, 0, RGB(19, 19, 23), COMPOUND_STRING("HE OWNS THE GROUND YOU STAND ON"), sFramesWilson, sStepsWilson},
-    {TRAINER_PIC_NUMBER_TWO, 0, RGB(18, 7, 6), COMPOUND_STRING("NUMBER TWO"), sFramesNumberTwo, sStepsNumberTwo},
-    {TRAINER_PIC_LOKI, 0, RGB(5, 17, 9), COMPOUND_STRING("GOD OF WASTING YOUR TIME"), sFramesLoki, sStepsLoki},
+    {TRAINER_PIC_WILSON, 0, RGB(19, 19, 23), COMPOUND_STRING("THE KINGPIN"), sFramesWilson, sStepsWilson},
+    {TRAINER_PIC_NUMBER_TWO, 0, RGB(18, 7, 6), COMPOUND_STRING(""), sFramesNumberTwo, sStepsNumberTwo},
+    {TRAINER_PIC_LOKI, 0, RGB(5, 17, 9), COMPOUND_STRING("GOD OF MISCHIEF"), sFramesLoki, sStepsLoki},
     {TRAINER_PIC_JAMES_MASKED, 0, RGB(11, 12, 16), COMPOUND_STRING("YOU KNOW THOSE EYES"), sFramesJamesMasked, sStepsJamesMasked},
-    {TRAINER_PIC_JAMES_SOLDIER, 0, RGB(15, 9, 20), COMPOUND_STRING("HE DOES NOT KNOW YOU ANYMORE"), sFramesJamesSoldier, sStepsJamesSoldier},
+    {TRAINER_PIC_JAMES_SOLDIER, 0, RGB(15, 9, 20), COMPOUND_STRING(""), sFramesJamesSoldier, sStepsJamesSoldier},
     {TRAINER_PIC_JAMES, 0, RGB(5, 11, 21), NULL, sFramesJames, sStepsJames},
     {TRAINER_PIC_SENTINEL, 0, RGB(17, 10, 25), COMPOUND_STRING("BUILT TO HUNT"), sFramesSentinel, sStepsSentinel},
-    {TRAINER_PIC_LEADER_TATE_AND_LIZA, TRAINER_KAISERS_SCARLET, RGB(18, 5, 17), COMPOUND_STRING("THE HAND OF THE KAISER"), sFramesKaisersScarlet, sStepsKaisersScarlet},
+    {TRAINER_PIC_LEADER_TATE_AND_LIZA, TRAINER_KAISERS_SCARLET, RGB(18, 5, 17), COMPOUND_STRING(""), sFramesKaisersScarlet, sStepsKaisersScarlet},
 };

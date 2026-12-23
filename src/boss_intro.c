@@ -60,6 +60,15 @@ static const u32 sVs_Gfx[] = INCGFX_U32("graphics/boss_intros/vs.png", ".4bpp");
 #define MAP_PANEL           26
 #define MAP_GHOST           28
 
+// The timeline of the card, in frames
+#define PANEL_IN    0
+#define BOSS_IN     8
+#define BAR_IN      26
+#define SLAM        36
+#define CARD_END    128
+#define STORY_REST  36 // how long the last picture of a story stays
+#define SHAKE_TIME  14
+
 enum { PAL_GHOST, PAL_PANEL, PAL_BAR, PAL_VS };
 enum { OBJ_PAL_BOSS, OBJ_PAL_SHADOW };
 
@@ -83,6 +92,9 @@ struct BossCard
     s16 shakeY;
     u8 step;
     s8 stepTimer;
+    u16 cardEnd;
+    u8 shakeTimer;
+    u8 gray:1;
     u8 newTiles:1;
 };
 
@@ -163,6 +175,11 @@ static void RunSpeedLines(void)
 }
 
 // The boss, twice as big. Pixels that are only stretched look coarse, so corners are rounded off (the Scale2x rule)
+
+static const struct BossFrame *GetCardSteps(void)
+{
+    return sCard->boss->cardSteps != NULL ? sCard->boss->cardSteps : sCard->boss->steps;
+}
 
 #define PIC_STRIDE (PIC_SIZE + 2) // with an empty border, so that nobody has to ask where the edge is
 
@@ -294,7 +311,7 @@ static void DrawText(void)
         FillWindowPixelRect(0, PIXEL_FILL(BAR_COLOR), x, top + 45, 1, 2);
     }
     AddTextPrinterParameterized4(0, FONT_SMALL, 12, 8, 0, 0, sTitleColors, 0, sCard->boss->title);
-    PrintName(0, 10, 21, sNameColors);
+    PrintName(0, 10, sCard->boss->title[0] == EOS ? 14 : 21, sNameColors); // in the middle when there is no title
     FillWindowPixelBuffer(1, PIXEL_FILL(0));
     PrintName(1, 2, 0, sGhostColors);
 }
@@ -340,7 +357,8 @@ static void LoadCard(void)
     FreeAllWindowBuffers();
 
     SetCardColors();
-    DrawPortrait(0);
+    // Whoever has a story on the card slides in the way that story starts
+    DrawPortrait(sCard->boss->cardSteps != NULL ? sCard->boss->cardSteps[0].frame : 0);
     CpuCopy32(sCard->tiles, (void *)OBJ_VRAM0, sizeof(sCard->tiles));
     sCard->newTiles = FALSE;
     sCard->panelX = sCard->barX = 256; // off the screen
@@ -388,7 +406,7 @@ static void CB2_BossCard(void)
 // The boss moves on the card too
 static void RunCardSteps(void)
 {
-    const struct BossFrame *steps = sCard->boss->steps;
+    const struct BossFrame *steps = GetCardSteps();
 
     if (steps == NULL)
         return;
@@ -399,7 +417,25 @@ static void RunCardSteps(void)
         sCard->step = steps[sCard->step].time;
     DrawPortrait(steps[sCard->step].frame);
     sCard->stepTimer = max(steps[sCard->step].time, 5);
+    sCard->gray = (steps[sCard->step].effect == CARD_GRAY);
+    if (steps[sCard->step].effect == CARD_SHAKE)
+        sCard->shakeTimer = SHAKE_TIME;
+    if (sCard->boss->cardSteps != NULL && steps[sCard->step].sound != 0)
+        PlaySE(steps[sCard->step].sound);
     sCard->step++;
+}
+
+// The card stays until the boss has told their story
+static u32 GetCardEnd(void)
+{
+    const struct BossFrame *steps = sCard->boss->cardSteps;
+    u32 end = SLAM + STORY_REST;
+
+    if (steps == NULL)
+        return CARD_END;
+    for (u32 i = 0; steps[i].frame != BOSS_LOOP; i++)
+        end += max(steps[i].time, 5);
+    return end;
 }
 
 static s32 SlideIn(u32 start, u32 length, s32 distance) // fast at first, soft at the end
@@ -413,19 +449,23 @@ static s32 SlideIn(u32 start, u32 length, s32 distance) // fast at first, soft a
     return distance * left * left / (s32)(length * length);
 }
 
+static u32 GrayColor(u32 color)
+{
+    u32 light = (GET_R(color) * 5 + GET_G(color) * 9 + GET_B(color) * 2) / 16;
+
+    return RGB(light, light, light);
+}
+
 static void ShowColors(u32 amount, u32 color)
 {
     for (u32 i = 0; i < PLTT_SIZE / 2; i++)
-        gPlttBufferFaded[i] = amount == 0 ? sCard->colors[i] : MixColor(sCard->colors[i], color, amount);
+    {
+        u32 now = sCard->gray ? GrayColor(sCard->colors[i]) : sCard->colors[i];
+
+        gPlttBufferFaded[i] = amount == 0 ? now : MixColor(now, color, amount);
+    }
 }
 
-#define PANEL_IN    0
-#define BOSS_IN     8
-#define BAR_IN      26
-#define SLAM        36
-#define CARD_END    128
-#define WHITE_OUT   (CARD_END + 16)
-#define BLACK_OUT   (WHITE_OUT + 8)
 
 #define tState data[0]
 #define tTimer data[1]
@@ -433,7 +473,7 @@ static void ShowColors(u32 amount, u32 color)
 void Task_BossIntro(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
-    u32 before;
+    u32 before, whiteOut, blackOut;
 
     switch (task->tState)
     {
@@ -455,6 +495,8 @@ void Task_BossIntro(u8 taskId)
                 DestroyTask(i);
         }
         LoadCard();
+        sCard->cardEnd = GetCardEnd();
+        sCard->gray = (GetCardSteps() != NULL && GetCardSteps()[0].effect == CARD_GRAY);
         SetVBlankCallback(VBlankCB_BossCard);
         PlaySE(SE_M_RAZOR_WIND2);
         sCard->lastFrame = gMain.vblankCounter1;
@@ -464,6 +506,8 @@ void Task_BossIntro(u8 taskId)
         sCard->passed = min(gMain.vblankCounter1 - sCard->lastFrame, 6);
         sCard->lastFrame = gMain.vblankCounter1;
         before = sCard->timer;
+        whiteOut = sCard->cardEnd + 16;
+        blackOut = whiteOut + 8;
         sCard->timer += sCard->passed;
         if (before < BOSS_IN && sCard->timer >= BOSS_IN)
             PlaySE(SE_MUGSHOT);
@@ -477,15 +521,21 @@ void Task_BossIntro(u8 taskId)
         {
             PlaySE(SE_M_EXPLOSION);
             ShowVs();
-            CpuCopy16(GetTrainerFrontPicPalette(sCard->boss->trainerPic), &sCard->colors[OBJ_PLTT_ID(OBJ_PAL_BOSS)], PLTT_SIZE_4BPP);
+            CpuCopy16(sCard->boss->cardPalette != NULL ? sCard->boss->cardPalette : GetTrainerFrontPicPalette(sCard->boss->trainerPic),
+                      &sCard->colors[OBJ_PLTT_ID(OBJ_PAL_BOSS)], PLTT_SIZE_4BPP);
         }
         if (sCard->timer > SLAM)
         {
             if (sCard->timer < SLAM + 14)
                 sCard->shakeY = (sCard->timer & 2 ? 1 : -1) * (SLAM + 14 - sCard->timer) / 3;
             RunCardSteps();
-            if (JOY_NEW(A_BUTTON | B_BUTTON) && before < CARD_END)
-                sCard->timer = CARD_END;
+            if (sCard->shakeTimer != 0)
+            {
+                sCard->shakeY = (sCard->timer & 2 ? 1 : -1) * (sCard->shakeTimer / 3 + 1);
+                sCard->shakeTimer -= min(sCard->shakeTimer, sCard->passed);
+            }
+            if (JOY_NEW(A_BUTTON | B_BUTTON) && before < sCard->cardEnd)
+                sCard->timer = sCard->cardEnd;
         }
         PlacePortrait();
 
@@ -493,14 +543,14 @@ void Task_BossIntro(u8 taskId)
             ShowColors(0, RGB_BLACK);
         else if (sCard->timer < SLAM + 16)
             ShowColors(SLAM + 16 - sCard->timer, RGB_WHITE);
-        else if (sCard->timer <= CARD_END)
+        else if (sCard->timer <= sCard->cardEnd)
             ShowColors(0, RGB_BLACK);
-        else if (sCard->timer <= WHITE_OUT)
-            ShowColors(sCard->timer - CARD_END, RGB_WHITE);
+        else if (sCard->timer <= whiteOut)
+            ShowColors(sCard->timer - sCard->cardEnd, RGB_WHITE);
         else
-            ShowColors(16, sCard->timer < BLACK_OUT ? MixColor(RGB_WHITE, RGB_BLACK, (sCard->timer - WHITE_OUT) * 2) : RGB_BLACK);
+            ShowColors(16, sCard->timer < blackOut ? MixColor(RGB_WHITE, RGB_BLACK, (sCard->timer - whiteOut) * 2) : RGB_BLACK);
 
-        if (sCard->timer > BLACK_OUT)
+        if (sCard->timer > blackOut)
         {
             CpuFill16(RGB_BLACK, gPlttBufferUnfaded, PLTT_SIZE);
             CpuFill16(RGB_BLACK, gPlttBufferFaded, PLTT_SIZE);
