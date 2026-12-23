@@ -20523,6 +20523,76 @@ Adamant Nature
 - Earthquake
 - Dragon Dance
 
+=== TRAINER_CAPTAIN_GRANT ===
+Name: GRANT
+Class: Captain
+Pic: Captain
+Gender: Male
+Music: Aqua
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Braviary
+Level: 83
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Brave Bird
+- Close Combat
+- U-turn
+- Bulk Up
+
+Malamar @ Leftovers
+Level: 83
+Ability: Contrary
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Superpower
+- Knock Off
+- Psycho Cut
+- Hypnosis
+
+Aegislash @ Spell Tag
+Level: 84
+Ability: Stance Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+- King's Shield
+
+Grimmsnarl @ Light Clay
+Level: 84
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Kingambit @ Black Glasses
+Level: 85
+Ability: Supreme Overlord
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Hydreigon @ Life Orb
+Level: 86
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Dark Pulse
+- Draco Meteor
+- Flash Cannon
+- Fire Blast
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -26110,6 +26180,77 @@ Adamant Nature
 - Earthquake
 - Dragon Dance
 
+=== TRAINER_CAPTAIN_GRANT ===
+Name: GRANT
+Class: Captain
+Pic: Captain
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Braviary
+Level: 83
+Ability: Defiant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Brave Bird
+- Close Combat
+- U-turn
+- Bulk Up
+
+Malamar @ Leftovers
+Level: 83
+Ability: Contrary
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Superpower
+- Knock Off
+- Psycho Cut
+- Hypnosis
+
+Aegislash @ Spell Tag
+Level: 84
+Ability: Stance Change
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+- King's Shield
+
+Grimmsnarl @ Light Clay
+Level: 84
+Ability: Prankster
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Kingambit @ Black Glasses
+Level: 85
+Ability: Supreme Overlord
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Swords Dance
+
+Hydreigon @ Life Orb
+Level: 86
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Dark Pulse
+- Draco Meteor
+- Flash Cannon
+- Fire Blast
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -26272,3 +26413,66 @@ IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 - Rock Slide
 - Body Press
 - Protect
+
+=== TRAINER_COLONEL_STRIKE ===
+Name: STRIKE
+Class: Colonel
+Pic: Strike
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Excadrill
+Level: 78
+Ability: Mold Breaker
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Swords Dance
+
+Sandslash-Alola
+Level: 78
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Triple Axel
+- Iron Head
+- Knock Off
+- Rapid Spin
+
+Sneasler @ Black Sludge
+Level: 79
+Ability: Poison Touch
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Dire Claw
+- Close Combat
+- Throat Chop
+- Fake Out
+
+Kleavor
+Level: 79
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Stone Axe
+- X-Scissor
+- Close Combat
+- U-turn
+
+Metagross @ Leftovers
+Level: 79
+Ability: Clear Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Earthquake
+
+Scizor @ Occa Berry
+Level: 80
+Ability: Technician
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Bullet Punch
+- U-turn
+- Close Combat
+- Swords Dance

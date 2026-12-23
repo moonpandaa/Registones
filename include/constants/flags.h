@@ -1276,10 +1276,10 @@
 #define FLAG_CAUGHT_SHIELD_BRONZOR          0x4C3 // Registones: and yours
 #define FLAG_ROWLET_CAUGHT_IT               0x4C4 // Registones: CLINT's last arrow
 #define FLAG_GOT_ROWLET                     0x4C5 // Registones: CLINT's ROWLET is yours
-#define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
-#define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
-#define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag
-#define FLAG_UNUSED_0x4C9                                           0x4C9 // Unused Flag
+#define FLAG_CAPTAIN_SHOWED_HIS_FACE        0x4C6 // Registones: he has told you what he is
+#define FLAG_FACING_THE_CAPTAIN             0x4C7 // Registones: set for one map load: his scene starts by itself
+#define FLAG_GOT_LEADERS_CREST              0x4C8 // Registones: JAMES gave you what fell off his coat
+#define FLAG_BEAT_THE_CAPTAIN               0x4C9 // Registones: you won in the bunker
 #define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
 #define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
 #define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag

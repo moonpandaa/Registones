@@ -1459,6 +1459,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_JamesHasABase::
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_JamesHeardAboutWade::
+	goto_if_ge VAR_POST_GAME_STATE, 16, Crest_EventScript_James
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesHeardAboutWade, MSGBOX_DEFAULT
 	release
 	end
@@ -1541,6 +1542,9 @@ LittlerootTown_ProfessorBirchsLab_EventScript_LiftTheFloor::
 
 @ Beside the hatch, until the bunker is yours
 LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits::
+	call_if_eq VAR_POST_GAME_STATE, 13, Crest_EventScript_JamesIsOutside
+	call_if_eq VAR_POST_GAME_STATE, 14, Crest_EventScript_JamesIsOutside
+	call_if_ge VAR_POST_GAME_STATE, 16, Crest_EventScript_JamesIsBack
 	goto_if_ge VAR_POST_GAME_STATE, 7, Common_EventScript_NopReturn
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 9, 8
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_FACE_RIGHT
@@ -2347,3 +2351,35 @@ LittlerootTown_ProfessorBirchsLab_Text_OneSignal:
 LittlerootTown_ProfessorBirchsLab_Text_ManySignals:
 	.string "The map of TITAN is on the screen.\n"
 	.string "{STR_VAR_1} signals are glowing on it.$"
+
+@ ==== THE CAPTAIN: everything from here on is written by scripts/post/part4/install.py
+Crest_EventScript_JamesIsOutside::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	return
+
+Crest_EventScript_JamesIsBack::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_RIVAL
+	return
+
+Crest_EventScript_James::
+	goto_if_set FLAG_GOT_LEADERS_CREST, Crest_EventScript_JamesAfter
+	msgbox Crest_Text_JamesCrest, MSGBOX_DEFAULT
+	giveitem ITEM_LEADERS_CREST
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
+	setflag FLAG_GOT_LEADERS_CREST
+Crest_EventScript_JamesAfter::
+	msgbox Crest_Text_JamesAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Crest_Text_JamesCrest:
+	.string "JAMES: This fell off his coat. I don't\n"
+	.string "want it in the house.$"
+
+Crest_Text_JamesAfter:
+	.string "JAMES: Your MOM keeps giving me cake.\n"
+	.string "It's been DAYS. Where does she keep it\l"
+	.string "all?\p"
+	.string "JAMES: …I took the poster down. There\n"
+	.string "was another one under it. It's me and\l"
+	.string "you, in the yard.$"

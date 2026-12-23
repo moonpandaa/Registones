@@ -68,6 +68,48 @@
       "trainer_sight_or_berry_tree_id": "ITEM_SHELL_BELL",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_BUNKER_2"
+    },
+    {
+      "local_id": "LOCALID_BUNKER_CAPTAIN",
+      "graphics_id": "OBJ_EVENT_GFX_WAR_HERO",
+      "x": 19,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Napkin_EventScript_Again",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_BUNKER_JAMES",
+      "graphics_id": "OBJ_EVENT_GFX_JAMES",
+      "x": 17,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Napkin_EventScript_JamesStuck",
+      "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_BUNKER_SHIELD",
+      "graphics_id": "OBJ_EVENT_GFX_SHIELD",
+      "x": 19,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_13"
     }
   ],
   "warp_events": [

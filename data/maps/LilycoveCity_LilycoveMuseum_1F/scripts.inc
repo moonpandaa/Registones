@@ -1232,7 +1232,9 @@ SalemSchool_Text_HeadmasterQuiet:
 	.string "children, and it was like standing in an\l"
 	.string "empty room. Just like the guards in\l"
 	.string "their helmets.\p"
-	.string "CHARLES: He wasn't wearing a helmet.$"
+	.string "CHARLES: He wasn't wearing a helmet.\p"
+	.string "He said that he was from BROOKLET\n"
+	.string "TOWN. I'd go home and see, if I were you.$"
 
 
 SalemSchool_Text_HeadmasterOffer:

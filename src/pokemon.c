@@ -5173,6 +5173,8 @@ u16 GetBattleBGM(void)
             return MUS_RS_VS_SILVA;
         case TRAINER_CLASS_KING:
             return MUS_RS_VS_NAMOOR;
+        case TRAINER_CLASS_CAPTAIN:
+            return MUS_RS_VS_CAPTAIN;
         case TRAINER_CLASS_MAGMA_ADMIN: // the masked JAMES, whatever name he goes by, and one GRUNT
             if (StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), COMPOUND_STRING("GRUNT")))
                 return MUS_RS_VS_MASK;

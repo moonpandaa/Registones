@@ -36,6 +36,7 @@ LittlerootTown_MapScripts::
 
 LittlerootTown_OnTransition:
 	call Friends_EventScript_SetUpHome
+	call Homecoming_EventScript_SetUp
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
 	call Common_EventScript_SetupRivalGfxId
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
@@ -106,6 +107,7 @@ LittlerootTown_OnFrame:
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, LittlerootTown_EventScript_StepOffTruckMale
 	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_StepOffTruckFemale
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_BeginDexUpgradeScene
+	map_script_2 VAR_POST_GAME_STATE, 15, Homecoming_EventScript_TheyHeard
 	.2byte 0
 
 LittlerootTown_EventScript_StepOffTruckMale::
@@ -243,14 +245,17 @@ LittlerootTown_EventScript_SetRivalBirchPosForDexUpgradeFemale::
 	end
 
 LittlerootTown_EventScript_FatMan::
+	goto_if_ge VAR_POST_GAME_STATE, 13, Homecoming_EventScript_FatMan
 	msgbox LittlerootTown_Text_CanUsePCToStoreItems, MSGBOX_NPC
 	end
 
 LittlerootTown_EventScript_Boy::
+	goto_if_ge VAR_POST_GAME_STATE, 13, Homecoming_EventScript_Boy
 	msgbox LittlerootTown_Text_BirchSpendsDaysInLab, MSGBOX_NPC
 	end
 
 LittlerootTown_EventScript_Twin::
+	goto_if_ge VAR_POST_GAME_STATE, 13, Homecoming_EventScript_Twin
 	lock
 	faceplayer
 	goto_if_set FLAG_ADVENTURE_STARTED, LittlerootTown_EventScript_GoodLuck
@@ -1015,3 +1020,454 @@ LittlerootTown_Text_BirchSomethingToShowYouAtLab:
 	.string "I have something to show you.\n"
 	.string "Let's go to my LAB.$"
 
+@ ==== THE CAPTAIN: everything from here on is written by scripts/post/part4/install.py
+@ TEMP_13 the CAPTAIN and the gym guide, 14 MOM and JAMES outside, 15 LOGAN, 16 the CAPTAIN without his shield
+Homecoming_EventScript_SetUp::
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
+	setflag FLAG_TEMP_15
+	setflag FLAG_TEMP_16
+	goto_if_lt VAR_POST_GAME_STATE, 13, Common_EventScript_NopReturn
+	goto_if_ge VAR_POST_GAME_STATE, 16, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_14
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Homecoming_EventScript_MomLeavesBrendans
+	call_if_eq VAR_RESULT, FEMALE, Homecoming_EventScript_MomLeavesMays
+	goto_if_eq VAR_POST_GAME_STATE, 15, Homecoming_EventScript_SetUpNobodySmiles
+	savebgm MUS_RS_HOMECOMING
+	setobjectxyperm LOCALID_LITTLEROOT_TWIN, 13, 12
+	setobjectmovementtype LOCALID_LITTLEROOT_TWIN, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxyperm LOCALID_PARTY_FAT_MAN, 11, 13
+	setobjectmovementtype LOCALID_PARTY_FAT_MAN, MOVEMENT_TYPE_FACE_RIGHT
+	setobjectxyperm LOCALID_PARTY_BOY, 10, 12
+	setobjectmovementtype LOCALID_PARTY_BOY, MOVEMENT_TYPE_FACE_RIGHT
+	call_if_eq VAR_POST_GAME_STATE, 13, Homecoming_EventScript_HeIsHere
+	call_if_eq VAR_POST_GAME_STATE, 14, Homecoming_EventScript_JamesIsDownThere
+	return
+
+Homecoming_EventScript_HeIsHere::
+	clearflag FLAG_TEMP_13
+	return
+
+Homecoming_EventScript_JamesIsDownThere::
+	setobjectxyperm LOCALID_PARTY_JAMES, 0, 0
+	setobjectmovementtype LOCALID_PARTY_JAMES, MOVEMENT_TYPE_FACE_DOWN
+	return
+
+Homecoming_EventScript_SetUpNobodySmiles::
+	clearflag FLAG_TEMP_16
+	savebgm MUS_NONE
+	setobjectxyperm LOCALID_PARTY_MOM, 11, 17
+	setobjectmovementtype LOCALID_PARTY_MOM, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxyperm LOCALID_LITTLEROOT_TWIN, 11, 18
+	setobjectmovementtype LOCALID_LITTLEROOT_TWIN, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxyperm LOCALID_PARTY_FAT_MAN, 11, 16
+	setobjectmovementtype LOCALID_PARTY_FAT_MAN, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxyperm LOCALID_PARTY_BOY, 12, 17
+	setobjectmovementtype LOCALID_PARTY_BOY, MOVEMENT_TYPE_FACE_LEFT
+	setobjectxyperm LOCALID_PARTY_JAMES, 8, 17
+	setobjectmovementtype LOCALID_PARTY_JAMES, MOVEMENT_TYPE_FACE_RIGHT
+	return
+
+Homecoming_EventScript_MomLeavesBrendans::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
+	return
+
+Homecoming_EventScript_MomLeavesMays::
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM
+	return
+
+Homecoming_EventScript_MomReturnsBrendans::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BRENDANS_HOUSE_MOM
+	return
+
+Homecoming_EventScript_MomReturnsMays::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_MAYS_HOUSE_MOM
+	return
+
+Homecoming_EventScript_Twin::
+	lock
+	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 16, Homecoming_EventScript_TwinAfter
+	msgbox Homecoming_Text_Twin, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_TwinAfter::
+	msgbox Homecoming_Text_TwinAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_FatMan::
+	lock
+	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 16, Homecoming_EventScript_FatManAfter
+	msgbox Homecoming_Text_FatMan, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_FatManAfter::
+	msgbox Homecoming_Text_FatManAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_Boy::
+	lock
+	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 16, Homecoming_EventScript_BoyAfter
+	msgbox Homecoming_Text_Boy, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_BoyAfter::
+	msgbox Homecoming_Text_BoyAfter, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_Mom::
+	lock
+	faceplayer
+	msgbox Homecoming_Text_Mom, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_James::
+	lock
+	faceplayer
+	msgbox Homecoming_Text_James, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_Guide::
+	lock
+	faceplayer
+	msgbox Homecoming_Text_Guide, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_Captain::
+	lock
+	faceplayer
+	goto_if_set FLAG_TEMP_17, Homecoming_EventScript_CaptainAgain
+	setflag FLAG_TEMP_17
+	msgbox Homecoming_Text_Cap, MSGBOX_YESNO
+	goto Homecoming_EventScript_WalkAnOldMan
+	end
+
+Homecoming_EventScript_CaptainAgain::
+	msgbox Homecoming_Text_CapAgain, MSGBOX_YESNO
+Homecoming_EventScript_WalkAnOldMan::
+	goto_if_eq VAR_RESULT, YES, Homecoming_EventScript_DownWeGo
+	msgbox Homecoming_Text_CapWait, MSGBOX_DEFAULT
+	release
+	end
+
+Homecoming_EventScript_DownWeGo::
+	msgbox Homecoming_Text_CapYes, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	fadescreen FADE_TO_BLACK
+	setvar VAR_POST_GAME_STATE, 14
+	setflag FLAG_FACING_THE_CAPTAIN
+	delay 30
+	playse SE_EXIT
+	delay 30
+	warpsilent MAP_BROOKLET_BUNKER_B1F, 18, 5
+	waitstate
+	end
+
+Homecoming_EventScript_TheyHeard::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterRight
+	waitmovement LOCALID_PLAYER
+	delay 60
+	msgbox Homecoming_Text_Folks, MSGBOX_DEFAULT
+	closemessage
+	delay 80
+	msgbox Homecoming_Text_Nobody, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox Homecoming_Text_Cake, MSGBOX_DEFAULT
+	closemessage
+	delay 50
+	playse SE_LEDGE
+	applymovement LOCALID_PARTY_MOM, Common_Movement_WalkInPlaceFasterRight
+	waitmovement LOCALID_PARTY_MOM
+	delay 14
+	delay 20
+	msgbox Homecoming_Text_OnShield, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PARTY_CAPTAIN_BARE, Common_Movement_WalkInPlaceFasterRight
+	waitmovement LOCALID_PARTY_CAPTAIN_BARE
+	msgbox Homecoming_Text_Sweetheart, MSGBOX_DEFAULT
+	closemessage
+	playse SE_LEDGE
+	applymovement LOCALID_LITTLEROOT_TWIN, Common_Movement_WalkInPlaceFasterRight
+	waitmovement LOCALID_LITTLEROOT_TWIN
+	delay 14
+	playse SE_LEDGE
+	applymovement LOCALID_PARTY_FAT_MAN, Common_Movement_WalkInPlaceFasterRight
+	waitmovement LOCALID_PARTY_FAT_MAN
+	delay 14
+	playse SE_LEDGE
+	applymovement LOCALID_PARTY_BOY, Common_Movement_WalkInPlaceFasterRight
+	waitmovement LOCALID_PARTY_BOY
+	delay 14
+	delay 60
+	msgbox Homecoming_Text_FolksTwo, MSGBOX_DEFAULT
+	closemessage
+	delay 70
+	msgbox Homecoming_Text_NobodyLeft, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	clearflag FLAG_TEMP_15
+	addobject LOCALID_PARTY_LOGAN
+	applymovement LOCALID_PARTY_LOGAN, Homecoming_EventScript_M_LoganComes
+	waitmovement LOCALID_PARTY_LOGAN
+	applymovement LOCALID_PARTY_CAPTAIN_BARE, Common_Movement_WalkInPlaceFasterDown
+	waitmovement LOCALID_PARTY_CAPTAIN_BARE
+	msgbox Homecoming_Text_Logan, MSGBOX_DEFAULT
+	msgbox Homecoming_Text_LoganEar, MSGBOX_DEFAULT
+	closemessage
+	delay 50
+	applymovement LOCALID_PARTY_CAPTAIN_BARE, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement LOCALID_PARTY_CAPTAIN_BARE
+	msgbox Homecoming_Text_CapV, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	msgbox Homecoming_Text_LoganGo, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PARTY_LOGAN, Homecoming_EventScript_M_LoganLeads
+	applymovement LOCALID_PARTY_CAPTAIN_BARE, Homecoming_EventScript_M_CaptainFollows
+	waitmovement LOCALID_PARTY_LOGAN
+	waitmovement LOCALID_PARTY_CAPTAIN_BARE
+	removeobject LOCALID_PARTY_LOGAN
+	removeobject LOCALID_PARTY_CAPTAIN_BARE
+	delay 50
+	applymovement LOCALID_PARTY_MOM, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_LITTLEROOT_TWIN, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_PARTY_FAT_MAN, Common_Movement_WalkInPlaceFasterLeft
+	applymovement LOCALID_PARTY_BOY, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement LOCALID_PARTY_MOM
+	waitmovement LOCALID_LITTLEROOT_TWIN
+	waitmovement LOCALID_PARTY_FAT_MAN
+	waitmovement LOCALID_PARTY_BOY
+	delay 20
+	msgbox Homecoming_Text_JamesTray, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PARTY_MOM, Homecoming_EventScript_M_MomComes
+	waitmovement LOCALID_PARTY_MOM
+	msgbox Homecoming_Text_MomTray, MSGBOX_DEFAULT
+	msgbox Homecoming_Text_JamesLooks, MSGBOX_DEFAULT
+	closemessage
+	delay 50
+	playbgm MUS_RS_HEROES, TRUE
+	msgbox Homecoming_Text_MomCake, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	msgbox Homecoming_Text_JamesHome, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	fadescreen FADE_TO_BLACK
+	delay 60
+	msgbox Homecoming_Text_CakeIsGood, MSGBOX_DEFAULT
+	closemessage
+	checkplayergender
+	call_if_eq VAR_RESULT, MALE, Homecoming_EventScript_MomReturnsBrendans
+	call_if_eq VAR_RESULT, FEMALE, Homecoming_EventScript_MomReturnsMays
+	setvar VAR_POST_GAME_STATE, 16
+	delay 30
+	warpsilent MAP_LITTLEROOT_TOWN, 11, 14
+	waitstate
+	end
+
+Homecoming_EventScript_M_LoganComes:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	walk_up
+	step_end
+
+Homecoming_EventScript_M_LoganLeads:
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+Homecoming_EventScript_M_CaptainFollows:
+	delay_16
+	walk_right
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	step_end
+
+Homecoming_EventScript_M_MomComes:
+	walk_left
+	walk_left
+	step_end
+
+Homecoming_Text_Mom:
+	.string "MOM: He's come HOME, {PLAYER}! CAPTAIN\n"
+	.string "GRANT! In MY town!\p"
+	.string "MOM: He's had two slices of cake, and he\n"
+	.string "asked all about YOU.$"
+
+Homecoming_Text_Twin:
+	.string "He carried me round the WHOLE TOWN! On\n"
+	.string "his SHIELD! TWICE!$"
+
+Homecoming_Text_FatMan:
+	.string "He shook my hand. I'm never washing it.\n"
+	.string "Well. Not until THURSDAY.\p"
+	.string "He wanted to know where the DOCTOR\n"
+	.string "keeps that gauntlet of yours. I said,\l"
+	.string "what gauntlet? He laughed. He's got a\l"
+	.string "LOVELY laugh.$"
+
+Homecoming_Text_Boy:
+	.string "He slept in the ice for FIFTY-ONE\n"
+	.string "YEARS! And then he did forty PUSH-UPS!$"
+
+Homecoming_Text_James:
+	.string "JAMES: I had his poster. It was over my\n"
+	.string "bed.\p"
+	.string "JAMES: He called me SON.\p"
+	.string "… … …\p"
+	.string "JAMES: My arm's humming. It must be the\n"
+	.string "party.$"
+
+Homecoming_Text_Guide:
+	.string "GUIDE: Yo! How's it going, CHAMPION\n"
+	.string "{PLAYER}? What a day!\p"
+	.string "GUIDE: You know those old speakers in\n"
+	.string "the bunker? I've wired them up to the\l"
+	.string "whole town. We'll have MUSIC! I've just\l"
+	.string "got to find the right button.$"
+
+Homecoming_Text_Cap:
+	.string "CAPTAIN: {PLAYER}! There you are.\p"
+	.string "CAPTAIN: Fifty-one years, and they\n"
+	.string "baked me a CAKE. I must have shaken\l"
+	.string "every hand in town. And do you know\l"
+	.string "what they all say? “You should ask\l"
+	.string "{PLAYER}.”\p"
+	.string "CAPTAIN: They tell me that there's an\n"
+	.string "old bunker under the lab. I'd like to see\l"
+	.string "it. Would you walk an old man down\l"
+	.string "there?$"
+
+Homecoming_Text_CapWait:
+	.string "CAPTAIN: Take your time. Feed your\n"
+	.string "POKéMON. I've got nowhere else to be.$"
+
+Homecoming_Text_CapAgain:
+	.string "CAPTAIN: Ready to walk an old man down\n"
+	.string "to that bunker?$"
+
+Homecoming_Text_CapYes:
+	.string "CAPTAIN: That's the spirit. You come\n"
+	.string "along too, son.\p"
+	.string "JAMES: Me? Yes! Yes, SIR!$"
+
+Homecoming_Text_Folks:
+	.string "CAPTAIN: Folks! What a DAY! Now, I don't\n"
+	.string "know what you think you've heard…$"
+
+Homecoming_Text_Nobody:
+	.string "Nobody says anything.$"
+
+Homecoming_Text_Cake:
+	.string "MOM: I baked you a CAKE.$"
+
+Homecoming_Text_OnShield:
+	.string "TWIN: You put me on your shield.$"
+
+Homecoming_Text_Sweetheart:
+	.string "CAPTAIN: Now, sweetheart…$"
+
+Homecoming_Text_FolksTwo:
+	.string "CAPTAIN: …Folks?$"
+
+Homecoming_Text_NobodyLeft:
+	.string "There's nobody left to smile at.$"
+
+Homecoming_Text_Logan:
+	.string "LOGAN: I said that I knew you. It's been\n"
+	.string "bothering me all day.\p"
+	.string "LOGAN: It was the cereal. I HATED that\n"
+	.string "cereal.$"
+
+Homecoming_Text_LoganEar:
+	.string "LOGAN: You can take that thing out\n"
+	.string "from behind your ear. It's the same tin\l"
+	.string "as the helmets. CHUCK wants to hear\l"
+	.string "you think.\p"
+	.string "LOGAN: We found STRIKE, too. He was in\n"
+	.string "the boot of your car. He can't talk, so\l"
+	.string "he's written it all down. It's eleven\l"
+	.string "pages. You're in ALL of them.$"
+
+Homecoming_Text_CapV:
+	.string "CAPTAIN: …You'll want to know who paid\n"
+	.string "for it, {PLAYER}. The school. The map. All\l"
+	.string "those masks.\p"
+	.string "CAPTAIN: I never met him. Nobody has.\n"
+	.string "He signs with one letter.\p"
+	.string "“V.”\p"
+	.string "CAPTAIN: I was only ever the smile. HE\n"
+	.string "doesn't even show his face.$"
+
+Homecoming_Text_LoganGo:
+	.string "LOGAN: Walk.$"
+
+Homecoming_Text_JamesTray:
+	.string "JAMES: …What do I do with THIS?$"
+
+Homecoming_Text_MomTray:
+	.string "MOM: That's a TRAY, love.$"
+
+Homecoming_Text_JamesLooks:
+	.string "JAMES turns it over. It says “DO NOT\n"
+	.string "PUT IN THE OVEN”.$"
+
+Homecoming_Text_MomCake:
+	.string "MOM: Well. There's a lot of cake left. It\n"
+	.string "says WELCOME HOME on it, and I'm not\l"
+	.string "scraping that off.\p"
+	.string "… … …\p"
+	.string "MOM: JAMES, love. You'd better come and\n"
+	.string "cut it.$"
+
+Homecoming_Text_JamesHome:
+	.string "JAMES: …Me?\p"
+	.string "MOM: Well, SOMEBODY'S come home.$"
+
+Homecoming_Text_CakeIsGood:
+	.string "It's a very good cake.$"
+
+Homecoming_Text_TwinAfter:
+	.string "JAMES let me have the shield! It's a\n"
+	.string "SLEDGE now!$"
+
+Homecoming_Text_FatManAfter:
+	.string "I ate that cereal every day for forty\n"
+	.string "years.\p"
+	.string "It wasn't even NICE.$"
+
+Homecoming_Text_BoyAfter:
+	.string "I can do SIX push-ups. And they're\n"
+	.string "REAL.$"

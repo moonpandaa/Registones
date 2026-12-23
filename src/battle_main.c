@@ -440,6 +440,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_SUBSTITUTE] =           { _("SUBSTITUTE"), 14 },
     [TRAINER_CLASS_COLONEL] =              { _("COLONEL"), 40, BALL_ULTRA },
     [TRAINER_CLASS_MERC] =                 { _("PROTAGONIST"), 20, BALL_LUXURY },
+    [TRAINER_CLASS_CAPTAIN] =              { _("CAPTAIN"), 60, BALL_LUXURY },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =
@@ -5167,6 +5168,7 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_LAB_GUARD:
         case TRAINER_CLASS_SUBSTITUTE:
         case TRAINER_CLASS_COLONEL:
+        case TRAINER_CLASS_CAPTAIN:
         case TRAINER_CLASS_LERNA:
         case TRAINER_CLASS_LERNA_DR:
         case TRAINER_CLASS_HIS:

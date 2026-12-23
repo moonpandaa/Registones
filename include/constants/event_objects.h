@@ -562,6 +562,7 @@ enum
     OBJ_EVENT_GFX_CARVED_SLAB,
     OBJ_EVENT_GFX_SIX_DOT_DOOR_A,
     OBJ_EVENT_GFX_SIX_DOT_DOOR_B, // Registones
+    OBJ_EVENT_GFX_WAR_HERO_BARE, // Registones: the CAPTAIN without his shield
     NUM_OBJ_EVENT_GFX,
 };
 
