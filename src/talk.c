@@ -151,7 +151,7 @@ static void SetName(const u8 *name)
     if (name != sTalkName)
         StringCopyN(sTalkName, name, TALK_NAME_MAX);
     sTalkName[TALK_NAME_MAX] = EOS;
-    sTalkPitch = (HashName(sTalkName) % 7) - 3;
+    sTalkPitch = (HashName(sTalkName) % 5) - 1;
 }
 
 // Reads who is talking off the front of a page and returns where the words start
@@ -218,7 +218,7 @@ const u8 *Talk_NextPage(const u8 *str)
 void Talk_Letter(const u8 *str, u32 character)
 {
     // No two keys on a keyboard sound quite the same
-    static const s16 sKeys[] = {0, 200, -160, 90, -240, 300, -70};
+    static const s16 sKeys[] = {0, 120, -90, 60, -130, 160, -40};
 
     if (!Talk_IsPage(str) || character == CHAR_SPACE || character == CHAR_ELLIPSIS || IsPlayerTextSpeedInstant())
         return;
