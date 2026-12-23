@@ -2139,6 +2139,147 @@ const u16 gTilesetPalettes_GalaFar[][16] =
 
 // end Gala
 
+// Registones: Sanctum
+const u32 gTilesetTiles_Sanctum[] = INCGFX_U32("data/tilesets/primary/sanctum/tiles.png", ".4bpp.fastSmol", "-num_tiles 364 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Sanctum[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctum/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SanctumFar[] = INCGFX_U32("data/tilesets/secondary/sanctum/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_SanctumFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctum/palettes/15.pal", ".gbapal"),
+};
+
+// end Sanctum
+
+// Registones: SanctumHall
+const u32 gTilesetTiles_SanctumHall[] = INCGFX_U32("data/tilesets/primary/sanctumhall/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_SanctumHall[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumhall/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SanctumHallFar[] = INCGFX_U32("data/tilesets/secondary/sanctumhall/tiles.png", ".4bpp.fastSmol", "-num_tiles 27 -Wnum_tiles");
+
+const u16 gTilesetPalettes_SanctumHallFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumhall/palettes/15.pal", ".gbapal"),
+};
+
+// end SanctumHall
+
+// Registones: SanctumDoors
+const u32 gTilesetTiles_SanctumDoors[] = INCGFX_U32("data/tilesets/primary/sanctumdoors/tiles.png", ".4bpp.fastSmol", "-num_tiles 443 -Wnum_tiles");
+
+const u16 gTilesetPalettes_SanctumDoors[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/sanctumdoors/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SanctumDoorsFar[] = INCGFX_U32("data/tilesets/secondary/sanctumdoors/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_SanctumDoorsFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/sanctumdoors/palettes/15.pal", ".gbapal"),
+};
+
+// end SanctumDoors
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

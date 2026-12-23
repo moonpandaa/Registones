@@ -6230,6 +6230,8 @@ static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, e
         return TRUE;
     if (gBattleMons[battler].volatiles.magnetRiseTimer > 0)
         return TRUE;
+    if (holdEffect == HOLD_EFFECT_MYSTIC_CAPE && !GetBattlerPartyState(battler)->capeGone)
+        return TRUE;
     if (holdEffect == HOLD_EFFECT_AIR_BALLOON)
         return TRUE;
     if (ability == ABILITY_LEVITATE || ability == ABILITY_EELEVATE)

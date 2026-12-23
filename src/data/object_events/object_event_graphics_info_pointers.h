@@ -181,6 +181,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Loki;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Joy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piper;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Aldrich;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Odd;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WildCape;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StillCape;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SparkRing;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RelicEye;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RelicBell;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RelicWand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ben;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jonny;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JonnyFire;
@@ -820,6 +827,13 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_JOY] = &gObjectEventGraphicsInfo_Joy,
     [OBJ_EVENT_GFX_PIPER] = &gObjectEventGraphicsInfo_Piper,
     [OBJ_EVENT_GFX_ALDRICH] = &gObjectEventGraphicsInfo_Aldrich,
+    [OBJ_EVENT_GFX_ODD] = &gObjectEventGraphicsInfo_Odd,
+    [OBJ_EVENT_GFX_WILD_CAPE] = &gObjectEventGraphicsInfo_WildCape,
+    [OBJ_EVENT_GFX_STILL_CAPE] = &gObjectEventGraphicsInfo_StillCape,
+    [OBJ_EVENT_GFX_SPARK_RING] = &gObjectEventGraphicsInfo_SparkRing,
+    [OBJ_EVENT_GFX_RELIC_EYE] = &gObjectEventGraphicsInfo_RelicEye,
+    [OBJ_EVENT_GFX_RELIC_BELL] = &gObjectEventGraphicsInfo_RelicBell,
+    [OBJ_EVENT_GFX_RELIC_WAND] = &gObjectEventGraphicsInfo_RelicWand,
     [OBJ_EVENT_GFX_BEN] = &gObjectEventGraphicsInfo_Ben,
     [OBJ_EVENT_GFX_JONNY] = &gObjectEventGraphicsInfo_Jonny,
     [OBJ_EVENT_GFX_JONNY_FIRE] = &gObjectEventGraphicsInfo_JonnyFire,

@@ -210,6 +210,29 @@ static enum ItemEffect TryAirBalloon(enum BattlerId battler, ActivationTiming ti
     return effect;
 }
 
+static enum ItemEffect TryMysticCape(enum BattlerId battler) // Registones
+{
+    if (GetBattlerPartyState(battler)->capeGone)
+        return ITEM_NO_EFFECT;
+
+    if (gBattleStruct->battlerState[battler].switchIn)
+    {
+        BattleScriptCall(BattleScript_MysticCapeLifts);
+    }
+    else if (RandomPercentage(RNG_NONE, GetBattlerHoldEffectParam(battler)))
+    {
+        GetBattlerPartyState(battler)->capeGone = TRUE;
+        BattleScriptCall(BattleScript_MysticCapeLeaves);
+    }
+    else
+    {
+        return ITEM_NO_EFFECT;
+    }
+
+    RecordItemEffectBattle(battler, HOLD_EFFECT_MYSTIC_CAPE);
+    return ITEM_EFFECT_OTHER;
+}
+
 static enum ItemEffect TryRockyHelmet(enum BattlerId battlerDef, enum BattlerId battlerAtk, enum Item item)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
@@ -1071,6 +1094,9 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_AIR_BALLOON:
         effect = TryAirBalloon(itemBattler, timing);
+        break;
+    case HOLD_EFFECT_MYSTIC_CAPE:
+        effect = TryMysticCape(itemBattler);
         break;
     case HOLD_EFFECT_ROCKY_HELMET:
         effect = TryRockyHelmet(itemBattler, battler, item);

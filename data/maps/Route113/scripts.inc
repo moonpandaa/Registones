@@ -8,6 +8,7 @@ Route113_OnResume:
 	end
 
 Route113_OnTransition:
+	call OddDoors_EventScript_SetAsh
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	call Route113_EventScript_CheckSetAshWeather
 	end

@@ -90,6 +90,34 @@
       "trainer_sight_or_berry_tree_id": "ITEM_PROTEIN",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_ITEM_ROUTE_106_PROTEIN"
+    },
+    {
+      "local_id": "LOCALID_ODD_RING_BEACH",
+      "graphics_id": "OBJ_EVENT_GFX_SPARK_RING",
+      "x": 56,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OddDoors_EventScript_RingBeach",
+      "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_ODD_PELIPPER",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PELIPPER)",
+      "x": 62,
+      "y": 13,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OddDoors_EventScript_Pelipper",
+      "flag": "FLAG_TEMP_17"
     }
   ],
   "warp_events": [

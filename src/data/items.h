@@ -16394,6 +16394,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SoulStone,
     },
 
+    [ITEM_MYSTIC_CAPE] =
+    {
+        .name = ITEM_NAME("Mystic Cape"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MYSTIC_CAPE,
+        .holdEffectParam = 15,
+        .description = COMPOUND_STRING(
+            "Lifts the holder off\n"
+            "the ground. Now and\n"
+            "then it wanders off."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_MysticCape,
+        .iconPalette = gItemIconPalette_MysticCape,
+    },
+
     [ITEM_NANO_ARMOR] =
     {
         .name = ITEM_NAME("Nano Armor"),

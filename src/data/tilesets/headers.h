@@ -1088,6 +1088,72 @@ const struct Tileset gTileset_GalaFar =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Sanctum =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Sanctum,
+    .palettes = gTilesetPalettes_Sanctum,
+    .metatiles = gMetatiles_Sanctum,
+    .metatileAttributes = gMetatileAttributes_Sanctum,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SanctumFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SanctumFar,
+    .palettes = gTilesetPalettes_SanctumFar,
+    .metatiles = gMetatiles_SanctumFar,
+    .metatileAttributes = gMetatileAttributes_SanctumFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SanctumHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SanctumHall,
+    .palettes = gTilesetPalettes_SanctumHall,
+    .metatiles = gMetatiles_SanctumHall,
+    .metatileAttributes = gMetatileAttributes_SanctumHall,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SanctumHallFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SanctumHallFar,
+    .palettes = gTilesetPalettes_SanctumHallFar,
+    .metatiles = gMetatiles_SanctumHallFar,
+    .metatileAttributes = gMetatileAttributes_SanctumHallFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SanctumDoors =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SanctumDoors,
+    .palettes = gTilesetPalettes_SanctumDoors,
+    .metatiles = gMetatiles_SanctumDoors,
+    .metatileAttributes = gMetatileAttributes_SanctumDoors,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_SanctumDoorsFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SanctumDoorsFar,
+    .palettes = gTilesetPalettes_SanctumDoorsFar,
+    .metatiles = gMetatiles_SanctumDoorsFar,
+    .metatileAttributes = gMetatileAttributes_SanctumDoorsFar,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

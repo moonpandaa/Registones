@@ -4126,6 +4126,17 @@ BattleScript_BerryPPHeal_Anim:
 	waitabilitypopup
 	return
 
+BattleScript_MysticCapeLifts::
+	call BattleScript_ItemPopUpScripting
+	printstring STRINGID_MYSTICCAPELIFTS
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_MysticCapeLeaves::
+	printstring STRINGID_MYSTICCAPELEAVES
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_AirBalloonMsgInRet::
 	call BattleScript_ItemPopUpScripting
 	printstring STRINGID_AIRBALLOONFLOAT

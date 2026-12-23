@@ -744,11 +744,11 @@
 #define FLAG_LOKI_DONE                      0x2AF // Registones: you found LOKI in ALPENWALD and have ZOROKI
 #define FLAG_GALA_ON_THE_LIST               0x2B0 // Registones: JOY lets you up to the gala
 #define FLAG_GALA_OVER                      0x2B1 // Registones: you have the NANO ARMOR and the party is over
-#define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
-#define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
-#define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag
-#define FLAG_UNUSED_0x2B5  0x2B5 // Unused Flag
-#define FLAG_UNUSED_0x2B6  0x2B6 // Unused Flag
+#define FLAG_CAPE_CHOSE_YOU                 0x2B2 // Registones: you have the MYSTIC CAPE
+#define FLAG_MET_DR_ODD                     0x2B3 // Registones: he has told you about the cape
+#define FLAG_RELIC_EYE                      0x2B4 // Registones: back in its case
+#define FLAG_RELIC_BELL                     0x2B5 // Registones: back in its case
+#define FLAG_RELIC_WAND                     0x2B6 // Registones: back in its case
 #define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
 #define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
 #define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag

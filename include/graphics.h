@@ -1312,6 +1312,8 @@ extern const u32 gItemIcon_VanishingVeil[];
 extern const u16 gItemIconPalette_VanishingVeil[];
 extern const u32 gItemIcon_NanoArmor[];
 extern const u16 gItemIconPalette_NanoArmor[];
+extern const u32 gItemIcon_MysticCape[];
+extern const u16 gItemIconPalette_MysticCape[];
 extern const u32 gItemIcon_MagnusHelmet[];
 extern const u16 gItemIconPalette_MagnusHelmet[];
 extern const u16 gItemIconPalette_QuickClaw[];

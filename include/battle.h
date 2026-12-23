@@ -573,6 +573,7 @@ struct PartyState
     u32 freezeTurns:2;
     u32 helmetHits:2; // Registones: super-effective hits that Magnus's Helmet has taken
     u32 timeLoopUsed:1; // Registones
+    u32 capeGone:1; // Registones: the MYSTIC CAPE has wandered off
     enum Item usedHeldItem;
 };
 

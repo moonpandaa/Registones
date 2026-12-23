@@ -6,6 +6,13 @@ const u16 gObjectEventPal_WebbedMan[] = INCGFX_U16("graphics/object_events/palet
 const u32 gObjectEventPic_HangingSpider[] = INCGFX_U32("graphics/object_events/pics/people/registones/hanging_spider.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u16 gObjectEventPal_HangingSpider[] = INCGFX_U16("graphics/object_events/palettes/registones/hanging_spider.pal", ".gbapal");
 
+const u32 gObjectEventPic_WildCape[] = INCGFX_U32("graphics/object_events/pics/people/registones/wild_cape.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_WildCape[] = INCGFX_U16("graphics/object_events/palettes/registones/wild_cape.pal", ".gbapal");
+const u32 gObjectEventPic_SparkRing[] = INCGFX_U32("graphics/object_events/pics/people/registones/spark_ring.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_SparkRing[] = INCGFX_U16("graphics/object_events/palettes/registones/spark_ring.pal", ".gbapal");
+const u32 gObjectEventPic_Relics[] = INCGFX_U32("graphics/object_events/pics/people/registones/relics.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Relics[] = INCGFX_U16("graphics/object_events/palettes/registones/relics.pal", ".gbapal");
+
 static const union AnimCmd sAnim_QueenProp[] =
 {
     ANIMCMD_FRAME(0, 24),
@@ -114,5 +121,149 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HangingSpider = {
     .subspriteTables = sOamTables_64x64,
     .anims = sAnimTable_QueenProp,
     .images = sPicTable_HangingSpider,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_WildCape[] = {
+    overworld_frame(gObjectEventPic_WildCape, 4, 4, 0),
+    overworld_frame(gObjectEventPic_WildCape, 4, 4, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WildCape = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_WILD_CAPE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_WildCape,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_StillCape[] = {
+    overworld_frame(gObjectEventPic_WildCape, 4, 4, 2),
+    overworld_frame(gObjectEventPic_WildCape, 4, 4, 2),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StillCape = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_WILD_CAPE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_StillCape,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_SparkRing[] = {
+    overworld_frame(gObjectEventPic_SparkRing, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SparkRing, 4, 4, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SparkRing = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SPARK_RING,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_SparkRing,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_RelicEye[] = {
+    overworld_frame(gObjectEventPic_Relics, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Relics, 4, 4, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RelicEye = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_RELICS,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_RelicEye,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_RelicBell[] = {
+    overworld_frame(gObjectEventPic_Relics, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Relics, 4, 4, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RelicBell = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_RELICS,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_RelicBell,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_RelicWand[] = {
+    overworld_frame(gObjectEventPic_Relics, 4, 4, 2),
+    overworld_frame(gObjectEventPic_Relics, 4, 4, 2),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RelicWand = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_RELICS,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_RelicWand,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

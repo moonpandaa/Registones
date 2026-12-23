@@ -450,6 +450,12 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
         .onTargetAfterHit = TRUE,
     },
 
+    [HOLD_EFFECT_MYSTIC_CAPE] =
+    {
+        .onSwitchIn = TRUE,
+        .leftovers = TRUE,
+    },
+
     [HOLD_EFFECT_AIR_BALLOON] =
     {
         .onTargetAfterHit = TRUE,

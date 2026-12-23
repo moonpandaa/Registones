@@ -198,6 +198,9 @@ gStdScripts_End::
 	.include "data/maps/BrookletBunker_B1F/scripts.inc"
 	.include "data/maps/BrookletBunker_B2F/scripts.inc"
 	.include "data/maps/BrookletBunker_B3F/scripts.inc"
+	.include "data/maps/CapeTown_SanctumDoors/scripts.inc"
+	.include "data/maps/CapeTown_SanctumHall/scripts.inc"
+	.include "data/maps/CapeTown_Sanctum/scripts.inc"
 	.include "data/maps/TonyTech_Gala/scripts.inc"
 	.include "data/maps/WadesStory_Castle/scripts.inc"
 	.include "data/maps/WadesStory_Maze/scripts.inc"
@@ -1189,6 +1192,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/spider_got_out.inc"
 	.include "data/scripts/loki.inc"
 	.include "data/scripts/gala.inc"
+	.include "data/scripts/odd_doors.inc"
 	.include "data/scripts/playtest.inc"
 	.include "data/scripts/signature_lessons.inc"
 

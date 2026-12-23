@@ -491,6 +491,13 @@ enum
     OBJ_EVENT_GFX_JOY, // Registones: the gala
     OBJ_EVENT_GFX_PIPER, // Registones: the gala
     OBJ_EVENT_GFX_ALDRICH, // Registones: the gala
+    OBJ_EVENT_GFX_ODD, // Registones: the cape
+    OBJ_EVENT_GFX_WILD_CAPE, // Registones: the cape
+    OBJ_EVENT_GFX_STILL_CAPE, // Registones: the cape
+    OBJ_EVENT_GFX_SPARK_RING, // Registones: the cape
+    OBJ_EVENT_GFX_RELIC_EYE, // Registones: the cape
+    OBJ_EVENT_GFX_RELIC_BELL, // Registones: the cape
+    OBJ_EVENT_GFX_RELIC_WAND, // Registones: the cape
     OBJ_EVENT_GFX_BEN, // Registones: the crew
     OBJ_EVENT_GFX_JONNY, // Registones: the crew
     OBJ_EVENT_GFX_JONNY_FIRE, // Registones: the crew
@@ -770,6 +777,10 @@ enum
 #define OBJ_EVENT_PAL_TAG_JOY                        0x11BB
 #define OBJ_EVENT_PAL_TAG_PIPER                      0x11BC
 #define OBJ_EVENT_PAL_TAG_ALDRICH                    0x11BD
+#define OBJ_EVENT_PAL_TAG_ODD                        0x11BE
+#define OBJ_EVENT_PAL_TAG_WILD_CAPE                  0x11BF
+#define OBJ_EVENT_PAL_TAG_SPARK_RING                 0x11C0
+#define OBJ_EVENT_PAL_TAG_RELICS                     0x11C1
 // Registones: the crew
 #define OBJ_EVENT_PAL_TAG_BEN                        0x11A2
 #define OBJ_EVENT_PAL_TAG_JONNY                      0x11A3

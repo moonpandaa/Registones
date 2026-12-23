@@ -9501,6 +9501,45 @@
       "border_filepath": "data/layouts/TonyTechGala/border.bin",
       "blockdata_filepath": "data/layouts/TonyTechGala/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CAPE_TOWN_SANCTUM",
+      "name": "CapeTown_Sanctum_Layout",
+      "width": 16,
+      "height": 12,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Sanctum",
+      "secondary_tileset": "gTileset_SanctumFar",
+      "border_filepath": "data/layouts/CapeTownSanctum/border.bin",
+      "blockdata_filepath": "data/layouts/CapeTownSanctum/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CAPE_TOWN_SANCTUM_HALL",
+      "name": "CapeTown_SanctumHall_Layout",
+      "width": 18,
+      "height": 15,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_SanctumHall",
+      "secondary_tileset": "gTileset_SanctumHallFar",
+      "border_filepath": "data/layouts/CapeTownSanctumHall/border.bin",
+      "blockdata_filepath": "data/layouts/CapeTownSanctumHall/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CAPE_TOWN_SANCTUM_DOORS",
+      "name": "CapeTown_SanctumDoors_Layout",
+      "width": 18,
+      "height": 12,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_SanctumDoors",
+      "secondary_tileset": "gTileset_SanctumDoorsFar",
+      "border_filepath": "data/layouts/CapeTownSanctumDoors/border.bin",
+      "blockdata_filepath": "data/layouts/CapeTownSanctumDoors/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
