@@ -20159,6 +20159,207 @@ Jolly Nature
 - Rock Slide
 - X-Scissor
 
+=== TRAINER_SILVA ===
+Name: SILVA
+Class: Herald
+Pic: Silva
+Gender: Male
+Music: Intense
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Skarmory @ Rocky Helmet
+Level: 53
+Ability: Sturdy
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Impish Nature
+- Spikes
+- Drill Peck
+- Iron Head
+- Roost
+
+Bronzong @ Leftovers
+Level: 53
+Ability: Levitate
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Relaxed Nature
+- Gyro Ball
+- Zen Headbutt
+- Earthquake
+- Hypnosis
+
+Klinklang @ Air Balloon
+Level: 53
+Ability: Clear Body
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Return
+
+Aegislash @ Spell Tag
+Level: 54
+Ability: Stance Change
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Shadow Claw
+- Iron Head
+- Sacred Sword
+- King's Shield
+
+Metagross @ Expert Belt
+Level: 55
+Ability: Clear Body
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Hammer Arm
+- Bullet Punch
+
+Silvally @ Steel Memory
+Level: 56
+Ability: RKS System
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Multi-Attack
+- Crunch
+- Thunder Fang
+- Swords Dance
+
+=== TRAINER_NAMOOR ===
+Name: NAMOOR
+Class: King
+Pic: Namoor
+Gender: Male
+Music: Intense
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Pelipper @ Damp Rock
+Level: 52
+Ability: Drizzle
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Modest Nature
+- Surf
+- Hurricane
+- Roost
+- U-turn
+
+Barraskewda @ Mystic Water
+Level: 53
+Ability: Swift Swim
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Crunch
+
+Golisopod @ Sitrus Berry
+Level: 53
+Ability: Emergency Exit
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- First Impression
+- Liquidation
+- Leech Life
+- Sucker Punch
+
+Walrein @ Leftovers
+Level: 53
+Ability: Thick Fat
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Calm Nature
+- Surf
+- Ice Beam
+- Yawn
+- Super Fang
+
+Kingdra @ Scope Lens
+Level: 54
+Ability: Swift Swim
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Modest Nature
+- Hydro Pump
+- Dragon Pulse
+- Ice Beam
+- Focus Energy
+
+Gyarados @ Lum Berry
+Level: 55
+Ability: Intimidate
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Waterfall
+- Bounce
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_CARNAGE ===
+Name: CARNAGE
+Class: Symbiote
+Pic: Carnage
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion / Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Crawdaunt @ Focus Sash
+Level: 44
+Ability: Adaptability
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Adamant Nature
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+Scolipede @ Black Sludge
+Level: 44
+Ability: Speed Boost
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Jolly Nature
+- Megahorn
+- Poison Jab
+- Protect
+- Rock Slide
+
+Pinsir @ Life Orb
+Level: 44
+Ability: Moxie
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Jolly Nature
+- X-Scissor
+- Close Combat
+- Rock Slide
+- Quick Attack
+
+Scizor @ Expert Belt
+Level: 45
+Ability: Technician
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Adamant Nature
+- Bullet Punch
+- Bug Bite
+- Night Slash
+- Swords Dance
+
+Muk-Symbiote @ Sitrus Berry
+Level: 46
+Ability: Poison Touch
+Shiny: Yes
+IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
+Adamant Nature
+- Gunk Shot
+- Knock Off
+- Drain Punch
+- Shadow Sneak
+
 === TRAINER_BRENDAN_PLACEHOLDER ===
 Name: BRENDAN
 Class: RS Protag
@@ -25398,6 +25599,210 @@ Jolly Nature
 - Knock Off
 - Rock Slide
 - X-Scissor
+
+=== TRAINER_SILVA ===
+Name: SILVA
+Class: Herald
+Pic: Silva
+Gender: Male
+Music: Intense
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Skarmory @ Rocky Helmet
+Level: 53
+Ability: Sturdy
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Impish Nature
+- Spikes
+- Drill Peck
+- Iron Head
+- Roost
+
+Bronzong @ Leftovers
+Level: 53
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Relaxed Nature
+- Gyro Ball
+- Zen Headbutt
+- Earthquake
+- Hypnosis
+
+Klinklang @ Air Balloon
+Level: 53
+Ability: Clear Body
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Return
+
+Aegislash @ Spell Tag
+Level: 54
+Ability: Stance Change
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Shadow Claw
+- Iron Head
+- Sacred Sword
+- King's Shield
+
+Metagross @ Expert Belt
+Level: 55
+Ability: Clear Body
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Hammer Arm
+- Bullet Punch
+
+Silvally @ Steel Memory
+Level: 56
+Ability: RKS System
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Multi-Attack
+- Crunch
+- Thunder Fang
+- Swords Dance
+
+=== TRAINER_NAMOOR ===
+Name: NAMOOR
+Class: King
+Pic: Namoor
+Gender: Male
+Music: Intense
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Pelipper @ Damp Rock
+Level: 52
+Ability: Drizzle
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Surf
+- Hurricane
+- Roost
+- U-turn
+
+Barraskewda @ Mystic Water
+Level: 53
+Ability: Swift Swim
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Liquidation
+- Close Combat
+- Psychic Fangs
+- Crunch
+
+Golisopod @ Sitrus Berry
+Level: 53
+Ability: Emergency Exit
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- First Impression
+- Liquidation
+- Leech Life
+- Sucker Punch
+
+Walrein @ Leftovers
+Level: 53
+Ability: Thick Fat
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Calm Nature
+- Surf
+- Ice Beam
+- Yawn
+- Super Fang
+
+Kingdra @ Scope Lens
+Level: 54
+Ability: Swift Swim
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Hydro Pump
+- Dragon Pulse
+- Ice Beam
+- Focus Energy
+
+Gyarados @ Lum Berry
+Level: 55
+Ability: Intimidate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Waterfall
+- Bounce
+- Earthquake
+- Dragon Dance
+
+=== TRAINER_CARNAGE ===
+Name: CARNAGE
+Class: Symbiote
+Pic: Carnage
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Crawdaunt @ Focus Sash
+Level: 44
+Ability: Adaptability
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Adamant Nature
+- Crabhammer
+- Knock Off
+- Aqua Jet
+- Swords Dance
+
+Scolipede @ Black Sludge
+Level: 44
+Ability: Speed Boost
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Jolly Nature
+- Megahorn
+- Poison Jab
+- Protect
+- Rock Slide
+
+Pinsir @ Life Orb
+Level: 44
+Ability: Moxie
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Jolly Nature
+- X-Scissor
+- Close Combat
+- Rock Slide
+- Quick Attack
+
+Scizor @ Expert Belt
+Level: 45
+Ability: Technician
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Adamant Nature
+- Bullet Punch
+- Bug Bite
+- Night Slash
+- Swords Dance
+
+Muk-Symbiote @ Sitrus Berry
+Level: 46
+Ability: Poison Touch
+Shiny: Yes
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Adamant Nature
+- Gunk Shot
+- Knock Off
+- Drain Punch
+- Shadow Sneak
 
 === TRAINER_ARNIM ===
 Name: ARNIM

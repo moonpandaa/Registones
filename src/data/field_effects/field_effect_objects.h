@@ -200,6 +200,11 @@ static const struct SpriteFrameImage sPicTable_SurfBlob[] = {
     overworld_ascending_frames(gFieldEffectObjectPic_SurfBlob, 4, 4),
 };
 
+// Registones: SILVA's gift
+const struct SpriteFrameImage gFieldEffectObjectPicTable_SilverBoard[] = {
+    overworld_ascending_frames(gFieldEffectObjectPic_SilverBoard, 4, 4),
+};
+
 static const union AnimCmd sSurfBlobAnim_FaceSouth[] =
 {
     ANIMCMD_FRAME(0, 1),

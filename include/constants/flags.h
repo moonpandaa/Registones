@@ -1254,14 +1254,14 @@
 #define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
 #define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag
 #define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
-#define FLAG_UNUSED_0x4B0                                           0x4B0 // Unused Flag
-#define FLAG_UNUSED_0x4B1                                           0x4B1 // Unused Flag
-#define FLAG_UNUSED_0x4B2                                           0x4B2 // Unused Flag
-#define FLAG_UNUSED_0x4B3                                           0x4B3 // Unused Flag
-#define FLAG_UNUSED_0x4B4                                           0x4B4 // Unused Flag
-#define FLAG_UNUSED_0x4B5                                           0x4B5 // Unused Flag
-#define FLAG_UNUSED_0x4B6                                           0x4B6 // Unused Flag
-#define FLAG_UNUSED_0x4B7                                           0x4B7 // Unused Flag
+#define FLAG_EDDY_CALLED                    0x4B0 // Registones: EDDY rang about ULKA HOLLOW
+#define FLAG_CARNAGE_BEATEN                 0x4B1 // Registones: CARNAGE is beaten, EDDY has VENOM back
+#define FLAG_SILVA_CALLED                   0x4B2 // Registones: DR. RICHARDS rang about the thing on SKY PILLAR
+#define FLAG_SILVA_BEATEN                   0x4B3 // Registones: SILVA is going to be late
+#define FLAG_NAMOOR_BEATEN                  0x4B4 // Registones: NAMOOR owes you something
+#define FLAG_NAMOOR_PEARL                   0x4B5 // Registones: you carry the pearl for SUSAN
+#define FLAG_NAMOOR_ANSWER                  0x4B6 // Registones: you carry her answer
+#define FLAG_NAMOOR_DONE                    0x4B7 // Registones: he gave you LAPRAS
 #define FLAG_UNUSED_0x4B8                                           0x4B8 // Unused Flag
 #define FLAG_UNUSED_0x4B9                                           0x4B9 // Unused Flag
 #define FLAG_UNUSED_0x4BA                                           0x4BA // Unused Flag

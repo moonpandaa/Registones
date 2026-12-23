@@ -17,6 +17,7 @@
 #define PARTNER_JAMES_BUNKER_CHESNAUGHT 11
 // 12 belongs to the post-game
 #define PARTNER_PETER 13
-#define PARTNER_COUNT 14
+#define PARTNER_EDDY 14
+#define PARTNER_COUNT 15
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

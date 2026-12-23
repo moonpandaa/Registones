@@ -213,6 +213,9 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_SIX_NORMAN, // Registones
     TRAINER_PIC_SIX_VENOM, // Registones
     TRAINER_PIC_SIX_PETER, // Registones
+    TRAINER_PIC_SILVA, // Registones
+    TRAINER_PIC_NAMOOR, // Registones
+    TRAINER_PIC_CARNAGE, // Registones
     TRAINER_PIC_COUNT,
 };
 
@@ -575,6 +578,8 @@ enum TrainerClassID
     TRAINER_CLASS_SINISTER, // Registones: the six
     TRAINER_CLASS_SYMBIOTE, // Registones: VENOM without EDDY
     TRAINER_CLASS_FRIENDLY, // Registones: PETER
+    TRAINER_CLASS_HERALD, // Registones: SILVA
+    TRAINER_CLASS_KING, // Registones: NAMOOR
     TRAINER_CLASS_COUNT,
 };
 

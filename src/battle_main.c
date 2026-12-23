@@ -435,6 +435,8 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_SINISTER] =             { _("SINISTER"), 25, BALL_ULTRA },
     [TRAINER_CLASS_SYMBIOTE] =             { _("SYMBIOTE"), 25, BALL_DUSK },
     [TRAINER_CLASS_FRIENDLY] =             { _("FRIENDLY"), 10, BALL_NET },
+    [TRAINER_CLASS_HERALD] =               { _("HERALD"), 30, BALL_PREMIER },
+    [TRAINER_CLASS_KING] =                 { _("KING"), 50, BALL_DIVE },
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

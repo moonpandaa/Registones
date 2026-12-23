@@ -162,6 +162,22 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINERS_COUNT][TRAINER_
             [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("NORMAN: PETER! I was so PROUD of you!{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NORMAN: I… what was I… who are you?{PAUSE_UNTIL_PRESS}"),
         },
+        [TRAINER_SILVA] =
+        {
+            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("SILVA: So this is what it is, to be\ntouched.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("SILVA: This one was made to be\nanything. So was I.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_NAMOOR] =
+        {
+            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("NAMOOR: HA! Finally! Somebody rude!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NAMOOR: Not one word to the fish.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_CARNAGE] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("CARNAGE: Hmm, hm-hm, hmmm…{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("CARNAGE: Aw. Did it have a name?{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("EDDY: The radio, the radio, where did\nI put the RADIO?{PAUSE_UNTIL_PRESS}"),
+        },
         [TRAINER_WADE_POOL] =
         {
             [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("WADE: “The HERO was shaking.”\pYou're not shaking. Shake a little!{PAUSE_UNTIL_PRESS}"),

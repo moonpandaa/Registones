@@ -451,3 +451,41 @@ Modest Nature
 - Ice Beam
 - Thunderbolt
 - Recover
+
+=== PARTNER_EDDY ===
+Name: EDDY
+Class: Leader
+Pic: Leader Flannery
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Toxicroak @ Black Sludge
+Level: 44
+Ability: Dry Skin
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Poison Jab
+- Drain Punch
+- Sucker Punch
+- Protect
+
+Salazzle @ Focus Sash
+Level: 44
+Ability: Corrosion
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Timid Nature
+- Flamethrower
+- Sludge Bomb
+- Dragon Pulse
+- Will-O-Wisp
+
+Muk @ Sitrus Berry
+Level: 45
+Ability: Poison Touch
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Poison Jab
+- Fire Punch
+- Shadow Sneak
+- Rock Slide

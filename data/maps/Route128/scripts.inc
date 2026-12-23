@@ -4,10 +4,13 @@ Route128_MapScripts::
 	.byte 0
 
 Route128_OnTransition:
+	call LastQuests_EventScript_PhoneWillRing
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
 	end
 
 Route128_OnFrame:
+	map_script_2 VAR_TEMP_9, 1, LastQuests_EventScript_EddyCalls
+	map_script_2 VAR_TEMP_9, 2, LastQuests_EventScript_RichardsCalls
 	map_script_2 VAR_ROUTE128_STATE, 1, Route128_EventScript_LookUp
 	.2byte 0
 

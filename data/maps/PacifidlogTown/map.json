@@ -64,6 +64,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "PacifidlogTown_EventScript_NinjaBoy",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ATLANTIS_NAMOOR",
+      "graphics_id": "OBJ_EVENT_GFX_NAMOOR",
+      "x": 10,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "LastQuests_EventScript_Namoor",
+      "flag": "FLAG_TEMP_11"
     }
   ],
   "warp_events": [

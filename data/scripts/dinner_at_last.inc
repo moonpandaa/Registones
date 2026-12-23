@@ -902,6 +902,10 @@ DinnerAtLast_EventScript_SusanGivesUp::
 DinnerAtLast_EventScript_SusanAfter::
 	applymovement LOCALID_FORTREE_SUSAN, Common_Movement_FacePlayer
 	waitmovement 0
+	goto_if_set FLAG_NAMOOR_DONE, DinnerAtLast_EventScript_SusanSaysHello
+	goto_if_set FLAG_NAMOOR_ANSWER, LastQuests_EventScript_SusanWaits
+	goto_if_set FLAG_NAMOOR_PEARL, LastQuests_EventScript_SusansPearl
+DinnerAtLast_EventScript_SusanSaysHello::
 	msgbox DinnerAtLast_Text_SusanAfter, MSGBOX_DEFAULT
 	closemessage
 	releaseall

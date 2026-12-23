@@ -512,6 +512,11 @@ enum
     OBJ_EVENT_GFX_MR_NORMAN, // Registones: SINISTER SIX
     OBJ_EVENT_GFX_GOBLIN, // Registones: SINISTER SIX
     OBJ_EVENT_GFX_PETER_SUIT, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_SILVA, // Registones: the last quests
+    OBJ_EVENT_GFX_NAMOOR, // Registones: the last quests
+    OBJ_EVENT_GFX_CLYDE, // Registones: the last quests
+    OBJ_EVENT_GFX_CARNAGE, // Registones: the last quests
+    OBJ_EVENT_GFX_BOB, // Registones: the last quests
     OBJ_EVENT_GFX_EGO_MAN, // Registones: the ship
     OBJ_EVENT_GFX_ARTHUR, // Registones: the ship
     OBJ_EVENT_GFX_QUILL, // Registones: the ship
@@ -821,6 +826,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_MR_NORMAN                  0x11D1
 #define OBJ_EVENT_PAL_TAG_GOBLIN                     0x11D2
 #define OBJ_EVENT_PAL_TAG_PETER_SUIT                 0x11D3
+#define OBJ_EVENT_PAL_TAG_SILVA                      0x11D9
+#define OBJ_EVENT_PAL_TAG_NAMOOR                     0x11DA
+#define OBJ_EVENT_PAL_TAG_CLYDE                      0x11DB
+#define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
+#define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_EGO_MAN                    0x11C8
 #define OBJ_EVENT_PAL_TAG_ARTHUR                     0x11C7
 #define OBJ_EVENT_PAL_TAG_QUILL                      0x11C6

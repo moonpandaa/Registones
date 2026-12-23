@@ -635,6 +635,9 @@ gSongTable::
 	song mus_rs_vs_general, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_nathaniel, MUSIC_PLAYER_BGM, 0
 	song mus_rs_grey_town, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_silva, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_namoor, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_carnage, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

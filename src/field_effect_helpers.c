@@ -1,4 +1,6 @@
 #include "global.h"
+#include "item.h"
+#include "constants/items.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
 #include "field_effect.h"
@@ -1196,6 +1198,8 @@ static void UpdateAshFieldEffect_End(struct Sprite *sprite)
 #define sPrevX        data[6]
 #define sPrevY        data[7]
 
+extern const struct SpriteFrameImage gFieldEffectObjectPicTable_SilverBoard[]; // Registones, field_effect_objects.h
+
 u32 FldEff_SurfBlob(void)
 {
     u8 spriteId;
@@ -1209,6 +1213,11 @@ u32 FldEff_SurfBlob(void)
         sprite->sPlayerObjId = gFieldEffectArguments[2];
         // Can use either gender's palette, so try to use the one that should be loaded
         sprite->oam.paletteNum = LoadPlayerObjectEventPalette(gSaveBlock2Ptr->playerGender);
+        if (CheckBagHasItem(ITEM_SILVER_BOARD, 1)) // Registones
+        {
+            sprite->images = gFieldEffectObjectPicTable_SilverBoard;
+            sprite->oam.paletteNum = LoadObjectEventPalette(OBJ_EVENT_PAL_TAG_SILVA);
+        }
         sprite->sVelocity = -1;
         sprite->sPrevX = -1;
         sprite->sPrevY = -1;

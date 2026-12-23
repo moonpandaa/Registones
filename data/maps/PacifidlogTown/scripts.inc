@@ -5,6 +5,7 @@ PacifidlogTown_MapScripts::
 
 PacifidlogTown_OnTransition:
 	setflag FLAG_VISITED_PACIFIDLOG_TOWN
+	call LastQuests_EventScript_SetUpAtlantis
 	end
 
 PacifidlogTown_OnResume:
@@ -12,6 +13,7 @@ PacifidlogTown_OnResume:
 	end
 
 PacifidlogTown_EventScript_NinjaBoy::
+	goto_if_set FLAG_NAMOOR_DONE, LastQuests_EventScript_NinjaBoy
 	msgbox PacifidlogTown_Text_NeatHousesOnWater, MSGBOX_NPC
 	end
 
@@ -20,6 +22,7 @@ PacifidlogTown_EventScript_Girl::
 	end
 
 PacifidlogTown_EventScript_Fisherman::
+	goto_if_set FLAG_BADGE08_GET, LastQuests_EventScript_FishermanSilva
 	msgbox PacifidlogTown_Text_SkyPillarTooScary, MSGBOX_NPC
 	end
 

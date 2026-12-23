@@ -5,6 +5,7 @@ Route127_MapScripts::
 	.byte 0
 
 Route127_OnTransition:
+	call LastQuests_EventScript_PhoneWillRing
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
 	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_127_NORTH, AbnormalWeather_StartKyogreWeather
@@ -17,6 +18,8 @@ Route127_OnLoad:
 	end
 
 Route127_OnFrame:
+	map_script_2 VAR_TEMP_9, 1, LastQuests_EventScript_EddyCalls
+	map_script_2 VAR_TEMP_9, 2, LastQuests_EventScript_RichardsCalls
 	map_script_2 VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_EndEventAndCleanup_1
 	.2byte 0
 

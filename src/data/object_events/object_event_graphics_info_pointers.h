@@ -202,6 +202,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hunter;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MrNorman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Goblin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PeterSuit;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silva;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Namoor;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Clyde;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Carnage;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bob;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EgoMan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Arthur;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Quill;
@@ -876,6 +881,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MR_NORMAN] = &gObjectEventGraphicsInfo_MrNorman,
     [OBJ_EVENT_GFX_GOBLIN] = &gObjectEventGraphicsInfo_Goblin,
     [OBJ_EVENT_GFX_PETER_SUIT] = &gObjectEventGraphicsInfo_PeterSuit,
+    [OBJ_EVENT_GFX_SILVA] = &gObjectEventGraphicsInfo_Silva,
+    [OBJ_EVENT_GFX_NAMOOR] = &gObjectEventGraphicsInfo_Namoor,
+    [OBJ_EVENT_GFX_CLYDE] = &gObjectEventGraphicsInfo_Clyde,
+    [OBJ_EVENT_GFX_CARNAGE] = &gObjectEventGraphicsInfo_Carnage,
+    [OBJ_EVENT_GFX_BOB] = &gObjectEventGraphicsInfo_Bob,
     [OBJ_EVENT_GFX_EGO_MAN] = &gObjectEventGraphicsInfo_EgoMan,
     [OBJ_EVENT_GFX_ARTHUR] = &gObjectEventGraphicsInfo_Arthur,
     [OBJ_EVENT_GFX_QUILL] = &gObjectEventGraphicsInfo_Quill,

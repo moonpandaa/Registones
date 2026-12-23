@@ -16410,6 +16410,60 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PymParticles,
     },
 
+    [ITEM_SILVER_BOARD] =
+    {
+        .name = ITEM_NAME("Silver Board"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "SILVA cut it out of his\n"
+            "own. You SURF on it, twice\n"
+            "as fast as a POKéMON."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SilverBoard,
+        .iconPalette = gItemIconPalette_SilverBoard,
+    },
+
+    [ITEM_KINGS_TRIDENT] =
+    {
+        .name = ITEM_NAME("King's Trident"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = 35,
+        .secondaryId = TYPE_WATER,
+        .flingPower = 100,
+        .description = COMPOUND_STRING(
+            "A gift from a king. Water\n"
+            "moves are far stronger\n"
+            "for the holder."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_KingsTrident,
+        .iconPalette = gItemIconPalette_KingsTrident,
+    },
+
+    [ITEM_RED_DROP] =
+    {
+        .name = ITEM_NAME("Red Drop"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_SHELL_BELL,
+        .holdEffectParam = 4,
+        .description = COMPOUND_STRING(
+            "It is asleep. It drinks a\n"
+            "quarter of the harm that\n"
+            "the holder does. Shh."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RedDrop,
+        .iconPalette = gItemIconPalette_RedDrop,
+    },
+
     [ITEM_WEB_SHOOTERS] =
     {
         .name = ITEM_NAME("Web Shooters"),

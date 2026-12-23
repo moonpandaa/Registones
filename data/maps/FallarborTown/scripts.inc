@@ -12,6 +12,7 @@ FallarborTown_OnLoad:
 
 FallarborTown_OnTransition:
 	setflag FLAG_VISITED_FALLARBOR_TOWN
+	call LastQuests_EventScript_SetUpZandahr
 	@ Registones: ZANDAHR is abandoned until THANATOS falls (VAR_MT_VOR_STATE 7).
 	@ VAR_UNUSED_0x40A8: 0 = abandoned (doors locked in TryDoorWarp), 1 = everyone is back, 2 = you heard them, 3 = you saw the statue.
 	call FallarborTown_EventScript_AreTheyBack

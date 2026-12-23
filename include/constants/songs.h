@@ -569,6 +569,9 @@
 #define MUS_RS_VS_GENERAL           626
 #define MUS_RS_VS_NATHANIEL         627
 #define MUS_RS_GREY_TOWN            628
+#define MUS_RS_VS_SILVA             629
+#define MUS_RS_VS_NAMOOR            630
+#define MUS_RS_VS_CARNAGE           631
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

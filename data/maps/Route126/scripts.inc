@@ -1,8 +1,10 @@
 Route126_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route126_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, LastQuests_OnFrame
 	.byte 0
 
 Route126_OnTransition:
+	call LastQuests_EventScript_PhoneWillRing
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
 	end
 

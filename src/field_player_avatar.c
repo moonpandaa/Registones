@@ -1,4 +1,5 @@
 #include "global.h"
+#include "item.h"
 #include "main.h"
 #include "bike.h"
 #include "event_data.h"
@@ -903,7 +904,10 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         else
         {
             // speed 2 is fast, same speed as running
-            PlayerWalkFast(direction);
+            if (CheckBagHasItem(ITEM_SILVER_BOARD, 1)) // Registones: twice that on SILVA's board
+                PlayerWalkFaster(direction);
+            else
+                PlayerWalkFast(direction);
         }
         return;
     }

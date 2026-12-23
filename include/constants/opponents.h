@@ -887,6 +887,9 @@
 #define TRAINER_SIX_MAX                     891
 #define TRAINER_SIX_NORMAN                  892
 #define TRAINER_SIX_NORMAN_POWERED          893
+#define TRAINER_SILVA                       894
+#define TRAINER_NAMOOR                      895
+#define TRAINER_CARNAGE                     896
 #define FIRST_QUEST_TRAINER                 880
 #define TRAINER_SHARED_BY_QUESTS            853
 #define TRAINER_FLAG_NUMBER(trainer)        ((trainer) >= FIRST_QUEST_TRAINER ? TRAINER_SHARED_BY_QUESTS : (trainer))

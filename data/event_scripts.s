@@ -1201,6 +1201,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/odd_doors.inc"
 	.include "data/scripts/quill.inc"
 	.include "data/scripts/sinister_six.inc"
+	.include "data/scripts/last_quests.inc"
 	.include "data/scripts/playtest.inc"
 	.include "data/scripts/signature_lessons.inc"
 
