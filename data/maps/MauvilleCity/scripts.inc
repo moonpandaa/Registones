@@ -5,6 +5,7 @@ MauvilleCity_MapScripts::
 	.byte 0
 
 MauvilleCity_OnTransition:
+	call SusGuy_EventScript_SetUp
 	setflag FLAG_VISITED_MAUVILLE_CITY
 	call SpiderGotOut_EventScript_SetUpCity
 	call_if_unset FLAG_DELIVERY_RUN_DONE, DeliveryRun_EventScript_HidePiet

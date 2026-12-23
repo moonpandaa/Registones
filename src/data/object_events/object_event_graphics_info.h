@@ -7225,3 +7225,30 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SSAnne = {
 };
 
 #endif // IS_FRLG || OW_FRLG_PEOPLE
+
+// Registones: the mannequins in the clothing stores have the player's figure
+#define MANNEQUIN(n, images_)                                   \
+{                                                               \
+    .tileTag = TAG_NONE,                                        \
+    .paletteTag = OBJ_EVENT_PAL_TAG_MANNEQUIN_##n,              \
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,             \
+    .size = 512,                                                \
+    .width = 16,                                                \
+    .height = 32,                                               \
+    .paletteSlot = PALSLOT_NPC_1,                               \
+    .shadowSize = SHADOW_SIZE_NONE,                             \
+    .inanimate = TRUE,                                          \
+    .tracks = TRACKS_NONE,                                      \
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,           \
+    .oam = &gObjectEventBaseOam_16x32,                          \
+    .subspriteTables = sOamTables_16x32,                        \
+    .anims = sAnimTable_BrendanMayNormal,                       \
+    .images = images_,                                          \
+}
+#define MANNEQUINS(images_) {MANNEQUIN(1, images_), MANNEQUIN(2, images_), MANNEQUIN(3, images_), MANNEQUIN(4, images_), MANNEQUIN(5, images_)}
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mannequins[GENDER_COUNT][5] =
+{
+    [MALE]   = MANNEQUINS(sPicTable_BrendanNormal),
+    [FEMALE] = MANNEQUINS(sPicTable_MayNormal),
+};

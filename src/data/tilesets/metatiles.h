@@ -469,6 +469,15 @@ const u16 gMetatileAttributes_ShipyardNightFar[] = INCBIN_U16("data/tilesets/sec
 
 // end of ShipyardNight
 
+// Blacklist room: ClothingStore
+const u16 gMetatiles_ClothingStore[] = INCBIN_U16("data/tilesets/primary/clothing_store/metatiles.bin");
+const u16 gMetatileAttributes_ClothingStore[] = INCBIN_U16("data/tilesets/primary/clothing_store/metatile_attributes.bin");
+
+const u16 gMetatiles_ClothingStoreFar[] = INCBIN_U16("data/tilesets/secondary/clothing_store/metatiles.bin");
+const u16 gMetatileAttributes_ClothingStoreFar[] = INCBIN_U16("data/tilesets/secondary/clothing_store/metatile_attributes.bin");
+
+// end of ClothingStore
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

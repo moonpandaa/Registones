@@ -321,6 +321,12 @@
 
 #endif
 
+// Registones: these live in SaveBlock3
+#define EXTRA_VARS_START            0x4100
+#define VAR_SUS_GUY_STASH           (EXTRA_VARS_START + 0x0)
+#define NUM_EXTRA_VARS              16
+#define EXTRA_VARS_END              (EXTRA_VARS_START + NUM_EXTRA_VARS - 1)
+
 #define SPECIAL_VARS_START            0x8000
 // special vars
 // They are commonly used as parameters to commands, or return values from commands.

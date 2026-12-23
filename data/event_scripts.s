@@ -1205,6 +1205,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/pc.inc"
 	.include "data/scripts/move_relearner.inc"
 	.include "data/scripts/suitcase.inc"
+	.include "data/scripts/stores.inc"
 	.include "data/scripts/dinner_at_last.inc"
 	.include "data/scripts/old_man_in_peril.inc"
 	.include "data/scripts/delivery_run.inc"

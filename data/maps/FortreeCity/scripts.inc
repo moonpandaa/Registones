@@ -6,6 +6,7 @@ FortreeCity_MapScripts::
 	.byte 0
 
 FortreeCity_OnTransition:
+	call SusGuy_EventScript_SetUp
 	call Friends_EventScript_SetUpClint
 	setflag FLAG_VISITED_FORTREE_CITY
 	call QuillQuest_EventScript_PhoneWillRing

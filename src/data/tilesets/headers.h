@@ -1619,6 +1619,31 @@ const struct Tileset gTileset_ShipyardNightFar =
 
 // end of ShipyardNight
 
+// Blacklist room: ClothingStore
+const struct Tileset gTileset_ClothingStore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ClothingStore,
+    .palettes = gTilesetPalettes_ClothingStore,
+    .metatiles = gMetatiles_ClothingStore,
+    .metatileAttributes = gMetatileAttributes_ClothingStore,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ClothingStoreFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ClothingStoreFar,
+    .palettes = gTilesetPalettes_ClothingStoreFar,
+    .metatiles = gMetatiles_ClothingStoreFar,
+    .metatileAttributes = gMetatileAttributes_ClothingStoreFar,
+    .callback = NULL,
+};
+
+// end of ClothingStore
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

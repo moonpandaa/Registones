@@ -608,6 +608,12 @@ enum
     OBJ_EVENT_GFX_BETTER_BIG, // Registones: save PIPER
     OBJ_EVENT_GFX_BETTER_MAN, // Registones: save PIPER
     OBJ_EVENT_GFX_BETTER_WOMAN, // Registones: save PIPER
+    OBJ_EVENT_GFX_SUS_GUY, // Registones: stores
+    OBJ_EVENT_GFX_MANNEQUIN_1, // Registones: stores
+    OBJ_EVENT_GFX_MANNEQUIN_2, // Registones: stores
+    OBJ_EVENT_GFX_MANNEQUIN_3, // Registones: stores
+    OBJ_EVENT_GFX_MANNEQUIN_4, // Registones: stores
+    OBJ_EVENT_GFX_MANNEQUIN_5, // Registones: stores
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -889,6 +895,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_CLYDE                      0x11DB
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
+#define OBJ_EVENT_PAL_TAG_SUS_GUY                    0x113E
+#define OBJ_EVENT_PAL_TAG_MANNEQUIN_1                0x113F
+#define OBJ_EVENT_PAL_TAG_MANNEQUIN_2                0x1140
+#define OBJ_EVENT_PAL_TAG_MANNEQUIN_3                0x1141
+#define OBJ_EVENT_PAL_TAG_MANNEQUIN_4                0x1142
+#define OBJ_EVENT_PAL_TAG_MANNEQUIN_5                0x1143
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
 #define OBJ_EVENT_PAL_TAG_BETTER_WOMAN               0x113D
 #define OBJ_EVENT_PAL_TAG_BETTER_MAN                 0x113C

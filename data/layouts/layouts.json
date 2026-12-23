@@ -9789,6 +9789,17 @@
       "border_filepath": "data/layouts/ShipyardNight/border.bin",
       "blockdata_filepath": "data/layouts/ShipyardNight/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_CLOTHING_STORE",
+      "name": "ClothingStore_Layout",
+      "width": 14,
+      "height": 10,
+      "primary_tileset": "gTileset_ClothingStore",
+      "secondary_tileset": "gTileset_ClothingStoreFar",
+      "border_filepath": "data/layouts/ClothingStore/border.bin",
+      "blockdata_filepath": "data/layouts/ClothingStore/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

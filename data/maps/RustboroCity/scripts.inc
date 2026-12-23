@@ -9,6 +9,7 @@ RustboroCity_OnLoad:
 	end
 
 RustboroCity_OnTransition:
+	call SusGuy_EventScript_SetUpFirst
 	setflag FLAG_VISITED_RUSTBORO_CITY
 	call Arena_EventScript_SetUpTown
 	call Void_EventScript_SetUpTown

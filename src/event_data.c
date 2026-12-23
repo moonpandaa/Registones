@@ -164,6 +164,8 @@ u16 *GetVarPointer(u16 id)
 {
     if (id < VARS_START)
         return NULL;
+    else if (id >= EXTRA_VARS_START && id <= EXTRA_VARS_END)
+        return &gSaveBlock3Ptr->extraVars[id - EXTRA_VARS_START];
     else if (id < SPECIAL_VARS_START)
         return &gSaveBlock1Ptr->vars[id - VARS_START];
 #if TESTING
@@ -210,6 +212,8 @@ u8 *GetFlagPointer(u16 id)
         return NULL;
     else if (id < SPECIAL_FLAGS_START)
         return &gSaveBlock1Ptr->flags[id / 8];
+    else if (id >= EXTRA_FLAGS_START && id <= EXTRA_FLAGS_END)
+        return &gSaveBlock3Ptr->extraFlags[(id - EXTRA_FLAGS_START) / 8];
 #if TESTING
     else if (id >= TESTING_FLAGS_START)
         return &sTestFlags[(id - TESTING_FLAGS_START) / 8];

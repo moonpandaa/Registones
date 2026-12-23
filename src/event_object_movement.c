@@ -552,6 +552,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Onyx, OBJ_EVENT_PAL_TAG_ONYX},
     {gObjectEventPal_Nuclea, OBJ_EVENT_PAL_TAG_NUCLEA},
     {gObjectEventPal_GreenCloak, OBJ_EVENT_PAL_TAG_GREEN_CLOAK},
+    {gObjectEventPal_SusGuy, OBJ_EVENT_PAL_TAG_SUS_GUY},
+    {gObjectEventPal_Brendan, OBJ_EVENT_PAL_TAG_MANNEQUIN_1}, // colors from outfits.c
+    {gObjectEventPal_Brendan, OBJ_EVENT_PAL_TAG_MANNEQUIN_2}, // colors from outfits.c
+    {gObjectEventPal_Brendan, OBJ_EVENT_PAL_TAG_MANNEQUIN_3}, // colors from outfits.c
+    {gObjectEventPal_Brendan, OBJ_EVENT_PAL_TAG_MANNEQUIN_4}, // colors from outfits.c
+    {gObjectEventPal_Brendan, OBJ_EVENT_PAL_TAG_MANNEQUIN_5}, // colors from outfits.c
     {gObjectEventPal_BetterWoman, OBJ_EVENT_PAL_TAG_BETTER_WOMAN},
     {gObjectEventPal_BetterMan, OBJ_EVENT_PAL_TAG_BETTER_MAN},
     {gObjectEventPal_BetterBig, OBJ_EVENT_PAL_TAG_BETTER_BIG},
@@ -3409,6 +3415,10 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
+
+    // Registones: the mannequins in the clothing stores have the player's figure
+    if (graphicsId >= OBJ_EVENT_GFX_MANNEQUIN_1 && graphicsId <= OBJ_EVENT_GFX_MANNEQUIN_5 && gSaveBlock2Ptr->playerGender == FEMALE)
+        return &gObjectEventGraphicsInfo_Mannequins[FEMALE][graphicsId - OBJ_EVENT_GFX_MANNEQUIN_1];
 
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }

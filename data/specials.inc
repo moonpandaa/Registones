@@ -698,3 +698,11 @@ gSpecials::
 	def_special KeepMoving
 	def_special BringOutHiddenGift
 	def_special WhoIsWarm
+	def_special LookAtMannequin
+	def_special BuyOutfit
+	def_special CountOutfitsOnlyHere
+	def_special PushOwnedOutfits
+	def_special BufferWornOutfit
+	def_special PushSusItems
+	def_special BufferSusOffer
+	def_special SellSusItems

@@ -9,6 +9,8 @@ const u16 gObjectEventPal_Onyx[] = INCGFX_U16("graphics/object_events/palettes/r
 const u32 gObjectEventPic_Nuclea[] = INCGFX_U32("graphics/object_events/pics/people/registones/nuclea.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Nuclea[] = INCGFX_U16("graphics/object_events/palettes/registones/nuclea.pal", ".gbapal");
 const u32 gObjectEventPic_GreenCloak[] = INCGFX_U32("graphics/object_events/pics/people/registones/green_cloak.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_SusGuy[] = INCGFX_U32("graphics/object_events/pics/people/registones/sus_guy.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_SusGuy[] = INCGFX_U16("graphics/object_events/palettes/registones/sus_guy.pal", ".gbapal");
 const u32 gObjectEventPic_BetterWoman[] = INCGFX_U32("graphics/object_events/pics/people/registones/better_woman.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_BetterWoman[] = INCGFX_U16("graphics/object_events/palettes/registones/better_woman.pal", ".gbapal");
 const u32 gObjectEventPic_BetterMan[] = INCGFX_U32("graphics/object_events/pics/people/registones/better_man.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -188,6 +190,10 @@ static const struct SpriteFrameImage sPicTable_GreenCloak[] = {
     overworld_ascending_frames(gObjectEventPic_GreenCloak, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_SusGuy[] = {
+    overworld_ascending_frames(gObjectEventPic_SusGuy, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_BetterWoman[] = {
     overworld_ascending_frames(gObjectEventPic_BetterWoman, 2, 4),
 };
@@ -272,6 +278,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_GreenCloak,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SusGuy = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SUS_GUY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_SusGuy,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 

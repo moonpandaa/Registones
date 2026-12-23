@@ -174,7 +174,7 @@ Friends_EventScript_BobEisen::
 	goto_if_set FLAG_BOB_WAS_THE_HERO, Friends_EventScript_EisenWaits
 	lockall
 	applymovement LOCALID_EISEN_BOB, Common_Movement_FacePlayer
-	applymovement LOCALID_EISEN_JAMES, Common_Movement_FacePlayer
+	applymovement LOCALID_CENTER_JAMES, Common_Movement_FacePlayer
 	waitmovement 0
 	goto_if_set FLAG_TEMP_13, Friends_EventScript_EisenAsk
 	setflag FLAG_TEMP_13

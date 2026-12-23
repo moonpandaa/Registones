@@ -231,6 +231,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ManInPerilH
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Franklin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SusGuy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mannequins[GENDER_COUNT][5];
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BetterWoman;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BetterMan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BetterBig;
@@ -878,6 +880,12 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SCHMIDT_SKULL] = &gObjectEventGraphicsInfo_SchmidtSkull,
     [OBJ_EVENT_GFX_ONYX] = &gObjectEventGraphicsInfo_Onyx,
     [OBJ_EVENT_GFX_NUCLEA] = &gObjectEventGraphicsInfo_Nuclea,
+    [OBJ_EVENT_GFX_SUS_GUY] = &gObjectEventGraphicsInfo_SusGuy,
+    [OBJ_EVENT_GFX_MANNEQUIN_1] = &gObjectEventGraphicsInfo_Mannequins[MALE][0],
+    [OBJ_EVENT_GFX_MANNEQUIN_2] = &gObjectEventGraphicsInfo_Mannequins[MALE][1],
+    [OBJ_EVENT_GFX_MANNEQUIN_3] = &gObjectEventGraphicsInfo_Mannequins[MALE][2],
+    [OBJ_EVENT_GFX_MANNEQUIN_4] = &gObjectEventGraphicsInfo_Mannequins[MALE][3],
+    [OBJ_EVENT_GFX_MANNEQUIN_5] = &gObjectEventGraphicsInfo_Mannequins[MALE][4],
     [OBJ_EVENT_GFX_GREEN_CLOAK] = &gObjectEventGraphicsInfo_GreenCloak,
     [OBJ_EVENT_GFX_BETTER_WOMAN] = &gObjectEventGraphicsInfo_BetterWoman,
     [OBJ_EVENT_GFX_BETTER_MAN] = &gObjectEventGraphicsInfo_BetterMan,

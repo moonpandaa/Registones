@@ -1645,6 +1645,14 @@
 #define FLAGS_COUNT (DAILY_FLAGS_END + 1)
 
 // Special Flags (Stored in EWRAM (sSpecialFlags), not in the SaveBlock)
+// Registones: these live in SaveBlock3. The first 64 say which outfits were bought (constants/outfits.h)
+#define EXTRA_FLAGS_START                       0x4100
+#define FLAG_OWNS_OUTFIT_0                      (EXTRA_FLAGS_START + 0x0)
+#define FLAG_SUS_GUY_AWAY                       (EXTRA_FLAGS_START + 0x40)
+#define FLAG_MET_SUS_GUY                        (EXTRA_FLAGS_START + 0x41)
+#define NUM_EXTRA_FLAGS                         128
+#define EXTRA_FLAGS_END                         (EXTRA_FLAGS_START + NUM_EXTRA_FLAGS - 1)
+
 #define SPECIAL_FLAGS_START                     0x4000
 #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)
 #define FLAG_DONT_TRANSITION_MUSIC              (SPECIAL_FLAGS_START + 0x1)

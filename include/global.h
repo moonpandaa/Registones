@@ -705,6 +705,9 @@ struct SaveBlock3
     // Registones: whoever is with the HEADMASTER, learning a boss's ability (new fields go after this one)
     struct BoxPokemon pupil;
     u16 pupilSteps;
+    // Registones: more vars (0x4100 and up) and more flags (also 0x4100 and up)
+    u16 extraVars[NUM_EXTRA_VARS];
+    u8 extraFlags[NUM_EXTRA_FLAGS / 8];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
