@@ -254,7 +254,7 @@ EisenCity_EventScript_ManiacSkyClosed::
 	end
 
 SootopolisCity_Text_GymSign:
-	.string "EISEN CITY POKéMON GYM\n"
+	.string "MAGNUS's STRONGHOLD\n"
 	.string "LEADER: MAGNUS\p"
 	.string "“The master of steel.”\n"
 	.string "“Please hold on to your keys.”$"
@@ -802,7 +802,7 @@ EisenCity_Movement_MagnusFloatsUp:
 EisenCity_Text_GetUpTheStairs:
 	.string "The whole lake jumps.\p"
 	.string "SOMEBODY: Get up the stairs! They're at\n"
-	.string "the GYM!$"
+	.string "the STRONGHOLD!$"
 
 EisenCity_Text_TwoOfThem:
 	.string "SOMEBODY: There are TWO of them?!$"
@@ -944,7 +944,7 @@ EisenCity_EventScript_Woman1Macholk::
 
 EisenCity_Text_Woman1Macholk:
 	.string "There's a green giant on the steps of\n"
-	.string "our GYM.\p"
+	.string "our STRONGHOLD.\p"
 	.string "He isn't smashing anything. He's just\n"
 	.string "standing there, breathing.$"
 
@@ -2166,15 +2166,17 @@ EisenCity_Text_ScarletGoesHome:
 	.string "SCARLET: I'll walk home. I've had enough\n"
 	.string "sky for one day.\p"
 	.string "There are two boys and a husband in my\n"
-	.string "GYM, and nobody is watching the stove.$"
+	.string "STRONGHOLD, and nobody is watching the\l"
+	.string "stove.$"
 
 EisenCity_Text_MagnusInvites:
 	.string "MAGNUS: Now. You have seven TROPHIES,\n"
 	.string "and you saved my city.\p"
 	.string "If I went easy on you after that, it\n"
 	.string "would be an insult.\p"
-	.string "The GYM is open. It was never locked,\n"
-	.string "you know. I was holding the door.$"
+	.string "The STRONGHOLD is open. It was never\n"
+	.string "locked, you know. I was holding the\l"
+	.string "door.$"
 
 EisenCity_Text_ManSkyOpen:
 	.string "I came up here for the view. I'm not\n"

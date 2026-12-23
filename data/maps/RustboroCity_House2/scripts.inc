@@ -17,8 +17,8 @@ RustboroCity_House2_Text_TrainerSchoolExcellent:
 	.string "It's very convincing.$"
 
 RustboroCity_House2_Text_RoxanneKnowsALot:
-	.string "MASTERS, the GYM LEADER, uses\n"
-	.string "NORMAL-type POKéMON.\p"
+	.string "MASTERS, the LEADER, uses NORMAL-type\n"
+	.string "POKéMON.\p"
 	.string "They say he can copy any move\n"
 	.string "after seeing it just once!$"
 

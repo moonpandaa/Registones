@@ -285,7 +285,7 @@ MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
 	.string "{PLAYER}, right? You beat those\n"
 	.string "things by EXPO CITY. Word gets\l"
 	.string "around.\p"
-	.string "I'm EDDY. I run the GYM in FRISCO\n"
+	.string "I'm EDDY. I run the LAIR in FRISCO\n"
 	.string "SPRINGS.\p"
 	.string "… … …\p"
 	.string "EDDY keeps rubbing the back of his\n"

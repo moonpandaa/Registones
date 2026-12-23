@@ -33,6 +33,6 @@ GraniteCave_1F_Text_ExplainFlash:
 	.string "a POKéMON and use it.\p"
 	.string "It lights up even the inky darkness\n"
 	.string "of caves.\p"
-	.string "But, to use it, you need the GYM BADGE\n"
-	.string "from OAKTOWN's POKéMON GYM.$"
+	.string "But, to use it, you need the BADGE from\n"
+	.string "ERIK's STRONGHOLD.$"
 

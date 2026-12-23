@@ -190,6 +190,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StormDrain;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SandHeap;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PeterNet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LastDrop;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueSheet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueSlipBoy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueBoy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueSlipGirl;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StatueGirl;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hawk;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Horn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Beck;
@@ -859,6 +864,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SAND_HEAP] = &gObjectEventGraphicsInfo_SandHeap,
     [OBJ_EVENT_GFX_PETER_NET] = &gObjectEventGraphicsInfo_PeterNet,
     [OBJ_EVENT_GFX_LAST_DROP] = &gObjectEventGraphicsInfo_LastDrop,
+    [OBJ_EVENT_GFX_STATUE_SHEET] = &gObjectEventGraphicsInfo_StatueSheet,
+    [OBJ_EVENT_GFX_STATUE_SLIP_BOY] = &gObjectEventGraphicsInfo_StatueSlipBoy,
+    [OBJ_EVENT_GFX_STATUE_BOY] = &gObjectEventGraphicsInfo_StatueBoy,
+    [OBJ_EVENT_GFX_STATUE_SLIP_GIRL] = &gObjectEventGraphicsInfo_StatueSlipGirl,
+    [OBJ_EVENT_GFX_STATUE_GIRL] = &gObjectEventGraphicsInfo_StatueGirl,
     [OBJ_EVENT_GFX_HAWK] = &gObjectEventGraphicsInfo_Hawk,
     [OBJ_EVENT_GFX_HORN] = &gObjectEventGraphicsInfo_Horn,
     [OBJ_EVENT_GFX_BECK] = &gObjectEventGraphicsInfo_Beck,

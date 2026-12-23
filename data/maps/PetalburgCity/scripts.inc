@@ -705,17 +705,22 @@ PetalburgCity_Text_WhereIsWally:
 PetalburgCity_Text_AreYouRookieTrainer:
 	.string "Hiya! Are you maybe…\n"
 	.string "A rookie TRAINER?\p"
-	.string "Do you know what POKéMON TRAINERS\n"
-	.string "do when they reach a new town?\p"
-	.string "They first check what kind of GYM\n"
-	.string "is in the town.$"
+	.string "Do you know what TRAINERS do when\n"
+	.string "they reach a new town?\p"
+	.string "They find out if somebody from the\n"
+	.string "BLACKLIST lives there. Then they\l"
+	.string "knock.$"
 
 PetalburgCity_Text_ThisIsPetalburgGym:
-	.string "See? This is OCTAVIA's GYM.$"
+	.string "See? This is DR. OTTO's LAIR. He's on the\n"
+	.string "list. He's also really nice.$"
 
 PetalburgCity_Text_ThisIsGymSign:
-	.string "This is the GYM's sign. Look for it\n"
-	.string "whenever you're looking for a GYM.$"
+	.string "This is the LAIR's sign. Look for one in\n"
+	.string "every town.\p"
+	.string "Some of them say HIDEOUT, and some say\n"
+	.string "STRONGHOLD. I think they pick it\l"
+	.string "themselves.$"
 
 PetalburgCity_Text_WaterReflection:
 	.string "My face is reflected in the water.\p"
@@ -734,7 +739,7 @@ PetalburgCity_Text_FullPartyExplanation:
 	.string "the fourth one's right there.$"
 
 PetalburgCity_Text_GymSign:
-	.string "OCTAVIA POKéMON GYM\n"
+	.string "DR. OTTO's LAIR\n"
 	.string "LEADER: DR. OTTO\l"
 	.string "“Science above all!”$"
 

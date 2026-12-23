@@ -327,7 +327,8 @@ BrookletBunker_B1F_Text_Socket:
 
 BrookletBunker_B1F_Text_Map:
 	.string "A map of TITAN, with eight pins in it.\n"
-	.string "There's one in every town with a GYM.\p"
+	.string "HIDEOUTS, LAIRS, STRONGHOLDS. The\l"
+	.string "whole BLACKLIST.\p"
 	.string "Every pin has a tiny flag, and every\n"
 	.string "flag says “TWO”.$"
 
@@ -435,22 +436,22 @@ BrookletBunker_B1F_Text_LeverIsUp:
 
 
 BrookletBunker_B1F_Text_GymGuide:
-	.string "GYM GUIDE: Yo! How's it going, CHAMPION\n"
+	.string "GUIDE: Yo! How's it going, CHAMPION\n"
 	.string "{PLAYER}?\p"
-	.string "GYM GUIDE: Welcome to headquarters!\n"
-	.string "The beds are free. Want to put your\l"
-	.string "feet up?$"
+	.string "GUIDE: Welcome to headquarters! The\n"
+	.string "beds are free. Want to put your feet\l"
+	.string "up?$"
 
 
 BrookletBunker_B1F_Text_GuideHealed:
-	.string "GYM GUIDE: You look like a winner! I've\n"
-	.string "said that to a lot of people. This time I\l"
+	.string "GUIDE: You look like a winner! I've said\n"
+	.string "that to a lot of people. This time I\l"
 	.string "mean it.$"
 
 
 BrookletBunker_B1F_Text_GuideWaves:
-	.string "GYM GUIDE: Then keep an eye on the\n"
-	.string "board! It's my best work.$"
+	.string "GUIDE: Then keep an eye on the board!\n"
+	.string "It's my best work.$"
 
 
 BrookletBunker_B1F_Text_Board:

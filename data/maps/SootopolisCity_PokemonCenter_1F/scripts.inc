@@ -53,8 +53,9 @@ SootopolisCity_PokemonCenter_1F_Text_WomanSkyOpen:
 	.string "look out of the window.$"
 
 SootopolisCity_PokemonCenter_1F_Text_WallaceToughestInHoenn:
-	.string "MAGNUS runs the last GYM in TITAN.\n"
-	.string "Nothing metal ever goes missing here.\p"
+	.string "MAGNUS runs the last STRONGHOLD in\n"
+	.string "TITAN. Nothing metal ever goes missing\l"
+	.string "here.\p"
 	.string "They say the CHAMPION is even\n"
 	.string "stronger. They also say nobody\l"
 	.string "remembers what the CHAMPION looks\l"

@@ -128,8 +128,8 @@ FortreeCity_Text_SawGiganticPokemonInSky:
 	.string "Were you at a volcano or something?$"
 
 FortreeCity_Text_SomethingBlockingGym:
-	.string "I want to go to the POKéMON GYM,\n"
-	.string "but something's blocking the way.\p"
+	.string "I want to go to the STRONGHOLD, but\n"
+	.string "something's blocking the way.\p"
 	.string "After all the bother I went through\n"
 	.string "training on ROUTE 120…$"
 
@@ -184,7 +184,7 @@ FortreeCity_Text_CitySign:
 	.string "nature.”$"
 
 FortreeCity_Text_GymSign:
-	.string "ALPENWALD POKéMON GYM\n"
+	.string "SCHMIDT's STRONGHOLD\n"
 	.string "LEADER: SCHMIDT\p"
 	.string "“A collector of fire and relics.”$"
 

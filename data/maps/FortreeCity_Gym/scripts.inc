@@ -200,7 +200,7 @@ FortreeCity_Gym_Text_SchmidtNotYet:
 	.string "back, and we will have our battle.$"
 
 FortreeCity_Gym_Text_GymRule:
-	.string "SCHMIDT: One rule in my GYM.\n"
+	.string "SCHMIDT: One rule in my STRONGHOLD.\n"
 	.string "Order above all.\p"
 	.string "I have FIVE POKéMON.\n"
 	.string "You will choose FIVE of yours.$"
@@ -250,8 +250,8 @@ FortreeCity_Gym_Text_SchmidtGone:
 	.string "It's hot to the touch.$"
 
 FortreeCity_Gym_Text_GymGuideAdvice:
-	.string "Yo, {PLAYER}! Welcome to the\n"
-	.string "ALPENWALD GYM.\p"
+	.string "Yo, {PLAYER}! Welcome to SCHMIDT's\n"
+	.string "STRONGHOLD.\p"
 	.string "LEADER SCHMIDT uses FIRE-type\n"
 	.string "POKéMON. Some of them are part GHOST,\l"
 	.string "so they burn even after they're gone.\p"
@@ -262,7 +262,7 @@ FortreeCity_Gym_Text_GymGuideAdvice:
 
 FortreeCity_Gym_Text_GymGuidePostVictory:
 	.string "Our LEADER was… a skull?\p"
-	.string "I've worked at this GYM for TWO\n"
+	.string "I've worked at this STRONGHOLD for TWO\n"
 	.string "YEARS. He bought me lunch!$"
 
 FortreeCity_Gym_Text_JaredIntro:
@@ -279,8 +279,8 @@ FortreeCity_Gym_Text_JaredPostBattle:
 	.string "Sounds nice, right?$"
 
 FortreeCity_Gym_Text_EdwardoIntro:
-	.string "Every relic in this GYM was found\n"
-	.string "by SCHMIDT himself.\p"
+	.string "Every relic in this STRONGHOLD was\n"
+	.string "found by SCHMIDT himself.\p"
 	.string "Touch nothing! Battle me!$"
 
 FortreeCity_Gym_Text_EdwardoDefeat:
@@ -346,8 +346,8 @@ FortreeCity_Gym_Text_WinonaIntro:
 	.string "SCHMIDT: You went to the tomb.\p"
 	.string "Yes… I can feel it from here.\n"
 	.string "The CUBE is singing.\p"
-	.string "I am SCHMIDT, LEADER of the\n"
-	.string "ALPENWALD GYM.\p"
+	.string "I am SCHMIDT, and you are standing in\n"
+	.string "my STRONGHOLD.\p"
 	.string "Fire burns away what is weak.\n"
 	.string "What is left behind is pure.\p"
 	.string "Let us see what is left of you!$"
@@ -375,17 +375,17 @@ FortreeCity_Gym_Text_ExplainAerialAce:
 	.string "give everything.$"
 
 FortreeCity_Gym_Text_RegisteredWinona:
-	.string "Registered GYM LEADER WINONA\n"
-	.string "in the POKéNAV.$"
+	.string "Registered LEADER SCHMIDT in the\n"
+	.string "POKéNAV.$"
 
 FortreeCity_Gym_Text_WinonaPostBattle:
 	.string "SCHMIDT is gone.$"
 
 FortreeCity_Gym_Text_GymStatue:
-	.string "ALPENWALD POKéMON GYM$"
+	.string "SCHMIDT's STRONGHOLD$"
 
 FortreeCity_Gym_Text_GymStatueCertified:
-	.string "ALPENWALD POKéMON GYM\p"
+	.string "SCHMIDT's STRONGHOLD\p"
 	.string "SCHMIDT'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

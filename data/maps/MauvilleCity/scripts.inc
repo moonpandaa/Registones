@@ -471,16 +471,16 @@ MauvilleCity_Text_UncleHesTooPeppy:
 
 MauvilleCity_Text_WallyWantToChallengeGym:
 	.string "WALLY: Aww, UNCLE, please?\p"
-	.string "I want to challenge this GYM and see\n"
-	.string "how much better I've become.\p"
+	.string "I want to challenge this HIDEOUT and\n"
+	.string "see how much better I've become.\p"
 	.string "Please? May I, please?$"
 
 MauvilleCity_Text_UncleYourePushingIt:
 	.string "UNCLE: Now hold on, WALLY.\p"
 	.string "Since you started living with POKéMON,\n"
 	.string "you have grown quite a lot stronger.\p"
-	.string "But don't you think you're pushing it\n"
-	.string "to suddenly challenge a GYM?$"
+	.string "But don't you think you're pushing it to\n"
+	.string "suddenly challenge a HIDEOUT?$"
 
 MauvilleCity_Text_WallyWeCanBeatAnyone:
 	.string "WALLY: I'm not pushing it.\p"
@@ -647,7 +647,7 @@ MauvilleCity_Text_CitySign:
 	.string "“The city that never sleeps!”$"
 
 MauvilleCity_Text_GymSign:
-	.string "QUEEN CITY POKéMON GYM\n"
+	.string "FLINT's HIDEOUT\n"
 	.string "LEADER: FLINT\l"
 	.string "“Tougher than he looks. Way tougher.”$"
 

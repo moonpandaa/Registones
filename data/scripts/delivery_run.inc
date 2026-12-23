@@ -343,11 +343,12 @@ DeliveryRun_Text_RemindSouthGate:
 	.string "COOK: The road SOUTH out of town! RUN!$"
 
 DeliveryRun_Text_RemindGym:
-	.string "COOK: He's at the GYM! Northwest! RUN!$"
+	.string "COOK: He's at the HIDEOUT! Northwest!\n"
+	.string "RUN!$"
 
 DeliveryRun_Text_CookAllDelivered:
 	.string "COOK: You did it! Go and see PIET, by\n"
-	.string "the GYM!$"
+	.string "the HIDEOUT!$"
 
 DeliveryRun_Text_FreeLunch:
 	.string "COOK: My hero! For you, SHAWARMA is\n"
@@ -377,7 +378,7 @@ DeliveryRun_Text_BikeShop:
 
 DeliveryRun_Text_SouthGate:
 	.string "PIET: I ran to HARBOURTON and back.\n"
-	.string "Nine! Last one at the GYM!$"
+	.string "Nine! Last one at the HIDEOUT!$"
 
 DeliveryRun_Text_Gym:
 	.string "PIET: Ten! And it's still hot!\p"
@@ -398,8 +399,8 @@ DeliveryRun_Text_BagFull:
 	.string "I'll wait. I HATE waiting.$"
 
 DeliveryRun_Text_PietAfter:
-	.string "PIET: My twin sister runs a GYM out in\n"
-	.string "WESTVILLE.\p"
+	.string "PIET: My twin sister runs a HIDEOUT out\n"
+	.string "in WESTVILLE.\p"
 	.string "She's very serious. I'm twelve minutes\n"
 	.string "older, so I don't have to be.$"
 

@@ -637,7 +637,7 @@ DewfordTown_Text_TownSign:
 	.string "“A tiny island in the blue sea.”$"
 
 DewfordTown_Text_GymSign:
-	.string "OAKTOWN POKéMON GYM\n"
+	.string "ERIK's STRONGHOLD\n"
 	.string "LEADER: ERIK\l"
 	.string "“The one who climbed from nothing!”$"
 

@@ -166,9 +166,9 @@ MoveTutor_Text_SubstituteTaught:
 MoveTutor_Text_DynamicPunchTeach:
 	.string "I can't do this anymore!\p"
 	.string "It's utterly hopeless!\p"
-	.string "I'm a FIGHTING-type TRAINER,\n"
-	.string "so I can't win at the WESTVILLE GYM\l"
-	.string "no matter how hard I try!\p"
+	.string "I'm a FIGHTING-type TRAINER, so I\n"
+	.string "can't win at SCARLET's HIDEOUT no\l"
+	.string "matter how hard I try!\p"
 	.string "Argh! Punch! Punch! Punch!\n"
 	.string "Punch! Punch! Punch!\p"
 	.string "What, don't look at me that way!\n"
@@ -185,13 +185,13 @@ MoveTutor_Text_DynamicPunchWhichMon:
 	.string "Which POKéMON should I teach?$"
 
 MoveTutor_Text_DynamicPunchTaught:
-	.string "I want you to win at the WESTVILLE GYM\n"
+	.string "I want you to win at SCARLET's HIDEOUT\n"
 	.string "using that DYNAMICPUNCH!$"
 
 MoveTutor_Text_DoubleEdgeTeach:
 	.string "Sigh…\p"
-	.string "EISEN CITY's GYM LEADER is really\n"
-	.string "lovably admirable.\p"
+	.string "EISEN CITY's LEADER is really lovably\n"
+	.string "admirable.\p"
 	.string "But that also means I have many\n"
 	.string "rivals for his attention.\p"
 	.string "He's got appeal with a DOUBLE-EDGE.\n"

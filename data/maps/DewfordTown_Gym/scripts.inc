@@ -300,7 +300,7 @@ DewfordTown_Gym_EventScript_GymStatue::
 DewfordTown_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "OAKTOWN's GYM LEADER ERIK commands\n"
+	.string "OAKTOWN's LEADER ERIK commands\n"
 	.string "DARK-type POKéMON.\p"
 	.string "PSYCHIC-type POKéMON can't even\n"
 	.string "touch them, so leave those at home.\p"
@@ -341,7 +341,7 @@ DewfordTown_Gym_Text_JocelynDefeat:
 DewfordTown_Gym_Text_JocelynPostBattle:
 	.string "I'm not going to waste this loss.\n"
 	.string "I'll use it to motivate me to train!\p"
-	.string "One day I'll become a GYM LEADER…\p"
+	.string "One day I'll become a LEADER…\p"
 	.string "No, I'll become the POKéMON LEAGUE\n"
 	.string "CHAMPION!$"
 
@@ -381,8 +381,8 @@ DewfordTown_Gym_Text_BrendenDefeat:
 	.string "It's not like me to lose this way!$"
 
 DewfordTown_Gym_Text_BrendenPostBattle:
-	.string "Oh, aye! You're worthy of seeing\n"
-	.string "our GYM LEADER.$"
+	.string "Oh, aye! You're worthy of seeing our\n"
+	.string "LEADER.$"
 
 DewfordTown_Gym_Text_CristianIntro:
 	.string "ERIK says only the strongest\n"
@@ -400,12 +400,12 @@ DewfordTown_Gym_Text_CristianPostBattle:
 DewfordTown_Gym_Text_BrawlyIntro:
 	.string "So you're the kid everybody's\n"
 	.string "talking about.\p"
-	.string "I'm ERIK, OAKTOWN's GYM LEADER.\p"
+	.string "I'm ERIK, OAKTOWN's LEADER.\p"
 	.string "I grew up in this town with nothing.\n"
 	.string "No family, no help. Just me and my\l"
 	.string "POKéMON in the dark.\p"
-	.string "I fought my way up from the bottom,\n"
-	.string "and I took this GYM by challenge.\p"
+	.string "I fought my way up from the bottom, and\n"
+	.string "I took this STRONGHOLD by challenge.\p"
 	.string "Now you want what I earned?\n"
 	.string "Then show me you can take it!$"
 
@@ -413,8 +413,7 @@ DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "…Huh.\p"
 	.string "Nobody's knocked me down like\n"
 	.string "that in a long time.\p"
-	.string "Fine. You earned it.\n"
-	.string "Take this GYM BADGE.$"
+	.string "Fine. You earned it. Take this BADGE.$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "{PLAYER} received the KNUCKLE BADGE\n"
@@ -436,8 +435,7 @@ DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "what should have been yours.$"
 
 DewfordTown_Gym_Text_RegisteredBrawly:
-	.string "Registered GYM LEADER ERIK\n"
-	.string "in the POKéNAV.$"
+	.string "Registered LEADER ERIK in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "Everybody wants to sit on top.\n"
@@ -446,10 +444,10 @@ DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "I'll be watching.$"
 
 DewfordTown_Gym_Text_GymStatue:
-	.string "OAKTOWN POKéMON GYM$"
+	.string "ERIK's STRONGHOLD$"
 
 DewfordTown_Gym_Text_GymStatueCertified:
-	.string "OAKTOWN POKéMON GYM\p"
+	.string "ERIK's STRONGHOLD\p"
 	.string "ERIK'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
@@ -485,6 +483,6 @@ DewfordTown_Gym_Text_ExplainEriksRing:
 	.string "It was my father's. Don't lose it.$"
 
 DewfordTown_Gym_Text_GymRule:
-	.string "ERIK: GYM rule. I've got THREE\n"
+	.string "ERIK: House rule. I've got THREE\n"
 	.string "POKéMON, so you get THREE too.\p"
 	.string "Pick the three you trust most.$"

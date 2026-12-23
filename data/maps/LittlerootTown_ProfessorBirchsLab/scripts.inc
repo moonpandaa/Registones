@@ -1191,7 +1191,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BruseCandy:
 	.string "It regrows itself, so it never\l"
 	.string "runs out!\p"
 	.string "It only works up to your level cap,\n"
-	.string "though. Beat GYM LEADERS to raise it.$"
+	.string "though. Beat LEADERS to raise it.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BruseGearHint:
 	.string "DR. BRUSE: One more thing.\p"
@@ -2206,9 +2206,9 @@ LittlerootTown_ProfessorBirchsLab_Text_ItsASchool:
 
 
 LittlerootTown_ProfessorBirchsLab_Text_FriendWithClaws:
-	.string "GYM GUIDE: The face said that the list\n"
-	.string "went to an old friend. One whose claws\l"
-	.string "come off at night.\p"
+	.string "GUIDE: The face said that the list went\n"
+	.string "to an old friend. One whose claws come\l"
+	.string "off at night.\p"
 	.string "DR. BRUSE: STRIKE.\p"
 	.string "DR. BRUSE: …I'm calm. I'm very calm.$"
 
@@ -2220,12 +2220,12 @@ LittlerootTown_ProfessorBirchsLab_Text_SomebodyShouldGo:
 
 
 LittlerootTown_ProfessorBirchsLab_Text_LookAfterIt:
-	.string "GYM GUIDE: Yo! And somebody should\n"
-	.string "look after that basement!\p"
-	.string "GYM GUIDE: It's got beds. It's got a\n"
-	.string "map. It's got a really weird smell. It's\l"
+	.string "GUIDE: Yo! And somebody should look\n"
+	.string "after that basement!\p"
+	.string "GUIDE: It's got beds. It's got a map.\n"
+	.string "It's got a really weird smell. It's\l"
 	.string "PERFECT!\p"
-	.string "GYM GUIDE: I'll put up a board. Whenever\n"
+	.string "GUIDE: I'll put up a board. Whenever\n"
 	.string "somebody in TITAN needs you, I'll pin it\l"
 	.string "on there.$"
 
@@ -2235,9 +2235,9 @@ LittlerootTown_ProfessorBirchsLab_Text_IHaveABasement:
 
 
 LittlerootTown_ProfessorBirchsLab_Text_Level80:
-	.string "GYM GUIDE: One more tip, CHAMPION! You\n"
-	.string "know so much more now. Your POKéMON\l"
-	.string "can grow up to LEVEL 80!$"
+	.string "GUIDE: One more tip, CHAMPION! You know\n"
+	.string "so much more now. Your POKéMON can\l"
+	.string "grow up to LEVEL 80!$"
 
 
 
@@ -2300,9 +2300,9 @@ LittlerootTown_ProfessorBirchsLab_Text_JamesIsComing:
 	.string "them. That's how it works.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_WhereToGo:
-	.string "DR. RICHARDS: Then listen, both of\n"
-	.string "you. Go through OCTAVIA to EXPO CITY,\l"
-	.string "and win a GYM BADGE there.\p"
+	.string "DR. RICHARDS: Then listen, both of you.\n"
+	.string "Go through OCTAVIA to EXPO CITY, and\l"
+	.string "win a BADGE there.\p"
 	.string "I don't know what's making that noise.\n"
 	.string "Whatever it is, I want your POKéMON to\l"
 	.string "be strong when you meet it.\p"

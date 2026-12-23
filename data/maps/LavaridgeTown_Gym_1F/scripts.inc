@@ -197,8 +197,8 @@ LavaridgeTown_Gym_1F_EventScript_GymStatue::
 LavaridgeTown_Gym_1F_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "FRISCO SPRINGS's GYM LEADER EDDY\n"
-	.string "uses POISON-type POKéMON.\p"
+	.string "FRISCO SPRINGS's LEADER EDDY uses\n"
+	.string "POISON-type POKéMON.\p"
 	.string "He used to be a reporter. Then\n"
 	.string "something happened to him, and now\l"
 	.string "he talks to himself. A lot.\p"
@@ -311,10 +311,9 @@ LavaridgeTown_Gym_1F_Text_FlanneryIntro:
 	.string "Don't think that means we'll go\l"
 	.string "easy on you, though.\p"
 	.string "…Yeah, I said we. Don't ask.\p"
-	.string "I'm EDDY, the GYM LEADER here. I was\n"
-	.string "a reporter, until I dug too deep\l"
-	.string "into a story and something dug\l"
-	.string "right back.\p"
+	.string "I'm EDDY, the LEADER here. I was a\n"
+	.string "reporter, until I dug too deep into a\l"
+	.string "story and something dug right back.\p"
 	.string "Now we're POISON types. We're\n"
 	.string "sticky, we're mean, and we're\l"
 	.string "very, very hungry.\p"
@@ -342,8 +341,7 @@ LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "target. Don't play with it.$"
 
 LavaridgeTown_Gym_1F_Text_RegisteredFlannery:
-	.string "Registered GYM LEADER EDDY\n"
-	.string "in the POKéNAV.$"
+	.string "Registered LEADER EDDY in the POKéNAV.$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "Those aliens on the mountain…\n"
@@ -354,19 +352,18 @@ LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "We'll be watching it, too.$"
 
 LavaridgeTown_Gym_1F_Text_GymStatue:
-	.string "FRISCO SPRINGS POKéMON GYM$"
+	.string "EDDY's LAIR$"
 
 LavaridgeTown_Gym_1F_Text_GymStatueCertified:
-	.string "FRISCO SPRINGS POKéMON GYM\p"
+	.string "EDDY's LAIR\p"
 	.string "EDDY'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPreRematch:
 	.string "EDDY: Losing a battle isn't going\n"
 	.string "to deflate me.\p"
-	.string "I love POKéMON.\n"
-	.string "I love to battle.\l"
-	.string "And… I love this GYM!\p"
+	.string "I love POKéMON. I love to battle. And… I\n"
+	.string "love this LAIR!\p"
 	.string "Let's exchange superhot moves\n"
 	.string "in another battle!$"
 
@@ -385,9 +382,8 @@ LavaridgeTown_Gym_1F_Text_FlanneryPostRematch:
 LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons:
 	.string "EDDY: Losing a battle isn't going\n"
 	.string "to deflate me.\p"
-	.string "I love POKéMON.\n"
-	.string "I love to battle.\l"
-	.string "And… I love this GYM!\p"
+	.string "I love POKéMON. I love to battle. And… I\n"
+	.string "love this LAIR!\p"
 	.string "Let's exchange superhot moves\n"
 	.string "in another battle!\p"
 	.string "Oh, wait. Do you only have one POKéMON\n"
@@ -396,7 +392,7 @@ LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons:
 	.string "see me, bring at least two POKéMON.$"
 
 LavaridgeTown_Gym_1F_Text_GymRule:
-	.string "EDDY: GYM rule. We've got FOUR\n"
+	.string "EDDY: House rule. We've got FOUR\n"
 	.string "POKéMON, so you get FOUR too.\p"
 	.string "Pick the four you trust most.$"
 

@@ -709,8 +709,8 @@ MtChimney_Text_EddyAfterLosingControl:
 	.string "EDDY: … … …\p"
 	.string "Don't. Don't say anything.\p"
 	.string "I don't know what that was.\p"
-	.string "Come to my GYM in FRISCO SPRINGS.\n"
-	.string "And don't tell anyone what you saw.$"
+	.string "Come to my LAIR in FRISCO SPRINGS. And\n"
+	.string "don't tell anyone what you saw.$"
 
 MtChimney_Text_MagmaOutnumbersUs:
 	.string "There's so many of them!\n"

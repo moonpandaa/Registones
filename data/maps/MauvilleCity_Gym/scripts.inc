@@ -274,10 +274,10 @@ MauvilleCity_Gym_EventScript_GymStatue::
 MauvilleCity_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "FLINT, the LEADER of QUEEN GYM,\n"
-	.string "uses GROUND-type POKéMON.\p"
-	.string "ELECTRIC moves do nothing to them,\n"
-	.string "so bring WATER or GRASS instead!\p"
+	.string "This is FLINT's HIDEOUT. He uses\n"
+	.string "GROUND-type POKéMON.\p"
+	.string "ELECTRIC moves do nothing to them, so\n"
+	.string "bring WATER or GRASS instead!\p"
 	.string "He put walls of sand all over this old\n"
 	.string "station, too. The floor switches make\l"
 	.string "them rise and fall. Watch your step!\p"
@@ -312,8 +312,8 @@ MauvilleCity_Gym_Text_ShawnPostBattle:
 	.string "But it feels like he can!$"
 
 MauvilleCity_Gym_Text_BenIntro:
-	.string "This GYM's got puzzles!\n"
-	.string "Isn't it fun?$"
+	.string "This HIDEOUT's got puzzles! Isn't it\n"
+	.string "fun?$"
 
 MauvilleCity_Gym_Text_BenDefeat:
 	.string "It's no fun to lose…$"
@@ -344,21 +344,20 @@ MauvilleCity_Gym_Text_AngeloDefeat:
 	.string "My eyes are frazzled…$"
 
 MauvilleCity_Gym_Text_AngeloPostBattle:
-	.string "QUEEN GYM's FLINT keeps sand in\n"
-	.string "his pockets. All of them.$"
+	.string "FLINT keeps sand in his pockets.\n"
+	.string "All of them.$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "Hey, kid. Name's FLINT.\n"
-	.string "LEADER of QUEEN GYM.\p"
+	.string "Hey, kid. Name's FLINT. This hole in the\n"
+	.string "ground is my HIDEOUT.\p"
 	.string "You made it through my maze, huh?\n"
 	.string "Not bad.\p"
 	.string "Let me tell you something. My big\n"
 	.string "brother CAIN is in the ELITE FOUR.\p"
 	.string "Everybody says he's the strong one.\n"
 	.string "Unstoppable, they call him.\p"
-	.string "Well, I'm no pushover either.\n"
-	.string "Let's see you get through a\l"
-	.string "sandstorm!$"
+	.string "Well, I'm no pushover either. Let's see\n"
+	.string "you get through a sandstorm!$"
 
 MauvilleCity_Gym_Text_WattsonDefeat:
 	.string "Huh…\n"
@@ -385,8 +384,8 @@ MauvilleCity_Gym_Text_ExplainShockWave:
 	.string "too. Trust me.$"
 
 MauvilleCity_Gym_Text_RegisteredWattson:
-	.string "Registered GYM LEADER FLINT\n"
-	.string "in the POKéNAV.$"
+	.string "Registered LEADER FLINT in the\n"
+	.string "POKéNAV.$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
 	.string "Next time you see CAIN, tell him\n"
@@ -398,10 +397,10 @@ MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
 	.string "Don't get stuck in the sand.$"
 
 MauvilleCity_Gym_Text_GymStatue:
-	.string "QUEEN CITY POKéMON GYM$"
+	.string "FLINT's HIDEOUT$"
 
 MauvilleCity_Gym_Text_GymStatueCertified:
-	.string "QUEEN CITY POKéMON GYM\p"
+	.string "FLINT's HIDEOUT\p"
 	.string "FLINT'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
@@ -434,6 +433,6 @@ MauvilleCity_Gym_Text_ExplainSandJar:
 	.string "20% harder.$"
 
 MauvilleCity_Gym_Text_GymRule:
-	.string "FLINT: GYM rule. I've got FOUR\n"
+	.string "FLINT: House rule. I've got FOUR\n"
 	.string "POKéMON, so you get FOUR too.\p"
 	.string "Pick the four you trust most.$"

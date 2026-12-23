@@ -856,8 +856,8 @@ MossdeepCity_Gym_Text_ScarletNobodyThere:
 
 MossdeepCity_Gym_Text_ScarletIntro:
 	.string "SCARLET: Welcome to my show!\p"
-	.string "I'm the star, I'm the director, and\n"
-	.string "I'm the GYM LEADER of WESTVILLE.\p"
+	.string "I'm the star, I'm the director, and I'm\n"
+	.string "the LEADER of WESTVILLE.\p"
 	.string "Every episode ends happily here.\n"
 	.string "That's how I write them.\p"
 	.string "But you keep walking off the set and\n"
@@ -959,7 +959,7 @@ MossdeepCity_Gym_Text_ScarletPostBattle:
 	.string "SCARLET: The town forgave me. I'm still\n"
 	.string "working on forgiving myself.\p"
 	.string "When you get to EISEN CITY, you'll meet\n"
-	.string "the last GYM LEADER, MAGNUS.\p"
+	.string "the last LEADER, MAGNUS.\p"
 	.string "He's my father. We haven't spoken in\n"
 	.string "years.\p"
 	.string "Tell him I'm awake now. And tell him\n"
@@ -992,9 +992,9 @@ MossdeepCity_Gym_Text_TwinsSecondTime:
 	.string "There is still no audience.$"
 
 MossdeepCity_Gym_Text_GymStatue:
-	.string "WESTVILLE POKéMON GYM$"
+	.string "SCARLET's HIDEOUT$"
 
 MossdeepCity_Gym_Text_GymStatueCertified:
-	.string "WESTVILLE POKéMON GYM\p"
+	.string "SCARLET's HIDEOUT\p"
 	.string "SCARLET'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"

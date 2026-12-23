@@ -1110,8 +1110,8 @@ SlateportCity_Text_CantChangeTradeMonName:
 SlateportCity_Text_BattleTentBuiltRecently:
 	.string "Recently, a BATTLE TENT was built\n"
 	.string "in HARBOURTON.\p"
-	.string "GYMS are fun, but the BATTLE TENT's\n"
-	.string "awesome in its own way.\p"
+	.string "HIDEOUTS are fun, but the BATTLE\n"
+	.string "TENT's awesome in its own way.\p"
 	.string "You should go find tough POKéMON\n"
 	.string "for the BATTLE TENT!$"
 

@@ -1032,16 +1032,15 @@ RustboroCity_Text_SneakyLookingManWentAroundCorner:
 	.string "looking guy went around the corner.$"
 
 RustboroCity_Text_HaveYouChallengedGym:
-	.string "Have you taken the POKéMON GYM\n"
-	.string "challenge?\p"
-	.string "When you get that shiny GYM BADGE\n"
-	.string "in hand, I guess TRAINERS begin to\l"
-	.string "realize what is required of them.$"
+	.string "Have you taken the HIDEOUT challenge?\p"
+	.string "When you get that shiny BADGE in hand,\n"
+	.string "I guess TRAINERS begin to realize what\l"
+	.string "is required of them.$"
 
 RustboroCity_Text_HeyThatsRustborosGymBadge:
-	.string "Hey, that's EXPO CITY's GYM BADGE!\p"
-	.string "Out of all the POKéMON GYM BADGES,\n"
-	.string "EXPO CITY's is the coolest, I'd say.$"
+	.string "Hey, that's EXPO CITY's BADGE!\p"
+	.string "Out of all the BADGES, EXPO CITY's is\n"
+	.string "the coolest, I'd say.$"
 
 RustboroCity_Text_YoureNewAroundHere:
 	.string "Oh? Who might you be?\n"
@@ -1050,7 +1049,7 @@ RustboroCity_Text_YoureNewAroundHere:
 	.string "POKéMON TRAINER'S SCHOOL?$"
 
 RustboroCity_Text_GymLeaderIsntEasyWithFire:
-	.string "I challenged the GYM LEADER, but…\p"
+	.string "I challenged the LEADER, but…\p"
 	.string "His NORMAL-type POKéMON copied\n"
 	.string "my own moves and beat me with them!\p"
 	.string "I need to switch up my strategy…$"
@@ -1238,7 +1237,7 @@ RustboroCity_Text_DevonCorpSign:
 	.string "it all.”$"
 
 RustboroCity_Text_GymSign:
-	.string "EXPO CITY POKéMON GYM\n"
+	.string "MASTERS's HIDEOUT\n"
 	.string "LEADER: MASTERS\p"
 	.string "“The copycat who never forgets!”$"
 

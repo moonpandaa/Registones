@@ -569,7 +569,7 @@ Route119_Text_ScottWayToGoBeSeeingYou:
 	.string "best friend.\p"
 	.string "… … …\p"
 	.string "Oh. Was that…? Sorry.\p"
-	.string "Well, the ALPENWALD GYM is just up\n"
+	.string "Well, SCHMIDT's STRONGHOLD is just up\n"
 	.string "ahead. Chin up. I'll be seeing you!$"
 
 
@@ -578,7 +578,7 @@ Route119_Text_ScottYouWonAtFortreeGym:
 	.string "… … … … … Beep!\p"
 	.string "SCOTT: Hiya, {PLAYER}{KUN}, it's me!\p"
 	.string "Just as I thought, you won at\n"
-	.string "the ALPENWALD GYM.\p"
+	.string "SCHMIDT's STRONGHOLD.\p"
 	.string "Your strength…\n"
 	.string "Perhaps you really are the TRAINER\l"
 	.string "that I've been searching for.\p"

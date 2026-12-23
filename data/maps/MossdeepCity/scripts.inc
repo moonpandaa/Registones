@@ -522,7 +522,7 @@ MossdeepCity_Text_ItsAWhiteRock:
 	.string "It's a white rock.$"
 
 MossdeepCity_Text_GymSign:
-	.string "WESTVILLE POKéMON GYM\n"
+	.string "SCARLET's HIDEOUT\n"
 	.string "LEADER: SCARLET\p"
 	.string "“Filmed in front of a live audience!”$"
 
@@ -536,12 +536,13 @@ MossdeepCity_Text_SpaceCenterSign:
 
 MossdeepCity_Text_ScottSomethingWrongWithTown:
 	.string "SCOTT: Psst! {PLAYER}! Act natural!\p"
-	.string "I came to see the GYM LEADER, and nobody\n"
+	.string "I came to see the LEADER, and nobody\n"
 	.string "here will break character!\p"
 	.string "A lady handed me a casserole. The dish\n"
 	.string "was EMPTY, {PLAYER}!\p"
 	.string "…\p"
-	.string "Somebody's laughing. Can you hear that?\p"
+	.string "Somebody's laughing. Can you hear\n"
+	.string "that?\p"
 	.string "I'm getting out of here while I still\n"
 	.string "have my colors!$"
 
@@ -609,8 +610,8 @@ MossdeepCity_Text_BlackBeltShow:
 MossdeepCity_Text_BlackBeltInColor:
 	.string "Ahh… Real waves. Real wind. I think\n"
 	.string "I'm getting a real sunburn.\p"
-	.string "You're off to EISEN CITY next? They say\n"
-	.string "its GYM LEADER bends metal without\l"
+	.string "You're off to EISEN CITY next? They\n"
+	.string "say its LEADER bends metal without\l"
 	.string "touching it.\p"
 	.string "They also say you should never, ever\n"
 	.string "bring up his daughter.$"
@@ -660,7 +661,7 @@ MossdeepCity_Text_CasseroleInColor:
 	.string "casserole.$"
 
 MossdeepCity_Text_GymSignInColor:
-	.string "WESTVILLE POKéMON GYM\n"
+	.string "SCARLET's HIDEOUT\n"
 	.string "LEADER: SCARLET\p"
 	.string "“The mother who dreamed up a town!”$"
 
@@ -671,7 +672,7 @@ MossdeepCity_Text_CitySignInColor:
 
 MossdeepCity_Text_ScottInColor:
 	.string "SCOTT: {PLAYER}! That was YOU?\p"
-	.string "I only came to see the GYM LEADER. Next\n"
+	.string "I only came to see the LEADER. Next\n"
 	.string "thing I know, I'm the funny uncle!\p"
 	.string "I had a catchphrase!\p"
 	.string "I don't want to talk about it.$"

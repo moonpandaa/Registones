@@ -127,17 +127,17 @@ RustboroCity_Gym_Text_GymGuideAdvice:
 	.string "That's settled, then! We'll aim for the\n"
 	.string "POKéMON CHAMPIONSHIP together!\p"
 	.string "It's your job as a TRAINER to collect\n"
-	.string "GYM BADGES, am I right?\p"
-	.string "But GYM LEADERS aren't pushovers!\p"
+	.string "BADGES, am I right?\p"
+	.string "But LEADERS aren't pushovers!\p"
 	.string "And that's where I come in!\n"
 	.string "I'm here to provide expert advice!\p"
-	.string "MASTERS, the GYM LEADER, uses\n"
-	.string "NORMAL-type POKéMON that copy\l"
-	.string "your own moves right back at you.\p"
+	.string "MASTERS, the LEADER, uses NORMAL-type\n"
+	.string "POKéMON that copy your own moves right\l"
+	.string "back at you.\p"
 	.string "Hit hard with FIGHTING-type moves,\n"
 	.string "and switch up your strategy!\p"
-	.string "Come see me afterwards, if you beat\n"
-	.string "the GYM LEADER.\p"
+	.string "Come see me afterwards, if you beat the\n"
+	.string "LEADER.\p"
 	.string "Well, go for it!$"
 
 RustboroCity_Gym_Text_GymGuidePostVictory:
@@ -153,8 +153,8 @@ RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "That's got to feel awesome!$"
 
 RustboroCity_Gym_Text_JoshIntro:
-	.string "Don't take us GYM TRAINERS lightly!\n"
-	.string "I'll show you why we're better!$"
+	.string "Don't take us MASTERS's TRAINERS\n"
+	.string "lightly! I'll show you why we're better!$"
 
 RustboroCity_Gym_Text_JoshDefeat:
 	.string "You were too good for me…$"
@@ -229,10 +229,10 @@ RustboroCity_Gym_Text_RoxannePostBattle:
 	.string "all your moves. Count on it.$"
 
 RustboroCity_Gym_Text_GymStatue:
-	.string "EXPO CITY POKéMON GYM$"
+	.string "MASTERS's HIDEOUT$"
 
 RustboroCity_Gym_Text_GymStatueCertified:
-	.string "EXPO CITY POKéMON GYM\p"
+	.string "MASTERS's HIDEOUT\p"
 	.string "MASTERS'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 
@@ -246,20 +246,21 @@ RustboroCity_Gym_Text_RoxanneRegisterCall:
 	.string "TRAINERS at an incredible clip.\p"
 	.string "Well, I'd rather not think that\n"
 	.string "I can't beat you.\p"
-	.string "I promise, I will shape up my GYM\n"
-	.string "so that you may challenge us again.\p"
+	.string "I promise, I will shape up my\n"
+	.string "HIDEOUT so that you may challenge\l"
+	.string "us again.\p"
 	.string "I hope you'll be looking forward to\n"
 	.string "that occasion as much as me!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
 
 RustboroCity_Gym_Text_RegisteredRoxanne:
-	.string "Registered GYM LEADER MASTERS\n"
-	.string "in the POKéNAV.$"
+	.string "Registered LEADER MASTERS in the\n"
+	.string "POKéNAV.$"
 
 RustboroCity_Gym_Text_RoxannePreRematch:
 	.string "MASTERS: I'm so glad to see you again.\n"
-	.string "I'm MASTERS, the GYM LEADER here.\p"
+	.string "I'm MASTERS, the LEADER here.\p"
 	.string "I'm sure we've both experienced many\n"
 	.string "battles since we last met.\p"
 	.string "I would like to see how much better\n"
@@ -277,7 +278,7 @@ RustboroCity_Gym_Text_RoxannePostRematch:
 
 RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons:
 	.string "MASTERS: I'm so glad to see you again.\n"
-	.string "I'm MASTERS, the GYM LEADER here.\p"
+	.string "I'm MASTERS, the LEADER here.\p"
 	.string "I'm sure we've both experienced many\n"
 	.string "battles since we last met.\p"
 	.string "I would like to see how much better\n"
@@ -295,6 +296,6 @@ RustboroCity_Gym_Text_ExplainMastersMask:
 	.string "Copied that trick from a sniper.$"
 
 RustboroCity_Gym_Text_GymRule:
-	.string "MASTERS: GYM rule. I've got THREE\n"
+	.string "MASTERS: House rule. I've got THREE\n"
 	.string "POKéMON, so you get THREE too.\p"
 	.string "Pick the three you trust most.$"

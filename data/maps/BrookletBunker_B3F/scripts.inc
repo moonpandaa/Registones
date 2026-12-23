@@ -730,23 +730,23 @@ BrookletBunker_B3F_Text_YoAgain:
 
 
 BrookletBunker_B3F_Text_TheGymGuide:
-	.string "It's the GYM GUIDE.\p"
-	.string "JAMES: From WHICH gym?$"
+	.string "It's the GUIDE. The one who's always\n"
+	.string "waiting by the door.\p"
+	.string "JAMES: By WHICH door?$"
 
 
 BrookletBunker_B3F_Text_AllEight:
-	.string "GYM GUIDE: …All of them. I was in all\n"
-	.string "eight of them.\p"
-	.string "GYM GUIDE: How did I get around so\n"
-	.string "fast? Did I ever SLEEP?$"
+	.string "GUIDE: …All of them. I was in all eight\n"
+	.string "of them.\p"
+	.string "GUIDE: How did I get around so fast?\n"
+	.string "Did I ever SLEEP?$"
 
 
 BrookletBunker_B3F_Text_JustMyJob:
-	.string "GYM GUIDE: I told everybody how to win.\n"
-	.string "And then I came down here, and told HIM\l"
+	.string "GUIDE: I told everybody how to win. And\n"
+	.string "then I came down here, and told HIM\l"
 	.string "who'd won.\p"
-	.string "GYM GUIDE: I thought it was just my\n"
-	.string "JOB.$"
+	.string "GUIDE: I thought it was just my JOB.$"
 
 
 BrookletBunker_B3F_Text_IKeptEveryName:
@@ -821,8 +821,8 @@ BrookletBunker_B3F_Text_PorygonJoined:
 
 
 BrookletBunker_B3F_Text_LetsGoUp:
-	.string "GYM GUIDE: Can we go up? I'd like to see\n"
-	.string "a gym from the OUTSIDE.$"
+	.string "GUIDE: Can we go up? I'd like to see one\n"
+	.string "of those places from the OUTSIDE.$"
 
 
 BrookletBunker_B3F_Text_OptionJames:

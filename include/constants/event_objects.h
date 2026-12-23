@@ -500,6 +500,11 @@ enum
     OBJ_EVENT_GFX_SAND_HEAP, // Registones: SINISTER SIX, things
     OBJ_EVENT_GFX_PETER_NET, // Registones: SINISTER SIX, things
     OBJ_EVENT_GFX_LAST_DROP, // Registones: SINISTER SIX, things
+    OBJ_EVENT_GFX_STATUE_SHEET, // Registones: ZANDAHR
+    OBJ_EVENT_GFX_STATUE_SLIP_BOY, // Registones: ZANDAHR
+    OBJ_EVENT_GFX_STATUE_BOY, // Registones: ZANDAHR
+    OBJ_EVENT_GFX_STATUE_SLIP_GIRL, // Registones: ZANDAHR
+    OBJ_EVENT_GFX_STATUE_GIRL, // Registones: ZANDAHR
     OBJ_EVENT_GFX_HAWK, // Registones: SINISTER SIX
     OBJ_EVENT_GFX_HORN, // Registones: SINISTER SIX
     OBJ_EVENT_GFX_BECK, // Registones: SINISTER SIX
@@ -808,6 +813,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SAND_HEAP                  0x11D5
 #define OBJ_EVENT_PAL_TAG_PETER_NET                  0x11D6
 #define OBJ_EVENT_PAL_TAG_LAST_DROP                  0x11D7
+#define OBJ_EVENT_PAL_TAG_HERO_STATUE                0x11D8
 #define OBJ_EVENT_PAL_TAG_HAWK                       0x11CD
 #define OBJ_EVENT_PAL_TAG_HORN                       0x11CE
 #define OBJ_EVENT_PAL_TAG_BECK                       0x11CF

@@ -10,7 +10,7 @@ PetalburgCity_House2_EventScript_SchoolKid::
 	end
 
 PetalburgCity_House2_Text_NormanBecameGymLeader:
-	.string "DR. OTTO runs our GYM. And the lab\n"
+	.string "DR. OTTO runs the LAIR here. And the lab\n"
 	.string "under it.\p"
 	.string "He's always building something down\n"
 	.string "there. Lately the lights flicker.$"

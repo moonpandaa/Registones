@@ -1300,10 +1300,10 @@ MatchCall_PersonalizedText58::
 
 MatchCall_PersonalizedText59::
 	.string "This is {STR_VAR_1}!\p"
-	.string "I went to OAKTOWN's GYM again\n"
+	.string "I went to ERIK's STRONGHOLD again\n"
 	.string "for training.\p"
-	.string "ERIK, the GYM LEADER, seems\n"
-	.string "to be tougher now.\p"
+	.string "ERIK, the LEADER, seems to be\n"
+	.string "tougher now.\p"
 	.string "Something about being toughened\n"
 	.string "by the dark…\p"
 	.string "But he's still as cool as ever.\n"
@@ -2040,39 +2040,40 @@ MatchCall_Text_Roxanne_Preparing::
 	.string "I've been hard at work retraining\n"
 	.string "since we met.\p"
 	.string "I will still need some more time\n"
-	.string "before I can reopen the GYM.\p"
-	.string "But when I do, please visit my GYM\n"
-	.string "for a rematch!$"
+	.string "before I can reopen the HIDEOUT.\p"
+	.string "But when I do, please visit my\n"
+	.string "HIDEOUT for a rematch!$"
 
 MatchCall_Text_Roxanne_PreparingPostGame::
 	.string "MASTERS: Is this {PLAYER}?\n"
 	.string "Congratulations!\l"
 	.string "I've been hearing about you!\p"
 	.string "As for me, I need some more time\n"
-	.string "before I can reopen the GYM.\p"
-	.string "But when I do, please visit my GYM\n"
-	.string "for a rematch!$"
+	.string "before I can reopen the HIDEOUT.\p"
+	.string "But when I do, please visit my\n"
+	.string "HIDEOUT for a rematch!$"
 
 MatchCall_Text_Roxanne_RematchReady::
-	.string "MASTERS: {PLAYER}!\n"
-	.string "My GYM is ready!\p"
+	.string "MASTERS: {PLAYER}! My HIDEOUT is\n"
+	.string "ready!\p"
 	.string "Please visit EXPO CITY whenever\n"
 	.string "you can!$"
 
 MatchCall_Text_Roxanne_PostRematch::
-	.string "MASTERS: At the EXPO GYM,\n"
-	.string "the fact that we battled, {PLAYER},\l"
-	.string "is a matter of pride.$"
+	.string "MASTERS: At MASTERS's HIDEOUT, the\n"
+	.string "fact that we battled, {PLAYER}, is a\l"
+	.string "matter of pride.$"
 
 MatchCall_Text_Brawly_Preparing::
 	.string "ERIK: Hey, there, {PLAYER}{KUN}!\p"
 	.string "I learned a lot from the battle we\n"
 	.string "had together.\p"
 	.string "I intend to do my training over,\n"
-	.string "then reopen the GYM.\p"
+	.string "then reopen the STRONGHOLD.\p"
 	.string "It's going to take some time before\n"
-	.string "I'm ready to run the GYM again.\p"
-	.string "But if I can reopen the GYM,\n"
+	.string "I'm ready to run the STRONGHOLD\l"
+	.string "again.\p"
+	.string "But if I can reopen the STRONGHOLD,\n"
 	.string "I want you to challenge us again.$"
 
 MatchCall_Text_Brawly_PreparingPostGame::
@@ -2083,13 +2084,14 @@ MatchCall_Text_Brawly_PreparingPostGame::
 	.string "It appears as if I need to work on\n"
 	.string "my training some more.\p"
 	.string "It's going to take some time before\n"
-	.string "I'm ready to run the GYM again.\p"
-	.string "But if I can reopen the GYM,\n"
+	.string "I'm ready to run the STRONGHOLD\l"
+	.string "again.\p"
+	.string "But if I can reopen the STRONGHOLD,\n"
 	.string "I want you to challenge us again.$"
 
 MatchCall_Text_Brawly_RematchReady::
-	.string "ERIK: Hey, {PLAYER}{KUN}!\n"
-	.string "My GYM's ready for action!\p"
+	.string "ERIK: Hey, {PLAYER}{KUN}! My\n"
+	.string "STRONGHOLD's ready for action!\p"
 	.string "Come back to OAKTOWN anytime\n"
 	.string "for another challenge!$"
 
@@ -2102,7 +2104,7 @@ MatchCall_Text_Wattson_Preparing::
 	.string "After you left, I've been redoing\n"
 	.string "my training from scratch.\p"
 	.string "I'd say I could use a wee bit more\n"
-	.string "time to reopen my GYM.\p"
+	.string "time to reopen my HIDEOUT.\p"
 	.string "You'll have to wait till then!\n"
 	.string "Wahahahaha!$"
 
@@ -2113,13 +2115,13 @@ MatchCall_Text_Wattson_PreparingPostGame::
 	.string "It seems I need to retrain some\n"
 	.string "more still.\p"
 	.string "I'd say I could use a wee bit more\n"
-	.string "time to reopen my GYM.\p"
+	.string "time to reopen my HIDEOUT.\p"
 	.string "You'll have to wait till then!\n"
 	.string "Wahahahaha!$"
 
 MatchCall_Text_Wattson_RematchReady::
-	.string "FLINT: Oh, it's you!\n"
-	.string "My GYM's ready!\p"
+	.string "FLINT: Oh, it's you! My HIDEOUT's\n"
+	.string "ready!\p"
 	.string "Visit QUEEN CITY anytime!\n"
 	.string "Wahahahaha!$"
 
@@ -2134,7 +2136,7 @@ MatchCall_Text_Flannery_Preparing::
 	.string "how immature I was.\p"
 	.string "But I'm not done yet!\p"
 	.string "I'm going to redo my training and\n"
-	.string "reopen the GYM.\p"
+	.string "reopen the LAIR.\p"
 	.string "When the time comes, {PLAYER},\n"
 	.string "please challenge us again.$"
 
@@ -2145,13 +2147,13 @@ MatchCall_Text_Flannery_PreparingPostGame::
 	.string "us like the heat of a volcano!\p"
 	.string "Our training is coming along very\n"
 	.string "well here.\p"
-	.string "When the GYM's ready, a mark will\n"
-	.string "appear beside my name in the\l"
-	.string "MATCH CALL list.$"
+	.string "When the LAIR's ready, a mark will\n"
+	.string "appear beside my name in the MATCH\l"
+	.string "CALL list.$"
 
 MatchCall_Text_Flannery_RematchReady::
-	.string "EDDY: Oh, {PLAYER}?\n"
-	.string "Our GYM's ready!\p"
+	.string "EDDY: Oh, {PLAYER}? Our LAIR's\n"
+	.string "ready!\p"
 	.string "Come to FRISCO SPRINGS for a soak\n"
 	.string "in the hot spring and a challenge!$"
 
@@ -2253,11 +2255,12 @@ MatchCall_Text_May1::
 MatchCall_Text_May2::
 	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
 	.string "You know how little towns like\n"
-	.string "OCTAVIA and OAKTOWN have GYMS?\p"
-	.string "For some reason, the big port of\n"
-	.string "HARBOURTON doesn't have a GYM.\p"
-	.string "When they finally build a GYM there,\n"
-	.string "I should apply to be the LEADER.$"
+	.string "OCTAVIA and OAKTOWN have somebody\l"
+	.string "from the BLACKLIST?\p"
+	.string "And a big port like HARBOURTON\n"
+	.string "doesn't have anybody!\p"
+	.string "I should move there and call myself\n"
+	.string "something scary.$"
 
 MatchCall_Text_May3::
 	.string "JAMES: Hi, {PLAYER}{KUN}!\p"
@@ -2326,11 +2329,12 @@ MatchCall_Text_Brendan1::
 MatchCall_Text_Brendan2::
 	.string "JAMES: Hey, {PLAYER}!\p"
 	.string "I don't get how little towns like\n"
-	.string "OCTAVIA and OAKTOWN have GYMS.\p"
-	.string "I mean, not when the big port of\n"
-	.string "HARBOURTON doesn't have a GYM.\p"
-	.string "When they finally build a GYM there,\n"
-	.string "I should apply to be the LEADER.$"
+	.string "OCTAVIA and OAKTOWN have somebody\l"
+	.string "from the BLACKLIST.\p"
+	.string "And a big port like HARBOURTON\n"
+	.string "doesn't have anybody!\p"
+	.string "I should move there and call myself\n"
+	.string "something scary.$"
 
 MatchCall_Text_Brendan3::
 	.string "JAMES: Yo, {PLAYER}!\p"
@@ -2490,7 +2494,7 @@ MatchCall_Text_Scott6::
 	.string "SCOTT: Hi, hi, {PLAYER}{KUN}!\p"
 	.string "You know that you can challenge\n"
 	.string "the POKéMON LEAGUE when you've\l"
-	.string "collected all the GYM BADGES?\p"
+	.string "collected all the BADGES?\p"
 	.string "With your talent, becoming the\n"
 	.string "CHAMPION isn't a pipe dream.\p"
 	.string "But did you know?\n"
@@ -2564,9 +2568,9 @@ MatchCall_Text_Norman_PreparingPostGame::
 MatchCall_Text_Norman_RematchReady::
 	.string "DAD: Hm? {PLAYER}?\n"
 	.string "Good timing!\p"
-	.string "DR. OTTO asked about you today.\n"
-	.string "He wants a rematch.\p"
-	.string "He's waiting in the OCTAVIA GYM.$"
+	.string "DR. OTTO asked about you today. He\n"
+	.string "wants a rematch.\p"
+	.string "He's waiting in his LAIR.$"
 
 MatchCall_Text_Norman_PostRematch::
 	.string "DAD: …You amaze me, {PLAYER}.\n"

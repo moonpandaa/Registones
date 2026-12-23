@@ -532,6 +532,7 @@
 #define FLAG_SIX_NORMAN                     0x1E1 // Registones: NORMAN is beaten, the quest is over
 #define FLAG_SIX_THANKED                    0x1E2 // Registones: PETER gave you the WEB SHOOTERS
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
+#define FLAG_ZANDAHR_SOUP_WAITS FLAG_UNUSED_0x1E3
 
 // Mystery Gift Flags (Unknown)
 #define FLAG_MYSTERY_GIFT_DONE               0x1E4

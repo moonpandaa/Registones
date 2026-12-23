@@ -1153,8 +1153,8 @@ PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
 	.string "OTTO: Hm? A visitor!\p"
 	.string "And with a POKéMON, I see. You must\n"
 	.string "be the new TRAINER from BROOKLET.\p"
-	.string "I'm DR. OTTO, the LEADER of this\n"
-	.string "GYM. Scientist first, though.\p"
+	.string "I'm DR. OTTO, the LEADER of this LAIR.\n"
+	.string "Scientist first, though.\p"
 	.string "Forgive the mess. I'm building a\n"
 	.string "reactor that could power all of\l"
 	.string "TITAN. Clean energy, from the sea.\p"
@@ -1227,7 +1227,7 @@ PetalburgCity_Gym_Text_WallyThankYouBye:
 PetalburgCity_Gym_Text_DadGoCollectBadges:
 	.string "OTTO: Now, {PLAYER}, some advice.\p"
 	.string "Head to EXPO CITY past this town and\n"
-	.string "challenge the GYM LEADER, MASTERS.\p"
+	.string "challenge the LEADER, MASTERS.\p"
 	.string "Then the others, one by one.\n"
 	.string "The BLACKLIST, people call them.\p"
 	.string "I'm on that list too, believe it or\n"
@@ -1342,9 +1342,8 @@ PetalburgCity_Gym_Text_ExplainTentacleArm:
 PetalburgCity_Gym_Text_GymGuideAdvice:
 	.string "Hey, how's it going, CHAMPION-\n"
 	.string "bound {PLAYER}?\p"
-	.string "This GYM is DR. OTTO's lab. Ever\n"
-	.string "since the accident, he's been…\l"
-	.string "different.\p"
+	.string "This LAIR is DR. OTTO's lab. Ever since\n"
+	.string "the accident, he's been… different.\p"
 	.string "His assistants use WATER POKéMON,\n"
 	.string "lots of tentacles and claws. Moves\l"
 	.string "that hit again and again.\p"
@@ -1513,16 +1512,15 @@ PetalburgCity_Gym_Text_EnterOHKORoom:
 	.string "Do you want to go through?$"
 
 PetalburgCity_Gym_Text_EnterGymLeadersRoom:
-	.string "“GYM LEADER'S ROOM\p"
-	.string "“See for yourself what POKéMON await\n"
-	.string "you!” the sign says.\p"
+	.string "“LEADER'S ROOM. See for yourself what\n"
+	.string "POKéMON await you!” the sign says.\p"
 	.string "Do you want to go through?$"
 
 PetalburgCity_Gym_Text_GymStatue:
-	.string "OCTAVIA POKéMON GYM$"
+	.string "DR. OTTO's LAIR$"
 
 PetalburgCity_Gym_Text_GymStatueCertified:
-	.string "OCTAVIA POKéMON GYM\p"
+	.string "DR. OTTO's LAIR\p"
 	.string "OTTO'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"
 

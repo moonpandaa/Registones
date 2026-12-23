@@ -129,13 +129,13 @@ Route110_TrickHousePuzzle2_Text_PaulPostBattle:
 	.string "in this house all by himself.$"
 
 Route110_TrickHousePuzzle2_Text_GeorgiaIntro:
-	.string "I want to make my own GYM one day.\n"
+	.string "I want to make my own HIDEOUT one day.\n"
 	.string "So, I'm studying how to set traps.$"
 
 Route110_TrickHousePuzzle2_Text_GeorgiaDefeat:
 	.string "I didn't study battling enough!$"
 
 Route110_TrickHousePuzzle2_Text_GeorgiaPostBattle:
-	.string "You're strong, aren't you?\n"
-	.string "Maybe even enough to be a GYM LEADER!$"
+	.string "You're strong, aren't you? Maybe even\n"
+	.string "enough to be a LEADER!$"
 

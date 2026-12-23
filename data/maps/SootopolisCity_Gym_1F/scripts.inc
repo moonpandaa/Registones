@@ -299,10 +299,10 @@ EisenCity_Gym_Text_MagnusPostBattle:
 	.string "Tell him I moved the coin.$"
 
 EisenCity_Gym_Text_GymStatue:
-	.string "EISEN CITY POKéMON GYM\p"
+	.string "MAGNUS's STRONGHOLD\p"
 	.string "LEADER: MAGNUS$"
 
 EisenCity_Gym_Text_GymStatueCertified:
-	.string "EISEN CITY POKéMON GYM\p"
+	.string "MAGNUS's STRONGHOLD\p"
 	.string "MAGNUS'S CERTIFIED TRAINERS:\n"
 	.string "{PLAYER}$"

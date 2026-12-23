@@ -882,7 +882,7 @@ MtPyre_Summit_Text_SchmidtWelcome:
 	.string "???: Forgive me. You don't know me\n"
 	.string "without my manners.\p"
 	.string "SCHMIDT: I was a LEADER once. I had a\n"
-	.string "GYM. I had a face.$"
+	.string "STRONGHOLD. I had a face.$"
 
 MtPyre_Summit_Text_SchmidtSenseOfHumor:
 	.string "SCHMIDT: I held up my CUBE, and I told\n"

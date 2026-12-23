@@ -55,7 +55,8 @@ MossdeepCity_PokemonCenter_1F_Text_ScarletInColor:
 	.string "a casserole. Smart.$"
 
 MossdeepCity_PokemonCenter_1F_Text_TerrainShow:
-	.string "The floor in the GYM goes all tingly!\p"
+	.string "The floor in the HIDEOUT goes all\n"
+	.string "tingly!\p"
 	.string "Then the quick moves just don't work!\n"
 	.string "QUICK ATTACK, FAKE OUT, none of them!\p"
 	.string "And then the audience goes “Ohhh!”$"

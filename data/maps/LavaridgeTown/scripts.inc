@@ -279,8 +279,8 @@ LavaridgeTown_EventScript_HerbShopSign::
 
 LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	.string "JAMES: {PLAYER}{KUN}! Long time no see!\p"
-	.string "Oh? While I visited the hot springs,\n"
-	.string "you got the FRISCO SPRINGS GYM BADGE.\p"
+	.string "Oh? While I visited the hot springs, you\n"
+	.string "got the FRISCO SPRINGS BADGE.\p"
 	.string "You must have collected\n"
 	.string "good POKéMON…\l"
 	.string "No, I believe you raised some.\p"
@@ -291,12 +291,12 @@ LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	.string "JAMES: With those GO-GOGGLES, you'll\n"
 	.string "have no trouble getting through the\l"
 	.string "desert near ROUTE 111.\p"
-	.string "But, wow, {PLAYER}{KUN}…\n"
-	.string "Challenging GYMS…\p"
+	.string "But, wow, {PLAYER}{KUN}… You're really going\n"
+	.string "after the whole BLACKLIST…\p"
 	.string "You're trying hard because you don't\n"
 	.string "want to lose to me, I bet!\p"
-	.string "{PLAYER}{KUN}, I think I should challenge\n"
-	.string "your dad in OCTAVIA GYM.\p"
+	.string "I'm going to go and challenge DR. OTTO\n"
+	.string "in OCTAVIA. Wish me luck.\p"
 	.string "See you again!$"
 
 LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
@@ -313,9 +313,8 @@ LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "ROUTE 111.\p"
 	.string "There are POKéMON out there you\n"
 	.string "won't find anywhere else.\p"
-	.string "As for me… I'm going to challenge\n"
-	.string "DR. OTTO, the GYM LEADER of\l"
-	.string "OCTAVIA.\p"
+	.string "As for me… I'm going to challenge DR.\n"
+	.string "OTTO, the LEADER of OCTAVIA.\p"
 	.string "People say he's gotten strange\n"
 	.string "lately. I'll let you know.\p"
 	.string "See you around!$"
@@ -396,10 +395,10 @@ LavaridgeTown_Text_HotSpringsClaims:
 LavaridgeTown_Text_TownSign:
 	.string "FRISCO SPRINGS\p"
 	.string "“Hot springs, hot news, and one\n"
-	.string "very strange GYM LEADER.”$"
+	.string "very strange LEADER.”$"
 
 LavaridgeTown_Text_GymSign:
-	.string "FRISCO SPRINGS POKéMON GYM\n"
+	.string "EDDY's LAIR\n"
 	.string "LEADER: EDDY\l"
 	.string "“We are not done!”$"
 
