@@ -1,6 +1,7 @@
 #include "global.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "evolution_scene.h"
 #include "field_player_avatar.h"
 #include "item.h"
 #include "mail.h"
@@ -72,6 +73,67 @@ void CheckGiftForTheStone(void)
         gSpecialVar_Result = GIFT_NOT_MISSED;
     else
         gSpecialVar_Result = GIFT_ACCEPTED;
+}
+
+static u32 GetUnevolvedRegimonSlot(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_REGIMON && !GetMonData(mon, MON_DATA_IS_EGG))
+            return i;
+    }
+    return PARTY_SIZE;
+}
+
+// VAR_RESULT is LONELY_REGIMON_*: is there a REGIMON that never became anything, and is it here? STR_VAR_1 is its name
+void FindUnevolvedRegimon(void)
+{
+    u32 box, slot = GetUnevolvedRegimonSlot();
+
+    if (slot != PARTY_SIZE)
+    {
+        GetMonNickname(&gParties[B_TRAINER_PLAYER][slot], gStringVar1);
+        gSpecialVar_Result = LONELY_REGIMON_HERE;
+        return;
+    }
+
+    gSpecialVar_Result = LONELY_REGIMON_NONE;
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (slot = 0; slot < IN_BOX_COUNT; slot++)
+        {
+            if (GetBoxMonDataAt(box, slot, MON_DATA_SPECIES) == SPECIES_REGIMON)
+            {
+                GetBoxMonData(GetBoxedMonPtr(box, slot), MON_DATA_NICKNAME, gStringVar1);
+                StringGet_Nickname(gStringVar1);
+                gSpecialVar_Result = LONELY_REGIMON_IN_PC;
+                return;
+            }
+        }
+    }
+}
+
+// Script use: special RegimonBecomesRegisoul; waitstate. It comes back awake, whatever state it was in
+void RegimonBecomesRegisoul(void)
+{
+    u32 hp, slot = GetUnevolvedRegimonSlot();
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+
+    if (slot == PARTY_SIZE)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+
+    hp = GetMonData(mon, MON_DATA_MAX_HP);
+    SetMonData(mon, MON_DATA_HP, &hp);
+    CleanupOverworldWindowsAndTilemaps();
+    gCB2_AfterEvolution = CB2_ReturnToFieldContinueScript;
+    BeginEvolutionScene(mon, SPECIES_REGISOUL, FALSE, slot);
 }
 
 // The POKéMON in slot VAR_0x8004 is gone. Its name stays in the save file, and whatever it held goes back to the player.

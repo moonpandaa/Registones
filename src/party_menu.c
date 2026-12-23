@@ -1608,7 +1608,7 @@ static void HandleChooseMonSelection(u8 taskId, s8 *slotPtr)
             {
                 PlaySE(SE_SELECT);
 
-                if (IsHalfTeamMultiBattle() && partyId >= MULTI_PARTY_SIZE)
+                if (IsMultiBattle() && PlayerAndPartnerSharePartyMenu() && partyId >= MULTI_PARTY_SIZE)
                 {
                     gSelectedMonPartyId = partyId - MULTI_PARTY_SIZE;
                 }
@@ -7583,7 +7583,8 @@ static u8 GetPartyMenuActionsTypeInBattle(struct Pokemon *mon)
 
 static bool32 PartyMenuSlotIsMultiPartner(u8 slot)
 {
-    if (!IsHalfTeamMultiBattle())
+    // Registones: teams of three against one big team share the menu too, without being a "half-team" battle
+    if (!IsMultiBattle() || !PlayerAndPartnerSharePartyMenu())
     {
         return FALSE;
     }
@@ -7672,7 +7673,7 @@ static bool8 TrySwitchInPokemon(void)
         return FALSE;
     }
 
-    if (IsHalfTeamMultiBattle() && (battler & BIT_FLANK)) // Half-team multi partner mon
+    if (IsMultiBattle() && PlayerAndPartnerSharePartyMenu() && (battler & BIT_FLANK)) // Half-team multi partner mon
     {
         newSlot = GetBattleSlotFromBattlePartyId(gBattlerPartyIndexes[battler] + MULTI_PARTY_SIZE);
     }

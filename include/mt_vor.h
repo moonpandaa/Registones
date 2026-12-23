@@ -3,6 +3,8 @@
 
 void CheckGiftForTheStone(void);
 void GiveUpChosenMon(void);
+void FindUnevolvedRegimon(void);
+void RegimonBecomesRegisoul(void);
 void BufferGivenUpMon(void);
 void CB2_AfterCreditsScene(void);
 void EndAfterCreditsScene(void);

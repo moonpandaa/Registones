@@ -856,7 +856,7 @@
 #define TRAINER_ALVARO                      849
 #define TRAINER_EVERETT                     850
 #define TRAINER_JONNY                       851 // Registones
-#define TRAINER_LEAF                        852
+#define TRAINER_WADE_POOL                   852 // Registones: WADE in his own story
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
 // Registones: the bunker under the lab

@@ -66,6 +66,11 @@ static const u16 sOutfitColors[OUTFIT_COUNT][GENDER_COUNT][NUM_CLOTHES_COLORS] =
         [MALE]   = {RGB(26, 22, 14), RGB(21, 15, 9), RGB(15, 11, 7), RGB(9, 6, 5), RGB(27, 28, 29), RGB(11, 17, 14), RGB(7, 11, 9), RGB(9, 9, 13), RGB(5, 5, 8), RGB(31, 31, 31)},
         [FEMALE] = {RGB(9, 9, 13), RGB(5, 5, 8), RGB(20, 13, 10), RGB(9, 6, 7), RGB(25, 25, 27), RGB(11, 17, 14), RGB(7, 11, 9), RGB(26, 22, 14), RGB(20, 14, 8), RGB(31, 31, 31)},
     },
+    [OUTFIT_MERC] =
+    {
+        [MALE]   = {RGB(26, 5, 6), RGB(20, 3, 5), RGB(14, 2, 4), RGB(7, 1, 3), RGB(27, 28, 29), RGB(7, 7, 9), RGB(3, 3, 5), RGB(7, 7, 9), RGB(3, 3, 5), RGB(31, 31, 31)},
+        [FEMALE] = {RGB(7, 7, 9), RGB(3, 3, 5), RGB(20, 13, 10), RGB(9, 6, 7), RGB(25, 25, 27), RGB(7, 7, 9), RGB(3, 3, 5), RGB(26, 5, 6), RGB(19, 3, 5), RGB(31, 31, 31)},
+    },
 };
 
 static EWRAM_DATA u16 sOutfitPalette[16] = {0};

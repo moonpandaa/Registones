@@ -219,6 +219,9 @@ MtPyre_Summit_EventScript_StoneHead::
 	setvar VAR_TEMP_2, 0
 	delay 30
 MtPyre_Summit_EventScript_TheQuestion::
+	special FindUnevolvedRegimon
+	call_if_eq VAR_RESULT, LONELY_REGIMON_HERE, MtPyre_Summit_EventScript_NotFinished
+	call_if_eq VAR_RESULT, LONELY_REGIMON_IN_PC, MtPyre_Summit_EventScript_LeftInTheDark
 	msgbox MtPyre_Summit_Text_WhatWouldYouGiveUp, MSGBOX_DEFAULT
 MtPyre_Summit_EventScript_AskAgain::
 	message MtPyre_Summit_Text_TheRules
@@ -288,6 +291,14 @@ MtPyre_Summit_EventScript_GiveSomebodyUp::
 	waitstate
 	releaseall
 	end
+
+MtPyre_Summit_EventScript_NotFinished::
+	msgbox MtPyre_Summit_Text_NotFinished, MSGBOX_DEFAULT
+	return
+
+MtPyre_Summit_EventScript_LeftInTheDark::
+	msgbox MtPyre_Summit_Text_LeftInTheDark, MSGBOX_DEFAULT
+	return
 
 MtPyre_Summit_EventScript_AnEgg::
 	msgbox MtPyre_Summit_Text_AnEgg, MSGBOX_DEFAULT
@@ -987,6 +998,17 @@ MtPyre_Summit_Text_ItLooksBack:
 	.string "you're still there.\p"
 	.string "You are.$"
 
+MtPyre_Summit_Text_NotFinished:
+	.string "It looks past you, at {STR_VAR_1}.\p"
+	.string "“THAT ONE IS STILL EMPTY. IT IS WAITING\n"
+	.string "FOR A SOUL. SOMEBODY WOULD HAVE TO\l"
+	.string "GIVE IT ONE.”$"
+
+MtPyre_Summit_Text_LeftInTheDark:
+	.string "“ONE OF MINE IS IN A BOX, IN THE DARK.\n"
+	.string "IT IS STILL EMPTY. I COULD FILL IT, IF\l"
+	.string "IT WERE HERE. AND IF YOU PAID.”$"
+
 MtPyre_Summit_Text_AnEgg:
 	.string "“IT HASN'T EVEN MET YOU YET.”$"
 
@@ -1048,80 +1070,125 @@ MtPyre_Summit_Text_FogMakesRoom:
 	.string "They weren't there before.$"
 
 MtPyre_Summit_Text_AllThatWay:
-	.string "???: You climbed all that way. Thank\n"
-	.string "you.\p"
-	.string "???: Please, sit down if you're tired. I\n"
-	.string "won't mind.$"
+	.string "???: You walked the whole way up.\p"
+	.string "???: I could hear you coming. You\n"
+	.string "stopped, more than once, so that\l"
+	.string "nobody would be left behind.\p"
+	.string "???: I noticed that.$"
 
 MtPyre_Summit_Text_NotThatKindOfDay:
-	.string "???: No? You're right. It isn't that kind\n"
-	.string "of day.$"
+	.string "???: Look down there a moment, before\n"
+	.string "we begin. I always do.\p"
+	.string "???: Every one of those lights is\n"
+	.string "somebody sitting down to supper.$"
 
 MtPyre_Summit_Text_JamesThatsHim:
 	.string "JAMES: {PLAYER}. That's HIM. That's…\n"
 	.string "HIM.$"
 
 MtPyre_Summit_Text_SayMyName:
-	.string "???: You can say my name, JAMES. It\n"
-	.string "doesn't hurt anybody. I never asked\l"
-	.string "them to whisper.\p"
-	.string "THANATOS: I'm THANATOS.\p"
+	.string "???: You can say my name, JAMES. The\n"
+	.string "whispering was never my idea.\p"
+	.string "THANATOS: THANATOS. There. Nothing\n"
+	.string "happened.\p"
+	.string "THANATOS: People go quiet around the\n"
+	.string "things they don't want to understand.\p"
 	.string "JAMES: …How does he know MY name?\p"
-	.string "THANATOS: You worked for me. I know\n"
-	.string "everybody who works for me.\p"
-	.string "THANATOS: I'm sorry about IVORY. He was\n"
-	.string "always too thorough.$"
+	.string "THANATOS: You carried my orders for a\n"
+	.string "while. You didn't choose to.\p"
+	.string "THANATOS: I learn the name of\n"
+	.string "everybody I owe.$"
 
 MtPyre_Summit_Text_WhatDoYouWant:
 	.string "DR. RICHARDS: What do you WANT them\n"
 	.string "for? All six?\p"
-	.string "THANATOS: My home was green. It was\n"
-	.string "loud, too, like this one. Then there were\l"
-	.string "too many of us, and not enough of\l"
-	.string "anything else.\p"
-	.string "THANATOS: And then, one day, there\n"
-	.string "weren't any of us.$"
+	.string "THANATOS: My world was green, DOCTOR.\n"
+	.string "We had so much of everything that\l"
+	.string "nobody ever counted it.\p"
+	.string "THANATOS: I counted it.$"
 
 MtPyre_Summit_Text_JustEven:
-	.string "THANATOS: I won't watch that twice. So:\n"
-	.string "half. Half of everybody, everywhere.\l"
-	.string "Nobody chooses who.\p"
-	.string "THANATOS: It's the only fair thing\n"
-	.string "anybody ever thought of.\p"
-	.string "DR. RICHARDS: That isn't fair. That's\n"
-	.string "only EVEN.\p"
+	.string "THANATOS: Half of us could have lived. I\n"
+	.string "stood in the square with my numbers,\l"
+	.string "and they told me that I was cruel.\p"
+	.string "THANATOS: They were kind, all of them.\n"
+	.string "They were kind right up to the end.$"
+
+MtPyre_Summit_Text_Hunger:
+	.string "THANATOS: Do you know what hunger\n"
+	.string "sounds like? It's loud, at first.\p"
+	.string "THANATOS: Then one morning it is quiet.\n"
+	.string "And you lie there, and you are grateful\l"
+	.string "for the quiet.\p"
+	.string "THANATOS: Until you understand it.$"
+
+MtPyre_Summit_Text_Half:
+	.string "THANATOS: So. Half. The good and the\n"
+	.string "bad, the rich and the poor. Nobody\l"
+	.string "chooses, so nobody is to blame.\p"
+	.string "DR. RICHARDS: YOU would be to blame.\p"
+	.string "THANATOS: Yes.\p"
+	.string "THANATOS: Somebody has to be. I\n"
+	.string "thought it should be somebody who\l"
+	.string "could carry it.$"
+
+MtPyre_Summit_Text_Planted:
+	.string "DR. RICHARDS: You had all of that in one\n"
+	.string "hand. And you never thought of\l"
+	.string "PLANTING something?\p"
 	.string "THANATOS: … … …\p"
-	.string "THANATOS: Nobody ever put it to me like\n"
-	.string "that. I'll think about it afterwards.$"
+	.string "THANATOS: People have shouted at me\n"
+	.string "for a very long time. Nobody ever asked\l"
+	.string "me that.\p"
+	.string "THANATOS: I'll think about it.\n"
+	.string "Afterwards.$"
+
+MtPyre_Summit_Text_ThankYou:
+	.string "THANATOS: {STR_VAR_1}.\p"
+	.string "THANATOS: Thank you.\p"
+	.string "THANATOS: They will tell you that it\n"
+	.string "gets lighter. It doesn't. You get\l"
+	.string "stronger. It isn't the same thing.\p"
+	.string "JAMES: Don't you talk like you two are\n"
+	.string "the SAME.\p"
+	.string "THANATOS: We aren't. {PLAYER} is allowed\n"
+	.string "to be sorry.$"
+
+MtPyre_Summit_Text_YourChance:
+	.string "THANATOS: When I close it, it's done.\p"
+	.string "THANATOS: You'll want to stop me. In\n"
+	.string "your place, I would want to be given\l"
+	.string "the chance.\p"
+	.string "THANATOS: So get ready. The sun will\n"
+	.string "wait for us.$"
 
 MtPyre_Summit_Text_NotGoingToBeMe:
 	.string "MORA: It isn't going to be me.$"
 
 MtPyre_Summit_Text_ThisChildMadeSure:
-	.string "THANATOS: No, MORA. This child made sure\n"
-	.string "of that.$"
+	.string "THANATOS: No, MORA. Not today. This\n"
+	.string "child saw to that.$"
 
 MtPyre_Summit_Text_WhatWasItsName:
 	.string "THANATOS: I came here to pay for it,\n"
-	.string "too, {PLAYER}. You got here first.\p"
-	.string "THANATOS: What was its name?\p"
-	.string "THANATOS: {STR_VAR_1}. That's a good\n"
-	.string "name. I'll remember it.\p"
-	.string "JAMES: Don't you say that name. Don't\n"
-	.string "you DARE.\p"
-	.string "THANATOS: …You're right. That was rude\n"
-	.string "of me.$"
+	.string "{PLAYER}. I had been getting ready\l"
+	.string "for years.\p"
+	.string "THANATOS: And then I felt somebody\n"
+	.string "else do it first.\p"
+	.string "THANATOS: Would you tell me the name?$"
 
 MtPyre_Summit_Text_IMeantItToBe:
-	.string "THANATOS: No, MORA. It isn't.\p"
-	.string "THANATOS: I meant it to be. I want to be\n"
-	.string "honest about that.$"
+	.string "THANATOS: It was going to be you, MORA.\n"
+	.string "I won't insult you by saying it wasn't.\p"
+	.string "THANATOS: The stone asks for what you\n"
+	.string "love. My list is two names long.$"
 
 MtPyre_Summit_Text_YouSaidNo:
-	.string "THANATOS: You told it no, {PLAYER}, and\n"
-	.string "it gave you the stone. I didn't know\l"
-	.string "that you could do that.\p"
-	.string "THANATOS: I never even thought to ask.$"
+	.string "THANATOS: And you, {PLAYER}. It asked\n"
+	.string "you, and you told it no.\p"
+	.string "THANATOS: All those years of people\n"
+	.string "climbing up here, and we only ever\l"
+	.string "argued about the price.$"
 
 MtPyre_Summit_Text_MayI:
 	.string "THANATOS: May I?$"
@@ -1136,24 +1203,27 @@ MtPyre_Summit_Text_BagIsLighter:
 MtPyre_Summit_Text_StaysDark:
 	.string "He puts the orange one in last. It\n"
 	.string "stays dark.\p"
-	.string "THANATOS: It won't answer me. …No. Of\n"
-	.string "course not. You're the one who paid for\l"
-	.string "it.\p"
-	.string "THANATOS: Then five will have to do.$"
+	.string "THANATOS: …No. It won't know me. It\n"
+	.string "belongs to the one who did the grieving.\p"
+	.string "THANATOS: Five, then. Five will be\n"
+	.string "slower. I'm in no hurry.$"
 
 MtPyre_Summit_Text_ItWantsToBePaid:
 	.string "He puts the orange one in last. It\n"
 	.string "stays dark.\p"
-	.string "THANATOS: You had to win it. I have to\n"
-	.string "buy it. …I know. I know what you want.$"
+	.string "THANATOS: It gave itself to you. It\n"
+	.string "won't do that for me.\p"
+	.string "THANATOS: …I know. I know what\n"
+	.string "you want.$"
 
 MtPyre_Summit_Text_TheDayIFoundYou:
 	.string "THANATOS: You both ran from me. I was\n"
 	.string "angry for an hour. Then I was glad.\p"
-	.string "THANATOS: That's how I knew what this\n"
-	.string "would really cost.\p"
+	.string "THANATOS: That was how I found out\n"
+	.string "what this would cost.\p"
 	.string "THANATOS: Take the day I found them.\n"
-	.string "Take every day after that.\p"
+	.string "And the day after it. Take every one\l"
+	.string "of them.\p"
 	.string "NUCLEA: FATHER. Don't.$"
 
 MtPyre_Summit_Text_Father:
@@ -1169,13 +1239,11 @@ MtPyre_Summit_Text_HeDoesntKnowUs:
 	.string "MORA: …I know. I heard him.$"
 
 MtPyre_Summit_Text_CloseThisHand:
-	.string "THANATOS: There. It's heavier than I\n"
-	.string "thought it would be.\p"
-	.string "THANATOS: When I close this hand, it's\n"
-	.string "done. If you want to stop me, you\l"
-	.string "should be allowed to try.\p"
-	.string "THANATOS: It's only fair. Get your\n"
-	.string "POKéMON ready. I'll wait.$"
+	.string "THANATOS: There.\p"
+	.string "THANATOS: It's strange. You carry a\n"
+	.string "thing your whole life. And when you get\l"
+	.string "there, you are only standing on a hill,\l"
+	.string "with a tired hand.$"
 
 MtPyre_Summit_Text_IsThatAllowed:
 	.string "JAMES: He's… he's WAITING for us? Is\n"
@@ -1211,9 +1279,8 @@ MtPyre_Summit_Text_AreYouReady:
 	.string "THANATOS: Are you ready?$"
 
 MtPyre_Summit_Text_TakeYourTime:
-	.string "THANATOS: Take your time. I once waited\n"
-	.string "eleven years for somebody to write\l"
-	.string "back.$"
+	.string "THANATOS: Then take your time. Nobody\n"
+	.string "should be hurried into a thing like this.$"
 
 MtPyre_Summit_Text_LastStop:
 	.string "JAMES: I'm with you, {PLAYER}. All the\n"
@@ -1224,16 +1291,17 @@ MtPyre_Summit_Text_ChooseThree:
 	.string "three of his own.$"
 
 MtPyre_Summit_Text_ThanatosDefeat:
-	.string "…Oh.\n"
-	.string "So that's what that's like.$"
+	.string "…Ah.\n"
+	.string "So there was another answer.$"
 
 MtPyre_Summit_Text_NeverLostBefore:
 	.string "THANATOS: … … …\p"
-	.string "THANATOS: I've never lost before. What\n"
-	.string "happens now?\p"
-	.string "JAMES: Um. Usually you give us some\n"
-	.string "money.\p"
-	.string "THANATOS: …I don't have any money.$"
+	.string "THANATOS: I was sure. I want you to\n"
+	.string "know that. I would never have done any\l"
+	.string "of it if I had not been sure.\p"
+	.string "JAMES: That's the scary part.\p"
+	.string "THANATOS: Yes. I'm beginning to think\n"
+	.string "so too.$"
 
 MtPyre_Summit_Text_GetBack:
 	.string "A crack runs across the gauntlet.\p"
@@ -1263,24 +1331,27 @@ MtPyre_Summit_Text_TheyreGoingHome:
 	.string "to wear them again. Not like that.$"
 
 MtPyre_Summit_Text_StillLoud:
-	.string "THANATOS: All that way. And it's still so\n"
-	.string "loud down there.$"
+	.string "THANATOS: All those lights. And all\n"
+	.string "that noise.$"
 
 MtPyre_Summit_Text_ListenToIt:
 	.string "THANATOS: …Listen to it, though.\p"
 	.string "THANATOS: It doesn't sound hungry.\p"
-	.string "JAMES: That's just people. And POKéMON.\n"
-	.string "It's always like that.\p"
-	.string "THANATOS: Is it?$"
+	.string "JAMES: That's just supper. It always\n"
+	.string "sounds like that.\p"
+	.string "THANATOS: Does it?\p"
+	.string "THANATOS: I never stayed for supper.$"
 
 MtPyre_Summit_Text_GoodbyePaid:
 	.string "THANATOS: MORA. NUCLEA. I told you that\n"
 	.string "only one of you could be the best.\p"
-	.string "THANATOS: That was a lie. I just didn't\n"
-	.string "know what to do with two.\p"
+	.string "THANATOS: That was a lie. I didn't know\n"
+	.string "how to love two things at once, so I\l"
+	.string "made it a contest.\p"
 	.string "NUCLEA: Don't come back.\p"
-	.string "THANATOS: No. I think I'd like to sit\n"
-	.string "down now. Somewhere green.$"
+	.string "THANATOS: No.\p"
+	.string "THANATOS: DOCTOR. I'm going to find out\n"
+	.string "if anything still grows there.$"
 
 MtPyre_Summit_Text_KindEyes:
 	.string "THANATOS: You have kind eyes, young\n"
@@ -1291,10 +1362,12 @@ MtPyre_Summit_Text_IHadASister:
 	.string "MORA: …No. But I had a sister.$"
 
 MtPyre_Summit_Text_SomewhereGreen:
-	.string "THANATOS: That's good. Everybody\n"
-	.string "should have somebody.\p"
-	.string "THANATOS: I think I'd like to sit down\n"
-	.string "now. Somewhere green.$"
+	.string "THANATOS: That's good. Keep her.\p"
+	.string "THANATOS: Somebody asked me something\n"
+	.string "today, about planting. I think it was\l"
+	.string "important.\p"
+	.string "THANATOS: I'd like to go and find out if\n"
+	.string "anything still grows there.$"
 
 MtPyre_Summit_Text_WhatDoWeDoNow:
 	.string "NUCLEA: What do we do now?\p"

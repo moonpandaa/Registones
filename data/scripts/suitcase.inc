@@ -14,6 +14,7 @@ EventScript_Suitcase::
 	call_if_set FLAG_GOT_CREW_OUTFIT, Suitcase_EventScript_PushCrew
 	call_if_set FLAG_DINNER_DONE, Suitcase_EventScript_PushFamily
 	call_if_set FLAG_GOT_LEGEND_OUTFIT, Suitcase_EventScript_PushLegend
+	call_if_set FLAG_GOT_MERC_OUTFIT, Suitcase_EventScript_PushMerc
 	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	closemessage
 	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Suitcase_EventScript_Close
@@ -54,6 +55,10 @@ Suitcase_EventScript_PushCrew:
 	dynmultipush Suitcase_Text_Crew, OUTFIT_CREW
 	return
 
+Suitcase_EventScript_PushMerc:
+	dynmultipush Suitcase_Text_Merc, OUTFIT_MERC
+	return
+
 Suitcase_EventScript_PushLegend:
 	dynmultipush Suitcase_Text_Legend, OUTFIT_LEGEND
 	return
@@ -74,6 +79,7 @@ Suitcase_EventScript_BufferOutfit:
 	call_if_eq VAR_OUTFIT, OUTFIT_CREW, Suitcase_EventScript_BufferCrew
 	call_if_eq VAR_OUTFIT, OUTFIT_FAMILY, Suitcase_EventScript_BufferFamily
 	call_if_eq VAR_OUTFIT, OUTFIT_LEGEND, Suitcase_EventScript_BufferLegend
+	call_if_eq VAR_OUTFIT, OUTFIT_MERC, Suitcase_EventScript_BufferMerc
 	return
 
 Suitcase_EventScript_BufferClassic:
@@ -112,6 +118,10 @@ Suitcase_EventScript_BufferCrew:
 	bufferstring STR_VAR_1, Suitcase_Text_Crew
 	return
 
+Suitcase_EventScript_BufferMerc:
+	bufferstring STR_VAR_1, Suitcase_Text_Merc
+	return
+
 Suitcase_EventScript_BufferLegend:
 	bufferstring STR_VAR_1, Suitcase_Text_Legend
 	return
@@ -146,6 +156,9 @@ Suitcase_Text_Gamma:
 
 Suitcase_Text_Crew:
 	.string "CREW$"
+
+Suitcase_Text_Merc:
+	.string "MERC$"
 
 Suitcase_Text_Legend:
 	.string "LEGEND$"

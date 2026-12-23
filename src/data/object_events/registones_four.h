@@ -99,3 +99,48 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Susan = {
     .images = sPicTable_Susan,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+const u32 gObjectEventPic_Franklin[] = INCGFX_U32("graphics/object_events/pics/people/registones/franklin.png", ".4bpp", "-mwidth 2 -mheight 2");
+
+static const struct SpriteFrameImage sPicTable_Franklin[] = {
+    overworld_frame(gObjectEventPic_Franklin, 2, 2, 0),
+    overworld_frame(gObjectEventPic_Franklin, 2, 2, 1),
+};
+
+static const union AnimCmd sAnim_Franklin[] =
+{
+    ANIMCMD_FRAME(0, 50),
+    ANIMCMD_FRAME(0, 50),
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_FRAME(0, 10),
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_Franklin[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_Franklin,
+    [ANIM_STD_FACE_NORTH] = sAnim_Franklin,
+    [ANIM_STD_FACE_WEST] = sAnim_Franklin,
+    [ANIM_STD_FACE_EAST] = sAnim_Franklin,
+};
+
+// He sits, and he shares JONNY's colors
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Franklin = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JONNY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Franklin,
+    .images = sPicTable_Franklin,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

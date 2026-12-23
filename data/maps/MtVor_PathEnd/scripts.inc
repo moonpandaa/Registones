@@ -109,9 +109,10 @@ MtVor_PathEnd_EventScript_HeComes::
 	playbgm MUS_SEALED_CHAMBER, FALSE
 	msgbox MtPyre_Summit_Text_AllThatWay, MSGBOX_DEFAULT
 	closemessage
-	delay 50
+	delay 60
 	msgbox MtPyre_Summit_Text_NotThatKindOfDay, MSGBOX_DEFAULT
 	closemessage
+	delay 90
 	applymovement LOCALID_PATH_END_JAMES, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	msgbox MtPyre_Summit_Text_JamesThatsHim, MSGBOX_DEFAULT
@@ -120,10 +121,30 @@ MtVor_PathEnd_EventScript_HeComes::
 	waitmovement 0
 	msgbox MtPyre_Summit_Text_SayMyName, MSGBOX_DEFAULT
 	closemessage
-	delay 20
+	delay 40
 	msgbox MtPyre_Summit_Text_WhatDoYouWant, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	applymovement LOCALID_PATH_END_THANATOS, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	delay 40
+	msgbox MtPyre_Summit_Text_Hunger, MSGBOX_DEFAULT
+	closemessage
+	delay 90
 	msgbox MtPyre_Summit_Text_JustEven, MSGBOX_DEFAULT
 	closemessage
+	delay 60
+	applymovement LOCALID_PATH_END_THANATOS, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	delay 30
+	msgbox MtPyre_Summit_Text_Half, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	applymovement LOCALID_PATH_END_RICHARDS, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	msgbox MtPyre_Summit_Text_Planted, MSGBOX_DEFAULT
+	closemessage
+	delay 40
 	@ the sisters
 	setobjectxyperm LOCALID_PATH_END_NUCLEA, 8, 13
 	setobjectxyperm LOCALID_PATH_END_MORA, 8, 14
@@ -177,6 +198,9 @@ MtVor_PathEnd_EventScript_HeComes::
 	waitmovement 0
 	msgbox MtPyre_Summit_Text_CloseThisHand, MSGBOX_DEFAULT
 	closemessage
+	delay 80
+	msgbox MtPyre_Summit_Text_YourChance, MSGBOX_DEFAULT
+	closemessage
 	delay 30
 	applymovement LOCALID_CAMERA, Common_Movement_WalkDown
 	waitmovement 0
@@ -207,6 +231,10 @@ MtVor_PathEnd_EventScript_WhatWasItsName::
 	delay 20
 	special BufferGivenUpMon
 	msgbox MtPyre_Summit_Text_WhatWasItsName, MSGBOX_DEFAULT
+	closemessage
+	delay 90
+	special BufferGivenUpMon
+	msgbox MtPyre_Summit_Text_ThankYou, MSGBOX_DEFAULT
 	closemessage
 	return
 
@@ -484,7 +512,7 @@ MtVor_PathEnd_EventScript_TheEnd::
 	delay 60
 	msgbox MtPyre_Summit_Text_ListenToIt, MSGBOX_DEFAULT
 	closemessage
-	delay 40
+	delay 90
 	applymovement LOCALID_PATH_END_THANATOS, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	delay 30

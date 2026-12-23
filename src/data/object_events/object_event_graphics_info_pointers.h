@@ -165,6 +165,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Susan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ManInPeril;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ManInPerilHead;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Franklin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SoulHead;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ThanatosHole;
@@ -780,6 +781,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MAN_IN_PERIL] = &gObjectEventGraphicsInfo_ManInPeril,
     [OBJ_EVENT_GFX_MAN_IN_PERIL_HEAD] = &gObjectEventGraphicsInfo_ManInPerilHead,
     [OBJ_EVENT_GFX_PIET] = &gObjectEventGraphicsInfo_Piet,
+    [OBJ_EVENT_GFX_FRANKLIN] = &gObjectEventGraphicsInfo_Franklin,
     [OBJ_EVENT_GFX_GREY_MACHAMP] = &gObjectEventGraphicsInfo_GreyMachamp, // Registones
     [OBJ_EVENT_GFX_GIANT_HAND] = &gObjectEventGraphicsInfo_GiantHand, // Registones
     [OBJ_EVENT_GFX_IVORY_PIECE] = &gObjectEventGraphicsInfo_IvoryPiece, // Registones

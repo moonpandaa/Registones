@@ -190,6 +190,36 @@ const u16 gMetatileAttributes_Dinner[] = INCBIN_U16("data/tilesets/primary/dinne
 const u16 gMetatiles_DinnerFar[] = INCBIN_U16("data/tilesets/secondary/dinner/metatiles.bin");
 const u16 gMetatileAttributes_DinnerFar[] = INCBIN_U16("data/tilesets/secondary/dinner/metatile_attributes.bin");
 
+const u16 gMetatiles_WadePage1[] = INCBIN_U16("data/tilesets/primary/wade_page1/metatiles.bin");
+const u16 gMetatileAttributes_WadePage1[] = INCBIN_U16("data/tilesets/primary/wade_page1/metatile_attributes.bin");
+
+const u16 gMetatiles_WadePage1Far[] = INCBIN_U16("data/tilesets/secondary/wade_page1/metatiles.bin");
+const u16 gMetatileAttributes_WadePage1Far[] = INCBIN_U16("data/tilesets/secondary/wade_page1/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeLava[] = INCBIN_U16("data/tilesets/primary/wade_lava/metatiles.bin");
+const u16 gMetatileAttributes_WadeLava[] = INCBIN_U16("data/tilesets/primary/wade_lava/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeLavaFar[] = INCBIN_U16("data/tilesets/secondary/wade_lava/metatiles.bin");
+const u16 gMetatileAttributes_WadeLavaFar[] = INCBIN_U16("data/tilesets/secondary/wade_lava/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeWrong[] = INCBIN_U16("data/tilesets/primary/wade_wrong/metatiles.bin");
+const u16 gMetatileAttributes_WadeWrong[] = INCBIN_U16("data/tilesets/primary/wade_wrong/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeWrongFar[] = INCBIN_U16("data/tilesets/secondary/wade_wrong/metatiles.bin");
+const u16 gMetatileAttributes_WadeWrongFar[] = INCBIN_U16("data/tilesets/secondary/wade_wrong/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeMaze[] = INCBIN_U16("data/tilesets/primary/wade_maze/metatiles.bin");
+const u16 gMetatileAttributes_WadeMaze[] = INCBIN_U16("data/tilesets/primary/wade_maze/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeMazeFar[] = INCBIN_U16("data/tilesets/secondary/wade_maze/metatiles.bin");
+const u16 gMetatileAttributes_WadeMazeFar[] = INCBIN_U16("data/tilesets/secondary/wade_maze/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeCastle[] = INCBIN_U16("data/tilesets/primary/wade_castle/metatiles.bin");
+const u16 gMetatileAttributes_WadeCastle[] = INCBIN_U16("data/tilesets/primary/wade_castle/metatile_attributes.bin");
+
+const u16 gMetatiles_WadeCastleFar[] = INCBIN_U16("data/tilesets/secondary/wade_castle/metatiles.bin");
+const u16 gMetatileAttributes_WadeCastleFar[] = INCBIN_U16("data/tilesets/secondary/wade_castle/metatile_attributes.bin");
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

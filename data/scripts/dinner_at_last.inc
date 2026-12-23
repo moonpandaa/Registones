@@ -585,8 +585,13 @@ DinnerAtLast_EventScript_JonnyNoRoom::
 
 DinnerAtLast_EventScript_JonnyAfter::
 	msgbox DinnerAtLast_Text_JonnyAfter, MSGBOX_DEFAULT
+	call_if_set FLAG_DINNER_DONE, DinnerAtLast_EventScript_WhyAFive
 	release
 	end
+
+DinnerAtLast_EventScript_WhyAFive::
+	msgbox DinnerAtLast_Text_WhyAFive, MSGBOX_DEFAULT
+	return
 
 DinnerAtLast_Movement_JonnyReady:
 	jump_in_place_down
@@ -818,6 +823,12 @@ DinnerAtLast_Text_TellHimYes:
 DinnerAtLast_Text_JonnyNoRoom:
 	.string "JONNY: You've got no room for him!\n"
 	.string "Clear some space and come see me.$"
+
+DinnerAtLast_Text_WhyAFive:
+	.string "JONNY: Oh, the 5? That's how many of us\n"
+	.string "there are.\p"
+	.string "You haven't met FRANKLIN? He's in the\n"
+	.string "lab. Don't let him near your fingers.$"
 
 DinnerAtLast_Text_JonnyAfter:
 	.string "JONNY: How's the little guy? Is he on\n"
@@ -1121,3 +1132,84 @@ DinnerAtLast_Text_TheNewPhoto:
 	.string "around a table, and too much pizza.\p"
 	.string "On the back, someone wrote: “Nine years\n"
 	.string "late.”$"
+
+@ ------------------------------------------------------------------ the fifth one. He can't do anything
+DinnerAtLast_EventScript_PlaceFranklin::
+	clearflag FLAG_TEMP_1C
+	return
+
+DinnerAtLast_EventScript_Franklin::
+	lock
+	goto_if_unset FLAG_MET_FRANKLIN, DinnerAtLast_EventScript_MeetFranklin
+	random 5
+	switch VAR_RESULT
+	case 0, DinnerAtLast_EventScript_FranklinFinger
+	case 1, DinnerAtLast_EventScript_FranklinBall
+	case 2, DinnerAtLast_EventScript_FranklinSleeps
+	case 3, DinnerAtLast_EventScript_FranklinShoe
+	msgbox DinnerAtLast_Text_FranklinBa, MSGBOX_DEFAULT
+	release
+	end
+
+DinnerAtLast_EventScript_MeetFranklin::
+	msgbox DinnerAtLast_Text_ABaby, MSGBOX_DEFAULT
+	setflag FLAG_MET_FRANKLIN
+	goto_if_set FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH, DinnerAtLast_EventScript_FranklinBa
+	msgbox DinnerAtLast_Text_ThatsFranklin, MSGBOX_DEFAULT
+DinnerAtLast_EventScript_FranklinBa::
+	msgbox DinnerAtLast_Text_FranklinBa, MSGBOX_DEFAULT
+	release
+	end
+
+DinnerAtLast_EventScript_FranklinFinger::
+	msgbox DinnerAtLast_Text_FranklinFinger, MSGBOX_DEFAULT
+	release
+	end
+
+DinnerAtLast_EventScript_FranklinBall::
+	msgbox DinnerAtLast_Text_FranklinBall, MSGBOX_DEFAULT
+	release
+	end
+
+DinnerAtLast_EventScript_FranklinSleeps::
+	msgbox DinnerAtLast_Text_FranklinSleeps, MSGBOX_DEFAULT
+	release
+	end
+
+DinnerAtLast_EventScript_FranklinShoe::
+	msgbox DinnerAtLast_Text_FranklinShoe, MSGBOX_DEFAULT
+	release
+	end
+
+DinnerAtLast_Text_ABaby:
+	.string "It's a baby in a tiny blue suit.\p"
+	.string "There's a note pinned to him. “Back at\n"
+	.string "six. He bites. Love, SUSAN.”$"
+
+DinnerAtLast_Text_ThatsFranklin:
+	.string "DR. RICHARDS: That's FRANKLIN. He's\n"
+	.string "number five.\p"
+	.string "He can't do anything yet. I've checked\n"
+	.string "twice.\p"
+	.string "He's my favorite person in this whole\n"
+	.string "building.$"
+
+DinnerAtLast_Text_FranklinBa:
+	.string "FRANKLIN: Ba.$"
+
+DinnerAtLast_Text_FranklinFinger:
+	.string "FRANKLIN holds on to your finger.\p"
+	.string "He won't give it back.$"
+
+DinnerAtLast_Text_FranklinBall:
+	.string "FRANKLIN looks at your POKéBALL.\p"
+	.string "He puts it in his mouth. It doesn't fit.\n"
+	.string "He doesn't mind.$"
+
+DinnerAtLast_Text_FranklinSleeps:
+	.string "FRANKLIN fell asleep sitting up.\p"
+	.string "You know better than to move.$"
+
+DinnerAtLast_Text_FranklinShoe:
+	.string "FRANKLIN is only wearing one shoe.\p"
+	.string "He has had it with the other one.$"

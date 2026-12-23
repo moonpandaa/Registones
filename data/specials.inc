@@ -657,6 +657,8 @@ gSpecials::
 	def_special ReloadFieldInNewOutfit
 	def_special Script_DoHoleInTheSkyScene, waitstate=1
 	def_special CheckGiftForTheStone
+	def_special FindUnevolvedRegimon
+	def_special RegimonBecomesRegisoul
 	def_special GiveUpChosenMon
 	def_special BufferGivenUpMon
 	def_special EndAfterCreditsScene

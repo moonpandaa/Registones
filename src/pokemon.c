@@ -5169,7 +5169,7 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_LAB_GUARD:
             return MUS_VS_AQUA_MAGMA;
         case TRAINER_CLASS_WARLORD:
-            return MUS_RG_VS_DEOXYS;
+            return MUS_VS_KYOGRE_GROUDON;
         case TRAINER_CLASS_GUIDE:
         case TRAINER_CLASS_LEADER:
             return MUS_VS_GYM_LEADER;

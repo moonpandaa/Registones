@@ -141,6 +141,11 @@ enum RockSmashResult {
 #define ECLIPSE_LIGHT_PORTAL  1 // from when the eclipse opens until HE has lost
 #define ECLIPSE_LIGHT_MORNING 2 // the sun is back
 
+// Registones: is there a REGIMON that never evolved? (FindUnevolvedRegimon)
+#define LONELY_REGIMON_NONE  0
+#define LONELY_REGIMON_HERE  1
+#define LONELY_REGIMON_IN_PC 2
+
 // Registones: what the stone on MT. VOR thinks of the POKéMON it is shown (CheckGiftForTheStone)
 #define GIFT_ACCEPTED     0
 #define GIFT_CANCELLED    1

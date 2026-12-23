@@ -137,7 +137,7 @@ void SwitchPartyOrderInGameMulti(enum BattlerId battler, enum PartySlot partyId)
         enum BattleTrainer trainer = GetBattlerTrainer(battler);
         enum PartyBattleOrder battlerBattleSlot = PARTY_BATTLE_ORDER_0;
         enum PartyBattleOrder switchinBattleSlot = PARTY_BATTLE_ORDER_0;
-        bool32 halfTeam = IsHalfTeamMultiBattle();
+        bool32 halfTeam = IsMultiBattle() && PlayerAndPartnerSharePartyMenu();
 
         // In 6v6 multis, the partner party is stored in gParties[B_TRAINER_PARTNER]
         // and uses indexes 0-2, but we still use the combined party order.

@@ -179,30 +179,37 @@ Gender: Male
 Music: Male
 AI: Smart Trainer
 
-Staraptor
-Level: 60
-Ability: Intimidate
+Metagross @ Assault Vest
+Level: 64
+Ability: Clear Body
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
-- Close Combat
-- U-turn
-- Quick Attack
+EVs: 252 HP / 252 Atk / 4 SpD
+- Meteor Mash
+- Bullet Punch
+- Hammer Arm
+- Zen Headbutt
 
-Armarouge-Mark-II @ Sitrus Berry
-Level: 61
+Armarouge-Mark-II @ Leftovers
+Level: 65
+Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
 - Flamethrower
 - Flash Cannon
 - Psyshock
 - Aura Sphere
 
-Metagross
-Level: 60
+Dragonite @ Sitrus Berry
+Level: 64
+Ability: Multiscale
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Meteor Mash
-- Zen Headbutt
-- Bullet Punch
-- Rock Slide
+EVs: 252 HP / 252 Atk / 4 Spe
+- Dragon Claw
+- Extreme Speed
+- Fire Punch
+- Superpower
 
 === PARTNER_JAMES_FINAL_EMPOLEON ===
 Name: JAMES
@@ -212,30 +219,37 @@ Gender: Male
 Music: Male
 AI: Smart Trainer
 
-Staraptor
-Level: 60
-Ability: Intimidate
+Metagross @ Assault Vest
+Level: 64
+Ability: Clear Body
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
-- Close Combat
-- U-turn
-- Quick Attack
+EVs: 252 HP / 252 Atk / 4 SpD
+- Meteor Mash
+- Bullet Punch
+- Hammer Arm
+- Zen Headbutt
 
-Empoleon @ Sitrus Berry
-Level: 61
+Empoleon @ Leftovers
+Level: 65
+Modest Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 SpD
 - Hydro Pump
 - Flash Cannon
 - Ice Beam
-- Drill Peck
+- Grass Knot
 
-Metagross
-Level: 60
+Dragonite @ Sitrus Berry
+Level: 64
+Ability: Multiscale
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Meteor Mash
-- Zen Headbutt
-- Bullet Punch
-- Rock Slide
+EVs: 252 HP / 252 Atk / 4 Spe
+- Dragon Claw
+- Extreme Speed
+- Fire Punch
+- Superpower
 
 === PARTNER_JAMES_FINAL_CHESNAUGHT ===
 Name: JAMES
@@ -245,30 +259,37 @@ Gender: Male
 Music: Male
 AI: Smart Trainer
 
-Staraptor
-Level: 60
-Ability: Intimidate
+Metagross @ Assault Vest
+Level: 64
+Ability: Clear Body
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Brave Bird
-- Close Combat
-- U-turn
-- Quick Attack
+EVs: 252 HP / 252 Atk / 4 SpD
+- Meteor Mash
+- Bullet Punch
+- Hammer Arm
+- Zen Headbutt
 
-Chesnaught @ Sitrus Berry
-Level: 61
+Chesnaught @ Leftovers
+Level: 65
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 SpD
 - Wood Hammer
 - Hammer Arm
 - Stone Edge
 - Spiky Shield
 
-Metagross
-Level: 60
+Dragonite @ Sitrus Berry
+Level: 64
+Ability: Multiscale
+Adamant Nature
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Meteor Mash
-- Zen Headbutt
-- Bullet Punch
-- Rock Slide
+EVs: 252 HP / 252 Atk / 4 Spe
+- Dragon Claw
+- Extreme Speed
+- Fire Punch
+- Superpower
 
 === PARTNER_JAMES_BUNKER_ARMAROUGE ===
 Name: JAMES

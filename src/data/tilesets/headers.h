@@ -756,6 +756,116 @@ const struct Tileset gTileset_DinnerFar =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_WadePage1 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WadePage1,
+    .palettes = gTilesetPalettes_WadePage1,
+    .metatiles = gMetatiles_WadePage1,
+    .metatileAttributes = gMetatileAttributes_WadePage1,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadePage1Far =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WadePage1Far,
+    .palettes = gTilesetPalettes_WadePage1Far,
+    .metatiles = gMetatiles_WadePage1Far,
+    .metatileAttributes = gMetatileAttributes_WadePage1Far,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeLava =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WadeLava,
+    .palettes = gTilesetPalettes_WadeLava,
+    .metatiles = gMetatiles_WadeLava,
+    .metatileAttributes = gMetatileAttributes_WadeLava,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeLavaFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WadeLavaFar,
+    .palettes = gTilesetPalettes_WadeLavaFar,
+    .metatiles = gMetatiles_WadeLavaFar,
+    .metatileAttributes = gMetatileAttributes_WadeLavaFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeWrong =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WadeWrong,
+    .palettes = gTilesetPalettes_WadeWrong,
+    .metatiles = gMetatiles_WadeWrong,
+    .metatileAttributes = gMetatileAttributes_WadeWrong,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeWrongFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WadeWrongFar,
+    .palettes = gTilesetPalettes_WadeWrongFar,
+    .metatiles = gMetatiles_WadeWrongFar,
+    .metatileAttributes = gMetatileAttributes_WadeWrongFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeMaze =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WadeMaze,
+    .palettes = gTilesetPalettes_WadeMaze,
+    .metatiles = gMetatiles_WadeMaze,
+    .metatileAttributes = gMetatileAttributes_WadeMaze,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeMazeFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WadeMazeFar,
+    .palettes = gTilesetPalettes_WadeMazeFar,
+    .metatiles = gMetatiles_WadeMazeFar,
+    .metatileAttributes = gMetatileAttributes_WadeMazeFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeCastle =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WadeCastle,
+    .palettes = gTilesetPalettes_WadeCastle,
+    .metatiles = gMetatiles_WadeCastle,
+    .metatileAttributes = gMetatileAttributes_WadeCastle,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WadeCastleFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WadeCastleFar,
+    .palettes = gTilesetPalettes_WadeCastleFar,
+    .metatiles = gMetatiles_WadeCastleFar,
+    .metatileAttributes = gMetatileAttributes_WadeCastleFar,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

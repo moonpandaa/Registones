@@ -475,6 +475,7 @@ enum
     OBJ_EVENT_GFX_MAN_IN_PERIL, // Registones: "Old Man in Peril"
     OBJ_EVENT_GFX_MAN_IN_PERIL_HEAD, // Registones: "Old Man in Peril"
     OBJ_EVENT_GFX_PIET, // Registones: "Delivery Run"
+    OBJ_EVENT_GFX_FRANKLIN, // Registones: the baby in the lab
     OBJ_EVENT_GFX_GREY_MACHAMP, // Registones
     OBJ_EVENT_GFX_GIANT_HAND, // Registones
     OBJ_EVENT_GFX_IVORY_PIECE, // Registones

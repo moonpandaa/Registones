@@ -1481,6 +1481,241 @@ const u16 gTilesetPalettes_DinnerFar[][16] =
 
 // end Dinner
 
+// Registones: WadePage1
+const u32 gTilesetTiles_WadePage1[] = INCGFX_U32("data/tilesets/primary/wade_page1/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadePage1[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_page1/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WadePage1Far[] = INCGFX_U32("data/tilesets/secondary/wade_page1/tiles.png", ".4bpp.fastSmol", "-num_tiles 475 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadePage1Far[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_page1/palettes/15.pal", ".gbapal"),
+};
+
+// end WadePage1
+
+// Registones: WadeLava
+const u32 gTilesetTiles_WadeLava[] = INCGFX_U32("data/tilesets/primary/wade_lava/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeLava[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_lava/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WadeLavaFar[] = INCGFX_U32("data/tilesets/secondary/wade_lava/tiles.png", ".4bpp.fastSmol", "-num_tiles 485 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeLavaFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_lava/palettes/15.pal", ".gbapal"),
+};
+
+// end WadeLava
+
+// Registones: WadeWrong
+const u32 gTilesetTiles_WadeWrong[] = INCGFX_U32("data/tilesets/primary/wade_wrong/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeWrong[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_wrong/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WadeWrongFar[] = INCGFX_U32("data/tilesets/secondary/wade_wrong/tiles.png", ".4bpp.fastSmol", "-num_tiles 312 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeWrongFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_wrong/palettes/15.pal", ".gbapal"),
+};
+
+// end WadeWrong
+
+// Registones: WadeMaze
+const u32 gTilesetTiles_WadeMaze[] = INCGFX_U32("data/tilesets/primary/wade_maze/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeMaze[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_maze/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WadeMazeFar[] = INCGFX_U32("data/tilesets/secondary/wade_maze/tiles.png", ".4bpp.fastSmol", "-num_tiles 312 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeMazeFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_maze/palettes/15.pal", ".gbapal"),
+};
+
+// end WadeMaze
+
+// Registones: WadeCastle
+const u32 gTilesetTiles_WadeCastle[] = INCGFX_U32("data/tilesets/primary/wade_castle/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeCastle[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/wade_castle/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_WadeCastleFar[] = INCGFX_U32("data/tilesets/secondary/wade_castle/tiles.png", ".4bpp.fastSmol", "-num_tiles 494 -Wnum_tiles");
+
+const u16 gTilesetPalettes_WadeCastleFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/wade_castle/palettes/15.pal", ".gbapal"),
+};
+
+// end WadeCastle
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

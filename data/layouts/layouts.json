@@ -9401,6 +9401,71 @@
       "border_filepath": "data/layouts/LabDinner/border.bin",
       "blockdata_filepath": "data/layouts/LabDinner/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WADES_STORY_PAGE1",
+      "name": "WadesStory_Page1_Layout",
+      "width": 17,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_WadePage1",
+      "secondary_tileset": "gTileset_WadePage1Far",
+      "border_filepath": "data/layouts/WadePage1/border.bin",
+      "blockdata_filepath": "data/layouts/WadePage1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WADES_STORY_LAVA",
+      "name": "WadesStory_Lava_Layout",
+      "width": 17,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_WadeLava",
+      "secondary_tileset": "gTileset_WadeLavaFar",
+      "border_filepath": "data/layouts/WadeLava/border.bin",
+      "blockdata_filepath": "data/layouts/WadeLava/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WADES_STORY_WRONG_WAY",
+      "name": "WadesStory_WrongWay_Layout",
+      "width": 17,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_WadeWrong",
+      "secondary_tileset": "gTileset_WadeWrongFar",
+      "border_filepath": "data/layouts/WadeWrong/border.bin",
+      "blockdata_filepath": "data/layouts/WadeWrong/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WADES_STORY_MAZE",
+      "name": "WadesStory_Maze_Layout",
+      "width": 17,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_WadeMaze",
+      "secondary_tileset": "gTileset_WadeMazeFar",
+      "border_filepath": "data/layouts/WadeMaze/border.bin",
+      "blockdata_filepath": "data/layouts/WadeMaze/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WADES_STORY_CASTLE",
+      "name": "WadesStory_Castle_Layout",
+      "width": 17,
+      "height": 18,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_WadeCastle",
+      "secondary_tileset": "gTileset_WadeCastleFar",
+      "border_filepath": "data/layouts/WadeCastle/border.bin",
+      "blockdata_filepath": "data/layouts/WadeCastle/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

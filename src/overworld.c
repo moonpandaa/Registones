@@ -1667,9 +1667,31 @@ bool32 IsOverworldLinkActive(void)
         return FALSE;
 }
 
+// Registones: up is down and left is right
+static u16 TurnKeysUpsideDown(u16 keys)
+{
+    u16 turned = keys & ~DPAD_ANY;
+
+    if (keys & DPAD_UP)
+        turned |= DPAD_DOWN;
+    if (keys & DPAD_DOWN)
+        turned |= DPAD_UP;
+    if (keys & DPAD_LEFT)
+        turned |= DPAD_RIGHT;
+    if (keys & DPAD_RIGHT)
+        turned |= DPAD_LEFT;
+    return turned;
+}
+
 static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
 {
     struct FieldInput inputStruct;
+
+    if (FlagGet(FLAG_HOLDING_IT_WRONG))
+    {
+        newKeys = TurnKeysUpsideDown(newKeys);
+        heldKeys = TurnKeysUpsideDown(heldKeys);
+    }
 
     UpdatePlayerAvatarTransitionState();
     FieldClearPlayerInput(&inputStruct);

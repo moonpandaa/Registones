@@ -13,6 +13,7 @@
 #define OUTFIT_CREW       8
 #define OUTFIT_FAMILY     9
 #define OUTFIT_LEGEND     10
-#define OUTFIT_COUNT      11
+#define OUTFIT_MERC       11
+#define OUTFIT_COUNT      12
 
 #endif // GUARD_CONSTANTS_OUTFITS_H

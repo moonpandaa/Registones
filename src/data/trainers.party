@@ -19394,17 +19394,56 @@ Adamant Nature
 - Quick Attack
 - Roost
 
-=== TRAINER_LEAF ===
-Name: LEAF
-Class: Rival
-Pic: Leaf
-Gender: Female
-Music: Male
+=== TRAINER_WADE_POOL ===
+Name: WADE
+Class: Storyteller
+Pic: Wade
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion / Hyper Potion
 Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Starting Status: Trick Room
 
-Bulbasaur
-Level: 5
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Taco (Slowbro) @ Leftovers
+Level: 42
+Ability: Regenerator
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 0 Spe
+Relaxed Nature
+- Scald
+- Psychic
+- Slack Off
+- Thunder Wave
+
+Snorlax @ Sitrus Berry
+Level: 42
+Ability: Thick Fat
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 0 Spe
+Brave Nature
+- Body Slam
+- Crunch
+- Earthquake
+- Yawn
+
+Incineroar @ Rocky Helmet
+Level: 43
+Ability: Intimidate
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 0 Spe
+Brave Nature
+- Flare Blitz
+- Darkest Lariat
+- Drain Punch
+- Fake Out
+
+Zoroark @ Life Orb
+Level: 44
+Ability: Illusion
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 0 Spe
+Quiet Nature
+- Night Daze
+- Flamethrower
+- Sludge Bomb
+- Taunt
 
 === TRAINER_BRENDAN_PLACEHOLDER ===
 Name: BRENDAN

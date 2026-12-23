@@ -10,6 +10,7 @@ LilycoveCity_OnTransition:
 	call_if_set FLAG_SYS_WEATHER_CTRL, Common_EventScript_SetAbnormalWeather
 	call LilycoveCity_EventScript_SetMaskedBoy
 	call LilycoveCity_EventScript_SetBruse
+	call WadesStory_EventScript_PlaceWade
 	end
 
 @ Registones: DR. BRUSE waits on the beach from the masked boy's attack until he has his GAMMA STONE back

@@ -49,6 +49,8 @@ MtVor_StillWater_EventScript_WakeUp::
 	giveitem ITEM_SOUL_STONE
 	closemessage
 	delay 60
+	special FindUnevolvedRegimon
+	call_if_eq VAR_RESULT, LONELY_REGIMON_HERE, MtVor_StillWater_EventScript_AnEmptyOne
 	clearflag FLAG_TEMP_11
 	addobject LOCALID_STILL_WATER_JAMES
 	applymovement LOCALID_STILL_WATER_JAMES, MtVor_StillWater_Movement_JamesFindsYou
@@ -111,6 +113,36 @@ MtVor_StillWater_EventScript_WakeUp::
 	releaseall
 	end
 
+@ You paid, and you brought a REGIMON that never became anything
+MtVor_StillWater_EventScript_AnEmptyOne::
+	msgbox MtVor_StillWater_Text_ABallOpens, MSGBOX_DEFAULT
+	msgbox MtVor_StillWater_Text_LetItTouch, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtVor_StillWater_EventScript_StaysEmpty
+	closemessage
+	applymovement LOCALID_CAMERA, MtVor_StillWater_Movement_LookDown
+	waitmovement 0
+	special RemoveCameraObject
+	playse SE_M_MORNING_SUN
+	fadescreenspeed FADE_TO_WHITE, 4
+	special RegimonBecomesRegisoul
+	waitstate
+	lockall
+	delay 40
+	special BufferGivenUpMon
+	msgbox MtVor_StillWater_Text_ForOneSecond, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, MtVor_StillWater_Movement_LookUpAgain
+	waitmovement 0
+	delay 60
+	return
+
+MtVor_StillWater_EventScript_StaysEmpty::
+	msgbox MtVor_StillWater_Text_StaysEmpty, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	return
+
 MtVor_StillWater_Movement_LookUp:
 	walk_slow_up
 	walk_slow_up
@@ -152,6 +184,24 @@ MtVor_StillWater_Text_YouWakeUp:
 MtVor_StillWater_Text_SmallAndWarm:
 	.string "Something small and warm comes down\n"
 	.string "into your hand.$"
+
+MtVor_StillWater_Text_ABallOpens:
+	.string "A POKéBALL opens by itself.\p"
+	.string "{STR_VAR_1} is standing next to you on\n"
+	.string "the water. It can't stop looking at the\l"
+	.string "stone.$"
+
+MtVor_StillWater_Text_LetItTouch:
+	.string "Let {STR_VAR_1} hold the SOUL STONE?$"
+
+MtVor_StillWater_Text_ForOneSecond:
+	.string "It opens its eyes.\p"
+	.string "For one second, it looks at you exactly\n"
+	.string "the way {STR_VAR_1} used to.$"
+
+MtVor_StillWater_Text_StaysEmpty:
+	.string "It nods, and goes back into its BALL.\p"
+	.string "It doesn't seem to mind waiting.$"
 
 MtVor_StillWater_Text_JamesFindsYou:
 	.string "JAMES: {PLAYER}! There was this LIGHT,\n"

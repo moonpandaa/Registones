@@ -43,6 +43,7 @@
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
 #define FLAG_NOBODY_IN_THE_WAY FLAG_TEMP_1F // Registones: no trainers and no wild POKéMON during a race
+#define FLAG_HOLDING_IT_WRONG  FLAG_TEMP_1E // Registones: WADE holds the page upside down, so every step goes the other way
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
@@ -722,9 +723,9 @@
 #define FLAG_SAVED_OLD_MAN_WESTVILLE    0x29A // Registones: "Old Man in Peril". Also hides him
 #define FLAG_GOT_LEGEND_OUTFIT          0x29B // Registones: saved the old man eight times
 #define FLAG_DELIVERY_RUN_DONE          0x29C // Registones: PIET got his lunch and gave you his SCARF
-#define FLAG_UNUSED_0x29D  0x29D // Unused Flag
-#define FLAG_UNUSED_0x29E  0x29E // Unused Flag
-#define FLAG_UNUSED_0x29F  0x29F // Unused Flag
+#define FLAG_GOT_MERC_OUTFIT            0x29D // Registones: WADE gave you his spare suit
+#define FLAG_WADES_BLUE_RULE            0x29E // Registones: in WADE's story, only the blue rocks are safe now
+#define FLAG_MET_FRANKLIN  0x29F // Registones: the baby in the lab
 #define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
 #define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
 #define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag

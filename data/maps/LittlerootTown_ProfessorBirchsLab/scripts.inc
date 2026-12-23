@@ -34,7 +34,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_HatchIsOpen::
 	return
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
-	@ TEMP_12 the visitor, 13 the mask, 14 the gauntlet, 15 to 1A the six REGIS, 1B the gym guide
+	@ TEMP_12 the visitor, 13 the mask, 14 the gauntlet, 15 to 1A the six REGIS, 1B the gym guide, 1C FRANKLIN
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
 	setflag FLAG_TEMP_14
@@ -45,8 +45,10 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 	setflag FLAG_TEMP_19
 	setflag FLAG_TEMP_1A
 	setflag FLAG_TEMP_1B
+	setflag FLAG_TEMP_1C
 	special LeaveCompanionBehind
 	goto_if_eq VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NobodyHome
+	call_if_set FLAG_DINNER_DONE, DinnerAtLast_EventScript_PlaceFranklin
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
 	call LittlerootTown_ProfessorBirchsLab_EventScript_IsBruseAway
