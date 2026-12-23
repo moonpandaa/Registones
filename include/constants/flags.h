@@ -1238,7 +1238,7 @@
 #define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
 #define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
 #define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
-#define FLAG_UNUSED_0x4A0                                           0x4A0 // Unused Flag
+#define FLAG_SIGNED_THE_GUEST_BOOK          0x4A0 // Registones: you put your name in HIS book
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
 #define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
 #define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
@@ -1315,9 +1315,9 @@
 #define FLAG_MET_THE_CENTURION              0x4EA // Registones: he has made his speech
 #define FLAG_THE_GAMES_REWOUND              0x4EB // Registones: set for one map load: he has turned it back
 #define FLAG_MASTERS_ASKED                  0x4EC // Registones: MASTERS has told you about his hall
-#define FLAG_UNUSED_0x4ED                                           0x4ED // Unused Flag
-#define FLAG_UNUSED_0x4EE                                           0x4EE // Unused Flag
-#define FLAG_UNUSED_0x4EF                                           0x4EF // Unused Flag
+#define FLAG_MET_NATE                       0x4ED // Registones: he has told you about the house
+#define FLAG_SAW_THE_LAST_HOUSE             0x4EE // Registones: you have walked past the cases once
+#define FLAG_NATE_CAME_HOME                 0x4EF // Registones: set for one map load: his scene in your bedroom
 
 #define FLAG_DEFEATED_RUSTBORO_GYM                                  0x4F0
 #define FLAG_DEFEATED_DEWFORD_GYM                                   0x4F1

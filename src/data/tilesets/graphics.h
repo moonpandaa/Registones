@@ -2863,6 +2863,53 @@ const u16 gTilesetPalettes_CenturionsArenaFar[][16] =
 
 // end of CenturionsArena
 
+// Blacklist room: HouseAtTheEnd
+const u32 gTilesetTiles_HouseAtTheEnd[] = INCGFX_U32("data/tilesets/primary/house_at_the_end/tiles.png", ".4bpp.fastSmol", "-num_tiles 346 -Wnum_tiles");
+
+const u16 gTilesetPalettes_HouseAtTheEnd[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/house_at_the_end/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_HouseAtTheEndFar[] = INCGFX_U32("data/tilesets/secondary/house_at_the_end/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_HouseAtTheEndFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/house_at_the_end/palettes/15.pal", ".gbapal"),
+};
+
+// end of HouseAtTheEnd
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

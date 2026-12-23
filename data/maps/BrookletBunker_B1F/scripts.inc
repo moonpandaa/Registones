@@ -244,6 +244,7 @@ BrookletBunker_B1F_EventScript_BoardOnly::
 	end
 
 BrookletBunker_B1F_EventScript_Board::
+	goto_if_ge VAR_POST_GAME_STATE, 23, Nate_EventScript_Board
 	goto_if_ge VAR_POST_GAME_STATE, 22, Arena_EventScript_Board
 	goto_if_ge VAR_POST_GAME_STATE, 21, Clock_EventScript_Board
 	goto_if_ge VAR_POST_GAME_STATE, 20, Tomb_EventScript_Board

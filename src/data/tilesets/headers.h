@@ -1444,6 +1444,31 @@ const struct Tileset gTileset_CenturionsArenaFar =
 
 // end of CenturionsArena
 
+// Blacklist room: HouseAtTheEnd
+const struct Tileset gTileset_HouseAtTheEnd =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_HouseAtTheEnd,
+    .palettes = gTilesetPalettes_HouseAtTheEnd,
+    .metatiles = gMetatiles_HouseAtTheEnd,
+    .metatileAttributes = gMetatileAttributes_HouseAtTheEnd,
+    .callback = InitTilesetAnim_HouseAtTheEnd,
+};
+
+const struct Tileset gTileset_HouseAtTheEndFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_HouseAtTheEndFar,
+    .palettes = gTilesetPalettes_HouseAtTheEndFar,
+    .metatiles = gMetatiles_HouseAtTheEndFar,
+    .metatileAttributes = gMetatileAttributes_HouseAtTheEndFar,
+    .callback = NULL,
+};
+
+// end of HouseAtTheEnd
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

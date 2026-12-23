@@ -951,6 +951,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_LASTPAGE] =
+    {
+        .name = _("The Last Page"),
+        .naturePower = MOVE_PSYCHIC,
+        .secretPowerAnimation = gBattleAnimMove_AncientPower,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_PSYCHIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceLastpage),
+        .palette = gBattleEnvironmentPalette_PlaceLastpage,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

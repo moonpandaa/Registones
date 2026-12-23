@@ -297,6 +297,7 @@ PlayersHouse_1F_Movement_MomReturnToSeatFemale:
 	step_end
 
 PlayersHouse_1F_EventScript_Mom::
+	call Nate_EventScript_MomFirst
 	lock
 	faceplayer
 	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, PlayersHouse_1F_EventScript_DontPushYourselfTooHard

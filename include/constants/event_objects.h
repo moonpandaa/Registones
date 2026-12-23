@@ -588,6 +588,7 @@ enum
     OBJ_EVENT_GFX_FOURTH, // Registones: the CENTURION
     OBJ_EVENT_GFX_BRONZE, // Registones: the CENTURION
     OBJ_EVENT_GFX_SILVER, // Registones: the CENTURION
+    OBJ_EVENT_GFX_NATE, // Registones: NATE
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -870,6 +871,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_NATE                       0x11FC
 #define OBJ_EVENT_PAL_TAG_SILVER                     0x11FB
 #define OBJ_EVENT_PAL_TAG_BRONZE                     0x11FA
 #define OBJ_EVENT_PAL_TAG_FOURTH                     0x11EF

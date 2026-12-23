@@ -11876,23 +11876,6 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Sucker Punch
 - Swagger
 
-=== TRAINER_NATE ===
-Name: NATE
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Rich
-Double Battle: No
-AI: Basic Trainer
-
-Slowking
-Level: 39
-IVs: 22 HP / 22 Atk / 22 Def / 22 SpA / 22 SpD / 22 Spe
-- Psychic
-- Surf
-- Slack Off
-- Swagger
-
 === TRAINER_KATHLEEN ===
 Name: KATHLEEN
 Class: Hex Maniac
@@ -21836,6 +21819,77 @@ Adamant Nature
 - Thunder Punch
 - Protect
 
+=== TRAINER_NATE ===
+Name: NATE
+Class: Young One
+Pic: Nate Armour
+Gender: Male
+Music: Cool
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Starting Status: Electric Terrain Temporary
+
+Iron Bundle @ Focus Sash
+Level: 94
+Ability: Quark Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Hydro Pump
+- Freeze-Dry
+- Ice Beam
+- Encore
+
+Iron Treads @ Leftovers
+Level: 94
+Ability: Quark Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Earthquake
+- Iron Head
+- Rapid Spin
+- Knock Off
+
+Iron Moth @ Life Orb
+Level: 95
+Ability: Quark Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Fiery Dance
+- Sludge Wave
+- Energy Ball
+- Dazzling Gleam
+
+Iron Hands @ Sitrus Berry
+Level: 95
+Ability: Quark Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Drain Punch
+- Wild Charge
+- Ice Punch
+- Fake Out
+
+Iron Jugulis @ Assault Vest
+Level: 95
+Ability: Quark Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Dark Pulse
+- Air Slash
+- Earth Power
+- Flash Cannon
+
+Iron Valiant @ Booster Energy
+Level: 96
+Ability: Quark Drive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Thunderbolt
+- Shadow Ball
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -28041,6 +28095,78 @@ Adamant Nature
 - Close Combat
 - Thunder Punch
 - Protect
+
+=== TRAINER_NATE ===
+Name: NATE
+Class: Young One
+Pic: Nate Armour
+Gender: Male
+Music: Cool
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Starting Status: Electric Terrain Temporary
+Difficulty: Easy
+
+Iron Bundle @ Focus Sash
+Level: 94
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Hydro Pump
+- Freeze-Dry
+- Ice Beam
+- Encore
+
+Iron Treads @ Leftovers
+Level: 94
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Earthquake
+- Iron Head
+- Rapid Spin
+- Knock Off
+
+Iron Moth @ Life Orb
+Level: 95
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Fiery Dance
+- Sludge Wave
+- Energy Ball
+- Dazzling Gleam
+
+Iron Hands @ Sitrus Berry
+Level: 95
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Drain Punch
+- Wild Charge
+- Ice Punch
+- Fake Out
+
+Iron Jugulis @ Assault Vest
+Level: 95
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Dark Pulse
+- Air Slash
+- Earth Power
+- Flash Cannon
+
+Iron Valiant @ Booster Energy
+Level: 96
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Naive Nature
+- Moonblast
+- Close Combat
+- Thunderbolt
+- Shadow Ball
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

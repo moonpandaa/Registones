@@ -913,6 +913,7 @@
 #define TRAINER_BRONZE                      924
 #define TRAINER_SILVER                      925
 #define TRAINER_CENTURION                   926
+#define TRAINER_NATE                        927
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906

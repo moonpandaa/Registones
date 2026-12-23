@@ -1031,6 +1031,15 @@ void InitTilesetAnim_CenturionsArena(void)
 }
 // end of CenturionsArena
 
+// Blacklist room: HouseAtTheEnd
+static const u16 sBlacklistRoomFrames_HouseAtTheEnd[] = INCGFX_U16("data/tilesets/primary/house_at_the_end/anim.png", ".4bpp");
+
+void InitTilesetAnim_HouseAtTheEnd(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_HouseAtTheEnd, 89, 4, 16);
+}
+// end of HouseAtTheEnd
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

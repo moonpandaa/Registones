@@ -406,6 +406,15 @@ const u16 gMetatileAttributes_CenturionsArenaFar[] = INCBIN_U16("data/tilesets/s
 
 // end of CenturionsArena
 
+// Blacklist room: HouseAtTheEnd
+const u16 gMetatiles_HouseAtTheEnd[] = INCBIN_U16("data/tilesets/primary/house_at_the_end/metatiles.bin");
+const u16 gMetatileAttributes_HouseAtTheEnd[] = INCBIN_U16("data/tilesets/primary/house_at_the_end/metatile_attributes.bin");
+
+const u16 gMetatiles_HouseAtTheEndFar[] = INCBIN_U16("data/tilesets/secondary/house_at_the_end/metatiles.bin");
+const u16 gMetatileAttributes_HouseAtTheEndFar[] = INCBIN_U16("data/tilesets/secondary/house_at_the_end/metatile_attributes.bin");
+
+// end of HouseAtTheEnd
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

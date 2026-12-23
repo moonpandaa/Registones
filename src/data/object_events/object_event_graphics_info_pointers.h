@@ -252,6 +252,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nate;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Silver;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bronze;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Fourth;
@@ -952,6 +953,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
     [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
     [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_NATE] = &gObjectEventGraphicsInfo_Nate,
     [OBJ_EVENT_GFX_SILVER] = &gObjectEventGraphicsInfo_Silver,
     [OBJ_EVENT_GFX_BRONZE] = &gObjectEventGraphicsInfo_Bronze,
     [OBJ_EVENT_GFX_FOURTH] = &gObjectEventGraphicsInfo_Fourth,

@@ -9712,6 +9712,17 @@
       "border_filepath": "data/layouts/CenturionsArena/border.bin",
       "blockdata_filepath": "data/layouts/CenturionsArena/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HOUSE_AT_THE_END",
+      "name": "HouseAtTheEnd_Layout",
+      "width": 15,
+      "height": 42,
+      "primary_tileset": "gTileset_HouseAtTheEnd",
+      "secondary_tileset": "gTileset_HouseAtTheEndFar",
+      "border_filepath": "data/layouts/HouseAtTheEnd/border.bin",
+      "blockdata_filepath": "data/layouts/HouseAtTheEnd/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

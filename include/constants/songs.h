@@ -586,6 +586,8 @@
 #define MUS_RS_VS_IMMORTAL          643
 #define MUS_RS_ARENA                644
 #define MUS_RS_VS_CENTURION         645
+#define MUS_RS_LAST_HOUSE           646
+#define MUS_RS_VS_NATE              647
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

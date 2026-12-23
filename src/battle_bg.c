@@ -988,6 +988,7 @@ static const struct {
     {MAP_STRONGHOLD_STOPPED, BATTLE_ENVIRONMENT_STOPPED},
     {MAP_STRONGHOLD_RUNNING, BATTLE_ENVIRONMENT_RUNNING},
     {MAP_CENTURIONS_ARENA, BATTLE_ENVIRONMENT_ARENA},
+    {MAP_HOUSE_AT_THE_END, BATTLE_ENVIRONMENT_LASTPAGE},
     {MAP_SS_TIDAL_LOWER_DECK, BATTLE_ENVIRONMENT_SHIP},
     {MAP_SS_TIDAL_ROOMS, BATTLE_ENVIRONMENT_SHIP},
     {MAP_SS_TIDAL_CORRIDOR, BATTLE_ENVIRONMENT_SHIP},
@@ -1518,8 +1519,21 @@ bool8 LoadChosenBattleElement(u8 caseId)
     return ret;
 }
 
+// Registones: the painted boss rooms stay on screen when a terrain is up; routes still change
+static bool32 KeepsItsBackgroundInTerrain(enum BattleEnvironments environment)
+{
+    return environment >= BATTLE_ENVIRONMENT_MT_VOR
+        && !(environment >= BATTLE_ENVIRONMENT_ROUTE && environment <= BATTLE_ENVIRONMENT_FIRE_MOUNTAIN);
+}
+
 void DrawTerrainTypeBattleBackground(void)
 {
+    if (KeepsItsBackgroundInTerrain(GetBattleEnvironmentOverride()))
+    {
+        DrawMainBattleBackground();
+        return;
+    }
+
     if (gFieldTimers.terrain != B_TERRAIN_NONE)
         LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
     else

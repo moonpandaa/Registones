@@ -217,6 +217,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_NAMOOR, // Registones
     TRAINER_PIC_CARNAGE, // Registones
     TRAINER_PIC_CAPTAIN, // Registones
+    TRAINER_PIC_NATE_ARMOUR, // Registones
     TRAINER_PIC_FOURTH, // Registones
     TRAINER_PIC_BRONZE, // Registones
     TRAINER_PIC_SILVER, // Registones
@@ -601,6 +602,7 @@ enum TrainerClassID
     TRAINER_CLASS_COLONEL,    // Registones: STRIKE again
     TRAINER_CLASS_MERC,       // Registones: WADE
     TRAINER_CLASS_CAPTAIN,    // Registones: GRANT
+    TRAINER_CLASS_YOUNG_ONE,  // Registones: NATE, inside his armour
     TRAINER_CLASS_CENTURION,  // Registones: the NATHANIEL who only wins
     TRAINER_CLASS_GLADIATOR,  // Registones: the three he beat
     TRAINER_CLASS_IMMORTAL,   // Registones: the oldest NATHANIEL

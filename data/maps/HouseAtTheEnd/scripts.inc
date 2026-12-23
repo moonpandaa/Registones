@@ -1,0 +1,5 @@
+HouseAtTheEnd_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Nate_EventScript_SetUp
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Nate_EventScript_Facing
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Nate_EventScript_OnFrame
+	.byte 0
