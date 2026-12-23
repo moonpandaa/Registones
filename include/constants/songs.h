@@ -607,6 +607,12 @@
 #define MUS_RS_JAMES                664
 #define MUS_RS_VS_JAMES             665
 #define MUS_RS_VS_FOUR              666
+#define MUS_RS_TITLE                667
+#define MUS_RS_BROOKLET             668
+#define MUS_RS_FIRST_ROAD           669
+#define MUS_RS_COAST_ROAD           670
+#define MUS_RS_EXPO_CITY            671
+#define MUS_RS_VICTORY_ROAD         672
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

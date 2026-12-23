@@ -673,6 +673,12 @@ gSongTable::
 	song mus_rs_james, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_james, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_four, MUSIC_PLAYER_BGM, 0
+	song mus_rs_title, MUSIC_PLAYER_BGM, 0
+	song mus_rs_brooklet, MUSIC_PLAYER_BGM, 0
+	song mus_rs_first_road, MUSIC_PLAYER_BGM, 0
+	song mus_rs_coast_road, MUSIC_PLAYER_BGM, 0
+	song mus_rs_expo_city, MUSIC_PLAYER_BGM, 0
+	song mus_rs_victory_road, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

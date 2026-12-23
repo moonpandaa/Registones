@@ -1236,6 +1236,8 @@ static u16 GetNightMusicFromTrack(u16 track)
 {
     if (GetTimeOfDay() != TIME_NIGHT)
         return track;
+    if (track < START_MUS || track >= END_MUS) // Registones: the original songs come after END_MUS and have no night version
+        return track;
     if (sNightMusicTable[track - START_MUS] >= START_MUS && sNightMusicTable[track - START_MUS] <= END_MUS)
         return sNightMusicTable[track - START_MUS];
     return track;

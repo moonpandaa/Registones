@@ -742,7 +742,7 @@ void CB2_InitTitleScreen(void)
                                     | DISPCNT_BG1_ON
                                     | DISPCNT_BG2_ON
                                     | DISPCNT_OBJ_ON);
-        m4aSongNumStart(MUS_TITLE);
+        m4aSongNumStart(MUS_RS_TITLE);
         SetMainCallback2(MainCB2);
         break;
     }
