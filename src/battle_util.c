@@ -2922,6 +2922,27 @@ static bool32 TryDancer(void)
 
 static bool32 HasSeenMove(enum BattlerId battler, enum Move move);
 
+// Registones: always the same answer for the same type, so a player can learn it. TYPE_NONE = it's fine as it is
+static enum Type GetTypeThatResists(enum BattlerId battler, enum Type moveType)
+{
+    enum Type types[3], type;
+    uq4_12_t now;
+
+    GetBattlerTypes(battler, FALSE, types);
+    now = GetTypeModifier(moveType, types[0]);
+    if (types[1] != types[0])
+        now = uq4_12_multiply(now, GetTypeModifier(moveType, types[1]));
+    if (now < UQ_4_12(1.0))
+        return TYPE_NONE;
+
+    for (type = TYPE_NORMAL; type < NUMBER_OF_MON_TYPES; type++)
+    {
+        if (type != TYPE_MYSTERY && type != TYPE_STELLAR && GetTypeModifier(moveType, type) == UQ_4_12(0.5))
+            return type;
+    }
+    return TYPE_NONE;
+}
+
 u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum Ability ability, enum Move move, bool32 shouldAbilityTrigger)
 {
     u32 effect = 0;
@@ -3767,6 +3788,23 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gEffectBattler = gBattlerAbility = battler;
                 SET_BATTLER_TYPE(battler, moveType);
                 PREPARE_TYPE_BUFFER(gBattleTextBuff1, moveType);
+                BattleScriptCall(BattleScript_ColorChangeActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_COUNTERMEASURE: // Registones: SENTINELS. Becomes a type that resists the move, unless it already does
+            if (IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES)
+             && move != MOVE_STRUGGLE
+             && moveType != TYPE_STELLAR
+             && moveType != TYPE_MYSTERY)
+            {
+                enum Type newType = GetTypeThatResists(battler, moveType);
+
+                if (newType == TYPE_NONE)
+                    break;
+                gEffectBattler = gBattlerAbility = battler;
+                SET_BATTLER_TYPE(battler, newType);
+                PREPARE_TYPE_BUFFER(gBattleTextBuff1, newType);
                 BattleScriptCall(BattleScript_ColorChangeActivates);
                 effect++;
             }

@@ -1221,6 +1221,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/nate.inc"
 	.include "data/scripts/void.inc"
 	.include "data/scripts/conqueror.inc"
+	.include "data/scripts/victor.inc"
 	.include "data/scripts/abyss.inc"
 	.include "data/scripts/playtest.inc"
 	.include "data/scripts/signature_lessons.inc"

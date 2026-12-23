@@ -42,8 +42,8 @@
 #define FLAG_TEMP_1D     (TEMP_FLAGS_START + 0x1D)
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
-#define FLAG_NOBODY_IN_THE_WAY FLAG_TEMP_1F // Registones: no trainers and no wild POKéMON during a race
-#define FLAG_HOLDING_IT_WRONG  FLAG_TEMP_1E // Registones: WADE holds the page upside down, so every step goes the other way
+#define FLAG_NOBODY_IN_THE_WAY FLAG_TEMP_1F // Registones: no trainers and no wild POKéMON during a race. Never use FLAG_TEMP_1F itself
+#define FLAG_HOLDING_IT_WRONG  FLAG_TEMP_1E // Registones: WADE holds the page upside down, so every step goes the other way. Never use FLAG_TEMP_1E itself
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
@@ -1249,7 +1249,7 @@
 #define FLAG_GOT_DIALGA                     0x4A8 // Registones: it wanted to go forwards
 #define FLAG_HALL_WENT_ROUND                0x4A9 // Registones: you have been sent back to the door
 #define FLAG_HALL_WENT_ROUND_AGAIN          0x4AA // Registones: twice
-#define FLAG_UNUSED_0x4AB                                           0x4AB // Unused Flag
+#define FLAG_SAW_WESTVILLE_FADE             0x4AB // Registones: the colours went again
 #define FLAG_UNUSED_0x4AC                                           0x4AC // Unused Flag
 #define FLAG_UNUSED_0x4AD                                           0x4AD // Unused Flag
 #define FLAG_UNUSED_0x4AE                                           0x4AE // Unused Flag

@@ -99,6 +99,7 @@ Conqueror_EventScript_IsNateOut::
 	return
 
 Conqueror_EventScript_SetUpAfter::
+	call Victor_EventScript_IsMomOut
 	clearflag FLAG_TEMP_13
 	return
 

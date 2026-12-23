@@ -4335,6 +4335,9 @@ static const struct SpriteFrameImage sPicTable_Druddigon[] = {
 static const struct SpriteFrameImage sPicTable_Golett[] = {
     overworld_ascending_frames(gObjectEventPic_Golett, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Sentinel[] = {
+    overworld_ascending_frames(gObjectEventPic_Sentinel, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Golurk[] = {
     overworld_ascending_frames(gObjectEventPic_Golurk, 4, 4),
 };

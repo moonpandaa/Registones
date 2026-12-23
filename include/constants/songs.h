@@ -592,6 +592,8 @@
 #define MUS_RS_VS_VOID              649
 #define MUS_RS_EVERY_CHAIR          650
 #define MUS_RS_VS_CONQUEROR         651
+#define MUS_RS_PURPLE_MEN           652
+#define MUS_RS_VS_SENTINEL          653
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

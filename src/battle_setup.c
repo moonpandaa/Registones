@@ -651,6 +651,19 @@ void StartGroudonKyogreBattle(void)
     TryUpdateGymLeaderRematchFromWild();
 }
 
+// Registones: VICTOR's iron men. VAR_0x8004 = how many of them (1 or 2)
+void StartSentinelBattle(void)
+{
+    LockPlayerFieldControls();
+    gMain.savedCallback = CB2_EndScriptedWildBattle;
+    gBattleTypeFlags = (gSpecialVar_0x8004 == 2) ? BATTLE_TYPE_DOUBLE : BATTLE_TYPE_LEGENDARY;
+    CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_RS_VS_SENTINEL);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
+}
+
 void StartRegiBattle(void)
 {
     enum BattleTransition transitionId;

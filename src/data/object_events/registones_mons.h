@@ -316,3 +316,89 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SixDotDoorB = {
     .images = sPicTable_SixDotDoorB,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// VICTOR's iron men, as tall as a house. Down, left and right = where the head is looking; up = from behind
+const u32 gObjectEventPic_SentinelBig[] = INCGFX_U32("graphics/object_events/pics/misc/registones/sentinel.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_SentinelBig[] = INCGFX_U16("graphics/object_events/palettes/registones/sentinel.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_SentinelBig[] = {
+    overworld_frame(gObjectEventPic_SentinelBig, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SentinelBig, 8, 8, 1),
+    overworld_frame(gObjectEventPic_SentinelBig, 8, 8, 2),
+    overworld_frame(gObjectEventPic_SentinelBig, 8, 8, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SentinelBig = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SENTINEL_BIG,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_SentinelBig,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+// What VICTOR leaves on the ground where he has taken somebody
+const u32 gObjectEventPic_GreenMark[] = INCGFX_U32("graphics/object_events/pics/misc/registones/green_mark.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_GreenMark[] = INCGFX_U16("graphics/object_events/palettes/registones/green_mark.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_GreenMark[] = {
+    overworld_frame(gObjectEventPic_GreenMark, 2, 2, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenMark = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_GREEN_MARK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_GreenMark,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+// ...and one that MAGNUS has finished with
+const u32 gObjectEventPic_SentinelFolded[] = INCGFX_U32("graphics/object_events/pics/misc/registones/sentinel_folded.png", ".4bpp", "-mwidth 8 -mheight 8");
+
+static const struct SpriteFrameImage sPicTable_SentinelFolded[] = {
+    overworld_frame(gObjectEventPic_SentinelFolded, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SentinelFolded, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SentinelFolded, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SentinelFolded, 8, 8, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SentinelFolded = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SENTINEL_BIG,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_SentinelFolded,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

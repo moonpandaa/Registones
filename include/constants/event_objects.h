@@ -593,6 +593,9 @@ enum
     OBJ_EVENT_GFX_THE_VOID, // Registones: BOB
     OBJ_EVENT_GFX_CONQUEROR, // Registones: NATHANIEL, with the helmet on
     OBJ_EVENT_GFX_CONQUEROR_SEATED, // Registones: NATHANIEL, with the helmet on
+    OBJ_EVENT_GFX_SENTINEL_BIG, // Registones: VICTOR
+    OBJ_EVENT_GFX_GREEN_MARK, // Registones: VICTOR
+    OBJ_EVENT_GFX_SENTINEL_FOLDED, // Registones: VICTOR
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -875,6 +878,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_GREEN_MARK                 0x116E
+#define OBJ_EVENT_PAL_TAG_SENTINEL_BIG               0x116D
 #define OBJ_EVENT_PAL_TAG_CONQUEROR_SEATED           0x116C
 #define OBJ_EVENT_PAL_TAG_CONQUEROR                  0x116B
 #define OBJ_EVENT_PAL_TAG_THE_VOID                   0x11FE

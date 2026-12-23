@@ -9,10 +9,12 @@
 #include "sprite.h"
 #include "task.h"
 #include "westville.h"
+#include "constants/event_objects.h"
 #include "constants/flags.h"
 #include "constants/maps.h"
 #include "constants/region_map_sections.h"
 #include "constants/rgb.h"
+#include "constants/vars.h"
 
 // Registones: Westville is stuck in SCARLET's old black and white TV show until she is beaten.
 // Everything the overworld draws is greyed out on its way to the screen, so no palette in memory is ever changed.
@@ -37,7 +39,11 @@ static bool32 IsCurrentMap(u32 map)
 
 bool32 IsWestvilleBlackAndWhite(void)
 {
-    return gMapHeader.regionMapSectionId == MAPSEC_MOSSDEEP_CITY && !FlagGet(FLAG_BADGE07_GET);
+    u32 state = VarGet(VAR_POST_GAME_STATE);
+
+    if (gMapHeader.regionMapSectionId != MAPSEC_MOSSDEEP_CITY)
+        return FALSE;
+    return !FlagGet(FLAG_BADGE07_GET) || (state >= WESTVILLE_LOSES_SCARLET && state < WESTVILLE_GETS_SCARLET_BACK);
 }
 
 // Called while the screen is black, when a map is loaded or a menu is closed
@@ -63,6 +69,19 @@ void UpdateBlackAndWhiteStrength(void)
         sStrength++;
     else
         sStrength--;
+}
+
+// VICTOR's iron men and his green marks were never part of her show
+static u32 GetVictorsPalettes(void)
+{
+    u32 i, palettes = 0;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && (gObjectEvents[i].graphicsId == OBJ_EVENT_GFX_SENTINEL_BIG || gObjectEvents[i].graphicsId == OBJ_EVENT_GFX_GREEN_MARK))
+            palettes |= 1u << (16 + gSprites[gObjectEvents[i].spriteId].oam.paletteNum);
+    }
+    return palettes;
 }
 
 // Runs from IWRAM because it goes over the whole palette during every VBlank
@@ -91,14 +110,16 @@ static bool32 IsScreenPartOfTheShow(void)
 // Returns FALSE if the palettes should be copied the normal way
 bool32 TransferPlttBufferInBlackAndWhite(void)
 {
-    u32 i;
+    u32 i, inColor;
 
     if (sStrength == 0 || !IsScreenPartOfTheShow())
         return FALSE;
 
+    inColor = sPalettesInColor | GetVictorsPalettes();
+
     for (i = 0; i < PLTT_SIZE / PLTT_SIZE_4BPP; i++)
     {
-        u32 strength = (sPalettesInColor & (1u << i)) ? 0 : sStrength;
+        u32 strength = (inColor & (1u << i)) ? 0 : sStrength;
         CopyPaletteGreyed(&gPlttBufferFaded[PLTT_ID(i)], (vu16 *)PLTT + PLTT_ID(i), strength);
     }
     return TRUE;

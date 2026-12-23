@@ -20,8 +20,7 @@ Route130_OnTransition:
 	setflag FLAG_TEMP_1B
 	setflag FLAG_TEMP_1C
 	setflag FLAG_TEMP_1D
-	setflag FLAG_TEMP_1E
-	setflag FLAG_TEMP_1F
+@ Registones: not FLAG_TEMP_1E and 1F, they turn your steps round and send the trainers home
 	setmaplayoutindex LAYOUT_ROUTE130
 	end
 

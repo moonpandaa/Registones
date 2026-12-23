@@ -18918,6 +18918,14 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    const u32 gMonFrontPic_Sentinel[] = INCGFX_U32("graphics/pokemon/golurk/sentinel/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Sentinel[] = INCGFX_U16("graphics/pokemon/golurk/sentinel/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Sentinel[] = INCGFX_U32("graphics/pokemon/golurk/sentinel/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Sentinel[] = INCGFX_U16("graphics/pokemon/golurk/sentinel/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Sentinel[] = INCGFX_U8("graphics/pokemon/golurk/sentinel/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_Sentinel[] = INCGFX_COMP("graphics/pokemon/golurk/sentinel/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Sentinel[] = INCGFX_U16("graphics/pokemon/golurk/sentinel/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Sentinel[] = INCGFX_U16("graphics/pokemon/golurk/sentinel/overworld_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Golurk[] = INCGFX_U32("graphics/pokemon/golurk/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Golurk[] = INCGFX_U16("graphics/pokemon/golurk/normal.pal", ".gbapal");
     const u32 gMonBackPic_Golurk[] = INCGFX_U32("graphics/pokemon/golurk/back.png", ".4bpp.smol");

@@ -48,6 +48,8 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 	setflag FLAG_TEMP_1C
 	special LeaveCompanionBehind
 	call Conqueror_EventScript_SetUpLab
+	setflag FLAG_TEMP_6
+	setflag FLAG_TEMP_7
 	goto_if_eq VAR_AFTER_CREDITS, 1, LittlerootTown_ProfessorBirchsLab_EventScript_NobodyHome
 	call_if_set FLAG_DINNER_DONE, DinnerAtLast_EventScript_PlaceFranklin
 	call Common_EventScript_SetupRivalGfxId
@@ -55,10 +57,12 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 	call LittlerootTown_ProfessorBirchsLab_EventScript_IsBruseAway
 	call_if_ge VAR_POST_GAME_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_GauntletOnTheDesk
 	goto_if_eq VAR_POST_GAME_STATE, 27, Conqueror_EventScript_SetUpLabPeople
+	goto_if_eq VAR_POST_GAME_STATE, 29, Victor_EventScript_SetUpLab
 	goto_if_eq VAR_POST_GAME_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetUpAllSix
 	goto_if_eq VAR_POST_GAME_SCENE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetUpTheFloor
 	goto_if_eq VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_SetUpTheList
 	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
+	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_SetUpLabAfter
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
@@ -80,6 +84,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter::
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
+	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_SetUpLabAfter
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter::
@@ -95,6 +100,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	setobjectmovementtype LOCALID_BIRCHS_LAB_RIVAL, MOVEMENT_TYPE_WANDER_UP_AND_DOWN
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
+	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_SetUpLabAfter
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
@@ -155,6 +161,7 @@ LittlerootTown_ProfessorBirchsLab_OnFrame:
 	map_script_2 VAR_POST_GAME_SCENE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_LiftTheFloor
 	map_script_2 VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_TheList
 	map_script_2 VAR_POST_GAME_STATE, 27, Conqueror_EventScript_Grandson
+	map_script_2 VAR_POST_GAME_STATE, 29, Victor_EventScript_NewBruse
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
@@ -533,6 +540,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	lock
+	goto_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_LabRichards
 	faceplayer
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
 	call DinnerAtLast_EventScript_TryDinner
@@ -730,6 +738,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ManySignals::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
 	lock
+	goto_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_LabJames
 	faceplayer
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier

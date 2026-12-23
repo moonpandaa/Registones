@@ -7,6 +7,7 @@ SootopolisCity_Gym_1F_MapScripts::
 	.byte 0
 
 SootopolisCity_Gym_1F_OnTransition:
+	call Victor_EventScript_IsMagnusIn
 	setvar VAR_ICE_STEP_COUNT, 1
 	call_if_set FLAG_BADGE08_GET, EisenCity_Gym_EventScript_AllStairsUp
 	end

@@ -29,6 +29,7 @@ SootopolisCity_EventScript_LockGymDoor::
 SootopolisCity_OnTransition:
 	setflag FLAG_VISITED_SOOTOPOLIS_CITY
 	call EisenCity_EventScript_SetUp
+	call Victor_EventScript_SetUpEisen
 	end
 
 SootopolisCity_OnResume:

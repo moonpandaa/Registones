@@ -1711,6 +1711,7 @@ enum __attribute__((packed)) Species
     SPECIES_TRUNK, // Registones: the SUDOWOODO of QUILL's crew
     SPECIES_GALLADE_WADE, // Registones: red and black, and it always gets back up
     SPECIES_BRONZOR_SHIELD, // Registones: somebody dropped it in the ice
+    SPECIES_SENTINEL, // Registones: VICTOR is fixing it
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

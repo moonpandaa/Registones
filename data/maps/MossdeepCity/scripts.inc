@@ -4,6 +4,7 @@ MossdeepCity_MapScripts::
 	.byte 0
 
 MossdeepCity_OnFrame:
+	map_script_2 VAR_TEMP_5, 1, Victor_EventScript_Grey
 	map_script_2 VAR_WESTVILLE_STATE, 0, MossdeepCity_EventScript_ShowBegins
 	.2byte 0
 
@@ -21,6 +22,7 @@ MossdeepCity_EventScript_ShowBegins::
 	end
 
 MossdeepCity_OnTransition:
+	call Victor_EventScript_SetUpWest
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_1
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_2
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_3

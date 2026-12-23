@@ -370,6 +370,7 @@ enum __attribute__((packed)) Ability
     ABILITY_GRAVITY_WELL, // EGO
     ABILITY_DEEP_ROOTS, // TRUNK
     ABILITY_ECLIPSE, // Darkrai
+    ABILITY_COUNTERMEASURE, // SENTINEL
     ABILITIES_COUNT,
 };
 

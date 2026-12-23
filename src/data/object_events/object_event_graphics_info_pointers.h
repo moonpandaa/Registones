@@ -252,6 +252,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SentinelFolded;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenMark;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SentinelBig;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ConquerorSeated;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Conqueror;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TheVoid;
@@ -957,6 +960,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
     [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
     [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_SENTINEL_FOLDED] = &gObjectEventGraphicsInfo_SentinelFolded,
+    [OBJ_EVENT_GFX_GREEN_MARK] = &gObjectEventGraphicsInfo_GreenMark,
+    [OBJ_EVENT_GFX_SENTINEL_BIG] = &gObjectEventGraphicsInfo_SentinelBig,
     [OBJ_EVENT_GFX_CONQUEROR_SEATED] = &gObjectEventGraphicsInfo_ConquerorSeated,
     [OBJ_EVENT_GFX_CONQUEROR] = &gObjectEventGraphicsInfo_Conqueror,
     [OBJ_EVENT_GFX_THE_VOID] = &gObjectEventGraphicsInfo_TheVoid,

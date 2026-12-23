@@ -11515,6 +11515,74 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .evolutions = EVOLUTION({EVO_LEVEL, 43, SPECIES_GOLURK}),
     },
 
+    // Registones: VICTOR's iron men
+    [SPECIES_SENTINEL] =
+    {
+        .baseHP        = 100,
+        .baseAttack    = 125,
+        .baseDefense   = 115,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 95,
+        .baseSpDefense = 95,
+        .types = MON_TYPES(TYPE_STEEL),
+        .catchRate = 3,
+        .expYield = 240,
+        .evYield_Attack = 2,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_COLOR_CHANGE, ABILITY_NONE, ABILITY_COUNTERMEASURE },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .noFlip = TRUE,
+        .speciesName = _("Sentinel"),
+        .cryId = CRY_GOLURK,
+        .natDexNum = NATIONAL_DEX_GOLURK,
+        .categoryName = _("Iron Man"),
+        .height = 28,
+        .weight = 3300,
+        .description = COMPOUND_STRING(
+            "Built in a castle, by a man who thought\n"
+            "that he could look after everybody. It\n"
+            "learns from whatever hits it. Nobody has\n"
+            "ever said thank you to one."),
+        .pokemonScale = 275,
+        .pokemonOffset = 3,
+        .trainerScale = 300,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Sentinel,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_TWICE,
+        .backPic = gMonBackPic_Sentinel,
+        .backPicSize = MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Sentinel,
+        .shinyPalette = gMonShinyPalette_Sentinel,
+        .iconSprite = gMonIcon_Sentinel,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Golurk)
+        OVERWORLD(
+            sPicTable_Sentinel,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Sentinel,
+            gShinyOverworldPalette_Sentinel
+        )
+        .levelUpLearnset = sSentinelLevelUpLearnset,
+        .teachableLearnset = sGolurkTeachableLearnset,
+    },
+
     [SPECIES_GOLURK] =
     {
         .baseHP        = 89,

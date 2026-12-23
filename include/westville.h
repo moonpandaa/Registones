@@ -1,6 +1,10 @@
 #ifndef GUARD_WESTVILLE_H
 #define GUARD_WESTVILLE_H
 
+// VAR_POST_GAME_STATE: VICTOR takes her, and she comes home
+#define WESTVILLE_LOSES_SCARLET 30
+#define WESTVILLE_GETS_SCARLET_BACK 37
+
 bool32 IsWestvilleBlackAndWhite(void);
 void SnapBlackAndWhiteStrength(void);
 void UpdateBlackAndWhiteStrength(void);

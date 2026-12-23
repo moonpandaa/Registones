@@ -14353,6 +14353,22 @@ static const struct LevelUpMove sGolettLevelUpLearnset[] = {
     LEVEL_UP_END
 };
 
+static const struct LevelUpMove sSentinelLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_POUND),
+    LEVEL_UP_MOVE( 1, MOVE_FLASH_CANNON),
+    LEVEL_UP_MOVE( 1, MOVE_IRON_HEAD),
+    LEVEL_UP_MOVE( 1, MOVE_THUNDER_PUNCH),
+    LEVEL_UP_MOVE( 1, MOVE_ICE_PUNCH),
+    LEVEL_UP_MOVE( 1, MOVE_FIRE_PUNCH),
+    LEVEL_UP_MOVE(40, MOVE_HEAVY_SLAM),
+    LEVEL_UP_MOVE(50, MOVE_BULLET_PUNCH),
+    LEVEL_UP_MOVE(60, MOVE_EARTHQUAKE),
+    LEVEL_UP_MOVE(70, MOVE_HAMMER_ARM),
+    LEVEL_UP_MOVE(80, MOVE_RECOVER),
+    LEVEL_UP_MOVE(95, MOVE_STEEL_BEAM),
+    LEVEL_UP_END
+};
+
 static const struct LevelUpMove sGolurkLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_MUD_SLAP),
     LEVEL_UP_MOVE( 1, MOVE_FOCUS_PUNCH),

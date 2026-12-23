@@ -9,6 +9,7 @@ MossdeepCity_Gym_OnTransition:
 	setflag FLAG_TEMP_HIDE_FOLLOWER @ Hide follower since it can collide with moving statues
 	setflag FLAG_TEMP_3 @ SCARLET's husband
 	call_if_unset FLAG_BADGE07_GET, MossdeepCity_Gym_EventScript_HideTwins
+	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_TwinsAreOut
 	end
 
 MossdeepCity_Gym_EventScript_HideTwins::
