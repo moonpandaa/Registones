@@ -5574,6 +5574,8 @@ void DoMonFrontSpriteAnimation(struct Sprite *sprite, enum Species species, bool
         if (!noCry)
             PlayCry_Normal(species, pan);
         sprite->callback = SpriteCallbackDummy;
+        if (DoesMonEnterOnSecondPicture(species))
+            StartSpriteAnim(sprite, 0);
     }
     else
     {
@@ -5632,6 +5634,10 @@ void BattleAnimateBackSprite(struct Sprite *sprite, enum Species species)
 {
     if (gHitMarker & HITMARKER_NO_ANIMATIONS && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
+        if (GetBackFilmFirstPicture(species) != NULL)
+            StartSpriteAnim(sprite, 0);
+        if (GetBackFilmFirstPicture(species) != NULL)
+            StartSpriteAnim(sprite, 0);
         sprite->callback = SpriteCallbackDummy;
     }
     else

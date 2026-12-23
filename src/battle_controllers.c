@@ -2011,6 +2011,24 @@ static bool8 ShouldDoSlideInAnim(enum BattlerId battler)
     return TRUE;
 }
 
+// Some entry animations start on another picture than the one the Pokémon ends up in.
+// From behind there is only one picture, so the first one of the film goes where a second one would be
+static void StartEntryPicture(enum BattlerId battler, enum Species species)
+{
+    u32 anim = 0;
+
+    if (!IsOnPlayerSide(battler))
+    {
+        anim = DoesMonEnterOnSecondPicture(species);
+    }
+    else if (GetBackFilmFirstPicture(species) != NULL)
+    {
+        CpuCopy32(GetBackFilmFirstPicture(species), gMonSpritesGfxPtr->spritesGfx[GetBattlerPosition(battler)] + MON_PIC_SIZE, MON_PIC_SIZE);
+        anim = 1;
+    }
+    StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], anim);
+}
+
 void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 dontClearSubstituteBit, bool32 doSlideIn)
 {
     enum Species species;
@@ -2046,11 +2064,7 @@ void StartSendOutAnim(enum BattlerId battler, bool32 dontClearTransform, bool32 
     gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
     gSprites[gBattlerSpriteIds[battler]].data[2] = species;
     gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
-    // Some entry animations start on another picture than the one the Pokémon ends up in
-    if (!IsOnPlayerSide(battler) && DoesMonEnterOnSecondPicture(species))
-        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 1);
-    else
-        StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
+    StartEntryPicture(battler, species);
     gSprites[gBattlerSpriteIds[battler]].invisible = TRUE;
     gSprites[gBattlerSpriteIds[battler]].callback = SpriteCallbackDummy;
 
@@ -2389,7 +2403,7 @@ void BtlController_HandleLoadMonSprite(enum BattlerId battler)
     gSprites[gBattlerSpriteIds[battler]].data[0] = battler;
     gSprites[gBattlerSpriteIds[battler]].data[2] = species;
     gSprites[gBattlerSpriteIds[battler]].oam.paletteNum = battler;
-    StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
+    StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], !HasAnyBattleFlags(BATTLE_TYPE_GHOST) && !IsOnPlayerSide(battler) && DoesMonEnterOnSecondPicture(species));
 
     if (!HasAnyBattleFlags(BATTLE_TYPE_GHOST))
         SetBattlerShadowSpriteCallback(battler, species);
@@ -3083,7 +3097,7 @@ static void SpriteCB_FreePlayerSpriteLoadMonSprite(struct Sprite *sprite)
 
     // Load mon sprite
     BattleLoadMonSpriteGfx(GetBattlerMon(battler), battler);
-    StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], 0);
+    StartEntryPicture(battler, GetBattlerVisualSpecies(battler));
 }
 
 static void SpriteCB_FreeOpponentSprite(struct Sprite *sprite)

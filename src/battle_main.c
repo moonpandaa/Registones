@@ -2395,10 +2395,16 @@ u32 GetBattleWindowTemplatePixelWidth(u32 windowsType, u32 tableId)
 #define sBattler            data[0]
 #define sSpeciesId          data[2]
 
+// Registones: some entry animations start on the second picture
+static u32 GetWildMonIntroAnim(struct Sprite *sprite)
+{
+    return !HasAnyBattleFlags(BATTLE_TYPE_GHOST) && DoesMonEnterOnSecondPicture(sprite->sSpeciesId);
+}
+
 void SpriteCB_WildMon(struct Sprite *sprite)
 {
     sprite->callback = SpriteCB_MoveWildMonToRight;
-    StartSpriteAnimIfDifferent(sprite, 0);
+    StartSpriteAnimIfDifferent(sprite, GetWildMonIntroAnim(sprite));
     if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
     {
         if (IsWildDoubleBattle())
@@ -2431,7 +2437,7 @@ static void SpriteCB_WildMonShowHealthbox(struct Sprite *sprite)
         StartHealthboxSlideIn(sprite->sBattler);
         SetHealthboxSpriteVisible(gHealthboxSpriteIds[sprite->sBattler]);
         sprite->callback = SpriteCB_WildMonAnimate;
-        StartSpriteAnimIfDifferent(sprite, 0);
+        StartSpriteAnimIfDifferent(sprite, GetWildMonIntroAnim(sprite));
         if (B_FAST_INTRO_NO_SLIDE == FALSE && !gTestRunnerHeadless)
         {
             if (IsWildDoubleBattle())

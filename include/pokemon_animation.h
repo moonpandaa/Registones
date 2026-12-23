@@ -30,6 +30,7 @@ enum BackAnim
     BACK_ANIM_SHAKE_GLOW_RED,
     BACK_ANIM_SHAKE_GLOW_GREEN,
     BACK_ANIM_SHAKE_GLOW_BLUE,
+    BACK_ANIM_FILM_SPIDANTULA, // Registones
 };
 
 // Pokémon animation function ids (for front and back)
@@ -196,11 +197,14 @@ enum AnimFunctionIDs
     ANIM_FILM_REGITIME,
     ANIM_FILM_REGISOUL,
     ANIM_FILM_REGIREAL,
+    ANIM_FILM_SPIDANTULA,
+    ANIM_FILM_SPIDANTULA_BACK,
     ANIM_COUNT,
 };
 
 enum BackAnim GetSpeciesBackAnimSet(enum Species species);
 bool32 DoesMonEnterOnSecondPicture(enum Species species);
+const u32 *GetBackFilmFirstPicture(enum Species species);
 void LaunchAnimationTaskForFrontSprite(struct Sprite *sprite, enum AnimFunctionIDs frontAnimId);
 void StartMonSummaryAnimation(struct Sprite *sprite, enum AnimFunctionIDs frontAnimId);
 void LaunchAnimationTaskForBackSprite(struct Sprite *sprite, enum BackAnim backAnimSet);

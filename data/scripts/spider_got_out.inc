@@ -816,8 +816,8 @@ SpiderGotOut_Text_JJHires:
 	.string "There's a red and blue SPIDER swinging\l"
 	.string "around MY city!\p"
 	.string "It's on the walls! It's on the roofs! It\n"
-	.string "has EIGHT LEGS and it's up to NO GOOD\l"
-	.string "with every ONE of them!\p"
+	.string "has SIX ARMS and it's up to NO GOOD with\l"
+	.string "every ONE of them!\p"
 	.string "You've SEEN it? Then you're HIRED! I\n"
 	.string "want THREE pictures! And I want them\l"
 	.string "YESTERDAY!$"
@@ -860,7 +860,8 @@ SpiderGotOut_Text_Page2:
 
 SpiderGotOut_Text_Page3:
 	.string "J.J.: “SIGN STOLEN!” It HAD the sign! In\n"
-	.string "its LEGS! What more do you NEED?$"
+	.string "its HANDS! It has SIX! What more do you\l"
+	.string "NEED?$"
 
 SpiderGotOut_Text_ButItHelped:
 	.string "You tell J.J. that the spider was\n"
@@ -917,8 +918,9 @@ SpiderGotOut_Text_Biker:
 	.string "hanging in the air like laundry!”$"
 
 SpiderGotOut_Text_BikerLook:
-	.string "There's a small red face up in the\n"
-	.string "trees. It looks relieved.$"
+	.string "There's a hairy face up in the trees,\n"
+	.string "with far too many eyes. All of them look\l"
+	.string "relieved.$"
 
 SpiderGotOut_Text_BikerAfter:
 	.string "“It fixed my brakes, too! They're made\n"
@@ -953,8 +955,8 @@ SpiderGotOut_Text_UpsideDown:
 	.string "It has been following you this whole\n"
 	.string "time. It looks tired, and hungry, and\l"
 	.string "very curious.\p"
-	.string "It pokes you with one foot. It wants to\n"
-	.string "see what you can do!$"
+	.string "It pokes you with one claw, very gently.\n"
+	.string "It wants to see what you can do!$"
 
 SpiderGotOut_Text_ItWaits:
 	.string "The spider swings back up onto its line\n"

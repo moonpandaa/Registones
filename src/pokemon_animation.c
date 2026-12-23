@@ -211,6 +211,8 @@ static void Anim_FilmRegispace(struct Sprite *sprite);
 static void Anim_FilmRegitime(struct Sprite *sprite);
 static void Anim_FilmRegisoul(struct Sprite *sprite);
 static void Anim_FilmRegireal(struct Sprite *sprite);
+static void Anim_FilmSpidantula(struct Sprite *sprite);
+static void Anim_FilmSpidantulaBack(struct Sprite *sprite);
 static void Anim_ShakeGlowPurple_Slow(struct Sprite *sprite);
 
 static void WaitAnimEnd(struct Sprite *sprite);
@@ -408,6 +410,8 @@ static void (*const sMonAnimFunctions[])(struct Sprite *sprite) =
     [ANIM_FILM_REGITIME]                     = Anim_FilmRegitime,
     [ANIM_FILM_REGISOUL]                     = Anim_FilmRegisoul,
     [ANIM_FILM_REGIREAL]                     = Anim_FilmRegireal,
+    [ANIM_FILM_SPIDANTULA]                   = Anim_FilmSpidantula,
+    [ANIM_FILM_SPIDANTULA_BACK]              = Anim_FilmSpidantulaBack,
 };
 
 // Each back anim set has 3 possible animations depending on nature
@@ -440,6 +444,7 @@ static const u8 sBackAnimationIds[] =
     [(BACK_ANIM_SHAKE_GLOW_RED - 1) * 3]          = ANIM_SHAKE_GLOW_RED_FAST, ANIM_SHAKE_GLOW_RED, ANIM_SHAKE_GLOW_RED_SLOW,
     [(BACK_ANIM_SHAKE_GLOW_GREEN - 1) * 3]        = ANIM_SHAKE_GLOW_GREEN_FAST, ANIM_SHAKE_GLOW_GREEN, ANIM_SHAKE_GLOW_GREEN_SLOW,
     [(BACK_ANIM_SHAKE_GLOW_BLUE - 1) * 3]         = ANIM_SHAKE_GLOW_BLUE_FAST, ANIM_SHAKE_GLOW_BLUE, ANIM_SHAKE_GLOW_BLUE_SLOW,
+    [(BACK_ANIM_FILM_SPIDANTULA - 1) * 3]         = ANIM_FILM_SPIDANTULA_BACK, ANIM_FILM_SPIDANTULA_BACK, ANIM_FILM_SPIDANTULA_BACK,
 };
 
 static const union AffineAnimCmd sMonAffineAnim_0[] =
@@ -5363,6 +5368,34 @@ static void Anim_FilmRegireal(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmRegireal_Gfx, sSteps);
 }
 
+// A MACHOKE in a red and blue suit. It shivers, the seams go one after the other, two more arms push out, and then the suit bursts
+static const u32 sFilmSpidantula_Gfx[] = INCGFX_U32("graphics/pokemon/galvantula/spidantula/film.png", ".4bpp");
+static const u32 sFilmSpidantulaBack_Gfx[] = INCGFX_U32("graphics/pokemon/galvantula/spidantula/film_back.png", ".4bpp");
+static const struct FilmStep sFilmSpidantulaSteps[] =
+{
+    {0, 26}, {1, 14}, {0, 8, 1}, {1, 8, 1}, {2, 16, 1}, {3, 8, 1}, {2, 5, 1}, {3, 14, 2}, {4, 18, 2},
+    {5, 3}, {6, 4}, {7, 5, 1}, {8, 6, 1}, {9, 7}, {10, 14, 2},
+    {0, 0},
+};
+
+static void Anim_FilmSpidantula(struct Sprite *sprite)
+{
+    PlayFilmStrip(sprite, sFilmSpidantula_Gfx, sFilmSpidantulaSteps);
+}
+
+static void Anim_FilmSpidantulaBack(struct Sprite *sprite)
+{
+    PlayFilmStrip(sprite, sFilmSpidantulaBack_Gfx, sFilmSpidantulaSteps);
+}
+
+// The player's POKeMON have a single picture from behind. When a film starts on another one, this is what leaves the ball
+const u32 *GetBackFilmFirstPicture(enum Species species)
+{
+    if (gSpeciesInfo[species].backAnimId == BACK_ANIM_FILM_SPIDANTULA)
+        return sFilmSpidantulaBack_Gfx;
+    return NULL;
+}
+
 // The void that Regireal reaches out of never stops turning. Only the two lowest rows of tiles of the picture change, so only those are kept
 #define VOID_PICTURES 24
 #define VOID_SIZE     (2 * 8 * TILE_SIZE_4BPP)
@@ -5410,6 +5443,7 @@ bool32 DoesMonEnterOnSecondPicture(enum Species species)
     case ANIM_FILM_REGISPACE:
     case ANIM_FILM_REGISOUL:
     case ANIM_FILM_REGIREAL:
+    case ANIM_FILM_SPIDANTULA:
         return TRUE;
     default:
         return FALSE;

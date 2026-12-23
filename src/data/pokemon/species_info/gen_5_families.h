@@ -9335,32 +9335,23 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .height = 8,
         .weight = 143,
         .description = COMPOUND_STRING(
-            "Something bright got into its tank one\n"
-            "night. It swings between the rooftops of\n"
-            "QUEEN CITY and lends a leg to anyone who\n"
-            "is in trouble. The paper hates it."),
+            "It wears a suit so nobody is afraid of\n"
+            "it. When someone is in trouble, the suit\n"
+            "never lasts. All six arms help, and the\n"
+            "paper hates every one of them."),
         .pokemonScale = 366,
         .pokemonOffset = 10,
         .trainerScale = 257,
         .trainerOffset = 0,
         .frontPic = gMonFrontPic_Spidantula,
-        .frontPicSize = MON_COORDS_SIZE(56, 48),
-        .frontPicYOffset = 10,
-        .frontAnimFrames = ANIM_FRAMES(
-            ANIMCMD_FRAME(1, 6),
-            ANIMCMD_FRAME(0, 6),
-            ANIMCMD_FRAME(1, 6),
-            ANIMCMD_FRAME(0, 6),
-            ANIMCMD_FRAME(1, 6),
-            ANIMCMD_FRAME(0, 6),
-            ANIMCMD_FRAME(1, 6),
-            ANIMCMD_FRAME(0, 6),
-        ),
-        .frontAnimId = ANIM_CIRCLE_C_CLOCKWISE_SLOW,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 1),),
+        .frontAnimId = ANIM_FILM_SPIDANTULA,
         .backPic = gMonBackPic_Spidantula,
-        .backPicSize = MON_COORDS_SIZE(64, 40),
-        .backPicYOffset = 18,
-        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_FILM_SPIDANTULA,
         .palette = gMonPalette_Spidantula,
         .shinyPalette = gMonShinyPalette_Spidantula,
         .iconSprite = gMonIcon_Spidantula,
