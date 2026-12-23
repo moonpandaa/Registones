@@ -1,4 +1,5 @@
 @ Registones: the new tables of the GAME CORNER, written by scripts/casino/install.py
+	.set GHOLDENGO_COINS, 9999
 
 CardTable_EventScript_Blackjack::
 	lockall
@@ -163,3 +164,106 @@ CardTable_Text_CardGirl:
 	.string "The Q is a QUAGSIRE! I always keep the\n"
 	.string "Q, even when it's a terrible idea.\p"
 	.string "It's ALWAYS a terrible idea.$"
+
+@ The big prize (Noah, Dec 23 5:40 PM: a pretty strong one, for the most COINS there are). Once per game
+CardTable_EventScript_SetUpRoom::
+	setflag FLAG_TEMP_16
+	call_if_unset FLAG_WON_GHOLDENGO, CardTable_EventScript_ShowGholdengo
+	call Wilson_EventScript_SetUpRoom
+	end
+
+CardTable_EventScript_ShowGholdengo::
+	goto_if_eq VAR_POST_GAME_STATE, 17, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_16
+	return
+
+CardTable_EventScript_Gholdengo::
+	lockall
+	playmoncry SPECIES_GHOLDENGO, CRY_MODE_NORMAL
+	msgbox CardTable_Text_Gholdengo, MSGBOX_DEFAULT
+	waitmoncry
+	checkitem ITEM_COIN_CASE
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoCoinCase
+	showcoinsbox 0, 0
+	msgbox CardTable_Text_GholdengoAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, CardTable_EventScript_GholdengoNo
+	checkcoins VAR_TEMP_2
+	goto_if_lt VAR_TEMP_2, GHOLDENGO_COINS, CardTable_EventScript_GholdengoPoor
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_GHOLDENGO
+	specialvar VAR_TEMP_3, GetCurrentLevelCap
+	givemon SPECIES_GHOLDENGO, VAR_TEMP_3, nature=NATURE_MODEST, hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31, move1=MOVE_FLASH_CANNON, move2=MOVE_HEX, move3=MOVE_CONFUSE_RAY, move4=MOVE_SUBSTITUTE
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, CardTable_EventScript_GholdengoNoRoom
+	copyvar VAR_TEMP_4, VAR_RESULT
+	setflag FLAG_WON_GHOLDENGO
+	removecoins GHOLDENGO_COINS
+	updatecoinsbox
+	playse SE_SHOP
+	delay 30
+	hidecoinsbox
+	msgbox CardTable_Text_GholdengoSold, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	setflag FLAG_TEMP_16
+	removeobject VAR_LAST_TALKED
+	fadescreen FADE_FROM_BLACK
+	playmoncry SPECIES_GHOLDENGO, CRY_MODE_NORMAL
+	playfanfare MUS_OBTAIN_ITEM
+	message CardTable_Text_GotGholdengo
+	waitmessage
+	waitfanfare
+	waitmoncry
+	bufferspeciesname STR_VAR_1, SPECIES_GHOLDENGO
+	call_if_eq VAR_TEMP_4, MON_GIVEN_TO_PARTY, LokiQuest_EventScript_NicknameParty
+	call_if_ne VAR_TEMP_4, MON_GIVEN_TO_PARTY, LokiQuest_EventScript_NicknamePC
+	releaseall
+	end
+
+CardTable_EventScript_GholdengoNo::
+	hidecoinsbox
+	msgbox CardTable_Text_GholdengoNo, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CardTable_EventScript_GholdengoPoor::
+	hidecoinsbox
+	msgbox CardTable_Text_GholdengoPoor, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CardTable_EventScript_GholdengoNoRoom::
+	hidecoinsbox
+	msgbox CardTable_Text_GholdengoNoRoom, MSGBOX_DEFAULT
+	releaseall
+	end
+
+CardTable_Text_Gholdengo:
+	.string "It's made of gold COINS, from its hair\n"
+	.string "down to its shoes. It looks very proud\l"
+	.string "of that.\p"
+	.string "There's a sign around its neck.\n"
+	.string "“GRAND PRIZE. GHOLDENGO.\l"
+	.string "9,999 COINS.”$"
+
+CardTable_Text_GholdengoAsk:
+	.string "Would you like to trade 9,999 COINS\n"
+	.string "for the GHOLDENGO?$"
+
+CardTable_Text_GholdengoNo:
+	.string "It goes back to counting itself.$"
+
+CardTable_Text_GholdengoPoor:
+	.string "It listens to your COIN CASE for a\n"
+	.string "moment. It shakes its head.$"
+
+CardTable_Text_GholdengoNoRoom:
+	.string "There's no room for it, not even in\n"
+	.string "your PC.$"
+
+CardTable_Text_GholdengoSold:
+	.string "NINE thousand nine hundred and\n"
+	.string "ninety-nine! Somebody DID it!\p"
+	.string "The girls behind the counter are\n"
+	.string "clapping. They look a little scared.$"
+
+CardTable_Text_GotGholdengo:
+	.string "{PLAYER} won GHOLDENGO!$"

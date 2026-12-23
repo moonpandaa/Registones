@@ -1670,6 +1670,7 @@
 #define FLAG_RING_PRIZE_10                      (EXTRA_FLAGS_START + 0x58) // ten bosses in a row, the first time
 #define FLAG_RING_PRIZE_20                      (EXTRA_FLAGS_START + 0x59)
 #define FLAG_MET_RING_SCOTT                     (EXTRA_FLAGS_START + 0x5A)
+#define FLAG_WON_GHOLDENGO                      (EXTRA_FLAGS_START + 0x5B) // the big prize of the GAME CORNER
 #define FLAG_SERPENT_STONE_BED                  (EXTRA_FLAGS_START + 0x49)
 #define FLAG_SERPENT_STONE_DESERT               (EXTRA_FLAGS_START + 0x4A)
 #define FLAG_SERPENT_STONE_ORIGIN               (EXTRA_FLAGS_START + 0x4B)
