@@ -683,6 +683,12 @@ gSpecials::
 	def_special HideSignalMap
 	def_special SchmidtLosesHisFace
 	def_special ChangeObjectLook
+	def_special BufferWhoTheVoidHolds
+	def_special TheVoidLetsGo
+	def_special IvoryReadsYourPartner
+	def_special IvoryReadsYourFears
+	def_special ShowTodaysNews
+	def_special ShowTodaysQuest
 	def_special ShowFrontPage
 	def_special ShowStillPicture
 	def_special StandVeryStill

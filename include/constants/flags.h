@@ -1665,6 +1665,7 @@
 #define FLAG_GREEN_4                            (EXTRA_FLAGS_START + 0x53)
 #define FLAG_GREEN_5                            (EXTRA_FLAGS_START + 0x54)
 #define FLAG_GREEN_6                            (EXTRA_FLAGS_START + 0x55)
+#define FLAG_VOID_TOOK_SOMEBODY                 (EXTRA_FLAGS_START + 0x56) // you woke up and somebody is missing
 #define FLAG_SERPENT_STONE_BED                  (EXTRA_FLAGS_START + 0x49)
 #define FLAG_SERPENT_STONE_DESERT               (EXTRA_FLAGS_START + 0x4A)
 #define FLAG_SERPENT_STONE_ORIGIN               (EXTRA_FLAGS_START + 0x4B)

@@ -1081,6 +1081,7 @@ enum __attribute__((packed)) Item
     ITEM_SILVER_BOARD = 899,
     ITEM_KINGS_TRIDENT = 900,
     ITEM_RED_DROP = 901,
+    ITEM_DAILY_HORN = 902,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

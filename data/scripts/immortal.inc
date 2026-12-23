@@ -676,6 +676,7 @@ Clock_EventScript_Again::
 	applymovement LOCALID_CLOCK_IMMORTAL, Clock_EventScript_M_GetsUp
 	waitmovement LOCALID_CLOCK_IMMORTAL
 	msgbox Clock_Text_Run_Again, MSGBOX_DEFAULT
+	call BossMemory_EventScript_ImmortalCounts
 Clock_EventScript_Battle::
 	closemessage
 	trainerbattle_no_intro TRAINER_IMMORTAL, Clock_Text_Run_Defeat

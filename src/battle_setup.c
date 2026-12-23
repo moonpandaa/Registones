@@ -6,6 +6,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
+#include "boss_memory.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "battle_tower.h"
@@ -1653,6 +1654,8 @@ static void HandleBattleVariantEndParty(void)
 static void CB2_EndTrainerBattle(void)
 {
     HandleBattleVariantEndParty();
+    if (IsPlayerDefeated(gBattleOutcome) && !FlagGet(B_FLAG_NO_WHITEOUT))
+        BossesRememberThisLoss(TRAINER_BATTLE_PARAM.opponentA);
 
     gIsDebugBattle = FALSE;
     if (FollowerNPCIsBattlePartner())
@@ -2337,6 +2340,8 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     if (!GetTrainerStructFromId(trainerNum)->overrideTrainer)
     {
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
+        if (trainerNum == TRAINER_BOBS_SHADOW)
+            TheVoidHasHisHandsFull(party);
         return;
     }
 

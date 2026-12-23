@@ -16547,6 +16547,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_BrokenGauntlet,
     },
 
+    [ITEM_DAILY_HORN] =
+    {
+        .name = ITEM_NAME("Daily Horn"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Never old news. Page\n"
+            "two is where the odd\n"
+            "stories are."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_DailyHorn,
+        .iconPic = gItemIcon_DailyHorn,
+        .iconPalette = gItemIconPalette_DailyHorn,
+    },
+
     [ITEM_TOMMYS_SNEAKERS] =
     {
         .name = ITEM_NAME("Tommy's Sneakers"),

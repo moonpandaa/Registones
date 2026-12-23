@@ -1401,6 +1401,8 @@ extern const u32 gItemIcon_SilverBoard[];
 extern const u16 gItemIconPalette_SilverBoard[];
 extern const u32 gItemIcon_KingsTrident[];
 extern const u16 gItemIconPalette_KingsTrident[];
+extern const u32 gItemIcon_DailyHorn[];
+extern const u16 gItemIconPalette_DailyHorn[];
 extern const u32 gItemIcon_RedDrop[];
 extern const u16 gItemIconPalette_RedDrop[];
 extern const u32 gItemIcon_MysticCape[];

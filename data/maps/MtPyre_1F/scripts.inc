@@ -83,6 +83,7 @@ MtPyre_1F_EventScript_AfterWhiteOut::
 	closemessage
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox MtPyre_1F_Text_OldLadyUpYouGo, MSGBOX_DEFAULT
+	call_if_set FLAG_VOID_TOOK_SOMEBODY, BossMemory_EventScript_WhoIsMissing
 	fadedefaultbgm
 	releaseall
 	end

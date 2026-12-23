@@ -184,6 +184,7 @@ MossdeepCity_SpaceCenter_2F_EventScript_Scarlet::
 	applymovement LOCALID_SPACE_CENTER_SCARLET, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
 	msgbox MossdeepCity_SpaceCenter_2F_Text_IvoryLovelyShow, MSGBOX_DEFAULT
+	call BossMemory_EventScript_IvoryReadsYouAgain
 	msgbox MossdeepCity_SpaceCenter_2F_Text_ScarletGiveHimBack, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_SPACE_CENTER_JAMES, MossdeepCity_SpaceCenter_2F_Movement_JamesStepsUp

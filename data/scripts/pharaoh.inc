@@ -410,6 +410,7 @@ Tomb_EventScript_Again::
 	applymovement LOCALID_TOMB_TUT, Tomb_EventScript_M_Down
 	waitmovement LOCALID_TOMB_TUT
 	msgbox Tomb_Text_Again, MSGBOX_DEFAULT
+	call BossMemory_EventScript_TutCounts
 Tomb_EventScript_Battle::
 	closemessage
 	trainerbattle_no_intro TRAINER_PHARAOH, Tomb_Text_Defeat

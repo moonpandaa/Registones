@@ -487,6 +487,7 @@ Conqueror_EventScript_Retry::
 	lockall
 	setvar VAR_TEMP_4, 0
 	delay 30
+	call BossMemory_EventScript_NathanielCounts
 	msgbox Conqueror_Text_Retry, MSGBOX_DEFAULT
 	closemessage
 Conqueror_EventScript_Battle::

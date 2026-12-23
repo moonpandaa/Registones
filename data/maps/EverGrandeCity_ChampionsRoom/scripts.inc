@@ -44,6 +44,7 @@ EverGrandeCity_ChampionsRoom_EventScript_EnterRoom::
 	waitmovement 0
 	playbgm MUS_ENCOUNTER_CHAMPION, FALSE
 	msgbox EverGrandeCity_ChampionsRoom_Text_IntroSpeech, MSGBOX_DEFAULT
+	call BossMemory_EventScript_NathanielCounts
 	setvar VAR_0x8004, TRAINER_WALLACE
 	trainerbattle_no_intro TRAINER_WALLACE, EverGrandeCity_ChampionsRoom_Text_Defeat
 	@ he gets out of the chair
@@ -54,6 +55,7 @@ EverGrandeCity_ChampionsRoom_EventScript_EnterRoom::
 	applymovement LOCALID_CHAMPIONS_ROOM_NATHANIEL, EverGrandeCity_ChampionsRoom_Movement_NathanielStandsUp
 	waitmovement 0
 	delay 20
+	call BossMemory_EventScript_NathanielLostOnce
 	msgbox EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech, MSGBOX_DEFAULT
 	closemessage
 	fadeoutbgm 4

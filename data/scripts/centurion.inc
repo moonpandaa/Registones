@@ -367,6 +367,7 @@ Arena_EventScript_HimAgain::
 	applymovement LOCALID_ARENA_CENTURION, Arena_EventScript_M_LeapsDown
 	waitmovement LOCALID_ARENA_CENTURION
 	msgbox Arena_Text_Again, MSGBOX_DEFAULT
+	call BossMemory_EventScript_NathanielCounts
 	msgbox Arena_Text_Fight, MSGBOX_DEFAULT
 	closemessage
 Arena_EventScript_Battle::

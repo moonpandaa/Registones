@@ -1110,6 +1110,7 @@ EventScript_AfterWhiteOutHeal::
 	call_if_set FLAG_DEFEATED_RUSTBORO_GYM, EventScript_AfterWhiteOutHealMsg
 	applymovement VAR_LAST_TALKED, Movement_PkmnCenterNurse_Bow
 	waitmovement 0
+	call_if_set FLAG_VOID_TOOK_SOMEBODY, BossMemory_EventScript_WhoIsMissing
 	fadedefaultbgm
 	releaseall
 	end
@@ -1130,6 +1131,7 @@ EventScript_AfterWhiteOutMomHeal::
 	msgbox gText_HadQuiteAnExperienceTakeRest
 	call Common_EventScript_OutOfCenterPartyHeal
 	msgbox gText_MomExplainHPGetPotions
+	call_if_set FLAG_VOID_TOOK_SOMEBODY, BossMemory_EventScript_WhoIsMissing
 	fadedefaultbgm
 	releaseall
 	end
@@ -1232,6 +1234,9 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/the_pit.inc"
 	.include "data/scripts/the_leader.inc"
 	.include "data/scripts/the_serpent.inc"
+	.include "data/scripts/daily_horn.inc"
+	.include "data/scripts/boss_memory.inc"
+	.include "data/scripts/daily_horn_text.inc"
 	.include "data/scripts/save_piper.inc"
 	.include "data/scripts/kaiser.inc"
 	.include "data/scripts/abyss.inc"

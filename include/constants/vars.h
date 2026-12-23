@@ -329,6 +329,7 @@
 #define VAR_QUIET_OBEYED            (EXTRA_VARS_START + 0x3)
 #define VAR_GREEN_PEOPLE            (EXTRA_VARS_START + 0x5)
 #define VAR_THE_SERPENT             (EXTRA_VARS_START + 0x4) // see scripts/missions/serpent
+#define VAR_NATHANIEL_WINS          (EXTRA_VARS_START + 0x6) // how often you lost to him, see boss_memory.c
 #define NUM_EXTRA_VARS              16
 #define EXTRA_VARS_END              (EXTRA_VARS_START + NUM_EXTRA_VARS - 1)
 

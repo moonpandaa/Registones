@@ -45,6 +45,7 @@ ShoalCave_LowTideIceRoom_EventScript_IvoryScene::
 	applymovement LOCALID_SHOAL_CAVE_IVORY, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox ShoalCave_LowTideIceRoom_Text_IvoryIntro, MSGBOX_DEFAULT
+	call BossMemory_EventScript_IvoryReadsYou
 	trainerbattle_no_intro TRAINER_MAXIE_MOSSDEEP, ShoalCave_LowTideIceRoom_Text_IvoryDefeat
 	delay 20
 	msgbox ShoalCave_LowTideIceRoom_Text_IvoryOrders, MSGBOX_DEFAULT

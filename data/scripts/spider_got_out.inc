@@ -331,6 +331,7 @@ SpiderGotOut_EventScript_ReadLastPage::
 SpiderGotOut_EventScript_JJ::
 	lock
 	faceplayer
+	call DailyHorn_EventScript_JJsCopy
 	goto_if_set FLAG_SIX_NORMAN, SixQuest_EventScript_JJLast
 	goto_if_set FLAG_SPIDER_LAST_PAGE, SpiderGotOut_EventScript_JJDone
 	goto_if_set FLAG_SPIDER_CAUGHT, SpiderGotOut_EventScript_JJLastPage

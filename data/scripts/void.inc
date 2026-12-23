@@ -381,11 +381,13 @@ Void_EventScript_Garden::
 
 Void_EventScript_GardenAgain::
 	msgbox Void_Text_PlayAgain, MSGBOX_DEFAULT
+	call BossMemory_EventScript_VoidHoldsThem
 	closemessage
 Void_EventScript_Battle::
 	trainerbattle_no_intro TRAINER_BOBS_SHADOW, Void_Text_Defeat
 	lockall
 	delay 40
+	call BossMemory_EventScript_TheyComeHome
 	msgbox Void_Text_End, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, Void_EventScript_GoodYes
 	call_if_eq VAR_RESULT, NO, Void_EventScript_GoodNo

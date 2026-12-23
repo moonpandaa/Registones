@@ -761,6 +761,18 @@ void ItemUseOutOfBattle_Suitcase(u8 taskId)
     SetUpItemUseOnFieldCallback(taskId);
 }
 
+static void Task_ReadDailyHorn(u8 taskId)
+{
+    ScriptContext_SetupScript(DailyHorn_EventScript_Read);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_DailyHorn(u8 taskId)
+{
+    sItemUseOnFieldCB = Task_ReadDailyHorn;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+
 // Registones: SUSAN's veil. No wild POKéMON while it is on, for as long as you like
 void ItemUseOutOfBattle_VanishingVeil(u8 taskId)
 {
