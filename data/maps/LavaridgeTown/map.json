@@ -250,6 +250,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Abyss_EventScript_Frisco_Captain",
       "flag": "FLAG_TEMP_1A"
+    },
+    {
+      "local_id": "LOCALID_LEADER_GREEN_5",
+      "graphics_id": "OBJ_EVENT_GFX_GREEN_HAT",
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Leader_EventScript_Green5",
+      "flag": "FLAG_GREEN_PEOPLE_AWAY"
     }
   ],
   "warp_events": [

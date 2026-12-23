@@ -196,6 +196,7 @@ Kaiser_EventScript_Fence::
 	lock
 	faceplayer
 	msgbox Kaiser_Text_AV, MSGBOX_DEFAULT
+	call Serpent_EventScript_Fence
 	release
 	end
 
@@ -1640,8 +1641,9 @@ Kaiser_Text_K10:
 	.string "KAISER VICTOR: I've borrowed one from\n"
 	.string "each of you. I wanted to know what it\l"
 	.string "was that you all had.\p"
-	.string "KAISER VICTOR: And I've borrowed one\n"
-	.string "from the sky.$"
+	.string "KAISER VICTOR: And I've borrowed two\n"
+	.string "from the sky. The green one was meant\l"
+	.string "for you.$"
 
 Kaiser_Text_KRetry:
 	.string "KAISER VICTOR: You came back up. All\n"

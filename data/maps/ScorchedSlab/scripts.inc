@@ -5,5 +5,6 @@ ScorchedSlab_MapScripts::
 
 ScorchedSlab_OnTransition:
 	setflag FLAG_LANDMARK_SCORCHED_SLAB
+	call Leader_EventScript_SetUpSlab
 	end
 

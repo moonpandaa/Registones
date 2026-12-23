@@ -18,6 +18,7 @@ SkyPillar_Top_OnTransition:
 	call LastQuests_EventScript_SetUpPillarTop
 	call_if_lt VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_SetCleanLayout
 	call_if_ge VAR_SKY_PILLAR_STATE, 2, SkyPillar_Top_EventScript_TryShowRayquaza
+	call Serpent_EventScript_SetUpTop
 	end
 
 SkyPillar_Top_EventScript_SetCleanLayout::

@@ -231,6 +231,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ManInPerilH
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Franklin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenHand;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenHat;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_General;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Stern;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SusGuy;
@@ -319,6 +321,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SixDotDoorB
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StoneStandB;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RegimonAsleep;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CarvedSlab;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SerpentSlab;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Glacia;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Drake;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Roxanne;
@@ -889,6 +892,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_MANNEQUIN_4] = &gObjectEventGraphicsInfo_Mannequins[MALE][3],
     [OBJ_EVENT_GFX_MANNEQUIN_5] = &gObjectEventGraphicsInfo_Mannequins[MALE][4],
     [OBJ_EVENT_GFX_GREEN_CLOAK] = &gObjectEventGraphicsInfo_GreenCloak,
+    [OBJ_EVENT_GFX_GREEN_HAND] = &gObjectEventGraphicsInfo_GreenHand,
+    [OBJ_EVENT_GFX_GREEN_HAT] = &gObjectEventGraphicsInfo_GreenHat,
     [OBJ_EVENT_GFX_GENERAL] = &gObjectEventGraphicsInfo_General,
     [OBJ_EVENT_GFX_STERN] = &gObjectEventGraphicsInfo_Stern,
     [OBJ_EVENT_GFX_BETTER_WOMAN] = &gObjectEventGraphicsInfo_BetterWoman,
@@ -1047,6 +1052,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_STONE_STAND_B] = &gObjectEventGraphicsInfo_StoneStandB, // Registones
     [OBJ_EVENT_GFX_REGIMON_ASLEEP] = &gObjectEventGraphicsInfo_RegimonAsleep, // Registones
     [OBJ_EVENT_GFX_CARVED_SLAB] = &gObjectEventGraphicsInfo_CarvedSlab, // Registones
+    [OBJ_EVENT_GFX_SERPENT_SLAB] = &gObjectEventGraphicsInfo_SerpentSlab, // Registones
 #if IS_FRLG || OW_FRLG_PEOPLE
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

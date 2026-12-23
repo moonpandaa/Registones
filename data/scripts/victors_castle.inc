@@ -413,6 +413,7 @@ VictorsCastle_EventScript_Retry::
 	msgbox VictorsCastle_Text_Retry, MSGBOX_DEFAULT
 	closemessage
 VictorsCastle_EventScript_Fight::
+	call Serpent_EventScript_Remember
 	trainerbattle_no_intro TRAINER_KING_VICTOR, VictorsCastle_Text_Defeat
 	lockall
 	fadeoutbgm 0

@@ -42,6 +42,20 @@
       "script": "DesertRuins_EventScript_CorbysTalk",
       "flag": "FLAG_UNUSED_0x02D",
       "local_id": "LOCALID_DESERT_RUINS_CORBYS"
+    },
+    {
+      "local_id": "LOCALID_SERPENT_STONE_DESERT",
+      "graphics_id": "OBJ_EVENT_GFX_SERPENT_SLAB",
+      "x": 12,
+      "y": 22,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Serpent_EventScript_StoneDesert",
+      "flag": "0"
     }
   ],
   "warp_events": [

@@ -59,6 +59,36 @@ bool32 IsEverybodyHumming(void)
     return state >= 1 && state <= 3 && IsCurrentMap(MAP_FORTREE_CITY) && !IsKaisersTitan();
 }
 
+// On top of SKY PILLAR: VAR_RESULT is TRUE if nobody touches a button for VAR_0x8004 frames
+#define tFrames   data[0]
+#define tDuration data[1]
+
+static void Task_StandVeryStill(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tFrames++;
+    if (tFrames > 20 && JOY_HELD(KEYS_MASK)) // the button that closed the message has 20 frames to come up again
+        gSpecialVar_Result = FALSE;
+    else if (tFrames >= tDuration)
+        gSpecialVar_Result = TRUE;
+    else
+        return;
+    DestroyTask(taskId);
+    ScriptContext_Enable();
+}
+
+void StandVeryStill(void)
+{
+    u8 taskId = CreateTask(Task_StandVeryStill, 80);
+
+    gTasks[taskId].data[0] = 0;
+    gTasks[taskId].data[1] = gSpecialVar_0x8004;
+}
+
+#undef tFrames
+#undef tDuration
+
 bool32 IsWestvilleBlackAndWhite(void)
 {
     u32 state = VarGet(VAR_POST_GAME_STATE);

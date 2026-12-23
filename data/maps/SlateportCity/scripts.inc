@@ -4,6 +4,7 @@ SlateportCity_MapScripts::
 	.byte 0
 
 SlateportCity_OnTransition:
+	call Leader_EventScript_SetUpGreen
 	call SusGuy_EventScript_SetUp
 	setvar VAR_SLATEPORT_MUSEUM_1F_STATE, 0
 	call SlateportCity_EventScript_EnterSlateport

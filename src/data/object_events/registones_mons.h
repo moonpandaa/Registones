@@ -260,6 +260,35 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CarvedSlab = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+// The old picture of RAYQUAZA: down = tail, up = the middle, left = the head
+const u32 gObjectEventPic_SerpentSlab[] = INCGFX_U32("graphics/object_events/pics/misc/registones/serpent_slab.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+static const struct SpriteFrameImage sPicTable_SerpentSlab[] = {
+    overworld_frame(gObjectEventPic_SerpentSlab, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SerpentSlab, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SerpentSlab, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SerpentSlab, 4, 4, 3),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SerpentSlab = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_CARVED_SLAB,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_SerpentSlab,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
 // The stone door in front of VICTORY ROAD. A: down = dark, left, right, up = one, two, three stones lit. B: down = four, left = five, right, up = sinking
 const u16 gObjectEventPal_SixDotDoor[] = INCGFX_U16("graphics/object_events/palettes/registones/six_dot_door.pal", ".gbapal");
 const u32 gObjectEventPic_SixDotDoorA[] = INCGFX_U32("graphics/object_events/pics/misc/registones/six_dot_door_a.png", ".4bpp", "-mwidth 4 -mheight 4");

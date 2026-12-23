@@ -5,6 +5,7 @@ LavaridgeTown_MapScripts::
 	.byte 0
 
 LavaridgeTown_OnTransition:
+	call Leader_EventScript_SetUpGreen
 	setflag FLAG_VISITED_LAVARIDGE_TOWN
 	call LokiQuest_EventScript_PlaceOldWoman
 	call Abyss_EventScript_Frisco_SetUp

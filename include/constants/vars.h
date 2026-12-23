@@ -327,6 +327,8 @@
 #define VAR_THE_LEADER              (EXTRA_VARS_START + 0x1) // see scripts/missions/leader
 #define VAR_QUIET_ROOM              (EXTRA_VARS_START + 0x2)
 #define VAR_QUIET_OBEYED            (EXTRA_VARS_START + 0x3)
+#define VAR_GREEN_PEOPLE            (EXTRA_VARS_START + 0x5)
+#define VAR_THE_SERPENT             (EXTRA_VARS_START + 0x4) // see scripts/missions/serpent
 #define NUM_EXTRA_VARS              16
 #define EXTRA_VARS_END              (EXTRA_VARS_START + NUM_EXTRA_VARS - 1)
 

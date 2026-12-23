@@ -22109,14 +22109,14 @@ Modest Nature
 - Thunderbolt
 - Acid Armor
 
-Zygarde-50-Power-Construct @ Lum Berry
+Rayquaza @ Lum Berry
 Level: 100
-Ability: Power Construct
+Ability: Air Lock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
-- Thousand Arrows
 - Dragon Claw
 - Extreme Speed
+- Earthquake
 - Dragon Dance
 
 === TRAINER_PIT_JONNY ===
@@ -22425,14 +22425,14 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 Mugshot: Yellow
 
-Sentinel @ Leftovers
+Rayquaza @ Expert Belt
 Level: 100
-Ability: Countermeasure
+Ability: Air Lock
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Adamant Nature
-- Heavy Slam
-- Thunder Punch
-- Ice Punch
+- Dragon Ascent
+- Dragon Claw
+- Extreme Speed
 - Earthquake
 
 Tangrowth @ Assault Vest
@@ -22686,7 +22686,7 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 
 Hypno
-Level: 48
+Level: 82
 Ability: Insomnia
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Calm Nature
@@ -22696,7 +22696,7 @@ Calm Nature
 - Seismic Toss
 
 Arcanine @ Sitrus Berry
-Level: 49
+Level: 83
 Ability: Intimidate
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Jolly Nature
@@ -22716,7 +22716,7 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 
 Blissey @ Leftovers
-Level: 49
+Level: 83
 Ability: Natural Cure
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Calm Nature
@@ -22726,7 +22726,7 @@ Calm Nature
 - Dazzling Gleam
 
 Audino
-Level: 49
+Level: 83
 Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Bold Nature
@@ -22736,7 +22736,7 @@ Bold Nature
 - Protect
 
 Gardevoir @ Lum Berry
-Level: 50
+Level: 84
 Ability: Trace
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Timid Nature
@@ -22756,7 +22756,7 @@ Double Battle: No
 AI: Smart Trainer / Ace Pokemon
 
 Malamar @ Leftovers
-Level: 53
+Level: 84
 Ability: Contrary
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Careful Nature
@@ -22766,7 +22766,7 @@ Careful Nature
 - Rest
 
 Beheeyem @ Expert Belt
-Level: 53
+Level: 84
 Ability: Analytic
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Quiet Nature
@@ -22776,7 +22776,7 @@ Quiet Nature
 - Energy Ball
 
 Slowking-Galar @ Assault Vest
-Level: 54
+Level: 85
 Ability: Regenerator
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Modest Nature
@@ -22786,7 +22786,7 @@ Modest Nature
 - Ice Beam
 
 Hypno @ Sitrus Berry
-Level: 54
+Level: 85
 Ability: Insomnia
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Careful Nature
@@ -22796,7 +22796,7 @@ Careful Nature
 - Thunder Wave
 
 Reuniclus @ Life Orb
-Level: 56
+Level: 86
 Ability: Magic Guard
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 Quiet Nature
@@ -29358,7 +29358,7 @@ AI: Smart Trainer / Ace Pokemon
 Difficulty: Easy
 
 Malamar @ Leftovers
-Level: 53
+Level: 84
 Ability: Contrary
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Careful Nature
@@ -29368,7 +29368,7 @@ Careful Nature
 - Rest
 
 Beheeyem @ Expert Belt
-Level: 53
+Level: 84
 Ability: Analytic
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Quiet Nature
@@ -29378,7 +29378,7 @@ Quiet Nature
 - Energy Ball
 
 Slowking-Galar @ Assault Vest
-Level: 54
+Level: 85
 Ability: Regenerator
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Modest Nature
@@ -29388,7 +29388,7 @@ Modest Nature
 - Ice Beam
 
 Hypno @ Sitrus Berry
-Level: 54
+Level: 85
 Ability: Insomnia
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Careful Nature
@@ -29398,7 +29398,7 @@ Careful Nature
 - Thunder Wave
 
 Reuniclus @ Life Orb
-Level: 56
+Level: 86
 Ability: Magic Guard
 IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
 Quiet Nature

@@ -552,6 +552,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Onyx, OBJ_EVENT_PAL_TAG_ONYX},
     {gObjectEventPal_Nuclea, OBJ_EVENT_PAL_TAG_NUCLEA},
     {gObjectEventPal_GreenCloak, OBJ_EVENT_PAL_TAG_GREEN_CLOAK},
+    {gObjectEventPal_GreenHand, OBJ_EVENT_PAL_TAG_GREEN_HAND},
+    {gObjectEventPal_GreenHat, OBJ_EVENT_PAL_TAG_GREEN_HAT},
     {gObjectEventPal_General, OBJ_EVENT_PAL_TAG_GENERAL},
     {gObjectEventPal_Stern, OBJ_EVENT_PAL_TAG_STERN},
     {gObjectEventPal_SusGuy, OBJ_EVENT_PAL_TAG_SUS_GUY},

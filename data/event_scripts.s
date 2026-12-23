@@ -1231,6 +1231,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/victors_castle.inc"
 	.include "data/scripts/the_pit.inc"
 	.include "data/scripts/the_leader.inc"
+	.include "data/scripts/the_serpent.inc"
 	.include "data/scripts/save_piper.inc"
 	.include "data/scripts/kaiser.inc"
 	.include "data/scripts/abyss.inc"

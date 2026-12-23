@@ -1,8 +1,8 @@
 @ Registones: the LEADER. Made by scripts/missions/leader/install.py (words in words.py)
 @ ------------------------------------------------------------------ EISEN CITY: BRUSE rings
 Leader_EventScript_Ring::
-	goto_if_unset FLAG_BADGE08_GET, Common_EventScript_NopReturn
-	goto_if_lt VAR_EISEN_CITY_STATE, 7, Common_EventScript_NopReturn
+	call Leader_EventScript_IsItTime
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
 	goto_if_ne VAR_EISEN_SCENE, 0, Common_EventScript_NopReturn
 	goto_if_ne VAR_THE_LEADER, 0, Common_EventScript_NopReturn
 	goto_if_set FLAG_GENERAL_RANG, Common_EventScript_NopReturn
@@ -13,6 +13,7 @@ Leader_EventScript_Call::
 	lockall
 	setvar VAR_TEMP_3, 0
 	setflag FLAG_GENERAL_RANG
+	setvar VAR_THE_LEADER, 1
 	delay 40
 	pokenavcall Leader_Text_Call
 	waitmessage
@@ -27,11 +28,14 @@ Leader_EventScript_SetUpTown::
 	setflag FLAG_TEMP_15
 	setflag FLAG_TEMP_16
 	setflag FLAG_TEMP_17
-	goto_if_unset FLAG_BADGE08_GET, Common_EventScript_NopReturn
+	goto_if_lt VAR_THE_LEADER, 2, Common_EventScript_NopReturn
 	goto_if_ge VAR_THE_LEADER, 4, Common_EventScript_NopReturn
-	goto_if_between VAR_POST_GAME_STATE, 35, 39, Common_EventScript_NopReturn
-	call_if_eq VAR_THE_LEADER, 0, Leader_EventScript_MayItStart
-	goto_if_eq VAR_THE_LEADER, 0, Common_EventScript_NopReturn
+	call Leader_EventScript_IsItTime
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	goto_if_eq VAR_THE_LEADER, 3, Leader_EventScript_Hums
+	goto_if_set FLAG_DINNER_SUSAN_SAID_YES, Leader_EventScript_Hums
+	goto_if_set FLAG_DINNER_SUSAN_FOUND_1, Common_EventScript_NopReturn
+Leader_EventScript_Hums::
 	savebgm MUS_RS_FINE
 	setobjectmovementtype 1, MOVEMENT_TYPE_FACE_RIGHT
 	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_RIGHT
@@ -40,18 +44,132 @@ Leader_EventScript_SetUpTown::
 	setobjectmovementtype 5, MOVEMENT_TYPE_FACE_RIGHT
 	setobjectmovementtype LOCALID_FORTREE_GAMEBOY_KID, MOVEMENT_TYPE_FACE_RIGHT
 	goto_if_eq VAR_THE_LEADER, 3, Leader_EventScript_SetUpRed
-	clearflag FLAG_TEMP_15
 	goto_if_set FLAG_HEARD_THE_HUM, Common_EventScript_NopReturn
 	setvar VAR_TEMP_8, 1
 	return
 
-@ not while SUSAN's trail goes through town: those people have to talk
-Leader_EventScript_MayItStart::
-	goto_if_set FLAG_DINNER_SUSAN_SAID_YES, Leader_EventScript_ItStarts
-	goto_if_set FLAG_DINNER_SUSAN_FOUND_1, Common_EventScript_NopReturn
-Leader_EventScript_ItStarts::
-	setvar VAR_THE_LEADER, 1
+@ VAR_RESULT: is it the right part of the post-game? (28 to 39 belong to VICTOR)
+Leader_EventScript_IsItTime::
+	setvar VAR_RESULT, FALSE
+	goto_if_unset FLAG_SYS_GAME_CLEAR, Common_EventScript_NopReturn
+	goto_if_lt VAR_POST_GAME_STATE, 12, Common_EventScript_NopReturn
+	goto_if_between VAR_POST_GAME_STATE, 28, 39, Common_EventScript_NopReturn
+	setvar VAR_RESULT, TRUE
 	return
+
+@ ------------------------------------------------------------------ six people with something green. Any four of them, and the fourth tells you
+Leader_EventScript_SetUpGreen::
+	setflag FLAG_GREEN_PEOPLE_AWAY
+	call Leader_EventScript_IsItTime
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	goto_if_lt VAR_THE_LEADER, 1, Common_EventScript_NopReturn
+	clearflag FLAG_GREEN_PEOPLE_AWAY
+	return
+
+Leader_EventScript_Green1::
+	lockall
+	faceplayer
+	goto_if_ge VAR_THE_LEADER, 4, Leader_EventScript_GreenWell
+	goto_if_set FLAG_GREEN_1, Leader_EventScript_GreenAgain1
+	setflag FLAG_GREEN_1
+	msgbox Leader_Text_Green1, MSGBOX_DEFAULT
+	closemessage
+	goto Leader_EventScript_GreenCount
+
+Leader_EventScript_GreenAgain1::
+	msgbox Leader_Text_GreenAgain1, MSGBOX_DEFAULT
+	goto Leader_EventScript_End
+
+Leader_EventScript_Green2::
+	lockall
+	faceplayer
+	goto_if_ge VAR_THE_LEADER, 4, Leader_EventScript_GreenWell
+	goto_if_set FLAG_GREEN_2, Leader_EventScript_GreenAgain2
+	setflag FLAG_GREEN_2
+	msgbox Leader_Text_Green2, MSGBOX_DEFAULT
+	closemessage
+	goto Leader_EventScript_GreenCount
+
+Leader_EventScript_GreenAgain2::
+	msgbox Leader_Text_GreenAgain2, MSGBOX_DEFAULT
+	goto Leader_EventScript_End
+
+Leader_EventScript_Green3::
+	lockall
+	faceplayer
+	goto_if_ge VAR_THE_LEADER, 4, Leader_EventScript_GreenWell
+	goto_if_set FLAG_GREEN_3, Leader_EventScript_GreenAgain3
+	setflag FLAG_GREEN_3
+	msgbox Leader_Text_Green3, MSGBOX_DEFAULT
+	closemessage
+	goto Leader_EventScript_GreenCount
+
+Leader_EventScript_GreenAgain3::
+	msgbox Leader_Text_GreenAgain3, MSGBOX_DEFAULT
+	goto Leader_EventScript_End
+
+Leader_EventScript_Green4::
+	lockall
+	faceplayer
+	goto_if_ge VAR_THE_LEADER, 4, Leader_EventScript_GreenWell
+	goto_if_set FLAG_GREEN_4, Leader_EventScript_GreenAgain4
+	setflag FLAG_GREEN_4
+	msgbox Leader_Text_Green4, MSGBOX_DEFAULT
+	closemessage
+	goto Leader_EventScript_GreenCount
+
+Leader_EventScript_GreenAgain4::
+	msgbox Leader_Text_GreenAgain4, MSGBOX_DEFAULT
+	goto Leader_EventScript_End
+
+Leader_EventScript_Green5::
+	lockall
+	faceplayer
+	goto_if_ge VAR_THE_LEADER, 4, Leader_EventScript_GreenWell
+	goto_if_set FLAG_GREEN_5, Leader_EventScript_GreenAgain5
+	setflag FLAG_GREEN_5
+	msgbox Leader_Text_Green5, MSGBOX_DEFAULT
+	closemessage
+	goto Leader_EventScript_GreenCount
+
+Leader_EventScript_GreenAgain5::
+	msgbox Leader_Text_GreenAgain5, MSGBOX_DEFAULT
+	goto Leader_EventScript_End
+
+Leader_EventScript_Green6::
+	lockall
+	faceplayer
+	goto_if_ge VAR_THE_LEADER, 4, Leader_EventScript_GreenWell
+	goto_if_set FLAG_GREEN_6, Leader_EventScript_GreenAgain6
+	setflag FLAG_GREEN_6
+	msgbox Leader_Text_Green6, MSGBOX_DEFAULT
+	closemessage
+	goto Leader_EventScript_GreenCount
+
+Leader_EventScript_GreenAgain6::
+	msgbox Leader_Text_GreenAgain6, MSGBOX_DEFAULT
+	goto Leader_EventScript_End
+
+Leader_EventScript_GreenWell::
+	msgbox Leader_Text_GreenWell, MSGBOX_DEFAULT
+	goto Leader_EventScript_End
+
+Leader_EventScript_GreenCount::
+	addvar VAR_GREEN_PEOPLE, 1
+	goto_if_ne VAR_GREEN_PEOPLE, 4, Leader_EventScript_End
+	delay 40
+	msgbox Leader_Text_Tell1, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	delay 30
+	msgbox Leader_Text_Tell2, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox Leader_Text_Tell3, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_THE_LEADER, 2
+	releaseall
+	end
 
 Leader_EventScript_SetUpRed::
 	clearflag FLAG_TEMP_16
@@ -121,24 +239,50 @@ Leader_EventScript_Hum4::
 	release
 	end
 
+@ ------------------------------------------------------------------ in SCORCHED SLAB the GENERAL stands in front of the door. TEMP_11 there, 12 next to it
+Leader_EventScript_SetUpSlab::
+	setflag FLAG_TEMP_11
+	setflag FLAG_TEMP_12
+	goto_if_ne VAR_THE_LEADER, 2, Common_EventScript_NopReturn
+	call Leader_EventScript_IsItTime
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	goto_if_set FLAG_GENERAL_TOLD, Leader_EventScript_SlabTold
+	clearflag FLAG_TEMP_11
+	return
+
+Leader_EventScript_SlabTold::
+	clearflag FLAG_TEMP_12
+	return
+
 Leader_EventScript_General::
-	lock
+	lockall
 	faceplayer
-	goto_if_ge VAR_THE_LEADER, 2, Leader_EventScript_GeneralAgain
 	msgbox Leader_Text_G1, MSGBOX_DEFAULT
 	msgbox Leader_Text_G2, MSGBOX_DEFAULT
 	msgbox Leader_Text_G3, MSGBOX_DEFAULT
 	msgbox Leader_Text_G4, MSGBOX_DEFAULT
 	msgbox Leader_Text_G5, MSGBOX_DEFAULT
 	msgbox Leader_Text_G6, MSGBOX_DEFAULT
-	setvar VAR_THE_LEADER, 2
+	closemessage
+	setflag FLAG_GENERAL_TOLD
+	delay 20
+	applymovement LOCALID_LEADER_GUARD, Leader_EventScript_M_StepsAside
+	waitmovement LOCALID_LEADER_GUARD
+	delay 20
+	msgbox Leader_Text_G7, MSGBOX_DEFAULT
+	releaseall
+	end
+
 Leader_EventScript_GeneralAgain::
+	lock
+	faceplayer
 	msgbox Leader_Text_G7, MSGBOX_DEFAULT
 	release
 	end
 
 Leader_EventScript_OpenTheSlab::
 	goto_if_lt VAR_THE_LEADER, 2, Leader_EventScript_SlabShut
+	goto_if_between VAR_POST_GAME_STATE, 28, 39, Leader_EventScript_SlabShut
 	setmetatile 7, 2, 524, FALSE
 Leader_EventScript_SlabShut::
 	end
@@ -566,7 +710,7 @@ Leader_EventScript_Glass::
 	msgbox Leader_Text_SAfter, MSGBOX_DEFAULT
 	msgbox Leader_Text_SMon, MSGBOX_DEFAULT
 	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_REUNICLUS
-	givemon SPECIES_REUNICLUS, 55, ITEM_LIFE_ORB, ball=BALL_LUXURY, nature=NATURE_QUIET, abilityNum=1, hpIv=31, atkIv=31, defIv=31, speedIv=0, spAtkIv=31, spDefIv=31, move1=MOVE_PSYSHOCK, move2=MOVE_FOCUS_BLAST, move3=MOVE_SHADOW_BALL, move4=MOVE_RECOVER
+	givemon SPECIES_REUNICLUS, 86, ITEM_LIFE_ORB, ball=BALL_LUXURY, nature=NATURE_QUIET, abilityNum=1, hpIv=31, atkIv=31, defIv=31, speedIv=0, spAtkIv=31, spDefIv=31, move1=MOVE_PSYSHOCK, move2=MOVE_FOCUS_BLAST, move3=MOVE_SHADOW_BALL, move4=MOVE_RECOVER
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Leader_EventScript_NoRoom
 	setflag FLAG_GOT_STERNS_REUNICLUS
 	call DinnerAtLast_EventScript_GotAPokemon
@@ -636,8 +780,8 @@ Leader_EventScript_RedScene::
 	closemessage
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
-	setwildbattle SPECIES_MACHOLK_RED, 56, ITEM_SITRUS_BERRY
-	createmon 1, 0, SPECIES_MACHOLK_RED, 56, item=ITEM_SITRUS_BERRY, abilityNum=0, hpIv=31, atkIv=20, defIv=20, speedIv=20, spAtkIv=20, spDefIv=20, hpEv=200, move1=MOVE_FIRE_PUNCH, move2=MOVE_BRICK_BREAK, move3=MOVE_ROCK_SLIDE, move4=MOVE_STOMPING_TANTRUM
+	setwildbattle SPECIES_MACHOLK_RED, 86, ITEM_SITRUS_BERRY
+	createmon 1, 0, SPECIES_MACHOLK_RED, 86, item=ITEM_SITRUS_BERRY, abilityNum=0, hpIv=31, atkIv=20, defIv=20, speedIv=20, spAtkIv=20, spDefIv=20, hpEv=200, move1=MOVE_FIRE_PUNCH, move2=MOVE_BRICK_BREAK, move3=MOVE_ROCK_SLIDE, move4=MOVE_STOMPING_TANTRUM
 	setvar VAR_0x8004, 4
 	setflag FLAG_SYS_CTRL_OBJ_DELETE
 	special StartSentinelBattle
@@ -738,6 +882,11 @@ Leader_EventScript_RedScene::
 	end
 
 
+Leader_EventScript_M_StepsAside:
+	walk_right
+	walk_in_place_faster_left
+	step_end
+
 Leader_EventScript_M_NotYourLegs:
 	delay_16
 	walk_slow_up
@@ -783,25 +932,135 @@ Leader_EventScript_M_BruseComes:
 
 Leader_Text_Call:
 	.string "DR. BRUSE: {PLAYER}? It's BRUSE.\n"
-	.string "Have you got a minute?\p"
-	.string "DR. BRUSE: There's an old man in\n"
-	.string "ALPENWALD who keeps ringing me.\l"
-	.string "The GENERAL.\p"
-	.string "DR. BRUSE: He chased me for years.\n"
-	.string "With TANKS. He never once said\l"
-	.string "hello.\p"
-	.string "DR. BRUSE: Now he rings me every\n"
-	.string "night, and he doesn't say a word. He\l"
-	.string "just HUMS.\p"
-	.string "DR. BRUSE: It's a happy little song.\n"
-	.string "I can't get it out of my head.\p"
-	.string "DR. BRUSE: Would you look in on him?\n"
-	.string "I'd go, but… I'd rather not be cross\l"
-	.string "in a town made of wood.$"
+	.string "This is going to sound odd.\p"
+	.string "DR. BRUSE: Have you seen anybody\n"
+	.string "with green hands?\p"
+	.string "DR. BRUSE: Not paint. Not gloves. I'd\n"
+	.string "know. It's MY kind of green.\p"
+	.string "DR. BRUSE: There's one in nearly\n"
+	.string "every town now. They all say that\l"
+	.string "the phone rang.\p"
+	.string "DR. BRUSE: Go and talk to them,\n"
+	.string "would you? Somebody's doing this.\l"
+	.string "One of them must know where he is.\p"
+	.string "DR. BRUSE: I'd go, but… I'd rather\n"
+	.string "not be cross in a crowd.$"
 
 Leader_Text_Hung:
 	.string "He's hung up.\p"
 	.string "You're humming something. You stop.$"
+
+Leader_Text_Green1:
+	.string "Her right hand is green, all the way up\n"
+	.string "to the elbow.\p"
+	.string "WOMAN: I woke up with it on Tuesday.\n"
+	.string "I've never grown a thing in my life.\p"
+	.string "WOMAN: Now whatever I touch says\n"
+	.string "“hello”. Quietly. In a man's voice.\p"
+	.string "WOMAN: He's cold. That's all I know.\n"
+	.string "Wherever he is, it's cold, and there's no\l"
+	.string "window.$"
+
+Leader_Text_GreenAgain1:
+	.string "WOMAN: It's cold where he is. There's no\n"
+	.string "window.\p"
+	.string "Her hand says something. She puts it in\n"
+	.string "her pocket.$"
+
+Leader_Text_Green2:
+	.string "She's built eleven sandcastles with one\n"
+	.string "green hand. They're all the same.\p"
+	.string "WOMAN: It's not a castle. It's a white\n"
+	.string "room, with two doors.\p"
+	.string "WOMAN: I've never been there. My hand\n"
+	.string "has.\p"
+	.string "WOMAN: Don't do what he says in there.\n"
+	.string "That's what I'd do, if it was up to me.$"
+
+Leader_Text_GreenAgain2:
+	.string "WOMAN: A white room, with two doors.\n"
+	.string "Don't do as you're told.\p"
+	.string "Her hand has started on number twelve.$"
+
+Leader_Text_Green3:
+	.string "MAN: Would I take my hat off? I'd rather\n"
+	.string "not.\p"
+	.string "MAN: It isn't a hat.\p"
+	.string "MAN: He's got ever such a big head. He\n"
+	.string "says that it's full. He's giving some of\l"
+	.string "it to US.$"
+
+Leader_Text_GreenAgain3:
+	.string "MAN: It isn't a hat.$"
+
+Leader_Text_Green4:
+	.string "She's waving at you with a green hand.\p"
+	.string "WOMAN: I'm not doing that. It does it by\n"
+	.string "itself. Could you wave back? It gets\l"
+	.string "upset.\p"
+	.string "You wave.\p"
+	.string "WOMAN: Thank you. It says that it's\n"
+	.string "sixteen years since anybody waved at\l"
+	.string "him.$"
+
+Leader_Text_GreenAgain4:
+	.string "WOMAN: It's waving at somebody behind\n"
+	.string "you.\p"
+	.string "There's nobody behind you.$"
+
+Leader_Text_Green5:
+	.string "MAN: SHHH. If I stand near the hot\n"
+	.string "water, it goes to sleep.\p"
+	.string "Something under his green hat turns\n"
+	.string "over.\p"
+	.string "MAN: It dreams about stones. Green\n"
+	.string "ones, in the dark. And a lake that\l"
+	.string "you've got to swim across.$"
+
+Leader_Text_GreenAgain5:
+	.string "MAN: SHHH. Green stones, and a lake in\n"
+	.string "the dark. It's dreaming about it again.$"
+
+Leader_Text_Green6:
+	.string "MAN: Somebody rang and asked how I'd\n"
+	.string "slept. Nobody EVER asks me that.\p"
+	.string "MAN: So I told him. And now my head\n"
+	.string "writes to him every night. Look.\p"
+	.string "He shows you the letter. It says\n"
+	.string "“FINE” four hundred times.\p"
+	.string "MAN: I can't see who's standing outside\n"
+	.string "his door. It's an old man with medals.\l"
+	.string "He's crying.$"
+
+Leader_Text_GreenAgain6:
+	.string "MAN: There's an old man with medals\n"
+	.string "outside his door.\p"
+	.string "MAN: How did you sleep?$"
+
+Leader_Text_Tell1:
+	.string "…\p"
+	.string "The green goes pale, just for a second.\n"
+	.string "Somebody frightened looks out at you.$"
+
+Leader_Text_Tell2:
+	.string "“LISTEN. He's let go. He won't have let\n"
+	.string "go for long.\p"
+	.string "“He's under SCORCHED SLAB, on ROUTE\n"
+	.string "120. Swim across. It's right at the\l"
+	.string "back.”$"
+
+Leader_Text_Tell3:
+	.string "“He calls himself the LEADER. Don't let\n"
+	.string "him be NICE to y…”\p"
+	.string "The green comes back. So does the\n"
+	.string "smile.\p"
+	.string "“I'm FINE. Are you FINE?”$"
+
+Leader_Text_GreenWell:
+	.string "There's only a little bit of green left,\n"
+	.string "under one fingernail.\p"
+	.string "“It's gone quiet in there. I slept in\n"
+	.string "until NOON!”$"
 
 Leader_Text_Enter:
 	.string "It's very quiet in ALPENWALD.\p"
@@ -832,18 +1091,19 @@ Leader_Text_Hum4:
 	.string "nice, over there? Under there?$"
 
 Leader_Text_G1:
-	.string "GENERAL: You. You're not humming. Stand\n"
-	.string "up straight. NAME!\p"
+	.string "GENERAL: Halt! You're not humming.\n"
+	.string "Stand up straight. NAME!\p"
 	.string "You tell him your name.\p"
 	.string "GENERAL: {PLAYER}. Good. A name's a good\n"
 	.string "start. Most of them have forgotten\l"
 	.string "theirs.$"
 
 Leader_Text_G2:
-	.string "GENERAL: It started on Tuesday. All the\n"
-	.string "telephones rang at once.\p"
-	.string "GENERAL: I didn't pick mine up. I never\n"
-	.string "pick it up. I only ring OUT.$"
+	.string "GENERAL: I've been in front of this\n"
+	.string "door for nine days. Nobody goes in.\l"
+	.string "Nobody comes OUT.\p"
+	.string "GENERAL: It's no good. He doesn't need\n"
+	.string "the door. He's got a telephone.$"
 
 Leader_Text_G3:
 	.string "He takes a small green pill out of his\n"
@@ -865,26 +1125,23 @@ Leader_Text_G4:
 	.string "GENERAL: STERN's arms didn't.$"
 
 Leader_Text_G5:
-	.string "GENERAL: I couldn't lock BRUSE up. So I\n"
-	.string "locked HIM up. Under SCORCHED SLAB, on\l"
-	.string "ROUTE 120.\p"
+	.string "GENERAL: I couldn't lock BRUSE up. I had\n"
+	.string "TANKS. I still couldn't. So I locked\l"
+	.string "STERN up. Down here.\p"
 	.string "GENERAL: I told him that it was for a\n"
 	.string "week.\p"
 	.string "GENERAL: …It's been sixteen years.$"
 
 Leader_Text_G6:
-	.string "GENERAL: There's a door at the back of\n"
-	.string "the cave. You'll need to swim. I've had\l"
-	.string "it opened for you.\p"
-	.string "GENERAL: Ask him to stop. He won't talk\n"
-	.string "to me. He only sends me the pills.\p"
+	.string "GENERAL: Go in and ask him to stop. He\n"
+	.string "won't talk to me. He only sends me the\l"
+	.string "pills.\p"
 	.string "He's gone very red in the face.$"
 
 Leader_Text_G7:
-	.string "GENERAL: SCORCHED SLAB, on ROUTE 120.\n"
-	.string "Across the water, at the back.\p"
-	.string "GENERAL: And {PLAYER}? If a telephone\n"
-	.string "rings down there, let it ring.$"
+	.string "GENERAL: Straight through that door.\n"
+	.string "And {PLAYER}? If a telephone rings down\l"
+	.string "there, let it ring.$"
 
 Leader_Text_In:
 	.string "Green stones are growing out of the\n"
@@ -1299,5 +1556,8 @@ Leader_Text_SScale:
 Leader_Text_STalk:
 	.string "STERN: It went UP, I think. They do,\n"
 	.string "when there's no room left.\p"
+	.string "STERN: The old people drew it. There's a\n"
+	.string "piece of the drawing on your way out.\l"
+	.string "You walked right past it.\p"
 	.string "STERN: How did you sleep? …I'm only\n"
 	.string "asking. Really.$"

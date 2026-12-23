@@ -3,6 +3,7 @@ DewfordTown_MapScripts::
 	.byte 0
 
 DewfordTown_OnTransition:
+	call Leader_EventScript_SetUpGreen
 	setflag FLAG_VISITED_DEWFORD_TOWN
 	call Clock_EventScript_SetUpTown
 	end

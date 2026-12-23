@@ -616,6 +616,9 @@ enum
     OBJ_EVENT_GFX_MANNEQUIN_5, // Registones: stores
     OBJ_EVENT_GFX_STERN, // Registones: the LEADER
     OBJ_EVENT_GFX_GENERAL, // Registones: who locked him up
+    OBJ_EVENT_GFX_SERPENT_SLAB, // Registones: the old picture of RAYQUAZA
+    OBJ_EVENT_GFX_GREEN_HAT, // Registones: DR. STERN rang him
+    OBJ_EVENT_GFX_GREEN_HAND, // Registones: DR. STERN rang her
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -904,6 +907,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_MANNEQUIN_4                0x1142
 #define OBJ_EVENT_PAL_TAG_MANNEQUIN_5                0x1143
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_GREEN_HAND                 0x1147
+#define OBJ_EVENT_PAL_TAG_GREEN_HAT                  0x1146
 #define OBJ_EVENT_PAL_TAG_GENERAL                    0x1145
 #define OBJ_EVENT_PAL_TAG_STERN                      0x1144
 #define OBJ_EVENT_PAL_TAG_BETTER_WOMAN               0x113D

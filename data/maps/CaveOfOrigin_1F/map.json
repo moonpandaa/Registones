@@ -66,6 +66,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "CaveOfOrigin_1F_EventScript_SlabYou",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_SERPENT_STONE_ORIGIN",
+      "graphics_id": "OBJ_EVENT_GFX_SERPENT_SLAB",
+      "x": 16,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Serpent_EventScript_StoneOrigin",
+      "flag": "0"
     }
   ],
   "warp_events": [

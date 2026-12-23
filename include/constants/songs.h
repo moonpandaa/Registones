@@ -635,6 +635,8 @@
 #define MUS_RS_QUIET_ROOMS          692
 #define MUS_RS_VS_LEADER            693
 #define MUS_RS_VS_RED               694
+#define MUS_RS_SERPENT              695
+#define MUS_RS_VS_SERPENT           696
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF
