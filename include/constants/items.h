@@ -1077,6 +1077,7 @@ enum __attribute__((packed)) Item
     ITEM_NANO_ARMOR = 895,
     ITEM_MYSTIC_CAPE = 896,
     ITEM_PYM_PARTICLES = 897,
+    ITEM_WEB_SHOOTERS = 898,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

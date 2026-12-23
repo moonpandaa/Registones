@@ -3,6 +3,7 @@ Route120_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, Route120_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, Route120_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, Route120_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SixQuest_OnFrame
 	.byte 0
 
 Route120_OnResume:
@@ -50,6 +51,7 @@ Route120_EventScript_SetBridgeKecleonMovement::
 	return
 
 Route120_OnTransition:
+	call SixQuest_EventScript_PhoneWillRing
 	call GabbyAndTy_EventScript_UpdateLocation
 	call Route120_EventScript_SetWeather
 	end

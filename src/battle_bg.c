@@ -1069,7 +1069,7 @@ static u8 GetBattleEnvironmentOverride(void)
     else if (IsTrainerBattle())
     {
         u32 trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
-        if (trainerClass == TRAINER_CLASS_LEADER)
+        if (trainerClass == TRAINER_CLASS_LEADER && gMapHeader.mapType == MAP_TYPE_INDOOR)
             return BATTLE_ENVIRONMENT_LEADER;
         else if (trainerClass == TRAINER_CLASS_CHAMPION)
             return BATTLE_ENVIRONMENT_CHAMPION;

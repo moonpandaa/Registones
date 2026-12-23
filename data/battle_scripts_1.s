@@ -4139,6 +4139,14 @@ BattleScript_MysticCapeLifts::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_WebShootersFire::
+	call BattleScript_ItemPopUpScripting
+	printstring STRINGID_WEBSHOOTERSFIRE
+	waitmessage B_WAIT_TIME_MED
+	trystatchanges BS_SCRIPTING, STAT_CHANGE_NO_FLAGS
+	destroyitempopup
+	return
+
 BattleScript_MysticCapeLeaves::
 	printstring STRINGID_MYSTICCAPELEAVES
 	waitmessage B_WAIT_TIME_LONG

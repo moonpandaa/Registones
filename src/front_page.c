@@ -16,6 +16,16 @@ static const u32 sFrontPage1_Gfx[] = INCGFX_U32("graphics/front_page/page1.png",
 static const u32 sFrontPage2_Gfx[] = INCGFX_U32("graphics/front_page/page2.png", ".4bpp.smol");
 static const u32 sFrontPage3_Gfx[] = INCGFX_U32("graphics/front_page/page3.png", ".4bpp.smol");
 static const u32 sFrontPage4_Gfx[] = INCGFX_U32("graphics/front_page/page4.png", ".4bpp.smol");
+static const u32 sFrontPage5_Gfx[] = INCGFX_U32("graphics/front_page/page5.png", ".4bpp.smol");
+static const u32 sFrontPage6_Gfx[] = INCGFX_U32("graphics/front_page/page6.png", ".4bpp.smol");
+static const u32 sFrontPage7_Gfx[] = INCGFX_U32("graphics/front_page/page7.png", ".4bpp.smol");
+static const u32 sFrontPage8_Gfx[] = INCGFX_U32("graphics/front_page/page8.png", ".4bpp.smol");
+static const u32 sFrontPage9_Gfx[] = INCGFX_U32("graphics/front_page/page9.png", ".4bpp.smol");
+static const u32 sFrontPage10_Gfx[] = INCGFX_U32("graphics/front_page/page10.png", ".4bpp.smol");
+static const u32 sFrontPage11_Gfx[] = INCGFX_U32("graphics/front_page/page11.png", ".4bpp.smol");
+static const u32 sFrontPage12_Gfx[] = INCGFX_U32("graphics/front_page/page12.png", ".4bpp.smol");
+static const u32 sFrontPage13_Gfx[] = INCGFX_U32("graphics/front_page/page13.png", ".4bpp.smol");
+static const u32 sFrontPage14_Gfx[] = INCGFX_U32("graphics/front_page/page14.png", ".4bpp.smol");
 static const u16 sFrontPage_Pal[] = INCGFX_U16("graphics/front_page/page1.png", ".gbapal"); // every page shares it
 
 static const u32 *const sFrontPages[] =
@@ -24,6 +34,16 @@ static const u32 *const sFrontPages[] =
     sFrontPage2_Gfx,
     sFrontPage3_Gfx,
     sFrontPage4_Gfx,
+    sFrontPage5_Gfx,
+    sFrontPage6_Gfx,
+    sFrontPage7_Gfx,
+    sFrontPage8_Gfx,
+    sFrontPage9_Gfx,
+    sFrontPage10_Gfx,
+    sFrontPage11_Gfx,
+    sFrontPage12_Gfx,
+    sFrontPage13_Gfx,
+    sFrontPage14_Gfx,
 };
 
 static EWRAM_DATA u8 sFrontPageWindowId = 0; // plus one, so that 0 means that no page is up

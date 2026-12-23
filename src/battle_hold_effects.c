@@ -233,6 +233,27 @@ static enum ItemEffect TryMysticCape(enum BattlerId battler) // Registones
     return ITEM_EFFECT_OTHER;
 }
 
+static enum ItemEffect TryWebShooters(enum BattlerId battler) // Registones
+{
+    bool32 anyFoe = FALSE;
+
+    for (enum BattlerId foe = 0; foe < gBattlersCount; foe++)
+    {
+        if (IsBattlerAlly(battler, foe) || !IsBattlerAlive(foe))
+            continue;
+        SetStatChange(foe, STAT_SPEED, -1);
+        anyFoe = TRUE;
+    }
+    if (!anyFoe)
+        return ITEM_NO_EFFECT;
+
+    gEffectBattler = gBattleScripting.battler = battler;
+    gLastUsedItem = gBattleMons[battler].item;
+    BattleScriptCall(BattleScript_WebShootersFire);
+    RecordItemEffectBattle(battler, HOLD_EFFECT_WEB_SHOOTERS);
+    return ITEM_STATS_CHANGE;
+}
+
 static enum ItemEffect TryRockyHelmet(enum BattlerId battlerDef, enum BattlerId battlerAtk, enum Item item)
 {
     enum ItemEffect effect = ITEM_NO_EFFECT;
@@ -1094,6 +1115,9 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_AIR_BALLOON:
         effect = TryAirBalloon(itemBattler, timing);
+        break;
+    case HOLD_EFFECT_WEB_SHOOTERS:
+        effect = TryWebShooters(itemBattler);
         break;
     case HOLD_EFFECT_MYSTIC_CAPE:
         effect = TryMysticCape(itemBattler);

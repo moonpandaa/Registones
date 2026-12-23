@@ -49,6 +49,22 @@ const u32 gObjectEventPic_EgoMan[] = INCGFX_U32("graphics/object_events/pics/peo
 const u16 gObjectEventPal_EgoMan[] = INCGFX_U16("graphics/object_events/palettes/registones/egoman.pal", ".gbapal");
 const u32 gObjectEventPic_Yonder[] = INCGFX_U32("graphics/object_events/pics/people/registones/yonder.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Yonder[] = INCGFX_U16("graphics/object_events/palettes/registones/yonder.pal", ".gbapal");
+const u32 gObjectEventPic_HoodMax[] = INCGFX_U32("graphics/object_events/pics/people/registones/hood_max.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_HoodMax[] = INCGFX_U16("graphics/object_events/palettes/registones/hood_max.pal", ".gbapal");
+const u32 gObjectEventPic_Hawk[] = INCGFX_U32("graphics/object_events/pics/people/registones/hawk.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Hawk[] = INCGFX_U16("graphics/object_events/palettes/registones/hawk.pal", ".gbapal");
+const u32 gObjectEventPic_Horn[] = INCGFX_U32("graphics/object_events/pics/people/registones/horn.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Horn[] = INCGFX_U16("graphics/object_events/palettes/registones/horn.pal", ".gbapal");
+const u32 gObjectEventPic_Beck[] = INCGFX_U32("graphics/object_events/pics/people/registones/beck.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Beck[] = INCGFX_U16("graphics/object_events/palettes/registones/beck.pal", ".gbapal");
+const u32 gObjectEventPic_Hunter[] = INCGFX_U32("graphics/object_events/pics/people/registones/hunter.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Hunter[] = INCGFX_U16("graphics/object_events/palettes/registones/hunter.pal", ".gbapal");
+const u32 gObjectEventPic_MrNorman[] = INCGFX_U32("graphics/object_events/pics/people/registones/norman.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_MrNorman[] = INCGFX_U16("graphics/object_events/palettes/registones/norman.pal", ".gbapal");
+const u32 gObjectEventPic_Goblin[] = INCGFX_U32("graphics/object_events/pics/people/registones/goblin.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Goblin[] = INCGFX_U16("graphics/object_events/palettes/registones/goblin.pal", ".gbapal");
+const u32 gObjectEventPic_PeterSuit[] = INCGFX_U32("graphics/object_events/pics/people/registones/peter_suit.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_PeterSuit[] = INCGFX_U16("graphics/object_events/palettes/registones/peter_suit.pal", ".gbapal");
 
 static const struct SpriteFrameImage sPicTable_Masters[] = {
     overworld_ascending_frames(gObjectEventPic_Masters, 4, 4),
@@ -622,5 +638,189 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Yonder = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_Yonder,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_HoodMax[] = {
+    overworld_ascending_frames(gObjectEventPic_HoodMax, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoodMax = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HOOD_MAX,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_HoodMax,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Hawk[] = {
+    overworld_ascending_frames(gObjectEventPic_Hawk, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hawk = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HAWK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Hawk,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Horn[] = {
+    overworld_ascending_frames(gObjectEventPic_Horn, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Horn = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HORN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Horn,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Beck[] = {
+    overworld_ascending_frames(gObjectEventPic_Beck, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Beck = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_BECK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Beck,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Hunter[] = {
+    overworld_ascending_frames(gObjectEventPic_Hunter, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hunter = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HUNTER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Hunter,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_MrNorman[] = {
+    overworld_ascending_frames(gObjectEventPic_MrNorman, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MrNorman = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MR_NORMAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_MrNorman,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Goblin[] = {
+    overworld_ascending_frames(gObjectEventPic_Goblin, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Goblin = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_GOBLIN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Goblin,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_PeterSuit[] = {
+    overworld_ascending_frames(gObjectEventPic_PeterSuit, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PeterSuit = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PETER_SUIT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_PeterSuit,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

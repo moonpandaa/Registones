@@ -2262,6 +2262,7 @@ static const u8 *const sHoldEffectNames[HOLD_EFFECT_COUNT] =
     [HOLD_EFFECT_ROCKY_HELMET]     = COMPOUND_STRING("Rocky Helmet"),
     [HOLD_EFFECT_AIR_BALLOON]      = COMPOUND_STRING("Air Balloon"),
     [HOLD_EFFECT_MYSTIC_CAPE]      = COMPOUND_STRING("Mystic Cape"),
+    [HOLD_EFFECT_WEB_SHOOTERS]     = COMPOUND_STRING("Web Shooters"),
     [HOLD_EFFECT_RED_CARD]         = COMPOUND_STRING("Red Card"),
     [HOLD_EFFECT_RING_TARGET]      = COMPOUND_STRING("Ring Target"),
     [HOLD_EFFECT_BINDING_BAND]     = COMPOUND_STRING("Binding Band"),

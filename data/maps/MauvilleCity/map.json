@@ -130,6 +130,7 @@
       "flag": "FLAG_HIDE_MAUVILLE_CITY_WALLYS_UNCLE"
     },
     {
+      "local_id": "LOCALID_QUEEN_CITY_FLINT",
       "graphics_id": "OBJ_EVENT_GFX_FLINT",
       "x": 29,
       "y": 9,
@@ -321,6 +322,90 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SpiderGotOut_EventScript_HangingSpider",
       "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_SIX_DRAIN",
+      "graphics_id": "OBJ_EVENT_GFX_STORM_DRAIN_GOO",
+      "x": 20,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixQuest_EventScript_Drain",
+      "flag": "FLAG_TEMP_2"
+    },
+    {
+      "local_id": "LOCALID_SIX_PETER",
+      "graphics_id": "OBJ_EVENT_GFX_PETER_SUIT",
+      "x": 25,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_3"
+    },
+    {
+      "local_id": "LOCALID_SIX_FLINT",
+      "graphics_id": "OBJ_EVENT_GFX_SAND_HEAP",
+      "x": 15,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixQuest_EventScript_Heap",
+      "flag": "FLAG_TEMP_4"
+    },
+    {
+      "local_id": "LOCALID_SIX_HORN",
+      "graphics_id": "OBJ_EVENT_GFX_HORN",
+      "x": 17,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixQuest_EventScript_Horn",
+      "flag": "FLAG_TEMP_5"
+    },
+    {
+      "local_id": "LOCALID_SIX_JJ",
+      "graphics_id": "OBJ_EVENT_GFX_JJ",
+      "x": 21,
+      "y": 15,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SixQuest_EventScript_JJOutside",
+      "flag": "FLAG_TEMP_6"
+    },
+    {
+      "local_id": "LOCALID_SIX_NORMAN",
+      "graphics_id": "OBJ_EVENT_GFX_MR_NORMAN",
+      "x": 25,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_7"
     }
   ],
   "warp_events": [

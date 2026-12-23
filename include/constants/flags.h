@@ -100,7 +100,7 @@
 #define FLAG_EGO_SHOWED                     0x4C // Registones: EGO told QUILL what he did
 #define FLAG_EGO_GONE                       0x4D // Registones: the planet is gone
 #define FLAG_TRUNK_JOINED                   0x4E // Registones: you have TRUNK
-#define FLAG_UNUSED_0x04F    0x4F // Unused Flag
+#define FLAG_SIX_CALLED                     0x4F // Registones: J.J. rang about the drain
 
 // Scripts
 #define FLAG_HIDE_SKY_PILLAR_TOP_RAYQUAZA_STILL  0x50
@@ -130,7 +130,7 @@
 #define FLAG_MOSSDEEP_GYM_SWITCH_3           0x66 //
 #define FLAG_MOSSDEEP_GYM_SWITCH_4           0x67 //
 
-#define FLAG_UNUSED_0x068                    0x68  // Unused Flag
+#define FLAG_SIX_VENOM                      0x68 // Registones: VENOM is gone from the drain
 
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0x69
 #define FLAG_RECEIVED_HM_STRENGTH            0x6A
@@ -265,7 +265,7 @@
 #define FLAG_RECEIVED_TM_ROAR                0xE7
 #define FLAG_RECEIVED_TM_GIGA_DRAIN          0xE8
 
-#define FLAG_UNUSED_0x0E9                    0xE9 // Unused Flag
+#define FLAG_SIX_FLINT                      0xE9 // Registones: FLINT calmed down
 
 #define FLAG_RECEIVED_TM_REST                0xEA
 #define FLAG_RECEIVED_TM_ATTRACT             0xEB
@@ -470,8 +470,8 @@
 #define FLAG_REGISTERED_DRAKE                (TRAINER_REGISTERED_FLAGS_START + REMATCH_DRAKE)
 #define FLAG_REGISTERED_WALLACE              (TRAINER_REGISTERED_FLAGS_START + REMATCH_WALLACE)
 
-#define FLAG_UNUSED_0x1AA                    0x1AA // Unused Flag
-#define FLAG_UNUSED_0x1AB                    0x1AB // Unused Flag
+#define FLAG_SIX_HORN                       0x1AA // Registones: HORN is beaten, and the power plant is open
+#define FLAG_SIX_HUNTER                     0x1AB // Registones: HUNTER is beaten, PETER is out of the net
 
 #define FLAG_DEFEATED_DEOXYS                 0x1AC
 #define FLAG_BATTLED_DEOXYS                  0x1AD
@@ -520,17 +520,17 @@
 #define FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL 0x1D8
 #define FLAG_ENABLE_JUAN_MATCH_CALL          0x1D9
 
-#define FLAG_UNUSED_0x1DA                    0x1DA // Unused Flag
+#define FLAG_SIX_BECK                       0x1DA // Registones: BECK is beaten
 
 #define FLAG_SHOWN_MYSTIC_TICKET             0x1DB
 #define FLAG_DEFEATED_HO_OH                  0x1DC
 #define FLAG_DEFEATED_LUGIA                  0x1DD
 
-#define FLAG_UNUSED_0x1DE                    0x1DE // Unused Flag
-#define FLAG_UNUSED_0x1DF                    0x1DF // Unused Flag
-#define FLAG_UNUSED_0x1E0                    0x1E0 // Unused Flag
-#define FLAG_UNUSED_0x1E1                    0x1E1 // Unused Flag
-#define FLAG_UNUSED_0x1E2                    0x1E2 // Unused Flag
+#define FLAG_SIX_HAWK                       0x1DE // Registones: HAWK is beaten
+#define FLAG_SIX_MAX                        0x1DF // Registones: you gave MAX an answer
+#define FLAG_SIX_MAX_KNOWN                  0x1E0 // Registones: and it was the right one
+#define FLAG_SIX_NORMAN                     0x1E1 // Registones: NORMAN is beaten, the quest is over
+#define FLAG_SIX_THANKED                    0x1E2 // Registones: PETER gave you the WEB SHOOTERS
 #define FLAG_UNUSED_0x1E3                    0x1E3 // Unused Flag
 
 // Mystery Gift Flags (Unknown)

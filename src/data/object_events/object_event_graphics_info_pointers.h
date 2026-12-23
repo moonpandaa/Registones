@@ -184,6 +184,19 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Aldrich;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Odd;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pimm;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Yonder;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoodMax;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StormDrainGoo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StormDrain;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SandHeap;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PeterNet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LastDrop;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hawk;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Horn;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Beck;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Hunter;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MrNorman;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Goblin;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PeterSuit;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EgoMan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Arthur;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Quill;
@@ -840,6 +853,19 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ODD] = &gObjectEventGraphicsInfo_Odd,
     [OBJ_EVENT_GFX_PIMM] = &gObjectEventGraphicsInfo_Pimm,
     [OBJ_EVENT_GFX_YONDER] = &gObjectEventGraphicsInfo_Yonder,
+    [OBJ_EVENT_GFX_HOOD_MAX] = &gObjectEventGraphicsInfo_HoodMax,
+    [OBJ_EVENT_GFX_STORM_DRAIN_GOO] = &gObjectEventGraphicsInfo_StormDrainGoo,
+    [OBJ_EVENT_GFX_STORM_DRAIN] = &gObjectEventGraphicsInfo_StormDrain,
+    [OBJ_EVENT_GFX_SAND_HEAP] = &gObjectEventGraphicsInfo_SandHeap,
+    [OBJ_EVENT_GFX_PETER_NET] = &gObjectEventGraphicsInfo_PeterNet,
+    [OBJ_EVENT_GFX_LAST_DROP] = &gObjectEventGraphicsInfo_LastDrop,
+    [OBJ_EVENT_GFX_HAWK] = &gObjectEventGraphicsInfo_Hawk,
+    [OBJ_EVENT_GFX_HORN] = &gObjectEventGraphicsInfo_Horn,
+    [OBJ_EVENT_GFX_BECK] = &gObjectEventGraphicsInfo_Beck,
+    [OBJ_EVENT_GFX_HUNTER] = &gObjectEventGraphicsInfo_Hunter,
+    [OBJ_EVENT_GFX_MR_NORMAN] = &gObjectEventGraphicsInfo_MrNorman,
+    [OBJ_EVENT_GFX_GOBLIN] = &gObjectEventGraphicsInfo_Goblin,
+    [OBJ_EVENT_GFX_PETER_SUIT] = &gObjectEventGraphicsInfo_PeterSuit,
     [OBJ_EVENT_GFX_EGO_MAN] = &gObjectEventGraphicsInfo_EgoMan,
     [OBJ_EVENT_GFX_ARTHUR] = &gObjectEventGraphicsInfo_Arthur,
     [OBJ_EVENT_GFX_QUILL] = &gObjectEventGraphicsInfo_Quill,

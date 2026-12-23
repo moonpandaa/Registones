@@ -16410,6 +16410,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PymParticles,
     },
 
+    [ITEM_WEB_SHOOTERS] =
+    {
+        .name = ITEM_NAME("Web Shooters"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_WEB_SHOOTERS,
+        .description = COMPOUND_STRING(
+            "PETER made them. Foes\n"
+            "slow down whenever the\n"
+            "holder comes in."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_WebShooters,
+        .iconPalette = gItemIconPalette_WebShooters,
+    },
+
     [ITEM_MYSTIC_CAPE] =
     {
         .name = ITEM_NAME("Mystic Cape"),

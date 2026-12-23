@@ -502,6 +502,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/registones_four.h"
 #include "data/object_events/registones_blacklist.h"
 #include "data/object_events/registones_queen.h"
+#include "data/object_events/registones_six.h"
 #include "data/object_events/registones_oldman.h"
 #include "data/object_events/registones_piet.h"
 #include "data/object_events/registones_mons.h"
@@ -585,6 +586,18 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Odd, OBJ_EVENT_PAL_TAG_ODD},
     {gObjectEventPal_Pimm, OBJ_EVENT_PAL_TAG_PIMM},
     {gObjectEventPal_Yonder, OBJ_EVENT_PAL_TAG_YONDER},
+    {gObjectEventPal_HoodMax, OBJ_EVENT_PAL_TAG_HOOD_MAX},
+    {gObjectEventPal_StormDrain, OBJ_EVENT_PAL_TAG_STORM_DRAIN},
+    {gObjectEventPal_SandHeap, OBJ_EVENT_PAL_TAG_SAND_HEAP},
+    {gObjectEventPal_PeterNet, OBJ_EVENT_PAL_TAG_PETER_NET},
+    {gObjectEventPal_LastDrop, OBJ_EVENT_PAL_TAG_LAST_DROP},
+    {gObjectEventPal_Hawk, OBJ_EVENT_PAL_TAG_HAWK},
+    {gObjectEventPal_Horn, OBJ_EVENT_PAL_TAG_HORN},
+    {gObjectEventPal_Beck, OBJ_EVENT_PAL_TAG_BECK},
+    {gObjectEventPal_Hunter, OBJ_EVENT_PAL_TAG_HUNTER},
+    {gObjectEventPal_MrNorman, OBJ_EVENT_PAL_TAG_MR_NORMAN},
+    {gObjectEventPal_Goblin, OBJ_EVENT_PAL_TAG_GOBLIN},
+    {gObjectEventPal_PeterSuit, OBJ_EVENT_PAL_TAG_PETER_SUIT},
     {gObjectEventPal_EgoMan, OBJ_EVENT_PAL_TAG_EGO_MAN},
     {gObjectEventPal_Arthur, OBJ_EVENT_PAL_TAG_ARTHUR},
     {gObjectEventPal_Quill, OBJ_EVENT_PAL_TAG_QUILL},

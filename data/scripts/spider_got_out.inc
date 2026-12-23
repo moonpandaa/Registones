@@ -5,6 +5,7 @@
 SpiderGotOut_OnFrame::
 	map_script_2 VAR_TEMP_3, 1, SpiderGotOut_EventScript_BruseCalls
 	map_script_2 VAR_TEMP_3, 2, SpiderGotOut_EventScript_SpiderDropsDown
+	map_script_2 VAR_TEMP_3, 4, SixQuest_EventScript_JJCalls
 	.2byte 0
 
 SpiderGotOut_EventScript_SetUpCity::
@@ -60,6 +61,7 @@ SpiderGotOut_EventScript_BruseCalls::
 
 @ ------------------------------------------------------------------ PETER's lab
 SpiderGotOut_LabOnTransition::
+	call SixQuest_EventScript_LabSetUp
 	setflag FLAG_TEMP_11
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SPIDER_TANK
 	call_if_set FLAG_SPIDER_IS_LOOSE, SpiderGotOut_EventScript_TankStaysBroken
@@ -91,6 +93,7 @@ SpiderGotOut_EventScript_LabMachine::
 
 SpiderGotOut_EventScript_RoommateAfter::
 	call_if_unset FLAG_RECEIVED_HM_ROCK_SMASH, SpiderGotOut_EventScript_RoommateGivesRockSmash
+	goto_if_set FLAG_TEMP_12, SixQuest_EventScript_Roommate
 	msgbox SpiderGotOut_Text_RoommateAfter, MSGBOX_DEFAULT
 	release
 	end
@@ -105,6 +108,7 @@ SpiderGotOut_EventScript_RoommateGivesRockSmash::
 SpiderGotOut_EventScript_Peter::
 	lock
 	faceplayer
+	goto_if_set FLAG_SIX_NORMAN, SixQuest_EventScript_PeterAfter
 	goto_if_set FLAG_SPIDER_PETER_THANKED, SpiderGotOut_EventScript_PeterDone
 	goto_if_set FLAG_SPIDER_CAUGHT, SpiderGotOut_EventScript_PeterThanks
 	goto_if_set FLAG_SPIDER_IS_LOOSE, SpiderGotOut_EventScript_PeterWaits
@@ -245,6 +249,7 @@ SpiderGotOut_Movement_OutOfTheWindow:
 SpiderGotOut_EventScript_Max::
 	lock
 	faceplayer
+	goto_if_set FLAG_SIX_NORMAN, SixQuest_EventScript_MaxOutside
 	goto_if_set FLAG_SPIDER_GOT_CELL, SpiderGotOut_EventScript_MaxAfter
 	goto_if_set FLAG_SPIDER_NEEDS_CELL, SpiderGotOut_EventScript_MaxAsksHisName
 	msgbox SpiderGotOut_Text_MaxHello, MSGBOX_DEFAULT
@@ -325,6 +330,7 @@ SpiderGotOut_EventScript_ReadLastPage::
 SpiderGotOut_EventScript_JJ::
 	lock
 	faceplayer
+	goto_if_set FLAG_SIX_NORMAN, SixQuest_EventScript_JJLast
 	goto_if_set FLAG_SPIDER_LAST_PAGE, SpiderGotOut_EventScript_JJDone
 	goto_if_set FLAG_SPIDER_CAUGHT, SpiderGotOut_EventScript_JJLastPage
 	goto_if_set FLAG_SPIDER_PRINTED, SpiderGotOut_EventScript_JJGoOutside

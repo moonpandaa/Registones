@@ -683,6 +683,8 @@ gSpecials::
 	def_special ChangeObjectLook
 	def_special ShowFrontPage
 	def_special ShowStillPicture
+	def_special TypeHisName
+	def_special IsThatMax
 	def_special HideStillPicture
 	def_special SetPersonSize
 	def_special ChangePersonSize

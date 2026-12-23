@@ -878,6 +878,15 @@
 #define TRAINER_LOKI_3                      882
 #define TRAINER_JOY                         883
 #define TRAINER_MR_TONY                     884
+#define TRAINER_VENOM_ALONE                 885
+#define TRAINER_FLINT_ANGRY                 886
+#define TRAINER_SIX_HORN                    887
+#define TRAINER_SIX_HUNTER                  888
+#define TRAINER_SIX_BECK                    889
+#define TRAINER_SIX_HAWK                    890
+#define TRAINER_SIX_MAX                     891
+#define TRAINER_SIX_NORMAN                  892
+#define TRAINER_SIX_NORMAN_POWERED          893
 #define FIRST_QUEST_TRAINER                 880
 #define TRAINER_SHARED_BY_QUESTS            853
 #define TRAINER_FLAG_NUMBER(trainer)        ((trainer) >= FIRST_QUEST_TRAINER ? TRAINER_SHARED_BY_QUESTS : (trainer))

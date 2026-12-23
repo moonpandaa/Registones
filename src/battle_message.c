@@ -662,6 +662,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_BERRYDMGREDUCES]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} lessened the damage it took!"),
     [STRINGID_MYSTICCAPELIFTS]                      = COMPOUND_STRING("The Mystic Cape lifts {B_SCR_NAME_WITH_PREFIX2} off the ground!"),
     [STRINGID_MYSTICCAPELEAVES]                     = COMPOUND_STRING("The Mystic Cape got bored and left {B_SCR_NAME_WITH_PREFIX2}!"),
+    [STRINGID_WEBSHOOTERSFIRE]                      = COMPOUND_STRING("Thwip! {B_SCR_NAME_WITH_PREFIX}'s Web Shooters glue the floor!"),
     [STRINGID_AIRBALLOONFLOAT]                      = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} floats in the air with its Air Balloon!"),
     [STRINGID_AIRBALLOONPOP]                        = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX}'s Air Balloon popped!"),
     [STRINGID_INCINERATEBURN]                       = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX}'s {B_LAST_ITEM} was burnt up!"),

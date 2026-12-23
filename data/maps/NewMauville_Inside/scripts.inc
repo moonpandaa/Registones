@@ -17,6 +17,7 @@ NewMauville_Inside_EventScript_TryRemoveVoltorb::
 	return
 
 NewMauville_Inside_OnTransition:
+	call SixQuest_EventScript_SetUpPlant
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
 	call_if_unset FLAG_DEFEATED_VOLTORB_1_NEW_MAUVILLE, NewMauville_Inside_EventScript_ShowVoltorb1
@@ -37,6 +38,7 @@ NewMauville_Inside_EventScript_ShowVoltorb3::
 	return
 
 NewMauville_Inside_OnLoad:
+	goto_if_unset FLAG_TEMP_9, SixQuest_EventScript_StaysOn
 	call_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_SetGeneratorOffMetatiles
 	end
 
@@ -162,6 +164,7 @@ NewMauville_Inside_EventScript_SetGeneratorOffMetatiles::
 	return
 
 NewMauville_Inside_EventScript_Generator::
+	goto_if_unset FLAG_TEMP_9, SixQuest_EventScript_GeneratorIsOn
 	lockall
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, NewMauville_Inside_EventScript_GeneratorOff
 	msgbox NewMauville_Inside_Text_GeneratorRadiatingHeat, MSGBOX_DEFAULT

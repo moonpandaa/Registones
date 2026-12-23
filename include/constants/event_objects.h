@@ -494,6 +494,19 @@ enum
     OBJ_EVENT_GFX_ODD, // Registones: the cape
     OBJ_EVENT_GFX_PIMM, // Registones: the ant hill
     OBJ_EVENT_GFX_YONDER, // Registones: the ship
+    OBJ_EVENT_GFX_HOOD_MAX, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_STORM_DRAIN_GOO, // Registones: SINISTER SIX, things
+    OBJ_EVENT_GFX_STORM_DRAIN, // Registones: SINISTER SIX, things
+    OBJ_EVENT_GFX_SAND_HEAP, // Registones: SINISTER SIX, things
+    OBJ_EVENT_GFX_PETER_NET, // Registones: SINISTER SIX, things
+    OBJ_EVENT_GFX_LAST_DROP, // Registones: SINISTER SIX, things
+    OBJ_EVENT_GFX_HAWK, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_HORN, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_BECK, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_HUNTER, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_MR_NORMAN, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_GOBLIN, // Registones: SINISTER SIX
+    OBJ_EVENT_GFX_PETER_SUIT, // Registones: SINISTER SIX
     OBJ_EVENT_GFX_EGO_MAN, // Registones: the ship
     OBJ_EVENT_GFX_ARTHUR, // Registones: the ship
     OBJ_EVENT_GFX_QUILL, // Registones: the ship
@@ -790,6 +803,18 @@ enum
 #define OBJ_EVENT_PAL_TAG_ODD                        0x11BE
 #define OBJ_EVENT_PAL_TAG_PIMM                       0x11C2
 #define OBJ_EVENT_PAL_TAG_YONDER                     0x11C9
+#define OBJ_EVENT_PAL_TAG_HOOD_MAX                   0x11CC
+#define OBJ_EVENT_PAL_TAG_STORM_DRAIN                0x11D4
+#define OBJ_EVENT_PAL_TAG_SAND_HEAP                  0x11D5
+#define OBJ_EVENT_PAL_TAG_PETER_NET                  0x11D6
+#define OBJ_EVENT_PAL_TAG_LAST_DROP                  0x11D7
+#define OBJ_EVENT_PAL_TAG_HAWK                       0x11CD
+#define OBJ_EVENT_PAL_TAG_HORN                       0x11CE
+#define OBJ_EVENT_PAL_TAG_BECK                       0x11CF
+#define OBJ_EVENT_PAL_TAG_HUNTER                     0x11D0
+#define OBJ_EVENT_PAL_TAG_MR_NORMAN                  0x11D1
+#define OBJ_EVENT_PAL_TAG_GOBLIN                     0x11D2
+#define OBJ_EVENT_PAL_TAG_PETER_SUIT                 0x11D3
 #define OBJ_EVENT_PAL_TAG_EGO_MAN                    0x11C8
 #define OBJ_EVENT_PAL_TAG_ARTHUR                     0x11C7
 #define OBJ_EVENT_PAL_TAG_QUILL                      0x11C6

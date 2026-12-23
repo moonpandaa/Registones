@@ -19709,6 +19709,456 @@ Adamant Nature
 - Ice Punch
 - Swords Dance
 
+=== TRAINER_VENOM_ALONE ===
+Name: VENOM
+Class: Symbiote
+Pic: Six Venom
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Drapion @ Black Sludge
+Level: 35
+Ability: Sniper
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Cross Poison
+- Night Slash
+- Venoshock
+- Thunder Fang
+
+Swalot @ Leftovers
+Level: 35
+Ability: Sticky Hold
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Sludge Bomb
+- Yawn
+- Giga Drain
+- Amnesia
+
+Muk-Symbiote @ Sitrus Berry
+Level: 37
+Ability: Poison Touch
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Shadow Sneak
+
+=== TRAINER_FLINT_ANGRY ===
+Name: FLINT
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Intense
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Hippowdon @ Smooth Rock
+Level: 35
+Ability: Sand Stream
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Impish Nature
+- Earthquake
+- Slack Off
+- Yawn
+- Ice Fang
+
+Sandslash @ Focus Sash
+Level: 35
+Ability: Sand Rush
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Earthquake
+- Rock Slide
+- Swords Dance
+- X-Scissor
+
+Sandaconda @ Sitrus Berry
+Level: 36
+Ability: Sand Spit
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Glare
+- Earthquake
+- Coil
+- Rock Slide
+
+Palossand @ Leftovers
+Level: 37
+Ability: Water Compaction
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Earth Power
+- Shadow Ball
+- Giga Drain
+- Shore Up
+
+=== TRAINER_SIX_HORN ===
+Name: HORN
+Class: Sinister
+Pic: Six Horn
+Gender: Male
+Music: Intense
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Bouffalant @ Choice Band
+Level: 35
+Ability: Reckless
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Head Charge
+- Megahorn
+- Earthquake
+- Wild Charge
+
+Heracross @ Flame Orb
+Level: 36
+Ability: Guts
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Close Combat
+- Facade
+- Rock Slide
+- Megahorn
+
+Rhyperior @ Sitrus Berry
+Level: 37
+Ability: Solid Rock
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Drill Run
+- Rock Slide
+- Hammer Arm
+- Rock Polish
+
+=== TRAINER_SIX_HUNTER ===
+Name: HUNTER
+Class: Sinister
+Pic: Six Hunter
+Gender: Male
+Music: Intense
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Stunfisk-Galar @ Leftovers
+Level: 36
+Ability: Mimicry
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Impish Nature
+- Snap Trap
+- Earthquake
+- Yawn
+- Rock Slide
+
+Ariados @ Focus Sash
+Level: 35
+Ability: Sniper
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Sticky Web
+- Poison Jab
+- Sucker Punch
+- Toxic Thread
+
+Pyroar @ Expert Belt
+Level: 37
+Ability: Unnerve
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Flamethrower
+- Hyper Voice
+- Snarl
+- Work Up
+
+Kleavor @ Sitrus Berry
+Level: 37
+Ability: Sharpness
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Stone Axe
+- X-Scissor
+- Night Slash
+- Close Combat
+
+=== TRAINER_SIX_BECK ===
+Name: BECK
+Class: Sinister
+Pic: Six Beck
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Weezing-Galar @ Black Sludge
+Level: 36
+Ability: Misty Surge
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Bold Nature
+- Strange Steam
+- Sludge Bomb
+- Will-O-Wisp
+- Protect
+
+Xatu @ Light Clay
+Level: 36
+Ability: Magic Bounce
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Air Slash
+- Psychic
+
+Mismagius @ Spell Tag
+Level: 37
+Ability: Levitate
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Timid Nature
+- Shadow Ball
+- Confuse Ray
+- Mystical Fire
+- Hex
+
+Jellicent @ Leftovers
+Level: 37
+Ability: Cursed Body
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Calm Nature
+- Scald
+- Hex
+- Recover
+- Will-O-Wisp
+
+=== TRAINER_SIX_HAWK ===
+Name: HAWK
+Class: Sinister
+Pic: Six Hawk
+Gender: Male
+Music: Intense
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Skarmory @ Rocky Helmet
+Level: 36
+Ability: Sturdy
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Impish Nature
+- Spikes
+- Drill Peck
+- Steel Wing
+- Roost
+
+Talonflame @ Sharp Beak
+Level: 37
+Ability: Gale Wings
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Flare Blitz
+- Acrobatics
+- Swords Dance
+- Roost
+
+Honchkrow @ Life Orb
+Level: 37
+Ability: Super Luck
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Drill Peck
+- Night Slash
+- Sucker Punch
+- Heat Wave
+
+Mandibuzz @ Leftovers
+Level: 38
+Ability: Overcoat
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Careful Nature
+- Foul Play
+- Bone Rush
+- Toxic
+- Roost
+
+=== TRAINER_SIX_MAX ===
+Name: ???
+Class: Sinister
+Pic: Six Max
+Gender: Male
+Music: Intense
+Items: Hyper Potion / Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Rotom-Wash @ Sitrus Berry
+Level: 38
+Ability: Levitate
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Modest Nature
+- Discharge
+- Hydro Pump
+- Will-O-Wisp
+- Hex
+
+Luxray @ Flame Orb
+Level: 38
+Ability: Guts
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Wild Charge
+- Crunch
+- Ice Fang
+- Facade
+
+Eelektross @ Leftovers
+Level: 38
+Ability: Levitate
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Modest Nature
+- Thunderbolt
+- Flamethrower
+- Giga Drain
+- Acid Spray
+
+Electivire @ Expert Belt
+Level: 39
+Ability: Motor Drive
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Naive Nature
+- Thunder Punch
+- Ice Punch
+- Low Kick
+- Rock Slide
+
+=== TRAINER_SIX_NORMAN ===
+Name: NORMAN
+Class: Sinister
+Pic: Six Norman
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion / Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Amoonguss @ Black Sludge
+Level: 38
+Ability: Regenerator
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Calm Nature
+- Rage Powder
+- Giga Drain
+- Sludge Bomb
+- Synthesis
+
+Gourgeist-Super @ Sitrus Berry
+Level: 39
+Ability: Frisk
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Adamant Nature
+- Phantom Force
+- Seed Bomb
+- Rock Slide
+- Will-O-Wisp
+
+Crobat @ Sharp Beak
+Level: 39
+Ability: Inner Focus
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Jolly Nature
+- Cross Poison
+- Acrobatics
+- Tailwind
+- U-turn
+
+Vileplume @ Leftovers
+Level: 40
+Ability: Effect Spore
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Moonblast
+- Sleep Powder
+
+=== TRAINER_SIX_NORMAN_POWERED ===
+Name: NORMAN
+Class: Sinister
+Pic: Six Norman
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion / Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+
+Electivire @ Sitrus Berry
+Level: 39
+Ability: Motor Drive
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Naive Nature
+- Wild Charge
+- Ice Punch
+- Low Kick
+- Rock Slide
+
+Amoonguss @ Black Sludge
+Level: 38
+Ability: Regenerator
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Calm Nature
+- Rage Powder
+- Giga Drain
+- Sludge Bomb
+- Synthesis
+
+Gourgeist-Super @ Sitrus Berry
+Level: 39
+Ability: Frisk
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Adamant Nature
+- Phantom Force
+- Seed Bomb
+- Rock Slide
+- Will-O-Wisp
+
+Crobat @ Sharp Beak
+Level: 39
+Ability: Inner Focus
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Jolly Nature
+- Cross Poison
+- Acrobatics
+- Tailwind
+- U-turn
+
+Vileplume @ Leftovers
+Level: 40
+Ability: Effect Spore
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Moonblast
+- Sleep Powder
+
+Drapion @ Expert Belt
+Level: 40
+Ability: Battle Armor
+IVs: 28 HP / 28 Atk / 28 Def / 28 SpA / 28 SpD / 28 Spe
+Jolly Nature
+- Poison Jab
+- Knock Off
+- Rock Slide
+- X-Scissor
+
 === TRAINER_BRENDAN_PLACEHOLDER ===
 Name: BRENDAN
 Class: RS Protag

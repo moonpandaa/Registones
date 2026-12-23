@@ -1763,6 +1763,7 @@ static void (*const sDrawTextEntryBoxFuncs[])(void) =
     [NAMING_SCREEN_NICKNAME]   = DrawMonTextEntryBox,
     [NAMING_SCREEN_WALDA]      = DrawNormalTextEntryBox,
     [NAMING_SCREEN_CODE]       = DrawNormalTextEntryBox,
+    [NAMING_SCREEN_HIS_NAME]   = DrawNormalTextEntryBox,
     [NAMING_SCREEN_RIVAL]      = DrawNormalTextEntryBox
 };
 
@@ -1901,7 +1902,7 @@ static bool32 IsInputTextBlank(void)
 static void SaveInputText(void)
 {
     // Pressing OK without a name keeps the old one, so nobody ends up with an invisible name
-    if (sNamingScreen->templateNum != NAMING_SCREEN_CODE && IsInputTextBlank())
+    if (sNamingScreen->templateNum != NAMING_SCREEN_CODE && sNamingScreen->templateNum != NAMING_SCREEN_HIS_NAME && IsInputTextBlank())
         return;
 
     StringCopyN(sNamingScreen->destBuffer, sNamingScreen->textBuffer, sNamingScreen->template->maxChars + 1);
@@ -2145,6 +2146,16 @@ static const struct NamingScreenTemplate sCodeScreenTemplate =
     .title = COMPOUND_STRING("Enter code:"),
 };
 
+static const struct NamingScreenTemplate sHisNameTemplate = // Registones
+{
+    .copyExistingString = FALSE,
+    .maxChars = PLAYER_NAME_LENGTH,
+    .iconFunction = 5,
+    .addGenderIcon = FALSE,
+    .initialPage = KBPAGE_LETTERS_UPPER,
+    .title = COMPOUND_STRING("What's his name?"),
+};
+
 static const struct NamingScreenTemplate sRivalNamingScreenTemplate =
 {
     .copyExistingString = FALSE,
@@ -2163,6 +2174,7 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
     [NAMING_SCREEN_NICKNAME]   = &sMonNamingScreenTemplate,
     [NAMING_SCREEN_WALDA]      = &sWaldaWordsScreenTemplate,
     [NAMING_SCREEN_CODE]       = &sCodeScreenTemplate,
+    [NAMING_SCREEN_HIS_NAME]   = &sHisNameTemplate,
     [NAMING_SCREEN_RIVAL]      = &sRivalNamingScreenTemplate,
 };
 

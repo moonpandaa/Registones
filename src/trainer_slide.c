@@ -115,6 +115,53 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINERS_COUNT][TRAINER_
             [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: That one felt it.{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("LOKI: Oh, I LIKE you.{PAUSE_UNTIL_PRESS}"),
         },
+        [TRAINER_VENOM_ALONE] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("VENOM: So cold. So COLD.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("VENOM: EDDY! EDDY, help us!{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_FLINT_ANGRY] =
+        {
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("FLINT: Three days! It took me THREE\nDAYS to find my own hands!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("FLINT: …You really didn't do it,\ndid you?{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SIX_HORN] =
+        {
+            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("HORN: Brakes? HORN has no brakes!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HORN: Is hot in suit. VERY hot.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SIX_HUNTER] =
+        {
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("HUNTER: Good. Prey that bites.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("HUNTER: No more traps. Only me.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SIX_BECK] =
+        {
+            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("BECK: Was that real?\pFor you, yes. How sad.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("BECK: The bowl is fogging up.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SIX_HAWK] =
+        {
+            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("HAWK: Sixty-eight, kid.\pSIXTY-EIGHT!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HAWK: My back. My BACK.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SIX_MAX] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("???: Everybody's going to look up now.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("???: Is it… getting dark?{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SIX_NORMAN] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("NORMAN: No matter. The gas doesn't\nneed a plug.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("NORMAN: PETER! I was so PROUD of you!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NORMAN: I… what was I… who are you?{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_SIX_NORMAN_POWERED] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("NORMAN: Feel that? That's every light\nin the city, and it's MINE!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("NORMAN: PETER! I was so PROUD of you!{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NORMAN: I… what was I… who are you?{PAUSE_UNTIL_PRESS}"),
+        },
         [TRAINER_WADE_POOL] =
         {
             [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("WADE: “The HERO was shaking.”\pYou're not shaking. Shake a little!{PAUSE_UNTIL_PRESS}"),

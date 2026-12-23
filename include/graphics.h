@@ -1350,6 +1350,8 @@ extern const u32 gItemIcon_VanishingVeil[];
 extern const u16 gItemIconPalette_VanishingVeil[];
 extern const u32 gItemIcon_NanoArmor[];
 extern const u16 gItemIconPalette_NanoArmor[];
+extern const u32 gItemIcon_WebShooters[];
+extern const u16 gItemIconPalette_WebShooters[];
 extern const u32 gItemIcon_MysticCape[];
 extern const u16 gItemIconPalette_MysticCape[];
 extern const u32 gItemIcon_PymParticles[];

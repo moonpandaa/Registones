@@ -526,6 +526,22 @@ const u32 gTrainerFrontPic_Tony[] = INCGFX_U32("graphics/trainers/front_pics/ton
 const u16 gTrainerPalette_Tony[] = INCGFX_U16("graphics/trainers/front_pics/tony.png", ".gbapal");
 const u32 gTrainerFrontPic_Joy[] = INCGFX_U32("graphics/trainers/front_pics/joy.png", ".4bpp.smol");
 const u16 gTrainerPalette_Joy[] = INCGFX_U16("graphics/trainers/front_pics/joy.png", ".gbapal");
+const u32 gTrainerFrontPic_SixMax[] = INCGFX_U32("graphics/trainers/front_pics/six_max.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixMax[] = INCGFX_U16("graphics/trainers/front_pics/six_max.png", ".gbapal");
+const u32 gTrainerFrontPic_SixHawk[] = INCGFX_U32("graphics/trainers/front_pics/six_hawk.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixHawk[] = INCGFX_U16("graphics/trainers/front_pics/six_hawk.png", ".gbapal");
+const u32 gTrainerFrontPic_SixHorn[] = INCGFX_U32("graphics/trainers/front_pics/six_horn.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixHorn[] = INCGFX_U16("graphics/trainers/front_pics/six_horn.png", ".gbapal");
+const u32 gTrainerFrontPic_SixBeck[] = INCGFX_U32("graphics/trainers/front_pics/six_beck.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixBeck[] = INCGFX_U16("graphics/trainers/front_pics/six_beck.png", ".gbapal");
+const u32 gTrainerFrontPic_SixHunter[] = INCGFX_U32("graphics/trainers/front_pics/six_hunter.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixHunter[] = INCGFX_U16("graphics/trainers/front_pics/six_hunter.png", ".gbapal");
+const u32 gTrainerFrontPic_SixNorman[] = INCGFX_U32("graphics/trainers/front_pics/six_norman.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixNorman[] = INCGFX_U16("graphics/trainers/front_pics/six_norman.png", ".gbapal");
+const u32 gTrainerFrontPic_SixVenom[] = INCGFX_U32("graphics/trainers/front_pics/six_venom.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixVenom[] = INCGFX_U16("graphics/trainers/front_pics/six_venom.png", ".gbapal");
+const u32 gTrainerFrontPic_SixPeter[] = INCGFX_U32("graphics/trainers/front_pics/six_peter.png", ".4bpp.smol");
+const u16 gTrainerPalette_SixPeter[] = INCGFX_U16("graphics/trainers/front_pics/six_peter.png", ".gbapal");
 const u32 gTrainerFrontPic_Loki[] = INCGFX_U32("graphics/trainers/front_pics/loki.png", ".4bpp.smol");
 const u16 gTrainerPalette_Loki[] = INCGFX_U16("graphics/trainers/front_pics/loki.png", ".gbapal");
 const u32 gTrainerFrontPic_Wade[] = INCGFX_U32("graphics/trainers/front_pics/wade.png", ".4bpp.smol");
@@ -540,6 +556,8 @@ const u16 gTrainerPalette_Daughter[] = INCGFX_U16("graphics/trainers/front_pics/
 const u8 gTrainerBackPic_Scarlet[] = INCGFX_U8("graphics/trainers/back_pics/scarlet.png", ".4bpp");
 const u16 gTrainerBackPicPalette_Scarlet[] = INCGFX_U16("graphics/trainers/back_pics/scarlet.png", ".gbapal");
 
+const u8 gTrainerBackPic_SixPeter[] = INCGFX_U8("graphics/trainers/back_pics/six_peter.png", ".4bpp");
+const u16 gTrainerBackPicPalette_SixPeter[] = INCGFX_U16("graphics/trainers/back_pics/six_peter.png", ".gbapal");
 const u8 gTrainerBackPic_James[] = INCGFX_U8("graphics/trainers/back_pics/james.png", ".4bpp");
 const u16 gTrainerBackPicPalette_James[] = INCGFX_U16("graphics/trainers/back_pics/james.png", ".gbapal");
 const u8 gTrainerBackPic_JamesCoat[] = INCGFX_U8("graphics/trainers/back_pics/james_coat.png", ".4bpp");
@@ -1381,6 +1399,39 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_JOY] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Joy, gTrainerPalette_Joy),
+    },
+    [TRAINER_PIC_SIX_MAX] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixMax, gTrainerPalette_SixMax),
+    },
+    [TRAINER_PIC_SIX_HAWK] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixHawk, gTrainerPalette_SixHawk),
+    },
+    [TRAINER_PIC_SIX_HORN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixHorn, gTrainerPalette_SixHorn),
+    },
+    [TRAINER_PIC_SIX_BECK] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixBeck, gTrainerPalette_SixBeck),
+    },
+    [TRAINER_PIC_SIX_HUNTER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixHunter, gTrainerPalette_SixHunter),
+    },
+    [TRAINER_PIC_SIX_NORMAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixNorman, gTrainerPalette_SixNorman),
+    },
+    [TRAINER_PIC_SIX_VENOM] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixVenom, gTrainerPalette_SixVenom),
+    },
+    [TRAINER_PIC_SIX_PETER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_SixPeter, gTrainerPalette_SixPeter),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_SixPeter, gTrainerBackPicPalette_SixPeter, sBackAnims_Hoenn), // when he fights at your side
     },
     [TRAINER_PIC_LOKI] =
     {

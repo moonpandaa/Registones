@@ -4585,6 +4585,36 @@ void GetCodeFeedback(void)
         gSpecialVar_Result = 0;
 }
 
+// Registones: you type what you think somebody is called. gStringVar2 keeps it
+void TypeHisName(void)
+{
+    StringCopy(gStringVar2, COMPOUND_STRING(""));
+    DoNamingScreen(NAMING_SCREEN_HIS_NAME, gStringVar2, 0, 0, 0, CB2_ReturnToFieldContinueScript);
+}
+
+// 0 = somebody else's name, 1 = MAX, however it's written, 2 = nothing at all
+u16 IsThatMax(void)
+{
+    static const u8 sText_Max[] = _("MAX");
+    u8 typed[PLAYER_NAME_LENGTH + 1];
+    u32 i, length = 0;
+
+    for (i = 0; gStringVar2[i] != EOS && length < PLAYER_NAME_LENGTH; i++)
+    {
+        u8 c = gStringVar2[i];
+
+        if (c == CHAR_SPACE)
+            continue;
+        if (c >= CHAR_a && c <= CHAR_z)
+            c -= CHAR_a - CHAR_A;
+        typed[length++] = c;
+    }
+    typed[length] = EOS;
+    if (length == 0)
+        return 2;
+    return !StringCompare(typed, sText_Max);
+}
+
 void SetHiddenNature(void)
 {
     u32 hiddenNature = gSpecialVar_Result;

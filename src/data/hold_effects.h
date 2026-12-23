@@ -456,6 +456,11 @@ const struct HoldEffectInfo gHoldEffectsInfo[HOLD_EFFECT_COUNT] =
         .leftovers = TRUE,
     },
 
+    [HOLD_EFFECT_WEB_SHOOTERS] =
+    {
+        .onSwitchIn = TRUE,
+    },
+
     [HOLD_EFFECT_AIR_BALLOON] =
     {
         .onTargetAfterHit = TRUE,

@@ -17,6 +17,7 @@ NewMauville_Entrance_EventScript_CloseDoor::
 	return
 
 NewMauville_Entrance_OnTransition:
+	call SixQuest_EventScript_SetUpEntrance
 	setflag FLAG_LANDMARK_NEW_MAUVILLE
 	end
 

@@ -21,6 +21,12 @@ static const u32 sMask_Gfx[] = INCGFX_U32("graphics/still_pictures/mask.png", ".
 static const u16 sMask_Pal[] = INCGFX_U16("graphics/still_pictures/mask.png", ".gbapal");
 static const u32 sLights_Gfx[] = INCGFX_U32("graphics/still_pictures/lights.png", ".4bpp.smol");
 static const u16 sLights_Pal[] = INCGFX_U16("graphics/still_pictures/lights.png", ".gbapal");
+static const u32 sMaxLights_Gfx[] = INCGFX_U32("graphics/still_pictures/max_lights.png", ".4bpp.smol");
+static const u16 sMaxLights_Pal[] = INCGFX_U16("graphics/still_pictures/max_lights.png", ".gbapal");
+static const u32 sPlainLights_Gfx[] = INCGFX_U32("graphics/still_pictures/plain_lights.png", ".4bpp.smol");
+static const u16 sPlainLights_Pal[] = INCGFX_U16("graphics/still_pictures/plain_lights.png", ".gbapal");
+static const u32 sRedDrop_Gfx[] = INCGFX_U32("graphics/still_pictures/red_drop.png", ".4bpp.smol");
+static const u16 sRedDrop_Pal[] = INCGFX_U16("graphics/still_pictures/red_drop.png", ".gbapal");
 
 static const struct
 {
@@ -31,6 +37,9 @@ static const struct
     {sCocoon_Gfx, sCocoon_Pal},
     {sMask_Gfx,   sMask_Pal},
     {sLights_Gfx, sLights_Pal},
+    {sMaxLights_Gfx, sMaxLights_Pal},
+    {sPlainLights_Gfx, sPlainLights_Pal},
+    {sRedDrop_Gfx, sRedDrop_Pal},
 };
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up

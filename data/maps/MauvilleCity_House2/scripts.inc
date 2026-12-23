@@ -1,4 +1,5 @@
 MauvilleCity_House2_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SixQuest_OfficeOnTransition
 	.byte 0
 
 MauvilleCity_House2_EventScript_Woman::
