@@ -492,7 +492,7 @@ MossdeepCity_SpaceCenter_2F_Text_ScarletHeKnewYou:
 	.string "Cracks grow.$"
 
 MossdeepCity_SpaceCenter_2F_Text_ScarletShoalCave:
-	.string "SHOAL CAVE is north of town, on\n"
+	.string "SCARLET: SHOAL CAVE is north of town, on\n"
 	.string "ROUTE 125. The sea fills it up for half\l"
 	.string "of every day.\p"
 	.string "Not today. I'll hold the tide back for\n"

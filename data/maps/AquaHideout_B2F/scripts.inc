@@ -286,7 +286,7 @@ AquaHideout_B2F_Text_StrikeComeCloser:
 	.string "Come closer. I don't bite.$"
 
 AquaHideout_B2F_Text_StrikeSpeech:
-	.string "MAJOR STRIKE. I'd shake your hand, but\n"
+	.string "STRIKE: MAJOR STRIKE. I'd shake your hand, but\n"
 	.string "it's been busy knocking out my staff.\p"
 	.string "Do you know what a GIFTED POKéMON is?\n"
 	.string "It's an accident.\p"
@@ -370,7 +370,7 @@ AquaHideout_B2F_Text_HeGaveThemYours:
 	.string "LOGAN: He gave them yours.$"
 
 AquaHideout_B2F_Text_GoGetHim:
-	.string "“{PLAYER}.” Over and over. Like if he\n"
+	.string "LOGAN: “{PLAYER}.” Over and over. Like if he\n"
 	.string "could only keep one thing, that was it.\p"
 	.string "He's still in there. Go get him.$"
 

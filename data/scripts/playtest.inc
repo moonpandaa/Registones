@@ -32,5 +32,5 @@ Playtest_Text_BoostGot:
 	.string "huge bag of RARE CANDY!$"
 
 Playtest_Text_BoostCandy:
-	.string "Feed them candy before each LEADER.\n"
+	.string "DR. RICHARDS: Feed them candy before each LEADER.\n"
 	.string "They stop at the level limit.$"

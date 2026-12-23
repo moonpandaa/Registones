@@ -275,7 +275,7 @@ MeteorFalls_1F_1R_Text_MeteoriteCracks:
 	.string "sleeve…$"
 
 MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua:
-	.string "Get away from it! Keep the slime.\n"
+	.string "GRUNT: Get away from it! Keep the slime.\n"
 	.string "We only need the star.\p"
 	.string "PROXY is waiting on MT. MUSPEL.\n"
 	.string "Follow us, and you die there.$"
@@ -294,7 +294,7 @@ MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
 	.string "EDDY: It's nothing. Just a burn.$"
 
 MeteorFalls_1F_1R_Text_BossWeShouldChaseMagma:
-	.string "EDDY, they're getting away!$"
+	.string "GRUNT: EDDY, they're getting away!$"
 
 MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo:
 	.string "EDDY: I know where they're going.\p"
@@ -307,7 +307,7 @@ MeteorFalls_1F_1R_Text_ArchieFarewell:
 	.string "that mountain, watch your back.$"
 
 MeteorFalls_1F_1R_Text_MeetProfCozmo:
-	.string "I… I'm COZMO…\n"
+	.string "PROF. COZMO: I… I'm COZMO…\n"
 	.string "I'm a PROFESSOR. I study the stars.\p"
 	.string "Those creatures found me in\n"
 	.string "ZANDAHR and made me lead them here.\p"

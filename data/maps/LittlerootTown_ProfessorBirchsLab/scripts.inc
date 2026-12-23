@@ -846,7 +846,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall::
 	end
 
 LittlerootTown_ProfessorBirchsLab_Text_BirchAwayOnFieldwork:
-	.string "Oh! Hi there. I'm DR. BRUSE,\n"
+	.string "DR. BRUSE: Oh! Hi there. I'm DR. BRUSE,\n"
 	.string "DR. RICHARDS' assistant.\p"
 	.string "He's out on fieldwork right now.\n"
 	.string "He'll be back soon, I promise.\p"
@@ -968,7 +968,7 @@ LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
 	.string "See you out there, hero!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
-	.string "Oh? Your BAG's full.$"
+	.string "JAMES: Oh? Your BAG's full.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
 	.string "JAMES: I wonder where I should go look\n"
@@ -987,7 +987,7 @@ LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
 	.string "See you out there, hero!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
-	.string "Hey, your BAG's full.$"
+	.string "JAMES: Hey, your BAG's full.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext:
 	.string "JAMES: Where should I look for\n"

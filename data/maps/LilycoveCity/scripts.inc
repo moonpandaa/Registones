@@ -564,7 +564,7 @@ LilycoveCity_Text_WailmerLeapOutOfWater:
 	.string "sails past a wall of WAILMER!$"
 
 LilycoveCity_Text_GetLostMessingUpTraining:
-	.string "What? Go away! If they fall asleep,\n"
+	.string "GUARD: What? Go away! If they fall asleep,\n"
 	.string "they float off.\p"
 	.string "And if they float off, I lose my job!$"
 
@@ -764,7 +764,7 @@ LilycoveCity_Text_MaskedBoyDefeat:
 	.string "… … …$"
 
 LilycoveCity_Text_YouKnowThatPokemon:
-	.string "You know that {STR_VAR_1}.\p"
+	.string "???: You know that {STR_VAR_1}.\p"
 	.string "You were standing right there on the\n"
 	.string "day he picked it.$"
 

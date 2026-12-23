@@ -1264,7 +1264,7 @@ SixQuest_Text_Eddy:
 	.string "Click!$"
 
 SixQuest_Text_PeterIn:
-	.string "Hey! HEY! I heard screaming! Is\n"
+	.string "???: Hey! HEY! I heard screaming! Is\n"
 	.string "everybody…\p"
 	.string "…oh. You did it already.\p"
 	.string "Hi! I'm, uh. I'm nobody. I'm a friendly\n"
@@ -1272,7 +1272,7 @@ SixQuest_Text_PeterIn:
 	.string "In a mask.$"
 
 SixQuest_Text_PeterIn2:
-	.string "…It's PETER. It's me. Please don't tell\n"
+	.string "PETER: …It's PETER. It's me. Please don't tell\n"
 	.string "anyone.\p"
 	.string "I still don't have any powers! I just\n"
 	.string "made things. The web comes out of my\l"
@@ -1409,10 +1409,10 @@ SixQuest_Text_Page_Horn:
 	.string "himself, about an inch from your nose.$"
 
 SixQuest_Text_NormanIn:
-	.string "Bravo! Oh, BRAVO!\p"
+	.string "???: Bravo! Oh, BRAVO!\p"
 	.string "I saw all of it from across the street.\n"
 	.string "My hands are still shaking.\p"
-	.string "NORMAN. I build things for people who\n"
+	.string "NORMAN: NORMAN. I build things for people who\n"
 	.string "could use a hand up. You must be\l"
 	.string "{PLAYER}. PETER never stops talking\l"
 	.string "about you.$"

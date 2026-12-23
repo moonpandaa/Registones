@@ -190,7 +190,7 @@ RustboroCity_Gym_Text_MarcPostBattle:
 	.string "to fight. Maybe from everyone.$"
 
 RustboroCity_Gym_Text_RoxanneIntro:
-	.string "So you're the new challenger.\p"
+	.string "MASTERS: So you're the new challenger.\p"
 	.string "I'm MASTERS. I've studied every\n"
 	.string "TRAINER who ever walked in here.\p"
 	.string "Every move they made, I learned.\n"
@@ -210,14 +210,14 @@ RustboroCity_Gym_Text_ReceivedStoneBadge:
 	.string "from MASTERS.$"
 
 RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
-	.string "The STONE BADGE heightens the ATTACK\n"
+	.string "MASTERS: The STONE BADGE heightens the ATTACK\n"
 	.string "power of your POKéMON.\p"
 	.string "It also enables them to use the HM move\n"
 	.string "CUT outside of battle.\p"
 	.string "Please take this with you, too.$"
 
 RustboroCity_Gym_Text_ExplainRockTomb:
-	.string "That TECHNICAL MACHINE, TM39,\n"
+	.string "MASTERS: That TECHNICAL MACHINE, TM39,\n"
 	.string "contains ROCK TOMB.\p"
 	.string "It not only inflicts damage by dropping\n"
 	.string "rocks, it also lowers SPEED.\p"
@@ -225,7 +225,7 @@ RustboroCity_Gym_Text_ExplainRockTomb:
 	.string "to as many POKéMON as you like.$"
 
 RustboroCity_Gym_Text_RoxannePostBattle:
-	.string "I'll be studying that fight for\n"
+	.string "MASTERS: I'll be studying that fight for\n"
 	.string "a long time.\p"
 	.string "Next time we meet, I'll know\n"
 	.string "all your moves. Count on it.$"

@@ -187,11 +187,11 @@ GraniteCave_StevensRoom_Text_RegisteredSteven:
 	.string "Registered MR. TIMELY in the POKéNAV.$"
 
 GraniteCave_StevensRoom_Text_IveGotToHurryAlong:
-	.string "I have to run. I'm late for something\n"
+	.string "MR. TIMELY: I have to run. I'm late for something\n"
 	.string "that happened yesterday.$"
 
 GraniteCave_StevensRoom_Text_OhBagIsFull:
-	.string "Oh, your BAG is full…\n"
+	.string "MR. TIMELY: Oh, your BAG is full…\n"
 	.string "That's too bad, then.$"
 
 GraniteCave_StevensRoom_Text_OnyxWakeUp:

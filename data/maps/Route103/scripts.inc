@@ -291,7 +291,7 @@ Route103_Text_MayRoute103Pokemon:
 	.string "on ROUTE 103 include…$"
 
 Route103_Text_MayLetsBattle:
-	.string "Hey, {PLAYER}!\p"
+	.string "JAMES: Hey, {PLAYER}!\p"
 	.string "…Whoa, the DOCTOR gave you\n"
 	.string "a POKéMON? Nice!\p"
 	.string "Just like old times, huh?\n"
@@ -318,7 +318,7 @@ Route103_Text_BrendanRoute103Pokemon:
 	.string "that one that live on ROUTE 103…$"
 
 Route103_Text_BrendanLetsBattle:
-	.string "Hey, {PLAYER}!\p"
+	.string "JAMES: Hey, {PLAYER}!\p"
 	.string "…Whoa, the DOCTOR gave you\n"
 	.string "a POKéMON? Nice!\p"
 	.string "Just like old times, huh?\n"

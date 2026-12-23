@@ -534,7 +534,7 @@ MauvilleCity_Text_WallyIllGoBackToVerdanturf:
 	.string "I'll go back to CAPE TOWN…$"
 
 MauvilleCity_Text_ThankYouNotEnoughToBattle:
-	.string "{PLAYER}, thank you.\n"
+	.string "WALLY: {PLAYER}, thank you.\n"
 	.string "Being a TRAINER is tough, isn't it?\p"
 	.string "It's not enough just to have POKéMON\n"
 	.string "and make them battle. That isn't what\l"

@@ -290,7 +290,7 @@ PlayersHouse_1F_Text_IsntItNiceInHere:
 	.string "Isn't it nice in here, too?$"
 
 PlayersHouse_1F_Text_MoversPokemonGoSetClock:
-	.string "The mover's POKéMON do all the work\n"
+	.string "MOM: The mover's POKéMON do all the work\n"
 	.string "of moving us in and cleaning up after.\p"
 	.string "That one put the sofa on the roof this\n"
 	.string "morning, though. Something's making all\l"
@@ -324,7 +324,7 @@ PlayersHouse_1F_Text_ItsOverWeMissedHim:
 	.string "Too bad.$"
 
 PlayersHouse_1F_Text_GoIntroduceYourselfNextDoor:
-	.string "Oh, yes.\n"
+	.string "MOM: Oh, yes.\n"
 	.string "One of DAD's friends lives in town.\p"
 	.string "DR. RICHARDS is his name.\p"
 	.string "He lives right next door, so you should\n"
@@ -351,7 +351,7 @@ PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom:
 	.string "Then here's something from your MOM!$"
 
 PlayersHouse_1F_Text_DontPushYourselfTooHard:
-	.string "Don't push yourself too hard, dear.\n"
+	.string "MOM: Don't push yourself too hard, dear.\n"
 	.string "You can always come home.\p"
 	.string "Go for it, honey!$"
 
@@ -408,7 +408,7 @@ PlayersHouse_1F_Text_PortsInSlateportLilycove:
 	.string "HARBOURTON and SALEM CITY.$"
 
 PlayersHouse_1F_Text_BetterGetBackToGym:
-	.string "I'd better get back to the lab in\n"
+	.string "DAD: I'd better get back to the lab in\n"
 	.string "OCTAVIA.\p"
 	.string "MOM, thanks for looking after the house\n"
 	.string "while I'm away.$"

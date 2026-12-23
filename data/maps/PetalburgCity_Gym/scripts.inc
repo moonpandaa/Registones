@@ -1162,7 +1162,7 @@ PetalburgCity_Gym_Text_DadYoureHereWithYourPokemon:
 	.string "And I do.$"
 
 PetalburgCity_Gym_Text_WallyIdLikeAPokemon:
-	.string "Um… I…\n"
+	.string "WALLY: Um… I…\n"
 	.string "I'd like to get a POKéMON, please…$"
 
 PetalburgCity_Gym_Text_DadOhYoureWallyRight:
@@ -1189,9 +1189,9 @@ PetalburgCity_Gym_Text_DadPlayerGoWithWally:
 	.string "lab partner.$"
 
 PetalburgCity_Gym_Text_IllLoanYouMyZigzagoon:
-	.string "WALLY, here. You can borrow one of\n"
+	.string "OTTO: WALLY, here. You can borrow one of\n"
 	.string "my POKéMON.\p"
-	.string "WALLY received a ZIGZAGOON!$"
+	.string "{NARRATOR}WALLY received a ZIGZAGOON!$"
 
 PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall:
 	.string "WALLY: Oh, wow!\n"
@@ -1205,7 +1205,7 @@ PetalburgCity_Gym_Text_WallyOhWowThankYou:
 	.string "Thank you!$"
 
 PetalburgCity_Gym_Text_WouldYouReallyComeWithMe:
-	.string "{PLAYER}… Would you really come\n"
+	.string "WALLY: {PLAYER}… Would you really come\n"
 	.string "with me?$"
 
 PetalburgCity_Gym_Text_DadSoDidItWorkOut:
@@ -1303,7 +1303,7 @@ PetalburgCity_Gym_Text_DadHappyAndSad:
 	.string "Go on. Before they wake up.$"
 
 PetalburgCity_Gym_Text_PleaseComeWithMe:
-	.string "Ah, there you are, {PLAYER}{KUN}!\p"
+	.string "OTTO: Ah, there you are, {PLAYER}{KUN}!\p"
 	.string "Please come with me.\n"
 	.string "I have something I want you to have.$"
 

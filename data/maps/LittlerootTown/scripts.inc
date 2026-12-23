@@ -951,7 +951,7 @@ LittlerootTown_Text_PackedSuitcase:
 	.string "USE it whenever you want to change!$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
-	.string "… … … … … … … …\n"
+	.string "MOM: … … … … … … … …\n"
 	.string "… … … … … … … …\p"
 	.string "To think that you have your very own\n"
 	.string "POKéMON now…\l"

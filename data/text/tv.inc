@@ -2730,13 +2730,13 @@ GabbyAndTy_Text_QuoteFromLastInterview:
 	.string "I never, ever forget stuff like that!$"
 
 GabbyAndTy_Text_YouStompedUsInterviewAgain:
-	.string "The last time we battled, you stomped\n"
+	.string "GABBY: The last time we battled, you stomped\n"
 	.string "us before we could brace ourselves…\p"
 	.string "Anyway, what do you think?\n"
 	.string "Do you want to be interviewed again?$"
 
 GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain:
-	.string "The last time we battled, didn't you\n"
+	.string "GABBY: The last time we battled, didn't you\n"
 	.string "throw a POKé BALL at us?\p"
 	.string "We were shocked! So we told everyone,\n"
 	.string "just everyone, about it!\p"
@@ -2744,23 +2744,23 @@ GabbyAndTy_Text_YouThrewABallAtUsInterviewAgain:
 	.string "Do you want to be interviewed again?$"
 
 GabbyAndTy_Text_CleverItemSkillsInterviewAgain:
-	.string "The last time we battled, your item\n"
+	.string "GABBY: The last time we battled, your item\n"
 	.string "skills cleverly did us in.\p"
 	.string "Anyway, what do you think?\n"
 	.string "Do you want to be interviewed again?$"
 
 GabbyAndTy_Text_WeLookedRespectableInterviewAgain:
-	.string "The last time we battled, we managed\n"
+	.string "GABBY: The last time we battled, we managed\n"
 	.string "to look respectable.\p"
 	.string "Anyway, what do you think?\n"
 	.string "Do you want to be interviewed again?$"
 
 GabbyAndTy_Text_InterviewAgain:
-	.string "Anyway, what do you think?\n"
+	.string "GABBY: Anyway, what do you think?\n"
 	.string "Do you want to be interviewed again?$"
 
 GabbyAndTy_Text_DescribeYourFeelings:
-	.string "You will?\n"
+	.string "GABBY: You will?\n"
 	.string "Thank you!\p"
 	.string "Okay, I need you to describe your\n"
 	.string "feelings about our battle, but it\l"

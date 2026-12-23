@@ -970,7 +970,7 @@ Route110_Text_ImagineSeeingYouHere:
 	.string "And where might my {RIVAL} be?$"
 
 Route110_Text_HeardYouInstallMatchCall:
-	.string "Oh, I see!\n"
+	.string "DR. RICHARDS: Oh, I see!\n"
 	.string "You two are running separately.\l"
 	.string "Well, that's fine.\p"
 	.string "Oh, yes, I heard that your POKéNAV\n"

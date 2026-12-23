@@ -400,7 +400,7 @@ DewfordTown_Gym_Text_CristianPostBattle:
 	.string "ERIK is going to love this.$"
 
 DewfordTown_Gym_Text_BrawlyIntro:
-	.string "So you're the kid everybody's\n"
+	.string "ERIK: So you're the kid everybody's\n"
 	.string "talking about.\p"
 	.string "I'm ERIK, OAKTOWN's LEADER.\p"
 	.string "I grew up in this town with nothing.\n"
@@ -422,7 +422,7 @@ DewfordTown_Gym_Text_ReceivedKnuckleBadge:
 	.string "from ERIK.$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "That BADGE makes all POKéMON up to\n"
+	.string "ERIK: That BADGE makes all POKéMON up to\n"
 	.string "Level 30 obey without question.\p"
 	.string "And you can use FLASH outside of\n"
 	.string "battle. Not that you need light\l"
@@ -430,7 +430,7 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "Here, take these, too.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:
-	.string "That TM46 contains THIEF.\p"
+	.string "ERIK: That TM46 contains THIEF.\p"
 	.string "It's a DARK move that swipes the\n"
 	.string "item your foe is holding.\p"
 	.string "Sometimes you have to take back\n"
@@ -440,7 +440,7 @@ DewfordTown_Gym_Text_RegisteredBrawly:
 	.string "Registered LEADER ERIK in the POKéNAV.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
-	.string "Everybody wants to sit on top.\n"
+	.string "ERIK: Everybody wants to sit on top.\n"
 	.string "Most can't handle the climb.\p"
 	.string "Keep climbing, {PLAYER}.\n"
 	.string "I'll be watching.$"

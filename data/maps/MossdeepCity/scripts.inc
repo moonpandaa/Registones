@@ -688,7 +688,7 @@ MossdeepCity_Text_IvoryNoMoreShows:
 	.string "One more gem for HIM.$"
 
 MossdeepCity_Text_IvoryBoyDoesAsTold:
-	.string "And our soldier will do as he is told.\p"
+	.string "???: And our soldier will do as he is told.\p"
 	.string "Won't you?$"
 
 MossdeepCity_Text_IvoryItsNobody:

@@ -358,7 +358,7 @@ RivalsHouse_1F_Text_ShouldGoHomeEverySoOften:
 	.string "worries about you, {PLAYER}{KUN}.$"
 
 RivalsHouse_1F_Text_MayWhoAreYou:
-	.string "Huh?\n"
+	.string "JAMES: Huh?\n"
 	.string "Wait… {PLAYER}?!\p"
 	.string "It IS you! I'd know that face\n"
 	.string "anywhere!\p"
@@ -377,7 +377,7 @@ RivalsHouse_1F_Text_MayWhoAreYou:
 	.string "It's good to have you back!$"
 
 RivalsHouse_1F_Text_BrendanWhoAreYou:
-	.string "Huh?\n"
+	.string "JAMES: Huh?\n"
 	.string "Wait… {PLAYER}?!\p"
 	.string "It IS you! I'd know that face\n"
 	.string "anywhere!\p"

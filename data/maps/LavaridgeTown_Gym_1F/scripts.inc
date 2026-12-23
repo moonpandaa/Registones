@@ -307,7 +307,7 @@ LavaridgeTown_Gym_B1F_Text_EliPostBattle:
 	.string "EDDY. He's a real antihero!$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryIntro:
-	.string "Hey! {PLAYER}! You made it.\p"
+	.string "EDDY: Hey! {PLAYER}! You made it.\p"
 	.string "Thanks for the help on MT. MUSPEL.\n"
 	.string "Don't think that means we'll go\l"
 	.string "easy on you, though.\p"
@@ -332,12 +332,12 @@ LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
 	.string "from EDDY.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
-	.string "With the HEAT BADGE, the level cap\n"
+	.string "EDDY: With the HEAT BADGE, the level cap\n"
 	.string "goes up again.\p"
 	.string "Here, take these, too.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainOverheat:
-	.string "That TM contains SLUDGE BOMB.\p"
+	.string "EDDY: That TM contains SLUDGE BOMB.\p"
 	.string "It hits hard and can poison the\n"
 	.string "target. Don't play with it.$"
 
@@ -345,7 +345,7 @@ LavaridgeTown_Gym_1F_Text_RegisteredFlannery:
 	.string "Registered LEADER EDDY in the POKéNAV.$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
-	.string "Those aliens on the mountain…\n"
+	.string "EDDY: Those aliens on the mountain…\n"
 	.string "They're after gems. Big ones.\p"
 	.string "I've got a reporter's nose, and\n"
 	.string "this is the biggest story yet.\p"
@@ -398,7 +398,7 @@ LavaridgeTown_Gym_1F_Text_GymRule:
 	.string "Pick the four you trust most.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainSymbioteGoo:
-	.string "That's SYMBIOTE GOO. A little piece\n"
+	.string "EDDY: That's SYMBIOTE GOO. A little piece\n"
 	.string "of… well, of us.\p"
 	.string "Have a POKéMON hold it, and its\n"
 	.string "POISON moves hit 15% harder.\p"

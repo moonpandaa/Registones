@@ -219,7 +219,7 @@ BattleFrontier_ScottsHouse_Text_WelcomeToBattleFrontier:
 	.string "finally given shape to my dream.$"
 
 BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal:
-	.string "On reflection, it was a terribly long\n"
+	.string "SCOTT: On reflection, it was a terribly long\n"
 	.string "journey…\p"
 	.string "I left home alone on a quest to find\n"
 	.string "strong TRAINERS.\p"
@@ -227,7 +227,7 @@ BattleFrontier_ScottsHouse_Text_HowMuchEffortItTookToMakeReal:
 	.string "or time it took to make this real.$"
 
 BattleFrontier_ScottsHouse_Text_HaveThisAsMementoOfOurPathsCrossing:
-	.string "But that's all in the past.\n"
+	.string "SCOTT: But that's all in the past.\n"
 	.string "No point dwelling on that!\p"
 	.string "All I want for you is to enjoy battling\n"
 	.string "to your heart's content here.\p"
@@ -320,7 +320,7 @@ BattleFrontier_ScottsHouse_Text_SoGladIBroughtYouHere:
 	.string "bring you here!$"
 
 BattleFrontier_ScottsHouse_Text_BerryPocketStuffed:
-	.string "Your BERRY POCKET seems to\n"
+	.string "SCOTT: Your BERRY POCKET seems to\n"
 	.string "be stuffed.$"
 
 BattleFrontier_ScottsHouse_Text_Beat50TrainersInARow:
@@ -338,10 +338,10 @@ BattleFrontier_ScottsHouse_Text_Beat100TrainersInARow:
 	.string "You've got to have this!$"
 
 BattleFrontier_ScottsHouse_Text_ExpectingToHearEvenGreaterThings:
-	.string "I'll be expecting to hear even greater\n"
+	.string "SCOTT: I'll be expecting to hear even greater\n"
 	.string "things about you now!$"
 
 BattleFrontier_ScottsHouse_Text_ComeBackForThisLater:
-	.string "Oops, well, if you have too much\n"
+	.string "SCOTT: Oops, well, if you have too much\n"
 	.string "stuff, come back for this later.$"
 

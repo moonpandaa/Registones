@@ -352,7 +352,7 @@ MauvilleCity_Gym_Text_AngeloPostBattle:
 	.string "All of them.$"
 
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "Hey, kid. Name's FLINT. This hole in the\n"
+	.string "FLINT: Hey, kid. Name's FLINT. This hole in the\n"
 	.string "ground is my HIDEOUT.\p"
 	.string "You made it through my maze, huh?\n"
 	.string "Not bad.\p"
@@ -374,14 +374,14 @@ MauvilleCity_Gym_Text_ReceivedDynamoBadge:
 	.string "from FLINT.$"
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
-	.string "With that BADGE, POKéMON can use\n"
+	.string "FLINT: With that BADGE, POKéMON can use\n"
 	.string "ROCK SMASH out of battle.\p"
 	.string "It makes your POKéMON a little\n"
 	.string "faster, too.\p"
 	.string "Here, take these, too.$"
 
 MauvilleCity_Gym_Text_ExplainShockWave:
-	.string "That TM28 has DIG in it.\p"
+	.string "FLINT: That TM28 has DIG in it.\p"
 	.string "Your POKéMON burrows underground,\n"
 	.string "then pops up and hits hard.\p"
 	.string "Works for getting out of caves,\n"
@@ -392,12 +392,12 @@ MauvilleCity_Gym_Text_RegisteredWattson:
 	.string "POKéNAV.$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
-	.string "Next time you see CAIN, tell him\n"
+	.string "FLINT: Next time you see CAIN, tell him\n"
 	.string "his little brother says hi.\p"
 	.string "…And that I'm catching up.$"
 
 MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor:
-	.string "Go on, kid.\n"
+	.string "FLINT: Go on, kid.\n"
 	.string "Don't get stuck in the sand.$"
 
 MauvilleCity_Gym_Text_GymStatue:

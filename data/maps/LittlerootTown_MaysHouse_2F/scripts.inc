@@ -310,7 +310,7 @@ LittlerootTown_MaysHouse_2F_EventScript_TurnOffPlayerPC::
 	end
 
 RivalsHouse_2F_Text_MayWhoAreYou:
-	.string "Huh?\n"
+	.string "JAMES: Huh?\n"
 	.string "Wait… {PLAYER}?!\p"
 	.string "It IS you! I'd know that face\n"
 	.string "anywhere!\p"
@@ -329,11 +329,11 @@ RivalsHouse_2F_Text_MayWhoAreYou:
 	.string "It's good to have you back!$"
 
 RivalsHouse_2F_Text_MayGettingReady:
-	.string "POKéMON fully restored!\n"
+	.string "JAMES: POKéMON fully restored!\n"
 	.string "Items ready, and…$"
 
 RivalsHouse_2F_Text_BrendanWhoAreYou:
-	.string "Huh?\n"
+	.string "JAMES: Huh?\n"
 	.string "Wait… {PLAYER}?!\p"
 	.string "It IS you! I'd know that face\n"
 	.string "anywhere!\p"
@@ -352,7 +352,7 @@ RivalsHouse_2F_Text_BrendanWhoAreYou:
 	.string "It's good to have you back!$"
 
 RivalsHouse_2F_Text_BrendanGettingReady:
-	.string "POKéMON fully restored…\n"
+	.string "JAMES: POKéMON fully restored…\n"
 	.string "Items all packed, and…$"
 
 RivalsHouse_2F_Text_ItsRivalsPokeBall:

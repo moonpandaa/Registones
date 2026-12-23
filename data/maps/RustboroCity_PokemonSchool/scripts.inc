@@ -302,7 +302,7 @@ RustboroCity_PokemonSchool_Text_StudentsNotes:
 	.string "HIDEOUTS, LAIRS and STRONGHOLDS.$"
 
 RustboroCity_PokemonSchool_Text_ScottMetAlreadyCut:
-	.string "Hello? Didn't we meet before?\n"
+	.string "SCOTT: Hello? Didn't we meet before?\n"
 	.string "I think back in OCTAVIA.\p"
 	.string "Let me introduce myself.\n"
 	.string "My name's SCOTT.\p"
@@ -332,7 +332,7 @@ RustboroCity_PokemonSchool_Text_ScottStoneBadge:
 	.string "a TRAINER from a LEAGUE BADGE.$"
 
 RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge:
-	.string "Hello? Didn't we meet before?\n"
+	.string "SCOTT: Hello? Didn't we meet before?\n"
 	.string "I think back in OCTAVIA.\p"
 	.string "Let me introduce myself.\n"
 	.string "My name's SCOTT.\p"

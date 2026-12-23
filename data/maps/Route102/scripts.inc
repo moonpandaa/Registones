@@ -86,7 +86,7 @@ Route102_Text_WallyIDidIt:
 	.string "My POKéMON!$"
 
 Route102_Text_LetsGoBack:
-	.string "{PLAYER}, thank you! Let's go back to\n"
+	.string "WALLY: {PLAYER}, thank you! Let's go back to\n"
 	.string "DR. OTTO's!$"
 
 Route102_Text_ImNotVeryTall:

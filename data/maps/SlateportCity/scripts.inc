@@ -1179,7 +1179,7 @@ SlateportCity_Text_SternWhewFirstInterview:
 	.string "TV. That was nerve-wracking.$"
 
 SlateportCity_Text_OhPlayerWeMadeDiscovery:
-	.string "Oh! {PLAYER}{KUN}!\n"
+	.string "CAPT. STERN: Oh! {PLAYER}{KUN}!\n"
 	.string "You're looking great!\p"
 	.string "We made a huge discovery on our last\n"
 	.string "seafloor exploration.\p"
@@ -1189,8 +1189,8 @@ SlateportCity_Text_OhPlayerWeMadeDiscovery:
 	.string "that's said to have been long extinct.$"
 
 SlateportCity_Text_AquaWillAssumeControlOfSubmarine:
-	.string "Good evening. CAPT. STERN, I presume.\p"
-	.string "I'm MAJOR STRIKE. I'll be taking your\n"
+	.string "???: Good evening. CAPT. STERN, I presume.\p"
+	.string "STRIKE: I'm MAJOR STRIKE. I'll be taking your\n"
 	.string "SUBMARINE. I brought a paper that says\l"
 	.string "so.\p"
 	.string "Please don't argue. I'd have to stop\n"
@@ -1203,12 +1203,12 @@ SlateportCity_Text_SternWhatWasAllThat:
 	.string "Where did it come from?$"
 
 SlateportCity_Text_FromHarborTryingToTakeSub:
-	.string "It's from the HARBOR!\p"
+	.string "CAPT. STERN: It's from the HARBOR!\p"
 	.string "The submarine!\n"
 	.string "They're trying to take it!$"
 
 SlateportCity_Text_PleaseComeWithMe:
-	.string "{PLAYER}{KUN}!\n"
+	.string "CAPT. STERN: {PLAYER}{KUN}!\n"
 	.string "Please, come with me!$"
 
 SlateportCity_Text_BattleTentSign:

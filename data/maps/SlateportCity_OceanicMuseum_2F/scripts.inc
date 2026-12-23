@@ -286,7 +286,7 @@ SlateportCity_OceanicMuseum_2F_Text_SternWhoAreYou:
 	.string "Who are you people?$"
 
 SlateportCity_OceanicMuseum_2F_Text_WereTeamAqua:
-	.string "We are the BLACK HAND.\p"
+	.string "GRUNT: We are the BLACK HAND.\p"
 	.string "Our general wants the parts for\n"
 	.string "that submarine.\p"
 	.string "Hand them over, or we take them.$"
@@ -296,12 +296,12 @@ SlateportCity_OceanicMuseum_2F_Text_Grunt1Defeat:
 	.string "A native child beat me!$"
 
 SlateportCity_OceanicMuseum_2F_Text_BossGoingToBeFurious:
-	.string "This is a disaster…\n"
+	.string "GRUNT: This is a disaster…\n"
 	.string "NUCLEA is going to take me apart.\l"
 	.string "Literally.$"
 
 SlateportCity_OceanicMuseum_2F_Text_LetMeTakeCareOfThis:
-	.string "Humph, sniveling wimp!\n"
+	.string "GRUNT: Humph, sniveling wimp!\n"
 	.string "Let me take care of this!$"
 
 SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat:
@@ -309,20 +309,20 @@ SlateportCity_OceanicMuseum_2F_Text_Grunt2Defeat:
 	.string "I lost, too!$"
 
 SlateportCity_OceanicMuseum_2F_Text_MeddlingKid:
-	.string "Now what? If we don't get the parts,\n"
+	.string "GRUNT: Now what? If we don't get the parts,\n"
 	.string "we're in for it!\p"
 	.string "Arrgh, I didn't count on being meddled\n"
 	.string "with by some meddling kid!$"
 
 SlateportCity_OceanicMuseum_2F_Text_CameToSeeWhatsTakingSoLong:
-	.string "I came to see what was taking so\n"
+	.string "???: I came to see what was taking so\n"
 	.string "long to snatch some parts, and you\l"
 	.string "simps are held up by a mere child?$"
 
 SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:
-	.string "So you're the native child\n"
+	.string "???: So you're the native child\n"
 	.string "my soldiers keep losing to.\p"
-	.string "I am NUCLEA, a general of\n"
+	.string "NUCLEA: I am NUCLEA, a general of\n"
 	.string "the BLACK HAND.\p"
 	.string "Half of me is machine. HE rebuilt\n"
 	.string "me piece by piece, every time I\l"
