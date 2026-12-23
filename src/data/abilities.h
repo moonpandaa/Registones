@@ -2727,4 +2727,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 8,
         .breakable = TRUE,
     },
+
+    [ABILITY_TINY_TARGET] =
+    {
+        .name = _("Tiny Target"),
+        .description = COMPOUND_STRING("Raises evasion on entry."),
+        .aiRating = 8,
+    },
 };

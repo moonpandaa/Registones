@@ -4387,6 +4387,9 @@ static const struct SpriteFrameImage sPicTable_Heatmor[] = {
 static const struct SpriteFrameImage sPicTable_Durant[] = {
     overworld_ascending_frames(gObjectEventPic_Durant, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Anton[] = { // Registones
+    overworld_ascending_frames(gObjectEventPic_Anton, 4, 4),
+};
 #endif //P_FAMILY_DURANT
 
 #if P_FAMILY_DEINO

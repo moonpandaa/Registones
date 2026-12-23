@@ -239,6 +239,8 @@ Text_CantSmash:
 EventScript_StrengthBoulder::
 	lockall
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_CheckActivatedBoulder
+	checkitem ITEM_PYM_PARTICLES @ Registones
+	goto_if_eq VAR_RESULT, TRUE, EventScript_PymBoulder
 	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
 	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantStrength
 	setfieldeffectargument 0, VAR_RESULT
@@ -248,6 +250,18 @@ EventScript_StrengthBoulder::
 	dofieldeffect FLDEFF_USE_STRENGTH
 	waitstate
 	goto EventScript_ActivateStrength
+	end
+
+@ Registones: DR. PIMM's blue PYM PARTICLES do the same as STRENGTH
+EventScript_PymBoulder::
+	msgbox Text_PymBoulder, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
+	closemessage
+	playse SE_M_MINIMIZE
+	delay 30
+	setflag FLAG_SYS_USE_STRENGTH
+	msgbox Text_PymBoulderSmall, MSGBOX_DEFAULT
+	releaseall
 	end
 
 EventScript_UseStrength::
@@ -277,6 +291,17 @@ EventScript_CancelStrength::
 	closemessage
 	releaseall
 	end
+
+Text_PymBoulder:
+	.string "It's a big boulder. It could be a smaller\n"
+	.string "one, from higher up.\p"
+	.string "Use the blue PYM PARTICLES?$"
+
+Text_PymBoulderSmall:
+	.string "Your arms grow, and grow a little more!\n"
+	.string "From here, every boulder looks like a\l"
+	.string "pebble.\p"
+	.string "You can push them around now!$"
 
 Text_WantToStrength:
 	.string "It's a big boulder, but a POKéMON\n"

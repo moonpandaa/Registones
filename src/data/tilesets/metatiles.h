@@ -316,6 +316,24 @@ const u16 gMetatileAttributes_SanctumDoors[] = INCBIN_U16("data/tilesets/primary
 const u16 gMetatiles_SanctumDoorsFar[] = INCBIN_U16("data/tilesets/secondary/sanctumdoors/metatiles.bin");
 const u16 gMetatileAttributes_SanctumDoorsFar[] = INCBIN_U16("data/tilesets/secondary/sanctumdoors/metatile_attributes.bin");
 
+const u16 gMetatiles_PimmLab[] = INCBIN_U16("data/tilesets/primary/pimmlab/metatiles.bin");
+const u16 gMetatileAttributes_PimmLab[] = INCBIN_U16("data/tilesets/primary/pimmlab/metatile_attributes.bin");
+
+const u16 gMetatiles_PimmLabFar[] = INCBIN_U16("data/tilesets/secondary/pimmlab/metatiles.bin");
+const u16 gMetatileAttributes_PimmLabFar[] = INCBIN_U16("data/tilesets/secondary/pimmlab/metatile_attributes.bin");
+
+const u16 gMetatiles_AntHill[] = INCBIN_U16("data/tilesets/primary/anthill/metatiles.bin");
+const u16 gMetatileAttributes_AntHill[] = INCBIN_U16("data/tilesets/primary/anthill/metatile_attributes.bin");
+
+const u16 gMetatiles_AntHillFar[] = INCBIN_U16("data/tilesets/secondary/anthill/metatiles.bin");
+const u16 gMetatileAttributes_AntHillFar[] = INCBIN_U16("data/tilesets/secondary/anthill/metatile_attributes.bin");
+
+const u16 gMetatiles_AntNest[] = INCBIN_U16("data/tilesets/primary/antnest/metatiles.bin");
+const u16 gMetatileAttributes_AntNest[] = INCBIN_U16("data/tilesets/primary/antnest/metatile_attributes.bin");
+
+const u16 gMetatiles_AntNestFar[] = INCBIN_U16("data/tilesets/secondary/antnest/metatiles.bin");
+const u16 gMetatileAttributes_AntNestFar[] = INCBIN_U16("data/tilesets/secondary/antnest/metatile_attributes.bin");
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

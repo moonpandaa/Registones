@@ -682,4 +682,8 @@ gSpecials::
 	def_special SchmidtLosesHisFace
 	def_special ChangeObjectLook
 	def_special ShowFrontPage
+	def_special SetPersonSize
+	def_special ChangePersonSize
+	def_special GetPersonAt
+	def_special DidPlayerLeavePimmsLab
 	def_special HideFrontPage

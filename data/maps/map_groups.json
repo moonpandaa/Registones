@@ -175,7 +175,10 @@
     "LavaridgeTown_House",
     "LavaridgeTown_Mart",
     "LavaridgeTown_PokemonCenter_1F",
-    "LavaridgeTown_PokemonCenter_2F"
+    "LavaridgeTown_PokemonCenter_2F",
+    "FriscoSprings_PimmLab",
+    "FriscoSprings_AntHill",
+    "FriscoSprings_AntNest"
   ],
   "gMapGroup_IndoorFallarbor": [
     "FallarborTown_Mart",

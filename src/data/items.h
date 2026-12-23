@@ -16394,6 +16394,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SoulStone,
     },
 
+    [ITEM_PYM_PARTICLES] =
+    {
+        .name = ITEM_NAME("Pym Particles"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Red makes you tiny,\n"
+            "blue makes you big.\n"
+            "Boulders hate blue."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PymParticles,
+        .iconPalette = gItemIconPalette_PymParticles,
+    },
+
     [ITEM_MYSTIC_CAPE] =
     {
         .name = ITEM_NAME("Mystic Cape"),

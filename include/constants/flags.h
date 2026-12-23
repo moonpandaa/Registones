@@ -749,10 +749,10 @@
 #define FLAG_RELIC_EYE                      0x2B4 // Registones: back in its case
 #define FLAG_RELIC_BELL                     0x2B5 // Registones: back in its case
 #define FLAG_RELIC_WAND                     0x2B6 // Registones: back in its case
-#define FLAG_UNUSED_0x2B7  0x2B7 // Unused Flag
-#define FLAG_UNUSED_0x2B8  0x2B8 // Unused Flag
-#define FLAG_UNUSED_0x2B9  0x2B9 // Unused Flag
-#define FLAG_UNUSED_0x2BA  0x2BA // Unused Flag
+#define FLAG_DURANT_FED                     0x2B7 // Registones: the way through the ant hill is open
+#define FLAG_HEATMOR_GONE                   0x2B8 // Registones: the ant hill is safe
+#define FLAG_ANTON_JOINED                   0x2B9 // Registones: you have ANTON
+#define FLAG_ATE_THE_BERRY                  0x2BA // Registones: the giant berries in the ant hill
 #define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
 
 // Event Flags

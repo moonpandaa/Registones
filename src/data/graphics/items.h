@@ -1371,6 +1371,8 @@ const u32 gItemIcon_NanoArmor[] = INCGFX_U32("graphics/items/icons/nano_armor.pn
 const u16 gItemIconPalette_NanoArmor[] = INCGFX_U16("graphics/items/icons/nano_armor.png", ".gbapal");
 const u32 gItemIcon_MysticCape[] = INCGFX_U32("graphics/items/icons/mystic_cape.png", ".4bpp.smol");
 const u16 gItemIconPalette_MysticCape[] = INCGFX_U16("graphics/items/icons/mystic_cape.png", ".gbapal");
+const u32 gItemIcon_PymParticles[] = INCGFX_U32("graphics/items/icons/pym_particles.png", ".4bpp.smol");
+const u16 gItemIconPalette_PymParticles[] = INCGFX_U16("graphics/items/icons/pym_particles.png", ".gbapal");
 
 const u32 gItemIcon_MagnusHelmet[] = INCGFX_U32("graphics/items/icons/magnus_helmet.png", ".4bpp.smol");
 const u16 gItemIconPalette_MagnusHelmet[] = INCGFX_U16("graphics/items/icons/magnus_helmet.png", ".gbapal");

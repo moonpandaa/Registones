@@ -13,6 +13,13 @@ const u16 gObjectEventPal_SparkRing[] = INCGFX_U16("graphics/object_events/palet
 const u32 gObjectEventPic_Relics[] = INCGFX_U32("graphics/object_events/pics/people/registones/relics.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_Relics[] = INCGFX_U16("graphics/object_events/palettes/registones/relics.pal", ".gbapal");
 
+const u32 gObjectEventPic_SugarCube[] = INCGFX_U32("graphics/object_events/pics/people/registones/sugar_cube.png", ".4bpp", "-mwidth 2 -mheight 2");
+const u16 gObjectEventPal_SugarCube[] = INCGFX_U16("graphics/object_events/palettes/registones/sugar_cube.pal", ".gbapal");
+const u32 gObjectEventPic_HeatmorFace[] = INCGFX_U32("graphics/object_events/pics/people/registones/heatmor_face.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_HeatmorFace[] = INCGFX_U16("graphics/object_events/palettes/registones/heatmor_face.pal", ".gbapal");
+const u32 gObjectEventPic_TinyHouse[] = INCGFX_U32("graphics/object_events/pics/people/registones/tiny_house.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_TinyHouse[] = INCGFX_U16("graphics/object_events/palettes/registones/tiny_house.pal", ".gbapal");
+
 static const union AnimCmd sAnim_QueenProp[] =
 {
     ANIMCMD_FRAME(0, 24),
@@ -265,5 +272,77 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RelicWand = {
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_QueenProp,
     .images = sPicTable_RelicWand,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_SugarCube[] = {
+    overworld_frame(gObjectEventPic_SugarCube, 2, 2, 0),
+    overworld_frame(gObjectEventPic_SugarCube, 2, 2, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SugarCube = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SUGAR_CUBE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_SugarCube,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_HeatmorFace[] = {
+    overworld_frame(gObjectEventPic_HeatmorFace, 8, 8, 0),
+    overworld_frame(gObjectEventPic_HeatmorFace, 8, 8, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HeatmorFace = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HEATMOR_FACE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_HeatmorFace,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_TinyHouse[] = {
+    overworld_frame(gObjectEventPic_TinyHouse, 4, 4, 0),
+    overworld_frame(gObjectEventPic_TinyHouse, 4, 4, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TinyHouse = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_TINY_HOUSE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_TinyHouse,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

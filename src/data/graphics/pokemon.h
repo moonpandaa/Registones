@@ -19100,6 +19100,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_HEATMOR
 
 #if P_FAMILY_DURANT
+    // Registones: ANTON
+    const u32 gMonFrontPic_Anton[] = INCGFX_U32("graphics/pokemon/durant/anton/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Anton[] = INCGFX_U16("graphics/pokemon/durant/anton/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Anton[] = INCGFX_U32("graphics/pokemon/durant/anton/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Anton[] = INCGFX_U16("graphics/pokemon/durant/anton/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Anton[] = INCGFX_U8("graphics/pokemon/durant/anton/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_Anton[] = INCGFX_COMP("graphics/pokemon/durant/anton/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Anton[] = INCGFX_U16("graphics/pokemon/durant/anton/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Anton[] = INCGFX_U16("graphics/pokemon/durant/anton/overworld_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Durant[] = INCGFX_U32("graphics/pokemon/durant/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Durant[] = INCGFX_U16("graphics/pokemon/durant/normal.pal", ".gbapal");
     const u32 gMonBackPic_Durant[] = INCGFX_U32("graphics/pokemon/durant/back.png", ".4bpp.smol");

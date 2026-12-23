@@ -182,7 +182,7 @@ LokiQuest_EventScript_GiveZoroki::
 	playmoncry SPECIES_ZOROKI, CRY_MODE_NORMAL
 	playfanfare MUS_OBTAIN_ITEM
 	message LokiQuest_Text_GotZoroki
-	bufferspeciesname STR_VAR_2, SPECIES_ZOROKI
+	bufferspeciesname STR_VAR_1, SPECIES_ZOROKI
 	waitmessage
 	waitfanfare
 	waitmoncry

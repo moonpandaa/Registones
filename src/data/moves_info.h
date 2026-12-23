@@ -22993,6 +22993,30 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_NightDaze,
     },
 
+    [MOVE_GIANT_BITE] =
+    {
+        .name = COMPOUND_STRING("Giant Bite"),
+        .description = COMPOUND_STRING(
+            "Grows in mid-bite. The bigger\n"
+            "the foe, the more it hurts."),
+        .effect = EFFECT_LOW_KICK,
+        .power = 1,
+        .type = TYPE_BUG,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .bitingMove = TRUE,
+        .metronomeBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_LATER,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Crunch,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

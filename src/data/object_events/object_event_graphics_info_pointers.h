@@ -182,6 +182,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Joy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piper;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Aldrich;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Odd;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pimm;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SugarCube;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HeatmorFace;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TinyHouse;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WildCape;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StillCape;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SparkRing;
@@ -828,6 +832,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_PIPER] = &gObjectEventGraphicsInfo_Piper,
     [OBJ_EVENT_GFX_ALDRICH] = &gObjectEventGraphicsInfo_Aldrich,
     [OBJ_EVENT_GFX_ODD] = &gObjectEventGraphicsInfo_Odd,
+    [OBJ_EVENT_GFX_PIMM] = &gObjectEventGraphicsInfo_Pimm,
+    [OBJ_EVENT_GFX_SUGAR_CUBE] = &gObjectEventGraphicsInfo_SugarCube,
+    [OBJ_EVENT_GFX_HEATMOR_FACE] = &gObjectEventGraphicsInfo_HeatmorFace,
+    [OBJ_EVENT_GFX_TINY_HOUSE] = &gObjectEventGraphicsInfo_TinyHouse,
     [OBJ_EVENT_GFX_WILD_CAPE] = &gObjectEventGraphicsInfo_WildCape,
     [OBJ_EVENT_GFX_STILL_CAPE] = &gObjectEventGraphicsInfo_StillCape,
     [OBJ_EVENT_GFX_SPARK_RING] = &gObjectEventGraphicsInfo_SparkRing,

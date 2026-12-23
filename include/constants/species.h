@@ -1706,6 +1706,7 @@ enum __attribute__((packed)) Species
     SPECIES_SPIDANTULA, // Registones: the lab spider of QUEEN CITY
     SPECIES_ZOROKI, // Registones: LOKI's ZORUA
     SPECIES_SPIDANTULA_NANO, // Registones: SPIDANTULA in MR. TONY's armor
+    SPECIES_ANTON, // Registones: DR. PIMM's DURANT
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

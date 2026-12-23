@@ -1154,6 +1154,72 @@ const struct Tileset gTileset_SanctumDoorsFar =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_PimmLab =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_PimmLab,
+    .palettes = gTilesetPalettes_PimmLab,
+    .metatiles = gMetatiles_PimmLab,
+    .metatileAttributes = gMetatileAttributes_PimmLab,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_PimmLabFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PimmLabFar,
+    .palettes = gTilesetPalettes_PimmLabFar,
+    .metatiles = gMetatiles_PimmLabFar,
+    .metatileAttributes = gMetatileAttributes_PimmLabFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AntHill =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_AntHill,
+    .palettes = gTilesetPalettes_AntHill,
+    .metatiles = gMetatiles_AntHill,
+    .metatileAttributes = gMetatileAttributes_AntHill,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AntHillFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AntHillFar,
+    .palettes = gTilesetPalettes_AntHillFar,
+    .metatiles = gMetatiles_AntHillFar,
+    .metatileAttributes = gMetatileAttributes_AntHillFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AntNest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_AntNest,
+    .palettes = gTilesetPalettes_AntNest,
+    .metatiles = gMetatiles_AntNest,
+    .metatileAttributes = gMetatileAttributes_AntNest,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_AntNestFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_AntNestFar,
+    .palettes = gTilesetPalettes_AntNestFar,
+    .metatiles = gMetatiles_AntNestFar,
+    .metatileAttributes = gMetatileAttributes_AntNestFar,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

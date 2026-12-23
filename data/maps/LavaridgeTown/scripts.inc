@@ -1,4 +1,5 @@
 LavaridgeTown_MapScripts::
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LavaridgeTown_OnWarp
 	map_script MAP_SCRIPT_ON_TRANSITION, LavaridgeTown_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LavaridgeTown_OnFrame
 	.byte 0
@@ -39,6 +40,7 @@ LavaridgeTown_EventScript_HideMapNamePopup::
 	return
 
 LavaridgeTown_OnFrame:
+	map_script_2 VAR_TEMP_C, 1, LavaridgeTown_EventScript_GrowBack
 	map_script_2 VAR_LAVARIDGE_TOWN_STATE, 1, LavaridgeTown_EventScript_RivalGiveGoGoggles
 	.2byte 0
 
@@ -405,3 +407,99 @@ LavaridgeTown_Text_HerbShopSign:
 	.string "POKéMON HERB SHOP\n"
 	.string "“Bitter taste--better cure!”$"
 
+@ Registones: DR. PIMM (scripts/missions/pimm)
+LavaridgeTown_OnWarp:
+	map_script_2 VAR_TEMP_C, 0, LavaridgeTown_EventScript_ArriveSmall
+	.2byte 0
+
+LavaridgeTown_EventScript_ArriveSmall::
+	specialvar VAR_RESULT, DidPlayerLeavePimmsLab
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
+	setvar VAR_TEMP_C, 1
+	setvar VAR_0x8004, LOCALID_PLAYER
+	setvar VAR_0x8005, 24
+	special SetPersonSize
+	return
+
+LavaridgeTown_EventScript_GrowBack::
+	lockall
+	setvar VAR_TEMP_C, 2
+	delay 20
+	playse SE_M_MINIMIZE
+	setvar VAR_0x8004, LOCALID_PLAYER
+	setvar VAR_0x8005, 24
+	setvar VAR_0x8006, 256
+	setvar VAR_0x8007, 48
+	special ChangePersonSize
+	waitstate
+	releaseall
+	end
+
+LavaridgeTown_EventScript_TinyHouse::
+	lockall
+	msgbox LavaridgeTown_Text_TinyHouse, MSGBOX_DEFAULT
+	goto_if_unset FLAG_BADGE04_GET, LavaridgeTown_EventScript_TinyClosed
+	checkitem ITEM_PYM_PARTICLES
+	goto_if_eq VAR_RESULT, TRUE, LavaridgeTown_EventScript_TinyAgain
+	msgbox LavaridgeTown_Text_TinyHello, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_EventScript_TinyNo
+	goto LavaridgeTown_EventScript_ShrinkAndEnter
+
+LavaridgeTown_EventScript_TinyAgain::
+	msgbox LavaridgeTown_Text_TinyUse, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_EventScript_TinyLeave
+LavaridgeTown_EventScript_ShrinkAndEnter::
+	closemessage
+	playse SE_M_MINIMIZE
+	setvar VAR_0x8004, LOCALID_PLAYER
+	setvar VAR_0x8005, 256
+	setvar VAR_0x8006, 24
+	setvar VAR_0x8007, 56
+	special ChangePersonSize
+	waitstate
+	delay 20
+	playse SE_DOOR
+	warpsilent MAP_FRISCO_SPRINGS_PIMM_LAB, 7, 10
+	waitstate
+	releaseall
+	end
+
+LavaridgeTown_EventScript_TinyClosed::
+	msgbox LavaridgeTown_Text_TinyClosed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+LavaridgeTown_EventScript_TinyNo::
+	msgbox LavaridgeTown_Text_TinyNo, MSGBOX_DEFAULT
+LavaridgeTown_EventScript_TinyLeave::
+	closemessage
+	releaseall
+	end
+
+LavaridgeTown_Text_TinyHouse:
+	.string "It's a house no bigger than a shoe.\n"
+	.string "There's smoke coming from the chimney.$"
+
+LavaridgeTown_Text_TinyClosed:
+	.string "The door opens, and somebody the size\n"
+	.string "of a peanut shakes a fist at you.\p"
+	.string "DR. PIMM: We're CLOSED! And mind those\n"
+	.string "FEET!\p"
+	.string "The door slams. It makes a very small\n"
+	.string "sound.$"
+
+LavaridgeTown_Text_TinyHello:
+	.string "The door opens, and somebody the size\n"
+	.string "of a peanut looks all the way up at you.\p"
+	.string "DR. PIMM: You're blocking my sun!\p"
+	.string "Wait. Is that EDDY's badge? Then you're\n"
+	.string "not a salesman. You can fight.\p"
+	.string "I need somebody who can fight. I also\n"
+	.string "need somebody a lot SHORTER. Hold\l"
+	.string "still?$"
+
+LavaridgeTown_Text_TinyNo:
+	.string "DR. PIMM: Then get out of the light!$"
+
+LavaridgeTown_Text_TinyUse:
+	.string "Use the red PYM PARTICLES and go in?$"

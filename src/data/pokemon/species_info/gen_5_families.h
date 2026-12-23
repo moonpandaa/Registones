@@ -12426,7 +12426,74 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
             gOverworldPalette_Durant,
             gShinyOverworldPalette_Durant
         )
+        .formSpeciesIdTable = sDurantFormSpeciesIdTable,
         .levelUpLearnset = sDurantLevelUpLearnset,
+        .teachableLearnset = sDurantTeachableLearnset,
+        .eggMoveLearnset = sDurantEggMoveLearnset,
+    },
+
+    // Registones: one of a kind, he picks you himself
+    [SPECIES_ANTON] =
+    {
+        .baseHP        = 65,
+        .baseAttack    = 125,
+        .baseDefense   = 105,
+        .baseSpeed     = 122,
+        .baseSpAttack  = 48,
+        .baseSpDefense = 63,
+        .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
+        .catchRate = 90,
+        .expYield = 190,
+        .evYield_Defense = 2,
+        .genderRatio = MON_MALE,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_TINY_TARGET, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Anton"),
+        .cryId = CRY_DURANT,
+        .natDexNum = NATIONAL_DEX_DURANT,
+        .categoryName = _("Tiny Ant"),
+        .height = 1,
+        .weight = 1,
+        .description = COMPOUND_STRING(
+            "The first one DR. PIMM ever made small.\n"
+            "It weighs 0.01 kg and can pick up a\n"
+            "truck. It only grows when it is sure\n"
+            "that you're looking."),
+        .pokemonScale = 530,
+        .pokemonOffset = 19,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Anton,
+        .frontPicSize = MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = 17,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 1),),
+        .frontAnimId = ANIM_FILM_ANTON,
+        .backPic = gMonBackPic_Anton,
+        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 17,
+        .backAnimId = BACK_ANIM_FILM_ANTON,
+        .palette = gMonPalette_Anton,
+        .shinyPalette = gMonShinyPalette_Anton,
+        .iconSprite = gMonIcon_Anton,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(0, -3, SHADOW_SIZE_L)
+        FOOTPRINT(Durant)
+        OVERWORLD(
+            sPicTable_Anton,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Anton,
+            gShinyOverworldPalette_Anton
+        )
+        .formSpeciesIdTable = sDurantFormSpeciesIdTable,
+        .levelUpLearnset = sAntonLevelUpLearnset,
         .teachableLearnset = sDurantTeachableLearnset,
         .eggMoveLearnset = sDurantEggMoveLearnset,
     },

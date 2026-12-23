@@ -9540,6 +9540,45 @@
       "border_filepath": "data/layouts/CapeTownSanctumDoors/border.bin",
       "blockdata_filepath": "data/layouts/CapeTownSanctumDoors/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRISCO_SPRINGS_PIMM_LAB",
+      "name": "FriscoSprings_PimmLab_Layout",
+      "width": 16,
+      "height": 12,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_PimmLab",
+      "secondary_tileset": "gTileset_PimmLabFar",
+      "border_filepath": "data/layouts/FriscoPimmLab/border.bin",
+      "blockdata_filepath": "data/layouts/FriscoPimmLab/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRISCO_SPRINGS_ANT_HILL",
+      "name": "FriscoSprings_AntHill_Layout",
+      "width": 22,
+      "height": 21,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_AntHill",
+      "secondary_tileset": "gTileset_AntHillFar",
+      "border_filepath": "data/layouts/FriscoAntHill/border.bin",
+      "blockdata_filepath": "data/layouts/FriscoAntHill/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FRISCO_SPRINGS_ANT_NEST",
+      "name": "FriscoSprings_AntNest_Layout",
+      "width": 18,
+      "height": 14,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_AntNest",
+      "secondary_tileset": "gTileset_AntNestFar",
+      "border_filepath": "data/layouts/FriscoAntNest/border.bin",
+      "blockdata_filepath": "data/layouts/FriscoAntNest/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -1426,6 +1426,14 @@ static const u16 sZoroarkFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_ZORUA
 
+#if P_FAMILY_DURANT
+static const u16 sDurantFormSpeciesIdTable[] = {
+    SPECIES_DURANT,
+    SPECIES_ANTON, // Registones
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_DURANT
+
 #if P_FAMILY_JOLTIK
 static const u16 sGalvantulaFormSpeciesIdTable[] = {
     SPECIES_GALVANTULA,

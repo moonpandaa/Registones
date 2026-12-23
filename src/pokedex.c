@@ -4321,6 +4321,12 @@ static void PrintOwnedMonWeight(enum Species species)
     u32 x = GetMeasurementTextPositions(DEX_MEASUREMENT_X);
     u32 yBottom = GetMeasurementTextPositions(DEX_Y_BOTTOM);
 
+    // Registones: weights are kept in steps of 0.1 kg, and ANTON is lighter than that
+    if (species == SPECIES_ANTON)
+    {
+        PrintInfoScreenText(UNITS == UNITS_IMPERIAL ? COMPOUND_STRING("0.02 lbs.") : COMPOUND_STRING("0.01 kg."), x, yBottom);
+        return;
+    }
     weightString = ConvertMonWeightToString(weight);
 
     PrintInfoScreenText(weightString, x, yBottom);
