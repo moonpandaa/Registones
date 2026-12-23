@@ -893,12 +893,9 @@ LittlerootTown_EventScript_SetReceivedRunningShoes::
 	end
 
 LittlerootTown_EventScript_GiveRunningShoes::
+	@ Registones: you wear the RUNNING SHOES from the first minute, so all she brings is the SUITCASE
 	msgbox LittlerootTown_Text_WearTheseRunningShoes, MSGBOX_DEFAULT
-	playfanfare MUS_OBTAIN_ITEM
-	message LittlerootTown_Text_SwitchShoesWithRunningShoes
-	waitfanfare
 	setflag FLAG_RECEIVED_RUNNING_SHOES
-	msgbox LittlerootTown_Text_ExplainRunningShoes, MSGBOX_DEFAULT
 	msgbox LittlerootTown_Text_PackedSuitcase, MSGBOX_DEFAULT
 	giveitem ITEM_SUITCASE
 	msgbox LittlerootTown_Text_ComeHomeIfAnythingHappens, MSGBOX_DEFAULT
@@ -928,24 +925,11 @@ LittlerootTown_Text_WearTheseRunningShoes:
 	.string "From DR. RICHARDS? How nice!\p"
 	.string "You're your father's child, all right.\n"
 	.string "You look good together with POKéMON!\p"
-	.string "Here, honey! If you're going out on an\n"
-	.string "adventure, wear these RUNNING SHOES.\p"
-	.string "They'll put a zip in your step!$"
-
-LittlerootTown_Text_SwitchShoesWithRunningShoes:
-	.string "{PLAYER} switched shoes with the\n"
-	.string "RUNNING SHOES.$"
-
-LittlerootTown_Text_ExplainRunningShoes:
-	.string "MOM: {PLAYER}, those shoes came with\n"
-	.string "instructions.\p"
-	.string "“Press the B Button while wearing these\n"
-	.string "RUNNING SHOES to run extra-fast!\p"
-	.string "“Slip on these RUNNING SHOES and race\n"
-	.string "in the great outdoors!”$"
+	.string "And I see you've got your RUNNING SHOES\n"
+	.string "on already. That's my kid.$"
 
 LittlerootTown_Text_PackedSuitcase:
-	.string "MOM: And take this! I packed all your\n"
+	.string "MOM: Here, take this! I packed all your\n"
 	.string "outfits in a SUITCASE.\p"
 	.string "You always did like dressing up as\n"
 	.string "heroes, you and JAMES.$"
