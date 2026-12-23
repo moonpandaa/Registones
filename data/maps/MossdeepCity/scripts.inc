@@ -23,6 +23,7 @@ MossdeepCity_EventScript_ShowBegins::
 
 MossdeepCity_OnTransition:
 	call Victor_EventScript_SetUpWest
+	call Kaiser_EventScript_SetUpWest
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_1
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_2
 	clearflag FLAG_MOSSDEEP_GYM_SWITCH_3

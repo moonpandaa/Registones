@@ -1,0 +1,4 @@
+TheOldKitchen_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Kaiser_EventScript_SetUpKitchen
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Kaiser_EventScript_KitchenFrame
+	.byte 0

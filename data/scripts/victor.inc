@@ -166,7 +166,7 @@ Victor_EventScript_SetUpLab::
 	end
 
 Victor_EventScript_SetUpLabAfter::
-	goto_if_ge VAR_POST_GAME_STATE, 37, Common_EventScript_NopReturn
+	goto_if_ge VAR_POST_GAME_STATE, 40, Common_EventScript_NopReturn
 	setflag FLAG_TEMP_11
 	clearflag FLAG_TEMP_7
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_BIRCHS_LAB_BIRCH
@@ -243,6 +243,7 @@ Victor_EventScript_LabMark::
 	end
 
 Victor_EventScript_LabRichards::
+	goto_if_ge VAR_POST_GAME_STATE, 40, Kaiser_EventScript_AfterR
 	goto_if_ge VAR_POST_GAME_STATE, 32, VictorsCastle_EventScript_LabRich
 	msgbox Victor_Text_LabBusyR, MSGBOX_DEFAULT
 	release
@@ -254,6 +255,7 @@ Victor_EventScript_LabSoon::
 	end
 
 Victor_EventScript_LabJames::
+	goto_if_ge VAR_POST_GAME_STATE, 40, Kaiser_EventScript_AfterJ
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 32, VictorsCastle_EventScript_LabJames
 	msgbox Victor_Text_LabBusyJ, MSGBOX_DEFAULT
@@ -299,6 +301,7 @@ Victor_EventScript_Grey::
 	end
 
 Victor_EventScript_WestTommy::
+	goto_if_eq VAR_POST_GAME_STATE, 35, Kaiser_EventScript_WTommy
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 31, Victor_EventScript_WestTommyAfter
@@ -307,11 +310,13 @@ Victor_EventScript_WestTommy::
 	end
 
 Victor_EventScript_WestTommyAfter::
+	goto_if_ge VAR_POST_GAME_STATE, 37, Kaiser_EventScript_AfterT
 	msgbox Victor_Text_WestAfterT, MSGBOX_DEFAULT
 	release
 	end
 
 Victor_EventScript_WestBilly::
+	goto_if_eq VAR_POST_GAME_STATE, 35, Kaiser_EventScript_WBilly
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 31, Victor_EventScript_WestBillyAfter
@@ -320,6 +325,7 @@ Victor_EventScript_WestBilly::
 	end
 
 Victor_EventScript_WestBillyAfter::
+	goto_if_ge VAR_POST_GAME_STATE, 37, Kaiser_EventScript_AfterB
 	msgbox Victor_Text_WestAfterB, MSGBOX_DEFAULT
 	release
 	end
@@ -329,6 +335,7 @@ Victor_EventScript_WestMark::
 	end
 
 Victor_EventScript_WestSentinel::
+	goto_if_eq VAR_POST_GAME_STATE, 35, Kaiser_EventScript_WSent
 	lockall
 	goto_if_ge VAR_POST_GAME_STATE, 31, Victor_EventScript_WestLater
 	msgbox Victor_Text_WestHello, MSGBOX_DEFAULT
@@ -356,6 +363,7 @@ Victor_EventScript_WestSentinel::
 	end
 
 Victor_EventScript_WestLater::
+	goto_if_ge VAR_POST_GAME_STATE, 37, Kaiser_EventScript_AfterS
 	msgbox Victor_Text_WestAfter, MSGBOX_DEFAULT
 	releaseall
 	end

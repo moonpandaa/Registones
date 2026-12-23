@@ -595,6 +595,12 @@ const u32 gTrainerFrontPic_TheVoid[] = INCGFX_U32("graphics/trainers/front_pics/
 const u16 gTrainerPalette_TheVoid[] = INCGFX_U16("graphics/trainers/front_pics/the_void.png", ".gbapal");
 const u32 gTrainerFrontPic_BobGold[] = INCGFX_U32("graphics/trainers/front_pics/bob_gold.png", ".4bpp.smol");
 const u16 gTrainerPalette_BobGold[] = INCGFX_U16("graphics/trainers/front_pics/bob_gold.png", ".gbapal");
+const u32 gTrainerFrontPic_Kaiser[] = INCGFX_U32("graphics/trainers/front_pics/kaiser.png", ".4bpp.smol");
+const u16 gTrainerPalette_Kaiser[] = INCGFX_U16("graphics/trainers/front_pics/kaiser.png", ".gbapal");
+const u32 gTrainerFrontPic_Sentinel[] = INCGFX_U32("graphics/trainers/front_pics/sentinel.png", ".4bpp.smol");
+const u16 gTrainerPalette_Sentinel[] = INCGFX_U16("graphics/trainers/front_pics/sentinel.png", ".gbapal");
+const u8 gTrainerBackPic_Magnus[] = INCGFX_U8("graphics/trainers/back_pics/magnus.png", ".4bpp");
+const u16 gTrainerBackPicPalette_Magnus[] = INCGFX_U16("graphics/trainers/back_pics/magnus.png", ".gbapal");
 const u32 gTrainerFrontPic_Victor[] = INCGFX_U32("graphics/trainers/front_pics/victor.png", ".4bpp.smol");
 const u16 gTrainerPalette_Victor[] = INCGFX_U16("graphics/trainers/front_pics/victor.png", ".gbapal");
 const u32 gTrainerFrontPic_Conqueror[] = INCGFX_U32("graphics/trainers/front_pics/conqueror.png", ".4bpp.smol");
@@ -974,6 +980,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_LEADER_JUAN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_LeaderJuan, gTrainerPalette_LeaderJuan),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Magnus, gTrainerBackPicPalette_Magnus, sBackAnims_Hoenn), // Registones: when he fights at your side
     },
     [TRAINER_PIC_SCHOOL_KID_M] =
     {
@@ -1521,6 +1528,14 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_BOB_GOLD] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_BobGold, gTrainerPalette_BobGold),
+    },
+    [TRAINER_PIC_KAISER] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Kaiser, gTrainerPalette_Kaiser),
+    },
+    [TRAINER_PIC_SENTINEL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Sentinel, gTrainerPalette_Sentinel),
     },
     [TRAINER_PIC_VICTOR] =
     {

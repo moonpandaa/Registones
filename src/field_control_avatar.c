@@ -39,6 +39,7 @@
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
 #include "constants/event_bg.h"
+#include "westville.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
 #include "constants/layouts.h"
@@ -358,6 +359,34 @@ const u8 *GetInteractedLinkPlayerScript(struct MapPosition *position, u8 metatil
     return GetObjectEventScriptPointerByObjectEventId(objectEventId);
 }
 
+// Registones: in KAISER VICTOR's TITAN, the ordinary people in the street only know him
+static const u8 *const sKaisersPeople[] =
+{
+    Kaiser_EventScript_Folk0,
+    Kaiser_EventScript_Folk1,
+    Kaiser_EventScript_Folk2,
+    Kaiser_EventScript_Folk3,
+    Kaiser_EventScript_Folk4,
+    Kaiser_EventScript_Folk5,
+    Kaiser_EventScript_Folk6,
+    Kaiser_EventScript_Folk7,
+    Kaiser_EventScript_Folk8,
+    Kaiser_EventScript_Folk9,
+};
+
+static bool32 IsOneOfKaisersPeople(u8 objectEventId)
+{
+    const struct ObjectEventTemplate *template = GetObjectEventTemplateByLocalIdAndMap(gObjectEvents[objectEventId].localId, gObjectEvents[objectEventId].mapNum, gObjectEvents[objectEventId].mapGroup);
+    u32 gfx = gObjectEvents[objectEventId].graphicsId;
+
+    if (!IsKaisersTitan() || !IsMapTypeOutdoors(gMapHeader.mapType) || template == NULL || template->script == NULL)
+        return FALSE;
+    return template->flagId == 0 && template->trainerType == 0 && gfx >= OBJ_EVENT_GFX_NINJA_BOY && gfx <= OBJ_EVENT_GFX_HOT_SPRINGS_OLD_WOMAN
+        && gfx != OBJ_EVENT_GFX_BERRY_TREE && gfx != OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES && gfx != OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES
+        && gfx != OBJ_EVENT_GFX_ITEM_BALL && gfx != OBJ_EVENT_GFX_CUTTABLE_TREE && gfx != OBJ_EVENT_GFX_BREAKABLE_ROCK && gfx != OBJ_EVENT_GFX_PUSHABLE_BOULDER
+        && gfx != OBJ_EVENT_GFX_MR_BRINEYS_BOAT && gfx != OBJ_EVENT_GFX_TRUCK && gfx != OBJ_EVENT_GFX_NURSE && gfx != OBJ_EVENT_GFX_CABLE_CAR;
+}
+
 static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8 metatileBehavior, enum Direction direction)
 {
     u8 objectEventId;
@@ -418,6 +447,8 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
         script = EventScript_Follower;
     else if (InTrainerHill() == TRUE)
         script = GetTrainerHillTrainerScript();
+    else if (IsOneOfKaisersPeople(objectEventId))
+        script = sKaisersPeople[(gObjectEvents[objectEventId].localId + gObjectEvents[objectEventId].mapNum) % ARRAY_COUNT(sKaisersPeople)];
     else
         script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
 

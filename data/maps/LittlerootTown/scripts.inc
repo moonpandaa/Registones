@@ -38,6 +38,7 @@ LittlerootTown_OnTransition:
 	call Friends_EventScript_SetUpHome
 	call Homecoming_EventScript_SetUp
 	call Victor_EventScript_SetUpTown
+	call Kaiser_EventScript_SetUpTown
 	setflag FLAG_VISITED_LITTLEROOT_TOWN
 	call Common_EventScript_SetupRivalGfxId
 	call_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, LittlerootTown_EventScript_MoveMomToMaysDoor
@@ -111,6 +112,9 @@ LittlerootTown_OnFrame:
 	map_script_2 VAR_POST_GAME_STATE, 15, Homecoming_EventScript_TheyHeard
 	map_script_2 VAR_POST_GAME_STATE, 23, Void_EventScript_Call
 	map_script_2 VAR_TEMP_5, 1, Victor_EventScript_Thud
+	map_script_2 VAR_TEMP_5, 2, Kaiser_EventScript_FirstLook
+	map_script_2 VAR_TEMP_5, 3, Kaiser_EventScript_TownNews
+	map_script_2 VAR_TEMP_5, 4, Kaiser_EventScript_Supper
 	.2byte 0
 
 LittlerootTown_EventScript_StepOffTruckMale::

@@ -921,6 +921,10 @@
 #define TRAINER_PIT_PETER                   932
 #define TRAINER_PIT_LOKI                    933
 #define TRAINER_PIT_CENTURION               934
+#define TRAINER_KAISERS_SCARLET             935
+#define TRAINER_KAISERS_RICHARDS            936
+#define TRAINER_KAISERS_SENTINEL            937
+#define TRAINER_KAISER_VICTOR               938
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906

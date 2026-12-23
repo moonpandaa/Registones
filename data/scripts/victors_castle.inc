@@ -1,6 +1,7 @@
 @ Registones: act 3, VICTOR's castle. Made by scripts/post/victor/install_b.py (words in words.py)
 @ ------------------------------------------------------------------ the lab at state 32: TEMP_8 NATE and BOB, VAR_TEMP_5 1 = the gauntlet has just been finished
 VictorsCastle_EventScript_SetUpLab::
+	goto_if_ge VAR_POST_GAME_STATE, 40, Common_EventScript_NopReturn
 	goto_if_ge VAR_POST_GAME_STATE, 33, VictorsCastle_EventScript_SetUpLabEmpty
 	clearflag FLAG_TEMP_8
 	setobjectmovementtype LOCALID_BIRCHS_LAB_BIRCH, MOVEMENT_TYPE_FACE_DOWN
@@ -115,6 +116,10 @@ VictorsCastle_EventScript_LabJames::
 @ ------------------------------------------------------------------ the castle. TEMP_11 the gate, 12 NATE and BOB, 13 DR. RICHARDS and JAMES, 14 VICTOR, 15 VICTOR on one knee, 16 the mark
 @ VAR_TEMP_1 the greeting, 2 the gate, 3 the throne, 4 which scene starts by itself
 VictorsCastle_EventScript_SetUp::
+	setflag FLAG_TEMP_17
+	setflag FLAG_TEMP_18
+	setflag FLAG_TEMP_19
+	goto_if_eq VAR_POST_GAME_STATE, 38, Kaiser_EventScript_SetUpCastle
 	setflag FLAG_TEMP_11
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
@@ -139,6 +144,8 @@ VictorsCastle_EventScript_SetUpHolding::
 	return
 
 VictorsCastle_EventScript_Facing::
+	map_script_2 VAR_TEMP_4, 3, VictorsCastle_EventScript_FaceUp
+	map_script_2 VAR_TEMP_4, 4, VictorsCastle_EventScript_FaceUp
 	map_script_2 VAR_TEMP_4, 1, VictorsCastle_EventScript_FaceUp
 	map_script_2 VAR_TEMP_4, 2, VictorsCastle_EventScript_FaceUp
 	.2byte 0
@@ -148,6 +155,8 @@ VictorsCastle_EventScript_FaceUp::
 	end
 
 VictorsCastle_EventScript_OnFrame::
+	map_script_2 VAR_TEMP_4, 3, Kaiser_EventScript_CastleArrive
+	map_script_2 VAR_TEMP_4, 4, Kaiser_EventScript_CastleBack
 	map_script_2 VAR_TEMP_4, 1, VictorsCastle_EventScript_Arrive
 	.2byte 0
 
@@ -301,6 +310,7 @@ VictorsCastle_EventScript_BothOfThem::
 VictorsCastle_EventScript_Throne::
 	lockall
 	setvar VAR_TEMP_3, 0
+	goto_if_eq VAR_POST_GAME_STATE, 38, Kaiser_EventScript_Throne
 	clearflag FLAG_TEMP_13
 	removeobject LOCALID_CASTLE_RICHARDS
 	removeobject LOCALID_CASTLE_JAMES
@@ -596,17 +606,8 @@ VictorsCastle_EventScript_M_InFront:
 	step_end
 @ ------------------------------------------------------------------ until part C is there
 VictorsCastle_EventScript_WhatNext::
-	msgbox VictorsCastle_Text_Cont, MSGBOX_DEFAULT
-	closemessage
-	checkplayergender
-	goto_if_eq VAR_RESULT, FEMALE, VictorsCastle_EventScript_WakeMays
-	warpsilent MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, 8, 7
-	waitstate
-	releaseall
-	end
-
-VictorsCastle_EventScript_WakeMays::
-	warpsilent MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F, 2, 7
+	fadescreen FADE_TO_BLACK
+	warpsilent MAP_LITTLEROOT_TOWN, 7, 17
 	waitstate
 	releaseall
 	end

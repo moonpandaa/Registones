@@ -451,6 +451,15 @@ const u16 gMetatileAttributes_ThePitFar[] = INCBIN_U16("data/tilesets/secondary/
 
 // end of ThePit
 
+// Blacklist room: TheOldKitchen
+const u16 gMetatiles_TheOldKitchen[] = INCBIN_U16("data/tilesets/primary/the_old_kitchen/metatiles.bin");
+const u16 gMetatileAttributes_TheOldKitchen[] = INCBIN_U16("data/tilesets/primary/the_old_kitchen/metatile_attributes.bin");
+
+const u16 gMetatiles_TheOldKitchenFar[] = INCBIN_U16("data/tilesets/secondary/the_old_kitchen/metatiles.bin");
+const u16 gMetatileAttributes_TheOldKitchenFar[] = INCBIN_U16("data/tilesets/secondary/the_old_kitchen/metatile_attributes.bin");
+
+// end of TheOldKitchen
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

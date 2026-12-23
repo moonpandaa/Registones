@@ -2,6 +2,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_bg.h"
+#include "event_data.h"
 #include "battle_main.h"
 #include "battle_message.h"
 #include "battle_setup.h"
@@ -1047,6 +1048,8 @@ static u32 GetPlaceEnvironment(void)
     {
         if (sPlaces[i].map == map)
             place = sPlaces[i].battleEnvironment;
+            if (place == BATTLE_ENVIRONMENT_CASTLE && VarGet(VAR_POST_GAME_STATE) >= EXPO_CITY_GETS_RICHARDS_BACK)
+                place = BATTLE_ENVIRONMENT_KAISERHALL;
     }
 
     switch (gBattleEnvironment)

@@ -598,6 +598,11 @@ enum
     OBJ_EVENT_GFX_SENTINEL_FOLDED, // Registones: VICTOR
     OBJ_EVENT_GFX_VICTOR, // Registones: VICTOR
     OBJ_EVENT_GFX_VICTOR_KNEEL, // Registones: VICTOR
+    OBJ_EVENT_GFX_KAISER, // Registones: VICTOR
+    OBJ_EVENT_GFX_VICTOR_STATUE, // Registones: VICTOR
+    OBJ_EVENT_GFX_JAMES_TUBE, // Registones: VICTOR
+    OBJ_EVENT_GFX_YOUNG_VICTOR, // Registones: VICTOR
+    OBJ_EVENT_GFX_SUPPER_TABLE, // Registones: VICTOR
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -880,6 +885,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_SUPPER_TABLE               0x1138
+#define OBJ_EVENT_PAL_TAG_YOUNG_VICTOR               0x1137
+#define OBJ_EVENT_PAL_TAG_JAMES_TUBE                 0x1136
+#define OBJ_EVENT_PAL_TAG_VICTOR_STATUE              0x1135
+#define OBJ_EVENT_PAL_TAG_KAISER                     0x1134
 #define OBJ_EVENT_PAL_TAG_VICTOR                     0x116F
 #define OBJ_EVENT_PAL_TAG_GREEN_MARK                 0x116E
 #define OBJ_EVENT_PAL_TAG_SENTINEL_BIG               0x116D

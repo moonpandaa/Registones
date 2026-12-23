@@ -597,6 +597,9 @@
 #define MUS_RS_VICTORS_CASTLE       654
 #define MUS_RS_THE_PIT              655
 #define MUS_RS_VS_PIT               656
+#define MUS_RS_KAISERS_TITAN        657
+#define MUS_RS_OLD_KITCHEN          658
+#define MUS_RS_VS_KAISER            659
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

@@ -37,6 +37,20 @@ static bool32 IsCurrentMap(u32 map)
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map);
 }
 
+// Registones: VICTOR's own TITAN, under a purple sky. The two towns that remember get their colours back first
+bool32 IsKaisersTitan(void)
+{
+    u32 state = VarGet(VAR_POST_GAME_STATE);
+
+    if (state < KAISERS_TITAN_BEGINS || state >= KAISERS_TITAN_ENDS)
+        return FALSE;
+    if (gMapHeader.regionMapSectionId == MAPSEC_MOSSDEEP_CITY && state >= WESTVILLE_GETS_SCARLET_BACK)
+        return FALSE;
+    if (gMapHeader.regionMapSectionId == MAPSEC_RUSTBORO_CITY && state >= EXPO_CITY_GETS_RICHARDS_BACK)
+        return FALSE;
+    return IsMapTypeOutdoors(gMapHeader.mapType) || IsCurrentMap(MAP_VICTORS_CASTLE);
+}
+
 bool32 IsWestvilleBlackAndWhite(void)
 {
     u32 state = VarGet(VAR_POST_GAME_STATE);
@@ -100,6 +114,16 @@ ARM_FUNC __attribute__((section(".iwram.code"))) __attribute__((noinline)) stati
     }
 }
 
+ARM_FUNC __attribute__((section(".iwram.code"))) __attribute__((noinline)) static void CopyPalettePurpled(const u16 *src, vu16 *dst, u32 count)
+{
+    while (count-- != 0)
+    {
+        u32 color = *src++;
+
+        *dst++ = (((color & 0x001F) * 14 >> 4) & 0x001F) | (((color & 0x03E0) * 11 >> 4) & 0x03E0) | (color & 0x7C00);
+    }
+}
+
 static bool32 IsScreenPartOfTheShow(void)
 {
     return gMain.callback2 == CB2_Overworld
@@ -112,8 +136,15 @@ bool32 TransferPlttBufferInBlackAndWhite(void)
 {
     u32 i, inColor;
 
-    if (sStrength == 0 || !IsScreenPartOfTheShow())
+    if (!IsScreenPartOfTheShow())
         return FALSE;
+    if (sStrength == 0)
+    {
+        if (!IsKaisersTitan())
+            return FALSE;
+        CopyPalettePurpled(gPlttBufferFaded, (vu16 *)PLTT, PLTT_BUFFER_SIZE);
+        return TRUE;
+    }
 
     inColor = sPalettesInColor | GetVictorsPalettes();
 

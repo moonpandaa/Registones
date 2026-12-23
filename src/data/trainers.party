@@ -22275,6 +22275,216 @@ Adamant Nature
 - Knock Off
 - Protect
 
+=== TRAINER_KAISERS_SCARLET ===
+Name: SCARLET
+Class: Kaisers Hand
+Pic: Leader Tate And Liza
+Gender: Female
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Indeedee-F @ Terrain Extender
+Level: 100
+Ability: Psychic Surge
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Follow Me
+
+Mr. Mime @ Light Clay
+Level: 100
+Ability: Filter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Psychic
+- Dazzling Gleam
+
+Gothitelle @ Leftovers
+Level: 100
+Ability: Competitive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Psychic
+- Thunderbolt
+- Shadow Ball
+- Calm Mind
+
+Hatterene @ Life Orb
+Level: 100
+Ability: Magic Bounce
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Dazzling Gleam
+- Psychic
+- Giga Drain
+- Mystical Fire
+
+Armarouge @ Assault Vest
+Level: 100
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Armor Cannon
+- Psychic
+- Aura Sphere
+- Energy Ball
+
+Delphox @ Focus Sash
+Level: 100
+Ability: Magician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Mystical Fire
+- Psychic
+- Grass Knot
+- Will-O-Wisp
+
+=== TRAINER_KAISERS_RICHARDS ===
+Name: RICHARDS
+Class: Kaisers Hand
+Pic: Dr Richards
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Mr. Mime @ Leftovers
+Level: 100
+Ability: Filter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Light Screen
+- Psychic
+- Dazzling Gleam
+- Protect
+
+Garganacl @ Sitrus Berry
+Level: 100
+Ability: Purifying Salt
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Salt Cure
+- Recover
+- Earthquake
+- Protect
+
+Tangrowth @ Assault Vest
+Level: 100
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Power Whip
+- Earthquake
+- Knock Off
+- Rock Slide
+
+=== TRAINER_KAISERS_SENTINEL ===
+Name: SENTINEL
+Class: Kaisers Hand
+Pic: Sentinel
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Sentinel @ Sitrus Berry
+Level: 100
+Ability: Countermeasure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Heavy Slam
+- Thunder Punch
+- Ice Punch
+- Protect
+
+Sentinel @ Leftovers
+Level: 100
+Ability: Color Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Hammer Arm
+- Fire Punch
+- Rock Slide
+- Protect
+
+=== TRAINER_KAISER_VICTOR ===
+Name: VICTOR
+Class: Kaiser
+Pic: Kaiser
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Sentinel @ Leftovers
+Level: 100
+Ability: Countermeasure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Heavy Slam
+- Thunder Punch
+- Ice Punch
+- Earthquake
+
+Tangrowth @ Assault Vest
+Level: 100
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Power Whip
+- Earthquake
+- Knock Off
+- Rock Slide
+
+Delphox @ Focus Sash
+Level: 100
+Ability: Magician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Mystical Fire
+- Psychic
+- Grass Knot
+- Will-O-Wisp
+
+Metagross @ Lum Berry
+Level: 100
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch
+
+Staraptor @ Choice Band
+Level: 100
+Ability: Reckless
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Brave Bird
+- Close Combat
+- Double-Edge
+- U-turn
+
+Arceus @ Leftovers
+Level: 100
+Ability: Multitype
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Extreme Speed
+- Judgment
+- Earthquake
+- Recover
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote

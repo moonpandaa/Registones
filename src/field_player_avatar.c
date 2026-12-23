@@ -1575,6 +1575,8 @@ u16 GetRivalAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 
 u16 GetPlayerAvatarGraphicsIdByStateIdAndGender(u8 state, enum Gender gender)
 {
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_THE_OLD_KITCHEN) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_THE_OLD_KITCHEN)) // Registones: VICTOR remembers
+        return OBJ_EVENT_GFX_YOUNG_VICTOR;
     return sPlayerAvatarGfxIds[state][gender];
 }
 

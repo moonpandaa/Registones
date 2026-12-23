@@ -231,6 +231,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ManInPerilH
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Franklin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupperTable;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YoungVictor;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JamesTube;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VictorStatue;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kaiser;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VictorKneel;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Victor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SoulHead;
@@ -869,6 +874,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ONYX] = &gObjectEventGraphicsInfo_Onyx,
     [OBJ_EVENT_GFX_NUCLEA] = &gObjectEventGraphicsInfo_Nuclea,
     [OBJ_EVENT_GFX_GREEN_CLOAK] = &gObjectEventGraphicsInfo_GreenCloak,
+    [OBJ_EVENT_GFX_SUPPER_TABLE] = &gObjectEventGraphicsInfo_SupperTable,
+    [OBJ_EVENT_GFX_YOUNG_VICTOR] = &gObjectEventGraphicsInfo_YoungVictor,
+    [OBJ_EVENT_GFX_JAMES_TUBE] = &gObjectEventGraphicsInfo_JamesTube,
+    [OBJ_EVENT_GFX_VICTOR_STATUE] = &gObjectEventGraphicsInfo_VictorStatue,
+    [OBJ_EVENT_GFX_KAISER] = &gObjectEventGraphicsInfo_Kaiser,
     [OBJ_EVENT_GFX_VICTOR_KNEEL] = &gObjectEventGraphicsInfo_VictorKneel,
     [OBJ_EVENT_GFX_VICTOR] = &gObjectEventGraphicsInfo_Victor,
     [OBJ_EVENT_GFX_SOUL_HEAD] = &gObjectEventGraphicsInfo_SoulHead,

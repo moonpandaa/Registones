@@ -91,6 +91,10 @@ void InitTilesetAnim_VictorsCastle(void);
 void InitTilesetAnim_ThePit(void);
 // end of ThePit
 
+// Blacklist room: TheOldKitchen
+void InitTilesetAnim_TheOldKitchen(void);
+// end of TheOldKitchen
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

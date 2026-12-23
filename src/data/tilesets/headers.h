@@ -1569,6 +1569,31 @@ const struct Tileset gTileset_ThePitFar =
 
 // end of ThePit
 
+// Blacklist room: TheOldKitchen
+const struct Tileset gTileset_TheOldKitchen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_TheOldKitchen,
+    .palettes = gTilesetPalettes_TheOldKitchen,
+    .metatiles = gMetatiles_TheOldKitchen,
+    .metatileAttributes = gMetatileAttributes_TheOldKitchen,
+    .callback = InitTilesetAnim_TheOldKitchen,
+};
+
+const struct Tileset gTileset_TheOldKitchenFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TheOldKitchenFar,
+    .palettes = gTilesetPalettes_TheOldKitchenFar,
+    .metatiles = gMetatiles_TheOldKitchenFar,
+    .metatileAttributes = gMetatileAttributes_TheOldKitchenFar,
+    .callback = NULL,
+};
+
+// end of TheOldKitchen
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

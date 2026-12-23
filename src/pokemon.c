@@ -5181,6 +5181,10 @@ u16 GetBattleBGM(void)
             return MUS_RS_VS_CONQUEROR;
         case TRAINER_CLASS_IRON_KING:
             return MUS_RS_VS_VICTOR;
+        case TRAINER_CLASS_KAISER:
+            return MUS_RS_VS_KAISER;
+        case TRAINER_CLASS_KAISERS_HAND:
+            return MUS_RS_VS_SENTINEL;
         case TRAINER_CLASS_THE_VOID:
             return MUS_RS_VS_VOID;
         case TRAINER_CLASS_YOUNG_ONE:

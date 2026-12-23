@@ -1076,6 +1076,15 @@ void InitTilesetAnim_ThePit(void)
 }
 // end of ThePit
 
+// Blacklist room: TheOldKitchen
+static const u16 sBlacklistRoomFrames_TheOldKitchen[] = INCGFX_U16("data/tilesets/primary/the_old_kitchen/anim.png", ".4bpp");
+
+void InitTilesetAnim_TheOldKitchen(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_TheOldKitchen, 36, 4, 10);
+}
+// end of TheOldKitchen
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

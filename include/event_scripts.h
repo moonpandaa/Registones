@@ -814,4 +814,14 @@ extern const u8 EventScript_Indigo_HighestAuthority[];
 // Registones
 extern const u8 FallarborTown_EventScript_DoorLocked[];
 
+extern const u8 Kaiser_EventScript_Folk0[];
+extern const u8 Kaiser_EventScript_Folk1[];
+extern const u8 Kaiser_EventScript_Folk2[];
+extern const u8 Kaiser_EventScript_Folk3[];
+extern const u8 Kaiser_EventScript_Folk4[];
+extern const u8 Kaiser_EventScript_Folk5[];
+extern const u8 Kaiser_EventScript_Folk6[];
+extern const u8 Kaiser_EventScript_Folk7[];
+extern const u8 Kaiser_EventScript_Folk8[];
+extern const u8 Kaiser_EventScript_Folk9[];
 #endif // GUARD_EVENT_SCRIPTS_H

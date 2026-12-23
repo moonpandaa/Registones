@@ -1241,8 +1241,21 @@ static u16 GetNightMusicFromTrack(u16 track)
     return track;
 }
 
+// Registones: outdoors, everywhere is KAISER VICTOR's
+static bool32 IsKaisersMarchPlaying(struct WarpData *warp)
+{
+    const struct MapHeader *header = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
+    u32 state = VarGet(VAR_POST_GAME_STATE);
+
+    return state >= KAISERS_TITAN_BEGINS && state < KAISERS_TITAN_ENDS && IsMapTypeOutdoors(header->mapType)
+        && !(state >= WESTVILLE_GETS_SCARLET_BACK && header->regionMapSectionId == MAPSEC_MOSSDEEP_CITY)
+        && !(state >= EXPO_CITY_GETS_RICHARDS_BACK && header->regionMapSectionId == MAPSEC_RUSTBORO_CITY);
+}
+
 u16 GetLocationMusic(struct WarpData *warp)
 {
+    if (IsKaisersMarchPlaying(warp))
+        return MUS_RS_KAISERS_TITAN;
     if (NoMusicInSootopolisWithLegendaries(warp) == TRUE)
         return MUS_NONE;
     else if (ShouldLegendaryMusicPlayAtLocation(warp) == TRUE)

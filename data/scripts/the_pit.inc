@@ -163,6 +163,7 @@ ThePit_EventScript_Talk4::
 ThePit_EventScript_Wade::
 	lock
 	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 40, Kaiser_EventScript_PitWade
 	call_if_eq VAR_THE_PIT, 1, ThePit_EventScript_Now1
 	call_if_eq VAR_THE_PIT, 2, ThePit_EventScript_Now2
 	call_if_eq VAR_THE_PIT, 3, ThePit_EventScript_Now3
@@ -592,6 +593,7 @@ ThePit_EventScript_Free::
 	setvar VAR_THE_PIT, 6
 	setflag FLAG_SYS_POKEMON_GET
 	special HealPlayerParty
+	goto_if_ge VAR_POST_GAME_STATE, 40, Kaiser_EventScript_PitAgain
 	delay 40
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, ThePit_EventScript_M_CamUp

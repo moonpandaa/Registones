@@ -1021,6 +1021,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_KAISERHALL] =
+    {
+        .name = _("The KAISERs hall"),
+        .naturePower = MOVE_JUDGMENT,
+        .secretPowerAnimation = gBattleAnimMove_AncientPower,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_PSYCHIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceKaiserhall),
+        .palette = gBattleEnvironmentPalette_PlaceKaiserhall,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

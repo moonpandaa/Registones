@@ -9767,6 +9767,17 @@
       "border_filepath": "data/layouts/ThePit/border.bin",
       "blockdata_filepath": "data/layouts/ThePit/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_OLD_KITCHEN",
+      "name": "TheOldKitchen_Layout",
+      "width": 15,
+      "height": 13,
+      "primary_tileset": "gTileset_TheOldKitchen",
+      "secondary_tileset": "gTileset_TheOldKitchenFar",
+      "border_filepath": "data/layouts/TheOldKitchen/border.bin",
+      "blockdata_filepath": "data/layouts/TheOldKitchen/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

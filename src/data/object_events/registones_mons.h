@@ -402,3 +402,36 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SentinelFolded = {
     .images = sPicTable_SentinelFolded,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+const u32 gObjectEventPic_SupperTable[] = INCGFX_U32("graphics/object_events/pics/misc/registones/supper_table.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_SupperTable[] = INCGFX_U16("graphics/object_events/palettes/registones/supper_table.pal", ".gbapal");
+static const struct SpriteFrameImage sPicTable_SupperTable[] = {
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+    overworld_frame(gObjectEventPic_SupperTable, 8, 8, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupperTable = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SUPPER_TABLE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_GiantHand,
+    .images = sPicTable_SupperTable,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

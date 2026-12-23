@@ -9,6 +9,14 @@ const u16 gObjectEventPal_Onyx[] = INCGFX_U16("graphics/object_events/palettes/r
 const u32 gObjectEventPic_Nuclea[] = INCGFX_U32("graphics/object_events/pics/people/registones/nuclea.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Nuclea[] = INCGFX_U16("graphics/object_events/palettes/registones/nuclea.pal", ".gbapal");
 const u32 gObjectEventPic_GreenCloak[] = INCGFX_U32("graphics/object_events/pics/people/registones/green_cloak.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_YoungVictor[] = INCGFX_U32("graphics/object_events/pics/people/registones/young_victor.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_YoungVictor[] = INCGFX_U16("graphics/object_events/palettes/registones/young_victor.pal", ".gbapal");
+const u32 gObjectEventPic_JamesTube[] = INCGFX_U32("graphics/object_events/pics/people/registones/james_tube.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_JamesTube[] = INCGFX_U16("graphics/object_events/palettes/registones/james_tube.pal", ".gbapal");
+const u32 gObjectEventPic_VictorStatue[] = INCGFX_U32("graphics/object_events/pics/people/registones/victor_statue.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_VictorStatue[] = INCGFX_U16("graphics/object_events/palettes/registones/victor_statue.pal", ".gbapal");
+const u32 gObjectEventPic_Kaiser[] = INCGFX_U32("graphics/object_events/pics/people/registones/kaiser.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Kaiser[] = INCGFX_U16("graphics/object_events/palettes/registones/kaiser.pal", ".gbapal");
 const u32 gObjectEventPic_VictorKneel[] = INCGFX_U32("graphics/object_events/pics/people/registones/victor_kneel.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_Victor[] = INCGFX_U32("graphics/object_events/pics/people/registones/victor.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Victor[] = INCGFX_U16("graphics/object_events/palettes/registones/victor.pal", ".gbapal");
@@ -170,6 +178,38 @@ static const struct SpriteFrameImage sPicTable_GreenCloak[] = {
     overworld_ascending_frames(gObjectEventPic_GreenCloak, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_YoungVictor[] = {
+    overworld_ascending_frames(gObjectEventPic_YoungVictor, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_JamesTube[] = {
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+    overworld_frame(gObjectEventPic_JamesTube, 2, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_VictorStatue[] = {
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+    overworld_frame(gObjectEventPic_VictorStatue, 2, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_Kaiser[] = {
+    overworld_ascending_frames(gObjectEventPic_Kaiser, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_VictorKneel[] = {
     overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
     overworld_frame(gObjectEventPic_VictorKneel, 2, 4, 0),
@@ -202,6 +242,82 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_GreenCloak,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YoungVictor = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_YOUNG_VICTOR,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_YoungVictor,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JamesTube = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JAMES_TUBE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_JamesTube,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_VictorStatue = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_VICTOR_STATUE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_VictorStatue,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kaiser = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_KAISER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Kaiser,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 

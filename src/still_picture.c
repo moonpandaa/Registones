@@ -40,6 +40,10 @@ static const u32 sHerald_Gfx[] = INCGFX_U32("graphics/still_pictures/herald.png"
 static const u16 sHerald_Pal[] = INCGFX_U16("graphics/still_pictures/herald.png", ".gbapal");
 static const u32 sForNothing_Gfx[] = INCGFX_U32("graphics/still_pictures/for_nothing.png", ".4bpp.smol");
 static const u16 sForNothing_Pal[] = INCGFX_U16("graphics/still_pictures/for_nothing.png", ".gbapal");
+static const u32 sAccident_Gfx[] = INCGFX_U32("graphics/still_pictures/accident.png", ".4bpp.smol");
+static const u16 sAccident_Pal[] = INCGFX_U16("graphics/still_pictures/accident.png", ".gbapal");
+static const u32 sSupper_Gfx[] = INCGFX_U32("graphics/still_pictures/supper.png", ".4bpp.smol");
+static const u16 sSupper_Pal[] = INCGFX_U16("graphics/still_pictures/supper.png", ".gbapal");
 
 static const struct
 {
@@ -59,6 +63,8 @@ static const struct
     {sVoid_Gfx, sVoid_Pal},
     {sHerald_Gfx, sHerald_Pal},
     {sForNothing_Gfx, sForNothing_Pal},
+    {sAccident_Gfx, sAccident_Pal},
+    {sSupper_Gfx, sSupper_Pal},
 };
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up
