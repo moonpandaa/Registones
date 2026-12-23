@@ -699,7 +699,7 @@
 #define FLAG_ITEM_STEEL_SCHOOL_4                        0x281 // Registones: the school in SALEM CITY
 #define FLAG_RECEIVED_WADE_LEFTOVERS                    0x282 // Registones: the school in SALEM CITY. Half a taco
 #define FLAG_ASKED_ABOUT_HIDDEN_GIFTS                   0x283 // Registones: the school in SALEM CITY. The headmaster has explained it
-#define FLAG_UNUSED_0x284  0x284 // Unused Flag
+#define FLAG_MET_COLONEL_STRIKE                         0x284 // Registones: the school in SALEM CITY. You have heard about the lights
 #define FLAG_DINNER_MET_BEN            0x285 // Registones: "Dinner at Last"
 #define FLAG_DINNER_KID_TENT           0x286 // Registones: "Dinner at Last"
 #define FLAG_DINNER_KID_MARKET         0x287 // Registones: "Dinner at Last"

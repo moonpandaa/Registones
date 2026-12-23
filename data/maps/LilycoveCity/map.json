@@ -494,6 +494,24 @@
       "var": "VAR_TEMP_1",
       "var_value": "1",
       "script": "LilycoveCity_EventScript_MaskedBoyTrigger4"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 7,
+      "elevation": 5,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "WadesDoor_EventScript_11"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 7,
+      "elevation": 5,
+      "var": "VAR_TEMP_2",
+      "var_value": "1",
+      "script": "WadesDoor_EventScript_12"
     }
   ],
   "bg_events": [

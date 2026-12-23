@@ -933,7 +933,9 @@ LittlerootTown_Text_PackedSuitcase:
 	.string "MOM: Here, take this! I packed all your\n"
 	.string "outfits in a SUITCASE.\p"
 	.string "You always did like dressing up as\n"
-	.string "heroes, you and JAMES.$"
+	.string "heroes, you and JAMES.\p"
+	.string "It's with the KEY ITEMS in your BAG.\n"
+	.string "USE it whenever you want to change!$"
 
 LittlerootTown_Text_ComeHomeIfAnythingHappens:
 	.string "… … … … … … … …\n"

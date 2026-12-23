@@ -349,7 +349,9 @@ PlayersHouse_1F_EventScript_GiveSuitcase:
 
 PlayersHouse_1F_Text_ForgotSuitcase:
 	.string "MOM: {PLAYER}! You left without your\n"
-	.string "SUITCASE! All your outfits are in it.$"
+	.string "SUITCASE! All your outfits are in it.\p"
+	.string "It's with the KEY ITEMS in your BAG.\n"
+	.string "USE it whenever you want to change!$"
 
 PlayersHouse_1F_EventScript_MomHealsParty::
 	checkitem ITEM_SUITCASE
