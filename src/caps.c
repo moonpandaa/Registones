@@ -6,6 +6,12 @@
 #include "pokemon.h"
 
 
+// Registones: the player chooses in the OPTION menu
+bool32 IsLevelCapHard(void)
+{
+    return B_EXP_CAP_TYPE == EXP_CAP_HARD || (B_EXP_CAP_TYPE == EXP_CAP_SOFT && gSaveBlock2Ptr->optionsHardLevelCap);
+}
+
 u32 GetCurrentLevelCap(void)
 {
     static const u32 sLevelCapFlagMap[][2] =
@@ -67,7 +73,7 @@ u32 GetSoftLevelCapExpValue(u32 level, u32 expValue)
             return expValue;
         }
     }
-    else if (B_EXP_CAP_TYPE == EXP_CAP_HARD)
+    else if (IsLevelCapHard())
     {
         return 0;
     }
