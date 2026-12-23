@@ -882,6 +882,107 @@ void InitTilesetAnim_EliteFour(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_EliteFour;
 }
 
+// Registones: the moving parts of the Blacklist rooms (scripts/gyms/roomkit.py). Their tiles are the first ones of the tileset, and all frames sit behind each other in one file
+static EWRAM_DATA struct
+{
+    const u16 *frames;
+    u16 tiles;
+    u8 count;
+    u8 speed;
+} sBlacklistRoomAnim = {0};
+
+static void TilesetAnim_BlacklistRoom(u16 timer)
+{
+    if (timer % sBlacklistRoomAnim.speed == 0)
+    {
+        u32 frame = (timer / sBlacklistRoomAnim.speed) % sBlacklistRoomAnim.count;
+        AppendTilesetAnimToBuffer(sBlacklistRoomAnim.frames + frame * sBlacklistRoomAnim.tiles * (TILE_SIZE_4BPP / 2), (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), sBlacklistRoomAnim.tiles * TILE_SIZE_4BPP);
+    }
+}
+
+static void InitBlacklistRoomAnim(const u16 *frames, u32 tiles, u32 count, u32 speed)
+{
+    sBlacklistRoomAnim.frames = frames;
+    sBlacklistRoomAnim.tiles = tiles;
+    sBlacklistRoomAnim.count = count;
+    sBlacklistRoomAnim.speed = speed;
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = speed * count * 4;
+    sPrimaryTilesetAnimCallback = TilesetAnim_BlacklistRoom;
+}
+
+// Blacklist room: RoomMasters
+static const u16 sBlacklistRoomFrames_RoomMasters[] = INCGFX_U16("data/tilesets/primary/room_masters/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomMasters(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomMasters, 48, 4, 16);
+}
+// end of RoomMasters
+
+// Blacklist room: RoomErik
+static const u16 sBlacklistRoomFrames_RoomErik[] = INCGFX_U16("data/tilesets/primary/room_erik/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomErik(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomErik, 112, 4, 12);
+}
+// end of RoomErik
+
+// Blacklist room: RoomFlint
+static const u16 sBlacklistRoomFrames_RoomFlint[] = INCGFX_U16("data/tilesets/primary/room_flint/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomFlint(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomFlint, 60, 4, 8);
+}
+// end of RoomFlint
+
+// Blacklist room: RoomEddy
+static const u16 sBlacklistRoomFrames_RoomEddy[] = INCGFX_U16("data/tilesets/primary/room_eddy/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomEddy(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomEddy, 176, 4, 14);
+}
+// end of RoomEddy
+
+// Blacklist room: RoomEddyCrypt
+static const u16 sBlacklistRoomFrames_RoomEddyCrypt[] = INCGFX_U16("data/tilesets/primary/room_eddy_crypt/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomEddyCrypt(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomEddyCrypt, 118, 4, 14);
+}
+// end of RoomEddyCrypt
+
+// Blacklist room: RoomOtto
+static const u16 sBlacklistRoomFrames_RoomOtto[] = INCGFX_U16("data/tilesets/primary/room_otto/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomOtto(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomOtto, 173, 4, 14);
+}
+// end of RoomOtto
+
+// Blacklist room: RoomScarlet
+static const u16 sBlacklistRoomFrames_RoomScarlet[] = INCGFX_U16("data/tilesets/primary/room_scarlet/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomScarlet(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomScarlet, 52, 4, 12);
+}
+// end of RoomScarlet
+
+// Blacklist room: RoomSchmidt
+static const u16 sBlacklistRoomFrames_RoomSchmidt[] = INCGFX_U16("data/tilesets/primary/room_schmidt/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomSchmidt(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomSchmidt, 78, 4, 10);
+}
+// end of RoomSchmidt
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

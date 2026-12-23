@@ -278,13 +278,14 @@ MauvilleCity_Gym_Text_GymGuideAdvice:
 	.string "uses GROUND-type POKéMON.\p"
 	.string "ELECTRIC moves do nothing to them,\n"
 	.string "so bring WATER or GRASS instead!\p"
-	.string "He's turned the old switch doors\n"
-	.string "into a maze, too. Watch your step!\p"
+	.string "He put walls of sand all over this old\n"
+	.string "station, too. The floor switches make\l"
+	.string "them rise and fall. Watch your step!\p"
 	.string "Hey, go for it!$"
 
 MauvilleCity_Gym_Text_GymGuidePostVictory:
 	.string "Whoa, you blew FLINT away!\n"
-	.string "The doors are all open!$"
+	.string "All his walls fell down!$"
 
 MauvilleCity_Gym_Text_KirkIntro:
 	.string "I'll bury you in sand,\n"

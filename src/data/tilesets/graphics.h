@@ -1716,6 +1716,382 @@ const u16 gTilesetPalettes_WadeCastleFar[][16] =
 
 // end WadeCastle
 
+// Blacklist room: RoomMasters
+const u32 gTilesetTiles_RoomMasters[] = INCGFX_U32("data/tilesets/primary/room_masters/tiles.png", ".4bpp.fastSmol", "-num_tiles 306 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomMasters[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_masters/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomMastersFar[] = INCGFX_U32("data/tilesets/secondary/room_masters/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomMastersFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_masters/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomMasters
+
+// Blacklist room: RoomErik
+const u32 gTilesetTiles_RoomErik[] = INCGFX_U32("data/tilesets/primary/room_erik/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomErik[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_erik/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomErikFar[] = INCGFX_U32("data/tilesets/secondary/room_erik/tiles.png", ".4bpp.fastSmol", "-num_tiles 342 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomErikFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_erik/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomErik
+
+// Blacklist room: RoomFlint
+const u32 gTilesetTiles_RoomFlint[] = INCGFX_U32("data/tilesets/primary/room_flint/tiles.png", ".4bpp.fastSmol", "-num_tiles 303 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomFlint[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_flint/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomFlintFar[] = INCGFX_U32("data/tilesets/secondary/room_flint/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomFlintFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_flint/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomFlint
+
+// Blacklist room: RoomEddy
+const u32 gTilesetTiles_RoomEddy[] = INCGFX_U32("data/tilesets/primary/room_eddy/tiles.png", ".4bpp.fastSmol", "-num_tiles 389 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomEddy[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomEddyFar[] = INCGFX_U32("data/tilesets/secondary/room_eddy/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomEddyFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomEddy
+
+// Blacklist room: RoomEddyCrypt
+const u32 gTilesetTiles_RoomEddyCrypt[] = INCGFX_U32("data/tilesets/primary/room_eddy_crypt/tiles.png", ".4bpp.fastSmol", "-num_tiles 461 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomEddyCrypt[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_eddy_crypt/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomEddyCryptFar[] = INCGFX_U32("data/tilesets/secondary/room_eddy_crypt/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomEddyCryptFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_eddy_crypt/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomEddyCrypt
+
+// Blacklist room: RoomOtto
+const u32 gTilesetTiles_RoomOtto[] = INCGFX_U32("data/tilesets/primary/room_otto/tiles.png", ".4bpp.fastSmol", "-num_tiles 393 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomOtto[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_otto/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomOttoFar[] = INCGFX_U32("data/tilesets/secondary/room_otto/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomOttoFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_otto/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomOtto
+
+// Blacklist room: RoomScarlet
+const u32 gTilesetTiles_RoomScarlet[] = INCGFX_U32("data/tilesets/primary/room_scarlet/tiles.png", ".4bpp.fastSmol", "-num_tiles 442 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomScarlet[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_scarlet/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomScarletFar[] = INCGFX_U32("data/tilesets/secondary/room_scarlet/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomScarletFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_scarlet/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomScarlet
+
+// Blacklist room: RoomSchmidt
+const u32 gTilesetTiles_RoomSchmidt[] = INCGFX_U32("data/tilesets/primary/room_schmidt/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomSchmidt[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/room_schmidt/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_RoomSchmidtFar[] = INCGFX_U32("data/tilesets/secondary/room_schmidt/tiles.png", ".4bpp.fastSmol", "-num_tiles 107 -Wnum_tiles");
+
+const u16 gTilesetPalettes_RoomSchmidtFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/room_schmidt/palettes/15.pal", ".gbapal"),
+};
+
+// end of RoomSchmidt
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

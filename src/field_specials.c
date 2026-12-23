@@ -821,6 +821,15 @@ static const u16 sPetalburgGymSlidingDoorMetatiles[] = {
     METATILE_PetalburgGym_SlidingDoor_Frame4,
 };
 
+// Registones: the lower half of the same door (the room has a tileset of its own now)
+static const u16 sPetalburgGymSlidingDoorMetatilesLow[] = {
+    METATILE_PetalburgGym_SlidingDoor_Frame0_Low,
+    METATILE_PetalburgGym_SlidingDoor_Frame1_Low,
+    METATILE_PetalburgGym_SlidingDoor_Frame2_Low,
+    METATILE_PetalburgGym_SlidingDoor_Frame3_Low,
+    METATILE_PetalburgGym_SlidingDoor_Frame4_Low,
+};
+
 void PetalburgGymSlideOpenRoomDoors(void)
 {
     sSlidingDoorNextFrameCounter = 0;
@@ -833,7 +842,7 @@ static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId)
 {
     if (sSlidingDoorNextFrameDelay[sSlidingDoorFrame] == sSlidingDoorNextFrameCounter)
     {
-        PetalburgGymSetDoorMetatiles(gSpecialVar_0x8004, sPetalburgGymSlidingDoorMetatiles[sSlidingDoorFrame]);
+        PetalburgGymSetDoorMetatiles(gSpecialVar_0x8004, sSlidingDoorFrame);
         sSlidingDoorNextFrameCounter = 0;
         if ((++sSlidingDoorFrame) == ARRAY_COUNT(sPetalburgGymSlidingDoorMetatiles))
         {
@@ -847,7 +856,7 @@ static void Task_PetalburgGymSlideOpenRoomDoors(u8 taskId)
     }
 }
 
-static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId)
+static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 doorFrame)
 {
     u16 doorCoordsX[4];
     u16 doorCoordsY[4];
@@ -906,15 +915,15 @@ static void PetalburgGymSetDoorMetatiles(u8 roomNumber, u16 metatileId)
     }
     for (i = 0; i < nDoors; i++)
     {
-        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET, metatileId | MAPGRID_IMPASSABLE);
-        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET + 1, (metatileId + METATILE_ROW_WIDTH) | MAPGRID_IMPASSABLE);
+        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET, sPetalburgGymSlidingDoorMetatiles[doorFrame] | MAPGRID_IMPASSABLE);
+        MapGridSetMetatileIdAt(doorCoordsX[i] + MAP_OFFSET, doorCoordsY[i] + MAP_OFFSET + 1, sPetalburgGymSlidingDoorMetatilesLow[doorFrame] | MAPGRID_IMPASSABLE);
     }
     DrawWholeMapView();
 }
 
 void PetalburgGymUnlockRoomDoors(void)
 {
-    PetalburgGymSetDoorMetatiles(gSpecialVar_0x8004, sPetalburgGymSlidingDoorMetatiles[4]);
+    PetalburgGymSetDoorMetatiles(gSpecialVar_0x8004, 4);
 }
 
 void ShowFieldMessageStringVar4(void)

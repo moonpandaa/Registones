@@ -392,33 +392,33 @@
 #define METATILE_Mauville_MirageTower_TileF   0x3E3
 
 // gTileset_MauvilleGym
-#define METATILE_MauvilleGym_FloorTile        0x21A
-#define METATILE_MauvilleGym_GreenBeamH1_Off  0x230
-#define METATILE_MauvilleGym_GreenBeamH1_On   0x220
-#define METATILE_MauvilleGym_GreenBeamH2_Off  0x231
-#define METATILE_MauvilleGym_GreenBeamH2_On   0x221
-#define METATILE_MauvilleGym_GreenBeamH3_Off  0x238
-#define METATILE_MauvilleGym_GreenBeamH3_On   0x228
-#define METATILE_MauvilleGym_GreenBeamH4_Off  0x239
-#define METATILE_MauvilleGym_GreenBeamH4_On   0x229
-#define METATILE_MauvilleGym_GreenBeamV1_On   0x240
-#define METATILE_MauvilleGym_GreenBeamV2_On   0x248
-#define METATILE_MauvilleGym_PoleBottom_Off   0x243
-#define METATILE_MauvilleGym_PoleBottom_On    0x242
-#define METATILE_MauvilleGym_PoleTop_Off      0x251
-#define METATILE_MauvilleGym_PoleTop_On       0x250
-#define METATILE_MauvilleGym_PressedSwitch    0x206
-#define METATILE_MauvilleGym_RaisedSwitch     0x205
-#define METATILE_MauvilleGym_RedBeamH1_Off    0x232
-#define METATILE_MauvilleGym_RedBeamH1_On     0x222
-#define METATILE_MauvilleGym_RedBeamH2_Off    0x233
-#define METATILE_MauvilleGym_RedBeamH2_On     0x223
-#define METATILE_MauvilleGym_RedBeamH3_Off    0x23A
-#define METATILE_MauvilleGym_RedBeamH3_On     0x22A
-#define METATILE_MauvilleGym_RedBeamH4_Off    0x23B
-#define METATILE_MauvilleGym_RedBeamH4_On     0x22B
-#define METATILE_MauvilleGym_RedBeamV1_On     0x241
-#define METATILE_MauvilleGym_RedBeamV2_On     0x249
+#define METATILE_MauvilleGym_FloorTile        0x07E
+#define METATILE_MauvilleGym_GreenBeamH1_Off  0x068
+#define METATILE_MauvilleGym_GreenBeamH1_On   0x064
+#define METATILE_MauvilleGym_GreenBeamH2_Off  0x069
+#define METATILE_MauvilleGym_GreenBeamH2_On   0x065
+#define METATILE_MauvilleGym_GreenBeamH3_Off  0x06A
+#define METATILE_MauvilleGym_GreenBeamH3_On   0x066
+#define METATILE_MauvilleGym_GreenBeamH4_Off  0x06B
+#define METATILE_MauvilleGym_GreenBeamH4_On   0x067
+#define METATILE_MauvilleGym_GreenBeamV1_On   0x06C
+#define METATILE_MauvilleGym_GreenBeamV2_On   0x06D
+#define METATILE_MauvilleGym_PoleBottom_Off   0x078
+#define METATILE_MauvilleGym_PoleBottom_On    0x079
+#define METATILE_MauvilleGym_PoleTop_Off      0x07A
+#define METATILE_MauvilleGym_PoleTop_On       0x07B
+#define METATILE_MauvilleGym_PressedSwitch    0x07D
+#define METATILE_MauvilleGym_RaisedSwitch     0x07C
+#define METATILE_MauvilleGym_RedBeamH1_Off    0x072
+#define METATILE_MauvilleGym_RedBeamH1_On     0x06E
+#define METATILE_MauvilleGym_RedBeamH2_Off    0x073
+#define METATILE_MauvilleGym_RedBeamH2_On     0x06F
+#define METATILE_MauvilleGym_RedBeamH3_Off    0x074
+#define METATILE_MauvilleGym_RedBeamH3_On     0x070
+#define METATILE_MauvilleGym_RedBeamH4_Off    0x075
+#define METATILE_MauvilleGym_RedBeamH4_On     0x071
+#define METATILE_MauvilleGym_RedBeamV1_On     0x076
+#define METATILE_MauvilleGym_RedBeamV2_On     0x077
 
 // gTileset_MeteorFalls
 #define METATILE_MeteorFalls_CaveEntrance_Bottom  0x24E
@@ -437,7 +437,7 @@
 #define METATILE_MossdeepGameCorner_CounterOpen_Top       0x22C
 
 // gTileset_MossdeepGym
-#define METATILE_MossdeepGym_YellowArrow_Right  0x250
+#define METATILE_MossdeepGym_YellowArrow_Right  0x001
 
 // gTileset_MtEmber
 #define METATILE_MtEmber_CaveEntrance  0x346
@@ -471,13 +471,18 @@
 
 // gTileset_PetalburgGym
 #define METATILE_PetalburgGym_Door                0x224
-#define METATILE_PetalburgGym_RoomEntrance_Left   0x210
-#define METATILE_PetalburgGym_RoomEntrance_Right  0x211
-#define METATILE_PetalburgGym_SlidingDoor_Frame0  0x218
-#define METATILE_PetalburgGym_SlidingDoor_Frame1  0x219
-#define METATILE_PetalburgGym_SlidingDoor_Frame2  0x21A
-#define METATILE_PetalburgGym_SlidingDoor_Frame3  0x21B
-#define METATILE_PetalburgGym_SlidingDoor_Frame4  0x21C
+#define METATILE_PetalburgGym_RoomEntrance_Left   0x095
+#define METATILE_PetalburgGym_RoomEntrance_Right  0x096
+#define METATILE_PetalburgGym_SlidingDoor_Frame0  0x08B
+#define METATILE_PetalburgGym_SlidingDoor_Frame1  0x08D
+#define METATILE_PetalburgGym_SlidingDoor_Frame2  0x08F
+#define METATILE_PetalburgGym_SlidingDoor_Frame3  0x091
+#define METATILE_PetalburgGym_SlidingDoor_Frame4  0x093
+#define METATILE_PetalburgGym_SlidingDoor_Frame0_Low  0x08C // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame1_Low  0x08E // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame2_Low  0x090 // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame3_Low  0x092 // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame4_Low  0x094 // Registones
 
 // gTileset_PewterCity
 #define METATILE_PewterCity_Door  0x2CE

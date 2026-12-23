@@ -27,6 +27,38 @@ void InitTilesetAnim_Cave(void);
 void InitTilesetAnim_BikeShop(void);
 void InitTilesetAnim_Underwater(void);
 void InitTilesetAnim_SootopolisGym(void);
+// Blacklist room: RoomMasters
+void InitTilesetAnim_RoomMasters(void);
+// end of RoomMasters
+
+// Blacklist room: RoomErik
+void InitTilesetAnim_RoomErik(void);
+// end of RoomErik
+
+// Blacklist room: RoomFlint
+void InitTilesetAnim_RoomFlint(void);
+// end of RoomFlint
+
+// Blacklist room: RoomEddy
+void InitTilesetAnim_RoomEddy(void);
+// end of RoomEddy
+
+// Blacklist room: RoomEddyCrypt
+void InitTilesetAnim_RoomEddyCrypt(void);
+// end of RoomEddyCrypt
+
+// Blacklist room: RoomOtto
+void InitTilesetAnim_RoomOtto(void);
+// end of RoomOtto
+
+// Blacklist room: RoomScarlet
+void InitTilesetAnim_RoomScarlet(void);
+// end of RoomScarlet
+
+// Blacklist room: RoomSchmidt
+void InitTilesetAnim_RoomSchmidt(void);
+// end of RoomSchmidt
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);
