@@ -10260,6 +10260,8 @@ AI: Basic Trainer
 Chespin
 Level: 5
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Tackle
+- Growl
 
 === TRAINER_BRENDAN_ROUTE_110_MUDKIP ===
 Name: JAMES
@@ -10340,6 +10342,8 @@ AI: Basic Trainer
 Charcadet
 Level: 5
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Tackle
+- Leer
 
 === TRAINER_BRENDAN_ROUTE_110_TREECKO ===
 Name: JAMES
@@ -10420,6 +10424,8 @@ AI: Basic Trainer
 Piplup
 Level: 5
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Pound
+- Growl
 
 === TRAINER_BRENDAN_ROUTE_110_TORCHIC ===
 Name: JAMES
@@ -10500,6 +10506,8 @@ AI: Basic Trainer
 Chespin
 Level: 5
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Tackle
+- Growl
 
 === TRAINER_MAY_ROUTE_110_MUDKIP ===
 Name: JAMES
@@ -10580,6 +10588,8 @@ AI: Basic Trainer
 Charcadet
 Level: 5
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Tackle
+- Leer
 
 === TRAINER_MAY_ROUTE_110_TREECKO ===
 Name: JAMES
@@ -10660,6 +10670,8 @@ AI: Basic Trainer
 Piplup
 Level: 5
 IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Pound
+- Growl
 
 === TRAINER_MAY_ROUTE_110_TORCHIC ===
 Name: JAMES

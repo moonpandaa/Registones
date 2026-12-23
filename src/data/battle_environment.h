@@ -684,6 +684,162 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
     },
 
     // BLACKLIST END
+    // PLACES BEGIN (scripts/places/engine.py)
+    [BATTLE_ENVIRONMENT_ROUTE] =
+    {
+        .name = _("Country Road"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceRoute),
+        .palette = gBattleEnvironmentPalette_PlaceRoute,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_FOREST] =
+    {
+        .name = _("The Woods"),
+        .naturePower = MOVE_ENERGY_BALL,
+        .secretPowerAnimation = gBattleAnimMove_NeedleArm,
+        .secretPowerEffect = MOVE_EFFECT_SLEEP,
+        .camouflageType = TYPE_GRASS,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceForest),
+        .palette = gBattleEnvironmentPalette_PlaceForest,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_BEACH] =
+    {
+        .name = _("The Beach"),
+        .naturePower = MOVE_EARTH_POWER,
+        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
+        .camouflageType = TYPE_GROUND,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceBeach),
+        .palette = gBattleEnvironmentPalette_PlaceBeach,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_CITY] =
+    {
+        .name = _("In Town"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceCity),
+        .palette = gBattleEnvironmentPalette_PlaceCity,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_ASH] =
+    {
+        .name = _("Ash Field"),
+        .naturePower = MOVE_EARTH_POWER,
+        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
+        .camouflageType = TYPE_GROUND,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceAsh),
+        .palette = gBattleEnvironmentPalette_PlaceAsh,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_FIRE_MOUNTAIN] =
+    {
+        .name = _("Volcano"),
+        .naturePower = MOVE_LAVA_PLUME,
+        .secretPowerAnimation = gBattleAnimMove_Ember,
+        .secretPowerEffect = MOVE_EFFECT_BURN,
+        .camouflageType = TYPE_FIRE,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceVolcano),
+        .palette = gBattleEnvironmentPalette_PlaceVolcano,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_LAB] =
+    {
+        .name = _("Laboratory"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_Swift,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_ELECTRIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceLab),
+        .palette = gBattleEnvironmentPalette_PlaceLab,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_MUSEUM] =
+    {
+        .name = _("The Museum"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceMuseum),
+        .palette = gBattleEnvironmentPalette_PlaceMuseum,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_SHIP] =
+    {
+        .name = _("On Board"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceShip),
+        .palette = gBattleEnvironmentPalette_PlaceShip,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_TOMB] =
+    {
+        .name = _("Graves"),
+        .naturePower = MOVE_SHADOW_BALL,
+        .secretPowerAnimation = gBattleAnimMove_Astonish,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_GHOST,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceTomb),
+        .palette = gBattleEnvironmentPalette_PlaceTomb,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_ROOM] =
+    {
+        .name = _("Indoors"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceRoom),
+        .palette = gBattleEnvironmentPalette_PlaceRoom,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    // PLACES END
 };
 
 static const struct {

@@ -15,6 +15,8 @@
 #include "main.h"
 #include "menu.h"
 #include "overworld.h"
+#include "constants/weather.h"
+#include "field_weather.h"
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
@@ -939,6 +941,99 @@ static u32 GetBlacklistEnvironment(void)
 }
 
 // BLACKLIST END
+// PLACES BEGIN (scripts/places/engine.py)
+// Registones: a battle looks like the place you're standing in
+static const struct {
+    u16 map;
+    u8 battleEnvironment;
+} sPlaces[] = {
+    {MAP_PETALBURG_WOODS, BATTLE_ENVIRONMENT_FOREST},
+    {MAP_ROUTE119, BATTLE_ENVIRONMENT_FOREST},
+    {MAP_ROUTE120, BATTLE_ENVIRONMENT_FOREST},
+    {MAP_ROUTE113, BATTLE_ENVIRONMENT_ASH},
+    {MAP_FALLARBOR_TOWN, BATTLE_ENVIRONMENT_ASH},
+    {MAP_MT_CHIMNEY, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_JAGGED_PASS, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_MAGMA_HIDEOUT_1F, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_MAGMA_HIDEOUT_2F_1R, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_MAGMA_HIDEOUT_2F_2R, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_MAGMA_HIDEOUT_3F_1R, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_MAGMA_HIDEOUT_3F_2R, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_MAGMA_HIDEOUT_4F, BATTLE_ENVIRONMENT_FIRE_MOUNTAIN},
+    {MAP_ROUTE111, BATTLE_ENVIRONMENT_SAND},
+    {MAP_ROUTE112, BATTLE_ENVIRONMENT_MOUNTAIN},
+    {MAP_ROUTE114, BATTLE_ENVIRONMENT_MOUNTAIN},
+    {MAP_ROUTE115, BATTLE_ENVIRONMENT_MOUNTAIN},
+    {MAP_ROUTE105, BATTLE_ENVIRONMENT_BEACH},
+    {MAP_ROUTE106, BATTLE_ENVIRONMENT_BEACH},
+    {MAP_ROUTE107, BATTLE_ENVIRONMENT_BEACH},
+    {MAP_ROUTE108, BATTLE_ENVIRONMENT_BEACH},
+    {MAP_ROUTE109, BATTLE_ENVIRONMENT_BEACH},
+    {MAP_MOSSDEEP_CITY_SPACE_CENTER_1F, BATTLE_ENVIRONMENT_LAB},
+    {MAP_MOSSDEEP_CITY_SPACE_CENTER_2F, BATTLE_ENVIRONMENT_LAB},
+    {MAP_ROUTE119_WEATHER_INSTITUTE_1F, BATTLE_ENVIRONMENT_LAB},
+    {MAP_ROUTE119_WEATHER_INSTITUTE_2F, BATTLE_ENVIRONMENT_LAB},
+    {MAP_NEW_MAUVILLE_INSIDE, BATTLE_ENVIRONMENT_LAB},
+    {MAP_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB, BATTLE_ENVIRONMENT_LAB},
+    {MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F, BATTLE_ENVIRONMENT_MUSEUM},
+    {MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_2F, BATTLE_ENVIRONMENT_MUSEUM},
+    {MAP_SS_TIDAL_LOWER_DECK, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_SS_TIDAL_ROOMS, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_SS_TIDAL_CORRIDOR, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_ROUTE109_SEASHORE_HOUSE, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_ABANDONED_SHIP_CORRIDORS_1F, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_ABANDONED_SHIP_CORRIDORS_B1F, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_ABANDONED_SHIP_ROOMS2_1F, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_ABANDONED_SHIP_ROOMS_1F, BATTLE_ENVIRONMENT_SHIP},
+    {MAP_MT_PYRE_1F, BATTLE_ENVIRONMENT_TOMB},
+    {MAP_MT_PYRE_2F, BATTLE_ENVIRONMENT_TOMB},
+    {MAP_MT_PYRE_3F, BATTLE_ENVIRONMENT_TOMB},
+    {MAP_MT_PYRE_4F, BATTLE_ENVIRONMENT_TOMB},
+    {MAP_MT_PYRE_5F, BATTLE_ENVIRONMENT_TOMB},
+    {MAP_MT_PYRE_6F, BATTLE_ENVIRONMENT_TOMB},
+};
+
+static u32 GetPlaceEnvironment(void)
+{
+    u32 i, map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+    u32 place = BATTLE_ENVIRONMENT_COUNT;
+
+    for (i = 0; i < ARRAY_COUNT(sPlaces); i++)
+    {
+        if (sPlaces[i].map == map)
+            place = sPlaces[i].battleEnvironment;
+    }
+
+    switch (gBattleEnvironment)
+    {
+    case BATTLE_ENVIRONMENT_GRASS:
+    case BATTLE_ENVIRONMENT_LONG_GRASS:
+        if (place != BATTLE_ENVIRONMENT_COUNT && place != BATTLE_ENVIRONMENT_BEACH && place != BATTLE_ENVIRONMENT_SAND)
+            return place;
+        return gBattleEnvironment;
+    case BATTLE_ENVIRONMENT_SAND:
+        if (place != BATTLE_ENVIRONMENT_COUNT)
+            return place;
+        return (GetSavedWeather() == WEATHER_SANDSTORM) ? BATTLE_ENVIRONMENT_SAND : BATTLE_ENVIRONMENT_BEACH;
+    case BATTLE_ENVIRONMENT_CAVE:
+    case BATTLE_ENVIRONMENT_MOUNTAIN:
+        return (place != BATTLE_ENVIRONMENT_COUNT) ? place : gBattleEnvironment;
+    case BATTLE_ENVIRONMENT_BUILDING:
+        return (place != BATTLE_ENVIRONMENT_COUNT) ? place : BATTLE_ENVIRONMENT_ROOM;
+    case BATTLE_ENVIRONMENT_PLAIN:
+        if (place != BATTLE_ENVIRONMENT_COUNT)
+            return place;
+        if (gMapHeader.mapType == MAP_TYPE_TOWN || gMapHeader.mapType == MAP_TYPE_CITY)
+            return BATTLE_ENVIRONMENT_CITY;
+        if (gMapHeader.mapType == MAP_TYPE_OCEAN_ROUTE)
+            return BATTLE_ENVIRONMENT_BEACH;
+        return BATTLE_ENVIRONMENT_ROUTE;
+    default: // water, and everything that was painted for one battle
+        return gBattleEnvironment;
+    }
+}
+
+// PLACES END
 static u8 GetBattleEnvironmentOverride(void)
 {
     u8 battleScene = GetCurrentMapBattleScene();
@@ -979,7 +1074,7 @@ static u8 GetBattleEnvironmentOverride(void)
     }
 
     if (battleScene == MAP_BATTLE_SCENE_NORMAL)
-        return gBattleEnvironment;
+        return GetPlaceEnvironment();
 
     return GetBattleEnvironmentByMapScene(battleScene);
 }
