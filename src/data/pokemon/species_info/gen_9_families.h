@@ -2227,9 +2227,9 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 35,
         .friendship = STANDARD_FRIENDSHIP,
-        .growthRate = GROWTH_SLOW,
+        .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_FLASH_FIRE, ABILITY_NONE, ABILITY_FLAME_BODY },
+        .abilities = { ABILITY_BLAZE, ABILITY_NONE, ABILITY_FLAME_BODY },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Charcadet"),
         .cryId = CRY_CHARCADET,
@@ -2295,7 +2295,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 35,
         .friendship = 20,
-        .growthRate = GROWTH_SLOW,
+        .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
         .abilities = { ABILITY_LEVITATE, ABILITY_NONE, ABILITY_WEAK_ARMOR }, // Registones: hovers like Iron Man's boots
         .bodyColor = BODY_COLOR_RED,
@@ -2361,7 +2361,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 35,
         .friendship = 20,
-        .growthRate = GROWTH_SLOW,
+        .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
         .abilities = { ABILITY_LEVITATE, ABILITY_NONE, ABILITY_NONE }, // Registones: hovers like Iron Man's boots
         .bodyColor = BODY_COLOR_RED,
@@ -2406,7 +2406,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
             gOverworldPalette_ArmarougeMarkII,
             gShinyOverworldPalette_ArmarougeMarkII
         )
-        .levelUpLearnset = sArmarougeLevelUpLearnset,
+        .levelUpLearnset = sArmarougeMarkIILevelUpLearnset,
         .teachableLearnset = sArmarougeTeachableLearnset,
         .formSpeciesIdTable = sArmarougeFormSpeciesIdTable,
     },
@@ -2426,7 +2426,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 35,
         .friendship = 20,
-        .growthRate = GROWTH_SLOW,
+        .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
         .abilities = { ABILITY_FLASH_FIRE, ABILITY_NONE, ABILITY_WEAK_ARMOR },
         .bodyColor = BODY_COLOR_PURPLE,

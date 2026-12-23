@@ -201,3 +201,5 @@
 .include "sound/voicegroups/rg_sevii_45.inc"
 .include "sound/voicegroups/rg_sevii_67.inc"
 .include "sound/voicegroups/drumsets/rg_credits.inc"
+.include "sound/voicegroups/drumsets/registones.inc" @ original songs, see scripts/music
+.include "sound/voicegroups/registones.inc"

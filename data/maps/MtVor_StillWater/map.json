@@ -2,7 +2,7 @@
   "id": "MAP_MT_VOR_STILL_WATER",
   "name": "MtVor_StillWater",
   "layout": "LAYOUT_MT_VOR_STILL_WATER",
-  "music": "MUS_UNDERWATER",
+  "music": "MUS_RS_WHAT_IT_COST",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MT_PYRE",
   "requires_flash": false,

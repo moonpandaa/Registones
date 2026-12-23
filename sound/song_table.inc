@@ -616,6 +616,13 @@ gSongTable::
 	song ph_nurse_blend, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_held, MUSIC_PLAYER_SE2, 2
 	song ph_nurse_solo, MUSIC_PLAYER_SE2, 2
+	song mus_rs_mixtape, MUSIC_PLAYER_BGM, 0
+	song mus_rs_ego_garden, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_ego, MUSIC_PLAYER_BGM, 0
+	song mus_rs_he, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_he, MUSIC_PLAYER_BGM, 0
+	song mus_rs_heroes, MUSIC_PLAYER_BGM, 0
+	song mus_rs_what_it_cost, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

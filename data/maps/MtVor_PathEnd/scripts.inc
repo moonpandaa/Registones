@@ -106,7 +106,7 @@ MtVor_PathEnd_EventScript_HeComes::
 	applymovement LOCALID_CAMERA, MtVor_PathEnd_Movement_LookDown
 	waitmovement 0
 	delay 60
-	playbgm MUS_SEALED_CHAMBER, FALSE
+	playbgm MUS_RS_HE, FALSE
 	msgbox MtPyre_Summit_Text_AllThatWay, MSGBOX_DEFAULT
 	closemessage
 	delay 60
@@ -499,7 +499,7 @@ MtVor_PathEnd_EventScript_TheEnd::
 	delay 40
 	fadescreenspeed FADE_FROM_WHITE, 3
 	delay 40
-	playbgm MUS_MT_PYRE_EXTERIOR, FALSE
+	playbgm MUS_RS_HEROES, FALSE
 	msgbox MtPyre_Summit_Text_TheyreGoingHome, MSGBOX_DEFAULT
 	closemessage
 	delay 30

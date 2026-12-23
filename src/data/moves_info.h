@@ -22707,7 +22707,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Bashes with a sturdy shield.\n"
             "Never misses. Raises Defense."),
         .effect = EFFECT_HIT,
-        .power = 80,
+        .power = 90,
         .type = TYPE_FIGHTING,
         .accuracy = 0,
         .pp = 10,
@@ -22769,7 +22769,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .pp = 10,
         .target = TARGET_SELECTED,
         .priority = 0,
-        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .category = DAMAGE_CATEGORY_SPECIAL,
         .argument = { .recoilPercentage = 25 },
         .makesContact = TRUE,
         .additionalEffects = ADDITIONAL_EFFECTS({

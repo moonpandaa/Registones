@@ -549,6 +549,16 @@
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
+// Registones: original songs
+#define MUS_RS_MIXTAPE              610
+#define MUS_RS_EGO_GARDEN           611
+#define MUS_RS_VS_EGO               612
+#define MUS_RS_HE                   613
+#define MUS_RS_VS_HE                614
+#define MUS_RS_HEROES               615
+#define MUS_RS_WHAT_IT_COST         616
+// end of the original songs
+
 #define MUS_NONE                    0xFFFF
 
 #define FIRST_PHONEME_SONG          PH_TRAP_BLEND
