@@ -571,6 +571,16 @@ enum BattleEnvironments
     BATTLE_ENVIRONMENT_MT_VOR, // Registones: the summit, in front of the eclipse
     BATTLE_ENVIRONMENT_MT_VOR_MORNING, // Registones: the summit after the story
     BATTLE_ENVIRONMENT_MT_VOR_PORTAL, // Registones: the end of the path, in the light of the open eclipse
+    // BLACKLIST BEGIN (scripts/gyms/engine_bg.py)
+    BATTLE_ENVIRONMENT_GYM_MASTERS,
+    BATTLE_ENVIRONMENT_GYM_ERIK,
+    BATTLE_ENVIRONMENT_GYM_FLINT,
+    BATTLE_ENVIRONMENT_GYM_EDDY,
+    BATTLE_ENVIRONMENT_GYM_OTTO,
+    BATTLE_ENVIRONMENT_GYM_SCHMIDT,
+    BATTLE_ENVIRONMENT_GYM_SCARLET,
+    BATTLE_ENVIRONMENT_GYM_MAGNUS,
+    // BLACKLIST END
     BATTLE_ENVIRONMENT_COUNT,
 };
 

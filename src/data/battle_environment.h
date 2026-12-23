@@ -570,6 +570,120 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .palette = gBattleEnvironmentPalette_MtVorPortal,
         .battleIntroSlide = BattleIntroSlide1,
     },
+    // BLACKLIST BEGIN (scripts/gyms/engine_bg.py)
+    [BATTLE_ENVIRONMENT_GYM_MASTERS] =
+    {
+        .name = _("The Hall"),
+        .naturePower = MOVE_SWIFT,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymMasters),
+        .palette = gBattleEnvironmentPalette_GymMasters,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_GYM_ERIK] =
+    {
+        .name = _("Throne Room"),
+        .naturePower = MOVE_DARK_PULSE,
+        .secretPowerAnimation = gBattleAnimMove_Pound,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_DARK,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymErik),
+        .palette = gBattleEnvironmentPalette_GymErik,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_GYM_FLINT] =
+    {
+        .name = _("Queen St."),
+        .naturePower = MOVE_EARTH_POWER,
+        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
+        .camouflageType = TYPE_GROUND,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymFlint),
+        .palette = gBattleEnvironmentPalette_GymFlint,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_GYM_EDDY] =
+    {
+        .name = _("Old Church"),
+        .naturePower = MOVE_SLUDGE_BOMB,
+        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerEffect = MOVE_EFFECT_POISON,
+        .camouflageType = TYPE_POISON,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymEddy),
+        .palette = gBattleEnvironmentPalette_GymEddy,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_GYM_OTTO] =
+    {
+        .name = _("The Pier"),
+        .naturePower = MOVE_HYDRO_PUMP,
+        .secretPowerAnimation = gBattleAnimMove_Surf,
+        .secretPowerEffect = SECRET_POWER_ATK_MINUS_1,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymOtto),
+        .palette = gBattleEnvironmentPalette_GymOtto,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_GYM_SCHMIDT] =
+    {
+        .name = _("The Bunker"),
+        .naturePower = MOVE_FLAMETHROWER,
+        .secretPowerAnimation = gBattleAnimMove_Ember,
+        .secretPowerEffect = MOVE_EFFECT_BURN,
+        .camouflageType = TYPE_FIRE,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymSchmidt),
+        .palette = gBattleEnvironmentPalette_GymSchmidt,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_GYM_SCARLET] =
+    {
+        .name = _("Living Room"),
+        .naturePower = MOVE_PSYCHIC,
+        .secretPowerAnimation = gBattleAnimMove_Psywave,
+        .secretPowerEffect = SECRET_POWER_DEF_MINUS_1,
+        .camouflageType = TYPE_PSYCHIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymScarlet),
+        .palette = gBattleEnvironmentPalette_GymScarlet,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_GYM_MAGNUS] =
+    {
+        .name = _("Steel Room"),
+        .naturePower = MOVE_FLASH_CANNON,
+        .secretPowerAnimation = gBattleAnimMove_Pound,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_STEEL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymMagnus),
+        .palette = gBattleEnvironmentPalette_GymMagnus,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    // BLACKLIST END
 };
 
 static const struct {

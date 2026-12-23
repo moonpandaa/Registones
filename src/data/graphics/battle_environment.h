@@ -97,3 +97,29 @@ const u32 gBattleEnvironmentAnimTilemap_Building[] = INCGFX_U32("graphics/battle
 
 const u32 gBattleEnvironmentAnimTiles_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/anim_tiles.png", ".4bpp.smol");
 const u32 gBattleEnvironmentAnimTilemap_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/anim_map.bin", ".smolTM");
+// BLACKLIST BEGIN (scripts/gyms/engine_bg.py)
+const u32 gBattleEnvironmentTiles_GymMasters[] = INCGFX_U32("graphics/battle_environment/gym_masters/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymMasters[] = INCGFX_U16("graphics/battle_environment/gym_masters/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymMasters[] = INCGFX_U32("graphics/battle_environment/gym_masters/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GymErik[] = INCGFX_U32("graphics/battle_environment/gym_erik/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymErik[] = INCGFX_U16("graphics/battle_environment/gym_erik/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymErik[] = INCGFX_U32("graphics/battle_environment/gym_erik/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GymFlint[] = INCGFX_U32("graphics/battle_environment/gym_flint/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymFlint[] = INCGFX_U16("graphics/battle_environment/gym_flint/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymFlint[] = INCGFX_U32("graphics/battle_environment/gym_flint/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GymEddy[] = INCGFX_U32("graphics/battle_environment/gym_eddy/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymEddy[] = INCGFX_U16("graphics/battle_environment/gym_eddy/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymEddy[] = INCGFX_U32("graphics/battle_environment/gym_eddy/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GymOtto[] = INCGFX_U32("graphics/battle_environment/gym_otto/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymOtto[] = INCGFX_U16("graphics/battle_environment/gym_otto/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymOtto[] = INCGFX_U32("graphics/battle_environment/gym_otto/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GymSchmidt[] = INCGFX_U32("graphics/battle_environment/gym_schmidt/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymSchmidt[] = INCGFX_U16("graphics/battle_environment/gym_schmidt/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymSchmidt[] = INCGFX_U32("graphics/battle_environment/gym_schmidt/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GymScarlet[] = INCGFX_U32("graphics/battle_environment/gym_scarlet/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymScarlet[] = INCGFX_U16("graphics/battle_environment/gym_scarlet/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymScarlet[] = INCGFX_U32("graphics/battle_environment/gym_scarlet/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_GymMagnus[] = INCGFX_U32("graphics/battle_environment/gym_magnus/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_GymMagnus[] = INCGFX_U16("graphics/battle_environment/gym_magnus/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_GymMagnus[] = INCGFX_U32("graphics/battle_environment/gym_magnus/map.bin", ".smolTM");
+// BLACKLIST END

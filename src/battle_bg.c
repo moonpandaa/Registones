@@ -906,6 +906,39 @@ static void LoadBattleEnvironmentEntryGfx(u16 environment)
     DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].entry.tilemap, (void *)BG_SCREEN_ADDR(28));
 }
 
+// BLACKLIST BEGIN (scripts/gyms/engine_bg.py)
+// Registones: every Blacklist leader fights at home, and so do the people who train there
+static const struct {
+    u16 map;
+    u8 battleEnvironment;
+} sBlacklistHomes[] = {
+    {MAP_RUSTBORO_CITY_GYM, BATTLE_ENVIRONMENT_GYM_MASTERS},
+    {MAP_DEWFORD_TOWN_GYM, BATTLE_ENVIRONMENT_GYM_ERIK},
+    {MAP_MAUVILLE_CITY_GYM, BATTLE_ENVIRONMENT_GYM_FLINT},
+    {MAP_LAVARIDGE_TOWN_GYM_1F, BATTLE_ENVIRONMENT_GYM_EDDY},
+    {MAP_LAVARIDGE_TOWN_GYM_B1F, BATTLE_ENVIRONMENT_GYM_EDDY},
+    {MAP_PETALBURG_CITY_GYM, BATTLE_ENVIRONMENT_GYM_OTTO},
+    {MAP_FORTREE_CITY_GYM, BATTLE_ENVIRONMENT_GYM_SCHMIDT},
+    {MAP_MOSSDEEP_CITY_GYM, BATTLE_ENVIRONMENT_GYM_SCARLET},
+    {MAP_SOOTOPOLIS_CITY_GYM_1F, BATTLE_ENVIRONMENT_GYM_MAGNUS},
+    {MAP_SOOTOPOLIS_CITY_GYM_B1F, BATTLE_ENVIRONMENT_GYM_MAGNUS},
+};
+
+static u32 GetBlacklistEnvironment(void)
+{
+    u32 i, map = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+
+    if (!IsTrainerBattle())
+        return BATTLE_ENVIRONMENT_COUNT;
+    for (i = 0; i < ARRAY_COUNT(sBlacklistHomes); i++)
+    {
+        if (sBlacklistHomes[i].map == map)
+            return sBlacklistHomes[i].battleEnvironment;
+    }
+    return BATTLE_ENVIRONMENT_COUNT;
+}
+
+// BLACKLIST END
 static u8 GetBattleEnvironmentOverride(void)
 {
     u8 battleScene = GetCurrentMapBattleScene();
@@ -918,6 +951,10 @@ static u8 GetBattleEnvironmentOverride(void)
     }
     else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         return BATTLE_ENVIRONMENT_FRONTIER;
+    // BLACKLIST BEGIN
+    else if (GetBlacklistEnvironment() != BATTLE_ENVIRONMENT_COUNT)
+        return GetBlacklistEnvironment();
+    // BLACKLIST END
     else if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
     {
         switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
