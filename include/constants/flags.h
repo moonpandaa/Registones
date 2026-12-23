@@ -1269,13 +1269,13 @@
 #define FLAG_BOBBY_LET_IT_OUT               0x4BC // Registones: the battle in the bedroom
 #define FLAG_JEAN_IS_QUIET                  0x4BD // Registones: you thought of one quiet thing
 #define FLAG_SCHOOL_GIFT_USED               0x4BE // Registones: CHARLES brought out one hidden GIFT
-#define FLAG_UNUSED_0x4BF                                           0x4BF // Unused Flag
-#define FLAG_UNUSED_0x4C0                                           0x4C0 // Unused Flag
-#define FLAG_UNUSED_0x4C1                                           0x4C1 // Unused Flag
-#define FLAG_UNUSED_0x4C2                                           0x4C2 // Unused Flag
-#define FLAG_UNUSED_0x4C3                                           0x4C3 // Unused Flag
-#define FLAG_UNUSED_0x4C4                                           0x4C4 // Unused Flag
-#define FLAG_UNUSED_0x4C5                                           0x4C5 // Unused Flag
+#define FLAG_MET_BOB                        0x4BF // Registones: you sat with BOB in QUEEN CITY
+#define FLAG_BOB_WAITS_FOR_SUNDAY           0x4C0 // Registones: you told BOB about JAMES in SALEM CITY
+#define FLAG_BOB_WAS_THE_HERO               0x4C1 // Registones: BOB had his first battle
+#define FLAG_ICE_LET_GO                     0x4C2 // Registones: the BRONZOR in SHOAL CAVE is thawed
+#define FLAG_CAUGHT_SHIELD_BRONZOR          0x4C3 // Registones: and yours
+#define FLAG_ROWLET_CAUGHT_IT               0x4C4 // Registones: CLINT's last arrow
+#define FLAG_GOT_ROWLET                     0x4C5 // Registones: CLINT's ROWLET is yours
 #define FLAG_UNUSED_0x4C6                                           0x4C6 // Unused Flag
 #define FLAG_UNUSED_0x4C7                                           0x4C7 // Unused Flag
 #define FLAG_UNUSED_0x4C8                                           0x4C8 // Unused Flag

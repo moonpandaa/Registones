@@ -132,6 +132,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "DinnerAtLast_EventScript_Susan",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ALPENWALD_CLINT",
+      "graphics_id": "OBJ_EVENT_GFX_CLINT",
+      "x": 36,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Friends_EventScript_Clint",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_ALPENWALD_ROWLET",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(ROWLET)",
+      "x": 33,
+      "y": 8,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_12"
     }
   ],
   "warp_events": [

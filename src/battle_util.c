@@ -6764,6 +6764,32 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     return basePower;
 }
 
+// Registones: SILVA takes you up where there's no air and nothing weighs anything
+bool32 IsBattleInSpace(void)
+{
+    return gBattleEnvironment == BATTLE_ENVIRONMENT_SILVAS_SPACE;
+}
+
+// Metal, stone and ghosts don't. Neither do machines, slimes, or things out of legends
+bool32 DoesSpeciesBreathe(enum Species species)
+{
+    const struct SpeciesInfo *info = &gSpeciesInfo[species];
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        enum Type type = GetSpeciesType(species, i);
+
+        if (type == TYPE_STEEL || type == TYPE_ROCK || type == TYPE_GHOST)
+            return FALSE;
+        if (info->eggGroups[i] == EGG_GROUP_MINERAL || info->eggGroups[i] == EGG_GROUP_AMORPHOUS)
+            return FALSE;
+    }
+    if (species >= SPECIES_REGIMON && species <= SPECIES_REGIREAL)
+        return FALSE;
+    return !(info->isRestrictedLegendary || info->isSubLegendary || info->isMythical || info->isUltraBeast || info->isParadox);
+}
+
 static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
 {
     u32 holdEffectParamAtk;
@@ -6777,6 +6803,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     uq4_12_t holdEffectModifier;
     uq4_12_t modifier = UQ_4_12(1.0);
     u32 atkSide = GetBattlerSide(battlerAtk);
+
+    // Registones: nobody can put their weight behind it when nobody has any
+    if (IsBattleInSpace() && IsBattleMovePhysical(move))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(0.8));
 
     // move effect
     switch (moveEffect)

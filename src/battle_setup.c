@@ -782,6 +782,10 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
     if (MetatileBehavior_IsSandOrDeepSand(tileBehavior))
         return BATTLE_ENVIRONMENT_SAND;
 
+    // Registones: SILVA doesn't fight on the ground
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SKY_PILLAR_TOP) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SKY_PILLAR_TOP) && !FlagGet(FLAG_SILVA_BEATEN))
+        return BATTLE_ENVIRONMENT_SILVAS_SPACE;
+
     // Registones: MT. VOR is a real mountain, and its top is above the clouds
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_PYRE_EXTERIOR) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_PYRE_EXTERIOR))
         return BATTLE_ENVIRONMENT_MOUNTAIN;

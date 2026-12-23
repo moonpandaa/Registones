@@ -98,6 +98,29 @@ static bool32 HandleEndTurnWeather(struct BattleCalcValues *cv, enum BattlerId b
     return EndOrContinueWeather();
 }
 
+// Registones: up in space, whatever has lungs loses a sixteenth of its HP every turn
+static bool32 HandleEndTurnNoAir(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    if (!IsBattleInSpace())
+    {
+        gBattleStruct->eventState.endTurnBattler = 0;
+        gBattleStruct->eventState.endTurn++;
+        return FALSE;
+    }
+
+    gBattleStruct->eventState.endTurnBattler++;
+
+    if (!IsBattlerPresent(battler)
+     || !DoesSpeciesBreathe(gBattleMons[battler].species)
+     || cv->abilities[battler] == ABILITY_OVERCOAT
+     || IsAbilityAndRecord(battler, cv->abilities[battler], ABILITY_MAGIC_GUARD))
+        return FALSE;
+
+    SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+    BattleScriptCall(BattleScript_NoAir);
+    return TRUE;
+}
+
 static bool32 HandleEndTurnWeatherDamage(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1581,6 +1604,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_VARIOUS] = HandleEndTurnVarious,
     [ENDTURN_WEATHER] = HandleEndTurnWeather,
     [ENDTURN_WEATHER_DAMAGE] = HandleEndTurnWeatherDamage,
+    [ENDTURN_NO_AIR] = HandleEndTurnNoAir,
     [ENDTURN_SEND_OUT_REPLACEMENTS_1] = HandleEndTurnSendOutReplacements,
     [ENDTURN_AFFECTION] = HandleEndTurnAffection,
     [ENDTURN_FUTURE_SIGHT] = HandleEndTurnFutureSight,

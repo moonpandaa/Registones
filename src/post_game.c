@@ -314,6 +314,26 @@ void KeepMoving(void)
         gSprites[gObjectEvents[objectId].spriteId].animPaused = FALSE;
 }
 
+// Registones: the first POKéMON in the party that could melt something, its name in STR_VAR_1. PARTY_SIZE if nobody can
+u16 WhoIsWarm(void)
+{
+    u32 i, species;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+        if (species == SPECIES_NONE || species == SPECIES_EGG || GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HP) == 0)
+            continue;
+        if (GetSpeciesType(species, 0) == TYPE_FIRE || GetSpeciesType(species, 1) == TYPE_FIRE)
+        {
+            GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_NICKNAME, gStringVar1);
+            StringGet_Nickname(gStringVar1);
+            return i;
+        }
+    }
+    return PARTY_SIZE;
+}
+
 // Script use: setvar VAR_0x8004, <party slot>; specialvar VAR_RESULT, BringOutHiddenGift
 // STR_VAR_1 = the POKeMON, STR_VAR_2 = its ability from now on
 u16 BringOutHiddenGift(void)

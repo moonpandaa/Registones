@@ -555,6 +555,8 @@ const u16 gTrainerPalette_Jonny[] = INCGFX_U16("graphics/trainers/front_pics/jon
 const u32 gTrainerFrontPic_Arnim[] = INCGFX_U32("graphics/trainers/front_pics/arnim.png", ".4bpp.smol");
 const u16 gTrainerPalette_Arnim[] = INCGFX_U16("graphics/trainers/front_pics/arnim.png", ".gbapal");
 // Registones: WADE
+const u32 gTrainerFrontPic_Bob[] = INCGFX_U32("graphics/trainers/front_pics/bob.png", ".4bpp.smol");
+const u16 gTrainerPalette_Bob[] = INCGFX_U16("graphics/trainers/front_pics/bob.png", ".gbapal");
 const u32 gTrainerFrontPic_Bobby[] = INCGFX_U32("graphics/trainers/front_pics/bobby.png", ".4bpp.smol");
 const u16 gTrainerPalette_Bobby[] = INCGFX_U16("graphics/trainers/front_pics/bobby.png", ".gbapal");
 const u32 gTrainerFrontPic_Wade[] = INCGFX_U32("graphics/trainers/front_pics/wade.png", ".4bpp.smol");
@@ -1401,6 +1403,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_ARNIM] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Arnim, gTrainerPalette_Arnim),
+    },
+    [TRAINER_PIC_BOB] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Bob, gTrainerPalette_Bob),
     },
     [TRAINER_PIC_BOBBY] =
     {

@@ -164,6 +164,7 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINERS_COUNT][TRAINER_
         },
         [TRAINER_SILVA] =
         {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("SILVA: Look down, small one. That blue\ndot is everyone you ever met.{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("SILVA: So this is what it is, to be\ntouched.{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("SILVA: This one was made to be\nanything. So was I.{PAUSE_UNTIL_PRESS}"),
         },

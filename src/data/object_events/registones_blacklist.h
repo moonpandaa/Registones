@@ -75,6 +75,8 @@ const u32 gObjectEventPic_Carnage[] = INCGFX_U32("graphics/object_events/pics/pe
 const u16 gObjectEventPal_Carnage[] = INCGFX_U16("graphics/object_events/palettes/registones/carnage.pal", ".gbapal");
 const u32 gObjectEventPic_Bob[] = INCGFX_U32("graphics/object_events/pics/people/registones/bob.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Bob[] = INCGFX_U16("graphics/object_events/palettes/registones/bob.pal", ".gbapal");
+const u32 gObjectEventPic_Clint[] = INCGFX_U32("graphics/object_events/pics/people/registones/clint.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Clint[] = INCGFX_U16("graphics/object_events/palettes/registones/clint.pal", ".gbapal");
 
 static const struct SpriteFrameImage sPicTable_Masters[] = {
     overworld_ascending_frames(gObjectEventPic_Masters, 4, 4),
@@ -947,5 +949,28 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bob = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_Bob,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Clint[] = {
+    overworld_ascending_frames(gObjectEventPic_Clint, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Clint = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_CLINT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Clint,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

@@ -695,3 +695,4 @@ gSpecials::
 	def_special SetSchoolBlocks
 	def_special KeepMoving
 	def_special BringOutHiddenGift
+	def_special WhoIsWarm

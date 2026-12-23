@@ -57,6 +57,10 @@ const u32 gBattleEnvironmentTiles_Rayquaza[] = INCGFX_U32("graphics/battle_envir
 const u16 gBattleEnvironmentPalette_Rayquaza[] = INCGFX_U16("graphics/battle_environment/sky/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_Rayquaza[] = INCGFX_U32("graphics/battle_environment/sky/map.bin", ".smolTM");
 
+const u32 gBattleEnvironmentTiles_Space[] = INCGFX_U32("graphics/battle_environment/space/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_Space[] = INCGFX_U16("graphics/battle_environment/space/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_Space[] = INCGFX_U32("graphics/battle_environment/space/map.bin", ".smolTM");
+
 // Registones: the top of MT. VOR. The clouds at the start are RAYQUAZA's, in the colours of its third palette
 const u32 gBattleEnvironmentTiles_MtVor[] = INCGFX_U32("graphics/battle_environment/mt_vor/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_MtVor[] = INCGFX_U16("graphics/battle_environment/mt_vor/palette.pal", ".gbapal");

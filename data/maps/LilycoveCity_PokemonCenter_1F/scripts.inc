@@ -4,6 +4,7 @@ LilycoveCity_PokemonCenter_1F_MapScripts::
 	.byte 0
 
 LilycoveCity_PokemonCenter_1F_OnTransition:
+	call Friends_EventScript_SetUpSalem
 	setrespawn HEAL_LOCATION_LILYCOVE_CITY
 	goto LilycoveCity_PokemonCenter_1F_EventScript_SetLilycoveLadyGfx
 	end

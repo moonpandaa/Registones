@@ -1889,6 +1889,13 @@ BattleScript_WeatherFaded::
 	call BattleScript_ActivateWeatherAbilities
 	return
 
+BattleScript_NoAir:: @ Registones
+	printstring STRINGID_PKMNCANTBREATHE
+	waitmessage B_WAIT_TIME_LONG
+	effectivenesssound
+	hitanimation BS_ATTACKER
+	goto BattleScript_DoTurnDmg
+
 BattleScript_DamagingWeather::
 	printfromtable gSandStormHailDmgStringIds
 	waitmessage B_WAIT_TIME_LONG

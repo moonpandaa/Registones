@@ -3969,6 +3969,83 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .evolutions = EVOLUTION({EVO_LEVEL, 33, SPECIES_BRONZONG}),
     },
 
+    // Registones: the one in the ice
+    [SPECIES_BRONZOR_SHIELD] =
+    {
+        .baseHP        = 75,
+        .baseAttack    = 85,
+        .baseDefense   = 130,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 40,
+        .baseSpDefense = 115,
+        .types = MON_TYPES(TYPE_STEEL, TYPE_FIGHTING),
+        .catchRate = 60,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 200 : 200,
+        .evYield_Defense = 1,
+        .itemRare = ITEM_METAL_COAT,
+        .genderRatio = MON_GENDERLESS,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_STAMINA, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Bronzor"),
+        .cryId = CRY_BRONZOR,
+        .natDexNum = NATIONAL_DEX_BRONZOR,
+        .categoryName = _("Shield"),
+        .height = 5,
+        .weight = 605,
+        .description = COMPOUND_STRING(
+            "Thrown hard, it bounces off three walls\n"
+            "and comes back. Nobody knows how. It\n"
+            "slept in the ice for years. Hit it, and\n"
+            "it only gets tougher."),
+        .pokemonScale = 432,
+        .pokemonOffset = 13,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_BronzorShield,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 9),
+            ANIMCMD_FRAME(0, 9),
+            ANIMCMD_FRAME(1, 9),
+            ANIMCMD_FRAME(0, 9),
+            ANIMCMD_FRAME(1, 9),
+            ANIMCMD_FRAME(0, 9),
+            ANIMCMD_FRAME(1, 9),
+            ANIMCMD_FRAME(0, 9),
+            ANIMCMD_FRAME(1, 9),
+            ANIMCMD_FRAME(0, 9),
+        ),
+        .frontAnimId = ANIM_H_SLIDE_WOBBLE,
+        .enemyMonElevation = 9,
+        .backPic = gMonBackPic_BronzorShield,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 2,
+        .backAnimId = BACK_ANIM_TRIANGLE_DOWN,
+        .palette = gMonPalette_BronzorShield,
+        .shinyPalette = gMonShinyPalette_BronzorShield,
+        .iconSprite = gMonIcon_BronzorShield,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 12, SHADOW_SIZE_M)
+        FOOTPRINT(Bronzor)
+        OVERWORLD(
+            sPicTable_BronzorShield,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_BronzorShield,
+            gShinyOverworldPalette_BronzorShield
+        )
+        .levelUpLearnset = sBronzorShieldLevelUpLearnset,
+        .teachableLearnset = sBronzorTeachableLearnset,
+    },
+
     [SPECIES_BRONZONG] =
     {
         .baseHP        = 67,

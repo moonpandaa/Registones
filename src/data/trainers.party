@@ -20285,6 +20285,104 @@ Jolly Nature
 - Rock Slide
 - X-Scissor
 
+=== TRAINER_BOB ===
+Name: BOB
+Class: Friendly
+Pic: Bob
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Volbeat @ Light Clay
+Level: 47
+Ability: Prankster
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Bold Nature
+- Tail Glow
+- Bug Buzz
+- Thunder Wave
+- Moonlight
+
+Lanturn @ Leftovers
+Level: 48
+Ability: Volt Absorb
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+- Surf
+- Thunderbolt
+- Ice Beam
+- Confuse Ray
+
+Ampharos
+Level: 48
+Ability: Static
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Modest Nature
+- Thunderbolt
+- Dragon Pulse
+- Power Gem
+- Cotton Guard
+
+Umbreon @ Sitrus Berry
+Level: 50
+Ability: Inner Focus
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+Careful Nature
+- Foul Play
+- Moonlight
+- Yawn
+- Toxic
+
+=== TRAINER_BOBBY ===
+Name: BOBBY
+Class: School Kid
+Pic: Bobby
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Smart Trainer
+
+Vanilluxe @ Icy Rock
+Level: 39
+Ability: Snow Warning
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Modest Nature
+- Freeze-Dry
+- Flash Cannon
+- Signal Beam
+- Protect
+
+Eiscue
+Level: 40
+Ability: Ice Face
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Adamant Nature
+- Icicle Crash
+- Liquidation
+- Head Smash
+- Protect
+
+Frosmoth
+Level: 40
+Ability: Shield Dust
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Timid Nature
+- Ice Beam
+- Bug Buzz
+- Giga Drain
+- Tailwind
+
+Beartic @ Sitrus Berry
+Level: 41
+Ability: Slush Rush
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+Adamant Nature
+- Icicle Crash
+- Superpower
+- Aqua Jet
+- Rock Slide
+
 === TRAINER_SILVA ===
 Name: SILVA
 Class: Herald
@@ -20424,55 +20522,6 @@ Adamant Nature
 - Bounce
 - Earthquake
 - Dragon Dance
-
-=== TRAINER_BOBBY ===
-Name: BOBBY
-Class: School Kid
-Pic: Bobby
-Gender: Male
-Music: Male
-Double Battle: No
-AI: Smart Trainer
-
-Vanilluxe @ Icy Rock
-Level: 39
-Ability: Snow Warning
-IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
-Modest Nature
-- Freeze-Dry
-- Flash Cannon
-- Signal Beam
-- Protect
-
-Eiscue
-Level: 40
-Ability: Ice Face
-IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
-Adamant Nature
-- Icicle Crash
-- Liquidation
-- Head Smash
-- Protect
-
-Frosmoth
-Level: 40
-Ability: Shield Dust
-IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
-Timid Nature
-- Ice Beam
-- Bug Buzz
-- Giga Drain
-- Tailwind
-
-Beartic @ Sitrus Berry
-Level: 41
-Ability: Slush Rush
-IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
-Adamant Nature
-- Icicle Crash
-- Superpower
-- Aqua Jet
-- Rock Slide
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

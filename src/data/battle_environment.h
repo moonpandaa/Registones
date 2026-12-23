@@ -529,6 +529,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
     },
 
+    [BATTLE_ENVIRONMENT_SILVAS_SPACE] =
+    {
+        .name = _("Space"),
+        .naturePower = MOVE_METEOR_BEAM,
+        .secretPowerAnimation = gBattleAnimMove_RockThrow,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_ROCK,
+        .camouflageBlend = CAVE_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Rayquaza),
+        .background = ENVIRONMENT_BACKGROUND(Space),
+        .palette = gBattleEnvironmentPalette_Space,
+        .battleIntroSlide = BattleIntroSlide1,
+    },
+
     [BATTLE_ENVIRONMENT_MT_VOR] =
     {
         .name = _("Mt. Vor"),

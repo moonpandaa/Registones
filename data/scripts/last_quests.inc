@@ -82,10 +82,22 @@ LastQuests_EventScript_SilvaAnswer::
 	call_if_eq VAR_RESULT, NO, LastQuests_EventScript_SilvaNo
 	closemessage
 	delay 20
+	msgbox LastQuests_Text_SilvaUp, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_FLY
+	applymovement LOCALID_SKY_PILLAR_SILVA, LastQuests_Movement_Rise
+	applymovement LOCALID_PLAYER, LastQuests_Movement_Rise
+	waitmovement 0
+	fadescreen FADE_TO_WHITE
+	playse SE_M_SAND_TOMB
+	delay 30
+	msgbox LastQuests_Text_SilvaHere, MSGBOX_DEFAULT
+	closemessage
 	cleartrainerflag TRAINER_SILVA
 	trainerbattle_earlyrival TRAINER_SILVA, RIVAL_BATTLE_HEAL_AFTER, LastQuests_Text_SilvaLost, LastQuests_Text_SilvaWon
 	goto_if_eq VAR_RESULT, TRUE, LastQuests_EventScript_SilvaAgain
 	delay 30
+	msgbox LastQuests_Text_SilvaDown, MSGBOX_DEFAULT
 	msgbox LastQuests_Text_Silva5, MSGBOX_DEFAULT
 	closemessage
 	delay 20
@@ -513,6 +525,10 @@ LastQuests_EventScript_EddyHome::
 	msgbox LastQuests_Text_EddyHome, MSGBOX_NPC
 	end
 
+LastQuests_Movement_Rise:
+	jump_in_place_up
+	step_end
+
 LastQuests_Movement_SilvaLeaves:
 	walk_faster_up
 	slide_up
@@ -631,6 +647,26 @@ LastQuests_Text_SilvaNo:
 	.string "…Nobody has ever said no before.\p"
 	.string "And you climbed all the same. Now I'm\n"
 	.string "curious.$"
+
+LastQuests_Text_SilvaUp:
+	.string "Not here. It would break the tower, and\n"
+	.string "somebody down there made it by hand.\p"
+	.string "Hold on to the board. Take one big\n"
+	.string "breath. It won't be enough, but it's\l"
+	.string "polite.$"
+
+LastQuests_Text_SilvaHere:
+	.string "… … …\p"
+	.string "There isn't a sound. There's nothing\n"
+	.string "here to carry one.\p"
+	.string "Whatever has lungs can't breathe. And\n"
+	.string "nobody can hit very hard, where nothing\l"
+	.string "weighs anything.$"
+
+LastQuests_Text_SilvaDown:
+	.string "{PLAYER} is standing on the tower again.\n"
+	.string "There's frost in your eyebrows.\p"
+	.string "You take the best breath of your life.$"
 
 LastQuests_Text_SilvaLost:
 	.string "SILVA: Oh.\p"

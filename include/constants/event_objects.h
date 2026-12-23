@@ -517,6 +517,7 @@ enum
     OBJ_EVENT_GFX_CLYDE, // Registones: the last quests
     OBJ_EVENT_GFX_CARNAGE, // Registones: the last quests
     OBJ_EVENT_GFX_BOB, // Registones: the last quests
+    OBJ_EVENT_GFX_CLINT, // Registones: the last quests
     OBJ_EVENT_GFX_EGO_MAN, // Registones: the ship
     OBJ_EVENT_GFX_ARTHUR, // Registones: the ship
     OBJ_EVENT_GFX_QUILL, // Registones: the ship
@@ -842,6 +843,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_CLYDE                      0x11DB
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
+#define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
 #define OBJ_EVENT_PAL_TAG_EGO_MAN                    0x11C8
 #define OBJ_EVENT_PAL_TAG_ARTHUR                     0x11C7
 #define OBJ_EVENT_PAL_TAG_QUILL                      0x11C6

@@ -15232,6 +15232,14 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_STUNKY
 
 #if P_FAMILY_BRONZOR
+    const u32 gMonFrontPic_BronzorShield[] = INCGFX_U32("graphics/pokemon/bronzor/shield/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_BronzorShield[] = INCGFX_U16("graphics/pokemon/bronzor/shield/normal.pal", ".gbapal");
+    const u32 gMonBackPic_BronzorShield[] = INCGFX_U32("graphics/pokemon/bronzor/shield/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_BronzorShield[] = INCGFX_U16("graphics/pokemon/bronzor/shield/shiny.pal", ".gbapal");
+    const u8 gMonIcon_BronzorShield[] = INCGFX_U8("graphics/pokemon/bronzor/shield/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_BronzorShield[] = INCGFX_COMP("graphics/pokemon/bronzor/shield/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_BronzorShield[] = INCGFX_U16("graphics/pokemon/bronzor/shield/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_BronzorShield[] = INCGFX_U16("graphics/pokemon/bronzor/shield/overworld_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Bronzor[] = INCGFX_U32("graphics/pokemon/bronzor/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Bronzor[] = INCGFX_U16("graphics/pokemon/bronzor/normal.pal", ".gbapal");
     const u32 gMonBackPic_Bronzor[] = INCGFX_U32("graphics/pokemon/bronzor/back.png", ".4bpp.smol");

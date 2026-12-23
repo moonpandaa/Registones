@@ -217,6 +217,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_NAMOOR, // Registones
     TRAINER_PIC_CARNAGE, // Registones
     TRAINER_PIC_BOBBY, // Registones
+    TRAINER_PIC_BOB, // Registones
     TRAINER_PIC_COUNT,
 };
 

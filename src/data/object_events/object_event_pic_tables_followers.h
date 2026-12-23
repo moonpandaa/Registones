@@ -3365,6 +3365,9 @@ static const struct SpriteFrameImage sPicTable_Skuntank[] = {
 #endif //P_FAMILY_STUNKY
 
 #if P_FAMILY_BRONZOR
+static const struct SpriteFrameImage sPicTable_BronzorShield[] = {
+    overworld_ascending_frames(gObjectEventPic_BronzorShield, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Bronzor[] = {
     overworld_ascending_frames(gObjectEventPic_Bronzor, 4, 4),
 };

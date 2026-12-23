@@ -4,6 +4,7 @@ SootopolisCity_PokemonCenter_1F_MapScripts::
 	.byte 0
 
 SootopolisCity_PokemonCenter_1F_OnTransition:
+	call Friends_EventScript_SetUpEisen
 	setrespawn HEAL_LOCATION_SOOTOPOLIS_CITY
 	end
 
