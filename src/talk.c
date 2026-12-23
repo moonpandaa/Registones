@@ -217,8 +217,8 @@ const u8 *Talk_NextPage(const u8 *str)
 
 void Talk_Letter(const u8 *str, u32 character)
 {
-    // No two keys on a keyboard sound quite the same
-    static const s16 sKeys[] = {0, 120, -90, 60, -130, 160, -40};
+    // Each letter hops to one of a few notes that go well together, so people babble instead of tick
+    static const s16 sKeys[] = {0, 2 * 256, -3 * 256, 4 * 256, 0, 2 * 256, -3 * 256};
 
     if (!Talk_IsPage(str) || character == CHAR_SPACE || character == CHAR_ELLIPSIS || IsPlayerTextSpeedInstant())
         return;
