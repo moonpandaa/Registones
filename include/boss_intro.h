@@ -25,6 +25,14 @@ enum
     CARD_THROW, // and are thrown at the screen, which cracks
     CARD_HEX,   // a hex draws itself over the screen
     CARD_SPACE, // the card turns into space, and everything that was written on it floats away
+    CARD_PUMPKIN, // a pumpkin flies at the screen and blows a hole in it. That is the end of the card
+    CARD_ERASE, // the next piece of the card is gone: the name, the VS, what runs behind it, the bar, the panel
+    CARD_GLITCH, // the picture tears for a moment
+    CARD_HACK,  // the boss leaves the card and looks out of the screen itself
+    CARD_CUT,   // the card is cut in two
+    CARD_SMASH, // everything that is written on the card jumps, and lands crooked
+    CARD_LIFT,  // the letters rise and hover
+    CARD_FLICK, // and are thrown off the screen
 };
 
 #define BOSS_LOOP 0xFF

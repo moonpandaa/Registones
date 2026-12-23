@@ -12,6 +12,7 @@
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
+#include "random.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -51,6 +52,21 @@ static const u8 sHex_Order[] = INCBIN_U8("graphics/boss_intros/hex_order.bin"); 
 static const u32 sSpace_Gfx[] = INCGFX_U32("graphics/boss_intros/space.png", ".4bpp.smol");
 static const u16 sSpace_Pal[] = INCGFX_U16("graphics/boss_intros/space.png", ".gbapal");
 static const u16 sSpace_Map[] = INCBIN_U16("graphics/boss_intros/space.bin");
+
+// Pictures: scripts/entrance/card_fx2.py
+static const u32 sPumpkin_Gfx[] = INCGFX_U32("graphics/boss_intros/pumpkin.png", ".4bpp.smol");
+static const u32 sBoom1_Gfx[] = INCGFX_U32("graphics/boss_intros/boom1.png", ".4bpp.smol");
+static const u32 sBoom2_Gfx[] = INCGFX_U32("graphics/boss_intros/boom2.png", ".4bpp.smol");
+static const u32 sBoom3_Gfx[] = INCGFX_U32("graphics/boss_intros/boom3.png", ".4bpp.smol");
+static const u16 sPumpkin_Pal[] = INCGFX_U16("graphics/boss_intros/pumpkin.png", ".gbapal");
+static const u32 sHole_Gfx[] = INCGFX_U32("graphics/boss_intros/hole.png", ".4bpp.smol");
+static const u16 sHole_Pal[] = INCGFX_U16("graphics/boss_intros/hole.png", ".gbapal");
+static const u16 sHole1_Map[] = INCBIN_U16("graphics/boss_intros/hole1.bin");
+static const u16 sHole2_Map[] = INCBIN_U16("graphics/boss_intros/hole2.bin");
+static const u16 sHole3_Map[] = INCBIN_U16("graphics/boss_intros/hole3.bin");
+static const u32 sHacked_Gfx[] = INCGFX_U32("graphics/boss_intros/hacked.png", ".4bpp.smol");
+static const u16 sHacked_Pal[] = INCGFX_U16("graphics/boss_intros/hacked.png", ".gbapal");
+static const u16 sHacked_Map[] = INCBIN_U16("graphics/boss_intros/hacked.bin");
 
 #define PORTRAIT_SIZE       128
 #define PORTRAIT_TILES      (PORTRAIT_SIZE * PORTRAIT_SIZE / 64)
@@ -96,6 +112,7 @@ enum { OBJ_PAL_BOSS, OBJ_PAL_SHADOW, OBJ_PAL_VS, OBJ_PAL_BAR };
 #define FIRST_LETTER_OAM    8
 #define TILE_V              PORTRAIT_TILES
 #define TILE_S              (TILE_V + 64)
+#define TILE_PUMPKIN        PORTRAIT_TILES // the explosion comes right after it
 #define TILE_NAME           (TILE_S + 64)
 #define TILE_TITLE          (TILE_NAME + NAME_LETTERS * 16)
 
@@ -106,6 +123,8 @@ struct CardLetter
 {
     s16 x;      // the middle, in sixteenths of a pixel
     s16 y;
+    s16 homeX;  // where it is printed, in pixels
+    s16 homeY;
     u16 tile;
     u16 angle;
     u16 zoom;   // 0x100 is the normal size
@@ -143,7 +162,19 @@ struct BossCard
     s8 fromX, fromY, toX, toY;       // the boss moves over the card
     u8 stepLength;
     u8 letterCount;
+    u8 letterAct;                    // what happens to the letters, CARD_...
     u16 letterTimer;
+    u8 erased;                       // how many pieces of the card are gone
+    u8 glitchTimer;
+    u8 hidden:1;                     // the boss isn't on the card
+    u8 endBlack:1;                   // no white flash at the end
+    u8 cut:1;
+    u8 hacked:1;
+    u8 linesOn:1;
+    u8 shownLines:1;
+    u16 cutTimer;
+    u16 hackTimer;
+    u32 lines[2][DISPLAY_HEIGHT + 1][4]; // where all four backgrounds are, line by line. The hardware reads one while the other is made
     struct CardLetter letters[MAX_LETTERS];
     struct OamData oam[FIRST_LETTER_OAM + MAX_LETTERS];
 };
@@ -305,7 +336,7 @@ static void PlacePortrait(void)
         s32 y = PORTRAIT_Y + moveY + sCard->shakeY + (i % 4 / 2) * 64 + (shadow ? 3 : 0);
 
         *oam = gDummyOamData;
-        if (x >= DISPLAY_WIDTH || x <= -64 || y >= DISPLAY_HEIGHT || y <= -64 || (shadow && sCard->space))
+        if (sCard->hidden || x >= DISPLAY_WIDTH || x <= -64 || y >= DISPLAY_HEIGHT || y <= -64 || (shadow && sCard->space))
             continue;
         oam->x = x;
         oam->y = y;
@@ -423,6 +454,8 @@ static void AddLetter(s32 x, s32 y, u32 size, u32 tile, u32 palette)
 
     letter->x = x * 16;
     letter->y = y * 16;
+    letter->homeX = x;
+    letter->homeY = y;
     letter->size = size;
     letter->tile = tile;
     letter->palette = palette;
@@ -495,8 +528,32 @@ static void LoadExtraMap(u32 mapBase, const u16 *src)
         map[i] = src[i] | (PAL_EXTRA << 12);
 }
 
+static bool32 CardUsesLetters(void)
+{
+    return CardHasEffect(CARD_THROW) || CardHasEffect(CARD_SPACE) || CardHasEffect(CARD_SMASH) || CardHasEffect(CARD_LIFT);
+}
+
 static void LoadStory(void)
 {
+    if (CardHasEffect(CARD_PUMPKIN))
+    {
+        static const u32 *const sPictures[] = {sPumpkin_Gfx, sBoom1_Gfx, sBoom2_Gfx, sBoom3_Gfx};
+
+        for (u32 i = 0; i < ARRAY_COUNT(sPictures); i++)
+            DecompressDataWithHeaderVram(sPictures[i], (void *)OBJ_VRAM0 + (TILE_PUMPKIN + i * 64) * TILE_SIZE_4BPP);
+        DecompressDataWithHeaderVram(sHole_Gfx, (void *)BG_CHAR_ADDR(CHAR_EXTRA));
+        CpuCopy16(sHole_Pal, &sCard->colors[BG_PLTT_ID(PAL_EXTRA)], PLTT_SIZE_4BPP);
+        CpuCopy16(sPumpkin_Pal, &sCard->colors[OBJ_PLTT_ID(OBJ_PAL_VS)], PLTT_SIZE_4BPP);
+        return;
+    }
+    if (CardHasEffect(CARD_HACK))
+    {
+        DecompressDataWithHeaderVram(sHacked_Gfx, (void *)BG_CHAR_ADDR(CHAR_EXTRA));
+        for (u32 i = 1; i < 16; i++)
+            sCard->colors[BG_PLTT_ID(PAL_EXTRA) + i] = sCard->colors[0]; // nothing to see yet
+        LoadExtraMap(MAP_EXTRA, sHacked_Map);
+        return;
+    }
     if (CardHasEffect(CARD_HEX))
     {
         u32 color = sCard->boss->color;
@@ -520,7 +577,7 @@ static void LoadStory(void)
         LoadExtraMap(MAP_EXTRA, sSpace_Map);
         CpuCopy16(sSpace_Pal, &sCard->colors[BG_PLTT_ID(PAL_EXTRA)], PLTT_SIZE_4BPP);
     }
-    else
+    else if (!CardUsesLetters())
     {
         return;
     }
@@ -545,7 +602,7 @@ static void LoadCard(void)
     InitWindows(sWindowTemplates);
     DeactivateAllTextPrinters();
 
-    if (CardHasEffect(CARD_THROW) || CardHasEffect(CARD_SPACE))
+    if (CardUsesLetters())
         LoadLetters(); // borrows the window of the text, so it comes first
     DrawText();
     CpuCopy32(gWindows[0].tileData, (void *)BG_CHAR_ADDR(1) + BAR_TILE * TILE_SIZE_4BPP, 30 * BAR_HEIGHT * TILE_SIZE_4BPP);
@@ -697,6 +754,304 @@ static void FloatLetters(void)
     }
 }
 
+// From the hand of the boss to the glass. There it ticks, and then there is no glass anymore
+#define PUMPKIN_FLY     24
+#define PUMPKIN_BOOM    (PUMPKIN_FLY + 30)
+#define PUMPKIN_X       120
+#define PUMPKIN_Y       76
+#define ROUND_IS_OVER   30 // from the bang to the end of the card
+
+static bool32 Passes(u32 before, u32 now, u32 moment)
+{
+    return before < moment && now >= moment;
+}
+
+static void MovePumpkin(u32 before, u32 now)
+{
+    struct CardLetter *pumpkin = &sCard->letters[0];
+
+    if (now < PUMPKIN_FLY)
+    {
+        s32 t = now;
+
+        pumpkin->x = (194 + (PUMPKIN_X - 194) * t / PUMPKIN_FLY) * 16;
+        pumpkin->y = (38 + (PUMPKIN_Y - 38) * t / PUMPKIN_FLY - t * (PUMPKIN_FLY - t) / 6) * 16;
+        pumpkin->zoom = 0x60 + (0x1D0 - 0x60) * t * t / (PUMPKIN_FLY * PUMPKIN_FLY);
+        pumpkin->angle = 0x10000 * t / PUMPKIN_FLY;
+        return;
+    }
+    pumpkin->x = PUMPKIN_X * 16;
+    pumpkin->y = PUMPKIN_Y * 16;
+    if (Passes(before, now, PUMPKIN_FLY))
+    {
+        PlaySE(SE_M_VITAL_THROW2);
+        sCard->shakeTimer = 9;
+    }
+    if (now < PUMPKIN_BOOM)
+    {
+        u32 tick = (now - PUMPKIN_FLY) % 10;
+
+        pumpkin->zoom = 0x1D0 + (tick < 5 ? 0x28 : 0);
+        pumpkin->angle = tick < 5 ? 0x300 : -0x300;
+        for (u32 i = 1; i < 3; i++)
+        {
+            if (Passes(before, now, PUMPKIN_FLY + i * 10))
+                PlaySE(SE_PIN);
+        }
+        // it glows from the inside, faster than you'd like
+        CpuCopy16(sPumpkin_Pal, &sCard->colors[OBJ_PLTT_ID(OBJ_PAL_VS)], PLTT_SIZE_4BPP);
+        if (tick < 5)
+        {
+            for (u32 i = 2; i < 7; i++)
+                sCard->colors[OBJ_PLTT_ID(OBJ_PAL_VS) + i] = MixColor(sPumpkin_Pal[i], RGB(31, 30, 20), 7);
+        }
+        return;
+    }
+    now -= PUMPKIN_BOOM;
+    if (before < PUMPKIN_BOOM)
+    {
+        CpuCopy16(sPumpkin_Pal, &sCard->colors[OBJ_PLTT_ID(OBJ_PAL_VS)], PLTT_SIZE_4BPP);
+        PlaySE(SE_M_EXPLOSION);
+        LoadExtraMap(MAP_EXTRA, sHole1_Map);
+        ShowExtraBg(MAP_EXTRA, 0);
+        sCard->flash = 16;
+        sCard->shakeTimer = 40;
+        if (sCard->timer < sCard->cardEnd) // unless somebody already skipped it
+            sCard->timer = sCard->cardEnd - ROUND_IS_OVER;
+        before = 0;
+    }
+    else
+    {
+        before -= PUMPKIN_BOOM;
+    }
+    if (Passes(before, now, 6))
+    {
+        LoadExtraMap(MAP_EXTRA, sHole2_Map);
+        sCard->hidden = TRUE;
+        PlaySE(SE_ICE_BREAK);
+    }
+    if (Passes(before, now, 14))
+    {
+        LoadExtraMap(MAP_EXTRA, sHole3_Map);
+        PlaySE(SE_M_ROCK_THROW);
+    }
+    pumpkin->angle = 0;
+    pumpkin->zoom = 0x1A0 + min(now * 4, 0x60);
+    pumpkin->tile = TILE_PUMPKIN + 64 * min(1 + now / 7, 3);
+    if (now >= 26)
+        sCard->letterCount = 0;
+}
+
+static u32 LetterChance(u32 i, u32 range) // always the same for the same letter
+{
+    return (i * 37 + i * i * 11) % range;
+}
+
+// The bar stays, but nothing is printed on it. The letters are sprites with colors of their own
+static void TakeLettersOffCard(void)
+{
+    u16 *bar = &sCard->colors[BG_PLTT_ID(PAL_BAR)];
+
+    HideVs();
+    bar[BAR_WHITE] = bar[BAR_NAME_SHADOW] = bar[BAR_TITLE] = bar[BAR_TITLE_SHADOW] = bar[BAR_BLACK];
+    sCard->lettersOut = TRUE;
+}
+
+static void SmashLetters(void)
+{
+    for (u32 i = 0; i < sCard->letterCount; i++)
+    {
+        struct CardLetter *letter = &sCard->letters[i];
+        s32 air = i < 2 ? 34 : 18 + LetterChance(i, 14); // how long it is in the air
+        s32 t = min(sCard->letterTimer, air);
+        s32 side = LetterChance(i + 3, 2) ? 1 : -1;
+        s32 tilt = side * (s32)(0x500 + LetterChance(i, 9) * 0xC0);
+
+        letter->x = letter->homeX * 16 + side * (s32)LetterChance(i, 4) * 8 * t / air;
+        letter->y = (letter->homeY + (s32)LetterChance(i + 1, 5) * t / air) * 16 - t * (air - t) * 2;
+        letter->angle = tilt * t / air;
+    }
+}
+
+static void LiftLetters(void)
+{
+    for (u32 i = 0; i < sCard->letterCount; i++)
+    {
+        struct CardLetter *letter = &sCard->letters[i];
+        s32 t = min(sCard->letterTimer, 40);
+        s32 up = (i < 2 ? 14 : 10 + LetterChance(i, 9)) * t * (80 - t) / 1600;
+        u32 swing = sCard->letterTimer * 3 + i * 40;
+
+        letter->x = letter->homeX * 16;
+        letter->y = (letter->homeY - up) * 16 + Sin(swing & 0xFF, 40) * t / 40;
+        letter->angle = Sin((swing + 64) & 0xFF, 0x700) * t / 40;
+    }
+}
+
+static void FlickLetters(void)
+{
+    for (u32 i = 0; i < sCard->letterCount; i++)
+    {
+        struct CardLetter *letter = &sCard->letters[i];
+
+        for (u32 passed = 0; passed < sCard->passed; passed++)
+        {
+            s32 t = (s32)(sCard->letterTimer + passed) - (s32)LetterChance(i, 12);
+
+            if (t > 0 && letter->x > -200 * 16)
+            {
+                letter->x -= t * 12;
+                letter->angle += 0x300;
+            }
+        }
+    }
+}
+
+// Piece after piece turns to black
+
+static void DarkenColors(u32 first, u32 count)
+{
+    for (u32 i = first; i < first + count; i++)
+    {
+        s32 red = GET_R(sCard->colors[i]), green = GET_G(sCard->colors[i]), blue = GET_B(sCard->colors[i]);
+
+        sCard->colors[i] = RGB(max(red - 4, 0), max(green - 4, 0), max(blue - 4, 0));
+    }
+}
+
+static void RunErase(void)
+{
+    if (sCard->erased >= 1) // the name
+    {
+        DarkenColors(BG_PLTT_ID(PAL_BAR) + BAR_WHITE, 2);
+        DarkenColors(BG_PLTT_ID(PAL_BAR) + BAR_TITLE, 2);
+    }
+    if (sCard->erased >= 2)
+        DarkenColors(BG_PLTT_ID(PAL_VS), 16);
+    if (sCard->erased >= 3)
+        DarkenColors(BG_PLTT_ID(PAL_GHOST), 16);
+    if (sCard->erased >= 4)
+    {
+        DarkenColors(BG_PLTT_ID(PAL_BAR), 16);
+        if (sCard->colors[BG_PLTT_ID(PAL_BAR) + BAR_COLOR] == RGB_BLACK)
+            ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG0_ON); // it was in front of the boss's legs
+    }
+    if (sCard->erased >= 5)
+    {
+        DarkenColors(0, 1);
+        DarkenColors(BG_PLTT_ID(PAL_PANEL), 16);
+        DarkenColors(OBJ_PLTT_ID(OBJ_PAL_SHADOW), 16);
+    }
+}
+
+// ROTRON isn't on the card anymore. First there are eyes, then a face around them, line by line
+
+static void StartHack(void)
+{
+    sCard->hidden = sCard->hacked = sCard->endBlack = TRUE;
+    sCard->flash = 10;
+    sCard->glitchTimer = 16;
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_BG0_ON | DISPCNT_BG1_ON);
+    ShowExtraBg(MAP_EXTRA, 2);
+}
+
+static void RunHack(void)
+{
+    u16 *pal = &sCard->colors[BG_PLTT_ID(PAL_EXTRA)];
+    u32 before = sCard->hackTimer, now;
+
+    if (!sCard->hacked)
+        return;
+    now = sCard->hackTimer += sCard->passed;
+    sCard->colors[BG_PLTT_ID(PAL_GHOST) + 1] = RGB(5 + (now / 8) % 2, 0, 1); // the name keeps running behind the face
+    if (Passes(before, now, 14))
+    {
+        pal[1] = sHacked_Pal[1];
+        pal[2] = sHacked_Pal[2];
+        pal[3] = sHacked_Pal[3];
+        pal[12] = sHacked_Pal[12];
+        PlaySE(SE_M_LOCK_ON);
+        sCard->flash = 5;
+    }
+    for (u32 i = 0; i < 6; i++) // the lines come up bright and cool down
+    {
+        s32 age = (s32)now - (s32)(36 + i * 7);
+
+        if (age >= 0)
+            pal[4 + i] = MixColor(sHacked_Pal[4 + i], RGB_WHITE, max(12 - age, 0));
+    }
+    if (now >= 82)
+        pal[10] = MixColor(sHacked_Pal[10], RGB_WHITE, (now / 4) % 3 * 3);
+    if (Passes(before, now, 36))
+        PlaySE(SE_M_CHARGE);
+    if (Passes(before, now, 82) || Passes(before, now, 118))
+    {
+        PlaySE(SE_M_SCREECH);
+        sCard->glitchTimer = 14;
+        sCard->shakeTimer = 10;
+    }
+}
+
+// Tricks with single lines of the screen
+
+#define CUT_LINE    56 // right through the VS
+
+static void RunLines(void)
+{
+    u32 back = sCard->shownLines ^ 1;
+    u16 base[8] = {sCard->barX, -sCard->shakeY, sCard->panelX, 0, sCard->ghostX, sCard->ghostX / 4, 0, -sCard->shakeY};
+    s32 left = 0, tear = 0, slide, gap;
+
+    if (sCard->glitchTimer == 0 && !sCard->cut)
+    {
+        sCard->linesOn = FALSE;
+        return;
+    }
+    if (sCard->cut)
+        sCard->cutTimer += sCard->passed;
+    slide = min(sCard->cutTimer, 20);
+    slide = 16 * slide * (40 - slide) / 400; // fast at first
+    gap = slide / 4;
+    for (s32 y = 0; y <= DISPLAY_HEIGHT; y++)
+    {
+        u16 *line = (u16 *)sCard->lines[back][y];
+
+        memcpy(line, base, sizeof(base));
+        if (sCard->cut)
+        {
+            if (y < CUT_LINE)
+            {
+                line[0] += slide;
+                line[2] += slide;
+            }
+            else if (y < CUT_LINE + gap)
+            {
+                line[0] = line[2] = 256; // nothing there
+            }
+            else
+            {
+                line[0] -= slide;
+                line[1] -= gap;
+                line[2] -= slide;
+                line[3] -= gap;
+            }
+        }
+        if (sCard->glitchTimer != 0)
+        {
+            if (left-- <= 0)
+            {
+                left = Random() % 14;
+                tear = Random() % 3 == 0 ? (s32)(Random() % 48) - 24 : 0;
+            }
+            for (u32 i = 0; i < 8; i += 2)
+                line[i] += tear;
+        }
+    }
+    sCard->glitchTimer -= min(sCard->glitchTimer, sCard->passed);
+    sCard->shownLines = back;
+    sCard->linesOn = TRUE;
+}
+
 // The hex is drawn tile by tile, first round the ring and then inwards. After that light runs along its lines
 #define HEX_DRAWN   70
 #define HEX_COLORS  6
@@ -754,6 +1109,22 @@ static void RunLetters(void)
     {
         FloatLetters();
     }
+    else if (sCard->letterAct == CARD_PUMPKIN)
+    {
+        MovePumpkin(sCard->letterTimer, sCard->letterTimer + sCard->passed);
+    }
+    else if (sCard->letterAct == CARD_SMASH)
+    {
+        SmashLetters();
+    }
+    else if (sCard->letterAct == CARD_LIFT)
+    {
+        LiftLetters();
+    }
+    else if (sCard->letterAct == CARD_FLICK)
+    {
+        FlickLetters();
+    }
     else if (sCard->thrown)
     {
         MoveThrownLetter(LETTER_V, sCard->letterTimer, sCard->letterTimer + sCard->passed);
@@ -771,6 +1142,7 @@ static void VBlankCB_BossCard(void)
 {
     if (sCard != NULL)
     {
+        DmaStop(0);
         SetGpuReg(REG_OFFSET_BG0HOFS, sCard->barX);
         SetGpuReg(REG_OFFSET_BG0VOFS, -sCard->shakeY);
         SetGpuReg(REG_OFFSET_BG1HOFS, sCard->panelX);
@@ -779,6 +1151,12 @@ static void VBlankCB_BossCard(void)
         SetGpuReg(REG_OFFSET_BG2VOFS, sCard->ghostX / 4);
         SetGpuReg(REG_OFFSET_BG3HOFS, sCard->space ? sCard->timer / 4 : 0);
         SetGpuReg(REG_OFFSET_BG3VOFS, -sCard->shakeY);
+        if (sCard->linesOn)
+        {
+            CpuCopy32(sCard->lines[sCard->shownLines][0], (void *)REG_ADDR_BG0HOFS, 16);
+            DmaSet(0, sCard->lines[sCard->shownLines][1], REG_ADDR_BG0HOFS,
+                   ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_SRC_INC | DMA_DEST_RELOAD | DMA_32BIT) << 16) | 4);
+        }
         if (sCard->newTiles)
         {
             DmaCopy32(3, sCard->tiles, OBJ_VRAM0, sizeof(sCard->tiles));
@@ -835,6 +1213,37 @@ static void RunCardSteps(void)
     case CARD_HEX:
         sCard->hex = TRUE;
         ShowExtraBg(MAP_EXTRA, 0);
+        break;
+    case CARD_PUMPKIN:
+        AddLetter(0, 0, 64, TILE_PUMPKIN, OBJ_PAL_VS);
+        sCard->letterAct = CARD_PUMPKIN;
+        sCard->lettersOut = sCard->endBlack = TRUE;
+        sCard->letterTimer = 0;
+        break;
+    case CARD_ERASE:
+        sCard->erased++;
+        sCard->endBlack = TRUE;
+        break;
+    case CARD_GLITCH:
+        sCard->glitchTimer = 10;
+        break;
+    case CARD_HACK:
+        StartHack();
+        break;
+    case CARD_CUT:
+        sCard->cut = TRUE;
+        sCard->flash = 14;
+        PlaySE(SE_M_CUT);
+        break;
+    case CARD_SMASH:
+    case CARD_LIFT:
+    case CARD_FLICK:
+        if (steps[sCard->step].effect == CARD_SMASH)
+            sCard->shakeTimer = SHAKE_TIME + 16;
+        if (steps[sCard->step].effect != CARD_FLICK)
+            TakeLettersOffCard();
+        sCard->letterAct = steps[sCard->step].effect;
+        sCard->letterTimer = 0;
         break;
     }
     if (sCard->boss->cardSteps != NULL && steps[sCard->step].sound != 0)
@@ -933,7 +1342,8 @@ void Task_BossIntro(u8 taskId)
         sCard->portraitX = PORTRAIT_X - sCard->timer / 24 + SlideIn(BOSS_IN, 20, 150);
         sCard->barX = SlideIn(BAR_IN, SLAM - BAR_IN, 256);
         sCard->shakeY = 0;
-        RunSpeedLines();
+        if (sCard->erased < 5)
+            RunSpeedLines();
         if (before < SLAM && sCard->timer >= SLAM)
         {
             PlaySE(SE_M_EXPLOSION);
@@ -956,6 +1366,9 @@ void Task_BossIntro(u8 taskId)
         }
         RunLetters();
         RunHex();
+        RunErase();
+        RunHack();
+        RunLines();
         PlacePortrait();
         PlaceLetters();
         if (sCard->space)
@@ -971,9 +1384,9 @@ void Task_BossIntro(u8 taskId)
             sCard->flash -= min(sCard->flash, sCard->passed);
         }
         else if (sCard->timer <= whiteOut)
-            ShowColors(sCard->timer - sCard->cardEnd, RGB_WHITE);
+            ShowColors(sCard->timer - sCard->cardEnd, sCard->endBlack ? RGB_BLACK : RGB_WHITE);
         else
-            ShowColors(16, sCard->timer < blackOut ? MixColor(RGB_WHITE, RGB_BLACK, (sCard->timer - whiteOut) * 2) : RGB_BLACK);
+            ShowColors(16, sCard->timer < blackOut && !sCard->endBlack ? MixColor(RGB_WHITE, RGB_BLACK, (sCard->timer - whiteOut) * 2) : RGB_BLACK);
 
         if (sCard->timer > blackOut)
         {
@@ -984,6 +1397,7 @@ void Task_BossIntro(u8 taskId)
         break;
     case 3:
         SetVBlankCallback(NULL);
+        DmaStop(0);
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
         TRY_FREE_AND_SET_NULL(sCard);
         DestroyTask(taskId);
