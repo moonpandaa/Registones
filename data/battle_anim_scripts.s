@@ -29054,6 +29054,83 @@ gBattleAnimGeneral_GulpMissile:: @ Tackle anim (placeholder)
 	blendoff
 	end
 
+@ Registones: every light goes out. The dark background itself is drawn by restorebg (DarkenBackgroundInBlackout)
+gBattleAnimGeneral_Blackout::
+	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_MIDDLE
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 16, RGB_BLACK
+	waitforvisualfinish
+	restorebg
+	waitbgfadein
+	end
+
+@ Registones: Darkrai's own move. A black hole opens under the target
+gBattleAnimMove_EventHorizon::
+	createvisualtask AnimTask_AllBattlersInvisibleExceptAttackerAndTarget, 10
+	waitforvisualfinish
+	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_ATTACKER
+	invisible ANIM_TARGET
+	fadetobg BG_EVENT_HORIZON
+	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
+	createsprite gBlackHoleEclipseRedRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 256, 0
+	delay 4
+	createsprite gBlackHoleEclipseRedRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 256, 0
+	delay 4
+	createsprite gBlackHoleEclipseRedRingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 256, 0
+	waitbgfadeout
+	createsprite gBlackHoleEclipseHoleSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0	@ eclipse at target origin
+	delay 16
+	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 53, -19, 1, 2	@ target down and left (instantaneously (last arg))
+	delay 2
+	visible ANIM_TARGET
+	loopsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET, 10, 5
+	createvisualtask AnimTask_RotateMonSpriteToSide, 2, 80, -1024, ANIM_TARGET, 0 	@ spin target around (80 (time), -1024 (rot speed))
+	createsprite gBlackHoleEclipseBlueRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, ANIM_TARGET, 0, 48			@ target back to origin (slowly)
+	createsprite gBlackHoleEclipseBlueRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 12
+	invisible ANIM_TARGET
+	delay 8
+	createsprite gBlackHoleEclipseBlueRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseRedRingInwardsSpriteTemplate, ANIM_ATTACKER, 40, 0, 0, ANIM_TARGET, 0
+	delay 8
+	createsprite gBlackHoleEclipseHoleShrinkSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, ANIM_TARGET, 0
+	waitforvisualfinish
+	unloadspritegfx ANIM_TAG_THIN_RING
+	unloadspritepal ANIM_TAG_THIN_RING
+	unloadspritegfx ANIM_TAG_ICE_CHUNK
+	unloadspritepal ANIM_TAG_ICE_CHUNK
+	createsprite gTargetTwinkleSpriteTemplate, ANIM_ATTACKER, 13, 0, 0, ANIM_TARGET @detect star
+	delay 2
+	unloadspritegfx ANIM_TAG_VERTICAL_HEX @red
+	unloadspritepal ANIM_TAG_VERTICAL_HEX @red
+	unloadspritegfx ANIM_TAG_SHADOW_BALL
+	unloadspritepal ANIM_TAG_SHADOW_BALL
+	unloadspritegfx ANIM_TAG_BLACK_BALL_2
+	unloadspritepal ANIM_TAG_BLACK_BALL_2
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, (F_PAL_BG | F_PAL_BATTLERS_2), 1, 0, 16, RGB_WHITE	@ bg to white pal
+	call BlackHoleEclipseExplosion
+	waitforvisualfinish
+	delay 8
+	invisible ANIM_TARGET
+	createvisualtask AnimTask_RotateMonSpriteToSide, 2, 1, 0, ANIM_TARGET, 1	@ fix rotation
+	invisible ANIM_TARGET
+	delay 1
+	waitforvisualfinish
+	call ResetFromWhiteScreen
+	end
+
 gBattleAnimGeneral_StrongWinds::
 	playsewithpan SE_M_GUST, SOUND_PAN_MIDDLE
 	createvisualtask AnimTask_BlendParticle, 5, ANIM_TAG_FLYING_DIRT, 0, 12, 12, RGB(20, 20, 20)

@@ -3461,6 +3461,9 @@ static const u16 sHeavyRainIndicatorPal[] = INCGFX_U16("graphics/battle_interfac
 static const u32 sStrongWindIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators/strong_wind.png", ".4bpp.smol");
 static const u16 sStrongWindIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators/strong_wind.png", ".gbapal");
 
+static const u32 sBlackoutIndicatorGfx[] = INCGFX_U32("graphics/battle_interface/weather_indicators/blackout.png", ".4bpp.smol");
+static const u16 sBlackoutIndicatorPal[] = INCGFX_U16("graphics/battle_interface/weather_indicators/blackout.png", ".gbapal");
+
 static const struct CompressedSpriteSheet sSpriteSheet_WeatherIndicators[] =
 {
     [BATTLE_WEATHER_RAIN - 1]          = {sRainIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
@@ -3472,7 +3475,8 @@ static const struct CompressedSpriteSheet sSpriteSheet_WeatherIndicators[] =
     [BATTLE_WEATHER_HAIL - 1]          = {sHailIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_SNOW - 1]          = {sSnowIndicatorGfx,       0x200, TAG_WEATHER_INDICATOR_GFX},
     [BATTLE_WEATHER_FOG - 1]           = {sFogIndicatorGfx,        0x200, TAG_WEATHER_INDICATOR_GFX},
-    [BATTLE_WEATHER_STRONG_WINDS - 1]  = {sStrongWindIndicatorGfx, 0x200, TAG_WEATHER_INDICATOR_GFX}
+    [BATTLE_WEATHER_STRONG_WINDS - 1]  = {sStrongWindIndicatorGfx, 0x200, TAG_WEATHER_INDICATOR_GFX},
+    [BATTLE_WEATHER_BLACKOUT - 1]      = {sBlackoutIndicatorGfx,   0x200, TAG_WEATHER_INDICATOR_GFX},
 };
 
 static const struct SpritePalette sSpritePalette_WeatherIndicators[] =
@@ -3486,7 +3490,8 @@ static const struct SpritePalette sSpritePalette_WeatherIndicators[] =
     [BATTLE_WEATHER_HAIL - 1]          = {sHailIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_SNOW - 1]          = {sSnowIndicatorPal,       TAG_WEATHER_INDICATOR_PAL},
     [BATTLE_WEATHER_FOG - 1]           = {sFogIndicatorPal,        TAG_WEATHER_INDICATOR_PAL},
-    [BATTLE_WEATHER_STRONG_WINDS - 1]  = {sStrongWindIndicatorPal, TAG_WEATHER_INDICATOR_PAL}
+    [BATTLE_WEATHER_STRONG_WINDS - 1]  = {sStrongWindIndicatorPal, TAG_WEATHER_INDICATOR_PAL},
+    [BATTLE_WEATHER_BLACKOUT - 1]      = {sBlackoutIndicatorPal,   TAG_WEATHER_INDICATOR_PAL},
 };
 
 static const struct OamData sOamData_WeatherIndicator =

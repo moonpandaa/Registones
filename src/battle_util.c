@@ -289,6 +289,18 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .animation = B_ANIM_STRONG_WINDS,
         .type = BATTLE_WEATHER_STRONG_WINDS,
     },
+
+    [BATTLE_WEATHER_BLACKOUT] = // Registones: the VOID
+    {
+        .flag = B_WEATHER_BLACKOUT,
+        .rock = HOLD_EFFECT_NONE,
+        .abilityStartMessage = B_MSG_STARTED_BLACKOUT,
+        .moveStartMessage = B_MSG_STARTED_THE_BLACKOUT,
+        .endMessage = B_MSG_WEATHER_END_BLACKOUT,
+        .continuesMessage = B_MSG_WEATHER_TURN_BLACKOUT,
+        .animation = B_ANIM_BLACKOUT,
+        .type = BATTLE_WEATHER_BLACKOUT,
+    },
 };
 
 enum BattleWeather GetBattleWeather(u32 weather)
@@ -3220,6 +3232,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         case ABILITY_DROUGHT:
         case ABILITY_ORICHALCUM_PULSE:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SUN, gLastUsedAbility))
+                effect++;
+            break;
+        case ABILITY_ECLIPSE: // Registones: Darkrai
+            if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_BLACKOUT, gLastUsedAbility))
                 effect++;
             break;
         case ABILITY_SNOW_WARNING:
@@ -7686,6 +7702,8 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
         return UQ_4_12(1.0);// This early exit helps limit AI thinking time
     if (GetMoveEffect(ctx->move) == EFFECT_HYDRO_STEAM && (attackerWeather & B_WEATHER_SUN))
         return UQ_4_12(1.5);
+    if (ctx->weather & B_WEATHER_BLACKOUT) // Registones
+        return (ctx->moveType == TYPE_DARK) ? UQ_4_12(1.5) : UQ_4_12(1.0);
     if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_UTILITY_UMBRELLA)
         return UQ_4_12(1.0);
 
@@ -8453,6 +8471,8 @@ static bool32 IsCriticalHit(struct DamageContext *ctx)
         isCrit = RandomChance(RNG_CRITICAL_HIT, critChance, 256);
     else if (GetConfig(B_CRIT_CHANCE) == GEN_2)
         isCrit = RandomChance(RNG_CRITICAL_HIT, GetCriticalHitOdds(critChance), 256);
+    else if (ctx->move == MOVE_EVENT_HORIZON && critChance == 0)
+        isCrit = RandomChance(RNG_CRITICAL_HIT, 1, 5); // Registones: 20%
     else
         isCrit = RandomChance(RNG_CRITICAL_HIT, 1, GetCriticalHitOdds(critChance));
 
@@ -11117,6 +11137,9 @@ u32 GetTotalAccuracy(struct BattleCalcValues *cv, u32 weather)
 
     if (weather & B_WEATHER_FOG)
         calc = (calc * 60) / 100; // modified by 3/5
+
+    if (weather & B_WEATHER_BLACKOUT && !IS_BATTLER_OF_TYPE(battlerAtk, TYPE_DARK)) // Registones
+        calc = (calc * 90) / 100;
 
     return calc;
 }

@@ -47,14 +47,18 @@ Arena_EventScript_OutsideNo::
 	end
 
 Arena_EventScript_PicnicCenturion::
+	goto_if_ge VAR_POST_GAME_STATE, 25, Void_EventScript_PicnicAfter
+	goto_if_eq VAR_POST_GAME_STATE, 24, Void_EventScript_PicnicCenturion
 	msgbox Arena_Text_Town_Picnic, MSGBOX_NPC
 	end
 
 Arena_EventScript_PicnicFourth::
+	goto_if_eq VAR_POST_GAME_STATE, 24, Void_EventScript_PicnicFourth
 	msgbox Arena_Text_Town_PicnicFourth, MSGBOX_NPC
 	end
 
 Arena_EventScript_PicnicSilver::
+	goto_if_eq VAR_POST_GAME_STATE, 24, Void_EventScript_PicnicSilver
 	msgbox Arena_Text_Town_PicnicSilver, MSGBOX_NPC
 	end
 

@@ -982,6 +982,8 @@ extern const u8 gBattleAnimGeneral_RestoreBg[];
 extern const u8 gBattleAnimGeneral_TotemFlare[];
 extern const u8 gBattleAnimGeneral_GulpMissile[];
 extern const u8 gBattleAnimGeneral_StrongWinds[];
+extern const u8 gBattleAnimGeneral_Blackout[];
+extern const u8 gBattleAnimMove_EventHorizon[];
 extern const u8 gBattleAnimGeneral_PrimalReversion[];
 extern const u8 gBattleAnimGeneral_AquaRingHeal[];
 extern const u8 gBattleAnimGeneral_BeakBlastSetUp[];

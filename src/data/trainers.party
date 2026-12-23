@@ -21890,6 +21890,76 @@ Naive Nature
 - Thunderbolt
 - Shadow Ball
 
+=== TRAINER_BOBS_SHADOW ===
+Name: SHADOW
+Class: The Void
+Pic: The Void
+Gender: Male
+Music: Suspicious
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Grimmsnarl (M) @ Light Clay
+Level: 95
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Umbreon @ Leftovers
+Level: 95
+Ability: Synchronize
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Foul Play
+- Moonlight
+- Toxic
+- Protect
+
+Krookodile @ Choice Scarf
+Level: 96
+Ability: Moxie
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Earthquake
+- Knock Off
+- Stone Edge
+- Close Combat
+
+Spiritomb @ Sitrus Berry
+Level: 96
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Dark Pulse
+- Shadow Ball
+- Will-O-Wisp
+- Pain Split
+
+Hydreigon @ Life Orb
+Level: 97
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Draco Meteor
+- Dark Pulse
+- Fire Blast
+- Flash Cannon
+
+Darkrai @ Focus Sash
+Level: 98
+Ability: Eclipse
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Event Horizon
+- Ice Beam
+- Sludge Bomb
+- Nasty Plot
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -28167,6 +28237,77 @@ Naive Nature
 - Close Combat
 - Thunderbolt
 - Shadow Ball
+
+=== TRAINER_BOBS_SHADOW ===
+Name: SHADOW
+Class: The Void
+Pic: The Void
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Grimmsnarl (M) @ Light Clay
+Level: 95
+Ability: Prankster
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Thunder Wave
+
+Umbreon @ Leftovers
+Level: 95
+Ability: Synchronize
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Calm Nature
+- Foul Play
+- Moonlight
+- Toxic
+- Protect
+
+Krookodile @ Choice Scarf
+Level: 96
+Ability: Moxie
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Earthquake
+- Knock Off
+- Stone Edge
+- Close Combat
+
+Spiritomb @ Sitrus Berry
+Level: 96
+Ability: Infiltrator
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Dark Pulse
+- Shadow Ball
+- Will-O-Wisp
+- Pain Split
+
+Hydreigon @ Life Orb
+Level: 97
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Draco Meteor
+- Dark Pulse
+- Fire Blast
+- Flash Cannon
+
+Darkrai @ Focus Sash
+Level: 98
+Ability: Eclipse
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Event Horizon
+- Ice Beam
+- Sludge Bomb
+- Nasty Plot
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

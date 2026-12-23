@@ -11456,6 +11456,7 @@ static const struct LevelUpMove sManaphyLevelUpLearnset[] = {
 
 #if P_FAMILY_DARKRAI
 static const struct LevelUpMove sDarkraiLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_EVENT_HORIZON),
     LEVEL_UP_MOVE( 1, MOVE_DISABLE),
     LEVEL_UP_MOVE(11, MOVE_QUICK_ATTACK),
     LEVEL_UP_MOVE(20, MOVE_HYPNOSIS),

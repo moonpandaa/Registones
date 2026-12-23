@@ -661,6 +661,11 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
         COMPOUND_STRING("Strong Winds"),
         COMPOUND_STRING("The power of moves that are super effective against Flying-type Pokémon is decreased.")
     },
+    [INFO_BLACKOUT] =
+    {
+        COMPOUND_STRING("Blackout"),
+        COMPOUND_STRING("Boosts Dark-type moves by 50% and makes Dark types 50% faster. Everyone else is a little less accurate.")
+    },
     [INFO_PSYCHIC_TERRAIN] =
     {
         COMPOUND_STRING("Psychic Terrain"),
@@ -2474,6 +2479,7 @@ static enum BattleInfoLabels GetStatusEffectFromWeather(void)
     case BATTLE_WEATHER_SNOW:          return INFO_SNOW;
     case BATTLE_WEATHER_FOG:           return INFO_FOG;
     case BATTLE_WEATHER_STRONG_WINDS:  return INFO_STRONG_WINDS;
+    case BATTLE_WEATHER_BLACKOUT:      return INFO_BLACKOUT;
     case BATTLE_WEATHER_COUNT:         return INFO_NONE;
     }
 

@@ -1505,6 +1505,7 @@ const struct BattleAnimBackground gBattleAnimBackgroundTable[] =
     [BG_BLOOM_DOOM]                = {gBattleAnimBgImage_BloomDoom,               gBattleAnimBgPalette_BloomDoom,               gBattleAnimBgTilemap_BloomDoom},
     [BG_SHATTERED_PSYCHE]          = {gBattleAnimBgImage_ShatteredPsyche,         gBattleAnimBgPalette_ShatteredPsyche,         gBattleAnimBgTilemap_ShatteredPsyche},
     [BG_TWINKLE_TACKLE]            = {gBattleAnimBgImage_TwinkleTackle,           gBattleAnimBgPalette_TwinkleTackle,           gBattleAnimBgTilemap_TwinkleTackle},
+    [BG_EVENT_HORIZON]             = {gBattleAnimBgImage_BlackholeEclipse,        gBattleAnimBgPalette_EventHorizon,            gBattleAnimBgTilemap_BlackholeEclipse},
     [BG_BLACK_HOLE_ECLIPSE]        = {gBattleAnimBgImage_BlackholeEclipse,        gBattleAnimBgPalette_BlackholeEclipse,        gBattleAnimBgTilemap_BlackholeEclipse},
     [BG_SOULSTEALING_7STAR_STRIKE] = {gBattleAnimBgImage_SoulStealing7StarStrike, gBattleAnimBgPalette_SoulStealing7StarStrike, gBattleAnimBgTilemap_SoulStealing7StarStrike},
     [BG_MALICIOUS_MOONSAULT]       = {gBattleAnimBgImage_MaliciousMoonsault,      gBattleAnimBgPalette_MaliciousMoonsault,      gBattleAnimBgTilemap_MaliciousMoonsault},

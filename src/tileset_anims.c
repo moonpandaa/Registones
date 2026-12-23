@@ -1040,6 +1040,15 @@ void InitTilesetAnim_HouseAtTheEnd(void)
 }
 // end of HouseAtTheEnd
 
+// Blacklist room: TheVoid
+static const u16 sBlacklistRoomFrames_TheVoid[] = INCGFX_U16("data/tilesets/primary/the_void/anim.png", ".4bpp");
+
+void InitTilesetAnim_TheVoid(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_TheVoid, 214, 4, 12);
+}
+// end of TheVoid
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

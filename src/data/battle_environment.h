@@ -965,6 +965,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_THEVOID] =
+    {
+        .name = _("The Void"),
+        .naturePower = MOVE_NIGHT_SHADE,
+        .secretPowerAnimation = gBattleAnimMove_NightShade,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_DARK,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceThevoid),
+        .palette = gBattleEnvironmentPalette_PlaceThevoid,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

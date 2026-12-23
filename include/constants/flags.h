@@ -1240,9 +1240,9 @@
 #define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
 #define FLAG_SIGNED_THE_GUEST_BOOK          0x4A0 // Registones: you put your name in HIS book
 #define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
-#define FLAG_UNUSED_0x4A2                                           0x4A2 // Unused Flag
-#define FLAG_UNUSED_0x4A3                                           0x4A3 // Unused Flag
-#define FLAG_UNUSED_0x4A4                                           0x4A4 // Unused Flag
+#define FLAG_BOB_IS_BACK                    0x4A2 // Registones: set for one map load: BOB wakes up by the fountain
+#define FLAG_SAW_THE_GARDEN                 0x4A3 // Registones: you have reached the VOID once
+#define FLAG_GOT_DARKRAI                    0x4A4 // Registones: it wanted to go with somebody
 #define FLAG_UNUSED_0x4A5                                           0x4A5 // Unused Flag
 #define FLAG_UNUSED_0x4A6                                           0x4A6 // Unused Flag
 #define FLAG_UNUSED_0x4A7                                           0x4A7 // Unused Flag

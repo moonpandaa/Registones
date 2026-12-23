@@ -1469,6 +1469,31 @@ const struct Tileset gTileset_HouseAtTheEndFar =
 
 // end of HouseAtTheEnd
 
+// Blacklist room: TheVoid
+const struct Tileset gTileset_TheVoid =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_TheVoid,
+    .palettes = gTilesetPalettes_TheVoid,
+    .metatiles = gMetatiles_TheVoid,
+    .metatileAttributes = gMetatileAttributes_TheVoid,
+    .callback = InitTilesetAnim_TheVoid,
+};
+
+const struct Tileset gTileset_TheVoidFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_TheVoidFar,
+    .palettes = gTilesetPalettes_TheVoidFar,
+    .metatiles = gMetatiles_TheVoidFar,
+    .metatileAttributes = gMetatileAttributes_TheVoidFar,
+    .callback = NULL,
+};
+
+// end of TheVoid
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

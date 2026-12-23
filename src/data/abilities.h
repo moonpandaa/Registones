@@ -2748,4 +2748,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Regrows a little every turn."),
         .aiRating = 8,
     },
+
+    [ABILITY_ECLIPSE] =
+    {
+        .name = _("Eclipse"),
+        .description = COMPOUND_STRING("Turns out every light."),
+        .aiRating = 9,
+    },
 };

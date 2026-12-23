@@ -1067,6 +1067,16 @@ void AnimateFlash(u8 newFlashLevel)
 {
     u8 curFlashLevel = GetFlashLevel();
     bool8 fullBrightness = FALSE;
+    // The circle can only grow step by step. Lights that go out do so at once
+    if (newFlashLevel > curFlashLevel)
+    {
+        WriteFlashScanlineEffectBuffer(newFlashLevel);
+        if (curFlashLevel == 0)
+            ScanlineEffect_SetParams(sFlashEffectParams);
+        StartWaitForFlashUpdate();
+        LockPlayerFieldControls();
+        return;
+    }
     if (newFlashLevel == 0)
         fullBrightness = TRUE;
     StartUpdateFlashLevelEffect(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[curFlashLevel], sFlashLevelToRadius[newFlashLevel], fullBrightness, 1);

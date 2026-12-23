@@ -874,6 +874,30 @@ static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
     return BATTLE_ENVIRONMENT_PLAIN;
 }
 
+static EWRAM_DATA bool8 sBackgroundIsDark = FALSE;
+
+// Registones: BLACKOUT weather. The Pokémon stay bright, the world behind them doesn't
+static void DarkenBackgroundInBlackout(void)
+{
+    u32 i;
+
+    sBackgroundIsDark = (gBattleWeather & B_WEATHER_BLACKOUT) != 0;
+    if (!sBackgroundIsDark)
+        return;
+
+    for (i = BG_PLTT_ID(2); i < BG_PLTT_ID(5); i++)
+    {
+        u32 color = gPlttBufferUnfaded[i];
+        gPlttBufferUnfaded[i] = gPlttBufferFaded[i] = RGB2(GET_R(color) / 5, GET_G(color) / 6, GET_B(color) * 2 / 7);
+    }
+}
+
+// The weather has changed: does the background still need to be drawn again?
+bool32 IsBattleBackgroundRightForWeather(void)
+{
+    return sBackgroundIsDark == ((gBattleWeather & B_WEATHER_BLACKOUT) != 0);
+}
+
 static void LoadBattleEnvironmentPalette(u16 environment)
 {
     LoadPalette(gBattleEnvironmentInfo[environment].palette, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
@@ -884,6 +908,7 @@ static void LoadBattleEnvironmentPalette(u16 environment)
             TintPalettesWithStoneHue(BG_PLTT_ID(2), 3 * 16, FALSE);
         GreyOutBattleBackground(BG_PLTT_ID(2), 3 * 16);
     }
+    DarkenBackgroundInBlackout();
 }
 
 // Loads the initial battle environment.
@@ -989,6 +1014,7 @@ static const struct {
     {MAP_STRONGHOLD_RUNNING, BATTLE_ENVIRONMENT_RUNNING},
     {MAP_CENTURIONS_ARENA, BATTLE_ENVIRONMENT_ARENA},
     {MAP_HOUSE_AT_THE_END, BATTLE_ENVIRONMENT_LASTPAGE},
+    {MAP_THE_VOID, BATTLE_ENVIRONMENT_THEVOID},
     {MAP_SS_TIDAL_LOWER_DECK, BATTLE_ENVIRONMENT_SHIP},
     {MAP_SS_TIDAL_ROOMS, BATTLE_ENVIRONMENT_SHIP},
     {MAP_SS_TIDAL_CORRIDOR, BATTLE_ENVIRONMENT_SHIP},

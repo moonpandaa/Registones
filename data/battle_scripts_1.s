@@ -3357,6 +3357,9 @@ BattleScript_ShedSkinActivates::
 	return
 
 BattleScript_ActivateWeatherAbilities:
+	jumpifbackgroundisright BattleScript_ActivateWeatherAbilities_Start
+	playanimation BS_BATTLER_0, B_ANIM_RESTORE_BG @ Registones: a BLACKOUT started or stopped
+BattleScript_ActivateWeatherAbilities_Start:
 	saveattacker
 	savetarget
 	tryboosterenergy ON_WEATHER
@@ -4585,7 +4588,7 @@ BattleScript_AnnounceAirLockCloudNine::
 BattleScript_ActivateTeraformZero::
 	call BattleScript_AbilityPopUp
 	waitmessage B_WAIT_TIME_LONG
-	jumpifhalfword CMP_COMMON_BITS, gBattleWeather, B_WEATHER_ANY, BattleScript_ActivateTeraformZero_RemoveWeather
+	jumpifhalfword CMP_COMMON_BITS, gBattleWeather, B_WEATHER_ANY | B_WEATHER_BLACKOUT, BattleScript_ActivateTeraformZero_RemoveWeather
 	jumpifterrain CMP_NOT_EQUAL, B_TERRAIN_NONE, BattleScript_ActivateTeraformZero_RemoveTerrain
 	goto BattleScript_ActivateTeraformZero_Ret
 BattleScript_ActivateTeraformZeroRemovesOnlyTerrain::

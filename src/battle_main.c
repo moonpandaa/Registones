@@ -441,6 +441,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_COLONEL] =              { _("COLONEL"), 40, BALL_ULTRA },
     [TRAINER_CLASS_MERC] =                 { _("PROTAGONIST"), 20, BALL_LUXURY },
     [TRAINER_CLASS_CAPTAIN] =              { _("CAPTAIN"), 60, BALL_LUXURY },
+    [TRAINER_CLASS_THE_VOID] =             { _("BOB'S"), 120, BALL_DUSK },
     [TRAINER_CLASS_YOUNG_ONE] =            { _("YOUNG ONE"), 120, BALL_PREMIER },
     [TRAINER_CLASS_CENTURION] =            { _("CENTURION"), 120, BALL_ULTRA },
     [TRAINER_CLASS_GLADIATOR] =            { _("GLADIATOR"), 60, BALL_GREAT },
@@ -545,6 +546,7 @@ void CB2_InitBattle(void)
 
 static void CB2_InitBattleInternal(void)
 {
+    gBattleWeather = B_WEATHER_NONE; // Registones: or a BLACKOUT that ended the last battle darkens this one
     s32 i;
 
     SetHBlankCallback(NULL);
@@ -4467,6 +4469,9 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
     else if (ability == ABILITY_SLUSH_RUSH  && weather & B_WEATHER_ICY_ANY)
         speed *= 2;
 
+    if (weather & B_WEATHER_BLACKOUT && IS_BATTLER_OF_TYPE(battler, TYPE_DARK)) // Registones
+        speed = (speed * 150) / 100;
+
     // other abilities
     if (ability == ABILITY_QUICK_FEET && gBattleMons[battler].status1 & STATUS1_ANY)
         speed = (speed * 150) / 100;
@@ -5178,6 +5183,7 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_SUBSTITUTE:
         case TRAINER_CLASS_COLONEL:
         case TRAINER_CLASS_CAPTAIN:
+        case TRAINER_CLASS_THE_VOID:
         case TRAINER_CLASS_YOUNG_ONE:
         case TRAINER_CLASS_CENTURION:
         case TRAINER_CLASS_IMMORTAL:

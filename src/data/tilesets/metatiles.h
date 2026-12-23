@@ -415,6 +415,15 @@ const u16 gMetatileAttributes_HouseAtTheEndFar[] = INCBIN_U16("data/tilesets/sec
 
 // end of HouseAtTheEnd
 
+// Blacklist room: TheVoid
+const u16 gMetatiles_TheVoid[] = INCBIN_U16("data/tilesets/primary/the_void/metatiles.bin");
+const u16 gMetatileAttributes_TheVoid[] = INCBIN_U16("data/tilesets/primary/the_void/metatile_attributes.bin");
+
+const u16 gMetatiles_TheVoidFar[] = INCBIN_U16("data/tilesets/secondary/the_void/metatiles.bin");
+const u16 gMetatileAttributes_TheVoidFar[] = INCBIN_U16("data/tilesets/secondary/the_void/metatile_attributes.bin");
+
+// end of TheVoid
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

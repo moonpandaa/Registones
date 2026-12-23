@@ -956,6 +956,12 @@
 	.4byte \ptr
 	.endm
 
+	@ Registones: has a BLACKOUT just started or stopped?
+	.macro jumpifbackgroundisright ptr:req
+	callnative BS_JumpIfBackgroundIsRight
+	.4byte \ptr
+	.endm
+
 	.macro jumpifcantloseitem ptr:req
 	callnative BS_JumpIfCantLoseItem
 	.4byte \ptr

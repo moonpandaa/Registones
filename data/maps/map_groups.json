@@ -157,7 +157,8 @@
     "StrongholdStopped",
     "StrongholdRunning",
     "CenturionsArena",
-    "HouseAtTheEnd"
+    "HouseAtTheEnd",
+    "TheVoid"
   ],
   "gMapGroup_IndoorOldale": [
     "OldaleTown_House1",

@@ -349,6 +349,9 @@ extern const u32 gBattleEnvironmentTilemap_PlaceArena[];
 extern const u32 gBattleEnvironmentTiles_PlaceLastpage[];
 extern const u16 gBattleEnvironmentPalette_PlaceLastpage[];
 extern const u32 gBattleEnvironmentTilemap_PlaceLastpage[];
+extern const u32 gBattleEnvironmentTiles_PlaceThevoid[];
+extern const u16 gBattleEnvironmentPalette_PlaceThevoid[];
+extern const u32 gBattleEnvironmentTilemap_PlaceThevoid[];
 // PLACES END
 extern const u32 gBattleEnvironmentTiles_Space[];
 extern const u16 gBattleEnvironmentPalette_Space[];
@@ -3137,6 +3140,7 @@ extern const u32 gBattleAnimBgTilemap_Aeroblast[];
 extern const u16 gBattleAnimBgPalette_AuraSphere[];
 extern const u32 gBattleAnimBgImage_BlackholeEclipse[];
 extern const u16 gBattleAnimBgPalette_BlackholeEclipse[];
+extern const u16 gBattleAnimBgPalette_EventHorizon[];
 extern const u32 gBattleAnimBgTilemap_BlackholeEclipse[];
 extern const u32 gBattleAnimBgImage_BloomDoom[];
 extern const u16 gBattleAnimBgPalette_BloomDoom[];

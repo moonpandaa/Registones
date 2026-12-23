@@ -83,7 +83,9 @@ u32 GetPostGameLevelCap(void)
         return 94;
     if (VarGet(VAR_POST_GAME_STATE) < 23)
         return 96;
-    return 98;
+    if (VarGet(VAR_POST_GAME_STATE) < 25)
+        return 98;
+    return 100;
 }
 
 // Script use: specialvar VAR_RESULT, CountCaughtRegis. STR_VAR_1 = how many came along, STR_VAR_2 = how many are still out there

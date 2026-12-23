@@ -160,6 +160,7 @@ Nate_EventScript_TryAgain::
 
 Nate_EventScript_Living::
 	faceplayer
+	goto_if_ge VAR_POST_GAME_STATE, 25, Void_EventScript_Nate
 	msgbox Nate_Text_Living, MSGBOX_DEFAULT
 	release
 	end

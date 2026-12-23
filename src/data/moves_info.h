@@ -23017,6 +23017,28 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Crunch,
     },
 
+    [MOVE_EVENT_HORIZON] =
+    {
+        .name = COMPOUND_STRING("Event Horizon"),
+        .description = COMPOUND_STRING(
+            "Not even light gets out.\n"
+            "Lands a critical hit easily."),
+        .effect = EFFECT_HIT,
+        .power = 120,
+        .type = TYPE_DARK,
+        .accuracy = 80,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .metronomeBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_WHEN_LATER,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_EventHorizon,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

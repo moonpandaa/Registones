@@ -32,6 +32,11 @@ static const u16 sRail_Pal[] = INCGFX_U16("graphics/still_pictures/rail.png", ".
 static const u32 sRailAlone_Gfx[] = INCGFX_U32("graphics/still_pictures/rail_alone.png", ".4bpp.smol");
 static const u16 sRailAlone_Pal[] = INCGFX_U16("graphics/still_pictures/rail_alone.png", ".gbapal");
 
+static const u32 sGoldMan_Gfx[] = INCGFX_U32("graphics/still_pictures/gold_man.png", ".4bpp.smol");
+static const u16 sGoldMan_Pal[] = INCGFX_U16("graphics/still_pictures/gold_man.png", ".gbapal");
+static const u32 sVoid_Gfx[] = INCGFX_U32("graphics/still_pictures/void.png", ".4bpp.smol");
+static const u16 sVoid_Pal[] = INCGFX_U16("graphics/still_pictures/void.png", ".gbapal");
+
 static const struct
 {
     const u32 *gfx;
@@ -46,6 +51,8 @@ static const struct
     {sRedDrop_Gfx, sRedDrop_Pal},
     {sRail_Gfx, sRail_Pal},
     {sRailAlone_Gfx, sRailAlone_Pal},
+    {sGoldMan_Gfx, sGoldMan_Pal},
+    {sVoid_Gfx, sVoid_Pal},
 };
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up

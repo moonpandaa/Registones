@@ -356,6 +356,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Arena_EventScript_PicnicSilver",
       "flag": "FLAG_TEMP_12"
+    },
+    {
+      "local_id": "LOCALID_VOID_GOLD",
+      "graphics_id": "OBJ_EVENT_GFX_BOB_GOLD",
+      "x": 25,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Void_EventScript_Gold",
+      "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_VOID_HOLE",
+      "graphics_id": "OBJ_EVENT_GFX_THE_VOID",
+      "x": 25,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Void_EventScript_Hole",
+      "flag": "FLAG_TEMP_18"
+    },
+    {
+      "local_id": "LOCALID_VOID_BOB",
+      "graphics_id": "OBJ_EVENT_GFX_BOB",
+      "x": 25,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_TEMP_19"
+    },
+    {
+      "local_id": "LOCALID_VOID_TOWN_JAMES",
+      "graphics_id": "OBJ_EVENT_GFX_JAMES",
+      "x": 24,
+      "y": 39,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Void_EventScript_TownJames",
+      "flag": "FLAG_TEMP_14"
     }
   ],
   "warp_events": [

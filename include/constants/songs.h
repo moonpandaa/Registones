@@ -588,6 +588,8 @@
 #define MUS_RS_VS_CENTURION         645
 #define MUS_RS_LAST_HOUSE           646
 #define MUS_RS_VS_NATE              647
+#define MUS_RS_THE_VOID             648
+#define MUS_RS_VS_VOID              649
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

@@ -654,6 +654,8 @@ gSongTable::
 	song mus_rs_vs_centurion, MUSIC_PLAYER_BGM, 0
 	song mus_rs_last_house, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_nate, MUSIC_PLAYER_BGM, 0
+	song mus_rs_the_void, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_void, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

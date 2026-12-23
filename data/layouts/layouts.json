@@ -9723,6 +9723,17 @@
       "border_filepath": "data/layouts/HouseAtTheEnd/border.bin",
       "blockdata_filepath": "data/layouts/HouseAtTheEnd/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_VOID",
+      "name": "TheVoid_Layout",
+      "width": 15,
+      "height": 40,
+      "primary_tileset": "gTileset_TheVoid",
+      "secondary_tileset": "gTileset_TheVoidFar",
+      "border_filepath": "data/layouts/TheVoid/border.bin",
+      "blockdata_filepath": "data/layouts/TheVoid/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

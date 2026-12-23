@@ -37,6 +37,7 @@ Friends_EventScript_LightsOn::
 Friends_EventScript_SetUpQueen::
 	setflag FLAG_TEMP_11
 	setflag FLAG_TEMP_12
+	goto_if_ge VAR_POST_GAME_STATE, 23, Common_EventScript_NopReturn
 	goto_if_ge VAR_SALEM_STATE, 1, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_11
 	return
@@ -66,6 +67,8 @@ Friends_EventScript_SetUpHome::
 	setflag FLAG_TEMP_12
 	goto_if_lt VAR_MT_VOR_STATE, 7, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_11
+	call_if_eq VAR_POST_GAME_STATE, 23, Void_EventScript_NotHome
+	call_if_eq VAR_POST_GAME_STATE, 24, Void_EventScript_NotHome
 	return
 
 Friends_EventScript_JamesToo::
@@ -234,6 +237,7 @@ Friends_EventScript_EisenWaits::
 	end
 
 Friends_EventScript_BobHome::
+	goto_if_ge VAR_POST_GAME_STATE, 25, Void_EventScript_HomeBob
 	lock
 	faceplayer
 	msgbox Friends_Text_Home1, MSGBOX_DEFAULT
