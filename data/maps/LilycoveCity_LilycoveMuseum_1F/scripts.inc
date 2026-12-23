@@ -308,13 +308,19 @@ SalemSchool_EventScript_WadeYesNo::
 	msgbox SalemSchool_Text_WadeYes, MSGBOX_DEFAULT
 	closemessage
 	cleartrainerflag TRAINER_WADE_IN_SALEM
-	trainerbattle_no_intro TRAINER_WADE_IN_SALEM, SalemSchool_Text_WadeDefeat
+	trainerbattle_earlyrival TRAINER_WADE_IN_SALEM, RIVAL_BATTLE_HEAL_AFTER, SalemSchool_Text_WadeDefeat, SalemSchool_Text_WadeWins
+	goto_if_eq VAR_RESULT, TRUE, SalemSchool_EventScript_WadeWon
 	goto_if_set FLAG_RECEIVED_WADE_LEFTOVERS, SalemSchool_EventScript_WadeDone
 	msgbox SalemSchool_Text_WadeTaco, MSGBOX_DEFAULT
 	giveitem ITEM_LEFTOVERS
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_WADE_LEFTOVERS
 	msgbox SalemSchool_Text_WadeTheGameSays, MSGBOX_DEFAULT
+	release
+	end
+
+SalemSchool_EventScript_WadeWon::
+	msgbox SalemSchool_Text_WadeWon, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1085,6 +1091,16 @@ SalemSchool_Text_WadeNo:
 	.string "WADE: That's fine. I'll be standing here.\n"
 	.string "Facing one of four directions.$"
 
+
+SalemSchool_Text_WadeWins:
+	.string "I won? I WON? Quick, somebody save the\n"
+	.string "game!$"
+
+SalemSchool_Text_WadeWon:
+	.string "WADE: I patched everybody up. It doesn't\n"
+	.string "count. I asked the narrator.\p"
+	.string "It doesn't count.\p"
+	.string "WADE: See?$"
 
 SalemSchool_Text_WadeTaco:
 	.string "WADE: You earned this. It's half a taco.\n"
