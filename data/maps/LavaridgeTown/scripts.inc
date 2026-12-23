@@ -505,4 +505,4 @@ LavaridgeTown_Text_TinyNo:
 	.string "DR. PIMM: Then get out of the light!$"
 
 LavaridgeTown_Text_TinyUse:
-	.string "Use the red PYM PARTICLES and go in?$"
+	.string "Use the red PIMM PARTICLES and go in?$"

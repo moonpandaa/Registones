@@ -252,7 +252,7 @@ EventScript_StrengthBoulder::
 	goto EventScript_ActivateStrength
 	end
 
-@ Registones: DR. PIMM's blue PYM PARTICLES do the same as STRENGTH
+@ Registones: DR. PIMM's blue PIMM PARTICLES do the same as STRENGTH
 EventScript_PymBoulder::
 	msgbox Text_PymBoulder, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_CancelStrength
@@ -295,7 +295,7 @@ EventScript_CancelStrength::
 Text_PymBoulder:
 	.string "It's a big boulder. It could be a smaller\n"
 	.string "one, from higher up.\p"
-	.string "Use the blue PYM PARTICLES?$"
+	.string "Use the blue PIMM PARTICLES?$"
 
 Text_PymBoulderSmall:
 	.string "Your arms grow, and grow a little more!\n"

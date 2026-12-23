@@ -218,7 +218,7 @@ FriscoSprings_PimmLab_Text_Hello:
 	.string "DR. PIMM: Don't touch anything.\n"
 	.string "Everything in this room is the wrong\l"
 	.string "size, except for you and me.\p"
-	.string "I'm DR. PIMM. The red PYM PARTICLES\n"
+	.string "I'm DR. PIMM. The red PIMM PARTICLES\n"
 	.string "make things small. The blue ones make\l"
 	.string "them big again.\p"
 	.string "Forty years of work, and I've told\n"
