@@ -585,13 +585,8 @@ DinnerAtLast_EventScript_JonnyNoRoom::
 
 DinnerAtLast_EventScript_JonnyAfter::
 	msgbox DinnerAtLast_Text_JonnyAfter, MSGBOX_DEFAULT
-	call_if_set FLAG_DINNER_DONE, DinnerAtLast_EventScript_WhyAFive
 	release
 	end
-
-DinnerAtLast_EventScript_WhyAFive::
-	msgbox DinnerAtLast_Text_WhyAFive, MSGBOX_DEFAULT
-	return
 
 DinnerAtLast_Movement_JonnyReady:
 	jump_in_place_down
@@ -823,12 +818,6 @@ DinnerAtLast_Text_TellHimYes:
 DinnerAtLast_Text_JonnyNoRoom:
 	.string "JONNY: You've got no room for him!\n"
 	.string "Clear some space and come see me.$"
-
-DinnerAtLast_Text_WhyAFive:
-	.string "JONNY: Oh, the 5? That's how many of us\n"
-	.string "there are.\p"
-	.string "You haven't met FRANKLIN? He's in the\n"
-	.string "lab. Don't let him near your fingers.$"
 
 DinnerAtLast_Text_JonnyAfter:
 	.string "JONNY: How's the little guy? Is he on\n"
