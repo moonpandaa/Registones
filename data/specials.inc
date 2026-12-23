@@ -679,3 +679,4 @@ gSpecials::
 	def_special GetLessonState
 	def_special TakePupilBack
 	def_special HideSignalMap
+	def_special SchmidtLosesHisFace

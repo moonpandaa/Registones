@@ -1,0 +1,176 @@
+// Registones: the Blacklist leaders on the map. Drawn by scripts/gyms/leaders/leaders.py
+const u32 gObjectEventPic_Masters[] = INCGFX_U32("graphics/object_events/pics/people/registones/masters.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Masters[] = INCGFX_U16("graphics/object_events/palettes/registones/masters.pal", ".gbapal");
+const u32 gObjectEventPic_Erik[] = INCGFX_U32("graphics/object_events/pics/people/registones/erik.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Erik[] = INCGFX_U16("graphics/object_events/palettes/registones/erik.pal", ".gbapal");
+const u32 gObjectEventPic_Flint[] = INCGFX_U32("graphics/object_events/pics/people/registones/flint.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Flint[] = INCGFX_U16("graphics/object_events/palettes/registones/flint.pal", ".gbapal");
+const u32 gObjectEventPic_Eddy[] = INCGFX_U32("graphics/object_events/pics/people/registones/eddy.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Eddy[] = INCGFX_U16("graphics/object_events/palettes/registones/eddy.pal", ".gbapal");
+const u32 gObjectEventPic_Otto[] = INCGFX_U32("graphics/object_events/pics/people/registones/otto.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Otto[] = INCGFX_U16("graphics/object_events/palettes/registones/otto.pal", ".gbapal");
+const u32 gObjectEventPic_Schmidt[] = INCGFX_U32("graphics/object_events/pics/people/registones/schmidt.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_Schmidt[] = INCGFX_U16("graphics/object_events/palettes/registones/schmidt.pal", ".gbapal");
+const u32 gObjectEventPic_SchmidtUnmasked[] = INCGFX_U32("graphics/object_events/pics/people/registones/schmidt_unmasked.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_SchmidtUnmasked[] = INCGFX_U16("graphics/object_events/palettes/registones/schmidt_unmasked.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_Masters[] = {
+    overworld_ascending_frames(gObjectEventPic_Masters, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Masters = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_MASTERS,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Masters,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Erik[] = {
+    overworld_ascending_frames(gObjectEventPic_Erik, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Erik = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ERIK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Erik,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Flint[] = {
+    overworld_ascending_frames(gObjectEventPic_Flint, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Flint = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FLINT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Flint,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Eddy[] = {
+    overworld_ascending_frames(gObjectEventPic_Eddy, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Eddy = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_EDDY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Eddy,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Otto[] = {
+    overworld_ascending_frames(gObjectEventPic_Otto, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Otto = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OTTO,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Otto,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Schmidt[] = {
+    overworld_ascending_frames(gObjectEventPic_Schmidt, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Schmidt = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SCHMIDT,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Schmidt,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_SchmidtUnmasked[] = {
+    overworld_ascending_frames(gObjectEventPic_SchmidtUnmasked, 4, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtUnmasked = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SCHMIDT_UNMASKED,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_SchmidtUnmasked,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

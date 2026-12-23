@@ -500,6 +500,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/registones_vor.h"
 #include "data/object_events/registones_lerna.h"
 #include "data/object_events/registones_four.h"
+#include "data/object_events/registones_blacklist.h"
 #include "data/object_events/registones_oldman.h"
 #include "data/object_events/registones_piet.h"
 #include "data/object_events/registones_mons.h"
@@ -558,6 +559,13 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_LernaAgent, OBJ_EVENT_PAL_TAG_LERNA_AGENT},
     {gObjectEventPal_NumberTwo, OBJ_EVENT_PAL_TAG_NUMBER_TWO},
     {gObjectEventPal_ArnimFace, OBJ_EVENT_PAL_TAG_ARNIM_FACE},
+    {gObjectEventPal_Masters, OBJ_EVENT_PAL_TAG_MASTERS},
+    {gObjectEventPal_Erik, OBJ_EVENT_PAL_TAG_ERIK},
+    {gObjectEventPal_Flint, OBJ_EVENT_PAL_TAG_FLINT},
+    {gObjectEventPal_Eddy, OBJ_EVENT_PAL_TAG_EDDY},
+    {gObjectEventPal_Otto, OBJ_EVENT_PAL_TAG_OTTO},
+    {gObjectEventPal_Schmidt, OBJ_EVENT_PAL_TAG_SCHMIDT},
+    {gObjectEventPal_SchmidtUnmasked, OBJ_EVENT_PAL_TAG_SCHMIDT_UNMASKED},
     {gObjectEventPal_Ben, OBJ_EVENT_PAL_TAG_BEN},
     {gObjectEventPal_Jonny, OBJ_EVENT_PAL_TAG_JONNY},
     {gObjectEventPal_JonnyFire, OBJ_EVENT_PAL_TAG_JONNY_FIRE},

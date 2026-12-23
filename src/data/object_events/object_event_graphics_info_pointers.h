@@ -158,6 +158,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Thanatos;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtSkull;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Onyx;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Nuclea;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Masters;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Erik;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Flint;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Eddy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Otto;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Schmidt;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtUnmasked;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ben;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jonny;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JonnyFire;
@@ -774,6 +781,13 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_LERNA_AGENT] = &gObjectEventGraphicsInfo_LernaAgent,
     [OBJ_EVENT_GFX_NUMBER_TWO] = &gObjectEventGraphicsInfo_NumberTwo,
     [OBJ_EVENT_GFX_ARNIM_FACE] = &gObjectEventGraphicsInfo_ArnimFace,
+    [OBJ_EVENT_GFX_MASTERS] = &gObjectEventGraphicsInfo_Masters,
+    [OBJ_EVENT_GFX_ERIK] = &gObjectEventGraphicsInfo_Erik,
+    [OBJ_EVENT_GFX_FLINT] = &gObjectEventGraphicsInfo_Flint,
+    [OBJ_EVENT_GFX_EDDY] = &gObjectEventGraphicsInfo_Eddy,
+    [OBJ_EVENT_GFX_OTTO] = &gObjectEventGraphicsInfo_Otto,
+    [OBJ_EVENT_GFX_SCHMIDT] = &gObjectEventGraphicsInfo_Schmidt,
+    [OBJ_EVENT_GFX_SCHMIDT_UNMASKED] = &gObjectEventGraphicsInfo_SchmidtUnmasked,
     [OBJ_EVENT_GFX_BEN] = &gObjectEventGraphicsInfo_Ben,
     [OBJ_EVENT_GFX_JONNY] = &gObjectEventGraphicsInfo_Jonny,
     [OBJ_EVENT_GFX_JONNY_FIRE] = &gObjectEventGraphicsInfo_JonnyFire,

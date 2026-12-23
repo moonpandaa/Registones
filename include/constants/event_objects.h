@@ -468,6 +468,13 @@ enum
     OBJ_EVENT_GFX_LERNA_AGENT,
     OBJ_EVENT_GFX_NUMBER_TWO,
     OBJ_EVENT_GFX_ARNIM_FACE,
+    OBJ_EVENT_GFX_MASTERS, // Registones: the Blacklist
+    OBJ_EVENT_GFX_ERIK, // Registones: the Blacklist
+    OBJ_EVENT_GFX_FLINT, // Registones: the Blacklist
+    OBJ_EVENT_GFX_EDDY, // Registones: the Blacklist
+    OBJ_EVENT_GFX_OTTO, // Registones: the Blacklist
+    OBJ_EVENT_GFX_SCHMIDT, // Registones: the Blacklist
+    OBJ_EVENT_GFX_SCHMIDT_UNMASKED, // Registones: the Blacklist
     OBJ_EVENT_GFX_BEN, // Registones: the crew
     OBJ_EVENT_GFX_JONNY, // Registones: the crew
     OBJ_EVENT_GFX_JONNY_FIRE, // Registones: the crew
@@ -724,6 +731,14 @@ enum
 #define OBJ_EVENT_PAL_TAG_METAL_MASK               0x1196
 #define OBJ_EVENT_PAL_TAG_SIX_STONES               0x1193
 // End of Registones mountain palettes
+// Registones: the Blacklist
+#define OBJ_EVENT_PAL_TAG_MASTERS                    0x11A8
+#define OBJ_EVENT_PAL_TAG_ERIK                       0x11A9
+#define OBJ_EVENT_PAL_TAG_FLINT                      0x11AA
+#define OBJ_EVENT_PAL_TAG_EDDY                       0x11AB
+#define OBJ_EVENT_PAL_TAG_OTTO                       0x11AC
+#define OBJ_EVENT_PAL_TAG_SCHMIDT                    0x11AD
+#define OBJ_EVENT_PAL_TAG_SCHMIDT_UNMASKED           0x11AE
 // Registones: the crew
 #define OBJ_EVENT_PAL_TAG_BEN                        0x11A2
 #define OBJ_EVENT_PAL_TAG_JONNY                      0x11A3

@@ -84,6 +84,8 @@ FortreeCity_Gym_EventScript_SchmidtReveal::
 	waitse
 	playse SE_M_PSYBEAM
 	fadescreen FADE_TO_WHITE
+	setvar VAR_0x8004, LOCALID_ALPENWALD_SCHMIDT
+	special SchmidtLosesHisFace
 	fadescreen FADE_FROM_WHITE
 	waitse
 	msgbox FortreeCity_Gym_Text_SkullUnderneath, MSGBOX_DEFAULT

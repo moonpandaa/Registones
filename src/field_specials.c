@@ -754,6 +754,15 @@ void MauvilleGymSetDefaultBarriers(void)
 }
 
 // Presses all switches and deactivates all beams.
+// Registones: the light of the SPACE STONE burns the mask off. VAR_0x8004 = his local id
+void SchmidtLosesHisFace(void)
+{
+    u32 id = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (id < OBJECT_EVENTS_COUNT)
+        ObjectEventSetGraphicsId(&gObjectEvents[id], OBJ_EVENT_GFX_SCHMIDT_UNMASKED);
+}
+
 void MauvilleGymDeactivatePuzzle(void)
 {
     int i, x, y;
