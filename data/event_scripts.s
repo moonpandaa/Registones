@@ -1222,6 +1222,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/sinister_six.inc"
 	.include "data/scripts/last_quests.inc"
 	.include "data/scripts/friends.inc"
+	.include "data/scripts/card_table.inc"
 	.include "data/scripts/wades_door.inc"
 	.include "data/scripts/wilson.inc"
 	.include "data/scripts/pharaoh.inc"
