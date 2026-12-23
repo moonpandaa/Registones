@@ -314,7 +314,19 @@ static const u32 sMoveMagnus4[] = INCGFX_U32("graphics/boss_intros/move_magnus_4
 static const u32 sMoveMagnus5[] = INCGFX_U32("graphics/boss_intros/move_magnus_5.png", ".4bpp.smol");
 static const u32 sMoveMagnus6[] = INCGFX_U32("graphics/boss_intros/move_magnus_6.png", ".4bpp.smol");
 static const u32 sMoveMagnus7[] = INCGFX_U32("graphics/boss_intros/move_magnus_7.png", ".4bpp.smol");
-static const u32 *const sFramesMagnus[] = {sMoveMagnus1, sMoveMagnus2, sMoveMagnus3, sMoveMagnus4, sMoveMagnus5, sMoveMagnus6, sMoveMagnus7};
+static const u32 sMoveMagnus8[] = INCGFX_U32("graphics/boss_intros/move_magnus_8.png", ".4bpp.smol");
+static const u32 sMoveMagnus9[] = INCGFX_U32("graphics/boss_intros/move_magnus_9.png", ".4bpp.smol");
+static const u32 sMoveMagnus10[] = INCGFX_U32("graphics/boss_intros/move_magnus_10.png", ".4bpp.smol");
+static const u32 sMoveMagnus11[] = INCGFX_U32("graphics/boss_intros/move_magnus_11.png", ".4bpp.smol");
+static const u32 sMoveMagnus12[] = INCGFX_U32("graphics/boss_intros/move_magnus_12.png", ".4bpp.smol");
+static const u32 sMoveMagnus13[] = INCGFX_U32("graphics/boss_intros/move_magnus_13.png", ".4bpp.smol");
+static const u32 sMoveMagnus14[] = INCGFX_U32("graphics/boss_intros/move_magnus_14.png", ".4bpp.smol");
+static const u32 sMoveMagnus15[] = INCGFX_U32("graphics/boss_intros/move_magnus_15.png", ".4bpp.smol");
+static const u32 sMoveMagnus16[] = INCGFX_U32("graphics/boss_intros/move_magnus_16.png", ".4bpp.smol");
+static const u32 sMoveMagnus17[] = INCGFX_U32("graphics/boss_intros/move_magnus_17.png", ".4bpp.smol");
+static const u32 sMoveMagnus18[] = INCGFX_U32("graphics/boss_intros/move_magnus_18.png", ".4bpp.smol");
+static const u32 sMoveMagnus19[] = INCGFX_U32("graphics/boss_intros/move_magnus_19.png", ".4bpp.smol");
+static const u32 *const sFramesMagnus[] = {sMoveMagnus1, sMoveMagnus2, sMoveMagnus3, sMoveMagnus4, sMoveMagnus5, sMoveMagnus6, sMoveMagnus7, sMoveMagnus8, sMoveMagnus9, sMoveMagnus10, sMoveMagnus11, sMoveMagnus12, sMoveMagnus13, sMoveMagnus14, sMoveMagnus15, sMoveMagnus16, sMoveMagnus17, sMoveMagnus18, sMoveMagnus19};
 static const struct BossFrame sStepsMagnus[] =
 {
     {5, 5, SE_M_DOUBLE_TEAM},
@@ -328,6 +340,28 @@ static const struct BossFrame sStepsMagnus[] =
     {3, 9},
     {4, 9},
     {BOSS_LOOP, 6},
+};
+static const struct BossFrame sCardMagnus[] =
+{
+    {8, 14},
+    {9, 6},
+    {10, 6},
+    {11, 8},
+    {12, 6, SE_M_DOUBLE_TEAM, CARD_GRIP},
+    {13, 6},
+    {12, 6},
+    {13, 6},
+    {14, 8, SE_M_COSMIC_POWER, CARD_THROW},
+    {15, 17},
+    {16, 10, SE_M_RAZOR_WIND2},
+    {15, 11},
+    {16, 10, SE_M_RAZOR_WIND2},
+    {17, 10},
+    {18, 12},
+    {19, 12},
+    {18, 12},
+    {19, 12},
+    {BOSS_LOOP, 14},
 };
 static const u32 sMoveCain1[] = INCGFX_U32("graphics/boss_intros/move_cain_1.png", ".4bpp.smol");
 static const u32 sMoveCain2[] = INCGFX_U32("graphics/boss_intros/move_cain_2.png", ".4bpp.smol");
@@ -784,7 +818,23 @@ static const u32 sMoveSilva5[] = INCGFX_U32("graphics/boss_intros/move_silva_5.p
 static const u32 sMoveSilva6[] = INCGFX_U32("graphics/boss_intros/move_silva_6.png", ".4bpp.smol");
 static const u32 sMoveSilva7[] = INCGFX_U32("graphics/boss_intros/move_silva_7.png", ".4bpp.smol");
 static const u32 sMoveSilva8[] = INCGFX_U32("graphics/boss_intros/move_silva_8.png", ".4bpp.smol");
-static const u32 *const sFramesSilva[] = {sMoveSilva1, sMoveSilva2, sMoveSilva3, sMoveSilva4, sMoveSilva5, sMoveSilva6, sMoveSilva7, sMoveSilva8};
+static const u32 sMoveSilva9[] = INCGFX_U32("graphics/boss_intros/move_silva_9.png", ".4bpp.smol");
+static const u32 sMoveSilva10[] = INCGFX_U32("graphics/boss_intros/move_silva_10.png", ".4bpp.smol");
+static const u32 sMoveSilva11[] = INCGFX_U32("graphics/boss_intros/move_silva_11.png", ".4bpp.smol");
+static const u32 sMoveSilva12[] = INCGFX_U32("graphics/boss_intros/move_silva_12.png", ".4bpp.smol");
+static const u32 sMoveSilva13[] = INCGFX_U32("graphics/boss_intros/move_silva_13.png", ".4bpp.smol");
+static const u32 sMoveSilva14[] = INCGFX_U32("graphics/boss_intros/move_silva_14.png", ".4bpp.smol");
+static const u32 sMoveSilva15[] = INCGFX_U32("graphics/boss_intros/move_silva_15.png", ".4bpp.smol");
+static const u32 sMoveSilva16[] = INCGFX_U32("graphics/boss_intros/move_silva_16.png", ".4bpp.smol");
+static const u32 sMoveSilva17[] = INCGFX_U32("graphics/boss_intros/move_silva_17.png", ".4bpp.smol");
+static const u32 sMoveSilva18[] = INCGFX_U32("graphics/boss_intros/move_silva_18.png", ".4bpp.smol");
+static const u32 sMoveSilva19[] = INCGFX_U32("graphics/boss_intros/move_silva_19.png", ".4bpp.smol");
+static const u32 sMoveSilva20[] = INCGFX_U32("graphics/boss_intros/move_silva_20.png", ".4bpp.smol");
+static const u32 sMoveSilva21[] = INCGFX_U32("graphics/boss_intros/move_silva_21.png", ".4bpp.smol");
+static const u32 sMoveSilva22[] = INCGFX_U32("graphics/boss_intros/move_silva_22.png", ".4bpp.smol");
+static const u32 sMoveSilva23[] = INCGFX_U32("graphics/boss_intros/move_silva_23.png", ".4bpp.smol");
+static const u32 sMoveSilva24[] = INCGFX_U32("graphics/boss_intros/move_silva_24.png", ".4bpp.smol");
+static const u32 *const sFramesSilva[] = {sMoveSilva1, sMoveSilva2, sMoveSilva3, sMoveSilva4, sMoveSilva5, sMoveSilva6, sMoveSilva7, sMoveSilva8, sMoveSilva9, sMoveSilva10, sMoveSilva11, sMoveSilva12, sMoveSilva13, sMoveSilva14, sMoveSilva15, sMoveSilva16, sMoveSilva17, sMoveSilva18, sMoveSilva19, sMoveSilva20, sMoveSilva21, sMoveSilva22, sMoveSilva23, sMoveSilva24};
 static const struct BossFrame sStepsSilva[] =
 {
     {4, 5, SE_M_COSMIC_POWER},
@@ -803,6 +853,30 @@ static const struct BossFrame sStepsSilva[] =
     {2, 9},
     {3, 9},
     {BOSS_LOOP, 11},
+};
+static const struct BossFrame sCardSilva[] =
+{
+    {9, 12, 0, 0, -26, -34},
+    {10, 6, SE_M_DETECT, 0, -26, -34},
+    {11, 9, 0, 0, -26, -34},
+    {10, 5, 0, 0, -24, -34},
+    {12, 12, SE_M_FLY, 0, 30, -18},
+    {13, 16, 0, 0, 120, -40},
+    {9, 12, 0, 0, 120, 0},
+    {14, 11, SE_M_FLY, 0, 30, 4},
+    {15, 8, SE_M_COSMIC_POWER, CARD_SPACE, -44, 10},
+    {14, 14, 0, 0, -128, 22},
+    {9, 24, 0, 0, -128, 30},
+    {16, 12, SE_M_FLY, 0, -90, 30},
+    {17, 12, 0, 0, -50, 16},
+    {18, 8, 0, 0, -42, 14},
+    {19, 12, 0, 0, -44, 18},
+    {21, 6, SE_M_COSMIC_POWER, 0, -44, 18},
+    {22, 6, 0, 0, -44, 18},
+    {23, 6, 0, 0, -44, 18},
+    {19, 18, 0, 0, -44, 15},
+    {24, 18, 0, 0, -44, 18},
+    {BOSS_LOOP, 18},
 };
 static const u32 sMoveVenom1[] = INCGFX_U32("graphics/boss_intros/move_venom_1.png", ".4bpp.smol");
 static const u32 sMoveVenom2[] = INCGFX_U32("graphics/boss_intros/move_venom_2.png", ".4bpp.smol");
@@ -1312,7 +1386,7 @@ static const struct BossIntro sBossIntros[] =
     {TRAINER_PIC_LEADER_NORMAN, 0, RGB(15, 19, 7), COMPOUND_STRING("NO. 4 ON THE BLACKLIST"), sFramesOtto, sStepsOtto, sCardOtto},
     {TRAINER_PIC_LEADER_GIOVANNI_FRLG, 0, RGB(7, 16, 27), COMPOUND_STRING("NO. 3 ON THE BLACKLIST"), sFramesSchmidt, sStepsSchmidt, sCardSchmidt, sPaletteSchmidt},
     {TRAINER_PIC_LEADER_TATE_AND_LIZA, 0, RGB(24, 4, 9), COMPOUND_STRING("NO. 2 ON THE BLACKLIST"), sFramesScarlet, sStepsScarlet, sCardScarlet},
-    {TRAINER_PIC_LEADER_JUAN, 0, RGB(17, 9, 19), COMPOUND_STRING("NO. 1 ON THE BLACKLIST"), sFramesMagnus, sStepsMagnus},
+    {TRAINER_PIC_LEADER_JUAN, 0, RGB(17, 9, 19), COMPOUND_STRING("NO. 1 ON THE BLACKLIST"), sFramesMagnus, sStepsMagnus, sCardMagnus},
     {TRAINER_PIC_CAIN, 0, RGB(25, 7, 5), COMPOUND_STRING("ELITE FOUR   NOTHING STOPS HIM"), sFramesCain, sStepsCain, sCardCain},
     {TRAINER_PIC_HELA, 0, RGB(4, 17, 11), COMPOUND_STRING("ELITE FOUR   QUEEN OF THE DEAD"), sFramesHela, sStepsHela},
     {TRAINER_PIC_ARMAGEDDON, 0, RGB(8, 13, 25), COMPOUND_STRING("ELITE FOUR   THE FIRST ONE"), sFramesArmageddon, sStepsArmageddon, sCardArmageddon},
@@ -1328,7 +1402,7 @@ static const struct BossIntro sBossIntros[] =
     {TRAINER_PIC_AQUA_ADMIN_F, 0, RGB(26, 15, 5), COMPOUND_STRING("THE BLACK HAND"), sFramesNuclea, sStepsNuclea},
     {TRAINER_PIC_IVORY, 0, RGB(13, 12, 21), COMPOUND_STRING("THE BLACK HAND"), sFramesIvory, sStepsIvory},
     {TRAINER_PIC_CAPTAIN, 0, RGB(22, 6, 7), COMPOUND_STRING("HE WAS NEVER ON OUR SIDE"), sFramesCaptain, sStepsCaptain},
-    {TRAINER_PIC_SILVA, 0, RGB(11, 14, 22), COMPOUND_STRING("HERALD OF THE END"), sFramesSilva, sStepsSilva},
+    {TRAINER_PIC_SILVA, 0, RGB(11, 14, 22), COMPOUND_STRING("HERALD OF THE END"), sFramesSilva, sStepsSilva, sCardSilva},
     {TRAINER_PIC_SIX_VENOM, 0, RGB(9, 9, 16), COMPOUND_STRING("EDDY IS NOT HOME"), sFramesVenom, sStepsVenom},
     {TRAINER_PIC_CARNAGE, 0, RGB(23, 3, 5), COMPOUND_STRING("NOBODY IS SAFE"), sFramesCarnage, sStepsCarnage},
     {TRAINER_PIC_SIX_NORMAN, 0, RGB(12, 20, 7), COMPOUND_STRING("BOSS OF THE SIX"), sFramesNorman, sStepsNorman},

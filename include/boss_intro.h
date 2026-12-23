@@ -10,7 +10,10 @@ struct BossFrame
     u8 frame;  // 0 is the normal picture, 1 the first extra one; or BOSS_LOOP
     u8 time;   // for BOSS_LOOP: the step to go back to
     u16 sound;
-    u16 effect; // only on the card
+    // only on the card:
+    u8 effect;
+    s8 x;       // where the boss has moved to by the end of this step
+    s8 y;
 };
 
 enum
@@ -18,6 +21,9 @@ enum
     CARD_NONE,
     CARD_SHAKE, // the screen shakes
     CARD_GRAY,  // no colors, like an old television
+    CARD_GRIP,  // the V and the S tremble
+    CARD_THROW, // and are thrown at the screen, which cracks
+    CARD_SPACE, // the card turns into space, and everything that was written on it floats away
 };
 
 #define BOSS_LOOP 0xFF
