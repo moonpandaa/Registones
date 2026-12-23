@@ -189,10 +189,10 @@ MtVor_StillWater_Text_ABallOpens:
 	.string "A POKéBALL opens by itself.\p"
 	.string "{STR_VAR_1} is standing next to you on\n"
 	.string "the water. It can't stop looking at the\l"
-	.string "stone.$"
+	.string "gem.$"
 
 MtVor_StillWater_Text_LetItTouch:
-	.string "Let {STR_VAR_1} hold the SOUL STONE?$"
+	.string "Let {STR_VAR_1} hold the gem?$"
 
 MtVor_StillWater_Text_ForOneSecond:
 	.string "It opens its eyes.\p"
@@ -207,7 +207,7 @@ MtVor_StillWater_Text_JamesFindsYou:
 	.string "JAMES: {PLAYER}! There was this LIGHT,\n"
 	.string "and then you were GONE, and I ran down\l"
 	.string "ALL the stairs, and…\p"
-	.string "JAMES: You've got it! That's the stone!\n"
+	.string "JAMES: You've got it! That's the gem!\n"
 	.string "{PLAYER}, you did it! How did you…$"
 
 MtVor_StillWater_Text_WhereIs:

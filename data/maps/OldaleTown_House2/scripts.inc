@@ -18,7 +18,7 @@ OldaleTown_House2_Text_PokemonLevelUp:
 
 OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon:
 	.string "My grandpa used to tell me about six\n"
-	.string "stones. POWER, SPACE, TIME… one for\l"
+	.string "gems. POWER, SPACE, TIME… one for\l"
 	.string "everything that matters.\p"
 	.string "He swore they were real. He also\n"
 	.string "swore he could talk to ZIGZAGOON, so…$"

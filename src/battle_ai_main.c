@@ -17,6 +17,7 @@
 #include "data.h"
 #include "debug.h"
 #include "event_data.h"
+#include "frontier_ring.h"
 #include "item.h"
 #include "math_util.h"
 #include "pokemon.h"
@@ -210,7 +211,7 @@ void BattleAI_SetupItems(void)
         data[i] = 0;
 
     // Items are allowed to use in ONLY trainer battles.
-    if (IsTrainerBattle()
+    if (!IsInFrontierRing() && IsTrainerBattle()
         && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_SAFARI | BATTLE_TYPE_BATTLE_TOWER
         | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_SECRET_BASE | BATTLE_TYPE_FRONTIER
         | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_RECORDED_LINK))

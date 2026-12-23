@@ -160,13 +160,13 @@ AncientTomb_Text_AirBending:
 
 AncientTomb_Text_RegiChallenge:
 	.string "A galaxy is floating in the dark.\n"
-	.string "A blue stone hums underneath it.\p"
+	.string "A blue gem hums underneath it.\p"
 	.string "The walls around it stretch and bend,\n"
 	.string "like the room is breathing.\p"
 	.string "It has noticed you!$"
 
 AncientTomb_Text_RegiStillAwake:
-	.string "The blue stone keeps humming.\n"
+	.string "The blue gem keeps humming.\n"
 	.string "REGISPACE is still waiting…$"
 
 AncientTomb_Text_RegiFolded:
@@ -176,9 +176,9 @@ AncientTomb_Text_RegiFolded:
 	.string "left behind.$"
 
 AncientTomb_Text_SpaceStoneHums:
-	.string "The SPACE STONE hums. Everything\n"
+	.string "The SPACE REGIGEM hums. Everything\n"
 	.string "around it feels a little farther away.\p"
-	.string "Three stones down.$"
+	.string "Three gems down.$"
 
 @ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
 AncientTomb_EventScript_SetUpRegiHome::

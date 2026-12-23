@@ -3,6 +3,7 @@
 #include "battle_anim.h"
 #include "battle_bg.h"
 #include "event_data.h"
+#include "frontier_ring.h"
 #include "battle_main.h"
 #include "battle_message.h"
 #include "battle_setup.h"
@@ -973,6 +974,7 @@ static const struct {
     u16 map;
     u8 battleEnvironment;
 } sPlaces[] = {
+    {MAP_FRONTIER_RING, BATTLE_ENVIRONMENT_RING},
     {MAP_SHIPYARD_NIGHT, BATTLE_ENVIRONMENT_DRYDOCK},
     {MAP_QUIET_ROOMS, BATTLE_ENVIRONMENT_GLASSROOM},
     {MAP_FRISCO_SPRINGS_ANT_NEST, BATTLE_ENVIRONMENT_CAVE},
@@ -1097,6 +1099,8 @@ static u8 GetBattleEnvironmentOverride(void)
     }
     else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
         return BATTLE_ENVIRONMENT_FRONTIER;
+    else if (IsInFrontierRing())
+        return BATTLE_ENVIRONMENT_RING; // painted by scripts/places
     // BLACKLIST BEGIN
     else if (GetBlacklistEnvironment() != BATTLE_ENVIRONMENT_COUNT)
         return GetBlacklistEnvironment();

@@ -365,7 +365,7 @@ PetalburgWoods_Text_YoureKiddingMe:
 PetalburgWoods_Text_YouveGotSomeNerve:
 	.string "Hmph. Enjoy your little victory.\n"
 	.string "It changes nothing.\p"
-	.string "The stones of this world are\n"
+	.string "The gems of this world are\n"
 	.string "waking up. We can feel them.\p"
 	.string "And HE can feel them, too.\p"
 	.string "HE is coming, child.\n"

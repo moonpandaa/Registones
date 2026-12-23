@@ -4,7 +4,13 @@ LilycoveCity_Harbor_MapScripts::
 
 LilycoveCity_Harbor_OnTransition:
 	setescapewarp MAP_LILYCOVE_CITY, 12, 33
+	call_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_Harbor_EventScript_ShowSSTidal
 	end
+
+LilycoveCity_Harbor_EventScript_ShowSSTidal::
+	clearflag FLAG_HIDE_LILYCOVE_HARBOR_SSTIDAL
+	setflag FLAG_MET_SCOTT_ON_SS_TIDAL @ the BATTLE FRONTIER is on the list
+	return
 
 LilycoveCity_Harbor_EventScript_FerryAttendant::
 	lock

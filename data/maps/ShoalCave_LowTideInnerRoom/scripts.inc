@@ -150,5 +150,5 @@ ShoalCave_LowTideInnerRoom_Text_BlackHandDefeat:
 	.string "That was so LOUD…$"
 
 ShoalCave_LowTideInnerRoom_Text_BlackHandPostBattle:
-	.string "You have three STONES in your bag.\p"
+	.string "You have three gems in your bag.\p"
 	.string "HE can count them from here, you know.$"

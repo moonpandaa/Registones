@@ -273,6 +273,16 @@ DailyHorn_Text_Piper::
 	.string "{NARRATOR}MR. TONY was seen at the shipyard in\n"
 	.string "HARBOURTON at night. Without a suit.$"
 
+DailyHorn_Text_Ring::
+	.string "{NARRATOR}The BATTLE FRONTIER is open! It's an\n"
+	.string "island, and the ferry goes there.\p"
+	.string "{NARRATOR}It leaves from SALEM CITY and from\n"
+	.string "HARBOURTON. It takes six POKéMON and\l"
+	.string "no BAG at all.\p"
+	.string "{NARRATOR}The man with the sunglasses gives\n"
+	.string "prizes. The record so far: his own\l"
+	.string "shoelaces.$"
+
 DailyHorn_Text_Nothing::
 	.string "J.J.: NOTHING? What do you mean,\n"
 	.string "NOTHING? Somebody must have done\l"

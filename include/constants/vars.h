@@ -330,6 +330,9 @@
 #define VAR_GREEN_PEOPLE            (EXTRA_VARS_START + 0x5)
 #define VAR_THE_SERPENT             (EXTRA_VARS_START + 0x4) // see scripts/missions/serpent
 #define VAR_NATHANIEL_WINS          (EXTRA_VARS_START + 0x6) // how often you lost to him, see boss_memory.c
+#define VAR_NO_BAG                  (EXTRA_VARS_START + 0x7) // 2 = the BAG stays shut in battle
+#define VAR_RING_ROUND              (EXTRA_VARS_START + 0x8) // 0 = not in the ring of the BATTLE FRONTIER, see frontier_ring.c
+#define VAR_RING_BEST               (EXTRA_VARS_START + 0x9)
 #define NUM_EXTRA_VARS              16
 #define EXTRA_VARS_END              (EXTRA_VARS_START + NUM_EXTRA_VARS - 1)
 

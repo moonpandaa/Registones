@@ -206,4 +206,7 @@ const u32 gBattleEnvironmentTilemap_PlaceDrydock[] = INCGFX_U32("graphics/battle
 const u32 gBattleEnvironmentTiles_PlaceGlassroom[] = INCGFX_U32("graphics/battle_environment/place_glassroom/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_PlaceGlassroom[] = INCGFX_U16("graphics/battle_environment/place_glassroom/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_PlaceGlassroom[] = INCGFX_U32("graphics/battle_environment/place_glassroom/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_PlaceRing[] = INCGFX_U32("graphics/battle_environment/place_ring/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_PlaceRing[] = INCGFX_U16("graphics/battle_environment/place_ring/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_PlaceRing[] = INCGFX_U32("graphics/battle_environment/place_ring/map.bin", ".smolTM");
 // PLACES END

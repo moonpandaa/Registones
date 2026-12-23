@@ -247,7 +247,7 @@ Route118_Text_StevenQuestions:
 	.string "MR. TIMELY: {PLAYER}! There you are. I\n"
 	.string "was about to look at my watch.\p"
 	.string "MR. TIMELY, from the cave near OAKTOWN.\p"
-	.string "You carry more than one stone now. Do\n"
+	.string "You carry more than one gem now. Do\n"
 	.string "you feel them pull at each other? They\l"
 	.string "want to be together.\p"
 	.string "So does somebody else. You'll hear\n"

@@ -160,7 +160,7 @@ GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
 	.string "in that order.\p"
 	.string "MR. TIMELY. I study stones, and the\n"
 	.string "trouble that comes looking for them.\p"
-	.string "That's the POWER STONE you're holding.\n"
+	.string "That's the POWER REGIGEM you're holding.\n"
 	.string "Keep it close. Those creatures will\l"
 	.string "want it back.\p"
 	.string "And you have a LETTER for me.$"
@@ -197,7 +197,7 @@ GraniteCave_StevensRoom_Text_OhBagIsFull:
 GraniteCave_StevensRoom_Text_OnyxWakeUp:
 	.string "Wake up, ancient one.\p"
 	.string "HE has waited long enough.\n"
-	.string "Give me your stone.$"
+	.string "Give me your gem.$"
 
 GraniteCave_StevensRoom_Text_OnyxIntro:
 	.string "…A native child. Here.\p"
@@ -214,7 +214,7 @@ GraniteCave_StevensRoom_Text_OnyxDefeat:
 	.string "A pebble… broke me?!$"
 
 GraniteCave_StevensRoom_Text_OnyxFlees:
-	.string "Hmph. Keep the stone, child.\n"
+	.string "Hmph. Keep the gem, child.\n"
 	.string "For now.\p"
 	.string "There are five more.\n"
 	.string "And HE does not lose.$"
@@ -236,7 +236,7 @@ GraniteCave_StevensRoom_Text_RegiCrumbled:
 	.string "in the rubble!$"
 
 GraniteCave_StevensRoom_Text_PowerStoneHums:
-	.string "The POWER STONE is humming.\n"
+	.string "The gem is humming.\n"
 	.string "It feels warm in your hand.\p"
 	.string "And the cave is… quiet. Somewhere in\n"
 	.string "the dark, a POKéMON yawns.\p"

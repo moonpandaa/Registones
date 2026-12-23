@@ -346,7 +346,7 @@ LavaridgeTown_Gym_1F_Text_RegisteredFlannery:
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostBattle:
 	.string "Those aliens on the mountain…\n"
-	.string "They're after stones. Big ones.\p"
+	.string "They're after gems. Big ones.\p"
 	.string "I've got a reporter's nose, and\n"
 	.string "this is the biggest story yet.\p"
 	.string "Watch your back, {PLAYER}.\n"

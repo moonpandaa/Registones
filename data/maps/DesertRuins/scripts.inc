@@ -204,12 +204,12 @@ DesertRuins_Text_SomethingTicking:
 
 DesertRuins_Text_RegiChallenge:
 	.string "A hooded figure floats in the dark.\n"
-	.string "A green stone swings from its hands\l"
+	.string "A green gem swings from its hands\l"
 	.string "like the pendulum of a clock.\p"
 	.string "It turns to face you!$"
 
 DesertRuins_Text_RegiStillAwake:
-	.string "The green stone keeps ticking.\n"
+	.string "The green gem keeps ticking.\n"
 	.string "REGITIME is still waiting…$"
 
 DesertRuins_Text_RegiCrumbled:
@@ -219,9 +219,9 @@ DesertRuins_Text_RegiCrumbled:
 	.string "left behind.$"
 
 DesertRuins_Text_TimeStoneTicks:
-	.string "The TIME STONE ticks softly, in\n"
+	.string "The TIME REGIGEM ticks softly, in\n"
 	.string "time with your heartbeat.\p"
-	.string "Two stones down.$"
+	.string "Two gems down.$"
 
 @ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
 DesertRuins_EventScript_SetUpRegiHome::

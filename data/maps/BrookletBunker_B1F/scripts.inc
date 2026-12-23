@@ -816,7 +816,7 @@ Napkin_Text_Stops:
 
 Napkin_Text_Offer:
 	.string "CAPTAIN: So here's my idea. You've got\n"
-	.string "six STONES, and a whole country that\l"
+	.string "six gems, and a whole country that\l"
 	.string "trusts you. I've got the smile. Nobody\l"
 	.string "would ever have to be scared again.\l"
 	.string "They wouldn't even NOTICE.\p"

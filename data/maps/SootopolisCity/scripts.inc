@@ -2102,13 +2102,13 @@ EisenCity_Text_WontCloseByItself:
 	.string "It won't close by itself!$"
 
 EisenCity_Text_RedStone:
-	.string "MORA: You have the red stone. It makes\n"
+	.string "MORA: You have the red gem. It makes\n"
 	.string "a thing true, if you mean it.\p"
 	.string "MORA: So hold it up, and tell the sky\n"
 	.string "that it was never open.$"
 
 EisenCity_Text_StoneIsWarm:
-	.string "You hold up the REALITY STONE.\p"
+	.string "You hold up the red gem.\p"
 	.string "It gets warm. It wants to know\n"
 	.string "something.$"
 
@@ -2142,7 +2142,7 @@ EisenCity_Text_TeachMeThat:
 	.string "MAGNUS: No.$"
 
 EisenCity_Text_LastStone:
-	.string "MORA: There is one stone left. The\n"
+	.string "MORA: There is one gem left. The\n"
 	.string "orange one. HE knows where it is.\p"
 	.string "HE only ever told us one thing about it.\n"
 	.string "It costs something you love.$"
@@ -2447,14 +2447,14 @@ EisenCity_Text_VeryLongArm:
 
 EisenCity_Text_HoldThemUp:
 	.string "DR. RICHARDS: {PLAYER}! BRUSE called me\n"
-	.string "about your stones. I ran the whole way.\p"
+	.string "about your gems. I ran the whole way.\p"
 	.string "DR. RICHARDS: Well, my legs did. The rest\n"
 	.string "of me caught up around ROUTE 128.\p"
 	.string "DR. RICHARDS: Would you hold them up\n"
 	.string "for me? All five, please.$"
 
 EisenCity_Text_SameNote:
-	.string "The five stones hum. It's the same\n"
+	.string "The five gems hum. It's the same\n"
 	.string "note, five times.\p"
 	.string "DR. BRUSE: My teeth hurt.\p"
 	.string "DR. RICHARDS: Yours too? Good! Then I'm\n"
@@ -2500,7 +2500,7 @@ EisenCity_Text_NobodyGoesIn:
 	.string "until…$"
 
 EisenCity_Text_ItSings:
-	.string "The five stones hum in your BAG.\p"
+	.string "The five gems hum in your BAG.\p"
 	.string "Deep inside the cave, something hums\n"
 	.string "back.\p"
 	.string "…\p"

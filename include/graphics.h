@@ -370,6 +370,9 @@ extern const u32 gBattleEnvironmentTilemap_PlaceDrydock[];
 extern const u32 gBattleEnvironmentTiles_PlaceGlassroom[];
 extern const u16 gBattleEnvironmentPalette_PlaceGlassroom[];
 extern const u32 gBattleEnvironmentTilemap_PlaceGlassroom[];
+extern const u32 gBattleEnvironmentTiles_PlaceRing[];
+extern const u16 gBattleEnvironmentPalette_PlaceRing[];
+extern const u32 gBattleEnvironmentTilemap_PlaceRing[];
 // PLACES END
 extern const u32 gBattleEnvironmentTiles_Space[];
 extern const u16 gBattleEnvironmentPalette_Space[];

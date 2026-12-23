@@ -501,7 +501,7 @@ Route119_Text_JamesSplitIntro:
 	.string "I heard about the WEATHER INSTITUTE.\n"
 	.string "The BLACK HAND, again.\p"
 	.string "DR. RICHARDS called me last night.\n"
-	.string "He wants every stone we find locked\l"
+	.string "He wants every gem we find locked\l"
 	.string "in a vault under his lab.\p"
 	.string "Locked away! While they hunt us!\p"
 	.string "I say we use them. We fight back\n"
@@ -511,7 +511,7 @@ Route119_Text_JamesSplitIntro:
 	.string "So… are you with me?$"
 
 Route119_Text_JamesSaidYes:
-	.string "JAMES: Then give me the stones.\n"
+	.string "JAMES: Then give me the gems.\n"
 	.string "Just for a while. I'll bring them back.\p"
 	.string "… … …\p"
 	.string "You can't do it, can you?\n"
@@ -540,7 +540,7 @@ Route119_Text_MayExplainFly:
 	.string "carry you to any town you've seen.\p"
 	.string "… … …\p"
 	.string "Don't follow me, {PLAYER}.\p"
-	.string "If the stones won't fight for us,\n"
+	.string "If the gems won't fight for us,\n"
 	.string "then I will.\p"
 	.string "Guess this is the end of the line.$"
 
@@ -560,7 +560,7 @@ Route119_Text_BrendanExplainFly:
 	.string "carry you to any town you've seen.\p"
 	.string "… … …\p"
 	.string "Don't follow me, {PLAYER}.\p"
-	.string "If the stones won't fight for us,\n"
+	.string "If the gems won't fight for us,\n"
 	.string "then I will.\p"
 	.string "Guess this is the end of the line.$"
 

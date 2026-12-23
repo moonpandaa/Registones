@@ -371,14 +371,14 @@ MossdeepCity_SpaceCenter_1F_Text_Grunt1PostBattle:
 	.string "…It was nice, though. The waving.$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt4Intro:
-	.string "We can hear the STONE. It hums.\p"
+	.string "We can hear the gem. It hums.\p"
 	.string "It's dreaming about ice.$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt4Defeat:
 	.string "It stopped humming…$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt4PostBattle:
-	.string "It's so cold where the STONE sleeps.$"
+	.string "It's so cold where the gem sleeps.$"
 
 MossdeepCity_SpaceCenter_1F_Text_Grunt2Intro:
 	.string "IVORY is upstairs. The boy is with him.\p"

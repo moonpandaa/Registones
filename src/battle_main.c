@@ -26,6 +26,7 @@
 #include "dexnav.h"
 #include "dma3.h"
 #include "event_data.h"
+#include "frontier_ring.h"
 #include "evolution_scene.h"
 #include "frontier_util.h"
 #include "field_weather.h"
@@ -3484,6 +3485,7 @@ void InitializeStartingStatus()
             statusesOpponentB = GetTrainerStartingStatusFromId(TRAINER_BATTLE_PARAM.opponentB);
     }
     STARTING_STATUS_DEFINITIONS(UNPACK_STARTING_STATUS_TO_BATTLE);
+    ApplyRingRule();
 }
 
 // Registones: until the POWER STONE is found, its signal makes every wild Pokémon start the battle confused

@@ -38,6 +38,7 @@
 #include "m4a.h"
 #include "mail.h"
 #include "event_data.h"
+#include "frontier_ring.h"
 #include "pokemon_storage_system.h"
 #include "task.h"
 #include "naming_screen.h"
@@ -1632,6 +1633,8 @@ FEATURE_FLAG_ASSERT(I_EXP_SHARE_FLAG, YouNeedToSetTheExpShareFlagToAnUnusedFlag)
 
 static bool32 BattleTypeAllowsExp(void)
 {
+    if (IsInFrontierRing())
+        return FALSE;
     if (IsRecordedWildBattle())
         return TRUE;
     else if (HasAnyBattleFlags(BATTLE_TYPE_LINK

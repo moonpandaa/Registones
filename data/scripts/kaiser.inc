@@ -1600,7 +1600,7 @@ Kaiser_Text_K4:
 	.string "KAISER VICTOR: Hello, RICHARDS. You're\n"
 	.string "awake. That's a pity. You were so\l"
 	.string "pleased.\p"
-	.string "DR. RICHARDS: You had all six stones.\n"
+	.string "DR. RICHARDS: You had all six gems.\n"
 	.string "It's the first thing that you'd have\l"
 	.string "done. Where ARE they?$"
 

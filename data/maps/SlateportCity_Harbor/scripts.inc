@@ -11,6 +11,7 @@ SlateportCity_Harbor_OnTransition:
 
 SlateportCity_Harbor_EventScript_ShowSSTidal::
 	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_SS_TIDAL
+	setflag FLAG_MET_SCOTT_ON_SS_TIDAL @ the BATTLE FRONTIER is on the list
 	return
 
 SlateportCity_Harbor_EventScript_ReadyAquaEscapeScene::

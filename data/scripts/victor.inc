@@ -498,7 +498,7 @@ Victor_Text_Scan:
 	.string "VICTRON: SCANNING.\p"
 	.string "VICTRON: {PLAYER}. CHAMPION. SHOES:\n"
 	.string "MUDDY.\p"
-	.string "VICTRON: WHERE ARE THE SIX STONES,\n"
+	.string "VICTRON: WHERE ARE THE SIX REGIGEMS,\n"
 	.string "PLEASE?\p"
 	.string "{NARRATOR}Tell it?$"
 
@@ -572,7 +572,7 @@ Victor_Text_LabLook:
 	.string "turned round once.$"
 
 Victor_Text_LabAsk:
-	.string "VICTRON: THE STONES ARE IN THIS ROOM.\n"
+	.string "VICTRON: THE GEMS ARE IN THIS ROOM.\n"
 	.string "THANK YOU FOR BRINGING ME TO THEM.\p"
 	.string "JAMES: You were ALREADY in here!\p"
 	.string "VICTRON: I AM TRYING TO BE GRACIOUS.$"
@@ -674,7 +674,7 @@ Victor_Text_WestBoys:
 
 Victor_Text_WestStay:
 	.string "VICTRON: VICTOR SAYS THAT I AM TO\n"
-	.string "TAKE THE STONES FROM YOU.\p"
+	.string "TAKE THE GEMS FROM YOU.\p"
 	.string "VICTRON: THEY HAVE NOT HAD A BATH. I\n"
 	.string "WILL DO IT AFTER.$"
 
@@ -779,9 +779,9 @@ Victor_Text_MagGone:
 Victor_Text_Ring:
 	.string "DR. RICHARDS: Hello, {PLAYER}! It's\n"
 	.string "finished. Isn't that nice? Do come\l"
-	.string "home. Bring the stones.\p"
+	.string "home. Bring the gems.\p"
 	.string "{NARRATOR}…He hung up before you could say\n"
-	.string "anything. You didn't have the stones.\l"
+	.string "anything. You didn't have the gems.\l"
 	.string "They've been in the lab all this time.$"
 
 Victor_Text_Soon:

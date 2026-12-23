@@ -146,7 +146,7 @@ SlateportCity_House_Text_BehindTheGlass:
 SlateportCity_House_Text_WhoMadeThis:
 	.string "I figured it out. Somebody dreamed\n"
 	.string "all of this up. The towns, the\l"
-	.string "stones, HIM. Even you!\p"
+	.string "gems, HIM. Even you!\p"
 	.string "I know their name. I've seen it. It's\n"
 	.string "written on the inside of the sky.\p"
 	.string "It's NO--$"

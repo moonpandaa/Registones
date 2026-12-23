@@ -285,7 +285,7 @@ EisenCity_Gym_Text_MagnusTellSchmidt:
 	.string "LEAGUE has to open its door for you\l"
 	.string "now.\p"
 	.string "But first… do you hear that? Your BAG\n"
-	.string "is humming. Five stones, and they're all\l"
+	.string "is humming. Five gems, and they're all\l"
 	.string "singing the same note.\p"
 	.string "I don't know what that means. DR. BRUSE\n"
 	.string "might. He's still in my city, eating all\l"
@@ -293,7 +293,7 @@ EisenCity_Gym_Text_MagnusTellSchmidt:
 
 EisenCity_Gym_Text_MagnusPostBattle:
 	.string "MAGNUS: SCHMIDT is out there, looking\n"
-	.string "for the last stone. He won't stop until\l"
+	.string "for the last gem. He won't stop until\l"
 	.string "he has it.\p"
 	.string "If you get to him before I do, tell him\n"
 	.string "something for me.\p"

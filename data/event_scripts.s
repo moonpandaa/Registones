@@ -204,6 +204,7 @@ gStdScripts_End::
 	.include "data/maps/VictorsCastle/scripts.inc"
 	.include "data/maps/ThePit/scripts.inc"
 	.include "data/maps/QuietRooms/scripts.inc"
+	.include "data/maps/FrontierRing/scripts.inc"
 	.include "data/maps/ShipyardNight/scripts.inc"
 	.include "data/maps/TheOldKitchen/scripts.inc"
 	.include "data/maps/CenturionsArena/scripts.inc"

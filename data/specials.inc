@@ -687,6 +687,12 @@ gSpecials::
 	def_special TheVoidLetsGo
 	def_special IvoryReadsYourPartner
 	def_special IvoryReadsYourFears
+	def_special StartFrontierRing
+	def_special NextRingBoss
+	def_special BufferRingBossLine
+	def_special WonRingRound
+	def_special EndFrontierRing
+	def_special ThisWeeksRingRule
 	def_special ShowTodaysNews
 	def_special ShowTodaysQuest
 	def_special ShowFrontPage

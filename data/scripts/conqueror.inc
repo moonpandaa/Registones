@@ -811,7 +811,7 @@ Conqueror_Text_MomWhat:
 
 Conqueror_Text_Saw:
 	.string "NATHANIEL: Somebody's coming for the\n"
-	.string "stones. All six. I've watched {PLAYER}\l"
+	.string "gems. All six. I've watched {PLAYER}\l"
 	.string "stand in front of him four thousand\l"
 	.string "times.\p"
 	.string "NATHANIEL: I've never once had to\n"
@@ -1194,7 +1194,7 @@ Conqueror_Text_Friend:
 	.string "DR. RICHARDS: He was at my wedding.$"
 
 Conqueror_Text_Stones:
-	.string "NATHANIEL: He wants the stones. He's\n"
+	.string "NATHANIEL: He wants the gems. He's\n"
 	.string "built men out of iron, as tall as houses,\l"
 	.string "and painted them purple. They'll be\l"
 	.string "standing on your roads before you've\l"

@@ -7,6 +7,7 @@
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "boss_memory.h"
+#include "frontier_ring.h"
 #include "battle_special.h"
 #include "battle_partner.h"
 #include "battle_tower.h"
@@ -2342,6 +2343,7 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
         CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum));
         if (trainerNum == TRAINER_BOBS_SHADOW)
             TheVoidHasHisHandsFull(party);
+        MakeRingParty(party);
         return;
     }
 

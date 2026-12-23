@@ -628,7 +628,7 @@ VictorsCastle_Text_LabIn:
 
 VictorsCastle_Text_LabThere:
 	.string "DR. RICHARDS: There. Six holes, and six\n"
-	.string "stones to go in them. It closes now.$"
+	.string "gems to go in them. It closes now.$"
 
 VictorsCastle_Text_LabNate:
 	.string "NATE: That's for REGIMON. Right?\n"
@@ -646,7 +646,7 @@ VictorsCastle_Text_LabSlide:
 VictorsCastle_Text_LabInvite:
 	.string "“VICTOR requests the pleasure of your\n"
 	.string "company this evening.\p"
-	.string "“Bring the stones. Bring a coat. The\n"
+	.string "“Bring the gems. Bring a coat. The\n"
 	.string "stairs are cold.”$"
 
 VictorsCastle_Text_LabNice:
@@ -821,7 +821,7 @@ VictorsCastle_Text_WouldNo:
 	.string "VICTOR: I still can't stop.$"
 
 VictorsCastle_Text_Please:
-	.string "VICTOR: The stones, please.\p"
+	.string "VICTOR: The gems, please.\p"
 	.string "JAMES: {PLAYER}. Don't.\p"
 	.string "{NARRATOR}DR. RICHARDS doesn't say anything.$"
 
@@ -882,7 +882,7 @@ VictorsCastle_Text_After:
 	.string "VICTOR: I only plan for after.$"
 
 VictorsCastle_Text_Stones:
-	.string "One by one, the six stones come out of\n"
+	.string "One by one, the six gems come out of\n"
 	.string "the pocket of DR. RICHARDS's coat.\l"
 	.string "They go in without a sound.$"
 

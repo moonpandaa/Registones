@@ -44,6 +44,7 @@ extern const u8 DailyHorn_Text_Zandahr[];
 extern const u8 DailyHorn_Text_Rocks[];
 extern const u8 DailyHorn_Text_Green[];
 extern const u8 DailyHorn_Text_Piper[];
+extern const u8 DailyHorn_Text_Ring[];
 extern const u8 DailyHorn_Text_Nothing[];
 
 // Which of the front pages in front_page.c are up, and what is under them
@@ -99,6 +100,7 @@ static bool32 IsZandahr(void) { return VarGet(VAR_MT_VOR_STATE) >= 7 && VarGet(V
 static bool32 IsRocks(void) { return FlagGet(FLAG_BADGE08_GET) && VarGet(VAR_THE_SERPENT) < 1; }
 static bool32 IsGreen(void) { return FlagGet(FLAG_SYS_GAME_CLEAR) && VarGet(VAR_POST_GAME_STATE) >= 12 && !(VarGet(VAR_POST_GAME_STATE) >= 28 && VarGet(VAR_POST_GAME_STATE) <= 39) && VarGet(VAR_THE_LEADER) < 4; }
 static bool32 IsPiper(void) { return VarGet(VAR_SAVE_PIPER) >= 2 && VarGet(VAR_SAVE_PIPER) < 5; }
+static bool32 IsRing(void) { return FlagGet(FLAG_SYS_GAME_CLEAR) && VarGet(VAR_RING_BEST) < 10; }
 
 static const struct HornPage sHornNews[] =
 {
@@ -151,6 +153,7 @@ static const struct HornPage sHornQuests[] =
     {IsRocks, DailyHorn_Text_Rocks, 53},
     {IsGreen, DailyHorn_Text_Green, 54},
     {IsPiper, DailyHorn_Text_Piper, 55},
+    {IsRing, DailyHorn_Text_Ring, 56},
 };
 
-#define HORN_PAGE_NOTHING 56
+#define HORN_PAGE_NOTHING 57

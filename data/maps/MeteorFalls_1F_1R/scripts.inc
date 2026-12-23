@@ -250,7 +250,7 @@ MeteorFalls_1F_1R_EventScript_MetCozmo::
 MeteorFalls_1F_1R_Text_WithThisMeteorite:
 	.string "Hehehe!\p"
 	.string "A star that fell from the sky…\n"
-	.string "It still hums with the stones' power.\p"
+	.string "It still hums with the gems' power.\p"
 	.string "PROXY will be pleased!$"
 
 MeteorFalls_1F_1R_Text_DontExpectMercyFromMagma:

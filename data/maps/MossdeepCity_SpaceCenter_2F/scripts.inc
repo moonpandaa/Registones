@@ -415,7 +415,7 @@ MossdeepCity_SpaceCenter_2F_Text_IvoryLovelyShow:
 	.string "show.\p"
 	.string "While they sang for you, we borrowed\n"
 	.string "their great big dish.\p"
-	.string "It can hear a STONE dreaming. Isn't\n"
+	.string "It can hear a gem dreaming. Isn't\n"
 	.string "that wonderful?$"
 
 MossdeepCity_SpaceCenter_2F_Text_ScarletGiveHimBack:
@@ -477,7 +477,7 @@ MossdeepCity_SpaceCenter_2F_Text_IvoryWipesHim:
 MossdeepCity_SpaceCenter_2F_Text_IvoryHeardTheStone:
 	.string "IVORY: You're loud, child. But you're\n"
 	.string "late. We've already heard it.\p"
-	.string "A STONE is asleep under the ice, in\n"
+	.string "One of the gems sleeps under the ice, in\n"
 	.string "SHOAL CAVE.\p"
 	.string "HE will be so pleased with us.\p"
 	.string "Come along, soldier.$"
@@ -497,7 +497,7 @@ MossdeepCity_SpaceCenter_2F_Text_ScarletShoalCave:
 	.string "of every day.\p"
 	.string "Not today. I'll hold the tide back for\n"
 	.string "as long as you need.\p"
-	.string "That's the MIND STONE in there. My\n"
+	.string "That's the MIND REGIGEM in there. My\n"
 	.string "husband used to dream about it.\p"
 	.string "Don't let IVORY have it. And come see\n"
 	.string "me at home after. It's the house on the\l"
