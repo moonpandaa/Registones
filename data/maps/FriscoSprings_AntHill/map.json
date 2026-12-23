@@ -2,7 +2,7 @@
   "id": "MAP_FRISCO_SPRINGS_ANT_HILL",
   "name": "FriscoSprings_AntHill",
   "layout": "LAYOUT_FRISCO_SPRINGS_ANT_HILL",
-  "music": "MUS_CAVE_OF_ORIGIN",
+  "music": "MUS_RS_SMALL",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LAVARIDGE_TOWN",
   "requires_flash": false,

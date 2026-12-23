@@ -2,7 +2,7 @@
   "id": "MAP_FRISCO_SPRINGS_ANT_NEST",
   "name": "FriscoSprings_AntNest",
   "layout": "LAYOUT_FRISCO_SPRINGS_ANT_NEST",
-  "music": "MUS_CAVE_OF_ORIGIN",
+  "music": "MUS_RS_SMALL",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LAVARIDGE_TOWN",
   "requires_flash": false,

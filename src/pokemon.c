@@ -5161,10 +5161,16 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_LERNA_DR:
         case TRAINER_CLASS_HIS:
             return MUS_VS_AQUA_MAGMA_LEADER;
+        case TRAINER_CLASS_MAGMA_ADMIN: // the masked JAMES, whatever name he goes by, and one GRUNT
+            if (StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), COMPOUND_STRING("GRUNT")))
+                return MUS_RS_VS_MASK;
+            return MUS_RS_VS_HAND;
         case TRAINER_CLASS_TEAM_AQUA:
         case TRAINER_CLASS_TEAM_MAGMA:
         case TRAINER_CLASS_AQUA_ADMIN:
-        case TRAINER_CLASS_MAGMA_ADMIN:
+            return MUS_RS_VS_HAND;
+        case TRAINER_CLASS_TRICKSTER:
+            return MUS_RS_MISCHIEF;
         case TRAINER_CLASS_LERNA:
         case TRAINER_CLASS_LAB_GUARD:
             return MUS_VS_AQUA_MAGMA;

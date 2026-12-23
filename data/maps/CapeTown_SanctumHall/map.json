@@ -2,7 +2,7 @@
   "id": "MAP_CAPE_TOWN_SANCTUM_HALL",
   "name": "CapeTown_SanctumHall",
   "layout": "LAYOUT_CAPE_TOWN_SANCTUM_HALL",
-  "music": "MUS_MT_PYRE",
+  "music": "MUS_RS_SANCTUM",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_VERDANTURF_TOWN",
   "requires_flash": false,

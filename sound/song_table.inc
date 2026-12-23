@@ -623,6 +623,11 @@ gSongTable::
 	song mus_rs_vs_he, MUSIC_PLAYER_BGM, 0
 	song mus_rs_heroes, MUSIC_PLAYER_BGM, 0
 	song mus_rs_what_it_cost, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_mask, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_hand, MUSIC_PLAYER_BGM, 0
+	song mus_rs_mischief, MUSIC_PLAYER_BGM, 0
+	song mus_rs_sanctum, MUSIC_PLAYER_BGM, 0
+	song mus_rs_small, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

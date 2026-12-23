@@ -557,6 +557,11 @@
 #define MUS_RS_VS_HE                614
 #define MUS_RS_HEROES               615
 #define MUS_RS_WHAT_IT_COST         616
+#define MUS_RS_VS_MASK              617
+#define MUS_RS_VS_HAND              618
+#define MUS_RS_MISCHIEF             619
+#define MUS_RS_SANCTUM              620
+#define MUS_RS_SMALL                621
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF
