@@ -881,6 +881,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_DECK] =
+    {
+        .name = _("The Deck"),
+        .naturePower = MOVE_SURF,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_WATER,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceDeck),
+        .palette = gBattleEnvironmentPalette_PlaceDeck,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

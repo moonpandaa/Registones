@@ -10,6 +10,7 @@ SlateportCity_OnTransition:
 	call_if_eq VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_SetReadyForScottScene
 	call DinnerAtLast_EventScript_PlaceBensKids
 	call LokiQuest_EventScript_PlaceFatMan
+	call Abyss_EventScript_Harbour_SetUp
 	end
 
 SlateportCity_EventScript_EnterSlateport::
@@ -164,6 +165,7 @@ SlateportCity_EventScript_MonHasEffortRibbon::
 	end
 
 SlateportCity_EventScript_Cook::
+	goto_if_ge VAR_ABYSS_ACT, 1, Abyss_EventScript_Harbour_Cook
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_CookSternInterview
@@ -177,6 +179,7 @@ SlateportCity_EventScript_CookSternInterview::
 	end
 
 SlateportCity_EventScript_OldWoman::
+	goto_if_ge VAR_ABYSS_ACT, 1, Abyss_EventScript_Harbour_OldWoman
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_OldWomanSternInterview
@@ -253,6 +256,7 @@ SlateportCity_EventScript_Man1SternInterview::
 	end
 
 SlateportCity_EventScript_Woman1::
+	goto_if_ge VAR_ABYSS_ACT, 1, Abyss_EventScript_Harbour_Woman
 	lock
 	faceplayer
 	goto_if_set FLAG_DOCK_REJECTED_DEVON_GOODS, SlateportCity_EventScript_Woman1AquaGone
@@ -320,6 +324,7 @@ SlateportCity_EventScript_NameRatersHouseSign::
 	end
 
 SlateportCity_EventScript_Maniac::
+	goto_if_ge VAR_ABYSS_ACT, 1, Abyss_EventScript_Harbour_Maniac
 	lock
 	faceplayer
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 1, SlateportCity_EventScript_ManiacSternInterview

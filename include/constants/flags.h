@@ -1284,16 +1284,16 @@
 #define FLAG_BOOK_OF_THE_BIKES              0x4CB // Registones: the one from the bikes
 #define FLAG_BOOK_OF_THE_HORN               0x4CC // Registones: the one from THE DAILY HORN
 #define FLAG_MET_WILSON                     0x4CD // Registones: he has told you about the keys
-#define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
-#define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
-#define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag
-#define FLAG_UNUSED_0x4D1                                           0x4D1 // Unused Flag
-#define FLAG_UNUSED_0x4D2                                           0x4D2 // Unused Flag
-#define FLAG_UNUSED_0x4D3                                           0x4D3 // Unused Flag
-#define FLAG_UNUSED_0x4D4                                           0x4D4 // Unused Flag
-#define FLAG_UNUSED_0x4D5                                           0x4D5 // Unused Flag
-#define FLAG_UNUSED_0x4D6                                           0x4D6 // Unused Flag
-#define FLAG_UNUSED_0x4D7                                           0x4D7 // Unused Flag
+#define FLAG_BEAT_ABYSS_HARBOUR_A           0x4CE // Registones: the washing line
+#define FLAG_BEAT_ABYSS_HARBOUR_B           0x4CF // Registones: the form
+#define FLAG_BEAT_ABYSS_FRISCO_A            0x4D0 // Registones: he forgot the word
+#define FLAG_BEAT_ABYSS_FRISCO_B            0x4D1 // Registones: he was stretching
+#define FLAG_WITH_THE_CAPTAIN               0x4D2 // Registones: he has met you at the WEATHER INSTITUTE
+#define FLAG_BEAT_ABYSS_GUARDS              0x4D3 // Registones: KEVIN and his friend
+#define FLAG_READ_THE_ORDERS                0x4D4 // Registones: fall over, say OW
+#define FLAG_SAW_HIM_MISS                   0x4D5 // Registones: the agent who fell over
+#define FLAG_SAW_THE_CAPTAIN                0x4D6 // Registones: you saw what he did on the ship
+#define FLAG_FACING_ASP                0x4D7 // Registones: set for one map load, she finds you on the deck
 #define FLAG_UNUSED_0x4D8                                           0x4D8 // Unused Flag
 #define FLAG_UNUSED_0x4D9                                           0x4D9 // Unused Flag
 #define FLAG_UNUSED_0x4DA                                           0x4DA // Unused Flag

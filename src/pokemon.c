@@ -5175,6 +5175,10 @@ u16 GetBattleBGM(void)
             return MUS_RS_VS_NAMOOR;
         case TRAINER_CLASS_CAPTAIN:
             return MUS_RS_VS_CAPTAIN;
+        case TRAINER_CLASS_ABYSS_OFFICER:
+        case TRAINER_CLASS_LERNA:
+        case TRAINER_CLASS_NUMBER:
+            return MUS_RS_VS_ABYSS;
         case TRAINER_CLASS_LANDLORD:
             return MUS_RS_VS_WILSON;
         case TRAINER_CLASS_MAGMA_ADMIN: // the masked JAMES, whatever name he goes by, and one GRUNT
@@ -5187,7 +5191,6 @@ u16 GetBattleBGM(void)
             return MUS_RS_VS_HAND;
         case TRAINER_CLASS_TRICKSTER:
             return MUS_RS_MISCHIEF;
-        case TRAINER_CLASS_LERNA:
         case TRAINER_CLASS_LAB_GUARD:
         case TRAINER_CLASS_SUBSTITUTE:
             return MUS_VS_AQUA_MAGMA;

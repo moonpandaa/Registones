@@ -27,6 +27,10 @@ static const u32 sPlainLights_Gfx[] = INCGFX_U32("graphics/still_pictures/plain_
 static const u16 sPlainLights_Pal[] = INCGFX_U16("graphics/still_pictures/plain_lights.png", ".gbapal");
 static const u32 sRedDrop_Gfx[] = INCGFX_U32("graphics/still_pictures/red_drop.png", ".4bpp.smol");
 static const u16 sRedDrop_Pal[] = INCGFX_U16("graphics/still_pictures/red_drop.png", ".gbapal");
+static const u32 sRail_Gfx[] = INCGFX_U32("graphics/still_pictures/rail.png", ".4bpp.smol");
+static const u16 sRail_Pal[] = INCGFX_U16("graphics/still_pictures/rail.png", ".gbapal");
+static const u32 sRailAlone_Gfx[] = INCGFX_U32("graphics/still_pictures/rail_alone.png", ".4bpp.smol");
+static const u16 sRailAlone_Pal[] = INCGFX_U16("graphics/still_pictures/rail_alone.png", ".gbapal");
 
 static const struct
 {
@@ -40,6 +44,8 @@ static const struct
     {sMaxLights_Gfx, sMaxLights_Pal},
     {sPlainLights_Gfx, sPlainLights_Pal},
     {sRedDrop_Gfx, sRedDrop_Pal},
+    {sRail_Gfx, sRail_Pal},
+    {sRailAlone_Gfx, sRailAlone_Pal},
 };
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up

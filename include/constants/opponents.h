@@ -901,6 +901,17 @@
 #define TRAINER_COLLECTOR_DOT               901
 #define TRAINER_COLLECTOR_RED               902
 #define TRAINER_WILSON                      903
+#define TRAINER_ABYSS_HARBOUR_A             904
+#define TRAINER_ABYSS_HARBOUR_B             905
+#define TRAINER_BONES                       906
+#define TRAINER_ABYSS_FRISCO_A              907
+#define TRAINER_ABYSS_FRISCO_B              908
+#define TRAINER_ASP                         909
+#define TRAINER_ABYSS_GUARD_A               910
+#define TRAINER_ABYSS_GUARD_B               911
+#define TRAINER_NUMBER_TWO_MAST             912
+#define TRAINER_BONES_MAST                  913
+#define TRAINER_ASP_SHIP                    914
 #define FIRST_QUEST_TRAINER                 880
 #define TRAINER_SHARED_BY_QUESTS            853
 #define TRAINER_FLAG_NUMBER(trainer)        ((trainer) >= FIRST_QUEST_TRAINER ? TRAINER_SHARED_BY_QUESTS : (trainer))

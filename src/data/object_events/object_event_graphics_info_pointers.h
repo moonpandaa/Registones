@@ -252,6 +252,10 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mast;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pip;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Asp;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bones;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WilsonCollector;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wilson;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHeroBare;
@@ -929,6 +933,10 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
     [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
     [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_MAST] = &gObjectEventGraphicsInfo_Mast,
+    [OBJ_EVENT_GFX_PIP] = &gObjectEventGraphicsInfo_Pip,
+    [OBJ_EVENT_GFX_ASP] = &gObjectEventGraphicsInfo_Asp,
+    [OBJ_EVENT_GFX_BONES] = &gObjectEventGraphicsInfo_Bones,
     [OBJ_EVENT_GFX_WILSON_COLLECTOR] = &gObjectEventGraphicsInfo_WilsonCollector,
     [OBJ_EVENT_GFX_WILSON] = &gObjectEventGraphicsInfo_Wilson,
     [OBJ_EVENT_GFX_WAR_HERO_BARE] = &gObjectEventGraphicsInfo_WarHeroBare,

@@ -3,6 +3,7 @@
 
 extern const u8 BrookletBunker_EventScript_JamesFollows[];
 extern const u8 StrikesSchool_EventScript_WadeFollows[];
+extern const u8 Abyss_EventScript_CaptainFollows[];
 extern const u8 EventScript_Follower[];
 extern const u8 EventScript_FollowerEnd[];
 extern const u8 EventScript_FollowerGeneric[];

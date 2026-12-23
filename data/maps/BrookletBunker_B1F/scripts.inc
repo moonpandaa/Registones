@@ -503,6 +503,8 @@ BrookletBunker_B1F_Text_BoardAfterSalem:
 
 @ ==== THE CAPTAIN: everything from here on is written by scripts/post/part4/install.py
 Napkin_EventScript_SetUp::
+	setflag FLAG_TEMP_15
+	call_if_ge VAR_POST_GAME_STATE, 16, Abyss_EventScript_Bunker_PipIsHere
 	call_if_lt VAR_POST_GAME_STATE, 16, Napkin_EventScript_GuideIsBusy
 	goto_if_ne VAR_POST_GAME_STATE, 14, Common_EventScript_NopReturn
 	clearflag FLAG_TEMP_12
@@ -513,6 +515,8 @@ Napkin_EventScript_SetUp::
 	return
 
 Napkin_EventScript_GuideIsBusy::
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_NopReturn
 	setflag FLAG_TEMP_11
 	return
 
@@ -712,6 +716,8 @@ Napkin_EventScript_OpenLockerAfter::
 	end
 
 Napkin_EventScript_BoardParty::
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Abyss_EventScript_Bunker_Board
 	msgbox Napkin_Text_BoardParty, MSGBOX_SIGN
 	end
 
@@ -751,12 +757,16 @@ Napkin_Text_Shield:
 
 Napkin_Text_WhichOne:
 	.string "JAMES: …{PLAYER}. How did he know which\n"
-	.string "one?$"
+	.string "one?\p"
+	.string "JAMES: On the phone. You said…$"
 
 Napkin_Text_Arnim:
 	.string "CAPTAIN: And ARNIM kept my bed made.\n"
 	.string "Fifty-one years! He always was a\l"
-	.string "softie.$"
+	.string "softie.\p"
+	.string "CAPTAIN: You left a puddle on that\n"
+	.string "ship, {PLAYER}. ASP mopped right round\l"
+	.string "it. I do like a person who thinks.$"
 
 Napkin_Text_JamesArnim:
 	.string "JAMES: …ARNIM?$"
@@ -816,8 +826,9 @@ Napkin_Text_SaidNo:
 	.string "one for long enough.$"
 
 Napkin_Text_Cereal:
-	.string "CAPTAIN: But nobody up there will ever\n"
-	.string "believe you, you know.\p"
+	.string "CAPTAIN: You told them the truth, and\n"
+	.string "they cut me another slice. Nobody up\l"
+	.string "there will ever believe you.\p"
 	.string "CAPTAIN: I'm on the CEREAL.$"
 
 Napkin_Text_Wait:

@@ -1751,6 +1751,15 @@ void UpdateTimeOfDay(bool32 updateBlend)
     hours = sHoursOverride ? sHoursOverride : gLocalTime.hours;
     minutes = sHoursOverride ? 0 : gLocalTime.minutes;
 
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ABANDONED_SHIP_DECK)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ABANDONED_SHIP_DECK)
+     && VarGet(VAR_POST_GAME_STATE) == 13 && VarGet(VAR_ABYSS_ACT) >= 4)
+    {
+        // Registones: PIP said to come when it is dark
+        hours = 0;
+        minutes = 0;
+    }
+
     if (IsBetweenHours(hours, MORNING_HOUR_BEGIN, MORNING_HOUR_MIDDLE)) // night->morning
     {
         if (updateBlend)

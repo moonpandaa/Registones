@@ -251,6 +251,7 @@ SlateportCity_OceanicMuseum_2F_EventScript_SSAnneReplica::
 	end
 
 SlateportCity_OceanicMuseum_2F_EventScript_MuseumPatron1::
+	goto Abyss_EventScript_Hint_Veteran
 	msgbox SlateportCity_OceanicMuseum_2F_Text_RemindsMeOfAbandonedShip, MSGBOX_NPC
 	end
 

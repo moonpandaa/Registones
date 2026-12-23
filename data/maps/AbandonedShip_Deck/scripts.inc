@@ -1,8 +1,10 @@
 AbandonedShip_Deck_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, AbandonedShip_Deck_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Abyss_EventScript_Ship_OnFrame
 	.byte 0
 
 AbandonedShip_Deck_OnTransition:
 	setflag FLAG_LANDMARK_ABANDONED_SHIP
+	call Abyss_EventScript_Ship_SetUp
 	end
 

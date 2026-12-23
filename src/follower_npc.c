@@ -139,6 +139,8 @@ const u8 *GetFollowerNPCScriptPointer(void)
         return BrookletBunker_EventScript_JamesFollows;
     if (PlayerHasFollowerNPC() && GetFollowerNPCData(FNPC_DATA_GFX_ID) == OBJ_EVENT_GFX_WADE)
         return StrikesSchool_EventScript_WadeFollows;
+    if (PlayerHasFollowerNPC() && GetFollowerNPCData(FNPC_DATA_GFX_ID) == OBJ_EVENT_GFX_WAR_HERO)
+        return Abyss_EventScript_CaptainFollows;
     if (PlayerHasFollowerNPC())
         return gSaveBlock3Ptr->NPCfollower.script;
 

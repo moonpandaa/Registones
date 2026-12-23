@@ -738,6 +738,17 @@ void FadeScreen(u8 mode, s8 delay)
     FadeSelectedPals(mode, delay, PALETTES_ALL);
 }
 
+// Registones: is the map already faded to one colour?
+static bool32 IsScreenBlank(void)
+{
+    for (u32 i = 1; i < 13 * 16; i++)
+    {
+        if (gPlttBufferFaded[i] != gPlttBufferFaded[0])
+            return FALSE;
+    }
+    return TRUE;
+}
+
 void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
 {
     u32 fadeColor;
@@ -786,10 +797,18 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
         // Note: Copying faded -> unfaded like this works fine, except if the screen is faded back in
         // without transitioning to a different screen
         // For cases like that, use fadescreenswapbuffers
-        CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
-
+        // Registones: under natural light, fade out from the untinted colours instead. The copy would bake the
+        // night into them, and every "fade out, fade in" of a scene would then make the map darker.
         gPaletteFade.simultaneousFade = TRUE;
-        BeginNormalPaletteFade(selectedPalettes, delay, 0, 16, fadeColor);
+        if (!useWeatherPal && MapHasNaturalLight(gMapHeader.mapType) && !IsScreenBlank())
+        {
+            BeginTimeOfDayPaletteFade(selectedPalettes, delay, 0, 16, &gTimeBlend.startBlend, &gTimeBlend.endBlend, gTimeBlend.weight, fadeColor);
+        }
+        else
+        {
+            CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
+            BeginNormalPaletteFade(selectedPalettes, delay, 0, 16, fadeColor);
+        }
         gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_SCREEN_FADING_OUT;
     }
     else

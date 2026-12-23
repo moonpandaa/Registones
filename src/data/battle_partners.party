@@ -532,3 +532,41 @@ Adamant Nature
 - Fire Punch
 - Shadow Sneak
 - Rock Slide
+
+=== PARTNER_CAPTAIN ===
+Name: GRANT
+Class: Captain
+Pic: Captain
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Braviary
+Level: 83
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Brave Bird
+- Close Combat
+- U-turn
+- Protect
+
+Aegislash @ Spell Tag
+Level: 84
+Ability: Stance Change
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Shadow Ball
+- Flash Cannon
+- Shadow Sneak
+- King's Shield
+
+Kingambit @ Black Glasses
+Level: 84
+Ability: Supreme Overlord
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect

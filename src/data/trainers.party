@@ -20770,6 +20770,508 @@ Jolly Nature
 - Psychic Fangs
 - Payback
 
+=== TRAINER_ABYSS_HARBOUR_A ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Dodrio @ Sharp Beak
+Level: 80
+Ability: Tangled Feet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Brave Bird
+- Knock Off
+- High Jump Kick
+- Protect
+
+Weezing-Galar @ Black Sludge
+Level: 80
+Ability: Levitate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Strange Steam
+- Sludge Bomb
+- Flamethrower
+- Will-O-Wisp
+
+Magnezone
+Level: 81
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Thunder Wave
+- Volt Switch
+
+=== TRAINER_ABYSS_HARBOUR_B ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Dugtrio-Alola @ Focus Sash
+Level: 80
+Ability: Tangling Hair
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Sucker Punch
+
+Falinks
+Level: 80
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Close Combat
+- Iron Head
+- Rock Slide
+- Knock Off
+
+Exeggutor @ Sitrus Berry
+Level: 81
+Ability: Harvest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Energy Ball
+- Psyshock
+- Sludge Bomb
+- Leech Seed
+
+=== TRAINER_BONES ===
+Name: BONES
+Class: Abyss Officer
+Pic: Abyss Bones
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Mandibuzz @ Leftovers
+Level: 81
+Ability: Overcoat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Foul Play
+- Brave Bird
+- Roost
+- Toxic
+
+Houndstone
+Level: 81
+Ability: Sand Rush
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Last Respects
+- Play Rough
+- Crunch
+- Shadow Sneak
+
+Krookodile @ Black Glasses
+Level: 82
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Earthquake
+- Knock Off
+- Stone Edge
+- Fire Fang
+
+Rampardos @ Life Orb
+Level: 82
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Zen Headbutt
+- Fire Punch
+
+Marowak-Alola @ Thick Club
+Level: 83
+Ability: Rock Head
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Shadow Bone
+- Bonemerang
+- Swords Dance
+
+=== TRAINER_ABYSS_FRISCO_A ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Barbaracle
+Level: 81
+Ability: Tough Claws
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Razor Shell
+- Stone Edge
+- Cross Chop
+- Shell Smash
+
+Klinklang @ Leftovers
+Level: 81
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Protect
+
+Maushold-Four @ Silk Scarf
+Level: 82
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Population Bomb
+- Bite
+- Play Rough
+- Encore
+
+=== TRAINER_ABYSS_FRISCO_B ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Dudunsparce-Three-Segment @ Leftovers
+Level: 81
+Ability: Serene Grace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Body Slam
+- Glare
+- Roost
+- Earthquake
+
+Quagsire
+Level: 81
+Ability: Unaware
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Relaxed Nature
+- Earthquake
+- Liquidation
+- Recover
+- Toxic
+
+Hydrapple @ Sitrus Berry
+Level: 82
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Fickle Beam
+- Giga Drain
+- Earth Power
+- Protect
+
+=== TRAINER_ASP ===
+Name: ASP
+Class: Abyss Officer
+Pic: Abyss Asp
+Gender: Female
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Arbok @ Black Sludge
+Level: 82
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Gunk Shot
+- Earthquake
+- Sucker Punch
+- Coil
+
+Sandaconda @ Leftovers
+Level: 82
+Ability: Shed Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Earthquake
+- Rest
+- Stone Edge
+- Glare
+
+Milotic
+Level: 82
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Recover
+- Dragon Tail
+
+Seviper @ Life Orb
+Level: 83
+Ability: Infiltrator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Naive Nature
+- Sludge Bomb
+- Dark Pulse
+- Flamethrower
+- Sucker Punch
+
+Serperior @ Miracle Seed
+Level: 84
+Ability: Contrary
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Substitute
+- Glare
+
+=== TRAINER_ABYSS_GUARD_A ===
+Name: KEVIN
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Dodrio @ Sharp Beak
+Level: 82
+Ability: Tangled Feet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Brave Bird
+- Knock Off
+- High Jump Kick
+- Protect
+
+Toxapex @ Black Sludge
+Level: 82
+Ability: Merciless
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Scald
+- Sludge Bomb
+- Recover
+- Haze
+
+Falinks
+Level: 83
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Close Combat
+- Iron Head
+- Rock Slide
+- Protect
+
+=== TRAINER_ABYSS_GUARD_B ===
+Name: AGENT
+Class: Lerna
+Pic: Lerna Agent
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer
+
+Magnezone @ Air Balloon
+Level: 82
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Discharge
+- Protect
+
+Tentacruel
+Level: 82
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Sludge Bomb
+- Scald
+- Ice Beam
+- Protect
+
+Exeggutor @ Sitrus Berry
+Level: 83
+Ability: Harvest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Energy Ball
+- Psyshock
+- Sludge Bomb
+- Protect
+
+=== TRAINER_NUMBER_TWO_MAST ===
+Name: TWO
+Class: Number
+Pic: Number Two
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Excadrill @ Soft Sand
+Level: 83
+Ability: Mold Breaker
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Iron Head
+- High Horsepower
+- Rock Slide
+- Protect
+
+Ceruledge
+Level: 83
+Ability: Weak Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Shadow Sneak
+
+Aggron @ Leftovers
+Level: 84
+Ability: Heavy Metal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Heavy Slam
+- Rock Slide
+- High Horsepower
+- Protect
+
+=== TRAINER_BONES_MAST ===
+Name: BONES
+Class: Abyss Officer
+Pic: Abyss Bones
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Krookodile @ Black Glasses
+Level: 83
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Stone Edge
+- Protect
+
+Houndstone
+Level: 83
+Ability: Sand Rush
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Last Respects
+- Play Rough
+- Crunch
+- Shadow Sneak
+
+Marowak-Alola @ Thick Club
+Level: 84
+Ability: Lightning Rod
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Shadow Bone
+- Bonemerang
+- Protect
+
+=== TRAINER_ASP_SHIP ===
+Name: ASP
+Class: Abyss Officer
+Pic: Abyss Asp
+Gender: Female
+Music: Aqua
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Arbok @ Black Sludge
+Level: 83
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Gunk Shot
+- Earthquake
+- Sucker Punch
+- Coil
+
+Sandaconda @ Leftovers
+Level: 83
+Ability: Shed Skin
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Earthquake
+- Rest
+- Stone Edge
+- Glare
+
+Milotic @ Flame Orb
+Level: 84
+Ability: Marvel Scale
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Recover
+- Dragon Tail
+
+Dragalge @ Life Orb
+Level: 84
+Ability: Adaptability
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Draco Meteor
+- Sludge Bomb
+- Thunderbolt
+- Focus Blast
+
+Serperior @ Miracle Seed
+Level: 85
+Ability: Contrary
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Substitute
+- Glare
+
+Hydrapple @ Sitrus Berry
+Level: 85
+Ability: Supersweet Syrup
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Fickle Beam
+- Giga Drain
+- Earth Power
+- Nasty Plot
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -26488,6 +26990,279 @@ Jolly Nature
 - Play Rough
 - Psychic Fangs
 - Payback
+
+=== TRAINER_BONES ===
+Name: BONES
+Class: Abyss Officer
+Pic: Abyss Bones
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Mandibuzz @ Leftovers
+Level: 81
+Ability: Overcoat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Foul Play
+- Brave Bird
+- Roost
+- Toxic
+
+Houndstone
+Level: 81
+Ability: Sand Rush
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Last Respects
+- Play Rough
+- Crunch
+- Shadow Sneak
+
+Krookodile @ Black Glasses
+Level: 82
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Earthquake
+- Knock Off
+- Stone Edge
+- Fire Fang
+
+Rampardos @ Life Orb
+Level: 82
+Ability: Mold Breaker
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Zen Headbutt
+- Fire Punch
+
+Marowak-Alola @ Thick Club
+Level: 83
+Ability: Rock Head
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Shadow Bone
+- Bonemerang
+- Swords Dance
+
+=== TRAINER_ASP ===
+Name: ASP
+Class: Abyss Officer
+Pic: Abyss Asp
+Gender: Female
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Arbok @ Black Sludge
+Level: 82
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Gunk Shot
+- Earthquake
+- Sucker Punch
+- Coil
+
+Sandaconda @ Leftovers
+Level: 82
+Ability: Shed Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Earthquake
+- Rest
+- Stone Edge
+- Glare
+
+Milotic
+Level: 82
+Ability: Marvel Scale
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Recover
+- Dragon Tail
+
+Seviper @ Life Orb
+Level: 83
+Ability: Infiltrator
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Naive Nature
+- Sludge Bomb
+- Dark Pulse
+- Flamethrower
+- Sucker Punch
+
+Serperior @ Miracle Seed
+Level: 84
+Ability: Contrary
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Substitute
+- Glare
+
+=== TRAINER_NUMBER_TWO_MAST ===
+Name: TWO
+Class: Number
+Pic: Number Two
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Excadrill @ Soft Sand
+Level: 83
+Ability: Mold Breaker
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Iron Head
+- High Horsepower
+- Rock Slide
+- Protect
+
+Ceruledge
+Level: 83
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Shadow Sneak
+
+Aggron @ Leftovers
+Level: 84
+Ability: Heavy Metal
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Heavy Slam
+- Rock Slide
+- High Horsepower
+- Protect
+
+=== TRAINER_BONES_MAST ===
+Name: BONES
+Class: Abyss Officer
+Pic: Abyss Bones
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Krookodile @ Black Glasses
+Level: 83
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Stone Edge
+- Protect
+
+Houndstone
+Level: 83
+Ability: Sand Rush
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Last Respects
+- Play Rough
+- Crunch
+- Shadow Sneak
+
+Marowak-Alola @ Thick Club
+Level: 84
+Ability: Lightning Rod
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Shadow Bone
+- Bonemerang
+- Protect
+
+=== TRAINER_ASP_SHIP ===
+Name: ASP
+Class: Abyss Officer
+Pic: Abyss Asp
+Gender: Female
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Arbok @ Black Sludge
+Level: 83
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Gunk Shot
+- Earthquake
+- Sucker Punch
+- Coil
+
+Sandaconda @ Leftovers
+Level: 83
+Ability: Shed Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Earthquake
+- Rest
+- Stone Edge
+- Glare
+
+Milotic @ Flame Orb
+Level: 84
+Ability: Marvel Scale
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Scald
+- Ice Beam
+- Recover
+- Dragon Tail
+
+Dragalge @ Life Orb
+Level: 84
+Ability: Adaptability
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Draco Meteor
+- Sludge Bomb
+- Thunderbolt
+- Focus Blast
+
+Serperior @ Miracle Seed
+Level: 85
+Ability: Contrary
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Leaf Storm
+- Dragon Pulse
+- Substitute
+- Glare
+
+Hydrapple @ Sitrus Berry
+Level: 85
+Ability: Supersweet Syrup
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Fickle Beam
+- Giga Drain
+- Earth Power
+- Nasty Plot
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

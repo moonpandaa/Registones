@@ -7,6 +7,7 @@ LavaridgeTown_MapScripts::
 LavaridgeTown_OnTransition:
 	setflag FLAG_VISITED_LAVARIDGE_TOWN
 	call LokiQuest_EventScript_PlaceOldWoman
+	call Abyss_EventScript_Frisco_SetUp
 	call_if_set FLAG_WHITEOUT_TO_LAVARIDGE, LavaridgeTown_EventScript_ClearLavaridgeWhiteOut
 	call_if_set FLAG_DEFEATED_EVIL_TEAM_MT_CHIMNEY, LavaridgeTown_EventScript_ShowMtChimneyTrainers
 	call Common_EventScript_SetupRivalGfxId
@@ -213,10 +214,12 @@ LavaridgeTown_EventScript_ExpertM::
 	end
 
 LavaridgeTown_EventScript_OldMan::
+	goto_if_ge VAR_ABYSS_ACT, 1, Abyss_EventScript_Frisco_Old
 	msgbox LavaridgeTown_Text_PokemonNippedBackside, MSGBOX_SIGN
 	end
 
 LavaridgeTown_EventScript_Twin::
+	goto_if_ge VAR_ABYSS_ACT, 1, Abyss_EventScript_Frisco_Twin
 	msgbox LavaridgeTown_Text_BatheInHotSpringsEveryDay, MSGBOX_NPC
 	end
 

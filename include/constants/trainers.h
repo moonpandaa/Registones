@@ -217,6 +217,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_NAMOOR, // Registones
     TRAINER_PIC_CARNAGE, // Registones
     TRAINER_PIC_CAPTAIN, // Registones
+    TRAINER_PIC_ABYSS_BONES, // Registones
+    TRAINER_PIC_ABYSS_ASP, // Registones
     TRAINER_PIC_WILSON, // Registones
     TRAINER_PIC_WILSON_COLLECTOR, // Registones
     TRAINER_PIC_BOBBY, // Registones
@@ -589,6 +591,7 @@ enum TrainerClassID
     TRAINER_CLASS_COLONEL,    // Registones: STRIKE again
     TRAINER_CLASS_MERC,       // Registones: WADE
     TRAINER_CLASS_CAPTAIN,    // Registones: GRANT
+    TRAINER_CLASS_ABYSS_OFFICER, // Registones: BONES and ASP
     TRAINER_CLASS_LANDLORD,   // Registones: WILSON
     TRAINER_CLASS_COUNT,
 };

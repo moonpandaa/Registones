@@ -563,6 +563,12 @@ const u32 gTrainerFrontPic_WilsonCollector[] = INCGFX_U32("graphics/trainers/fro
 const u16 gTrainerPalette_WilsonCollector[] = INCGFX_U16("graphics/trainers/front_pics/wilson_collector.png", ".gbapal");
 const u32 gTrainerFrontPic_Wilson[] = INCGFX_U32("graphics/trainers/front_pics/wilson.png", ".4bpp.smol");
 const u16 gTrainerPalette_Wilson[] = INCGFX_U16("graphics/trainers/front_pics/wilson.png", ".gbapal");
+const u32 gTrainerFrontPic_AbyssBones[] = INCGFX_U32("graphics/trainers/front_pics/abyss_bones.png", ".4bpp.smol");
+const u16 gTrainerPalette_AbyssBones[] = INCGFX_U16("graphics/trainers/front_pics/abyss_bones.png", ".gbapal");
+const u32 gTrainerFrontPic_AbyssAsp[] = INCGFX_U32("graphics/trainers/front_pics/abyss_asp.png", ".4bpp.smol");
+const u16 gTrainerPalette_AbyssAsp[] = INCGFX_U16("graphics/trainers/front_pics/abyss_asp.png", ".gbapal");
+const u8 gTrainerBackPic_Captain[] = INCGFX_U8("graphics/trainers/back_pics/captain.png", ".4bpp");
+const u16 gTrainerBackPicPalette_Captain[] = INCGFX_U16("graphics/trainers/back_pics/captain.png", ".gbapal");
 const u32 gTrainerFrontPic_Captain[] = INCGFX_U32("graphics/trainers/front_pics/captain.png", ".4bpp.smol");
 const u16 gTrainerPalette_Captain[] = INCGFX_U16("graphics/trainers/front_pics/captain.png", ".gbapal");
 const u32 gTrainerFrontPic_Wade[] = INCGFX_U32("graphics/trainers/front_pics/wade.png", ".4bpp.smol");
@@ -1426,9 +1432,18 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Wilson, gTrainerPalette_Wilson),
     },
+    [TRAINER_PIC_ABYSS_BONES] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AbyssBones, gTrainerPalette_AbyssBones),
+    },
+    [TRAINER_PIC_ABYSS_ASP] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_AbyssAsp, gTrainerPalette_AbyssAsp),
+    },
     [TRAINER_PIC_CAPTAIN] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Captain, gTrainerPalette_Captain),
+        .backPic = TRAINER_BACK_PIC(4, gTrainerBackPic_Captain, gTrainerBackPicPalette_Captain, sBackAnims_Hoenn), // when he fights at your side
     },
     [TRAINER_PIC_WADE] = // Registones
     {

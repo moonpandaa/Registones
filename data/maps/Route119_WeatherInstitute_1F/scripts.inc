@@ -1,9 +1,11 @@
 Route119_WeatherInstitute_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route119_WeatherInstitute_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Abyss_EventScript_Inst_OnFrame1F
 	.byte 0
 
 Route119_WeatherInstitute_1F_OnTransition:
 	call_if_eq VAR_WEATHER_INSTITUTE_STATE, 0, Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos
+	call Abyss_EventScript_Inst_SetUp1F
 	end
 
 Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos::
@@ -12,6 +14,7 @@ Route119_WeatherInstitute_1F_EventScript_SetLittleBoyPos::
 	return
 
 Route119_WeatherInstitute_1F_EventScript_LittleBoy::
+	goto_if_eq VAR_ABYSS_ACT, 3, Abyss_EventScript_Inst_Boy
 	lock
 	faceplayer
 	special GetPlayerBigGuyGirlString
@@ -47,6 +50,7 @@ Route119_WeatherInstitute_1F_EventScript_StudyingRain::
 	end
 
 Route119_WeatherInstitute_1F_EventScript_InstituteWorker2::
+	goto_if_eq VAR_ABYSS_ACT, 3, Abyss_EventScript_Inst_Worker
 	msgbox Route119_WeatherInstitute_1F_Text_WhatWereAquasUpTo, MSGBOX_NPC
 	end
 

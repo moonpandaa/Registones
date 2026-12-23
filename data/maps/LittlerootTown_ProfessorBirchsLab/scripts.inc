@@ -1460,6 +1460,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_JamesHasABase::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_JamesHeardAboutWade::
 	goto_if_ge VAR_POST_GAME_STATE, 16, Crest_EventScript_James
+	goto_if_ge VAR_ABYSS_ACT, 1, Abyss_EventScript_Lab_James
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_JamesHeardAboutWade, MSGBOX_DEFAULT
 	release
 	end
@@ -1542,7 +1543,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_LiftTheFloor::
 
 @ Beside the hatch, until the bunker is yours
 LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits::
-	call_if_eq VAR_POST_GAME_STATE, 13, Crest_EventScript_JamesIsOutside
+	call_if_eq VAR_POST_GAME_STATE, 13, Abyss_EventScript_Lab_WhereIsJames
 	call_if_eq VAR_POST_GAME_STATE, 14, Crest_EventScript_JamesIsOutside
 	call_if_ge VAR_POST_GAME_STATE, 16, Crest_EventScript_JamesIsBack
 	goto_if_ge VAR_POST_GAME_STATE, 7, Common_EventScript_NopReturn

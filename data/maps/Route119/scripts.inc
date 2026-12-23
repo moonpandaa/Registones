@@ -15,6 +15,7 @@ Route119_EventScript_TryRemoveKecleon::
 	return
 
 Route119_OnTransition:
+	call_if_eq VAR_ABYSS_ACT, 3, Abyss_EventScript_Inst_Outside
 	call LastQuests_EventScript_PhoneWillRing
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId

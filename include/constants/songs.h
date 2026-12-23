@@ -576,6 +576,8 @@
 #define MUS_RS_VS_CAPTAIN           633
 #define MUS_RS_NICE_CITY            634
 #define MUS_RS_VS_WILSON            635
+#define MUS_RS_ABYSS                636
+#define MUS_RS_VS_ABYSS             637
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

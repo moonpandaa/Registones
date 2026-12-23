@@ -331,6 +331,9 @@ extern const u32 gBattleEnvironmentTilemap_PlaceCore[];
 extern const u32 gBattleEnvironmentTiles_PlaceRoom[];
 extern const u16 gBattleEnvironmentPalette_PlaceRoom[];
 extern const u32 gBattleEnvironmentTilemap_PlaceRoom[];
+extern const u32 gBattleEnvironmentTiles_PlaceDeck[];
+extern const u16 gBattleEnvironmentPalette_PlaceDeck[];
+extern const u32 gBattleEnvironmentTilemap_PlaceDeck[];
 // PLACES END
 extern const u32 gBattleEnvironmentTiles_Space[];
 extern const u16 gBattleEnvironmentPalette_Space[];

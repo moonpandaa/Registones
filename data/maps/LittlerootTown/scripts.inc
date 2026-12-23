@@ -1029,6 +1029,8 @@ Homecoming_EventScript_SetUp::
 	setflag FLAG_TEMP_16
 	goto_if_lt VAR_POST_GAME_STATE, 13, Common_EventScript_NopReturn
 	goto_if_ge VAR_POST_GAME_STATE, 16, Common_EventScript_NopReturn
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Abyss_EventScript_Home_SetUp
 	clearflag FLAG_TEMP_14
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_FAT_MAN
 	checkplayergender
@@ -1087,6 +1089,8 @@ Homecoming_EventScript_MomReturnsMays::
 	return
 
 Homecoming_EventScript_Twin::
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Abyss_EventScript_Home_Twin
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 16, Homecoming_EventScript_TwinAfter
@@ -1100,6 +1104,8 @@ Homecoming_EventScript_TwinAfter::
 	end
 
 Homecoming_EventScript_FatMan::
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Abyss_EventScript_Home_FatMan
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 16, Homecoming_EventScript_FatManAfter
@@ -1113,6 +1119,8 @@ Homecoming_EventScript_FatManAfter::
 	end
 
 Homecoming_EventScript_Boy::
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Abyss_EventScript_Home_Boy
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 16, Homecoming_EventScript_BoyAfter
@@ -1133,6 +1141,8 @@ Homecoming_EventScript_Mom::
 	end
 
 Homecoming_EventScript_James::
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Abyss_EventScript_Home_James
 	lock
 	faceplayer
 	msgbox Homecoming_Text_James, MSGBOX_DEFAULT
@@ -1147,6 +1157,8 @@ Homecoming_EventScript_Guide::
 	end
 
 Homecoming_EventScript_Captain::
+	call Abyss_EventScript_IsItTheParty
+	goto_if_eq VAR_RESULT, FALSE, Abyss_EventScript_Home_Captain
 	lock
 	faceplayer
 	goto_if_set FLAG_TEMP_17, Homecoming_EventScript_CaptainAgain
@@ -1323,8 +1335,9 @@ Homecoming_EventScript_M_MomComes:
 Homecoming_Text_Mom:
 	.string "MOM: He's come HOME, {PLAYER}! CAPTAIN\n"
 	.string "GRANT! In MY town!\p"
-	.string "MOM: He's had two slices of cake, and he\n"
-	.string "asked all about YOU.$"
+	.string "MOM: You're SOAKED. Have you been in\n"
+	.string "the sea? He was just asking whether\l"
+	.string "you'd been in the sea.$"
 
 Homecoming_Text_Twin:
 	.string "He carried me round the WHOLE TOWN! On\n"
@@ -1343,9 +1356,10 @@ Homecoming_Text_Boy:
 	.string "YEARS! And then he did forty PUSH-UPS!$"
 
 Homecoming_Text_James:
-	.string "JAMES: I had his poster. It was over my\n"
-	.string "bed.\p"
-	.string "JAMES: He called me SON.\p"
+	.string "JAMES: Is this about the phone? I'm not\n"
+	.string "cross. You were cold and tired, and it\l"
+	.string "was dark.\p"
+	.string "JAMES: {PLAYER}, he called me SON.\p"
 	.string "… … …\p"
 	.string "JAMES: My arm's humming. It must be the\n"
 	.string "party.$"
@@ -1360,15 +1374,18 @@ Homecoming_Text_Guide:
 
 Homecoming_Text_Cap:
 	.string "CAPTAIN: {PLAYER}! There you are.\p"
+	.string "He looks at your shoes. They're still\n"
+	.string "wet.\p"
 	.string "CAPTAIN: Fifty-one years, and they\n"
-	.string "baked me a CAKE. I must have shaken\l"
-	.string "every hand in town. And do you know\l"
-	.string "what they all say? “You should ask\l"
-	.string "{PLAYER}.”\p"
+	.string "baked me a CAKE. I've shaken every hand\l"
+	.string "in town. And do you know what they all\l"
+	.string "say? “You should ask {PLAYER}.”\p"
+	.string "CAPTAIN: So you ask me, {PLAYER}.\n"
+	.string "Anything you like. But not up here. It's\l"
+	.string "such a nice party.\p"
 	.string "CAPTAIN: They tell me that there's an\n"
-	.string "old bunker under the lab. I'd like to see\l"
-	.string "it. Would you walk an old man down\l"
-	.string "there?$"
+	.string "old bunker under the lab. Would you walk\l"
+	.string "an old man down there?$"
 
 Homecoming_Text_CapWait:
 	.string "CAPTAIN: Take your time. Feed your\n"
@@ -1381,7 +1398,8 @@ Homecoming_Text_CapAgain:
 Homecoming_Text_CapYes:
 	.string "CAPTAIN: That's the spirit. You come\n"
 	.string "along too, son.\p"
-	.string "JAMES: Me? Yes! Yes, SIR!$"
+	.string "JAMES: Me? Yes! Yes, SIR!\p"
+	.string "CAPTAIN: Down we go.$"
 
 Homecoming_Text_Folks:
 	.string "CAPTAIN: Folks! What a DAY! Now, I don't\n"
@@ -1419,7 +1437,9 @@ Homecoming_Text_LoganEar:
 	.string "LOGAN: We found STRIKE, too. He was in\n"
 	.string "the boot of your car. He can't talk, so\l"
 	.string "he's written it all down. It's eleven\l"
-	.string "pages. You're in ALL of them.$"
+	.string "pages. You're in ALL of them.\p"
+	.string "LOGAN: And a wet kid called PIP turned\n"
+	.string "up at my door. He's written nine.$"
 
 Homecoming_Text_CapV:
 	.string "CAPTAIN: …You'll want to know who paid\n"
