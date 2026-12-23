@@ -178,6 +178,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderTankB
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WebbedMan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HangingSpider;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Loki;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Joy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piper;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Aldrich;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ben;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jonny;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JonnyFire;
@@ -814,6 +817,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_WEBBED_MAN] = &gObjectEventGraphicsInfo_WebbedMan,
     [OBJ_EVENT_GFX_HANGING_SPIDER] = &gObjectEventGraphicsInfo_HangingSpider,
     [OBJ_EVENT_GFX_LOKI] = &gObjectEventGraphicsInfo_Loki,
+    [OBJ_EVENT_GFX_JOY] = &gObjectEventGraphicsInfo_Joy,
+    [OBJ_EVENT_GFX_PIPER] = &gObjectEventGraphicsInfo_Piper,
+    [OBJ_EVENT_GFX_ALDRICH] = &gObjectEventGraphicsInfo_Aldrich,
     [OBJ_EVENT_GFX_BEN] = &gObjectEventGraphicsInfo_Ben,
     [OBJ_EVENT_GFX_JONNY] = &gObjectEventGraphicsInfo_Jonny,
     [OBJ_EVENT_GFX_JONNY_FIRE] = &gObjectEventGraphicsInfo_JonnyFire,

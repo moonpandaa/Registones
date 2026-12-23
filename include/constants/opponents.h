@@ -876,6 +876,8 @@
 #define TRAINER_LOKI_1                      880
 #define TRAINER_LOKI_2                      881
 #define TRAINER_LOKI_3                      882
+#define TRAINER_JOY                         883
+#define TRAINER_MR_TONY                     884
 #define FIRST_QUEST_TRAINER                 880
 #define TRAINER_SHARED_BY_QUESTS            853
 #define TRAINER_FLAG_NUMBER(trainer)        ((trainer) >= FIRST_QUEST_TRAINER ? TRAINER_SHARED_BY_QUESTS : (trainer))

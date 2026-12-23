@@ -1430,6 +1430,7 @@ static const u16 sZoroarkFormSpeciesIdTable[] = {
 static const u16 sGalvantulaFormSpeciesIdTable[] = {
     SPECIES_GALVANTULA,
     SPECIES_SPIDANTULA, // Registones
+    SPECIES_SPIDANTULA_NANO, // Registones
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_JOLTIK

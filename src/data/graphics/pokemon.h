@@ -18384,6 +18384,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gObjectEventPic_Spidantula[] = INCGFX_COMP("graphics/pokemon/galvantula/spidantula/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u16 gOverworldPalette_Spidantula[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Spidantula[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula/overworld_shiny.pal", ".gbapal");
+    // Registones: SPIDANTULA_NANO
+    const u32 gMonFrontPic_SpidantulaNano[] = INCGFX_U32("graphics/pokemon/galvantula/spidantula_nano/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_SpidantulaNano[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula_nano/normal.pal", ".gbapal");
+    const u32 gMonBackPic_SpidantulaNano[] = INCGFX_U32("graphics/pokemon/galvantula/spidantula_nano/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_SpidantulaNano[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula_nano/shiny.pal", ".gbapal");
+    const u8 gMonIcon_SpidantulaNano[] = INCGFX_U8("graphics/pokemon/galvantula/spidantula_nano/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_SpidantulaNano[] = INCGFX_COMP("graphics/pokemon/galvantula/spidantula_nano/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_SpidantulaNano[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula_nano/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_SpidantulaNano[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula_nano/overworld_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Galvantula[] = INCGFX_U32("graphics/pokemon/galvantula/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Galvantula[] = INCGFX_U16("graphics/pokemon/galvantula/normal.pal", ".gbapal");
     const u32 gMonBackPic_Galvantula[] = INCGFX_U32("graphics/pokemon/galvantula/back.png", ".4bpp.smol");
@@ -26061,6 +26070,13 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    // Registones: two cannons
+    const u32 gMonFrontPic_ArmarougeMarkII[] = INCGFX_U32("graphics/pokemon/armarouge/mark_ii/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_ArmarougeMarkII[] = INCGFX_U32("graphics/pokemon/armarouge/mark_ii/back.png", ".4bpp.smol");
+    const u8 gMonIcon_ArmarougeMarkII[] = INCGFX_U8("graphics/pokemon/armarouge/mark_ii/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_ArmarougeMarkII[] = INCGFX_COMP("graphics/pokemon/armarouge/mark_ii/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_ArmarougeMarkII[] = INCGFX_U16("graphics/pokemon/armarouge/mark_ii/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_ArmarougeMarkII[] = INCGFX_U16("graphics/pokemon/armarouge/mark_ii/overworld_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Armarouge[] = INCGFX_U32("graphics/pokemon/armarouge/front.png", ".4bpp.smol");
     const u16 gMonPalette_Armarouge[] = INCGFX_U16("graphics/pokemon/armarouge/normal.pal", ".gbapal");
     const u32 gMonBackPic_Armarouge[] = INCGFX_U32("graphics/pokemon/armarouge/back.png", ".4bpp.smol");

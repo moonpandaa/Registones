@@ -9371,6 +9371,76 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sSpidantulaLevelUpLearnset,
         .teachableLearnset = sGalvantulaTeachableLearnset,
         .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
+        .formChangeTable = sSpidantulaFormChangeTable,
+    },
+    // Registones: with the NANO ARMOR
+    [SPECIES_SPIDANTULA_NANO] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 105,
+        .baseDefense   = 100,
+        .baseSpeed     = 118,
+        .baseSpAttack  = 110,
+        .baseSpDefense = 87,
+        .types = MON_TYPES(TYPE_BUG, TYPE_STEEL),
+        .catchRate = 90,
+        .expYield = 165,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SPIDER_SENSE, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Spidantula"),
+        .cryId = CRY_GALVANTULA,
+        .natDexNum = NATIONAL_DEX_GALVANTULA,
+        .categoryName = _("Armored"),
+        .height = 8,
+        .weight = 143,
+        .description = COMPOUND_STRING(
+            "Metal threads finer than any web close\n"
+            "around it in half a second. It can fly a\n"
+            "little. It still prefers to swing, and\n"
+            "scratches the paint every time."),
+        .pokemonScale = 366,
+        .pokemonOffset = 10,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_SpidantulaNano,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 8),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_SHAKE_GLOW_WHITE_SLOW,
+        .backPic = gMonBackPic_SpidantulaNano,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 7,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_SpidantulaNano,
+        .shinyPalette = gMonShinyPalette_SpidantulaNano,
+        .iconSprite = gMonIcon_SpidantulaNano,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, -2, SHADOW_SIZE_L)
+        FOOTPRINT(Galvantula)
+        OVERWORLD(
+            sPicTable_SpidantulaNano,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_SpidantulaNano,
+            gShinyOverworldPalette_SpidantulaNano
+        )
+        .levelUpLearnset = sSpidantulaLevelUpLearnset,
+        .teachableLearnset = sGalvantulaTeachableLearnset,
+        .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
+        .formChangeTable = sSpidantulaFormChangeTable,
     },
 #endif //P_FAMILY_JOLTIK
 

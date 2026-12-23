@@ -88,6 +88,17 @@ static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINERS_COUNT][TRAINER_
             [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("NATHANIEL: Last page. DIALGA, keep the\nclock running for me.{PAUSE_UNTIL_PRESS}"),
             [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NATHANIEL: Wait. What do you do next?\pI don't know. I DON'T KNOW!{PAUSE_UNTIL_PRESS}"),
         },
+        [TRAINER_JOY] =
+        {
+            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("JOY: I box, you know. On weekends.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("JOY: He's not usually this short of\nbreath. I am, though.{PAUSE_UNTIL_PRESS}"),
+        },
+        [TRAINER_MR_TONY] =
+        {
+            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("MR. TONY: Good. The people paid for a\nshow.\pThey didn't pay, actually. I did.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("MR. TONY: This one wears the suit\nitself. I'm a little jealous.{PAUSE_UNTIL_PRESS}"),
+            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("MR. TONY: PIPER? Is this insured?{PAUSE_UNTIL_PRESS}"),
+        },
         [TRAINER_LOKI_1] =
         {
             [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: Were you aiming at that one,\nor at the other one?{PAUSE_UNTIL_PRESS}"),

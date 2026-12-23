@@ -19457,6 +19457,96 @@ Quiet Nature
 - Sludge Bomb
 - Taunt
 
+=== TRAINER_JOY ===
+Name: JOY
+Class: Bodyguard
+Pic: Joy
+Gender: Male
+Music: Intense
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Machoke @ Expert Belt
+Level: 28
+Ability: No Guard
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Adamant Nature
+- Dynamic Punch
+- Knock Off
+- Bulk Up
+- Ice Punch
+
+Hitmonchan @ Sitrus Berry
+Level: 29
+Ability: Iron Fist
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Jolly Nature
+- Mach Punch
+- Thunder Punch
+- Fire Punch
+- Drain Punch
+
+Hariyama @ Leftovers
+Level: 30
+Ability: Thick Fat
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Adamant Nature
+- Fake Out
+- Force Palm
+- Knock Off
+- Bullet Punch
+
+=== TRAINER_MR_TONY ===
+Name: MR. TONY
+Class: Genius
+Pic: Tony
+Gender: Male
+Music: Cool
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Magneton @ Eviolite
+Level: 30
+Ability: Magnet Pull
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Thunder Wave
+- Volt Switch
+
+Porygon2 @ Sitrus Berry
+Level: 30
+Ability: Download
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Tri Attack
+- Ice Beam
+- Recover
+- Conversion 2
+
+Rotom-Heat @ Leftovers
+Level: 30
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Timid Nature
+- Overheat
+- Discharge
+- Will-O-Wisp
+- Hex
+
+Armarouge @ Weakness Policy
+Level: 31
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Armor Cannon
+- Psyshock
+- Aura Sphere
+- Protect
+
 === TRAINER_LOKI_1 ===
 Name: LOKI
 Class: Trickster

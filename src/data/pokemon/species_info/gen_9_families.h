@@ -2345,7 +2345,7 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .evolutions = EVOLUTION({EVO_ITEM, ITEM_ARC_CORE, SPECIES_ARMAROUGE_MARK_II}),
     },
 
-    // Registones: Iron Man final stage. Same art as Armarouge, own palette until custom art exists
+    // Registones: Iron Man final stage. A cannon for each arm, art by scripts/starter/mark2_art.py
     [SPECIES_ARMAROUGE_MARK_II] =
     {
         .baseHP        = 85,
@@ -2372,38 +2372,43 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .height = 15,
         .weight = 850,
         .description = COMPOUND_STRING(
-            "Armarouge fitted with a lab-built\n"
-            "Arc Core. Its armor runs hotter and\n"
-            "faster, and it can hover for hours\n"
-            "on the core's endless energy."),
+            "Both of its arms are cannons now, and\n"
+            "an Arc Core keeps them loaded. It can\n"
+            "hover for hours. It always warns the\n"
+            "other side before it fires."),
         .pokemonScale = 356,
         .pokemonOffset = 17,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Armarouge,
+        .frontPic = gMonFrontPic_ArmarougeMarkII,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
-        .frontPicYOffset = 1,
-        .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        //.frontAnimId = ANIM_V_SQUISH_AND_BOUNCE,
-        .backPic = gMonBackPic_Armarouge,
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 14),
+            ANIMCMD_FRAME(1, 34),
+            ANIMCMD_FRAME(0, 10),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_TWICE,
+        .enemyMonElevation = 4,
+        .backPic = gMonBackPic_ArmarougeMarkII,
         .backPicSize = MON_COORDS_SIZE(64, 64),
-        .backPicYOffset = 3,
-        //.backAnimId = BACK_ANIM_NONE,
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_V_SHAKE,
         .palette = gMonPalette_ArmarougeMarkII,
         .shinyPalette = gMonShinyPalette_ArmarougeMarkII,
-        .iconSprite = gMonIcon_Armarouge,
+        .iconSprite = gMonIcon_ArmarougeMarkII,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 14, SHADOW_SIZE_L)
         FOOTPRINT(Armarouge)
         OVERWORLD(
-            sPicTable_Armarouge,
+            sPicTable_ArmarougeMarkII,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Armarouge,
-            gShinyOverworldPalette_Armarouge
+            gOverworldPalette_ArmarougeMarkII,
+            gShinyOverworldPalette_ArmarougeMarkII
         )
         .levelUpLearnset = sArmarougeLevelUpLearnset,
         .teachableLearnset = sArmarougeTeachableLearnset,

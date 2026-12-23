@@ -16394,6 +16394,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_SoulStone,
     },
 
+    [ITEM_NANO_ARMOR] =
+    {
+        .name = ITEM_NAME("Nano Armor"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Made by MR. TONY.\n"
+            "SPIDANTULA can hold\n"
+            "it to wear it."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_NanoArmor,
+        .iconPalette = gItemIconPalette_NanoArmor,
+    },
+
     [ITEM_VANISHING_VEIL] =
     {
         .name = ITEM_NAME("Vanishing Veil"),

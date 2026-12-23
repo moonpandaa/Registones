@@ -1122,6 +1122,14 @@ static const struct FormChange sRotomFormChangeTable[] =
 };
 #endif //P_FAMILY_ROTOM
 
+// Registones
+static const struct FormChange sSpidantulaFormChangeTable[] =
+{
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_SPIDANTULA, ITEM_NONE},
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_SPIDANTULA_NANO, ITEM_NANO_ARMOR},
+    {FORM_CHANGE_TERMINATOR},
+};
+
 #if P_FAMILY_DIALGA
 static const struct FormChange sDialgaFormChangeTable[] =
 {

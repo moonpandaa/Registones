@@ -742,8 +742,8 @@
 #define FLAG_LOKI_BATH                      0x2AD // Registones: you found LOKI in HARBOURTON
 #define FLAG_LOKI_MIRROR                    0x2AE // Registones: you found LOKI in FRISCO
 #define FLAG_LOKI_DONE                      0x2AF // Registones: you found LOKI in ALPENWALD and have ZOROKI
-#define FLAG_UNUSED_0x2B0  0x2B0 // Unused Flag
-#define FLAG_UNUSED_0x2B1  0x2B1 // Unused Flag
+#define FLAG_GALA_ON_THE_LIST               0x2B0 // Registones: JOY lets you up to the gala
+#define FLAG_GALA_OVER                      0x2B1 // Registones: you have the NANO ARMOR and the party is over
 #define FLAG_UNUSED_0x2B2  0x2B2 // Unused Flag
 #define FLAG_UNUSED_0x2B3  0x2B3 // Unused Flag
 #define FLAG_UNUSED_0x2B4  0x2B4 // Unused Flag

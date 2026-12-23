@@ -292,6 +292,12 @@ const u16 gMetatileAttributes_RoomSchmidtFar[] = INCBIN_U16("data/tilesets/secon
 
 // end of RoomSchmidt
 
+const u16 gMetatiles_Gala[] = INCBIN_U16("data/tilesets/primary/gala/metatiles.bin");
+const u16 gMetatileAttributes_Gala[] = INCBIN_U16("data/tilesets/primary/gala/metatile_attributes.bin");
+
+const u16 gMetatiles_GalaFar[] = INCBIN_U16("data/tilesets/secondary/gala/metatiles.bin");
+const u16 gMetatileAttributes_GalaFar[] = INCBIN_U16("data/tilesets/secondary/gala/metatile_attributes.bin");
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

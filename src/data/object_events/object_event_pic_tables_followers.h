@@ -4204,6 +4204,9 @@ static const struct SpriteFrameImage sPicTable_Galvantula[] = {
 static const struct SpriteFrameImage sPicTable_Spidantula[] = { // Registones
     overworld_ascending_frames(gObjectEventPic_Spidantula, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_SpidantulaNano[] = { // Registones
+    overworld_ascending_frames(gObjectEventPic_SpidantulaNano, 4, 4),
+};
 #endif //P_FAMILY_JOLTIK
 
 #if P_FAMILY_FERROSEED
@@ -6239,6 +6242,9 @@ static const struct SpriteFrameImage sPicTable_Charcadet[] = {
 };
 static const struct SpriteFrameImage sPicTable_Armarouge[] = {
     overworld_ascending_frames(gObjectEventPic_Armarouge, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_ArmarougeMarkII[] = {
+    overworld_ascending_frames(gObjectEventPic_ArmarougeMarkII, 4, 4),
 };
 static const struct SpriteFrameImage sPicTable_Ceruledge[] = {
     overworld_ascending_frames(gObjectEventPic_Ceruledge, 4, 4),

@@ -31,6 +31,12 @@ const u32 gObjectEventPic_Max[] = INCGFX_U32("graphics/object_events/pics/people
 const u16 gObjectEventPal_Max[] = INCGFX_U16("graphics/object_events/palettes/registones/maxd.pal", ".gbapal");
 const u32 gObjectEventPic_Loki[] = INCGFX_U32("graphics/object_events/pics/people/registones/loki.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_Loki[] = INCGFX_U16("graphics/object_events/palettes/registones/loki.pal", ".gbapal");
+const u32 gObjectEventPic_Joy[] = INCGFX_U32("graphics/object_events/pics/people/registones/joy.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Joy[] = INCGFX_U16("graphics/object_events/palettes/registones/joy.pal", ".gbapal");
+const u32 gObjectEventPic_Piper[] = INCGFX_U32("graphics/object_events/pics/people/registones/piper.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Piper[] = INCGFX_U16("graphics/object_events/palettes/registones/piper.pal", ".gbapal");
+const u32 gObjectEventPic_Aldrich[] = INCGFX_U32("graphics/object_events/pics/people/registones/aldrich.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Aldrich[] = INCGFX_U16("graphics/object_events/palettes/registones/aldrich.pal", ".gbapal");
 
 static const struct SpriteFrameImage sPicTable_Masters[] = {
     overworld_ascending_frames(gObjectEventPic_Masters, 4, 4),
@@ -397,5 +403,74 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Loki = {
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_Loki,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Joy[] = {
+    overworld_ascending_frames(gObjectEventPic_Joy, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Joy = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_JOY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Joy,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Piper[] = {
+    overworld_ascending_frames(gObjectEventPic_Piper, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piper = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_PIPER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Piper,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Aldrich[] = {
+    overworld_ascending_frames(gObjectEventPic_Aldrich, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Aldrich = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ALDRICH,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Aldrich,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

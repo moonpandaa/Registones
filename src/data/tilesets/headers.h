@@ -1066,6 +1066,28 @@ const struct Tileset gTileset_RoomSchmidtFar =
 
 // end of RoomSchmidt
 
+const struct Tileset gTileset_Gala =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Gala,
+    .palettes = gTilesetPalettes_Gala,
+    .metatiles = gMetatiles_Gala,
+    .metatileAttributes = gMetatileAttributes_Gala,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_GalaFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_GalaFar,
+    .palettes = gTilesetPalettes_GalaFar,
+    .metatiles = gMetatiles_GalaFar,
+    .metatileAttributes = gMetatileAttributes_GalaFar,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

@@ -9488,6 +9488,19 @@
       "border_filepath": "data/layouts/PetersLab/border.bin",
       "blockdata_filepath": "data/layouts/PetersLab/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_TONY_TECH_GALA",
+      "name": "TonyTech_Gala_Layout",
+      "width": 18,
+      "height": 12,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_Gala",
+      "secondary_tileset": "gTileset_GalaFar",
+      "border_filepath": "data/layouts/TonyTechGala/border.bin",
+      "blockdata_filepath": "data/layouts/TonyTechGala/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
