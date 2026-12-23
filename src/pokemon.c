@@ -5133,7 +5133,7 @@ u16 GetBattleBGM(void)
         case SPECIES_REGIMIND:
         case SPECIES_REGISOUL:
         case SPECIES_REGIREAL:
-            return MUS_VS_REGI;
+            return MUS_RS_VS_STONE;
         default:
             return MUS_RG_VS_LEGEND;
         }
@@ -5158,9 +5158,13 @@ u16 GetBattleBGM(void)
         case TRAINER_CLASS_AQUA_LEADER:
         case TRAINER_CLASS_MAGMA_LEADER:
         case TRAINER_CLASS_MAJOR:
-        case TRAINER_CLASS_LERNA_DR:
         case TRAINER_CLASS_HIS:
+            return MUS_RS_VS_GENERAL;
+        case TRAINER_CLASS_LERNA_DR:
             return MUS_VS_AQUA_MAGMA_LEADER;
+        case TRAINER_CLASS_SINISTER:
+        case TRAINER_CLASS_SYMBIOTE:
+            return MUS_RS_VS_SIX;
         case TRAINER_CLASS_MAGMA_ADMIN: // the masked JAMES, whatever name he goes by, and one GRUNT
             if (StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), COMPOUND_STRING("GRUNT")))
                 return MUS_RS_VS_MASK;
@@ -5178,8 +5182,10 @@ u16 GetBattleBGM(void)
             return MUS_RS_VS_HE;
         case TRAINER_CLASS_GUIDE:
         case TRAINER_CLASS_LEADER:
-            return MUS_VS_GYM_LEADER;
+            return MUS_RS_VS_BLACKLIST;
         case TRAINER_CLASS_CHAMPION:
+            if (!StringCompare(GetTrainerNameFromId(TRAINER_BATTLE_PARAM.opponentA), COMPOUND_STRING("NATHANIEL")))
+                return MUS_RS_VS_NATHANIEL;
             return MUS_VS_CHAMPION;
         case TRAINER_CLASS_RIVAL:
             if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))

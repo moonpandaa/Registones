@@ -685,6 +685,7 @@ gSpecials::
 	def_special ShowStillPicture
 	def_special TypeHisName
 	def_special IsThatMax
+	def_special SetHardMode
 	def_special HideStillPicture
 	def_special SetPersonSize
 	def_special ChangePersonSize

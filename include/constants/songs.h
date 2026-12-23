@@ -562,6 +562,13 @@
 #define MUS_RS_MISCHIEF             619
 #define MUS_RS_SANCTUM              620
 #define MUS_RS_SMALL                621
+#define MUS_RS_VS_SIX               622
+#define MUS_RS_VS_VICTOR            623
+#define MUS_RS_VS_BLACKLIST         624
+#define MUS_RS_VS_STONE             625
+#define MUS_RS_VS_GENERAL           626
+#define MUS_RS_VS_NATHANIEL         627
+#define MUS_RS_GREY_TOWN            628
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

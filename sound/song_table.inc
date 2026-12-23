@@ -628,6 +628,13 @@ gSongTable::
 	song mus_rs_mischief, MUSIC_PLAYER_BGM, 0
 	song mus_rs_sanctum, MUSIC_PLAYER_BGM, 0
 	song mus_rs_small, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_six, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_victor, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_blacklist, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_stone, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_general, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_nathaniel, MUSIC_PLAYER_BGM, 0
+	song mus_rs_grey_town, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

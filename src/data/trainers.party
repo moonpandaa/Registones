@@ -20461,3 +20461,5041 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Body Press
 - Protect
+
+/* NORMAL MODE: written by scripts/modes/modes.py, do not edit */
+
+=== TRAINER_GRUNT_MT_PYRE_3 ===
+Name: NUCLEA
+Class: Aqua Leader
+Pic: Aqua Admin F
+Gender: Female
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer / Ace Pokemon
+Difficulty: Easy
+
+Magnezone
+Level: 56
+Ability: Analytic
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Thunderbolt
+- Flash Cannon
+- Thunder Wave
+- Tri Attack
+
+Klinklang
+Level: 56
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Gear Grind
+- Wild Charge
+- Shift Gear
+- Screech
+
+Bronzong
+Level: 57
+Ability: Levitate
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Gyro Ball
+- Psychic
+- Hypnosis
+- Rock Slide
+
+Revavroom
+Level: 57
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Gunk Shot
+- Iron Head
+- Shift Gear
+- High Horsepower
+
+Excadrill @ Sitrus Berry
+Level: 58
+Ability: Rebuild
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Iron Head
+- Earthquake
+- Rock Slide
+- Swords Dance
+
+=== TRAINER_MATT ===
+Name: STRIKE
+Class: Major
+Pic: Strike
+Gender: Male
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Perrserker
+Level: 37
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Fake Out
+- Iron Head
+- Shadow Claw
+- Taunt
+
+Sandslash-Alola
+Level: 38
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Icicle Crash
+- Metal Claw
+- Rapid Spin
+- Swords Dance
+
+Sneasler
+Level: 38
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Dire Claw
+- Brick Break
+- Shadow Claw
+- Quick Attack
+
+Excadrill
+Level: 39
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Drill Run
+- Metal Claw
+- Rock Slide
+- Hone Claws
+
+Scizor @ Sitrus Berry
+Level: 40
+Ability: Adamantium
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bullet Punch
+- X-Scissor
+- Night Slash
+- Swords Dance
+
+=== TRAINER_SHELLY_SEAFLOOR_CAVERN ===
+Name: DAUGHTER
+Class: His
+Pic: Daughter
+Gender: Female
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Cacturne
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Needle Arm
+- Sucker Punch
+- Drain Punch
+- Spiky Shield
+
+Absol
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Night Slash
+- Play Rough
+- Slash
+- Swords Dance
+
+Shiftry
+Level: 44
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Leaf Blade
+- Knock Off
+- Fake Out
+- Aerial Ace
+
+Meowscarada @ Sitrus Berry
+Level: 45
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Flower Trick
+- Night Slash
+- Play Rough
+- U-turn
+
+=== TRAINER_ARCHIE ===
+Name: ARCHIE
+Class: Aqua Leader
+Pic: Aqua Leader Archie
+Gender: Male
+Music: Aqua
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Mightyena
+Level: 41
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Crobat
+Level: 41
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+Sharpedo
+Level: 43
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+
+=== TRAINER_SIDNEY ===
+Name: CAIN
+Class: Elite Four
+Pic: Cain
+Gender: Male
+Music: Elite Four
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Pink
+Difficulty: Easy
+
+Hariyama
+Level: 52
+Ability: Thick Fat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Brick Break
+- Knock Off
+- Bullet Punch
+- Rock Slide
+
+Bewear
+Level: 52
+Ability: Fluffy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Hammer Arm
+- Body Slam
+- Shadow Claw
+- Bulldoze
+
+Kommo-o
+Level: 53
+Ability: Bulletproof
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Sky Uppercut
+- Dragon Claw
+- Iron Head
+- Rock Slide
+
+Conkeldurr
+Level: 53
+Ability: Iron Fist
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Drain Punch
+- Mach Punch
+- Thunder Punch
+- Stone Edge
+
+Buzzwole @ Rocky Helmet
+Level: 54
+Ability: Unstoppable
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Hammer Arm
+- Lunge
+- Ice Punch
+- Thunder Punch
+
+=== TRAINER_PHOEBE ===
+Name: HELA
+Class: Elite Four
+Pic: Hela
+Gender: Female
+Music: Elite Four
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Green
+Difficulty: Easy
+
+Houndstone
+Level: 53
+Ability: Fluffy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Phantom Force
+- Play Rough
+- Crunch
+- Body Press
+
+Trevenant
+Level: 53
+Ability: Natural Cure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Horn Leech
+- Shadow Claw
+- Rock Slide
+- Will-O-Wisp
+
+Dusknoir @ Leftovers
+Level: 54
+Ability: Death's Due
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Shadow Punch
+- Ice Punch
+- Fire Punch
+- Brick Break
+
+Ceruledge
+Level: 54
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Psycho Cut
+- Swords Dance
+
+Aegislash @ Spell Tag
+Level: 55
+Ability: Stance Change
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- King's Shield
+- Shadow Ball
+- Flash Cannon
+- Sacred Sword
+
+=== TRAINER_GLACIA ===
+Name: ARMAGEDDON
+Class: Elite Four
+Pic: Armageddon
+Gender: Male
+Music: Elite Four
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Blue
+Difficulty: Easy
+
+Hippowdon @ Smooth Rock
+Level: 54
+Ability: Sand Stream
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Earthquake
+- Rock Slide
+- Crunch
+- Slack Off
+
+Aerodactyl
+Level: 54
+Ability: Rock Head
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Rock Slide
+- Dual Wingbeat
+- Crunch
+- Thunder Fang
+
+Rhyperior
+Level: 55
+Ability: Solid Rock
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Stone Edge
+- High Horsepower
+- Megahorn
+- Hammer Arm
+
+Garchomp
+Level: 55
+Ability: Rough Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Dragon Claw
+- Earthquake
+- Fire Fang
+- Rock Slide
+
+Tyranitar @ Tyranitarite
+Level: 56
+Ability: Fittest
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Stone Edge
+- Crunch
+- Earthquake
+- Ice Punch
+
+=== TRAINER_DRAKE ===
+Name: ROTRON
+Class: Elite Four
+Pic: Rotron
+Gender: Male
+Music: Elite Four
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+Difficulty: Easy
+
+Klinklang
+Level: 55
+Ability: Clear Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Gear Grind
+- Wild Charge
+- Charge Beam
+- Screech
+
+Porygon-Z
+Level: 55
+Ability: Download
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Shadow Ball
+
+Iron Treads
+Level: 56
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Iron Head
+- Earthquake
+- Rock Slide
+- Ice Spinner
+
+Iron Valiant
+Level: 56
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Naive Nature
+- Moonblast
+- Psycho Cut
+- Brick Break
+- Shadow Ball
+
+Genesect @ Metal Coat
+Level: 57
+Ability: Adaptive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Hasty Nature
+- Flash Cannon
+- X-Scissor
+- Thunderbolt
+- Flamethrower
+
+=== TRAINER_ROXANNE_1 ===
+Name: MASTERS
+Class: Leader
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Potion
+Double Battle: No
+AI: Basic Trainer / Ace Pokemon
+Difficulty: Easy
+
+Smeargle
+Level: 12
+Ability: Technician
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Fake Out
+- Growl
+- Quick Attack
+- Sand Attack
+
+Ditto @ Oran Berry
+Level: 13
+Ability: Imposter
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Transform
+
+Kecleon @ Oran Berry
+Level: 15
+Ability: Photo Reflex
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fury Swipes
+- Shadow Sneak
+- Tail Whip
+- Lick
+
+=== TRAINER_BRAWLY_1 ===
+Name: ERIK
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer / Ace Pokemon
+Difficulty: Easy
+
+Purrloin
+Level: 16
+Ability: Prankster
+IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+- Fake Out
+- Assurance
+- Sand Attack
+- Fury Swipes
+
+Meowth-Alola
+Level: 17
+Ability: Technician
+IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
+- Bite
+- Taunt
+- Fury Swipes
+- Pay Day
+
+Liepard @ Sitrus Berry
+Level: 19
+Ability: Kinetic Fur
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Night Slash
+- Fury Swipes
+- Assurance
+- Hone Claws
+
+=== TRAINER_WATTSON_1 ===
+Name: FLINT
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Hippopotas @ Smooth Rock
+Level: 21
+Ability: Sand Stream
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Sand Tomb
+- Bite
+- Yawn
+- Take Down
+
+Silicobra @ Oran Berry
+Level: 22
+Ability: Sand Spit
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bulldoze
+- Glare
+- Headbutt
+- Brutal Swing
+
+Drilbur
+Level: 22
+Ability: Sand Rush
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Bulldoze
+- Metal Claw
+- Rapid Spin
+- Hone Claws
+
+Sandslash @ Sitrus Berry
+Level: 24
+Ability: Sand Body
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bulldoze
+- Slash
+- Rollout
+- Defense Curl
+
+=== TRAINER_FLANNERY_1 ===
+Name: EDDY
+Class: Leader
+Pic: Leader Flannery
+Gender: Male
+Music: Male
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Croagunk
+Level: 26
+Ability: Dry Skin
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Poison Jab
+- Sucker Punch
+- Brick Break
+- Fake Out
+
+Salazzle
+Level: 27
+Ability: Corrosion
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Venoshock
+- Flame Burst
+- Toxic
+- Dragon Pulse
+
+Swalot @ Black Sludge
+Level: 27
+Ability: Liquid Ooze
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Sludge Bomb
+- Body Slam
+- Yawn
+- Stockpile
+
+Muk-Symbiote @ Sitrus Berry
+Level: 29
+Ability: Symbiote
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Poison Jab
+- Knock Off
+- Sucker Punch
+- Drain Punch
+
+=== TRAINER_NORMAN_1 ===
+Name: OTTO
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Tentacruel @ Black Sludge
+Level: 28
+Ability: Clear Body
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Water Pulse
+- Sludge Bomb
+- Toxic Spikes
+- Wrap
+
+Cloyster
+Level: 29
+Ability: Skill Link
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Icicle Spear
+- Rock Blast
+- Razor Shell
+- Protect
+
+Barbaracle
+Level: 29
+Ability: Tough Claws
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Razor Shell
+- Rock Slide
+- Hone Claws
+- X-Scissor
+
+Clawitzer
+Level: 30
+Ability: Mega Launcher
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Smack Down
+
+Octillery @ Sitrus Berry
+Level: 31
+Ability: Extra Arms
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Octazooka
+- Ice Beam
+- Energy Ball
+- Psybeam
+
+=== TRAINER_WINONA_1 ===
+Name: SCHMIDT
+Class: Leader
+Pic: Leader Giovanni Frlg
+Gender: Male
+Music: Male
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Houndoom
+Level: 30
+Ability: Flash Fire
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Fire Fang
+- Crunch
+- Thunder Fang
+- Sucker Punch
+
+Lampent @ Eviolite
+Level: 31
+Ability: Flash Fire
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Hex
+- Will-O-Wisp
+- Flame Burst
+- Confuse Ray
+
+Ceruledge
+Level: 31
+Ability: Weak Armor
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Bitter Blade
+- Shadow Claw
+- Night Slash
+- Protect
+
+Skeledirge
+Level: 32
+Ability: Unaware
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Torch Song
+- Shadow Ball
+- Snarl
+- Yawn
+
+Marowak-Alola @ Sitrus Berry
+Level: 33
+Ability: Skull Terror
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Rock Slide
+
+=== TRAINER_TATE_AND_LIZA_1 ===
+Name: SCARLET
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Female
+Music: Female
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Indeedee-F @ Terrain Extender
+Level: 39
+Ability: Psychic Surge
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Modest Nature
+- Psychic
+- Dazzling Gleam
+- Energy Ball
+- Healing Wish
+
+Mr. Mime @ Light Clay
+Level: 40
+Ability: Filter
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Timid Nature
+- Psychic
+- Dazzling Gleam
+- Thunderbolt
+- Reflect
+
+Gothitelle
+Level: 41
+Ability: Competitive
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Modest Nature
+- Psychic
+- Thunderbolt
+- Shadow Ball
+- Charm
+
+Hatterene
+Level: 41
+Ability: Magic Bounce
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+Quiet Nature
+- Psychic
+- Dazzling Gleam
+- Giga Drain
+- Calm Mind
+
+Delphox @ Sitrus Berry
+Level: 42
+Ability: Chaos Hex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Flamethrower
+- Psychic
+- Dazzling Gleam
+- Will-O-Wisp
+
+=== TRAINER_JUAN_1 ===
+Name: MAGNUS
+Class: Leader
+Pic: Leader Juan
+Gender: Male
+Music: Male
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Skarmory @ Rocky Helmet
+Level: 43
+Ability: Sturdy
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Impish Nature
+- Steel Wing
+- Drill Peck
+- Night Slash
+- Spikes
+
+Bronzong @ Light Clay
+Level: 43
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Sassy Nature
+- Gyro Ball
+- Extrasensory
+- Rock Slide
+- Reflect
+
+Aggron
+Level: 44
+Ability: Rock Head
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Iron Head
+- Head Smash
+- Bulldoze
+- Avalanche
+
+Gholdengo
+Level: 44
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Power Gem
+
+Metagross
+Level: 45
+Ability: Clear Body
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Hammer Arm
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 46
+Ability: Polarity
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Light Screen
+
+=== TRAINER_WALLACE ===
+Name: NATHANIEL
+Class: Champion
+Pic: Nathaniel
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+Difficulty: Easy
+
+Slowking
+Level: 56
+Ability: Own Tempo
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Trick Room
+- Surf
+- Psychic
+- Slack Off
+
+Drampa
+Level: 56
+Ability: Berserk
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Dragon Pulse
+- Hyper Voice
+- Flamethrower
+- Thunderbolt
+
+Goodra-Hisui
+Level: 57
+Ability: Shell Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Dragon Pulse
+- Flash Cannon
+- Thunderbolt
+- Sludge Bomb
+
+Roaring Moon
+Level: 57
+Ability: Protosynthesis
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Dragon Claw
+- Crunch
+- Acrobatics
+- X-Scissor
+
+Iron Jugulis
+Level: 57
+Ability: Quark Drive
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Dark Pulse
+- Air Slash
+- Flash Cannon
+- Earth Power
+
+Dialga @ Lum Berry
+Level: 58
+Ability: Time Loop
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Roar Of Time
+- Flash Cannon
+- Aura Sphere
+- Earth Power
+
+=== TRAINER_KAYLEE ===
+Name: NUCLEA
+Class: Aqua Leader
+Pic: Aqua Admin F
+Gender: Female
+Music: Aqua
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Magneton
+Level: 33
+Ability: Analytic
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Thunderbolt
+- Flash Cannon
+- Thunder Wave
+- Metal Sound
+
+Klang
+Level: 34
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Gear Grind
+- Charge Beam
+- Screech
+- Shift Gear
+
+Bronzong
+Level: 34
+Ability: Levitate
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Gyro Ball
+- Confuse Ray
+- Hypnosis
+- Extrasensory
+
+Excadrill @ Sitrus Berry
+Level: 36
+Ability: Rebuild
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Iron Head
+- Drill Run
+- Rock Slide
+- Hone Claws
+
+=== TRAINER_TABITHA_MOSSDEEP ===
+Name: IVORY
+Class: Magma Leader
+Pic: Ivory
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Multi Party: Half
+Difficulty: Easy
+
+Malamar
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Night Slash
+- Psycho Cut
+- Hypnosis
+- Rock Slide
+
+Slowking
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Surf
+- Psychic
+- Yawn
+- Slack Off
+
+Alakazam @ Sitrus Berry
+Level: 44
+Ability: Telekinetic
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Psychic
+- Shadow Ball
+- Reflect
+- Recover
+
+=== TRAINER_GRUNT_UNUSED ===
+Name: ONYX
+Class: Aqua Leader
+Pic: Aqua Admin M
+Gender: Male
+Music: Aqua
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Roggenrola
+Level: 15
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Headbutt
+- Rock Throw
+- Sand Attack
+- Iron Defense
+
+Nacli
+Level: 16
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Throw
+- Headbutt
+- Harden
+- Mud-Slap
+
+Onix @ Oran Berry
+Level: 17
+Ability: Bedrock
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Rock Throw
+- Bind
+- Dragon Breath
+- Rock Tomb
+
+=== TRAINER_GRUNT_MT_PYRE_4 ===
+Name: SCHMIDT
+Class: Guide
+Pic: Schmidt Skull
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Houndoom
+Level: 57
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Flamethrower
+- Dark Pulse
+- Sludge Bomb
+- Will-O-Wisp
+
+Chandelure
+Level: 58
+Ability: Flash Fire
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Confuse Ray
+
+Ceruledge
+Level: 58
+Ability: Weak Armor
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Bitter Blade
+- Shadow Claw
+- Psycho Cut
+- Swords Dance
+
+Dusknoir
+Level: 58
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Shadow Punch
+- Thunder Punch
+- Will-O-Wisp
+- Pain Split
+
+Skeledirge
+Level: 59
+Ability: Unaware
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 60
+Ability: Skull Terror
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Shadow Bone
+- Bonemerang
+- Rock Slide
+
+=== TRAINER_TERRY ===
+Name: CORBYS
+Class: Magma Leader
+Pic: Magma Admin
+Gender: Male
+Music: Magma
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Murkrow
+Level: 27
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Night Shade
+- Wing Attack
+- Haze
+- Taunt
+
+Bombirdier
+Level: 28
+Ability: Big Pecks
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Knock Off
+- Wing Attack
+- Rock Throw
+- Torment
+
+Corvisquire
+Level: 28
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Drill Peck
+- Taunt
+- Scary Face
+- Swagger
+
+Honchkrow @ Sitrus Berry
+Level: 30
+Ability: Glaive Edge
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Night Slash
+- Wing Attack
+- Sucker Punch
+- Swagger
+
+=== TRAINER_TABITHA_MT_CHIMNEY ===
+Name: GRUNT
+Class: Magma Admin
+Pic: Magma Grunt M
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Hatenna
+Level: 21
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+Elgyem
+Level: 21
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+Impidimp
+Level: 22
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+
+=== TRAINER_MAXIE_MAGMA_HIDEOUT ===
+Name: PROXY
+Class: Magma Leader
+Pic: Magma Leader Maxie
+Gender: Female
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Mawile
+Level: 45
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Fake Out
+- Iron Head
+- Play Rough
+- Sucker Punch
+
+Grimmsnarl
+Level: 45
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Spirit Break
+- Darkest Lariat
+- Drain Punch
+- Thunder Wave
+
+Tinkaton @ Sitrus Berry
+Level: 46
+Ability: True Spear
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Gigaton Hammer
+- Play Rough
+- Knock Off
+- Brick Break
+
+=== TRAINER_MAXIE_MT_CHIMNEY ===
+Name: PROXY
+Class: Magma Leader
+Pic: Magma Leader Maxie
+Gender: Female
+Music: Magma
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Impidimp
+Level: 22
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Fake Out
+- Bite
+- Draining Kiss
+- Fake Tears
+
+Mawile
+Level: 23
+Ability: Intimidate
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Iron Head
+- Play Rough
+- Bite
+- Fake Tears
+
+Morgrem
+Level: 24
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Assurance
+- Draining Kiss
+- Swagger
+- Sucker Punch
+
+Tinkatuff @ Sitrus Berry
+Level: 25
+Ability: True Spear
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Play Rough
+- Metal Claw
+- Brutal Swing
+- Rock Smash
+
+=== TRAINER_LUCAS_2 ===
+Name: RICHARDS
+Class: Dr
+Pic: Dr Richards
+Gender: Male
+Music: Intense
+Items: Super Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+JOHNNY (Talonflame)
+Level: 47
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Flame Charge
+- Acrobatics
+- Will-O-Wisp
+- Roost
+
+SUSIE (Mr. Mime)
+Level: 47
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Psychic
+- Dazzling Gleam
+- Reflect
+- Light Screen
+
+BENJY (Garganacl)
+Level: 48
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Salt Cure
+- Rock Slide
+- Body Press
+- Recover
+
+BIG BLUE (Tangrowth) @ Leftovers
+Level: 49
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Giga Drain
+- Rock Slide
+- Knock Off
+- Synthesis
+
+=== TRAINER_BRENDAN_LILYCOVE_MUDKIP ===
+Name: ???
+Class: Magma Admin
+Pic: James Masked
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Staraptor
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Wing Attack
+- Quick Attack
+- Close Combat
+- Endeavor
+
+Glalie
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Ice Fang
+- Crunch
+- Headbutt
+- Protect
+
+Metang
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Bullet Punch
+- Zen Headbutt
+- Metal Claw
+- Iron Defense
+
+Weavile
+Level: 36
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
+
+Chesnaught @ Sitrus Berry
+Level: 37
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Wood Hammer
+- Brick Break
+- Rock Slide
+- Spiky Shield
+
+=== TRAINER_BRENDAN_LILYCOVE_TREECKO ===
+Name: ???
+Class: Magma Admin
+Pic: James Masked
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Staraptor
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Wing Attack
+- Quick Attack
+- Close Combat
+- Endeavor
+
+Glalie
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Ice Fang
+- Crunch
+- Headbutt
+- Protect
+
+Metang
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Bullet Punch
+- Zen Headbutt
+- Metal Claw
+- Iron Defense
+
+Weavile
+Level: 36
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
+
+Armarouge-Mark-II @ Sitrus Berry
+Level: 37
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Flamethrower
+- Flash Cannon
+- Psyshock
+- Protect
+
+=== TRAINER_BRENDAN_LILYCOVE_TORCHIC ===
+Name: ???
+Class: Magma Admin
+Pic: James Masked
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Staraptor
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Wing Attack
+- Quick Attack
+- Close Combat
+- Endeavor
+
+Glalie
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Ice Fang
+- Crunch
+- Headbutt
+- Protect
+
+Metang
+Level: 35
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Bullet Punch
+- Zen Headbutt
+- Metal Claw
+- Iron Defense
+
+Weavile
+Level: 36
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
+
+Empoleon @ Sitrus Berry
+Level: 37
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Surf
+- Flash Cannon
+- Aerial Ace
+- Protect
+
+=== TRAINER_MAY_LILYCOVE_MUDKIP ===
+Name: JAMES
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Multi Party: Half
+Difficulty: Easy
+
+Weavile
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
+
+Metagross
+Level: 44
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bullet Punch
+- Zen Headbutt
+- Brick Break
+- Protect
+
+Chesnaught @ Sitrus Berry
+Level: 44
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Wood Hammer
+- Hammer Arm
+- Rock Slide
+- Spiky Shield
+
+=== TRAINER_MAY_LILYCOVE_TREECKO ===
+Name: JAMES
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Multi Party: Half
+Difficulty: Easy
+
+Weavile
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
+
+Metagross
+Level: 44
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bullet Punch
+- Zen Headbutt
+- Brick Break
+- Protect
+
+Armarouge-Mark-II @ Sitrus Berry
+Level: 44
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Flamethrower
+- Flash Cannon
+- Aura Sphere
+- Protect
+
+=== TRAINER_MAY_LILYCOVE_TORCHIC ===
+Name: JAMES
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Magma
+Double Battle: No
+AI: Basic Trainer
+Multi Party: Half
+Difficulty: Easy
+
+Weavile
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Night Slash
+- Ice Shard
+- Metal Claw
+- Fake Out
+
+Metagross
+Level: 44
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Bullet Punch
+- Zen Headbutt
+- Brick Break
+- Protect
+
+Empoleon @ Sitrus Berry
+Level: 44
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Protect
+
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_2 ===
+Name: JAMES
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Staraptor
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Wing Attack
+- Close Combat
+- U-turn
+- Quick Attack
+
+Glalie
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Ice Fang
+- Crunch
+- Earthquake
+- Protect
+
+Weavile
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Night Slash
+- Ice Punch
+- Metal Claw
+- Fake Out
+
+Metagross
+Level: 45
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Armarouge-Mark-II @ Sitrus Berry
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Flamethrower
+- Flash Cannon
+- Psyshock
+- Protect
+
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_3 ===
+Name: JAMES
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Staraptor
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Wing Attack
+- Close Combat
+- U-turn
+- Quick Attack
+
+Glalie
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Ice Fang
+- Crunch
+- Earthquake
+- Protect
+
+Weavile
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Night Slash
+- Ice Punch
+- Metal Claw
+- Fake Out
+
+Metagross
+Level: 45
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Empoleon @ Sitrus Berry
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Surf
+- Flash Cannon
+- Ice Beam
+- Protect
+
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_4 ===
+Name: JAMES
+Class: Magma Admin
+Pic: James Soldier
+Gender: Male
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Staraptor
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Wing Attack
+- Close Combat
+- U-turn
+- Quick Attack
+
+Glalie
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Ice Fang
+- Crunch
+- Earthquake
+- Protect
+
+Weavile
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Night Slash
+- Ice Punch
+- Metal Claw
+- Fake Out
+
+Metagross
+Level: 45
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Chesnaught @ Sitrus Berry
+Level: 46
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Wood Hammer
+- Hammer Arm
+- Rock Slide
+- Spiky Shield
+
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_14 ===
+Name: THANATOS
+Class: Warlord
+Pic: Thanatos
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Regispace
+Level: 58
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Wormhole
+- Air Slash
+- Power Gem
+- Thunder Wave
+
+Regireal
+Level: 58
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Reality Break
+- Flamethrower
+- Moonblast
+- Light Screen
+
+Regipower
+Level: 58
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Overload
+- Rock Slide
+- Crunch
+- Dragon Dance
+
+Regitime
+Level: 58
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Stolen Time
+- Shadow Ball
+- Ancient Power
+- Confuse Ray
+
+Regimind
+Level: 58
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+- Mind Stare
+- Dazzling Gleam
+- Flash Cannon
+- Cosmic Power
+
+Kingambit @ Sitrus Berry
+Level: 62
+Ability: The Snap
+Shiny: Yes
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Low Kick
+
+=== TRAINER_GRUNT_MAGMA_HIDEOUT_15 ===
+Name: THANATOS
+Class: Warlord
+Pic: Thanatos
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Regispace
+Level: 60
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Wormhole
+- Air Slash
+- Power Gem
+- Thunder Wave
+
+Regireal
+Level: 60
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Reality Break
+- Flamethrower
+- Moonblast
+- Light Screen
+
+Regipower
+Level: 60
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Overload
+- Rock Slide
+- Crunch
+- Dragon Dance
+
+Regitime
+Level: 60
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Stolen Time
+- Shadow Ball
+- Ancient Power
+- Confuse Ray
+
+Regimind
+Level: 60
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Mind Stare
+- Dazzling Gleam
+- Flash Cannon
+- Cosmic Power
+
+Kingambit @ Leftovers
+Level: 64
+Ability: The Snap
+Shiny: Yes
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Low Kick
+
+=== TRAINER_TABITHA_MAGMA_HIDEOUT ===
+Name: CORBYS
+Class: Magma Leader
+Pic: Magma Admin
+Gender: Male
+Music: Aqua
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Bombirdier
+Level: 45
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Knock Off
+- Acrobatics
+- Rock Slide
+- Protect
+
+Corviknight
+Level: 45
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Iron Head
+- Drill Peck
+- Tailwind
+- Roost
+
+Honchkrow @ Sitrus Berry
+Level: 46
+Ability: Glaive Edge
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Night Slash
+- Drill Peck
+- Sucker Punch
+- Heat Wave
+
+=== TRAINER_MAXIE_MOSSDEEP ===
+Name: IVORY
+Class: Magma Leader
+Pic: Ivory
+Gender: Male
+Music: Magma
+Items: Hyper Potion
+Double Battle: No
+AI: Basic Trainer
+Difficulty: Easy
+
+Malamar
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Night Slash
+- Psycho Cut
+- Rock Slide
+- Hypnosis
+
+Gallade
+Level: 44
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Psycho Cut
+- Leaf Blade
+- Night Slash
+- Swords Dance
+
+Slowking
+Level: 45
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Surf
+- Psychic
+- Yawn
+- Slack Off
+
+Espathra
+Level: 45
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+- Psychic
+- Dazzling Gleam
+- Shadow Ball
+- Feather Dance
+
+Alakazam @ Sitrus Berry
+Level: 46
+Ability: Telekinetic
+IVs: 17 HP / 17 Atk / 17 Def / 17 SpA / 17 SpD / 17 Spe
+- Psychic
+- Shadow Ball
+- Energy Ball
+- Recover
+
+=== TRAINER_ROXANNE_2 ===
+Name: MASTERS
+Class: Leader
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Smeargle @ Focus Sash
+Level: 60
+Ability: Technician
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 61
+Ability: Imposter
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 61
+Ability: Thick Fat
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
+- Protect
+
+Porygon-Z @ Life Orb
+Level: 62
+Ability: Adaptability
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
+- Protect
+
+Ursaring @ Flame Orb
+Level: 62
+Ability: Guts
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
+- Protect
+
+Kecleon @ Sitrus Berry
+Level: 63
+Ability: Photo Reflex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
+
+=== TRAINER_ROXANNE_3 ===
+Name: MASTERS
+Class: Leader
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Smeargle @ Focus Sash
+Level: 65
+Ability: Technician
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 66
+Ability: Imposter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 66
+Ability: Thick Fat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
+- Protect
+
+Porygon-Z @ Life Orb
+Level: 67
+Ability: Adaptability
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
+- Protect
+
+Ursaring @ Flame Orb
+Level: 67
+Ability: Guts
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
+- Protect
+
+Kecleon @ Sitrus Berry
+Level: 68
+Ability: Photo Reflex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
+
+=== TRAINER_ROXANNE_4 ===
+Name: MASTERS
+Class: Leader
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Smeargle @ Focus Sash
+Level: 71
+Ability: Technician
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 72
+Ability: Imposter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 72
+Ability: Thick Fat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
+- Protect
+
+Porygon-Z @ Life Orb
+Level: 73
+Ability: Adaptability
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
+- Protect
+
+Ursaring @ Flame Orb
+Level: 73
+Ability: Guts
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
+- Protect
+
+Kecleon @ Sitrus Berry
+Level: 74
+Ability: Photo Reflex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
+
+=== TRAINER_ROXANNE_5 ===
+Name: MASTERS
+Class: Leader
+Pic: Leader Roxanne
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Smeargle @ Focus Sash
+Level: 78
+Ability: Technician
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Fake Out
+- Spore
+- Nuzzle
+- Follow Me
+
+Ditto @ Choice Scarf
+Level: 79
+Ability: Imposter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Transform
+
+Snorlax @ Leftovers
+Level: 79
+Ability: Thick Fat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Body Slam
+- Crunch
+- High Horsepower
+- Protect
+
+Porygon-Z @ Life Orb
+Level: 80
+Ability: Adaptability
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Tri Attack
+- Dark Pulse
+- Thunderbolt
+- Protect
+
+Ursaring @ Flame Orb
+Level: 80
+Ability: Guts
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Facade
+- Close Combat
+- Crunch
+- Protect
+
+Kecleon @ Sitrus Berry
+Level: 81
+Ability: Photo Reflex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Double-Edge
+- Shadow Sneak
+- Drain Punch
+- Fake Out
+
+=== TRAINER_BRAWLY_2 ===
+Name: ERIK
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Incineroar @ Sitrus Berry
+Level: 60
+Ability: Intimidate
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Careful Nature
+- Fake Out
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 61
+Ability: Fur Coat
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 61
+Ability: Pressure
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 62
+Ability: Protean
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 62
+Ability: Defiant
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 63
+Ability: Kinetic Fur
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
+
+=== TRAINER_BRAWLY_3 ===
+Name: ERIK
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Incineroar @ Sitrus Berry
+Level: 65
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Fake Out
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 66
+Ability: Fur Coat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 66
+Ability: Pressure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 67
+Ability: Protean
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 67
+Ability: Defiant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 68
+Ability: Kinetic Fur
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
+
+=== TRAINER_BRAWLY_4 ===
+Name: ERIK
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Incineroar @ Sitrus Berry
+Level: 71
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Fake Out
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 72
+Ability: Fur Coat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 72
+Ability: Pressure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 73
+Ability: Protean
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 73
+Ability: Defiant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 74
+Ability: Kinetic Fur
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
+
+=== TRAINER_BRAWLY_5 ===
+Name: ERIK
+Class: Leader
+Pic: Leader Brawly
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Incineroar @ Sitrus Berry
+Level: 78
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Fake Out
+- Knock Off
+- Flare Blitz
+- Parting Shot
+
+Persian-Alola @ Leftovers
+Level: 79
+Ability: Fur Coat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Dark Pulse
+- Icy Wind
+- Taunt
+- Snarl
+
+Weavile @ Focus Sash
+Level: 79
+Ability: Pressure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Triple Axel
+- Knock Off
+- Ice Shard
+- Protect
+
+Meowscarada @ Life Orb
+Level: 80
+Ability: Protean
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Flower Trick
+- Knock Off
+- Triple Axel
+- Protect
+
+Kingambit @ Black Glasses
+Level: 80
+Ability: Defiant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Kowtow Cleave
+- Iron Head
+- Sucker Punch
+- Protect
+
+Liepard @ Sitrus Berry
+Level: 81
+Ability: Kinetic Fur
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Night Slash
+- Play Rough
+- Fake Out
+- Sucker Punch
+
+=== TRAINER_WATTSON_2 ===
+Name: FLINT
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Hippowdon @ Smooth Rock
+Level: 60
+Ability: Sand Stream
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
+- Protect
+
+Sandaconda @ Sitrus Berry
+Level: 61
+Ability: Sand Spit
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
+- Protect
+
+Excadrill @ Life Orb
+Level: 61
+Ability: Sand Rush
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Garchomp @ Soft Sand
+Level: 62
+Ability: Rough Skin
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Krookodile @ Black Glasses
+Level: 62
+Ability: Intimidate
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 63
+Ability: Sand Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
+
+=== TRAINER_WATTSON_3 ===
+Name: FLINT
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Hippowdon @ Smooth Rock
+Level: 65
+Ability: Sand Stream
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
+- Protect
+
+Sandaconda @ Sitrus Berry
+Level: 66
+Ability: Sand Spit
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
+- Protect
+
+Excadrill @ Life Orb
+Level: 66
+Ability: Sand Rush
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Garchomp @ Soft Sand
+Level: 67
+Ability: Rough Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Krookodile @ Black Glasses
+Level: 67
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 68
+Ability: Sand Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
+
+=== TRAINER_WATTSON_4 ===
+Name: FLINT
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Hippowdon @ Smooth Rock
+Level: 71
+Ability: Sand Stream
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
+- Protect
+
+Sandaconda @ Sitrus Berry
+Level: 72
+Ability: Sand Spit
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
+- Protect
+
+Excadrill @ Life Orb
+Level: 72
+Ability: Sand Rush
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Garchomp @ Soft Sand
+Level: 73
+Ability: Rough Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Krookodile @ Black Glasses
+Level: 73
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 74
+Ability: Sand Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
+
+=== TRAINER_WATTSON_5 ===
+Name: FLINT
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Hippowdon @ Smooth Rock
+Level: 78
+Ability: Sand Stream
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- High Horsepower
+- Rock Slide
+- Yawn
+- Protect
+
+Sandaconda @ Sitrus Berry
+Level: 79
+Ability: Sand Spit
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- High Horsepower
+- Glare
+- Rock Slide
+- Protect
+
+Excadrill @ Life Orb
+Level: 79
+Ability: Sand Rush
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- High Horsepower
+- Iron Head
+- Rock Slide
+- Protect
+
+Garchomp @ Soft Sand
+Level: 80
+Ability: Rough Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Dragon Claw
+- Stomping Tantrum
+- Rock Slide
+- Protect
+
+Krookodile @ Black Glasses
+Level: 80
+Ability: Intimidate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- High Horsepower
+- Knock Off
+- Rock Slide
+- Protect
+
+Sandslash @ Leftovers
+Level: 81
+Ability: Sand Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- High Horsepower
+- Rock Slide
+- Knock Off
+- Swords Dance
+
+=== TRAINER_FLANNERY_2 ===
+Name: EDDY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Toxicroak @ Life Orb
+Level: 60
+Ability: Dry Skin
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
+
+Salazzle @ Focus Sash
+Level: 61
+Ability: Corrosion
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
+
+Swalot @ Black Sludge
+Level: 61
+Ability: Liquid Ooze
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
+
+Toxapex @ Black Sludge
+Level: 62
+Ability: Regenerator
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
+
+Gengar @ Life Orb
+Level: 62
+Ability: Cursed Body
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Muk-Symbiote @ Leftovers
+Level: 63
+Ability: Symbiote
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
+
+=== TRAINER_FLANNERY_3 ===
+Name: EDDY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Toxicroak @ Life Orb
+Level: 65
+Ability: Dry Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
+
+Salazzle @ Focus Sash
+Level: 66
+Ability: Corrosion
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
+
+Swalot @ Black Sludge
+Level: 66
+Ability: Liquid Ooze
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
+
+Toxapex @ Black Sludge
+Level: 67
+Ability: Regenerator
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
+
+Gengar @ Life Orb
+Level: 67
+Ability: Cursed Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Muk-Symbiote @ Leftovers
+Level: 68
+Ability: Symbiote
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
+
+=== TRAINER_FLANNERY_4 ===
+Name: EDDY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Toxicroak @ Life Orb
+Level: 71
+Ability: Dry Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
+
+Salazzle @ Focus Sash
+Level: 72
+Ability: Corrosion
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
+
+Swalot @ Black Sludge
+Level: 72
+Ability: Liquid Ooze
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
+
+Toxapex @ Black Sludge
+Level: 73
+Ability: Regenerator
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
+
+Gengar @ Life Orb
+Level: 73
+Ability: Cursed Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Muk-Symbiote @ Leftovers
+Level: 74
+Ability: Symbiote
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
+
+=== TRAINER_FLANNERY_5 ===
+Name: EDDY
+Class: Leader
+Pic: Leader Flannery
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Toxicroak @ Life Orb
+Level: 78
+Ability: Dry Skin
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Gunk Shot
+- Drain Punch
+- Sucker Punch
+- Fake Out
+
+Salazzle @ Focus Sash
+Level: 79
+Ability: Corrosion
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Sludge Bomb
+- Heat Wave
+- Fake Out
+- Protect
+
+Swalot @ Black Sludge
+Level: 79
+Ability: Liquid Ooze
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Sludge Bomb
+- Yawn
+- Ice Beam
+- Protect
+
+Toxapex @ Black Sludge
+Level: 80
+Ability: Regenerator
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Sludge Bomb
+- Scald
+- Recover
+- Baneful Bunker
+
+Gengar @ Life Orb
+Level: 80
+Ability: Cursed Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Sludge Bomb
+- Shadow Ball
+- Icy Wind
+- Protect
+
+Muk-Symbiote @ Leftovers
+Level: 81
+Ability: Symbiote
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Ice Punch
+
+=== TRAINER_NORMAN_2 ===
+Name: OTTO
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Pelipper @ Damp Rock
+Level: 60
+Ability: Drizzle
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
+
+Tentacruel @ Black Sludge
+Level: 61
+Ability: Rain Dish
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Cloyster @ Focus Sash
+Level: 61
+Ability: Skill Link
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
+
+Barbaracle @ Life Orb
+Level: 62
+Ability: Tough Claws
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
+
+Clawitzer @ Assault Vest
+Level: 62
+Ability: Mega Launcher
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 63
+Ability: Extra Arms
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Hydro Pump
+- Ice Beam
+- Flamethrower
+- Energy Ball
+
+=== TRAINER_NORMAN_3 ===
+Name: OTTO
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Pelipper @ Damp Rock
+Level: 65
+Ability: Drizzle
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
+
+Tentacruel @ Black Sludge
+Level: 66
+Ability: Rain Dish
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Cloyster @ Focus Sash
+Level: 66
+Ability: Skill Link
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
+
+Barbaracle @ Life Orb
+Level: 67
+Ability: Tough Claws
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
+
+Clawitzer @ Assault Vest
+Level: 67
+Ability: Mega Launcher
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 68
+Ability: Extra Arms
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Hydro Pump
+- Ice Beam
+- Flamethrower
+- Energy Ball
+
+=== TRAINER_NORMAN_4 ===
+Name: OTTO
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Pelipper @ Damp Rock
+Level: 71
+Ability: Drizzle
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
+
+Tentacruel @ Black Sludge
+Level: 72
+Ability: Rain Dish
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Cloyster @ Focus Sash
+Level: 72
+Ability: Skill Link
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
+
+Barbaracle @ Life Orb
+Level: 73
+Ability: Tough Claws
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
+
+Clawitzer @ Assault Vest
+Level: 73
+Ability: Mega Launcher
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 74
+Ability: Extra Arms
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Hydro Pump
+- Ice Beam
+- Flamethrower
+- Energy Ball
+
+=== TRAINER_NORMAN_5 ===
+Name: OTTO
+Class: Leader
+Pic: Leader Norman
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Pelipper @ Damp Rock
+Level: 78
+Ability: Drizzle
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Weather Ball
+- Hurricane
+- Tailwind
+- Protect
+
+Tentacruel @ Black Sludge
+Level: 79
+Ability: Rain Dish
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Calm Nature
+- Scald
+- Sludge Bomb
+- Icy Wind
+- Protect
+
+Cloyster @ Focus Sash
+Level: 79
+Ability: Skill Link
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Icicle Spear
+- Rock Blast
+- Shell Smash
+- Protect
+
+Barbaracle @ Life Orb
+Level: 80
+Ability: Tough Claws
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Liquidation
+- Rock Slide
+- Cross Chop
+- Protect
+
+Clawitzer @ Assault Vest
+Level: 80
+Ability: Mega Launcher
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Water Pulse
+- Aura Sphere
+- Dark Pulse
+- Ice Beam
+
+Octillery @ Sitrus Berry
+Level: 81
+Ability: Extra Arms
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Hydro Pump
+- Ice Beam
+- Flamethrower
+- Energy Ball
+
+=== TRAINER_WINONA_2 ===
+Name: SCHMIDT
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Torkoal @ Heat Rock
+Level: 60
+Ability: Drought
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
+- Protect
+
+Houndoom @ Life Orb
+Level: 61
+Ability: Flash Fire
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+Chandelure @ Focus Sash
+Level: 61
+Ability: Flash Fire
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
+
+Ceruledge @ Sitrus Berry
+Level: 62
+Ability: Weak Armor
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 62
+Ability: Unaware
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 63
+Ability: Skull Terror
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
+
+=== TRAINER_WINONA_3 ===
+Name: SCHMIDT
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Torkoal @ Heat Rock
+Level: 65
+Ability: Drought
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
+- Protect
+
+Houndoom @ Life Orb
+Level: 66
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+Chandelure @ Focus Sash
+Level: 66
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
+
+Ceruledge @ Sitrus Berry
+Level: 67
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 67
+Ability: Unaware
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 68
+Ability: Skull Terror
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
+
+=== TRAINER_WINONA_4 ===
+Name: SCHMIDT
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Torkoal @ Heat Rock
+Level: 71
+Ability: Drought
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
+- Protect
+
+Houndoom @ Life Orb
+Level: 72
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+Chandelure @ Focus Sash
+Level: 72
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
+
+Ceruledge @ Sitrus Berry
+Level: 73
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 73
+Ability: Unaware
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 74
+Ability: Skull Terror
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
+
+=== TRAINER_WINONA_5 ===
+Name: SCHMIDT
+Class: Leader
+Pic: Leader Winona
+Gender: Female
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Torkoal @ Heat Rock
+Level: 78
+Ability: Drought
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Yawn
+- Protect
+
+Houndoom @ Life Orb
+Level: 79
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Protect
+
+Chandelure @ Focus Sash
+Level: 79
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Heat Wave
+- Shadow Ball
+- Energy Ball
+- Protect
+
+Ceruledge @ Sitrus Berry
+Level: 80
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Protect
+
+Skeledirge @ Leftovers
+Level: 80
+Ability: Unaware
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Torch Song
+- Shadow Ball
+- Earth Power
+- Slack Off
+
+Marowak-Alola @ Thick Club
+Level: 81
+Ability: Skull Terror
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Fire Punch
+- Shadow Bone
+- Bonemerang
+- Protect
+
+=== TRAINER_TATE_AND_LIZA_2 ===
+Name: SCARLET
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Indeedee-F @ Terrain Extender
+Level: 60
+Ability: Psychic Surge
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
+
+Mr. Mime @ Light Clay
+Level: 61
+Ability: Filter
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Dazzling Gleam
+- Psychic
+
+Gothitelle @ Leftovers
+Level: 61
+Ability: Shadow Tag
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
+- Protect
+
+Hatterene @ Life Orb
+Level: 62
+Ability: Magic Bounce
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
+
+Armarouge @ Sitrus Berry
+Level: 62
+Ability: Weak Armor
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
+
+Delphox @ Leftovers
+Level: 63
+Ability: Chaos Hex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_TATE_AND_LIZA_3 ===
+Name: SCARLET
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Indeedee-F @ Terrain Extender
+Level: 65
+Ability: Psychic Surge
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
+
+Mr. Mime @ Light Clay
+Level: 66
+Ability: Filter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Dazzling Gleam
+- Psychic
+
+Gothitelle @ Leftovers
+Level: 66
+Ability: Shadow Tag
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
+- Protect
+
+Hatterene @ Life Orb
+Level: 67
+Ability: Magic Bounce
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
+
+Armarouge @ Sitrus Berry
+Level: 67
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
+
+Delphox @ Leftovers
+Level: 68
+Ability: Chaos Hex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_TATE_AND_LIZA_4 ===
+Name: SCARLET
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Indeedee-F @ Terrain Extender
+Level: 71
+Ability: Psychic Surge
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
+
+Mr. Mime @ Light Clay
+Level: 72
+Ability: Filter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Dazzling Gleam
+- Psychic
+
+Gothitelle @ Leftovers
+Level: 72
+Ability: Shadow Tag
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
+- Protect
+
+Hatterene @ Life Orb
+Level: 73
+Ability: Magic Bounce
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
+
+Armarouge @ Sitrus Berry
+Level: 73
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
+
+Delphox @ Leftovers
+Level: 74
+Ability: Chaos Hex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_TATE_AND_LIZA_5 ===
+Name: SCARLET
+Class: Leader
+Pic: Leader Tate And Liza
+Gender: Male
+Music: Female
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Indeedee-F @ Terrain Extender
+Level: 78
+Ability: Psychic Surge
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Bold Nature
+- Follow Me
+- Expanding Force
+- Dazzling Gleam
+- Helping Hand
+
+Mr. Mime @ Light Clay
+Level: 79
+Ability: Filter
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Dazzling Gleam
+- Psychic
+
+Gothitelle @ Leftovers
+Level: 79
+Ability: Shadow Tag
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Calm Nature
+- Expanding Force
+- Thunderbolt
+- Charm
+- Protect
+
+Hatterene @ Life Orb
+Level: 80
+Ability: Magic Bounce
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Expanding Force
+- Dazzling Gleam
+- Mystical Fire
+- Trick Room
+
+Armarouge @ Sitrus Berry
+Level: 80
+Ability: Weak Armor
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Expanding Force
+- Armor Cannon
+- Aura Sphere
+- Protect
+
+Delphox @ Leftovers
+Level: 81
+Ability: Chaos Hex
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Expanding Force
+- Heat Wave
+- Dazzling Gleam
+- Protect
+
+=== TRAINER_JUAN_2 ===
+Name: MAGNUS
+Class: Leader
+Pic: Leader Juan
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Skarmory @ Rocky Helmet
+Level: 60
+Ability: Sturdy
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
+- Protect
+
+Bronzong @ Leftovers
+Level: 61
+Ability: Levitate
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
+- Protect
+
+Aggron @ Assault Vest
+Level: 61
+Ability: Rock Head
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
+
+Gholdengo @ Life Orb
+Level: 62
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 62
+Ability: Clear Body
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 63
+Ability: Polarity
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
+
+=== TRAINER_JUAN_3 ===
+Name: MAGNUS
+Class: Leader
+Pic: Leader Juan
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Skarmory @ Rocky Helmet
+Level: 65
+Ability: Sturdy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
+- Protect
+
+Bronzong @ Leftovers
+Level: 66
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
+- Protect
+
+Aggron @ Assault Vest
+Level: 66
+Ability: Rock Head
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
+
+Gholdengo @ Life Orb
+Level: 67
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 67
+Ability: Clear Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 68
+Ability: Polarity
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
+
+=== TRAINER_JUAN_4 ===
+Name: MAGNUS
+Class: Leader
+Pic: Leader Juan
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Skarmory @ Rocky Helmet
+Level: 71
+Ability: Sturdy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
+- Protect
+
+Bronzong @ Leftovers
+Level: 72
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
+- Protect
+
+Aggron @ Assault Vest
+Level: 72
+Ability: Rock Head
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
+
+Gholdengo @ Life Orb
+Level: 73
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 73
+Ability: Clear Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 74
+Ability: Polarity
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
+
+=== TRAINER_JUAN_5 ===
+Name: MAGNUS
+Class: Leader
+Pic: Leader Juan
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Skarmory @ Rocky Helmet
+Level: 78
+Ability: Sturdy
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Impish Nature
+- Brave Bird
+- Iron Head
+- Tailwind
+- Protect
+
+Bronzong @ Leftovers
+Level: 79
+Ability: Levitate
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Sassy Nature
+- Gyro Ball
+- Zen Headbutt
+- Rock Slide
+- Protect
+
+Aggron @ Assault Vest
+Level: 79
+Ability: Rock Head
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Head Smash
+- Iron Head
+- High Horsepower
+- Avalanche
+
+Gholdengo @ Life Orb
+Level: 80
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Make It Rain
+- Shadow Ball
+- Thunderbolt
+- Protect
+
+Metagross @ Choice Band
+Level: 80
+Ability: Clear Body
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Bullet Punch
+- Rock Slide
+
+Magnezone @ ITEM_MAGNUS_HELMET
+Level: 81
+Ability: Polarity
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
+
+=== TRAINER_STEVEN ===
+Name: MR. TIMELY
+Class: Champion
+Pic: Nathaniel
+Gender: Male
+Music: Male
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Slowking @ Leftovers
+Level: 72
+Ability: Own Tempo
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Trick Room
+- Scald
+- Psyshock
+- Slack Off
+
+Aerodactyl
+Level: 72
+Ability: Rock Head
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Dual Wingbeat
+- Stone Edge
+- Crunch
+- Earthquake
+
+Porygon-Z
+Level: 73
+Ability: Adaptability
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Nasty Plot
+
+Kingdra
+Level: 73
+Ability: Swift Swim
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Hydro Pump
+- Dragon Pulse
+- Ice Beam
+- Rain Dance
+
+Roaring Moon
+Level: 74
+Ability: Protosynthesis
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Dragon Claw
+- Crunch
+- Acrobatics
+- Dragon Dance
+
+Celebi @ Lum Berry
+Level: 75
+Ability: Natural Cure
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Leaf Storm
+- Psychic
+- Earth Power
+- Recover
+
+=== TRAINER_JONNY ===
+Name: JONNY
+Class: Hothead
+Pic: Jonny
+Gender: Male
+Music: Cool
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Rapidash
+Level: 29
+Ability: Flash Fire
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Flame Wheel
+- Stomp
+- Quick Attack
+- Will-O-Wisp
+
+Magmar
+Level: 30
+Ability: Flame Body
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Lava Plume
+- Thunder Punch
+- Confuse Ray
+- Low Kick
+
+Monferno
+Level: 30
+Ability: Iron Fist
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Mach Punch
+- Flame Wheel
+- Acrobatics
+- Taunt
+
+Talonflame @ Sitrus Berry
+Level: 32
+Ability: Gale Wings
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Acrobatics
+- Flame Charge
+- Quick Attack
+- Roost
+
+=== TRAINER_WADE_POOL ===
+Name: WADE
+Class: Storyteller
+Pic: Wade
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Starting Status: Trick Room
+Difficulty: Easy
+
+Taco (Slowbro) @ Leftovers
+Level: 42
+Ability: Regenerator
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 0 Spe
+Relaxed Nature
+- Scald
+- Psychic
+- Slack Off
+- Thunder Wave
+
+Snorlax @ Sitrus Berry
+Level: 42
+Ability: Thick Fat
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 0 Spe
+Brave Nature
+- Body Slam
+- Crunch
+- Earthquake
+- Yawn
+
+Incineroar @ Rocky Helmet
+Level: 43
+Ability: Intimidate
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 0 Spe
+Brave Nature
+- Flare Blitz
+- Darkest Lariat
+- Drain Punch
+- Fake Out
+
+Zoroark @ Life Orb
+Level: 44
+Ability: Illusion
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 0 Spe
+Quiet Nature
+- Night Daze
+- Flamethrower
+- Sludge Bomb
+- Taunt
+
+=== TRAINER_LOKI_1 ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Zoroark @ Muscle Band
+Level: 22
+Ability: Illusion
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Hasty Nature
+- Snarl
+- Hone Claws
+- Fury Swipes
+- Fake Tears
+
+Liepard @ Oran Berry
+Level: 21
+Ability: Limber
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Jolly Nature
+- Fake Out
+- Assurance
+- Sand Attack
+- Fury Swipes
+
+Croagunk @ Sitrus Berry
+Level: 22
+Ability: Dry Skin
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+Adamant Nature
+- Poison Sting
+- Revenge
+- Sucker Punch
+- Taunt
+
+=== TRAINER_LOKI_2 ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Items: Super Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Zoroark @ Expert Belt
+Level: 31
+Ability: Illusion
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+Timid Nature
+- Night Daze
+- Flamethrower
+- Extrasensory
+- Taunt
+
+Morgrem @ Eviolite
+Level: 29
+Ability: Prankster
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+Careful Nature
+- Spirit Break
+- Thunder Wave
+- Bulk Up
+- Sucker Punch
+
+Mismagius @ Sitrus Berry
+Level: 30
+Ability: Levitate
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+Timid Nature
+- Hex
+- Will-O-Wisp
+- Psybeam
+- Confuse Ray
+
+Medicham @ Muscle Band
+Level: 30
+Ability: Pure Power
+IVs: 13 HP / 13 Atk / 13 Def / 13 SpA / 13 SpD / 13 Spe
+Adamant Nature
+- Force Palm
+- Fake Out
+- Zen Headbutt
+- Ice Punch
+
+=== TRAINER_LOKI_3 ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Zoroark @ Life Orb
+Level: 42
+Ability: Illusion
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Night Daze
+- Flamethrower
+- Sludge Bomb
+- U-turn
+
+Grimmsnarl @ Light Clay
+Level: 41
+Ability: Prankster
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Careful Nature
+- Reflect
+- Light Screen
+- Spirit Break
+- Sucker Punch
+
+Mimikyu @ Sitrus Berry
+Level: 41
+Ability: Disguise
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Play Rough
+- Shadow Sneak
+- Swords Dance
+- Shadow Claw
+
+Malamar @ Leftovers
+Level: 41
+Ability: Contrary
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Superpower
+- Night Slash
+- Psycho Cut
+- Topsy-Turvy
+
+Toxicroak @ Black Sludge
+Level: 42
+Ability: Dry Skin
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Drain Punch
+- Poison Jab
+- Ice Punch
+- Swords Dance
+
+=== TRAINER_VENOM_ALONE ===
+Name: VENOM
+Class: Symbiote
+Pic: Six Venom
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Drapion @ Black Sludge
+Level: 35
+Ability: Sniper
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Cross Poison
+- Night Slash
+- Venoshock
+- Thunder Fang
+
+Swalot @ Leftovers
+Level: 35
+Ability: Sticky Hold
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Careful Nature
+- Sludge Bomb
+- Yawn
+- Giga Drain
+- Amnesia
+
+Muk-Symbiote @ Sitrus Berry
+Level: 37
+Ability: Poison Touch
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Poison Jab
+- Knock Off
+- Drain Punch
+- Shadow Sneak
+
+=== TRAINER_FLINT_ANGRY ===
+Name: FLINT
+Class: Leader
+Pic: Leader Wattson
+Gender: Male
+Music: Intense
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Hippowdon @ Smooth Rock
+Level: 35
+Ability: Sand Stream
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Impish Nature
+- Earthquake
+- Slack Off
+- Yawn
+- Ice Fang
+
+Sandslash @ Focus Sash
+Level: 35
+Ability: Sand Rush
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Earthquake
+- Rock Slide
+- Swords Dance
+- X-Scissor
+
+Sandaconda @ Sitrus Berry
+Level: 36
+Ability: Sand Spit
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Careful Nature
+- Glare
+- Earthquake
+- Coil
+- Rock Slide
+
+Palossand @ Leftovers
+Level: 37
+Ability: Water Compaction
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Earth Power
+- Shadow Ball
+- Giga Drain
+- Shore Up
+
+=== TRAINER_SIX_HORN ===
+Name: HORN
+Class: Sinister
+Pic: Six Horn
+Gender: Male
+Music: Intense
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Bouffalant @ Choice Band
+Level: 35
+Ability: Reckless
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Head Charge
+- Megahorn
+- Earthquake
+- Wild Charge
+
+Heracross @ Flame Orb
+Level: 36
+Ability: Guts
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Close Combat
+- Facade
+- Rock Slide
+- Megahorn
+
+Rhyperior @ Sitrus Berry
+Level: 37
+Ability: Solid Rock
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Drill Run
+- Rock Slide
+- Hammer Arm
+- Rock Polish
+
+=== TRAINER_SIX_HUNTER ===
+Name: HUNTER
+Class: Sinister
+Pic: Six Hunter
+Gender: Male
+Music: Intense
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Stunfisk-Galar @ Leftovers
+Level: 36
+Ability: Mimicry
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Impish Nature
+- Snap Trap
+- Earthquake
+- Yawn
+- Rock Slide
+
+Ariados @ Focus Sash
+Level: 35
+Ability: Sniper
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Sticky Web
+- Poison Jab
+- Sucker Punch
+- Toxic Thread
+
+Pyroar @ Expert Belt
+Level: 37
+Ability: Unnerve
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Flamethrower
+- Hyper Voice
+- Snarl
+- Work Up
+
+Kleavor @ Sitrus Berry
+Level: 37
+Ability: Sharpness
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Stone Axe
+- X-Scissor
+- Night Slash
+- Close Combat
+
+=== TRAINER_SIX_BECK ===
+Name: BECK
+Class: Sinister
+Pic: Six Beck
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Weezing-Galar @ Black Sludge
+Level: 36
+Ability: Misty Surge
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Bold Nature
+- Strange Steam
+- Sludge Bomb
+- Will-O-Wisp
+- Protect
+
+Xatu @ Light Clay
+Level: 36
+Ability: Magic Bounce
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Reflect
+- Light Screen
+- Air Slash
+- Psychic
+
+Mismagius @ Spell Tag
+Level: 37
+Ability: Levitate
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Timid Nature
+- Shadow Ball
+- Confuse Ray
+- Mystical Fire
+- Hex
+
+Jellicent @ Leftovers
+Level: 37
+Ability: Cursed Body
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Calm Nature
+- Scald
+- Hex
+- Recover
+- Will-O-Wisp
+
+=== TRAINER_SIX_HAWK ===
+Name: HAWK
+Class: Sinister
+Pic: Six Hawk
+Gender: Male
+Music: Intense
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Skarmory @ Rocky Helmet
+Level: 36
+Ability: Sturdy
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Impish Nature
+- Spikes
+- Drill Peck
+- Steel Wing
+- Roost
+
+Talonflame @ Sharp Beak
+Level: 37
+Ability: Gale Wings
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Flare Blitz
+- Acrobatics
+- Swords Dance
+- Roost
+
+Honchkrow @ Life Orb
+Level: 37
+Ability: Super Luck
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Drill Peck
+- Night Slash
+- Sucker Punch
+- Heat Wave
+
+Mandibuzz @ Leftovers
+Level: 38
+Ability: Overcoat
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Careful Nature
+- Foul Play
+- Bone Rush
+- Toxic
+- Roost
+
+=== TRAINER_SIX_MAX ===
+Name: ???
+Class: Sinister
+Pic: Six Max
+Gender: Male
+Music: Intense
+Items: Hyper Potion
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Rotom-Wash @ Sitrus Berry
+Level: 38
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Discharge
+- Hydro Pump
+- Will-O-Wisp
+- Hex
+
+Luxray @ Flame Orb
+Level: 38
+Ability: Guts
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Wild Charge
+- Crunch
+- Ice Fang
+- Facade
+
+Eelektross @ Leftovers
+Level: 38
+Ability: Levitate
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Thunderbolt
+- Flamethrower
+- Giga Drain
+- Acid Spray
+
+Electivire @ Expert Belt
+Level: 39
+Ability: Motor Drive
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Naive Nature
+- Thunder Punch
+- Ice Punch
+- Low Kick
+- Rock Slide
+
+=== TRAINER_SIX_NORMAN ===
+Name: NORMAN
+Class: Sinister
+Pic: Six Norman
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Amoonguss @ Black Sludge
+Level: 38
+Ability: Regenerator
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Calm Nature
+- Rage Powder
+- Giga Drain
+- Sludge Bomb
+- Synthesis
+
+Gourgeist-Super @ Sitrus Berry
+Level: 39
+Ability: Frisk
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Adamant Nature
+- Phantom Force
+- Seed Bomb
+- Rock Slide
+- Will-O-Wisp
+
+Crobat @ Sharp Beak
+Level: 39
+Ability: Inner Focus
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Jolly Nature
+- Cross Poison
+- Acrobatics
+- Tailwind
+- U-turn
+
+Vileplume @ Leftovers
+Level: 40
+Ability: Effect Spore
+IVs: 16 HP / 16 Atk / 16 Def / 16 SpA / 16 SpD / 16 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Moonblast
+- Sleep Powder
+
+=== TRAINER_SIX_NORMAN_POWERED ===
+Name: NORMAN
+Class: Sinister
+Pic: Six Norman
+Gender: Male
+Music: Suspicious
+Items: Hyper Potion
+Double Battle: Yes
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Electivire @ Sitrus Berry
+Level: 39
+Ability: Motor Drive
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Naive Nature
+- Wild Charge
+- Ice Punch
+- Low Kick
+- Rock Slide
+
+Amoonguss @ Black Sludge
+Level: 38
+Ability: Regenerator
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Calm Nature
+- Rage Powder
+- Giga Drain
+- Sludge Bomb
+- Synthesis
+
+Gourgeist-Super @ Sitrus Berry
+Level: 39
+Ability: Frisk
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Adamant Nature
+- Phantom Force
+- Seed Bomb
+- Rock Slide
+- Will-O-Wisp
+
+Crobat @ Sharp Beak
+Level: 39
+Ability: Inner Focus
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Jolly Nature
+- Cross Poison
+- Acrobatics
+- Tailwind
+- U-turn
+
+Vileplume @ Leftovers
+Level: 40
+Ability: Effect Spore
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Modest Nature
+- Sludge Bomb
+- Giga Drain
+- Moonblast
+- Sleep Powder
+
+Drapion @ Expert Belt
+Level: 40
+Ability: Battle Armor
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+Jolly Nature
+- Poison Jab
+- Knock Off
+- Rock Slide
+- X-Scissor
+
+=== TRAINER_ARNIM ===
+Name: ARNIM
+Class: Lerna Dr
+Pic: Arnim
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Orbeetle
+Level: 73
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Bug Buzz
+- Energy Ball
+- Protect
+
+Beheeyem
+Level: 73
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Psychic
+- Shadow Ball
+- Dark Pulse
+- Thunderbolt
+
+Rotom-Frost
+Level: 73
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Blizzard
+- Shadow Ball
+- Will-O-Wisp
+
+Magnezone
+Level: 74
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Thunderbolt
+- Flash Cannon
+- Tri Attack
+- Protect
+
+Iron Jugulis @ Sitrus Berry
+Level: 75
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Dark Pulse
+- Air Slash
+- Flash Cannon
+- Earth Power
+
+=== TRAINER_NUMBER_TWO ===
+Name: TWO
+Class: Number
+Pic: Number Two
+Gender: Male
+Music: Aqua
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Liepard
+Level: 72
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Fake Out
+- Knock Off
+- Play Rough
+- U-turn
+
+Excadrill
+Level: 73
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Iron Head
+- High Horsepower
+- Rock Slide
+- Protect
+
+Clawitzer
+Level: 73
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Water Pulse
+- Dark Pulse
+- Aura Sphere
+- Ice Beam
+
+Ceruledge
+Level: 73
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Bitter Blade
+- Shadow Claw
+- Close Combat
+- Shadow Sneak
+
+Aggron @ Leftovers
+Level: 74
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+- Heavy Slam
+- Rock Slide
+- Body Press
+- Protect

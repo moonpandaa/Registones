@@ -24,12 +24,14 @@
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
 #define tHardLevelCap data[7]
+#define tHardMode data[8]
 
 enum
 {
     MENUITEM_TEXTSPEED,
     MENUITEM_BATTLESCENE,
     MENUITEM_BATTLESTYLE,
+    MENUITEM_DIFFICULTY,
     MENUITEM_LEVELCAP,
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
@@ -44,10 +46,11 @@ enum
     WIN_OPTIONS
 };
 
-#define ITEM_HEIGHT       14 // Registones: 16 before there was a LEVEL CAP
+#define ITEM_HEIGHT       12 // Registones: 16 before there were DIFFICULTY and LEVEL CAP
 #define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * ITEM_HEIGHT)
 #define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * ITEM_HEIGHT)
 #define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * ITEM_HEIGHT)
+#define YPOS_DIFFICULTY   (MENUITEM_DIFFICULTY * ITEM_HEIGHT)
 #define YPOS_LEVELCAP     (MENUITEM_LEVELCAP * ITEM_HEIGHT)
 #define YPOS_SOUND        (MENUITEM_SOUND * ITEM_HEIGHT)
 #define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * ITEM_HEIGHT)
@@ -64,6 +67,7 @@ static u8 BattleScene_ProcessInput(u8 selection);
 static void BattleScene_DrawChoices(u8 selection);
 static u8 BattleStyle_ProcessInput(u8 selection);
 static void BattleStyle_DrawChoices(u8 selection);
+static void Difficulty_DrawChoices(u8 selection);
 static u8 LevelCap_ProcessInput(u8 selection);
 static void LevelCap_DrawChoices(u8 selection);
 static u8 Sound_ProcessInput(u8 selection);
@@ -86,6 +90,7 @@ static const u8 gText_BattleSceneOn[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_BattleSceneOff[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF");
 static const u8 gText_BattleStyleShift[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT");
 static const u8 gText_BattleStyleSet[]     = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SET");
+static const u8 gText_DifficultyNormal[]   = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}NORMAL");
 static const u8 gText_LevelCapSoft[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SOFT");
 static const u8 gText_LevelCapHard[]       = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}HARD");
 static const u8 gText_SoundMono[]          = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}MONO");
@@ -105,6 +110,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_TEXTSPEED]   = COMPOUND_STRING("TEXT SPEED"),
     [MENUITEM_BATTLESCENE] = COMPOUND_STRING("BATTLE SCENE"),
     [MENUITEM_BATTLESTYLE] = COMPOUND_STRING("BATTLE STYLE"),
+    [MENUITEM_DIFFICULTY]  = COMPOUND_STRING("DIFFICULTY"),
     [MENUITEM_LEVELCAP]    = COMPOUND_STRING("LEVEL CAP"),
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
@@ -257,6 +263,7 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tTextSpeed = gSaveBlock2Ptr->optionsTextSpeed;
         gTasks[taskId].tBattleSceneOff = gSaveBlock2Ptr->optionsBattleSceneOff;
         gTasks[taskId].tBattleStyle = gSaveBlock2Ptr->optionsBattleStyle;
+        gTasks[taskId].tHardMode = gSaveBlock2Ptr->optionsHardMode;
         gTasks[taskId].tHardLevelCap = gSaveBlock2Ptr->optionsHardLevelCap;
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
@@ -265,6 +272,7 @@ void CB2_InitOptionMenu(void)
         TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
         BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
         BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
+        Difficulty_DrawChoices(gTasks[taskId].tHardMode);
         LevelCap_DrawChoices(gTasks[taskId].tHardLevelCap);
         Sound_DrawChoices(gTasks[taskId].tSound);
         ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
@@ -343,6 +351,13 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tBattleStyle)
                 BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
             break;
+        case MENUITEM_DIFFICULTY:
+            previousOption = gTasks[taskId].tHardMode;
+            gTasks[taskId].tHardMode = LevelCap_ProcessInput(gTasks[taskId].tHardMode);
+
+            if (previousOption != gTasks[taskId].tHardMode)
+                Difficulty_DrawChoices(gTasks[taskId].tHardMode);
+            break;
         case MENUITEM_LEVELCAP:
             previousOption = gTasks[taskId].tHardLevelCap;
             gTasks[taskId].tHardLevelCap = LevelCap_ProcessInput(gTasks[taskId].tHardLevelCap);
@@ -388,6 +403,7 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
     gSaveBlock2Ptr->optionsBattleSceneOff = gTasks[taskId].tBattleSceneOff;
     gSaveBlock2Ptr->optionsBattleStyle = gTasks[taskId].tBattleStyle;
+    gSaveBlock2Ptr->optionsHardMode = gTasks[taskId].tHardMode;
     gSaveBlock2Ptr->optionsHardLevelCap = gTasks[taskId].tHardLevelCap;
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
@@ -410,7 +426,7 @@ static void Task_OptionMenuFadeOut(u8 taskId)
 static void HighlightOptionMenuItem(u8 index)
 {
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(16, DISPLAY_WIDTH - 16));
-    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * ITEM_HEIGHT + 41, index * ITEM_HEIGHT + 41 + ITEM_HEIGHT));
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * ITEM_HEIGHT + 43, index * ITEM_HEIGHT + 43 + ITEM_HEIGHT));
 }
 
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
@@ -532,6 +548,18 @@ static u8 LevelCap_ProcessInput(u8 selection)
     }
 
     return selection;
+}
+
+static void Difficulty_DrawChoices(u8 selection)
+{
+    u8 styles[2];
+
+    styles[0] = 0;
+    styles[1] = 0;
+    styles[selection] = 1;
+
+    DrawOptionMenuChoice(gText_DifficultyNormal, 104, YPOS_DIFFICULTY, styles[0]);
+    DrawOptionMenuChoice(gText_LevelCapHard, GetStringRightAlignXOffset(FONT_NORMAL, gText_LevelCapHard, 198), YPOS_DIFFICULTY, styles[1]);
 }
 
 static void LevelCap_DrawChoices(u8 selection)

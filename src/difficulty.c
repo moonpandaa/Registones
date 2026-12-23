@@ -6,8 +6,9 @@
 
 enum DifficultyLevel GetCurrentDifficultyLevel(void)
 {
+    // Registones: every trainer's own team is the HARD one. NORMAL uses the softer copies marked "Difficulty: Easy"
     if (!B_VAR_DIFFICULTY)
-        return DIFFICULTY_NORMAL;
+        return (gSaveBlock2Ptr->optionsHardMode || TESTING) ? DIFFICULTY_NORMAL : DIFFICULTY_EASY;
 
     return VarGet(B_VAR_DIFFICULTY);
 }

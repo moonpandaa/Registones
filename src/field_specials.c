@@ -4593,6 +4593,12 @@ void TypeHisName(void)
 }
 
 // 0 = somebody else's name, 1 = MAX, however it's written, 2 = nothing at all
+// Registones: VAR_RESULT 1 is HARD
+void SetHardMode(void)
+{
+    gSaveBlock2Ptr->optionsHardMode = (gSpecialVar_Result == 1);
+}
+
 u16 IsThatMax(void)
 {
     static const u8 sText_Max[] = _("MAX");

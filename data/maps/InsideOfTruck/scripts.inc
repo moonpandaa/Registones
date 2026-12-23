@@ -15,6 +15,13 @@ InsideOfTruck_OnResume:
 
 InsideOfTruck_EventScript_SetIntroFlags::
 	lockall
+	message InsideOfTruck_Text_HowHard
+	waitmessage
+	dynmultichoice 19, 8, TRUE, 2, 0, DYN_MULTICHOICE_CB_NONE, InsideOfTruck_Text_Normal, InsideOfTruck_Text_Hard
+	special SetHardMode
+	call_if_eq VAR_RESULT, 0, InsideOfTruck_EventScript_ChoseNormal
+	call_if_eq VAR_RESULT, 1, InsideOfTruck_EventScript_ChoseHard
+	closemessage
 	setflag FLAG_HIDE_MAP_NAME_POPUP
 	checkplayergender
 	goto_if_eq VAR_RESULT, MALE, InsideOfTruck_EventScript_SetIntroFlagsMale
@@ -47,9 +54,39 @@ InsideOfTruck_EventScript_SetIntroFlagsFemale::
 	releaseall
 	end
 
+InsideOfTruck_EventScript_ChoseNormal:
+	msgbox InsideOfTruck_Text_ChoseNormal, MSGBOX_DEFAULT
+	return
+
+InsideOfTruck_EventScript_ChoseHard:
+	msgbox InsideOfTruck_Text_ChoseHard, MSGBOX_DEFAULT
+	return
+
 InsideOfTruck_EventScript_MovingBox::
 	msgbox InsideOfTruck_Text_BoxPrintedWithMonLogo, MSGBOX_SIGN
 	end
+
+InsideOfTruck_Text_HowHard:
+	.string "One thing before the door opens.\p"
+	.string "How hard should the bosses hit?$"
+
+InsideOfTruck_Text_Normal:
+	.string "NORMAL$"
+
+InsideOfTruck_Text_Hard:
+	.string "HARD$"
+
+InsideOfTruck_Text_ChoseNormal:
+	.string "NORMAL. They're tough, but they give\n"
+	.string "you room to breathe.\p"
+	.string "You can change this in OPTION\n"
+	.string "whenever you like.$"
+
+InsideOfTruck_Text_ChoseHard:
+	.string "HARD. They know what they're doing.\n"
+	.string "Come with a plan.\p"
+	.string "You can change this in OPTION\n"
+	.string "whenever you like.$"
 
 InsideOfTruck_Text_BoxPrintedWithMonLogo:
 	.string "The box is printed with a POKéMON logo.\p"

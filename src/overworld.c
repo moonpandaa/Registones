@@ -1270,6 +1270,10 @@ u16 GetCurrLocationDefaultMusic(void)
         return MUS_DESERT;
 
     music = GetLocationMusic(&gSaveBlock1Ptr->location);
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MOSSDEEP_CITY)
+     && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MOSSDEEP_CITY)
+     && !FlagGet(FLAG_BADGE07_GET))
+        return MUS_RS_GREY_TOWN;
     if (music != MUS_ROUTE118)
     {
         return music;
@@ -1286,6 +1290,11 @@ u16 GetCurrLocationDefaultMusic(void)
 u16 GetWarpDestinationMusic(void)
 {
     u16 music = GetLocationMusic(&sWarpDestination);
+
+    if (sWarpDestination.mapGroup == MAP_GROUP(MAP_MOSSDEEP_CITY)
+     && sWarpDestination.mapNum == MAP_NUM(MAP_MOSSDEEP_CITY)
+     && !FlagGet(FLAG_BADGE07_GET))
+        return MUS_RS_GREY_TOWN;
     if (music != MUS_ROUTE118)
     {
         return music;
