@@ -18366,6 +18366,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    // Registones: SPIDANTULA
+    const u32 gMonFrontPic_Spidantula[] = INCGFX_U32("graphics/pokemon/galvantula/spidantula/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Spidantula[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Spidantula[] = INCGFX_U32("graphics/pokemon/galvantula/spidantula/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Spidantula[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Spidantula[] = INCGFX_U8("graphics/pokemon/galvantula/spidantula/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_Spidantula[] = INCGFX_COMP("graphics/pokemon/galvantula/spidantula/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Spidantula[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Spidantula[] = INCGFX_U16("graphics/pokemon/galvantula/spidantula/overworld_shiny.pal", ".gbapal");
     const u32 gMonFrontPic_Galvantula[] = INCGFX_U32("graphics/pokemon/galvantula/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Galvantula[] = INCGFX_U16("graphics/pokemon/galvantula/normal.pal", ".gbapal");
     const u32 gMonBackPic_Galvantula[] = INCGFX_U32("graphics/pokemon/galvantula/back.png", ".4bpp.smol");

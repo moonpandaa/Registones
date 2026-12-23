@@ -170,6 +170,13 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddyTouched
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Venom;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Timely;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tony;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Peter;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JJ;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Max;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderTank;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderTankBroken;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WebbedMan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HangingSpider;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ben;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jonny;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JonnyFire;
@@ -798,6 +805,13 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_VENOM] = &gObjectEventGraphicsInfo_Venom,
     [OBJ_EVENT_GFX_TIMELY] = &gObjectEventGraphicsInfo_Timely,
     [OBJ_EVENT_GFX_TONY] = &gObjectEventGraphicsInfo_Tony,
+    [OBJ_EVENT_GFX_PETER] = &gObjectEventGraphicsInfo_Peter,
+    [OBJ_EVENT_GFX_JJ] = &gObjectEventGraphicsInfo_JJ,
+    [OBJ_EVENT_GFX_MAX] = &gObjectEventGraphicsInfo_Max,
+    [OBJ_EVENT_GFX_SPIDER_TANK] = &gObjectEventGraphicsInfo_SpiderTank,
+    [OBJ_EVENT_GFX_SPIDER_TANK_BROKEN] = &gObjectEventGraphicsInfo_SpiderTankBroken,
+    [OBJ_EVENT_GFX_WEBBED_MAN] = &gObjectEventGraphicsInfo_WebbedMan,
+    [OBJ_EVENT_GFX_HANGING_SPIDER] = &gObjectEventGraphicsInfo_HangingSpider,
     [OBJ_EVENT_GFX_BEN] = &gObjectEventGraphicsInfo_Ben,
     [OBJ_EVENT_GFX_JONNY] = &gObjectEventGraphicsInfo_Jonny,
     [OBJ_EVENT_GFX_JONNY_FIRE] = &gObjectEventGraphicsInfo_JonnyFire,

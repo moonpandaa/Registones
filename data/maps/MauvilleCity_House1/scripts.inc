@@ -1,9 +1,11 @@
 MauvilleCity_House1_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SpiderGotOut_LabOnTransition
 	.byte 0
 
 MauvilleCity_House1_EventScript_RockSmashDude::
 	lock
 	faceplayer
+	goto_if_set FLAG_SPIDER_IS_LOOSE, SpiderGotOut_EventScript_RoommateAfter
 	goto_if_set FLAG_RECEIVED_HM_ROCK_SMASH, MauvilleCity_House1_EventScript_ReceivedRockSmash
 	msgbox MauvilleCity_House1_Text_ImRockSmashDudeTakeThis, MSGBOX_DEFAULT
 	giveitem ITEM_HM_ROCK_SMASH

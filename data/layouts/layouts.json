@@ -9466,6 +9466,28 @@
       "border_filepath": "data/layouts/WadeCastle/border.bin",
       "blockdata_filepath": "data/layouts/WadeCastle/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_DAILY_HORN",
+      "name": "DailyHorn_Layout",
+      "width": 13,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/DailyHorn/border.bin",
+      "blockdata_filepath": "data/layouts/DailyHorn/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_PETERS_LAB",
+      "name": "PetersLab_Layout",
+      "width": 11,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Lab",
+      "border_filepath": "data/layouts/PetersLab/border.bin",
+      "blockdata_filepath": "data/layouts/PetersLab/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -25728,6 +25728,35 @@ StringShotThread:
 	delay 1
 	return
 
+@ Registones: SPIDANTULA shoots a line, then swings in on it
+gBattleAnimMove_WebSlinger::
+	monbg ANIM_DEF_PARTNER
+	delay 0
+	loopsewithpan SE_M_STRING_SHOT, SOUND_PAN_ATTACKER, 9, 3
+	call StringShotThread
+	call StringShotThread
+	call StringShotThread
+	call StringShotThread
+	call StringShotThread
+	call StringShotThread
+	call StringShotThread
+	call StringShotThread
+	waitforvisualfinish
+	playsewithpan SE_M_STRING_SHOT2, SOUND_PAN_TARGET
+	create_string_wrap_sprite ANIM_TARGET, 2, x=0, y=4
+	delay 6
+	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
+	createsprite gSlideMonToOffsetSpriteTemplate, ANIM_ATTACKER, 2, ANIM_ATTACKER, 28, -14, 0, 6
+	delay 6
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 4, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 5, 0, 10, 1
+	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
+	waitforvisualfinish
+	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 2, 0, 0, 7
+	waitforvisualfinish
+	clearmonbg ANIM_DEF_PARTNER
+	end
+
 gBattleAnimMove_SpiderWeb::
 	monbg ANIM_DEF_PARTNER
 	delay 0

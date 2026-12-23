@@ -763,6 +763,7 @@ void ChangeObjectLook(void)
     {
         ObjectEventSetGraphicsId(&gObjectEvents[id], gSpecialVar_0x8005);
         ObjectEventTurn(&gObjectEvents[id], gObjectEvents[id].facingDirection); // draws the new picture right away
+        gSprites[gObjectEvents[id].spriteId].animBeginning = TRUE; // things don't turn, so ask for it
     }
 }
 

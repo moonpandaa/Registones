@@ -1425,6 +1425,14 @@ static const u16 sZoroarkFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_ZORUA
 
+#if P_FAMILY_JOLTIK
+static const u16 sGalvantulaFormSpeciesIdTable[] = {
+    SPECIES_GALVANTULA,
+    SPECIES_SPIDANTULA, // Registones
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_JOLTIK
+
 #if P_FAMILY_DEERLING
 static const u16 sDeerlingFormSpeciesIdTable[] = {
     SPECIES_DEERLING_SPRING,

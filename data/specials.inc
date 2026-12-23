@@ -681,3 +681,5 @@ gSpecials::
 	def_special HideSignalMap
 	def_special SchmidtLosesHisFace
 	def_special ChangeObjectLook
+	def_special ShowFrontPage
+	def_special HideFrontPage

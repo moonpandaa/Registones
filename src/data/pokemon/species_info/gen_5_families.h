@@ -9234,6 +9234,80 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         )
         .levelUpLearnset = sGalvantulaLevelUpLearnset,
         .teachableLearnset = sGalvantulaTeachableLearnset,
+        .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
+    },
+    // Registones: one of a kind. DR. BRUSE's old student let it out by accident
+    [SPECIES_SPIDANTULA] =
+    {
+        .baseHP        = 80,
+        .baseAttack    = 90,
+        .baseDefense   = 75,
+        .baseSpeed     = 118,
+        .baseSpAttack  = 105,
+        .baseSpDefense = 72,
+        .types = MON_TYPES(TYPE_BUG, TYPE_ELECTRIC),
+        .catchRate = 90,
+        .expYield = 165,
+        .evYield_Speed = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_SPIDER_SENSE, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Spidantula"),
+        .cryId = CRY_GALVANTULA,
+        .natDexNum = NATIONAL_DEX_GALVANTULA,
+        .categoryName = _("Friendly"),
+        .height = 8,
+        .weight = 143,
+        .description = COMPOUND_STRING(
+            "Something bright got into its tank one\n"
+            "night. It swings between the rooftops of\n"
+            "QUEEN CITY and lends a leg to anyone who\n"
+            "is in trouble. The paper hates it."),
+        .pokemonScale = 366,
+        .pokemonOffset = 10,
+        .trainerScale = 257,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Spidantula,
+        .frontPicSize = MON_COORDS_SIZE(56, 48),
+        .frontPicYOffset = 10,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+            ANIMCMD_FRAME(1, 6),
+            ANIMCMD_FRAME(0, 6),
+        ),
+        .frontAnimId = ANIM_CIRCLE_C_CLOCKWISE_SLOW,
+        .backPic = gMonBackPic_Spidantula,
+        .backPicSize = MON_COORDS_SIZE(64, 40),
+        .backPicYOffset = 18,
+        .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
+        .palette = gMonPalette_Spidantula,
+        .shinyPalette = gMonShinyPalette_Spidantula,
+        .iconSprite = gMonIcon_Spidantula,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, -2, SHADOW_SIZE_L)
+        FOOTPRINT(Galvantula)
+        OVERWORLD(
+            sPicTable_Spidantula,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Spidantula,
+            gShinyOverworldPalette_Spidantula
+        )
+        .levelUpLearnset = sSpidantulaLevelUpLearnset,
+        .teachableLearnset = sGalvantulaTeachableLearnset,
+        .formSpeciesIdTable = sGalvantulaFormSpeciesIdTable,
     },
 #endif //P_FAMILY_JOLTIK
 

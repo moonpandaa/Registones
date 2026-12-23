@@ -480,6 +480,13 @@ enum
     OBJ_EVENT_GFX_VENOM, // Registones: EDDY earlier in the story
     OBJ_EVENT_GFX_TIMELY, // Registones: people from the story
     OBJ_EVENT_GFX_TONY, // Registones: people from the story
+    OBJ_EVENT_GFX_PETER, // Registones: QUEEN CITY
+    OBJ_EVENT_GFX_JJ, // Registones: QUEEN CITY
+    OBJ_EVENT_GFX_MAX, // Registones: QUEEN CITY
+    OBJ_EVENT_GFX_SPIDER_TANK, // Registones: QUEEN CITY
+    OBJ_EVENT_GFX_SPIDER_TANK_BROKEN, // Registones: QUEEN CITY
+    OBJ_EVENT_GFX_WEBBED_MAN, // Registones: QUEEN CITY
+    OBJ_EVENT_GFX_HANGING_SPIDER, // Registones: QUEEN CITY
     OBJ_EVENT_GFX_BEN, // Registones: the crew
     OBJ_EVENT_GFX_JONNY, // Registones: the crew
     OBJ_EVENT_GFX_JONNY_FIRE, // Registones: the crew
@@ -749,6 +756,12 @@ enum
 #define OBJ_EVENT_PAL_TAG_VENOM                      0x11B1
 #define OBJ_EVENT_PAL_TAG_TIMELY                     0x11B2
 #define OBJ_EVENT_PAL_TAG_TONY                       0x11B3
+#define OBJ_EVENT_PAL_TAG_PETER                      0x11B4
+#define OBJ_EVENT_PAL_TAG_JJ                         0x11B5
+#define OBJ_EVENT_PAL_TAG_MAX                        0x11B6
+#define OBJ_EVENT_PAL_TAG_SPIDER_TANK                0x11B7
+#define OBJ_EVENT_PAL_TAG_WEBBED_MAN                 0x11B8
+#define OBJ_EVENT_PAL_TAG_HANGING_SPIDER             0x11B9
 // Registones: the crew
 #define OBJ_EVENT_PAL_TAG_BEN                        0x11A2
 #define OBJ_EVENT_PAL_TAG_JONNY                      0x11A3

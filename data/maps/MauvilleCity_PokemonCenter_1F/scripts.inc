@@ -41,9 +41,9 @@ MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings:
 
 MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner:
 	.string "THE DAILY HORN pays for pictures of\n"
-	.string "that kid who climbs walls!\p"
-	.string "I sent J.J. twelve. He sent back\n"
-	.string "eleven, and a bill.$"
+	.string "anything strange!\p"
+	.string "I sent J.J. twelve. He sent back eleven,\n"
+	.string "and a bill.$"
 
 MauvilleCity_PokemonCenter_1F_Text_RecordCornerSoundsFun:
 	.string "A boy who was ON FIRE flew over my\n"

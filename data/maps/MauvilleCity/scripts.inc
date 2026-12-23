@@ -1,10 +1,12 @@
 MauvilleCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, DeliveryRun_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, SpiderGotOut_OnFrame
 	.byte 0
 
 MauvilleCity_OnTransition:
 	setflag FLAG_VISITED_MAUVILLE_CITY
+	call SpiderGotOut_EventScript_SetUpCity
 	call_if_unset FLAG_DELIVERY_RUN_DONE, DeliveryRun_EventScript_HidePiet
 	clearflag FLAG_FORCE_MIRAGE_TOWER_VISIBLE
 	clearflag FLAG_HIDE_SLATEPORT_MUSEUM_POPULATION
@@ -619,13 +621,13 @@ MauvilleCity_Text_NurseHurtMonBackToHealth:
 	.string "dark now.$"
 
 MauvilleCity_Text_AllSortsOfPeopleComeThrough:
-	.string "The roads of this town go north,\n"
-	.string "south, east and west.\p"
-	.string "And lately, there's a kid in a red\n"
-	.string "and blue suit swinging between\l"
-	.string "the rooftops!\p"
-	.string "THE DAILY HORN says he's a menace.\n"
-	.string "I think he's kind of a hero.$"
+	.string "The roads of this town go north, south,\n"
+	.string "east and west.\p"
+	.string "And THE DAILY HORN goes everywhere.\n"
+	.string "J.J. shouts so loud that you can read it\l"
+	.string "from here.\p"
+	.string "He once called my umbrella a menace. I\n"
+	.string "keep it at home now.$"
 
 MauvilleCity_Text_RydelVeryGenerous:
 	.string "Have you been to RYDEL'S CYCLES yet?\p"

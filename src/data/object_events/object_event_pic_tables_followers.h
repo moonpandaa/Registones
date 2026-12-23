@@ -4198,6 +4198,9 @@ static const struct SpriteFrameImage sPicTable_Joltik[] = {
 static const struct SpriteFrameImage sPicTable_Galvantula[] = {
     overworld_ascending_frames(gObjectEventPic_Galvantula, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Spidantula[] = { // Registones
+    overworld_ascending_frames(gObjectEventPic_Spidantula, 4, 4),
+};
 #endif //P_FAMILY_JOLTIK
 
 #if P_FAMILY_FERROSEED

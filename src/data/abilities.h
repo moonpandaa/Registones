@@ -2719,4 +2719,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
         .breakable = TRUE,
     },
+
+    [ABILITY_SPIDER_SENSE] =
+    {
+        .name = _("Spider Sense"),
+        .description = COMPOUND_STRING("No crits or quick moves hit."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
 };

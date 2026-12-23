@@ -84,6 +84,7 @@ extern const u8 gBattleAnimMove_StunSpore[];
 extern const u8 gBattleAnimMove_SleepPowder[];
 extern const u8 gBattleAnimMove_PetalDance[];
 extern const u8 gBattleAnimMove_StringShot[];
+extern const u8 gBattleAnimMove_WebSlinger[];
 extern const u8 gBattleAnimMove_DragonRage[];
 extern const u8 gBattleAnimMove_FireSpin[];
 extern const u8 gBattleAnimMove_ThunderShock[];

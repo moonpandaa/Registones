@@ -1,7 +1,7 @@
 {
   "id": "MAP_MAUVILLE_CITY_HOUSE2",
   "name": "MauvilleCity_House2",
-  "layout": "LAYOUT_HOUSE1",
+  "layout": "LAYOUT_DAILY_HORN",
   "music": "MUS_RUSTBORO",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MAUVILLE_CITY",
@@ -16,29 +16,58 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_HORN_REPORTER",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_3",
-      "x": 4,
+      "x": 8,
       "y": 5,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MauvilleCity_House2_EventScript_Woman",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_JJ",
+      "graphics_id": "OBJ_EVENT_GFX_JJ",
+      "x": 6,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SpiderGotOut_EventScript_JJ",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_HORN_TYPIST",
+      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "x": 11,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "SpiderGotOut_EventScript_Typist",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-      "x": 3,
+      "x": 5,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_MAUVILLE_CITY",
       "dest_warp_id": "6"
     },
     {
-      "x": 4,
+      "x": 6,
       "y": 8,
       "elevation": 0,
       "dest_map": "MAP_MAUVILLE_CITY",
@@ -46,5 +75,70 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_EddysDesk"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_EddysDesk"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_OldPages"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_OldPages"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_OldPages"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_OldPages"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_OldPages"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 2,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "SpiderGotOut_EventScript_OldPages"
+    }
+  ]
 }

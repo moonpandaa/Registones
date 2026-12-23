@@ -726,19 +726,19 @@
 #define FLAG_GOT_MERC_OUTFIT            0x29D // Registones: WADE gave you his spare suit
 #define FLAG_WADES_BLUE_RULE            0x29E // Registones: in WADE's story, only the blue rocks are safe now
 #define FLAG_MET_FRANKLIN  0x29F // Registones: the baby in the lab
-#define FLAG_UNUSED_0x2A0  0x2A0 // Unused Flag
-#define FLAG_UNUSED_0x2A1  0x2A1 // Unused Flag
-#define FLAG_UNUSED_0x2A2  0x2A2 // Unused Flag
-#define FLAG_UNUSED_0x2A3  0x2A3 // Unused Flag
-#define FLAG_UNUSED_0x2A4  0x2A4 // Unused Flag
-#define FLAG_UNUSED_0x2A5  0x2A5 // Unused Flag
-#define FLAG_UNUSED_0x2A6  0x2A6 // Unused Flag
-#define FLAG_UNUSED_0x2A7  0x2A7 // Unused Flag
-#define FLAG_UNUSED_0x2A8  0x2A8 // Unused Flag
-#define FLAG_UNUSED_0x2A9  0x2A9 // Unused Flag
-#define FLAG_UNUSED_0x2AA  0x2AA // Unused Flag
-#define FLAG_UNUSED_0x2AB  0x2AB // Unused Flag
-#define FLAG_UNUSED_0x2AC  0x2AC // Unused Flag
+#define FLAG_SPIDER_BRUSE_CALLED            0x2A0 // Registones: DR. BRUSE rang about PETER
+#define FLAG_SPIDER_NEEDS_CELL              0x2A1 // Registones: PETER asked for MAX's SPARK CELL
+#define FLAG_SPIDER_GOT_CELL                0x2A2 // Registones: MAX handed over the SPARK CELL
+#define FLAG_SPIDER_IS_LOOSE                0x2A3 // Registones: the lab spider got out
+#define FLAG_SPIDER_HIRED                   0x2A4 // Registones: J.J. wants three pictures
+#define FLAG_SPIDER_PHOTO_1                 0x2A5 // Registones: the thief at the MART
+#define FLAG_SPIDER_PHOTO_2                 0x2A6 // Registones: the runaway BIKE
+#define FLAG_SPIDER_PHOTO_3                 0x2A7 // Registones: the GAME CORNER's sign
+#define FLAG_SPIDER_PRINTED                 0x2A8 // Registones: J.J. printed all three, and the spider waits outside
+#define FLAG_SPIDER_CAUGHT                  0x2A9 // Registones: SPIDANTULA is yours
+#define FLAG_SPIDER_PETER_THANKED           0x2AA // Registones: PETER gave you his MAGNET
+#define FLAG_SPIDER_LAST_PAGE               0x2AB // Registones: J.J. printed the page about you
+#define FLAG_REMEMBERED_MAX                 0x2AC // Registones: you knew MAX's name. He won't forget it
 #define FLAG_UNUSED_0x2AD  0x2AD // Unused Flag
 #define FLAG_UNUSED_0x2AE  0x2AE // Unused Flag
 #define FLAG_UNUSED_0x2AF  0x2AF // Unused Flag

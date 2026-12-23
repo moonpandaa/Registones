@@ -1,0 +1,118 @@
+// Registones: things from the QUEEN CITY missions. Drawn by scripts/missions/queen/props.py
+const u32 gObjectEventPic_SpiderTank[] = INCGFX_U32("graphics/object_events/pics/people/registones/spider_tank.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_SpiderTank[] = INCGFX_U16("graphics/object_events/palettes/registones/spider_tank.pal", ".gbapal");
+const u32 gObjectEventPic_WebbedMan[] = INCGFX_U32("graphics/object_events/pics/people/registones/webbed_man.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_WebbedMan[] = INCGFX_U16("graphics/object_events/palettes/registones/webbed_man.pal", ".gbapal");
+const u32 gObjectEventPic_HangingSpider[] = INCGFX_U32("graphics/object_events/pics/people/registones/hanging_spider.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_HangingSpider[] = INCGFX_U16("graphics/object_events/palettes/registones/hanging_spider.pal", ".gbapal");
+
+static const union AnimCmd sAnim_QueenProp[] =
+{
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 24),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_QueenProp[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_QueenProp,
+    [ANIM_STD_FACE_NORTH] = sAnim_QueenProp,
+    [ANIM_STD_FACE_WEST] = sAnim_QueenProp,
+    [ANIM_STD_FACE_EAST] = sAnim_QueenProp,
+};
+
+static const struct SpriteFrameImage sPicTable_SpiderTank[] = {
+    overworld_frame(gObjectEventPic_SpiderTank, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SpiderTank, 4, 4, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderTank = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SPIDER_TANK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_SpiderTank,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_SpiderTankBroken[] = {
+    overworld_frame(gObjectEventPic_SpiderTank, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SpiderTank, 4, 4, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderTankBroken = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SPIDER_TANK,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_SpiderTankBroken,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_WebbedMan[] = {
+    overworld_frame(gObjectEventPic_WebbedMan, 2, 4, 0),
+    overworld_frame(gObjectEventPic_WebbedMan, 2, 4, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WebbedMan = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_WEBBED_MAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_WebbedMan,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_HangingSpider[] = {
+    overworld_frame(gObjectEventPic_HangingSpider, 8, 8, 0),
+    overworld_frame(gObjectEventPic_HangingSpider, 8, 8, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HangingSpider = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HANGING_SPIDER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_HangingSpider,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

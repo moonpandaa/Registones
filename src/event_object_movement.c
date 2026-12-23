@@ -501,6 +501,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/registones_lerna.h"
 #include "data/object_events/registones_four.h"
 #include "data/object_events/registones_blacklist.h"
+#include "data/object_events/registones_queen.h"
 #include "data/object_events/registones_oldman.h"
 #include "data/object_events/registones_piet.h"
 #include "data/object_events/registones_mons.h"
@@ -571,6 +572,12 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Venom, OBJ_EVENT_PAL_TAG_VENOM},
     {gObjectEventPal_Timely, OBJ_EVENT_PAL_TAG_TIMELY},
     {gObjectEventPal_Tony, OBJ_EVENT_PAL_TAG_TONY},
+    {gObjectEventPal_Peter, OBJ_EVENT_PAL_TAG_PETER},
+    {gObjectEventPal_JJ, OBJ_EVENT_PAL_TAG_JJ},
+    {gObjectEventPal_Max, OBJ_EVENT_PAL_TAG_MAX},
+    {gObjectEventPal_SpiderTank, OBJ_EVENT_PAL_TAG_SPIDER_TANK},
+    {gObjectEventPal_WebbedMan, OBJ_EVENT_PAL_TAG_WEBBED_MAN},
+    {gObjectEventPal_HangingSpider, OBJ_EVENT_PAL_TAG_HANGING_SPIDER},
     {gObjectEventPal_Ben, OBJ_EVENT_PAL_TAG_BEN},
     {gObjectEventPal_Jonny, OBJ_EVENT_PAL_TAG_JONNY},
     {gObjectEventPal_JonnyFire, OBJ_EVENT_PAL_TAG_JONNY_FIRE},

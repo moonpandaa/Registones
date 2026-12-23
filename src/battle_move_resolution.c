@@ -1614,6 +1614,7 @@ bool32 IsDazzlingAbility(enum Ability ability)
     case ABILITY_DAZZLING:        return TRUE;
     case ABILITY_QUEENLY_MAJESTY: return TRUE;
     case ABILITY_ARMOR_TAIL:      return TRUE;
+    case ABILITY_SPIDER_SENSE:    return TRUE; // Registones
     default: break;
     }
     return FALSE;
