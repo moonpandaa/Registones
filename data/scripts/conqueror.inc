@@ -780,7 +780,7 @@ Conqueror_Text_Rude:
 	.string "NATHANIEL: I gave you some advice,\n"
 	.string "once. “If you meet somebody with my\l"
 	.string "face and worse manners, be rude back.”\p"
-	.string "Be rude?$"
+	.string "{NARRATOR}Be rude?$"
 
 Conqueror_Text_RudeYes:
 	.string "You tell him that it's a stupid hat.\p"
@@ -990,7 +990,7 @@ Conqueror_Text_Cough:
 	.string "You cough.$"
 
 Conqueror_Text_Aah:
-	.string "NATHANIEL: AAAH!$"
+	.string "NATHANIEL: {HUGE}AAAH!$"
 
 Conqueror_Text_Jump:
 	.string "Nobody has made him jump for nine\n"
@@ -1030,7 +1030,7 @@ Conqueror_Text_SatOne:
 	.string "happening.$"
 
 Conqueror_Text_SatRing:
-	.string "BRRRING. BRRRING.$"
+	.string "{HUGE}BRRRING. BRRRING.$"
 
 Conqueror_Text_SatMom:
 	.string "MOM: {PLAYER}, love? It's gone SIX.$"
@@ -1148,7 +1148,7 @@ Conqueror_Text_Who:
 
 Conqueror_Text_Hi:
 	.string "NATHANIEL: Hi.\p"
-	.string "He's been practising for a thousand\n"
+	.string "{NARRATOR}He's been practising for a thousand\n"
 	.string "years. That's all that comes out.$"
 
 Conqueror_Text_Ears:
@@ -1207,7 +1207,7 @@ Conqueror_Text_Fix:
 Conqueror_Text_Gauntlet:
 	.string "DR. RICHARDS: Then I'd better fix\n"
 	.string "something first.\p"
-	.string "He's looking at the broken gauntlet. He\n"
+	.string "{NARRATOR}He's looking at the broken gauntlet. He\n"
 	.string "hasn't touched it for weeks.$"
 
 Conqueror_Text_Finish:

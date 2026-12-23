@@ -136,7 +136,8 @@ struct TextPrinter
     u8 minLetterSpacing;
 
     u8 textSpeed;
-    u8 padding[3];
+    bool8 isHuge;
+    u8 padding[2];
 
     struct TextPrinter *nextPrinter;
 

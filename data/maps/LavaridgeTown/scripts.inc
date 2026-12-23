@@ -488,7 +488,7 @@ LavaridgeTown_Text_TinyClosed:
 	.string "of a peanut shakes a fist at you.\p"
 	.string "DR. PIMM: We're CLOSED! And mind those\n"
 	.string "FEET!\p"
-	.string "The door slams. It makes a very small\n"
+	.string "{NARRATOR}The door slams. It makes a very small\n"
 	.string "sound.$"
 
 LavaridgeTown_Text_TinyHello:

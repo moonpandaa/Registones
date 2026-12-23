@@ -608,7 +608,7 @@ Piper_Text_DWho:
 Piper_Text_DAsk:
 	.string "MR. TONY: You go first. I'll be right\n"
 	.string "behind you. I've got to… walk it in.\p"
-	.string "Go in?$"
+	.string "{NARRATOR}Go in?$"
 
 Piper_Text_DNo:
 	.string "MR. TONY: No, take your time. She's only\n"
@@ -640,7 +640,7 @@ Piper_Text_RBack:
 
 Piper_Text_RLook:
 	.string "RON: And now look at me!\p"
-	.string "He lights up from the inside, like a\n"
+	.string "{NARRATOR}He lights up from the inside, like a\n"
 	.string "lamp.\p"
 	.string "RON: I'm not supposed to get excited.\n"
 	.string "My lunch catches fire.$"
@@ -669,7 +669,7 @@ Piper_Text_TGlove2:
 Piper_Text_TRon:
 	.string "MR. TONY: Who was that? He knew my\n"
 	.string "name.\p"
-	.string "You tell him that it's RON, and that RON\n"
+	.string "{NARRATOR}You tell him that it's RON, and that RON\n"
 	.string "worked for him for six years.\p"
 	.string "MR. TONY: …Huh.$"
 
@@ -704,7 +704,7 @@ Piper_Text_TEllen:
 	.string "MR. TONY: ELLEN. I KNOW an ELLEN. She\n"
 	.string "sent me a letter. She said that the\l"
 	.string "elevator was going to fall down.\p"
-	.string "You ask him if it did.\p"
+	.string "{NARRATOR}You ask him if it did.\p"
 	.string "MR. TONY: Twice.$"
 
 Piper_Text_TEllen2:

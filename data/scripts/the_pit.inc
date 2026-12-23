@@ -861,9 +861,9 @@ ThePit_Text_CarryW:
 ThePit_Text_A1:
 	.string "VICTRON: GOOD EVENING, EVERYBODY.\n"
 	.string "PLEASE CLAP.\p"
-	.string "Everybody claps. All at the same time.\p"
+	.string "{NARRATOR}Everybody claps. All at the same time.\p"
 	.string "VICTRON: THANK YOU. PLEASE STOP.\p"
-	.string "Everybody stops.$"
+	.string "{NARRATOR}Everybody stops.$"
 
 ThePit_Text_A1b:
 	.string "VICTRON: HERE IS A NEW ONE. IT HAS NO\n"
@@ -914,7 +914,7 @@ ThePit_Text_T1:
 ThePit_Text_A2:
 	.string "VICTRON: NOMAD HAS COME BACK. THIS\n"
 	.string "WAS NOT EXPECTED. PLEASE CLAP.\p"
-	.string "They clap. One person, right at the\n"
+	.string "{NARRATOR}They clap. One person, right at the\n"
 	.string "back, claps a bit late.$"
 
 ThePit_Text_P2:
@@ -1016,7 +1016,7 @@ ThePit_Text_A4:
 	.string "WINS. NO LOSSES. HE HAS BEEN TOLD THAT\l"
 	.string "HE MAY GO HOME. HE WILL NOT.\p"
 	.string "VICTRON: PLEASE CL…\p"
-	.string "They're already clapping. It's a\n"
+	.string "{NARRATOR}They're already clapping. It's a\n"
 	.string "complete mess.$"
 
 ThePit_Text_P4:
@@ -1101,7 +1101,7 @@ ThePit_Text_W5:
 
 ThePit_Text_B1:
 	.string "DR. BRUSE: …Did I hurt anybody?\p"
-	.string "You tell him no.\p"
+	.string "{NARRATOR}You tell him no.\p"
 	.string "DR. BRUSE: That's good. That's really\n"
 	.string "good.$"
 
@@ -1109,7 +1109,7 @@ ThePit_Text_B2:
 	.string "DR. BRUSE: I've been down here for two\n"
 	.string "years, {PLAYER}. How long was it for\l"
 	.string "you?\p"
-	.string "You tell him that it was yesterday.\p"
+	.string "{NARRATOR}You tell him that it was yesterday.\p"
 	.string "DR. BRUSE: Oh. …Don't tell the others\n"
 	.string "that.$"
 
@@ -1175,8 +1175,8 @@ ThePit_Text_E3:
 ThePit_Text_Sleepy:
 	.string "MOM: You look tired, love. Sit down for a\n"
 	.string "second.\p"
-	.string "You sit down for a second.\p"
-	.string "Click.$"
+	.string "{NARRATOR}You sit down for a second.\p"
+	.string "{NARRATOR}Click.$"
 
 ThePit_Text_Table1:
 	.string "Somebody else's POKé BALLS, in two neat\n"

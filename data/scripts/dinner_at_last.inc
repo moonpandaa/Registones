@@ -293,7 +293,7 @@ DinnerAtLast_Text_GoAhead:
 	.string "One. Two…$"
 
 DinnerAtLast_Text_ItsBen:
-	.string "KIDS: IT'S BEN!!!\p"
+	.string "KIDS: {HUGE}IT'S BEN!!!\p"
 	.string "BOY: You're even BIGGER than the\n"
 	.string "poster!\p"
 	.string "BEN: …There's a poster?\p"

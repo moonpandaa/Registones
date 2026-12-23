@@ -1198,7 +1198,7 @@ PetalburgCity_Gym_Text_WallyThankYouAndDadGivesPokeBall:
 	.string "A POKéMON!\p"
 	.string "OTTO: And a POKé BALL. You'll\n"
 	.string "need it.\p"
-	.string "WALLY received a POKé BALL!$"
+	.string "{NARRATOR}WALLY received a POKé BALL!$"
 
 PetalburgCity_Gym_Text_WallyOhWowThankYou:
 	.string "WALLY: Oh, wow!\n"

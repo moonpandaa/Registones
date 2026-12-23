@@ -703,6 +703,7 @@ gSongTable::
 	song mus_rs_vs_red, MUSIC_PLAYER_BGM, 0
 	song mus_rs_serpent, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_serpent, MUSIC_PLAYER_BGM, 0
+	song mus_rs_talk, MUSIC_PLAYER_SE3, 3
 
 	.align 2
 dummy_song_header:

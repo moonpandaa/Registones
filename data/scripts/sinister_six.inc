@@ -1350,7 +1350,7 @@ SixQuest_Text_Page_Flint:
 	.string "at the bottom: “Sand says sorry.”$"
 
 SixQuest_Text_Crash:
-	.string "CRASH!\p"
+	.string "{HUGE}CRASH!\p"
 	.string "Something very big just hit THE DAILY\n"
 	.string "HORN. Somebody very loud is hitting it\l"
 	.string "back.$"
@@ -1381,7 +1381,7 @@ SixQuest_Text_Horn:
 	.string "Then comes nice man. He asks my name.\n"
 	.string "He builds me this suit. He says, go,\l"
 	.string "knock on every door in the city.\p"
-	.string "You're in front of a door. (Fight him?)$"
+	.string "{NARRATOR}You're in front of a door. (Fight him?)$"
 
 SixQuest_Text_HornWait:
 	.string "HORN: Good. HORN needs to breathe also.\n"
@@ -1469,7 +1469,7 @@ SixQuest_Text_PeterDoor2:
 	.string "I'm very quiet, and you…$"
 
 SixQuest_Text_PeterDoor3:
-	.string "PETER: …WAAAAH!$"
+	.string "PETER: {HUGE}…WAAAAH!$"
 
 SixQuest_Text_Door4:
 	.string "There's a snap, and a long, swinging\n"
@@ -1552,7 +1552,7 @@ SixQuest_Text_Smoke:
 SixQuest_Text_Fake1:
 	.string "BECK: Congratulations! You've found me.\n"
 	.string "How clever. How…\p"
-	.string "He's made of smoke.$"
+	.string "{NARRATOR}He's made of smoke.$"
 
 SixQuest_Text_Fake2:
 	.string "BECK: Second try! That's worse than the\n"
@@ -1587,7 +1587,7 @@ SixQuest_Text_BeckGone:
 	.string "…You looked for me. Three times.\n"
 	.string "Nobody's ever stayed for the credits\l"
 	.string "before.\p"
-	.string "The corridor's clear. It was never very\n"
+	.string "{NARRATOR}The corridor's clear. It was never very\n"
 	.string "long.$"
 
 SixQuest_Text_Page_Beck:
@@ -1793,7 +1793,7 @@ SixQuest_Text_MaxTurns:
 SixQuest_Text_MaxTurns2:
 	.string "MAX: It was right there in your little\n"
 	.string "book.\p"
-	.string "Every light on the glider goes out.$"
+	.string "{NARRATOR}Every light on the glider goes out.$"
 
 SixQuest_Text_Powered:
 	.string "NORMAN: Do you hear that hum? He still\n"

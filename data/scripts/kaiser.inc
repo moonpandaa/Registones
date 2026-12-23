@@ -1245,7 +1245,7 @@ Kaiser_Text_SBoys:
 	.string "You tell her that she's got two sons.\p"
 	.string "SCARLET: How lovely! I'd remember that,\n"
 	.string "though.\p"
-	.string "TOMMY and BILLY are standing right\n"
+	.string "{NARRATOR}TOMMY and BILLY are standing right\n"
 	.string "next to her.$"
 
 Kaiser_Text_SCrack:
@@ -1781,7 +1781,7 @@ Kaiser_Text_S3:
 
 Kaiser_Text_S4:
 	.string "MAGNUS: I'm not staying.\p"
-	.string "He's got two plates.$"
+	.string "{NARRATOR}He's got two plates.$"
 
 Kaiser_Text_S5:
 	.string "MOM: There's a man by the gate. He's\n"

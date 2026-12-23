@@ -341,7 +341,7 @@ Gala_Text_Tony:
 	.string "So how about you and me? Friendly.\n"
 	.string "Loud. Nobody gets hurt except my\l"
 	.string "furniture.\p"
-	.string "(Give them a show?)$"
+	.string "{NARRATOR}(Give them a show?)$"
 
 Gala_Text_TonyNo:
 	.string "MR. TONY: Go on, have a snack. Not the\n"

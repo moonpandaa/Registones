@@ -185,9 +185,9 @@ EisenCity_GymB1F_Text_JanosDefeat:
 
 EisenCity_GymB1F_Text_JanosPost:
 	.string "JANOS: …\p"
-	.string "JANOS holds out his hand. There's a tiny\n"
+	.string "{NARRATOR}JANOS holds out his hand. There's a tiny\n"
 	.string "tornado in it.\p"
-	.string "It takes a bow.$"
+	.string "{NARRATOR}It takes a bow.$"
 
 EisenCity_GymB1F_Text_RavenIntro:
 	.string "RAVEN: Have we met? Don't worry if you\n"

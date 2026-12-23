@@ -353,7 +353,7 @@ DeliveryRun_Text_CookAllDelivered:
 DeliveryRun_Text_FreeLunch:
 	.string "COOK: My hero! For you, SHAWARMA is\n"
 	.string "free. Forever!\p"
-	.string "Sit down and eat something?$"
+	.string "{NARRATOR}Sit down and eat something?$"
 
 DeliveryRun_Text_EveryoneAte:
 	.string "Everybody sat and ate. Nobody said a\n"

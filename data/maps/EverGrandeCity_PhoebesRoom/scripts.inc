@@ -100,6 +100,6 @@ EverGrandeCity_PhoebesRoom_EventScript_Houndstone::
 
 EverGrandeCity_PhoebesRoom_Text_Houndstone:
 	.string "HOUNDSTONE: Hrrrf.\p"
-	.string "She's been gone for four hundred years,\n"
+	.string "{NARRATOR}She's been gone for four hundred years,\n"
 	.string "and she still sits better than most\l"
 	.string "dogs.$"

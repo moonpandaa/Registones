@@ -258,7 +258,7 @@ Wilson_Text_MugsAfter:
 	.string "COLLECTOR: Take it, then. That book's\n"
 	.string "got two hundred doors in it. I've been\l"
 	.string "doing this in my SLEEP.\p"
-	.string "You took the first black book.$"
+	.string "{NARRATOR}You took the first black book.$"
 
 Wilson_Text_Dot:
 	.string "COLLECTOR: Bike, is it? Nice. Two wheels.\n"
@@ -275,7 +275,7 @@ Wilson_Text_DotAfter:
 	.string "COLLECTOR: Have the book. He'll only be\n"
 	.string "sad. He doesn't shout, you know. He just\l"
 	.string "looks at you, and he's SAD.\p"
-	.string "You took the second black book.$"
+	.string "{NARRATOR}You took the second black book.$"
 
 Wilson_Text_Red:
 	.string "COLLECTOR: The DAILY HORN's closed.\n"
@@ -296,8 +296,8 @@ Wilson_Text_RedAfter:
 	.string "COLLECTOR: I asked him once. MR.\n"
 	.string "WILSON, I mean. He said that I'd be\l"
 	.string "happier if I didn't know. And I WAS.\p"
-	.string "You took the third black book.\p"
-	.string "On the last page there's a very big\n"
+	.string "{NARRATOR}You took the third black book.\p"
+	.string "{NARRATOR}On the last page there's a very big\n"
 	.string "number, and next to it, a “V”.$"
 
 Wilson_Text_AllThree:

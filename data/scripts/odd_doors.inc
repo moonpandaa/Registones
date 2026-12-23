@@ -201,7 +201,7 @@ OddDoors_Text_Lie:
 	.string "It shakes its head.$"
 
 OddDoors_Text_Ding:
-	.string "Ding!$"
+	.string "{HUGE}Ding!$"
 
 OddDoors_Text_Caught:
 	.string "The SHROOMISH turns red.\p"

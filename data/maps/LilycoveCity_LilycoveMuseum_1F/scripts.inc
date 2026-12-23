@@ -1562,7 +1562,7 @@ SalemSchool_Text_BobbyDay:
 	.string "froze the soup. SLIM was HOLDING it.\p"
 	.string "BOBBY: You're supposed to keep it in. So\n"
 	.string "I'm keeping it in. My teeth are cold.\p"
-	.string "Do you want to battle him?$"
+	.string "{NARRATOR}Do you want to battle him?$"
 
 SalemSchool_Text_BobbyNo:
 	.string "BOBBY: That's okay. I'd say no, too.$"

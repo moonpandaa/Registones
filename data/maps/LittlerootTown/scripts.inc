@@ -1382,7 +1382,7 @@ Homecoming_Text_Guide:
 
 Homecoming_Text_Cap:
 	.string "CAPTAIN: {PLAYER}! There you are.\p"
-	.string "He looks at your shoes. They're still\n"
+	.string "{NARRATOR}He looks at your shoes. They're still\n"
 	.string "wet.\p"
 	.string "CAPTAIN: Fifty-one years, and they\n"
 	.string "baked me a CAKE. I've shaken every hand\l"
@@ -1455,7 +1455,7 @@ Homecoming_Text_CapV:
 	.string "those masks.\p"
 	.string "CAPTAIN: I never met him. Nobody has.\n"
 	.string "He signs with one letter.\p"
-	.string "“V.”\p"
+	.string "{NARRATOR}“V.”\p"
 	.string "CAPTAIN: I was only ever the smile. HE\n"
 	.string "doesn't even show his face.$"
 

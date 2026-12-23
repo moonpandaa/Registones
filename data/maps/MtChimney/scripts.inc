@@ -680,7 +680,7 @@ MtChimney_Text_ArchieGoStopTeamMagma:
 	.string "EDDY: {PLAYER}! They hooked the\n"
 	.string "METEORITE up to a machine at the\l"
 	.string "top of the crater.\p"
-	.string "Black veins run up EDDY's neck,\n"
+	.string "{NARRATOR}Black veins run up EDDY's neck,\n"
 	.string "almost to his jaw.\p"
 	.string "EDDY: We'll hold these ones off.\n"
 	.string "Go!$"

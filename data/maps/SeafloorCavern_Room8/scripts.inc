@@ -31,7 +31,7 @@ SeafloorCavern_Room8_EventScript_Nurse::
 SeafloorCavern_Room8_Text_Welcome:
 	.string "NURSE: Hello! Welcome to our POKéMON\n"
 	.string "CENTER! We're SO happy to see you!\p"
-	.string "There's no counter. There's no machine.\n"
+	.string "{NARRATOR}There's no counter. There's no machine.\n"
 	.string "There's only a NURSE, at the bottom of\l"
 	.string "the sea.\p"
 	.string "NURSE: I'll take your POKéMON for a few\n"

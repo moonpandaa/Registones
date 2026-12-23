@@ -473,7 +473,7 @@ QuillShip_Text_QuillAfter2:
 
 QuillShip_Text_TrunkFace:
 	.string "TRUNK: I am SUDOWOODO?\p"
-	.string "He holds out a flower. It grew out of\n"
+	.string "{NARRATOR}He holds out a flower. It grew out of\n"
 	.string "his finger just now.$"
 
 QuillShip_Text_Tape:

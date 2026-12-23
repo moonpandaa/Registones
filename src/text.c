@@ -14,6 +14,7 @@
 #include "sprite.h"
 #include "string_util.h"
 #include "text.h"
+#include "talk.h"
 #include "window.h"
 #include "constants/songs.h"
 #include "constants/speaker_names.h"
@@ -1326,6 +1327,54 @@ void DrawDownArrow(u8 windowId, u16 x, u16 y, u8 bgColor, bool32 drawArrow, u8 *
     }
 }
 
+// The big letters: every pixel of the letter becomes four. They stand in the middle of the box.
+static void PrintHugeGlyph(struct TextPrinter *textPrinter)
+{
+    struct TextPrinterTemplate *printer = &textPrinter->printerTemplate;
+    struct Window *window = &gWindows[printer->windowId];
+    u32 windowWidth = window->window.width * 8;
+    u32 windowHeight = window->window.height * 8;
+
+    if (printer->type != WINDOW_TEXT_PRINTER)
+    {
+        PrintGlyph(textPrinter);
+        return;
+    }
+
+    for (u32 y = 0; y < gCurGlyph.height * 2u && y < windowHeight; y++)
+    {
+        const u32 *rows = (y / 2 < 8) ? gCurGlyph.gfxBufferTop : gCurGlyph.gfxBufferBottom;
+
+        for (u32 x = 0; x < gCurGlyph.width * 2u && printer->currentX + x < windowWidth; x++)
+        {
+            u32 pixel = (rows[(x / 16) * 8 + (y / 2) % 8] >> ((x / 2) % 8 * 4)) & 0xF;
+            u32 left = printer->currentX + x;
+            u8 *dest = &window->tileData[(left / 8 + y / 8 * window->window.width) * TILE_SIZE_4BPP + (y % 8) * 4 + (left % 8) / 2];
+
+            if (left & 1)
+                *dest = (*dest & 0x0F) | (pixel << 4);
+            else
+                *dest = (*dest & 0xF0) | pixel;
+        }
+    }
+    printer->currentX += gCurGlyph.width * 2;
+}
+
+static void CenterHugeLine(struct TextPrinter *textPrinter)
+{
+    struct TextPrinterTemplate *printer = &textPrinter->printerTemplate;
+    s32 room;
+
+    if (printer->type != WINDOW_TEXT_PRINTER)
+        return;
+
+    room = gWindows[printer->windowId].window.width * 8 - printer->x;
+    for (const u8 *c = printer->currentChar; *c < CHAR_PROMPT_SCROLL; c++)
+        room -= GetGlyphWidth(*c, FALSE, printer->fontId) * 2;
+    if (room > 0)
+        printer->currentX = printer->x + room / 2;
+}
+
 static u16 RenderText(struct TextPrinter *textPrinter)
 {
     u16 currChar;
@@ -1532,10 +1581,15 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             case EXT_CTRL_CODE_SPEAKER:
                 {
                     enum SpeakerNames name = *textPrinter->printerTemplate.currentChar++;
-                    TrySpawnAndShowNamebox(gSpeakerNamesTable[name], NAME_BOX_BASE_TILE_NUM);
+                    Talk_SetSpeaker(gSpeakerNamesTable[name]);
 
                     return RENDER_REPEAT;
                 }
+            case EXT_CTRL_CODE_HUGE:
+                textPrinter->isHuge = *textPrinter->printerTemplate.currentChar++;
+                if (textPrinter->isHuge)
+                    CenterHugeLine(textPrinter);
+                return RENDER_REPEAT;
             }
             break;
         case CHAR_PROMPT_CLEAR:
@@ -1577,6 +1631,7 @@ static u16 RenderText(struct TextPrinter *textPrinter)
                 return RENDER_PRINT;
             }
         case EOS:
+            Talk_EndPage(textPrinter->printerTemplate.currentChar);
             textPrinter->isInUse = FALSE;
             return RENDER_FINISH;
         }
@@ -1617,7 +1672,11 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             break;
         }
 
-        PrintGlyph(textPrinter);
+        if (textPrinter->isHuge)
+            PrintHugeGlyph(textPrinter);
+        else
+            PrintGlyph(textPrinter);
+        Talk_Letter(textPrinter->printerTemplate.currentChar, currChar);
 
         return RENDER_PRINT;
     case RENDER_STATE_WAIT:
@@ -1631,6 +1690,8 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             textPrinter->printerTemplate.currentX = textPrinter->printerTemplate.x;
             textPrinter->printerTemplate.currentY = textPrinter->printerTemplate.y;
             textPrinter->state = RENDER_STATE_HANDLE_CHAR;
+            textPrinter->isHuge = FALSE;
+            textPrinter->printerTemplate.currentChar = Talk_NextPage(textPrinter->printerTemplate.currentChar);
         }
         return RENDER_UPDATE;
     case RENDER_STATE_SCROLL_START:
@@ -1755,6 +1816,7 @@ static u32 UNUSED GetStringWidthFixedWidthFont(const u8 *str, u8 fontId, u8 lett
             case EXT_CTRL_CODE_CLEAR_TO:
             case EXT_CTRL_CODE_MIN_LETTER_SPACING:
             case EXT_CTRL_CODE_SPEAKER:
+            case EXT_CTRL_CODE_HUGE:
                 ++strPos;
                 break;
             case EXT_CTRL_CODE_RESET_FONT:
@@ -1914,6 +1976,7 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
             case EXT_CTRL_CODE_SHIFT_RIGHT:
             case EXT_CTRL_CODE_SHIFT_DOWN:
             case EXT_CTRL_CODE_SPEAKER:
+            case EXT_CTRL_CODE_HUGE:
                 ++str;
                 break;
             case EXT_CTRL_CODE_FONT:
@@ -2098,6 +2161,7 @@ u8 RenderTextHandleBold(u8 *pixels, u8 fontId, u8 *str)
             case EXT_CTRL_CODE_CLEAR_TO:
             case EXT_CTRL_CODE_MIN_LETTER_SPACING:
             case EXT_CTRL_CODE_SPEAKER:
+            case EXT_CTRL_CODE_HUGE:
                 ++strPos;
                 break;
             case EXT_CTRL_CODE_RESET_FONT:

@@ -888,7 +888,7 @@ LittlerootTown_ProfessorBirchsLab_Text_LikeYouToHavePokemon:
 	.string "But I know what it looks like when a\n"
 	.string "POKéMON makes up its mind. That one\l"
 	.string "picked YOU.\p"
-	.string "{PLAYER} received the {STR_VAR_1}!$"
+	.string "{NARRATOR}{PLAYER} received the {STR_VAR_1}!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "DR. RICHARDS: While you're at it,\n"

@@ -511,7 +511,7 @@ Abyss_Text_Harbour_BonesTalk:
 	.string "telling everybody a st…$"
 
 Abyss_Text_Harbour_Clang:
-	.string "CLANG!$"
+	.string "{HUGE}CLANG!$"
 
 Abyss_Text_Harbour_Slip:
 	.string "BONES has gone over the wall, and into\n"
@@ -524,13 +524,13 @@ Abyss_Text_Harbour_Slip:
 Abyss_Text_Harbour_SlipTwo:
 	.string "CAPTAIN: He wasn't saying anything\n"
 	.string "important, was he?\p"
-	.string "He's smiling. He's waiting for you to\n"
+	.string "{NARRATOR}He's smiling. He's waiting for you to\n"
 	.string "answer.$"
 
 Abyss_Text_Harbour_Mast:
 	.string "CAPTAIN: Now, let's have a look at this\n"
 	.string "mast.\p"
-	.string "He puts his ear against it. It's a voice,\n"
+	.string "{NARRATOR}He puts his ear against it. It's a voice,\n"
 	.string "very quiet, going round and round.\p"
 	.string "“…and the CAPTAIN carried me out of\n"
 	.string "the sea. He had such a lovely smile. And\l"
@@ -797,7 +797,7 @@ Abyss_Text_Frisco_BDefeat:
 
 Abyss_Text_Frisco_BAfter:
 	.string "AGENT: You fight just like…\p"
-	.string "He has seen the CAPTAIN, over your\n"
+	.string "{NARRATOR}He has seen the CAPTAIN, over your\n"
 	.string "shoulder. He stands up very straight,\l"
 	.string "in the water. He pulls in his tummy.\p"
 	.string "… … …\p"
@@ -826,7 +826,7 @@ Abyss_Text_Frisco_AspTalk:
 	.string "ASP: Oh, don't look like that. Of course\n"
 	.string "I know him. EVERYBODY knows him. That's\l"
 	.string "the whole idea.\p"
-	.string "She slams a steel box shut on the front\n"
+	.string "{NARRATOR}She slams a steel box shut on the front\n"
 	.string "of the mast.\p"
 	.string "ASP: It only opens for one word. You'll\n"
 	.string "never guess it. Down we go, dear!$"
@@ -1218,7 +1218,7 @@ Abyss_Text_Inst_Miss:
 Abyss_Text_Inst_FallsOver:
 	.string "AGENT: …Oh! OW! My… my leg! My ARM!\n"
 	.string "Both!\p"
-	.string "He lies down on the floor, carefully,\n"
+	.string "{NARRATOR}He lies down on the floor, carefully,\n"
 	.string "after checking that it's clean.$"
 
 Abyss_Text_Inst_Wink:
@@ -1251,7 +1251,7 @@ Abyss_Text_Inst_BonesDefeat:
 Abyss_Text_Inst_TwoTalk:
 	.string "TWO: This isn't FAIR! You PROMISED! You\n"
 	.string "said that I could win this ONE!\p"
-	.string "He isn't saying it to you.\p"
+	.string "{NARRATOR}He isn't saying it to you.\p"
 	.string "… … …\p"
 	.string "CAPTAIN: Who promised, friend?$"
 
@@ -1273,7 +1273,7 @@ Abyss_Text_Inst_Mast:
 Abyss_Text_Inst_MastTwo:
 	.string "CAPTAIN: Go home. Get some sleep. You\n"
 	.string "look like you've been thinking.\p"
-	.string "He pats you on the shoulder. He holds\n"
+	.string "{NARRATOR}He pats you on the shoulder. He holds\n"
 	.string "on for a little bit too long.$"
 
 Abyss_Text_Inst_CapFollows:
@@ -1494,7 +1494,7 @@ Abyss_Text_Ship_Mop:
 	.string "… … …\p"
 	.string "CAPTAIN: Then you'd better mop it,\n"
 	.string "hadn't you?\p"
-	.string "He goes down the stairs. He's whistling\n"
+	.string "{NARRATOR}He goes down the stairs. He's whistling\n"
 	.string "again. It's the song that they play in\l"
 	.string "BROOKLET TOWN.$"
 

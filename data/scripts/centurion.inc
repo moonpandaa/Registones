@@ -742,7 +742,7 @@ Arena_Text_Corner:
 
 Arena_Text_Bucket:
 	.string "MASTERS: Hold still.\p"
-	.string "He empties the bucket over your team.\n"
+	.string "{NARRATOR}He empties the bucket over your team.\n"
 	.string "They all feel much better.$"
 
 Arena_Text_NextFourth:
@@ -943,7 +943,7 @@ Arena_Text_Psst:
 
 Arena_Text_Ask:
 	.string "CENTURION: Three thousand and TWELVE!\p"
-	.string "Fight him again?$"
+	.string "{NARRATOR}Fight him again?$"
 
 Arena_Text_Loop1:
 	.string "You fight him. You win.\p"

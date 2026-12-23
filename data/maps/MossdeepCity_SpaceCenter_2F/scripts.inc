@@ -402,7 +402,7 @@ MossdeepCity_SpaceCenter_2F_Text_IvoryHush:
 
 MossdeepCity_SpaceCenter_2F_Text_JamesDoesntBlink:
 	.string "JAMES: … … …\p"
-	.string "He looks right through you.$"
+	.string "{NARRATOR}He looks right through you.$"
 
 MossdeepCity_SpaceCenter_2F_Text_ScarletStayClose:
 	.string "SCARLET: {PLAYER}. Good. Stay close\n"
@@ -454,7 +454,7 @@ MossdeepCity_SpaceCenter_2F_Text_IvoryDefeat:
 
 MossdeepCity_SpaceCenter_2F_Text_ScarletReachesIn:
 	.string "SCARLET: NOW!\p"
-	.string "She puts her hand on JAMES's head.\n"
+	.string "{NARRATOR}She puts her hand on JAMES's head.\n"
 	.string "The whole room turns red.$"
 
 MossdeepCity_SpaceCenter_2F_Text_JamesRemembers:

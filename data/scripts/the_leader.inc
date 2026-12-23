@@ -964,7 +964,7 @@ Leader_Text_Green1:
 Leader_Text_GreenAgain1:
 	.string "WOMAN: It's cold where he is. There's no\n"
 	.string "window.\p"
-	.string "Her hand says something. She puts it in\n"
+	.string "{NARRATOR}Her hand says something. She puts it in\n"
 	.string "her pocket.$"
 
 Leader_Text_Green2:
@@ -980,7 +980,7 @@ Leader_Text_Green2:
 Leader_Text_GreenAgain2:
 	.string "WOMAN: A white room, with two doors.\n"
 	.string "Don't do as you're told.\p"
-	.string "Her hand has started on number twelve.$"
+	.string "{NARRATOR}Her hand has started on number twelve.$"
 
 Leader_Text_Green3:
 	.string "MAN: Would I take my hat off? I'd rather\n"
@@ -998,7 +998,7 @@ Leader_Text_Green4:
 	.string "WOMAN: I'm not doing that. It does it by\n"
 	.string "itself. Could you wave back? It gets\l"
 	.string "upset.\p"
-	.string "You wave.\p"
+	.string "{NARRATOR}You wave.\p"
 	.string "WOMAN: Thank you. It says that it's\n"
 	.string "sixteen years since anybody waved at\l"
 	.string "him.$"
@@ -1006,12 +1006,12 @@ Leader_Text_Green4:
 Leader_Text_GreenAgain4:
 	.string "WOMAN: It's waving at somebody behind\n"
 	.string "you.\p"
-	.string "There's nobody behind you.$"
+	.string "{NARRATOR}There's nobody behind you.$"
 
 Leader_Text_Green5:
 	.string "MAN: SHHH. If I stand near the hot\n"
 	.string "water, it goes to sleep.\p"
-	.string "Something under his green hat turns\n"
+	.string "{NARRATOR}Something under his green hat turns\n"
 	.string "over.\p"
 	.string "MAN: It dreams about stones. Green\n"
 	.string "ones, in the dark. And a lake that\l"
@@ -1026,7 +1026,7 @@ Leader_Text_Green6:
 	.string "slept. Nobody EVER asks me that.\p"
 	.string "MAN: So I told him. And now my head\n"
 	.string "writes to him every night. Look.\p"
-	.string "He shows you the letter. It says\n"
+	.string "{NARRATOR}He shows you the letter. It says\n"
 	.string "“FINE” four hundred times.\p"
 	.string "MAN: I can't see who's standing outside\n"
 	.string "his door. It's an old man with medals.\l"
@@ -1093,7 +1093,7 @@ Leader_Text_Hum4:
 Leader_Text_G1:
 	.string "GENERAL: Halt! You're not humming.\n"
 	.string "Stand up straight. NAME!\p"
-	.string "You tell him your name.\p"
+	.string "{NARRATOR}You tell him your name.\p"
 	.string "GENERAL: {PLAYER}. Good. A name's a good\n"
 	.string "start. Most of them have forgotten\l"
 	.string "theirs.$"
@@ -1136,7 +1136,7 @@ Leader_Text_G6:
 	.string "GENERAL: Go in and ask him to stop. He\n"
 	.string "won't talk to me. He only sends me the\l"
 	.string "pills.\p"
-	.string "He's gone very red in the face.$"
+	.string "{NARRATOR}He's gone very red in the face.$"
 
 Leader_Text_G7:
 	.string "GENERAL: Straight through that door.\n"
@@ -1193,7 +1193,7 @@ Leader_Text_OWake:
 	.string "only came to do one shift…\p"
 	.string "OTIS: Don't listen when he's nice to\n"
 	.string "you. He's worst when he's NICE.\p"
-	.string "He runs. You hear him all the way up the\n"
+	.string "{NARRATOR}He runs. You hear him all the way up the\n"
 	.string "cave.$"
 
 Leader_Text_Wguard:
@@ -1215,10 +1215,10 @@ Leader_Text_WWake:
 	.string "WENDY: Go in through the white room.\n"
 	.string "And whatever he tells you to do in\l"
 	.string "there…\p"
-	.string "She puts her hand over her mouth, as if\n"
+	.string "{NARRATOR}She puts her hand over her mouth, as if\n"
 	.string "somebody else might finish the\l"
 	.string "sentence.\p"
-	.string "She walks away. She's counting her own\n"
+	.string "{NARRATOR}She walks away. She's counting her own\n"
 	.string "fingers.$"
 
 Leader_Text_V1:
@@ -1413,7 +1413,7 @@ Leader_Text_Red1:
 	.string "They hum.$"
 
 Leader_Text_Red2:
-	.string "RED MACHOLK: STAND UP STRAIGHT!!$"
+	.string "RED MACHOLK: {HUGE}STAND UP STRAIGHT!!$"
 
 Leader_Text_Won:
 	.string "It falls on one knee, and then it gets\n"
@@ -1434,14 +1434,14 @@ Leader_Text_B2:
 
 Leader_Text_B3:
 	.string "DR. BRUSE: Hello, GENERAL. It's me.\p"
-	.string "RED MACHOLK: BRUSE!! MONSTER!!\p"
+	.string "RED MACHOLK: {HUGE}BRUSE!! MONSTER!!\p"
 	.string "DR. BRUSE: Yes. I know. Me too.$"
 
 Leader_Text_B4:
 	.string "DR. BRUSE: {PLAYER}, he's listening to\n"
 	.string "that song. They all are. Give me your\l"
 	.string "phone. Ring everybody.\p"
-	.string "You ring everybody.$"
+	.string "{NARRATOR}You ring everybody.$"
 
 Leader_Text_C1:
 	.string "DR. BRUSE: Hello. This is BRUSE. I'm not\n"
@@ -1462,7 +1462,7 @@ Leader_Text_C4:
 
 Leader_Text_C5:
 	.string "Thirty voices: Four.\p"
-	.string "The humming's stopped.$"
+	.string "{NARRATOR}The humming's stopped.$"
 
 Leader_Text_C6:
 	.string "RED MACHOLK: …FIVE.$"

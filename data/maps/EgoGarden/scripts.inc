@@ -252,7 +252,7 @@ EgoGarden_Movement_StepBack:
 
 EgoGarden_Text_Wow:
 	.string "QUILL: Whoa.\p"
-	.string "TRUNK sniffs a flower and sneezes.\n"
+	.string "{NARRATOR}TRUNK sniffs a flower and sneezes.\n"
 	.string "Then he grows a second one next to it,\l"
 	.string "so it won't be lonely.$"
 
@@ -368,7 +368,7 @@ EgoGarden_Text_TrunkWarn:
 	.string "TRUNK is holding on to the ship's ramp\n"
 	.string "with both hands. He shakes his head.\p"
 	.string "TRUNK: I am SUDOWOODO.\p"
-	.string "He has never said it that quietly\n"
+	.string "{NARRATOR}He has never said it that quietly\n"
 	.string "before.$"
 
 EgoGarden_Text_NotYet:

@@ -28,6 +28,7 @@
 #include "wild_encounter.h"
 #include "window.h"
 #include "field_name_box.h"
+#include "talk.h"
 #include "constants/abilities.h"
 #include "constants/battle_frontier.h"
 #include "constants/event_objects.h"
@@ -1326,6 +1327,8 @@ static bool32 MatchCall_PrintIntro(u8 taskId)
         if (!sMatchCallState.triggeredFromScript)
             SelectMatchCallMessage(sMatchCallState.trainerId, gStringVar4);
 
+        Talk_Begin(gStringVar4);
+        Talk_LoadColors();
         if (IsSpeakerBuffered(gStringVar4))
             TrySpawnAndShowNamebox(gSpeakerName, NAME_BOX_BASE_TILE_NUM);
 

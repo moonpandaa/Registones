@@ -529,7 +529,7 @@ EgoCore_Text_Button:
 	.string "everybody's dead. Which one does TRUNK\l"
 	.string "press?\p"
 	.string "TRUNK: I am SUDOWOODO.\p"
-	.string "He's reaching for the red one. ROCKO\n"
+	.string "{NARRATOR}He's reaching for the red one. ROCKO\n"
 	.string "takes the BOMB away, and gives it to\l"
 	.string "you instead.$"
 
@@ -545,7 +545,7 @@ EgoCore_Text_RockoHint:
 
 EgoCore_Text_TrunkHint:
 	.string "TRUNK: I am SUDOWOODO!\p"
-	.string "He's got a very small BOMB in his hands.\n"
+	.string "{NARRATOR}He's got a very small BOMB in his hands.\n"
 	.string "Nobody knows where he got it.$"
 
 EgoCore_Text_ArthurHint:

@@ -1085,7 +1085,7 @@ Tomb_Text_Flint:
 Tomb_Text_FlintTwo:
 	.string "FLINT: Somebody's been paying my rent,\n"
 	.string "too. With one of these.\p"
-	.string "He shows you a gold coin. It's got a\n"
+	.string "{NARRATOR}He shows you a gold coin. It's got a\n"
 	.string "long, thin beard on it, and a crown like\l"
 	.string "a snake.\p"
 	.string "FLINT: You go first. You're good at\n"

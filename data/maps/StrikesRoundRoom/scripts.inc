@@ -444,7 +444,7 @@ StrikesRoundRoom_Text_OneMore:
 	.string "STRIKE: CHARLES. One more, and then\n"
 	.string "we're done for today. Look at this room.\p"
 	.string "STRIKE: Tell me what {PLAYER} is.\p"
-	.string "A light comes down out of the ceiling.$"
+	.string "{NARRATOR}A light comes down out of the ceiling.$"
 
 StrikesRoundRoom_Text_LightWade:
 	.string "WADE: Yeah, yeah. FOUND me. I've got a\n"
@@ -481,7 +481,7 @@ StrikesRoundRoom_Text_TurnItOff:
 	.string "STRIKE: Turn it off.$"
 
 StrikesRoundRoom_Text_TURNITOFF:
-	.string "STRIKE: TURN IT OFF!$"
+	.string "STRIKE: {HUGE}TURN IT OFF!$"
 
 StrikesRoundRoom_Text_EverybodyDid:
 	.string "And everybody in the building does\n"

@@ -253,8 +253,8 @@ OldManInPeril_Text_Octavia:
 	.string "you from inside a tree.\p"
 	.string "OLD MAN: Lovely view! I climbed up to\n"
 	.string "save a SKITTY.\p"
-	.string "The SKITTY left on Monday.\p"
-	.string "Shake the tree?$"
+	.string "{NARRATOR}The SKITTY left on Monday.\p"
+	.string "{NARRATOR}Shake the tree?$"
 
 OldManInPeril_Text_OctaviaThanks:
 	.string "OLD MAN: Ha! Landed on my feet! Well,\n"
@@ -279,7 +279,7 @@ OldManInPeril_Text_Harbourton:
 	.string "OLD MAN: Psst! Is this ATLANTIS?\n"
 	.string "The ticket was four thousand!\p"
 	.string "This was only TWO!\p"
-	.string "Open the crate?$"
+	.string "{NARRATOR}Open the crate?$"
 
 OldManInPeril_Text_HarbourtonThanks:
 	.string "OLD MAN: Air! Sweet, fishy air!\p"
@@ -291,7 +291,7 @@ OldManInPeril_Text_QueenCity:
 	.string "Somebody dropped some GUM.\p"
 	.string "I've been standing here since the\n"
 	.string "ARCADE opened. In 1981.\p"
-	.string "Pull him loose?$"
+	.string "{NARRATOR}Pull him loose?$"
 
 OldManInPeril_Text_QueenCityThanks:
 	.string "OLD MAN: Free! Free as a bird! With\n"
@@ -305,7 +305,7 @@ OldManInPeril_Text_Frisco:
 	.string "OLD MAN: I paid for ten minutes in the\n"
 	.string "hot sand! Very relaxing!\p"
 	.string "That was TUESDAY. Nobody came back.\p"
-	.string "Dig him out?$"
+	.string "{NARRATOR}Dig him out?$"
 
 OldManInPeril_Text_FriscoThanks:
 	.string "OLD MAN: My skin has never been so\n"
@@ -319,7 +319,7 @@ OldManInPeril_Text_Salem:
 	.string "OLD MAN: I only wanted a LEMONADE! It\n"
 	.string "didn't fall down, so I went in to\l"
 	.string "get it!\p"
-	.string "Press the button for LEMONADE?$"
+	.string "{NARRATOR}Press the button for LEMONADE?$"
 
 OldManInPeril_Text_SalemThanks:
 	.string "Clunk! One old man, ice cold.\p"
@@ -333,7 +333,7 @@ OldManInPeril_Text_Westville:
 	.string "run, and her eyes went all red!\p"
 	.string "It's been two DAYS! Tell them to stop,\n"
 	.string "would you? They don't listen to me!\p"
-	.string "Tell his legs to stop?$"
+	.string "{NARRATOR}Tell his legs to stop?$"
 
 OldManInPeril_Text_WestvilleThanks:
 	.string "OLD MAN: They stopped! You're a\n"

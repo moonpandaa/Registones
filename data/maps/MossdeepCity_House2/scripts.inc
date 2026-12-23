@@ -106,4 +106,4 @@ MossdeepCity_House2_Text_MailInColor:
 
 MossdeepCity_House2_Text_WingullStuck:
 	.string "WINGULL: Pihyoh…\p"
-	.string "It won't go anywhere near the door.$"
+	.string "{NARRATOR}It won't go anywhere near the door.$"

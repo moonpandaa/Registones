@@ -437,7 +437,7 @@ Friends_Text_Bob3:
 	.string "one.\p"
 	.string "It's just that it's dark between here\n"
 	.string "and there.\p"
-	.string "Would you sit with him for a while?$"
+	.string "{NARRATOR}Would you sit with him for a while?$"
 
 Friends_Text_BobNo:
 	.string "BOB: No, that's okay. You're busy. You\n"
@@ -445,7 +445,7 @@ Friends_Text_BobNo:
 
 Friends_Text_BobAsk:
 	.string "BOB: Oh. You came back.\p"
-	.string "Would you sit with him for a while?$"
+	.string "{NARRATOR}Would you sit with him for a while?$"
 
 Friends_Text_BobSit:
 	.string "You sat down next to him. You both\n"
@@ -575,11 +575,11 @@ Friends_Text_Eisen3:
 Friends_Text_Eisen4:
 	.string "BOB: …You always had to be the hero.\p"
 	.string "Could I be it? Just this once?\p"
-	.string "Do you want to battle him?$"
+	.string "{NARRATOR}Do you want to battle him?$"
 
 Friends_Text_EisenAgain:
 	.string "BOB: Is it still okay if I'm the hero?\p"
-	.string "Do you want to battle him?$"
+	.string "{NARRATOR}Do you want to battle him?$"
 
 Friends_Text_EisenNo:
 	.string "BOB: That's okay. I'll practise standing\n"
@@ -635,7 +635,7 @@ Friends_Text_EisenWaits:
 	.string "BOB: JAMES went to buy lemonade. There\n"
 	.string "are nine lamps in here. I've counted\l"
 	.string "them.\p"
-	.string "There were ten.$"
+	.string "{NARRATOR}There were ten.$"
 
 Friends_Text_JamesEisen:
 	.string "JAMES: A hundred and eleven times. Who\n"
@@ -686,7 +686,7 @@ Friends_Text_Clint1:
 	.string "wind.\p"
 	.string "…What? Hang on. I've got my ears\n"
 	.string "switched off.\p"
-	.string "Click!\p"
+	.string "{NARRATOR}Click!\p"
 	.string "Okay. Say it again. …Nothing? Oh. Good\n"
 	.string "talk.$"
 

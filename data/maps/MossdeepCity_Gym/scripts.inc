@@ -850,7 +850,7 @@ MossdeepCity_Gym_Text_HusbandHelpHer:
 
 MossdeepCity_Gym_Text_ScarletNobodyThere:
 	.string "SCARLET: …Did you say something?\p"
-	.string "There's nobody there. There has never\n"
+	.string "{NARRATOR}There's nobody there. There has never\n"
 	.string "been anybody there.\p"
 	.string "… … … … … …\p"
 	.string "Where were we?$"
@@ -924,7 +924,7 @@ MossdeepCity_Gym_Text_ScarletStillHere:
 	.string "too.\p"
 	.string "TOMMY: You can't make up somebody this\n"
 	.string "fast, MOM.\p"
-	.string "SCARLET is crying, but she can't stop\n"
+	.string "{NARRATOR}SCARLET is crying, but she can't stop\n"
 	.string "smiling.$"
 
 MossdeepCity_Gym_Text_TommyGivesSneakers:

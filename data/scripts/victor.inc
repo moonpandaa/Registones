@@ -474,8 +474,8 @@ Victor_EventScript_Board::
 
 
 Victor_Text_Thud:
-	.string "THUD.\p"
-	.string "THUD.\p"
+	.string "{HUGE}THUD.\p"
+	.string "{HUGE}THUD.\p"
 	.string "…Something enormous is trying very\n"
 	.string "hard not to step on the flowers.$"
 
@@ -500,7 +500,7 @@ Victor_Text_Scan:
 	.string "MUDDY.\p"
 	.string "VICTRON: WHERE ARE THE SIX STONES,\n"
 	.string "PLEASE?\p"
-	.string "Tell it?$"
+	.string "{NARRATOR}Tell it?$"
 
 Victor_Text_Yes:
 	.string "You tell it that you've lost them.\p"
@@ -519,7 +519,7 @@ Victor_Text_Harder:
 Victor_Text_Won:
 	.string "VICTRON: THIS UNIT IS… NOT… VERY\n"
 	.string "WELL.\p"
-	.string "It puts the shopping down, gently, on\n"
+	.string "{NARRATOR}It puts the shopping down, gently, on\n"
 	.string "the grass. Then it switches itself off.$"
 
 Victor_Text_MomAfter:
@@ -580,7 +580,7 @@ Victor_Text_LabAsk:
 Victor_Text_LabWon:
 	.string "VICTRON: DR. BRUSE… WOULD HAVE BEEN…\n"
 	.string "VERY CROSS.\p"
-	.string "Its chest falls open. There's a card\n"
+	.string "{NARRATOR}Its chest falls open. There's a card\n"
 	.string "inside, in very good handwriting.$"
 
 Victor_Text_LabCard:
@@ -680,7 +680,7 @@ Victor_Text_WestStay:
 
 Victor_Text_WestAfter:
 	.string "VICTRON: SHH. THEY ARE IN BED.\p"
-	.string "They're standing right behind you.$"
+	.string "{NARRATOR}They're standing right behind you.$"
 
 Victor_Text_WestAfterT:
 	.string "TOMMY: It fell asleep reading. It went\n"
@@ -780,7 +780,7 @@ Victor_Text_Ring:
 	.string "DR. RICHARDS: Hello, {PLAYER}! It's\n"
 	.string "finished. Isn't that nice? Do come\l"
 	.string "home. Bring the stones.\p"
-	.string "…He hung up before you could say\n"
+	.string "{NARRATOR}…He hung up before you could say\n"
 	.string "anything. You didn't have the stones.\l"
 	.string "They've been in the lab all this time.$"
 

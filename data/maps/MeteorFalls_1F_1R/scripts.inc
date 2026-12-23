@@ -288,7 +288,7 @@ MeteorFalls_1F_1R_Text_ArchieSeenYouBefore:
 	.string "I'm EDDY. I run the LAIR in FRISCO\n"
 	.string "SPRINGS.\p"
 	.string "… … …\p"
-	.string "EDDY keeps rubbing the back of his\n"
+	.string "{NARRATOR}EDDY keeps rubbing the back of his\n"
 	.string "neck. Something black shifts under\l"
 	.string "his collar.\p"
 	.string "EDDY: It's nothing. Just a burn.$"

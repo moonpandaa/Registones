@@ -820,7 +820,7 @@ EisenCity_Text_NotComingBackUp:
 	.string "coming back up.$"
 
 EisenCity_Text_OwnName:
-	.string "MACHOLK: MACHOLK!!\p"
+	.string "MACHOLK: {HUGE}MACHOLK!!\p"
 	.string "SOMEBODY: Did he just yell his own\n"
 	.string "name?\p"
 	.string "SOMEBODY ELSE: They all do that. That\n"
@@ -837,7 +837,7 @@ EisenCity_Text_TornCoat:
 
 EisenCity_Text_GoAway:
 	.string "MACHOLK: Small. Go. AWAY.\p"
-	.string "His hands are shaking. His eyes are\n"
+	.string "{NARRATOR}His hands are shaking. His eyes are\n"
 	.string "bright yellow.\p"
 	.string "Somewhere in there is DR. BRUSE.$"
 
@@ -890,7 +890,7 @@ EisenCity_Text_MagnusCollar:
 	.string "MAGNUS: You broke my steps.\p"
 	.string "DR. BRUSE: I'm so sorry. I can pay for…\p"
 	.string "MAGNUS: Quiet, please.\p"
-	.string "A steel collar floats up out of the lake\n"
+	.string "{NARRATOR}A steel collar floats up out of the lake\n"
 	.string "and stops above his hand.\p"
 	.string "MAGNUS: STRIKE's steel. I would know it\n"
 	.string "anywhere.\p"

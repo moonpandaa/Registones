@@ -8,6 +8,7 @@
 #include "text_window.h"
 #include "script.h"
 #include "field_name_box.h"
+#include "talk.h"
 
 static EWRAM_DATA u8 sFieldMessageBoxMode = 0;
 EWRAM_DATA u8 gWalkAwayFromSignpostTimer = 0;
@@ -36,7 +37,10 @@ static void Task_DrawFieldMessage(u8 taskId)
         if (gMsgIsSignPost)
             LoadSignPostWindowFrameGfx();
         else
+        {
             LoadMessageBoxAndBorderGfx();
+            Talk_LoadColors();
+        }
         task->tState++;
         break;
     case 1:
@@ -127,16 +131,28 @@ bool8 ShowFieldMessageFromBuffer(void)
     return TRUE;
 }
 
+// Signs say what they say; for everything else the name goes on a tag
+static void StartTalking(void)
+{
+    gSpeakerName = NULL;
+    if (gMsgIsSignPost)
+        Talk_End();
+    else
+        Talk_Begin(gStringVar4);
+    TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
+}
+
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkippingDelayWithButtonPress)
 {
     StringExpandPlaceholders(gStringVar4, str);
-    TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
+    StartTalking();
     AddTextPrinterForMessage(allowSkippingDelayWithButtonPress);
     CreateTask_DrawFieldMessage();
 }
 
 static void StartDrawFieldMessage(void)
 {
+    StartTalking();
     AddTextPrinterForMessage(TRUE);
     CreateTask_DrawFieldMessage();
 }
@@ -146,6 +162,7 @@ void HideFieldMessageBox(void)
     DestroyTask_DrawFieldMessage();
     ClearDialogWindowAndFrame(0, TRUE);
     DestroyNamebox();
+    Talk_End();
     sFieldMessageBoxMode = FIELD_MESSAGE_BOX_HIDDEN;
 }
 

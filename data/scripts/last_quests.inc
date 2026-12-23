@@ -929,7 +929,7 @@ LastQuests_Text_Ulka6:
 	.string "isn't black any more.$"
 
 LastQuests_Text_Ulka7:
-	.string "CARNAGE: CARNAGE!\p"
+	.string "CARNAGE: {HUGE}CARNAGE!\p"
 	.string "Say it with us! It's such a HAPPY word!$"
 
 LastQuests_Text_Ulka8:

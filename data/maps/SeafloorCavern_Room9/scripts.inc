@@ -424,7 +424,7 @@ SeafloorCavern_Room9_Text_JamesWhy:
 
 SeafloorCavern_Room9_Text_JamesDontKnowYou:
 	.string "JAMES: I don't know you.\p"
-	.string "I DON'T KNOW YOU!$"
+	.string "{HUGE}I DON'T KNOW YOU!$"
 
 SeafloorCavern_Room9_Text_MindStoneBurns:
 	.string "The MIND STONE is so hot that you can\n"

@@ -324,7 +324,7 @@ AquaHideout_B2F_Text_CagesOpen:
 	.string "STRIKE: …That. They all forgot that.$"
 
 AquaHideout_B2F_Text_Shnk:
-	.string "SHNK!$"
+	.string "{HUGE}SHNK!$"
 
 AquaHideout_B2F_Text_LoganAndStrike:
 	.string "STRIKE: LOGAN! You look terrible. The\n"

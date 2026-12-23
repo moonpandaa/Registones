@@ -725,7 +725,7 @@ VictorsCastle_Text_Evening:
 VictorsCastle_Text_Gate:
 	.string "VICTRON: WELCOME. YOU ARE EXPECTED.\n"
 	.string "PLEASE WIPE YOUR FEET.\p"
-	.string "You wipe your feet.\p"
+	.string "{NARRATOR}You wipe your feet.\p"
 	.string "VICTRON: THANK YOU. NOBODY EVER DOES.$"
 
 VictorsCastle_Text_GateTwo:
@@ -737,7 +737,7 @@ VictorsCastle_Text_GateWon:
 	.string "VICTRON: PLEASE… COME… IN.$"
 
 VictorsCastle_Text_GateThud:
-	.string "THUD. THUD. THUD. THUD.\p"
+	.string "{HUGE}THUD. THUD. THUD.\p"
 	.string "NATE: There's about FORTY of them on\n"
 	.string "the stairs!$"
 
@@ -823,7 +823,7 @@ VictorsCastle_Text_WouldNo:
 VictorsCastle_Text_Please:
 	.string "VICTOR: The stones, please.\p"
 	.string "JAMES: {PLAYER}. Don't.\p"
-	.string "DR. RICHARDS doesn't say anything.$"
+	.string "{NARRATOR}DR. RICHARDS doesn't say anything.$"
 
 VictorsCastle_Text_Proper:
 	.string "VICTOR: No. You wouldn't.\p"

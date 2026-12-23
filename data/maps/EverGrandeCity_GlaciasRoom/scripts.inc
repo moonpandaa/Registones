@@ -98,8 +98,8 @@ EverGrandeCity_GlaciasRoom_EventScript_War::
 	end
 
 EverGrandeCity_GlaciasRoom_Text_War:
-	.string "MUDSDALE: Hrrrnk!\p"
-	.string "The name tag says WAR. Somebody drew a\n"
+	.string "MUDSDALE: {HUGE}Hrrrnk!\p"
+	.string "{NARRATOR}The name tag says WAR. Somebody drew a\n"
 	.string "heart next to it.$"
 
 
@@ -115,7 +115,7 @@ EverGrandeCity_GlaciasRoom_EventScript_Famine::
 
 EverGrandeCity_GlaciasRoom_Text_Famine:
 	.string "RAPIDASH: Priiih!\p"
-	.string "The name tag says FAMINE. It's eating\n"
+	.string "{NARRATOR}The name tag says FAMINE. It's eating\n"
 	.string "your shoelace.$"
 
 
@@ -131,7 +131,7 @@ EverGrandeCity_GlaciasRoom_EventScript_Death::
 
 EverGrandeCity_GlaciasRoom_Text_Death:
 	.string "SPECTRIER: …\p"
-	.string "The name tag says DEATH. It has never\n"
+	.string "{NARRATOR}The name tag says DEATH. It has never\n"
 	.string "missed a day of work.$"
 
 

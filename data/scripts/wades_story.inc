@@ -308,7 +308,7 @@ WadesStory_Text_OpenTheBook:
 WadesStory_Text_CloseBook:
 	.string "WADE: You're LEAVING? During the good\n"
 	.string "part?\p"
-	.string "Close the book?$"
+	.string "{NARRATOR}Close the book?$"
 
 WadesStory_Text_OnceUponATime:
 	.string "WADE: “Once upon a time there was a\n"

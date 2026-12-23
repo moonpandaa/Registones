@@ -637,6 +637,7 @@
 #define MUS_RS_VS_RED               694
 #define MUS_RS_SERPENT              695
 #define MUS_RS_VS_SERPENT           696
+#define MUS_RS_TALK                 697
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF
