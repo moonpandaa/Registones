@@ -2,7 +2,7 @@
   "id": "MAP_ROUTE109",
   "name": "Route109",
   "layout": "LAYOUT_ROUTE109",
-  "music": "MUS_RS_COAST_ROAD",
+  "music": "MUS_RS_BEACH",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_ROUTE_109",
   "requires_flash": false,

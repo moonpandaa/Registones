@@ -1152,7 +1152,7 @@ Kaiser_Text_M35:
 
 Kaiser_Text_M37:
 	.string "MAGNUS: EXPO CITY. I'm coming with you\n"
-	.string "this time. He's got a SENTINEL with him,\l"
+	.string "this time. He's got a VICTRON with him,\l"
 	.string "and I still owe them for the plastic\l"
 	.string "one. Are you ready?$"
 
@@ -1230,9 +1230,9 @@ Kaiser_Text_WBilly:
 	.string "smiled.$"
 
 Kaiser_Text_WSent:
-	.string "SENTINEL: I AM NOT THEIR MOTHER ANY\n"
+	.string "VICTRON: I AM NOT THEIR MOTHER ANY\n"
 	.string "MORE. THE KAISER SENT A BETTER ONE.\p"
-	.string "SENTINEL: I HAVE KEPT THE TOASTER. I\n"
+	.string "VICTRON: I HAVE KEPT THE TOASTER. I\n"
 	.string "DO NOT KNOW WHY.$"
 
 Kaiser_Text_SHi:
@@ -1263,14 +1263,14 @@ Kaiser_Text_SDef:
 
 Kaiser_Text_SToast:
 	.string "Nobody says anything.\p"
-	.string "Then the SENTINEL walks over, very\n"
+	.string "Then the VICTRON walks over, very\n"
 	.string "slowly, and it holds out a slice of\l"
 	.string "toast. It's black.$"
 
 Kaiser_Text_SToast2:
-	.string "SENTINEL: I LOOKED IN NINE THOUSAND\n"
+	.string "VICTRON: I LOOKED IN NINE THOUSAND\n"
 	.string "BOOKS.\p"
-	.string "SENTINEL: IT WAS NOT IN THE BOOKS. THE\n"
+	.string "VICTRON: IT WAS NOT IN THE BOOKS. THE\n"
 	.string "BOYS TOLD ME. “MUM ALWAYS BURNS IT.”$"
 
 Kaiser_Text_SEat:
@@ -1339,10 +1339,10 @@ Kaiser_Text_RPocket:
 	.string "morning, and I cut it into four, and\l"
 	.string "then I stand there for a bit.\p"
 	.string "DR. RICHARDS: I don't like that\n"
-	.string "question. SENTINEL, would you help me?$"
+	.string "question. VICTRON, would you help me?$"
 
 Kaiser_Text_RSent:
-	.string "SENTINEL: WITH PLEASURE, DOCTOR. I AM\n"
+	.string "VICTRON: WITH PLEASURE, DOCTOR. I AM\n"
 	.string "NOT PLASTIC, MAGNUS.\p"
 	.string "MAGNUS: Oh, GOOD.$"
 
@@ -1350,7 +1350,7 @@ Kaiser_Text_RDef:
 	.string "DR. RICHARDS: But I CHECKED it…$"
 
 Kaiser_Text_R2Def:
-	.string "SENTINEL: PLEASE TELL THE LETTER BOX…\n"
+	.string "VICTRON: PLEASE TELL THE LETTER BOX…\n"
 	.string "THAT WAS VERY GOOD.$"
 
 Kaiser_Text_RSit:
@@ -1774,7 +1774,7 @@ Kaiser_Text_S2:
 
 Kaiser_Text_S3:
 	.string "SCARLET: Who did the toast?\p"
-	.string "SENTINEL: I DID. IT IS BURNT ON BOTH\n"
+	.string "VICTRON: I DID. IT IS BURNT ON BOTH\n"
 	.string "SIDES. I HAVE IMPROVED IT.$"
 
 Kaiser_Text_S4:
@@ -1839,7 +1839,7 @@ Kaiser_Text_AWGo:
 	.string "WADE: “{PLAYER} lay down for a second…”$"
 
 Kaiser_Text_ARing:
-	.string "SENTINEL: FIVE. AGAIN. I HAVE THE FORM\n"
+	.string "VICTRON: FIVE. AGAIN. I HAVE THE FORM\n"
 	.string "READY. I HAVE HAD IT LAMINATED.$"
 
 Kaiser_Text_ACan:
@@ -1886,6 +1886,6 @@ Kaiser_Text_AfterB:
 	.string "checked ALL of it.$"
 
 Kaiser_Text_AfterS:
-	.string "SENTINEL: I AM THE BABYSITTER ON\n"
+	.string "VICTRON: I AM THE BABYSITTER ON\n"
 	.string "TUESDAYS. THE REST OF THE WEEK I AM A\l"
 	.string "CLIMBING FRAME.$"

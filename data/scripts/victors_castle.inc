@@ -715,25 +715,25 @@ VictorsCastle_Text_ArrNate:
 	.string "NATE: We're QUITE FAR behind you.$"
 
 VictorsCastle_Text_Evening:
-	.string "SENTINEL: GOOD EVENING.\p"
-	.string "SENTINEL: GOOD EVENING.\p"
-	.string "SENTINEL: GOOD EVENING.\p"
-	.string "SENTINEL: …HAS SOMEBODY SAID GOOD\n"
+	.string "VICTRON: GOOD EVENING.\p"
+	.string "VICTRON: GOOD EVENING.\p"
+	.string "VICTRON: GOOD EVENING.\p"
+	.string "VICTRON: …HAS SOMEBODY SAID GOOD\n"
 	.string "EVENING?$"
 
 VictorsCastle_Text_Gate:
-	.string "SENTINEL: WELCOME. YOU ARE EXPECTED.\n"
+	.string "VICTRON: WELCOME. YOU ARE EXPECTED.\n"
 	.string "PLEASE WIPE YOUR FEET.\p"
 	.string "You wipe your feet.\p"
-	.string "SENTINEL: THANK YOU. NOBODY EVER DOES.$"
+	.string "VICTRON: THANK YOU. NOBODY EVER DOES.$"
 
 VictorsCastle_Text_GateTwo:
-	.string "SENTINEL: WE ARE THE DOOR.\p"
-	.string "SENTINEL: THE DOOR OPENS WHEN WE HAVE\n"
+	.string "VICTRON: WE ARE THE DOOR.\p"
+	.string "VICTRON: THE DOOR OPENS WHEN WE HAVE\n"
 	.string "FALLEN DOWN. IT IS A SECURITY FEATURE.$"
 
 VictorsCastle_Text_GateWon:
-	.string "SENTINEL: PLEASE… COME… IN.$"
+	.string "VICTRON: PLEASE… COME… IN.$"
 
 VictorsCastle_Text_GateThud:
 	.string "THUD. THUD. THUD. THUD.\p"

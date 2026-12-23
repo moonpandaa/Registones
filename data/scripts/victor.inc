@@ -487,7 +487,7 @@ Victor_Text_MomFirst:
 	.string "to ask it to put him down.$"
 
 Victor_Text_Good:
-	.string "SENTINEL: GOOD MORNING. PLEASE DO NOT\n"
+	.string "VICTRON: GOOD MORNING. PLEASE DO NOT\n"
 	.string "BE AFRAID. VICTOR IS FIXING IT.$"
 
 Victor_Text_Fix:
@@ -495,29 +495,29 @@ Victor_Text_Fix:
 	.string "door's gutters. It ironed a HEDGE.$"
 
 Victor_Text_Scan:
-	.string "SENTINEL: SCANNING.\p"
-	.string "SENTINEL: {PLAYER}. CHAMPION. SHOES:\n"
+	.string "VICTRON: SCANNING.\p"
+	.string "VICTRON: {PLAYER}. CHAMPION. SHOES:\n"
 	.string "MUDDY.\p"
-	.string "SENTINEL: WHERE ARE THE SIX STONES,\n"
+	.string "VICTRON: WHERE ARE THE SIX STONES,\n"
 	.string "PLEASE?\p"
 	.string "Tell it?$"
 
 Victor_Text_Yes:
 	.string "You tell it that you've lost them.\p"
-	.string "SENTINEL: THANK YOU. THAT WAS A LIE.\n"
+	.string "VICTRON: THANK YOU. THAT WAS A LIE.\n"
 	.string "YOUR EARS WENT PINK.$"
 
 Victor_Text_No:
-	.string "SENTINEL: THANK YOU FOR YOUR HONESTY.$"
+	.string "VICTRON: THANK YOU FOR YOUR HONESTY.$"
 
 Victor_Text_Harder:
-	.string "SENTINEL: I AM GOING TO ASK AGAIN,\n"
+	.string "VICTRON: I AM GOING TO ASK AGAIN,\n"
 	.string "HARDER.\p"
-	.string "SENTINEL: MADAM, PLEASE STAND BACK.\n"
+	.string "VICTRON: MADAM, PLEASE STAND BACK.\n"
 	.string "MIND THE EGGS.$"
 
 Victor_Text_Won:
-	.string "SENTINEL: THIS UNIT IS… NOT… VERY\n"
+	.string "VICTRON: THIS UNIT IS… NOT… VERY\n"
 	.string "WELL.\p"
 	.string "It puts the shopping down, gently, on\n"
 	.string "the grass. Then it switches itself off.$"
@@ -543,12 +543,12 @@ Victor_Text_MomLate:
 	.string "{PLAYER}.$"
 
 Victor_Text_LabCalm:
-	.string "SENTINEL: GOOD MORNING. I AM DR. BRUSE.\n"
+	.string "VICTRON: GOOD MORNING. I AM DR. BRUSE.\n"
 	.string "I AM CALM.$"
 
 Victor_Text_LabJames:
 	.string "JAMES: That's NOT DR. BRUSE!\p"
-	.string "SENTINEL: I HAVE FILED HIS PAPERS. I\n"
+	.string "VICTRON: I HAVE FILED HIS PAPERS. I\n"
 	.string "HAVE WATERED HIS PLANT. I HAVE STAYED\l"
 	.string "CALM SINCE FIVE THIRTY. HE NEVER DID.$"
 
@@ -572,13 +572,13 @@ Victor_Text_LabLook:
 	.string "turned round once.$"
 
 Victor_Text_LabAsk:
-	.string "SENTINEL: THE STONES ARE IN THIS ROOM.\n"
+	.string "VICTRON: THE STONES ARE IN THIS ROOM.\n"
 	.string "THANK YOU FOR BRINGING ME TO THEM.\p"
 	.string "JAMES: You were ALREADY in here!\p"
-	.string "SENTINEL: I AM TRYING TO BE GRACIOUS.$"
+	.string "VICTRON: I AM TRYING TO BE GRACIOUS.$"
 
 Victor_Text_LabWon:
-	.string "SENTINEL: DR. BRUSE… WOULD HAVE BEEN…\n"
+	.string "VICTRON: DR. BRUSE… WOULD HAVE BEEN…\n"
 	.string "VERY CROSS.\p"
 	.string "Its chest falls open. There's a card\n"
 	.string "inside, in very good handwriting.$"
@@ -639,9 +639,9 @@ Victor_Text_Billy:
 	.string "When it reads.$"
 
 Victor_Text_WestHello:
-	.string "SENTINEL: HELLO. I AM THEIR MOTHER.\p"
+	.string "VICTRON: HELLO. I AM THEIR MOTHER.\p"
 	.string "TOMMY: You're NOT!\p"
-	.string "SENTINEL: I AM THEIR MOTHER UNTIL SIX.\n"
+	.string "VICTRON: I AM THEIR MOTHER UNTIL SIX.\n"
 	.string "I HAVE MADE TOAST. I HAVE MADE FOUR\l"
 	.string "HUNDRED TOAST.$"
 
@@ -650,16 +650,16 @@ Victor_Text_WestMark:
 	.string "only green thing in the whole town.$"
 
 Victor_Text_WestAsk:
-	.string "SENTINEL: YOU ARE {PLAYER}. YOU MAKE US\n"
+	.string "VICTRON: YOU ARE {PLAYER}. YOU MAKE US\n"
 	.string "FALL DOWN. PLEASE DO NOT DO IT IN\l"
 	.string "FRONT OF THE CHILDREN.\p"
 	.string "BILLY: Do it! Do it in FRONT of us!$"
 
 Victor_Text_WestWon:
-	.string "SENTINEL: I LOOKED UP HOW TO BE A\n"
+	.string "VICTRON: I LOOKED UP HOW TO BE A\n"
 	.string "MOTHER. THERE WERE NINE THOUSAND\l"
 	.string "BOOKS.\p"
-	.string "SENTINEL: NONE OF THEM SAID HOW.$"
+	.string "VICTRON: NONE OF THEM SAID HOW.$"
 
 Victor_Text_WestQuiet:
 	.string "It doesn't switch itself off. It sits\n"
@@ -673,13 +673,13 @@ Victor_Text_WestBoys:
 	.string "back?$"
 
 Victor_Text_WestStay:
-	.string "SENTINEL: VICTOR SAYS THAT I AM TO\n"
+	.string "VICTRON: VICTOR SAYS THAT I AM TO\n"
 	.string "TAKE THE STONES FROM YOU.\p"
-	.string "SENTINEL: THEY HAVE NOT HAD A BATH. I\n"
+	.string "VICTRON: THEY HAVE NOT HAD A BATH. I\n"
 	.string "WILL DO IT AFTER.$"
 
 Victor_Text_WestAfter:
-	.string "SENTINEL: SHH. THEY ARE IN BED.\p"
+	.string "VICTRON: SHH. THEY ARE IN BED.\p"
 	.string "They're standing right behind you.$"
 
 Victor_Text_WestAfterT:
@@ -693,11 +693,11 @@ Victor_Text_WestAfterB:
 	.string "knew. We'd have HELPED.$"
 
 Victor_Text_MagHeap:
-	.string "A SENTINEL. It's been crumpled up, like\n"
+	.string "A VICTRON. It's been crumpled up, like\n"
 	.string "a bag of crisps.$"
 
 Victor_Text_MagHi:
-	.string "MAGNUS is sitting on a SENTINEL. There\n"
+	.string "MAGNUS is sitting on a VICTRON. There\n"
 	.string "are ten more, all over the island. He's\l"
 	.string "having a cup of tea.$"
 
@@ -729,7 +729,7 @@ Victor_Text_MagTwelve:
 	.string "He's usually so…$"
 
 Victor_Text_Fall:
-	.string "SENTINEL: GOOD AFTERNOON.$"
+	.string "VICTRON: GOOD AFTERNOON.$"
 
 Victor_Text_MagPlastic:
 	.string "MAGNUS lifts one hand. Nothing\n"
@@ -738,9 +738,9 @@ Victor_Text_MagPlastic:
 	.string "MAGNUS: …It's PLASTIC.$"
 
 Victor_Text_Plastic:
-	.string "SENTINEL: YES.\p"
+	.string "VICTRON: YES.\p"
 	.string "MAGNUS: That's CHEATING!\p"
-	.string "SENTINEL: THANK YOU. WE WORKED VERY\n"
+	.string "VICTRON: THANK YOU. WE WORKED VERY\n"
 	.string "HARD ON IT.$"
 
 Victor_Text_MagHelp:
@@ -750,7 +750,7 @@ Victor_Text_MagHelp:
 	.string "MAGNUS: HELP.$"
 
 Victor_Text_MagWon:
-	.string "SENTINEL: PLASTIC DOES NOT RUST. IT\n"
+	.string "VICTRON: PLASTIC DOES NOT RUST. IT\n"
 	.string "ONLY… GETS SAD.$"
 
 Victor_Text_MagThanks:

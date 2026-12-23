@@ -679,6 +679,13 @@ gSongTable::
 	song mus_rs_coast_road, MUSIC_PLAYER_BGM, 0
 	song mus_rs_expo_city, MUSIC_PLAYER_BGM, 0
 	song mus_rs_victory_road, MUSIC_PLAYER_BGM, 0
+	song mus_rs_beach, MUSIC_PLAYER_BGM, 0
+	song mus_rs_harbour, MUSIC_PLAYER_BGM, 0
+	song mus_rs_sleepy_town, MUSIC_PLAYER_BGM, 0
+	song mus_rs_treetops, MUSIC_PLAYER_BGM, 0
+	song mus_rs_breeze, MUSIC_PLAYER_BGM, 0
+	song mus_rs_long_road, MUSIC_PLAYER_BGM, 0
+	song mus_rs_rain_road, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

@@ -613,6 +613,13 @@
 #define MUS_RS_COAST_ROAD           670
 #define MUS_RS_EXPO_CITY            671
 #define MUS_RS_VICTORY_ROAD         672
+#define MUS_RS_BEACH                673
+#define MUS_RS_HARBOUR              674
+#define MUS_RS_SLEEPY_TOWN          675
+#define MUS_RS_TREETOPS             676
+#define MUS_RS_BREEZE               677
+#define MUS_RS_LONG_ROAD            678
+#define MUS_RS_RAIN_ROAD            679
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

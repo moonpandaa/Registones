@@ -859,17 +859,17 @@ ThePit_Text_CarryW:
 	.string "page out. Go again.$"
 
 ThePit_Text_A1:
-	.string "SENTINEL: GOOD EVENING, EVERYBODY.\n"
+	.string "VICTRON: GOOD EVENING, EVERYBODY.\n"
 	.string "PLEASE CLAP.\p"
 	.string "Everybody claps. All at the same time.\p"
-	.string "SENTINEL: THANK YOU. PLEASE STOP.\p"
+	.string "VICTRON: THANK YOU. PLEASE STOP.\p"
 	.string "Everybody stops.$"
 
 ThePit_Text_A1b:
-	.string "SENTINEL: HERE IS A NEW ONE. IT HAS NO\n"
+	.string "VICTRON: HERE IS A NEW ONE. IT HAS NO\n"
 	.string "TOWN. IT HAS NO TEAM. IT IS NOT IN THE\l"
 	.string "FILE.\p"
-	.string "SENTINEL: WE WILL CALL IT… NOMAD.\p"
+	.string "VICTRON: WE WILL CALL IT… NOMAD.\p"
 	.string "CROWD: WHO?$"
 
 ThePit_Text_P1:
@@ -912,7 +912,7 @@ ThePit_Text_T1:
 	.string "at night. Don't tell anyone.$"
 
 ThePit_Text_A2:
-	.string "SENTINEL: NOMAD HAS COME BACK. THIS\n"
+	.string "VICTRON: NOMAD HAS COME BACK. THIS\n"
 	.string "WAS NOT EXPECTED. PLEASE CLAP.\p"
 	.string "They clap. One person, right at the\n"
 	.string "back, claps a bit late.$"
@@ -957,10 +957,10 @@ ThePit_Text_T2:
 	.string "My name. Will you say it again?$"
 
 ThePit_Text_A3:
-	.string "SENTINEL: NOMAD. SENTINEL HAS LOOKED\n"
+	.string "VICTRON: NOMAD. VICTRON HAS LOOKED\n"
 	.string "IN EVERY FILE. NOMAD IS NOT IN ANY OF\l"
 	.string "THEM.\p"
-	.string "SENTINEL: SENTINEL HAS STARTED A\n"
+	.string "VICTRON: VICTRON HAS STARTED A\n"
 	.string "FILE.\p"
 	.string "One small voice: Go on, NOMAD!$"
 
@@ -990,7 +990,7 @@ ThePit_Text_W3:
 
 ThePit_Text_C3:
 	.string "CROWD: NO. MAD. NO. MAD.\p"
-	.string "SENTINEL: PLEASE DO NOT DO THAT. IT IS\n"
+	.string "VICTRON: PLEASE DO NOT DO THAT. IT IS\n"
 	.string "NOT ON THE SHEET.$"
 
 ThePit_Text_N3:
@@ -1012,10 +1012,10 @@ ThePit_Text_T3:
 	.string "Watch them. They all do it.$"
 
 ThePit_Text_A4:
-	.string "SENTINEL: THREE THOUSAND AND ELEVEN\n"
+	.string "VICTRON: THREE THOUSAND AND ELEVEN\n"
 	.string "WINS. NO LOSSES. HE HAS BEEN TOLD THAT\l"
 	.string "HE MAY GO HOME. HE WILL NOT.\p"
-	.string "SENTINEL: PLEASE CL…\p"
+	.string "VICTRON: PLEASE CL…\p"
 	.string "They're already clapping. It's a\n"
 	.string "complete mess.$"
 
@@ -1069,8 +1069,8 @@ ThePit_Text_T4:
 	.string "floor.$"
 
 ThePit_Text_A5:
-	.string "SENTINEL: NOBODY HAS EVER DONE FIVE.\p"
-	.string "SENTINEL: THE LAST FIGHT IS THE\n"
+	.string "VICTRON: NOBODY HAS EVER DONE FIVE.\p"
+	.string "VICTRON: THE LAST FIGHT IS THE\n"
 	.string "KAISER'S OWN CHAMPION. HE HAS A LARGE\l"
 	.string "RED DINOSAUR. HE DOES NOT TALK. HE IS\l"
 	.string "VERY, VERY CROSS.$"
@@ -1119,12 +1119,12 @@ ThePit_Text_B3:
 	.string "He just can't spell them.$"
 
 ThePit_Text_S1:
-	.string "SENTINEL: FIVE.\p"
-	.string "SENTINEL: THE RULE SAYS THAT\n"
+	.string "VICTRON: FIVE.\p"
+	.string "VICTRON: THE RULE SAYS THAT\n"
 	.string "EVERYBODY GOES HOME. NOBODY HAS EVER\l"
 	.string "ASKED FOR IT. THERE IS NO FORM.\p"
 	.string "…\p"
-	.string "SENTINEL: I HAVE MADE A FORM.$"
+	.string "VICTRON: I HAVE MADE A FORM.$"
 
 ThePit_Text_S2:
 	.string "Under your feet, six pieces of glass\n"
@@ -1134,7 +1134,7 @@ ThePit_Text_S3:
 	.string "You got your POKéMON back!$"
 
 ThePit_Text_S4:
-	.string "SENTINEL: GOOD EVENING, EVERYBODY.\n"
+	.string "VICTRON: GOOD EVENING, EVERYBODY.\n"
 	.string "PLEASE CLAP. IF YOU WANT TO.$"
 
 ThePit_Text_S5:

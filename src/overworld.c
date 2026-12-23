@@ -1296,9 +1296,9 @@ u16 GetCurrLocationDefaultMusic(void)
     else
     {
         if (gSaveBlock1Ptr->pos.x < 24)
-            return MUS_ROUTE110;
+            return MUS_RS_LONG_ROAD;
         else
-            return MUS_ROUTE119;
+            return MUS_RS_RAIN_ROAD;
     }
 }
 
@@ -1318,9 +1318,9 @@ u16 GetWarpDestinationMusic(void)
     {
         if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY)
          && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY))
-            return MUS_ROUTE110;
+            return MUS_RS_LONG_ROAD;
         else
-            return MUS_ROUTE119;
+            return MUS_RS_RAIN_ROAD;
     }
 }
 
