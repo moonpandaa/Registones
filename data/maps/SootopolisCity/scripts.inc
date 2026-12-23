@@ -30,6 +30,7 @@ SootopolisCity_OnTransition:
 	setflag FLAG_VISITED_SOOTOPOLIS_CITY
 	call EisenCity_EventScript_SetUp
 	call Victor_EventScript_SetUpEisen
+	call Leader_EventScript_Ring
 	end
 
 SootopolisCity_OnResume:
@@ -40,6 +41,7 @@ SootopolisCity_OnFrame:
 	map_script_2 VAR_TEMP_1, 1, EisenCity_EventScript_TwoGiants
 	map_script_2 VAR_TEMP_1, 2, EisenCity_EventScript_TheSkyOpens
 	map_script_2 VAR_TEMP_1, 3, EisenCity_EventScript_TwoDoctors
+	map_script_2 VAR_TEMP_3, 1, Leader_EventScript_Call
 	map_script_2 VAR_EISEN_SCENE, 1, EisenCity_EventScript_ThreeSpears
 	map_script_2 VAR_EISEN_SCENE, 2, EisenCity_EventScript_GeneralsLand
 	map_script_2 VAR_EISEN_SCENE, 3, EisenCity_EventScript_GeneralsAgain

@@ -367,6 +367,9 @@ extern const u32 gBattleEnvironmentTilemap_PlaceKaiserhall[];
 extern const u32 gBattleEnvironmentTiles_PlaceDrydock[];
 extern const u16 gBattleEnvironmentPalette_PlaceDrydock[];
 extern const u32 gBattleEnvironmentTilemap_PlaceDrydock[];
+extern const u32 gBattleEnvironmentTiles_PlaceGlassroom[];
+extern const u16 gBattleEnvironmentPalette_PlaceGlassroom[];
+extern const u32 gBattleEnvironmentTilemap_PlaceGlassroom[];
 // PLACES END
 extern const u32 gBattleEnvironmentTiles_Space[];
 extern const u16 gBattleEnvironmentPalette_Space[];

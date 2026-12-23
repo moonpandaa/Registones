@@ -203,4 +203,7 @@ const u32 gBattleEnvironmentTilemap_PlaceKaiserhall[] = INCGFX_U32("graphics/bat
 const u32 gBattleEnvironmentTiles_PlaceDrydock[] = INCGFX_U32("graphics/battle_environment/place_drydock/tiles.png", ".4bpp.smol");
 const u16 gBattleEnvironmentPalette_PlaceDrydock[] = INCGFX_U16("graphics/battle_environment/place_drydock/palette.pal", ".gbapal");
 const u32 gBattleEnvironmentTilemap_PlaceDrydock[] = INCGFX_U32("graphics/battle_environment/place_drydock/map.bin", ".smolTM");
+const u32 gBattleEnvironmentTiles_PlaceGlassroom[] = INCGFX_U32("graphics/battle_environment/place_glassroom/tiles.png", ".4bpp.smol");
+const u16 gBattleEnvironmentPalette_PlaceGlassroom[] = INCGFX_U16("graphics/battle_environment/place_glassroom/palette.pal", ".gbapal");
+const u32 gBattleEnvironmentTilemap_PlaceGlassroom[] = INCGFX_U32("graphics/battle_environment/place_glassroom/map.bin", ".smolTM");
 // PLACES END

@@ -5183,6 +5183,8 @@ u16 GetBattleBGM(void)
             return MUS_RS_VS_VICTOR;
         case TRAINER_CLASS_KAISER:
             return MUS_RS_VS_KAISER;
+        case TRAINER_CLASS_THE_LEADER:
+            return MUS_RS_VS_LEADER;
         case TRAINER_CLASS_BETTER:
             return MUS_RS_VS_ALDRICH;
         case TRAINER_CLASS_KAISERS_HAND:

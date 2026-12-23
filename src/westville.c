@@ -51,6 +51,14 @@ bool32 IsKaisersTitan(void)
     return IsMapTypeOutdoors(gMapHeader.mapType) || IsCurrentMap(MAP_VICTORS_CASTLE);
 }
 
+// ALPENWALD, while DR. STERN is on the telephone
+bool32 IsEverybodyHumming(void)
+{
+    u32 state = VarGet(VAR_THE_LEADER);
+
+    return state >= 1 && state <= 3 && IsCurrentMap(MAP_FORTREE_CITY) && !IsKaisersTitan();
+}
+
 bool32 IsWestvilleBlackAndWhite(void)
 {
     u32 state = VarGet(VAR_POST_GAME_STATE);
@@ -124,6 +132,32 @@ ARM_FUNC __attribute__((section(".iwram.code"))) __attribute__((noinline)) stati
     }
 }
 
+// ...but nothing makes the GENERAL any less red
+static void KeepTheGeneralRed(void)
+{
+    u32 i;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].graphicsId == OBJ_EVENT_GFX_SPECIES(MACHOLK_RED))
+        {
+            u32 palette = OBJ_PLTT_ID(gSprites[gObjectEvents[i].spriteId].oam.paletteNum);
+
+            CpuCopy16(&gPlttBufferFaded[palette], (u16 *)PLTT + palette, PLTT_SIZE_4BPP);
+        }
+    }
+}
+
+ARM_FUNC __attribute__((section(".iwram.code"))) __attribute__((noinline)) static void CopyPaletteGreened(const u16 *src, vu16 *dst, u32 count)
+{
+    while (count-- != 0)
+    {
+        u32 color = *src++;
+
+        *dst++ = (((color & 0x001F) * 11 >> 4) & 0x001F) | (((color & 0x03E0) * 15 >> 4) & 0x03E0) | (((color & 0x7C00) * 10 >> 4) & 0x7C00);
+    }
+}
+
 static bool32 IsScreenPartOfTheShow(void)
 {
     return gMain.callback2 == CB2_Overworld
@@ -140,6 +174,12 @@ bool32 TransferPlttBufferInBlackAndWhite(void)
         return FALSE;
     if (sStrength == 0)
     {
+        if (IsEverybodyHumming())
+        {
+            CopyPaletteGreened(gPlttBufferFaded, (vu16 *)PLTT, PLTT_BUFFER_SIZE);
+            KeepTheGeneralRed();
+            return TRUE;
+        }
         if (!IsKaisersTitan())
             return FALSE;
         CopyPalettePurpled(gPlttBufferFaded, (vu16 *)PLTT, PLTT_BUFFER_SIZE);

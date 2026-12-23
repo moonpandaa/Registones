@@ -324,6 +324,9 @@
 // Registones: these live in SaveBlock3
 #define EXTRA_VARS_START            0x4100
 #define VAR_SUS_GUY_STASH           (EXTRA_VARS_START + 0x0)
+#define VAR_THE_LEADER              (EXTRA_VARS_START + 0x1) // see scripts/missions/leader
+#define VAR_QUIET_ROOM              (EXTRA_VARS_START + 0x2)
+#define VAR_QUIET_OBEYED            (EXTRA_VARS_START + 0x3)
 #define NUM_EXTRA_VARS              16
 #define EXTRA_VARS_END              (EXTRA_VARS_START + NUM_EXTRA_VARS - 1)
 

@@ -9800,6 +9800,17 @@
       "border_filepath": "data/layouts/ClothingStore/border.bin",
       "blockdata_filepath": "data/layouts/ClothingStore/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_QUIET_ROOMS",
+      "name": "QuietRooms_Layout",
+      "width": 15,
+      "height": 48,
+      "primary_tileset": "gTileset_QuietRooms",
+      "secondary_tileset": "gTileset_QuietRoomsFar",
+      "border_filepath": "data/layouts/QuietRooms/border.bin",
+      "blockdata_filepath": "data/layouts/QuietRooms/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

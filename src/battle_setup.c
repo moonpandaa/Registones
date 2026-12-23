@@ -656,8 +656,8 @@ void StartSentinelBattle(void)
 {
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = (gSpecialVar_0x8004 >= 2) ? BATTLE_TYPE_DOUBLE : BATTLE_TYPE_LEGENDARY;
-    CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, gSpecialVar_0x8004 == 3 ? MUS_RS_VS_PIT : MUS_RS_VS_SENTINEL); // 3 = MACHOLK and the red TYRANTRUM
+    gBattleTypeFlags = (gSpecialVar_0x8004 == 2 || gSpecialVar_0x8004 == 3) ? BATTLE_TYPE_DOUBLE : BATTLE_TYPE_LEGENDARY;
+    CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, gSpecialVar_0x8004 == 4 ? MUS_RS_VS_RED : gSpecialVar_0x8004 == 4 ? MUS_RS_VS_RED : gSpecialVar_0x8004 == 4 ? MUS_RS_VS_RED : gSpecialVar_0x8004 == 4 ? MUS_RS_VS_RED : gSpecialVar_0x8004 == 3 ? MUS_RS_VS_PIT : MUS_RS_VS_SENTINEL); // 3 = MACHOLK and the red TYRANTRUM, 4 = the GENERAL, 4 = the GENERAL, 4 = the GENERAL, 4 = the GENERAL
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();

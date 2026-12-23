@@ -9268,6 +9268,76 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sMachokeFormSpeciesIdTable,
     },
 
+    [SPECIES_MACHOLK_RED] =
+    {
+        .baseHP        = 120,
+        .baseAttack    = 140,
+        .baseDefense   = 95,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 60,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIGHTING, TYPE_FIRE),
+        .catchRate = 3,
+        .expYield = 220,
+        .evYield_Attack = 3,
+        .genderRatio = MON_MALE,
+        .eggCycles = 40,
+        .friendship = 35,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_GAMMA_RAGE, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .noFlip = TRUE,
+        .speciesName = _("Red Macholk"),
+        .cryId = CRY_MACHAMP,
+        .natDexNum = NATIONAL_DEX_MACHOKE,
+        .categoryName = _("Gamma"),
+        .height = 25,
+        .weight = 4700,
+        .description = COMPOUND_STRING(
+            "An old soldier who was given one pill\n"
+            "too many. The angrier he gets, the\n"
+            "hotter he gets. Nobody has ever seen\n"
+            "him sit down."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 280,
+        .trainerOffset = 1,
+        .frontPic = gMonFrontPic_Macholk,
+        .frontPicSize = MON_COORDS_SIZE(56, 56),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 14),
+            ANIMCMD_FRAME(1, 50),
+            ANIMCMD_FRAME(0, 14),
+        ),
+        .frontAnimId = ANIM_V_SHAKE_TWICE,
+        .backPic = gMonBackPic_Macholk,
+        .backPicSize = MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_MacholkRed,
+        .shinyPalette = gMonShinyPalette_MacholkRed,
+        .iconSprite = gMonIcon_Macholk,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-1, 9, SHADOW_SIZE_M)
+        FOOTPRINT(Machoke)
+        OVERWORLD(
+            sPicTable_Macholk,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MacholkRed,
+            gShinyOverworldPalette_MacholkRed
+        )
+        .isFrontierBanned = TRUE,
+        .levelUpLearnset = sMacholkLevelUpLearnset,
+        .teachableLearnset = sMachokeTeachableLearnset,
+        .formSpeciesIdTable = sMachokeFormSpeciesIdTable,
+    },
+
     [SPECIES_MACHAMP] =
     {
         .baseHP        = 90,

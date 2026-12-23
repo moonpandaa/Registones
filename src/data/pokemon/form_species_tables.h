@@ -361,6 +361,7 @@ static const u16 sFarfetchdFormSpeciesIdTable[] = {
 static const u16 sMachokeFormSpeciesIdTable[] = {
     SPECIES_MACHOKE,
     SPECIES_MACHOLK, // Registones
+    SPECIES_MACHOLK_RED, // Registones
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_MACHOP

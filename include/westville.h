@@ -10,6 +10,7 @@
 
 bool32 IsKaisersTitan(void);
 bool32 IsWestvilleBlackAndWhite(void);
+bool32 IsEverybodyHumming(void);
 void SnapBlackAndWhiteStrength(void);
 void UpdateBlackAndWhiteStrength(void);
 bool32 TransferPlttBufferInBlackAndWhite(void);

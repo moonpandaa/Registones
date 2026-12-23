@@ -929,6 +929,9 @@
 #define TRAINER_BETTER_ELLEN                940
 #define TRAINER_BETTER_ALDRICH              941
 #define TRAINER_BETTER_CHAD                 942
+#define TRAINER_PATIENT_OTIS                943
+#define TRAINER_PATIENT_WENDY               944
+#define TRAINER_DR_STERN                    945
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906
@@ -944,7 +947,7 @@
 #define TRAINER_SHARED_BY_QUESTS            853
 #define TRAINER_FLAG_NUMBER(trainer)        ((trainer) >= FIRST_QUEST_TRAINER ? TRAINER_SHARED_BY_QUESTS : (trainer))
 
-#define TRAINERS_COUNT_EMERALD     944
+#define TRAINERS_COUNT_EMERALD     1000
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG

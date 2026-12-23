@@ -374,12 +374,21 @@ static const u8 *const sKaisersPeople[] =
     Kaiser_EventScript_Folk9,
 };
 
+static const u8 *const sHummingPeople[] =
+{
+    Leader_EventScript_Hum0,
+    Leader_EventScript_Hum1,
+    Leader_EventScript_Hum2,
+    Leader_EventScript_Hum3,
+    Leader_EventScript_Hum4,
+};
+
 static bool32 IsOneOfKaisersPeople(u8 objectEventId)
 {
     const struct ObjectEventTemplate *template = GetObjectEventTemplateByLocalIdAndMap(gObjectEvents[objectEventId].localId, gObjectEvents[objectEventId].mapNum, gObjectEvents[objectEventId].mapGroup);
     u32 gfx = gObjectEvents[objectEventId].graphicsId;
 
-    if (!IsKaisersTitan() || !IsMapTypeOutdoors(gMapHeader.mapType) || template == NULL || template->script == NULL)
+    if ((!IsKaisersTitan() && !IsEverybodyHumming()) || !IsMapTypeOutdoors(gMapHeader.mapType) || template == NULL || template->script == NULL)
         return FALSE;
     return template->flagId == 0 && template->trainerType == 0 && gfx >= OBJ_EVENT_GFX_NINJA_BOY && gfx <= OBJ_EVENT_GFX_HOT_SPRINGS_OLD_WOMAN
         && gfx != OBJ_EVENT_GFX_BERRY_TREE && gfx != OBJ_EVENT_GFX_BERRY_TREE_EARLY_STAGES && gfx != OBJ_EVENT_GFX_BERRY_TREE_LATE_STAGES
@@ -448,7 +457,7 @@ static const u8 *GetInteractedObjectEventScript(struct MapPosition *position, u8
     else if (InTrainerHill() == TRUE)
         script = GetTrainerHillTrainerScript();
     else if (IsOneOfKaisersPeople(objectEventId))
-        script = sKaisersPeople[(gObjectEvents[objectEventId].localId + gObjectEvents[objectEventId].mapNum) % ARRAY_COUNT(sKaisersPeople)];
+        script = (IsEverybodyHumming() && !IsKaisersTitan()) ? sHummingPeople[(gObjectEvents[objectEventId].localId + gObjectEvents[objectEventId].mapNum) % ARRAY_COUNT(sHummingPeople)] : sKaisersPeople[(gObjectEvents[objectEventId].localId + gObjectEvents[objectEventId].mapNum) % ARRAY_COUNT(sKaisersPeople)];
     else
         script = GetObjectEventScriptPointerByObjectEventId(objectEventId);
 

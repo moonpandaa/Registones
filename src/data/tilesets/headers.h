@@ -1644,6 +1644,31 @@ const struct Tileset gTileset_ClothingStoreFar =
 
 // end of ClothingStore
 
+// Blacklist room: QuietRooms
+const struct Tileset gTileset_QuietRooms =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_QuietRooms,
+    .palettes = gTilesetPalettes_QuietRooms,
+    .metatiles = gMetatiles_QuietRooms,
+    .metatileAttributes = gMetatileAttributes_QuietRooms,
+    .callback = InitTilesetAnim_QuietRooms,
+};
+
+const struct Tileset gTileset_QuietRoomsFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_QuietRoomsFar,
+    .palettes = gTilesetPalettes_QuietRoomsFar,
+    .metatiles = gMetatiles_QuietRoomsFar,
+    .metatileAttributes = gMetatileAttributes_QuietRoomsFar,
+    .callback = NULL,
+};
+
+// end of QuietRooms
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

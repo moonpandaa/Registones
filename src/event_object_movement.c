@@ -552,6 +552,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Onyx, OBJ_EVENT_PAL_TAG_ONYX},
     {gObjectEventPal_Nuclea, OBJ_EVENT_PAL_TAG_NUCLEA},
     {gObjectEventPal_GreenCloak, OBJ_EVENT_PAL_TAG_GREEN_CLOAK},
+    {gObjectEventPal_General, OBJ_EVENT_PAL_TAG_GENERAL},
+    {gObjectEventPal_Stern, OBJ_EVENT_PAL_TAG_STERN},
     {gObjectEventPal_SusGuy, OBJ_EVENT_PAL_TAG_SUS_GUY},
     {gObjectEventPal_Brendan, OBJ_EVENT_PAL_TAG_MANNEQUIN_1}, // colors from outfits.c
     {gObjectEventPal_Brendan, OBJ_EVENT_PAL_TAG_MANNEQUIN_2}, // colors from outfits.c

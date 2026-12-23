@@ -614,6 +614,8 @@ enum
     OBJ_EVENT_GFX_MANNEQUIN_3, // Registones: stores
     OBJ_EVENT_GFX_MANNEQUIN_4, // Registones: stores
     OBJ_EVENT_GFX_MANNEQUIN_5, // Registones: stores
+    OBJ_EVENT_GFX_STERN, // Registones: the LEADER
+    OBJ_EVENT_GFX_GENERAL, // Registones: who locked him up
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -902,6 +904,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_MANNEQUIN_4                0x1142
 #define OBJ_EVENT_PAL_TAG_MANNEQUIN_5                0x1143
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_GENERAL                    0x1145
+#define OBJ_EVENT_PAL_TAG_STERN                      0x1144
 #define OBJ_EVENT_PAL_TAG_BETTER_WOMAN               0x113D
 #define OBJ_EVENT_PAL_TAG_BETTER_MAN                 0x113C
 #define OBJ_EVENT_PAL_TAG_BETTER_BIG                 0x113B

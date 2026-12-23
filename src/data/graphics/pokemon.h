@@ -2797,6 +2797,10 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gObjectEventPic_Macholk[] = INCGFX_COMP("graphics/pokemon/machoke/macholk/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
     const u16 gOverworldPalette_Macholk[] = INCGFX_U16("graphics/pokemon/machoke/macholk/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_Macholk[] = INCGFX_U16("graphics/pokemon/machoke/macholk/overworld_shiny.pal", ".gbapal");
+    const u16 gMonPalette_MacholkRed[] = INCGFX_U16("graphics/pokemon/machoke/macholk/red.pal", ".gbapal");
+    const u16 gMonShinyPalette_MacholkRed[] = INCGFX_U16("graphics/pokemon/machoke/macholk/red_shiny.pal", ".gbapal");
+    const u16 gOverworldPalette_MacholkRed[] = INCGFX_U16("graphics/pokemon/machoke/macholk/red_overworld.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_MacholkRed[] = INCGFX_U16("graphics/pokemon/machoke/macholk/red_overworld_shiny.pal", ".gbapal");
     const u8 gMonFootprint_Machoke[] = INCGFX_U8("graphics/pokemon/machoke/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS

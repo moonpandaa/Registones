@@ -220,6 +220,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_CONQUEROR, // Registones
     TRAINER_PIC_VICTOR, // Registones
     TRAINER_PIC_KAISER, // Registones
+    TRAINER_PIC_STERN, // Registones
     TRAINER_PIC_BETTER_F, // Registones
     TRAINER_PIC_BETTER_M, // Registones
     TRAINER_PIC_ALDRICH, // Registones
@@ -614,6 +615,8 @@ enum TrainerClassID
     TRAINER_CLASS_CONQUEROR,  // Registones: NATHANIEL, with the helmet on
     TRAINER_CLASS_IRON_KING,  // Registones: VICTOR
     TRAINER_CLASS_KAISER,  // Registones: VICTOR, with everything
+    TRAINER_CLASS_THE_LEADER,  // Registones: DR. STERN
+    TRAINER_CLASS_PATIENT,  // Registones: everybody who picked up the telephone
     TRAINER_CLASS_BETTER,  // Registones: ALDRICH and his people
     TRAINER_CLASS_KAISERS_HAND,  // Registones: whoever he put in charge
     TRAINER_CLASS_THE_VOID,   // Registones: the shadow that BOB has

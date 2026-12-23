@@ -8,6 +8,7 @@ FortreeCity_MapScripts::
 FortreeCity_OnTransition:
 	call SusGuy_EventScript_SetUp
 	call Friends_EventScript_SetUpClint
+	call Leader_EventScript_SetUpTown
 	setflag FLAG_VISITED_FORTREE_CITY
 	call QuillQuest_EventScript_PhoneWillRing
 	call DinnerAtLast_EventScript_PlaceSusan
@@ -15,6 +16,8 @@ FortreeCity_OnTransition:
 
 FortreeCity_OnFrame:
 	map_script_2 VAR_TEMP_9, 1, QuillQuest_EventScript_QuillCalls
+	map_script_2 VAR_TEMP_8, 1, Leader_EventScript_EnterTown
+	map_script_2 VAR_TEMP_8, 2, Leader_EventScript_RedScene
 	.2byte 0
 
 FortreeCity_OnLoad:

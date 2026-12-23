@@ -1,0 +1,4 @@
+QuietRooms_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Leader_EventScript_SetUpRooms
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Leader_EventScript_RoomsFrame
+	.byte 0

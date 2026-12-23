@@ -478,6 +478,15 @@ const u16 gMetatileAttributes_ClothingStoreFar[] = INCBIN_U16("data/tilesets/sec
 
 // end of ClothingStore
 
+// Blacklist room: QuietRooms
+const u16 gMetatiles_QuietRooms[] = INCBIN_U16("data/tilesets/primary/quiet_rooms/metatiles.bin");
+const u16 gMetatileAttributes_QuietRooms[] = INCBIN_U16("data/tilesets/primary/quiet_rooms/metatile_attributes.bin");
+
+const u16 gMetatiles_QuietRoomsFar[] = INCBIN_U16("data/tilesets/secondary/quiet_rooms/metatiles.bin");
+const u16 gMetatileAttributes_QuietRoomsFar[] = INCBIN_U16("data/tilesets/secondary/quiet_rooms/metatile_attributes.bin");
+
+// end of QuietRooms
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

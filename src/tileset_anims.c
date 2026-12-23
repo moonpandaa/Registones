@@ -1094,6 +1094,15 @@ void InitTilesetAnim_ShipyardNight(void)
 }
 // end of ShipyardNight
 
+// Blacklist room: QuietRooms
+static const u16 sBlacklistRoomFrames_QuietRooms[] = INCGFX_U16("data/tilesets/primary/quiet_rooms/anim.png", ".4bpp");
+
+void InitTilesetAnim_QuietRooms(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_QuietRooms, 299, 4, 14);
+}
+// end of QuietRooms
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

@@ -22675,6 +22675,136 @@ Adamant Nature
 - Wild Charge
 - Protect
 
+=== TRAINER_PATIENT_OTIS ===
+Name: OTIS
+Class: Patient
+Pic: Lab Guard
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Hypno
+Level: 48
+Ability: Insomnia
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Psychic
+- Thunder Wave
+- Dazzling Gleam
+- Seismic Toss
+
+Arcanine @ Sitrus Berry
+Level: 49
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Flare Blitz
+- Extreme Speed
+- Crunch
+- Wild Charge
+
+=== TRAINER_PATIENT_WENDY ===
+Name: WENDY
+Class: Patient
+Pic: Pokemon Breeder F
+Gender: Female
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Blissey @ Leftovers
+Level: 49
+Ability: Natural Cure
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Calm Nature
+- Seismic Toss
+- Thunder Wave
+- Soft-Boiled
+- Dazzling Gleam
+
+Audino
+Level: 49
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Bold Nature
+- Dazzling Gleam
+- Yawn
+- Wish
+- Protect
+
+Gardevoir @ Lum Berry
+Level: 50
+Ability: Trace
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Psychic
+- Moonblast
+- Shadow Ball
+- Thunderbolt
+
+=== TRAINER_DR_STERN ===
+Name: DR. STERN
+Class: The Leader
+Pic: Stern
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Malamar @ Leftovers
+Level: 53
+Ability: Contrary
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Superpower
+- Night Slash
+- Psycho Cut
+- Rest
+
+Beheeyem @ Expert Belt
+Level: 53
+Ability: Analytic
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Psychic
+- Signal Beam
+- Thunderbolt
+- Energy Ball
+
+Slowking-Galar @ Assault Vest
+Level: 54
+Ability: Regenerator
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Sludge Bomb
+- Psychic
+- Flamethrower
+- Ice Beam
+
+Hypno @ Sitrus Berry
+Level: 54
+Ability: Insomnia
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Psychic
+- Foul Play
+- Drain Punch
+- Thunder Wave
+
+Reuniclus @ Life Orb
+Level: 56
+Ability: Magic Guard
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Psyshock
+- Focus Blast
+- Shadow Ball
+- Recover
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -29215,6 +29345,67 @@ Adamant Nature
 - Close Combat
 - Knock Off
 - Protect
+
+=== TRAINER_DR_STERN ===
+Name: DR. STERN
+Class: The Leader
+Pic: Stern
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Malamar @ Leftovers
+Level: 53
+Ability: Contrary
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Superpower
+- Night Slash
+- Psycho Cut
+- Rest
+
+Beheeyem @ Expert Belt
+Level: 53
+Ability: Analytic
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Psychic
+- Signal Beam
+- Thunderbolt
+- Energy Ball
+
+Slowking-Galar @ Assault Vest
+Level: 54
+Ability: Regenerator
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Modest Nature
+- Sludge Bomb
+- Psychic
+- Flamethrower
+- Ice Beam
+
+Hypno @ Sitrus Berry
+Level: 54
+Ability: Insomnia
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Psychic
+- Foul Play
+- Drain Punch
+- Thunder Wave
+
+Reuniclus @ Life Orb
+Level: 56
+Ability: Magic Guard
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Quiet Nature
+- Psyshock
+- Focus Blast
+- Shadow Ball
+- Recover
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

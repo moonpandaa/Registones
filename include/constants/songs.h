@@ -631,6 +631,10 @@
 #define MUS_RS_LAIR                 688
 #define MUS_RS_ASH_ROAD             689
 #define MUS_RS_SEA_ROAD             690
+#define MUS_RS_FINE                 691
+#define MUS_RS_QUIET_ROOMS          692
+#define MUS_RS_VS_LEADER            693
+#define MUS_RS_VS_RED               694
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

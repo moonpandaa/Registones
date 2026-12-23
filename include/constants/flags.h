@@ -1650,6 +1650,13 @@
 #define FLAG_OWNS_OUTFIT_0                      (EXTRA_FLAGS_START + 0x0)
 #define FLAG_SUS_GUY_AWAY                       (EXTRA_FLAGS_START + 0x40)
 #define FLAG_MET_SUS_GUY                        (EXTRA_FLAGS_START + 0x41)
+#define FLAG_GENERAL_RANG                       (EXTRA_FLAGS_START + 0x42)
+#define FLAG_HEARD_THE_HUM                      (EXTRA_FLAGS_START + 0x43)
+#define FLAG_BEAT_OTIS                          (EXTRA_FLAGS_START + 0x44)
+#define FLAG_BEAT_WENDY                         (EXTRA_FLAGS_START + 0x45)
+#define FLAG_MET_STERN                          (EXTRA_FLAGS_START + 0x46)
+#define FLAG_GOT_STERNS_REUNICLUS               (EXTRA_FLAGS_START + 0x47)
+#define FLAG_HEARD_ABOUT_SCALES                 (EXTRA_FLAGS_START + 0x48)
 #define NUM_EXTRA_FLAGS                         128
 #define EXTRA_FLAGS_END                         (EXTRA_FLAGS_START + NUM_EXTRA_FLAGS - 1)
 

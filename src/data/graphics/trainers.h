@@ -595,6 +595,8 @@ const u32 gTrainerFrontPic_TheVoid[] = INCGFX_U32("graphics/trainers/front_pics/
 const u16 gTrainerPalette_TheVoid[] = INCGFX_U16("graphics/trainers/front_pics/the_void.png", ".gbapal");
 const u32 gTrainerFrontPic_BobGold[] = INCGFX_U32("graphics/trainers/front_pics/bob_gold.png", ".4bpp.smol");
 const u16 gTrainerPalette_BobGold[] = INCGFX_U16("graphics/trainers/front_pics/bob_gold.png", ".gbapal");
+const u32 gTrainerFrontPic_Stern[] = INCGFX_U32("graphics/trainers/front_pics/stern.png", ".4bpp.smol");
+const u16 gTrainerPalette_Stern[] = INCGFX_U16("graphics/trainers/front_pics/stern.png", ".gbapal");
 const u32 gTrainerFrontPic_Aldrich[] = INCGFX_U32("graphics/trainers/front_pics/aldrich.png", ".4bpp.smol");
 const u16 gTrainerPalette_Aldrich[] = INCGFX_U16("graphics/trainers/front_pics/aldrich.png", ".gbapal");
 const u32 gTrainerFrontPic_BetterM[] = INCGFX_U32("graphics/trainers/front_pics/better_m.png", ".4bpp.smol");
@@ -1536,6 +1538,10 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_BOB_GOLD] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_BobGold, gTrainerPalette_BobGold),
+    },
+    [TRAINER_PIC_STERN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Stern, gTrainerPalette_Stern),
     },
     [TRAINER_PIC_ALDRICH] =
     {
