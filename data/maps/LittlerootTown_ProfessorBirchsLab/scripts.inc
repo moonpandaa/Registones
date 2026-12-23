@@ -2368,6 +2368,7 @@ Crest_EventScript_James::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_GOT_LEADERS_CREST
 Crest_EventScript_JamesAfter::
+	call_if_lt VAR_POST_GAME_STATE, 18, Wilson_EventScript_JamesCity
 	msgbox Crest_Text_JamesAfter, MSGBOX_DEFAULT
 	release
 	end

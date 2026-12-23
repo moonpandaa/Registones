@@ -1280,10 +1280,10 @@
 #define FLAG_FACING_THE_CAPTAIN             0x4C7 // Registones: set for one map load: his scene starts by itself
 #define FLAG_GOT_LEADERS_CREST              0x4C8 // Registones: JAMES gave you what fell off his coat
 #define FLAG_BEAT_THE_CAPTAIN               0x4C9 // Registones: you won in the bunker
-#define FLAG_UNUSED_0x4CA                                           0x4CA // Unused Flag
-#define FLAG_UNUSED_0x4CB                                           0x4CB // Unused Flag
-#define FLAG_UNUSED_0x4CC                                           0x4CC // Unused Flag
-#define FLAG_UNUSED_0x4CD                                           0x4CD // Unused Flag
+#define FLAG_BOOK_OF_THE_MART               0x4CA // Registones: the black book from the MART
+#define FLAG_BOOK_OF_THE_BIKES              0x4CB // Registones: the one from the bikes
+#define FLAG_BOOK_OF_THE_HORN               0x4CC // Registones: the one from THE DAILY HORN
+#define FLAG_MET_WILSON                     0x4CD // Registones: he has told you about the keys
 #define FLAG_UNUSED_0x4CE                                           0x4CE // Unused Flag
 #define FLAG_UNUSED_0x4CF                                           0x4CF // Unused Flag
 #define FLAG_UNUSED_0x4D0                                           0x4D0 // Unused Flag

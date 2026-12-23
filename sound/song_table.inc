@@ -640,6 +640,8 @@ gSongTable::
 	song mus_rs_vs_carnage, MUSIC_PLAYER_BGM, 0
 	song mus_rs_homecoming, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_captain, MUSIC_PLAYER_BGM, 0
+	song mus_rs_nice_city, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_wilson, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

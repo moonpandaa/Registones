@@ -897,6 +897,10 @@
 #define TRAINER_BOBBY                       897
 #define TRAINER_BOB                         898
 #define TRAINER_CAPTAIN_GRANT               899
+#define TRAINER_COLLECTOR_MUGS              900
+#define TRAINER_COLLECTOR_DOT               901
+#define TRAINER_COLLECTOR_RED               902
+#define TRAINER_WILSON                      903
 #define FIRST_QUEST_TRAINER                 880
 #define TRAINER_SHARED_BY_QUESTS            853
 #define TRAINER_FLAG_NUMBER(trainer)        ((trainer) >= FIRST_QUEST_TRAINER ? TRAINER_SHARED_BY_QUESTS : (trainer))

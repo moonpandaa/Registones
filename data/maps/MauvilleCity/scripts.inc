@@ -15,6 +15,7 @@ MauvilleCity_OnTransition:
 	setvar VAR_MAUVILLE_GYM_STATE, 0
 	call_if_set FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON, MauvilleCity_EventScript_MoveWattsonBackToGym
 	call SixQuest_EventScript_SetUpCity
+	call Wilson_EventScript_SetUpCity
 	end
 
 MauvilleCity_EventScript_MoveWattsonBackToGym::
@@ -24,18 +25,22 @@ MauvilleCity_EventScript_MoveWattsonBackToGym::
 	return
 
 MauvilleCity_EventScript_Boy::
+	goto_if_ge VAR_POST_GAME_STATE, 16, Wilson_EventScript_Boy
 	msgbox MauvilleCity_Text_NurseHurtMonBackToHealth, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_Maniac::
+	goto_if_ge VAR_POST_GAME_STATE, 16, Wilson_EventScript_Maniac
 	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_Woman::
+	goto_if_ge VAR_POST_GAME_STATE, 16, Wilson_EventScript_Woman
 	msgbox MauvilleCity_Text_RydelVeryGenerous, MSGBOX_NPC
 	end
 
 MauvilleCity_EventScript_RichBoy::
+	goto_if_ge VAR_POST_GAME_STATE, 16, Wilson_EventScript_RichBoy
 	msgbox MauvilleCity_Text_PokemonCanJumpYouOnBike, MSGBOX_NPC
 	end
 
@@ -56,6 +61,7 @@ MauvilleCity_EventScript_GameCornerSign::
 	end
 
 MauvilleCity_EventScript_SchoolKidM::
+	goto_if_ge VAR_POST_GAME_STATE, 16, Wilson_EventScript_Student
 	lock
 	faceplayer
 	goto_if_set FLAG_TV_EXPLAINED, MauvilleCity_EventScript_TVExplained

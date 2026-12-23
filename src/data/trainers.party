@@ -20593,6 +20593,183 @@ Modest Nature
 - Flash Cannon
 - Fire Blast
 
+=== TRAINER_COLLECTOR_MUGS ===
+Name: MUGS
+Class: Collector
+Pic: Wilson Collector
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Obstagoon @ Silk Scarf
+Level: 83
+Ability: Reckless
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Double-Edge
+- Knock Off
+- Close Combat
+- Obstruct
+
+Scrafty @ Leftovers
+Level: 83
+Ability: Intimidate
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Drain Punch
+- Knock Off
+- Bulk Up
+- Rest
+
+Grafaiai @ Black Sludge
+Level: 84
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Gunk Shot
+- Knock Off
+- Taunt
+- U-turn
+
+=== TRAINER_COLLECTOR_DOT ===
+Name: DOT
+Class: Collector
+Pic: Wilson Collector
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Revavroom @ Air Balloon
+Level: 83
+Ability: Filter
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Gunk Shot
+- Iron Head
+- Shift Gear
+- High Horsepower
+
+Drapion @ Scope Lens
+Level: 83
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Cross Poison
+- Night Slash
+- Earthquake
+- Toxic Spikes
+
+Bisharp @ Eviolite
+Level: 84
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Iron Head
+- Sucker Punch
+- Swords Dance
+- Low Kick
+
+=== TRAINER_COLLECTOR_RED ===
+Name: RED
+Class: Collector
+Pic: Wilson Collector
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer
+
+Persian @ Silk Scarf
+Level: 83
+Ability: Technician
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Fake Out
+- Double Hit
+- Bite
+- U-turn
+
+Honchkrow @ Life Orb
+Level: 84
+Ability: Moxie
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Brave Bird
+- Sucker Punch
+- Heat Wave
+- Roost
+
+Toxicroak @ Black Sludge
+Level: 84
+Ability: Poison Touch
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Drain Punch
+- Gunk Shot
+- Sucker Punch
+- Swords Dance
+
+=== TRAINER_WILSON ===
+Name: WILSON
+Class: Landlord
+Pic: Wilson
+Gender: Male
+Music: Aqua
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Copperajah @ Leftovers
+Level: 87
+Ability: Heavy Metal
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Heavy Slam
+- High Horsepower
+- Stealth Rock
+- Knock Off
+
+Snorlax @ Sitrus Berry
+Level: 87
+Ability: Thick Fat
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Body Slam
+- Curse
+- Earthquake
+- Crunch
+
+Slaking @ Silk Scarf
+Level: 88
+Ability: Truant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Giga Impact
+- Earthquake
+- Sucker Punch
+- Slack Off
+
+Ursaluna @ Flame Orb
+Level: 88
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Facade
+- Headlong Rush
+- Crunch
+- Protect
+
+Mabosstiff @ Black Glasses
+Level: 90
+Ability: Stakeout
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Crunch
+- Play Rough
+- Psychic Fangs
+- Payback
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -26250,6 +26427,67 @@ Modest Nature
 - Draco Meteor
 - Flash Cannon
 - Fire Blast
+
+=== TRAINER_WILSON ===
+Name: WILSON
+Class: Landlord
+Pic: Wilson
+Gender: Male
+Music: Aqua
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Copperajah @ Leftovers
+Level: 87
+Ability: Heavy Metal
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Heavy Slam
+- High Horsepower
+- Stealth Rock
+- Knock Off
+
+Snorlax @ Sitrus Berry
+Level: 87
+Ability: Thick Fat
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Body Slam
+- Curse
+- Earthquake
+- Crunch
+
+Slaking @ Silk Scarf
+Level: 88
+Ability: Truant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Giga Impact
+- Earthquake
+- Sucker Punch
+- Slack Off
+
+Ursaluna @ Flame Orb
+Level: 88
+Ability: Guts
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Facade
+- Headlong Rush
+- Crunch
+- Protect
+
+Mabosstiff @ Black Glasses
+Level: 90
+Ability: Stakeout
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Crunch
+- Play Rough
+- Psychic Fangs
+- Payback
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

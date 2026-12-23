@@ -1,4 +1,6 @@
 MauvilleCity_GameCorner_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Wilson_EventScript_SetUpRoom
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Wilson_EventScript_RoomOnFrame
 	.byte 0
 
 	@ Game Corner prices

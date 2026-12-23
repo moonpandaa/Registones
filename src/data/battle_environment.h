@@ -811,6 +811,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_CASINO] =
+    {
+        .name = _("The House"),
+        .naturePower = MOVE_TRI_ATTACK,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_PARALYSIS,
+        .camouflageType = TYPE_NORMAL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceCasino),
+        .palette = gBattleEnvironmentPalette_PlaceCasino,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     [BATTLE_ENVIRONMENT_SHIP] =
     {
         .name = _("On Board"),

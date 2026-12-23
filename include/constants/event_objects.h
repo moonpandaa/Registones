@@ -563,6 +563,8 @@ enum
     OBJ_EVENT_GFX_SIX_DOT_DOOR_A,
     OBJ_EVENT_GFX_SIX_DOT_DOOR_B, // Registones
     OBJ_EVENT_GFX_WAR_HERO_BARE, // Registones: the CAPTAIN without his shield
+    OBJ_EVENT_GFX_WILSON, // Registones: QUEEN CITY, act 2
+    OBJ_EVENT_GFX_WILSON_COLLECTOR, // Registones: QUEEN CITY, act 2
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -845,6 +847,8 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_WILSON_COLLECTOR           0x11E0
+#define OBJ_EVENT_PAL_TAG_WILSON                     0x11DF
 #define OBJ_EVENT_PAL_TAG_EGO_MAN                    0x11C8
 #define OBJ_EVENT_PAL_TAG_ARTHUR                     0x11C7
 #define OBJ_EVENT_PAL_TAG_QUILL                      0x11C6

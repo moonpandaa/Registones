@@ -26,6 +26,7 @@ static const u32 sFrontPage11_Gfx[] = INCGFX_U32("graphics/front_page/page11.png
 static const u32 sFrontPage12_Gfx[] = INCGFX_U32("graphics/front_page/page12.png", ".4bpp.smol");
 static const u32 sFrontPage13_Gfx[] = INCGFX_U32("graphics/front_page/page13.png", ".4bpp.smol");
 static const u32 sFrontPage14_Gfx[] = INCGFX_U32("graphics/front_page/page14.png", ".4bpp.smol");
+static const u32 sFrontPage15_Gfx[] = INCGFX_U32("graphics/front_page/page15.png", ".4bpp.smol");
 static const u16 sFrontPage_Pal[] = INCGFX_U16("graphics/front_page/page1.png", ".gbapal"); // every page shares it
 
 static const u32 *const sFrontPages[] =
@@ -44,6 +45,7 @@ static const u32 *const sFrontPages[] =
     sFrontPage12_Gfx,
     sFrontPage13_Gfx,
     sFrontPage14_Gfx,
+    sFrontPage15_Gfx,
 };
 
 static EWRAM_DATA u8 sFrontPageWindowId = 0; // plus one, so that 0 means that no page is up

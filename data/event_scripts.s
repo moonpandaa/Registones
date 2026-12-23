@@ -1206,6 +1206,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/last_quests.inc"
 	.include "data/scripts/friends.inc"
 	.include "data/scripts/wades_door.inc"
+	.include "data/scripts/wilson.inc"
 	.include "data/scripts/playtest.inc"
 	.include "data/scripts/signature_lessons.inc"
 

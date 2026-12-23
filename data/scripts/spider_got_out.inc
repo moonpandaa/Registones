@@ -6,6 +6,7 @@ SpiderGotOut_OnFrame::
 	map_script_2 VAR_TEMP_3, 1, SpiderGotOut_EventScript_BruseCalls
 	map_script_2 VAR_TEMP_3, 2, SpiderGotOut_EventScript_SpiderDropsDown
 	map_script_2 VAR_TEMP_3, 4, SixQuest_EventScript_JJCalls
+	map_script_2 VAR_TEMP_4, 1, Wilson_EventScript_PeterCalls
 	.2byte 0
 
 SpiderGotOut_EventScript_SetUpCity::

@@ -252,6 +252,8 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Kitty;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Bobby;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jean;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHero;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WilsonCollector;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Wilson;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WarHeroBare;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Headmaster;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HeadmasterWired;
@@ -927,6 +929,8 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_BOBBY] = &gObjectEventGraphicsInfo_Bobby,
     [OBJ_EVENT_GFX_JEAN] = &gObjectEventGraphicsInfo_Jean,
     [OBJ_EVENT_GFX_WAR_HERO] = &gObjectEventGraphicsInfo_WarHero,
+    [OBJ_EVENT_GFX_WILSON_COLLECTOR] = &gObjectEventGraphicsInfo_WilsonCollector,
+    [OBJ_EVENT_GFX_WILSON] = &gObjectEventGraphicsInfo_Wilson,
     [OBJ_EVENT_GFX_WAR_HERO_BARE] = &gObjectEventGraphicsInfo_WarHeroBare,
     [OBJ_EVENT_GFX_HEADMASTER] = &gObjectEventGraphicsInfo_Headmaster,
     [OBJ_EVENT_GFX_HEADMASTER_WIRED] = &gObjectEventGraphicsInfo_HeadmasterWired,

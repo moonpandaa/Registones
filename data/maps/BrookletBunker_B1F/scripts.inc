@@ -244,6 +244,8 @@ BrookletBunker_B1F_EventScript_BoardOnly::
 	end
 
 BrookletBunker_B1F_EventScript_Board::
+	goto_if_ge VAR_POST_GAME_STATE, 18, Wilson_EventScript_BoardAfter
+	goto_if_set FLAG_GOT_LEADERS_CREST, Wilson_EventScript_BoardCity
 	goto_if_ge VAR_POST_GAME_STATE, 16, Napkin_EventScript_BoardAfter
 	goto_if_ge VAR_POST_GAME_STATE, 13, Napkin_EventScript_BoardParty
 	goto_if_ge VAR_POST_GAME_STATE, 13, BrookletBunker_B1F_EventScript_BoardAfterSalem
