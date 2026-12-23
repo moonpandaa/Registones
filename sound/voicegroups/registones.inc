@@ -43,5 +43,5 @@ voice_group registones
 	voice_square_2_alt 60, 0, 1, 0, 1, 0, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_shakuhachi, 255, 0, 255, 204
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_fretless_bass, 255, 253, 0, 188
-	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_xylophone, 255, 175, 0, 90
+	voice_directsound 60, 0, DirectSoundWaveData_registones_thock, 255, 0, 255, 160
 
