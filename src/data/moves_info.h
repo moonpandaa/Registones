@@ -11979,7 +11979,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "Emits a flash of energy to\n"
             "damage and cut accuracy."),
         .effect = EFFECT_HIT,
-        .power = 65,
+        .power = 45,
         .type = TYPE_STEEL,
         .accuracy = 85,
         .pp = 10,

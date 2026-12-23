@@ -198,6 +198,9 @@ gStdScripts_End::
 	.include "data/maps/BrookletBunker_B1F/scripts.inc"
 	.include "data/maps/BrookletBunker_B2F/scripts.inc"
 	.include "data/maps/BrookletBunker_B3F/scripts.inc"
+	.include "data/maps/EgoCore/scripts.inc"
+	.include "data/maps/EgoGarden/scripts.inc"
+	.include "data/maps/QuillShip/scripts.inc"
 	.include "data/maps/FriscoSprings_AntNest/scripts.inc"
 	.include "data/maps/FriscoSprings_AntHill/scripts.inc"
 	.include "data/maps/FriscoSprings_PimmLab/scripts.inc"
@@ -1196,6 +1199,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/loki.inc"
 	.include "data/scripts/gala.inc"
 	.include "data/scripts/odd_doors.inc"
+	.include "data/scripts/quill.inc"
 	.include "data/scripts/playtest.inc"
 	.include "data/scripts/signature_lessons.inc"
 

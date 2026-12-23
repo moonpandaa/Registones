@@ -315,6 +315,7 @@ extern const u8 BattleScript_PsychicSurgeActivates[];
 extern const u8 BattleScript_GrassySurgeActivates[];
 extern const u8 BattleScript_MistySurgeActivates[];
 extern const u8 BattleScript_ElectricSurgeActivates[];
+extern const u8 BattleScript_GravityWellActivates[];
 extern const u8 BattleScript_HadronEngineActivates[];
 extern const u8 BattleScript_HadronEngineActivatesInTerrain[];
 extern const u8 BattleScript_PowderMoveNoEffect[];

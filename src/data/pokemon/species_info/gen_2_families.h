@@ -2680,7 +2680,74 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             TRACKS_FOOT,
             sAnimTable_Following
         )
+        .formSpeciesIdTable = sSudowoodoFormSpeciesIdTable,
         .levelUpLearnset = sSudowoodoLevelUpLearnset,
+        .teachableLearnset = sSudowoodoTeachableLearnset,
+        .eggMoveLearnset = sSudowoodoEggMoveLearnset,
+    },
+
+    // Registones: he is SUDOWOODO
+    [SPECIES_TRUNK] =
+    {
+        .baseHP        = 105,
+        .baseAttack    = 120,
+        .baseDefense   = 125,
+        .baseSpeed     = 45,
+        .baseSpAttack  = 35,
+        .baseSpDefense = 90,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_GRASS),
+        .catchRate = 65,
+        .expYield = 190,
+        .evYield_Defense = 2,
+        .genderRatio = MON_MALE,
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_DEEP_ROOTS, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_BROWN,
+        .speciesName = _("Trunk"),
+        .cryId = CRY_SUDOWOODO,
+        .natDexNum = NATIONAL_DEX_SUDOWOODO,
+        .categoryName = _("One Sentence"),
+        .height = 23,
+        .weight = 1400,
+        .description = COMPOUND_STRING(
+            "Break off a twig, put it in a pot, and\n"
+            "he comes back. He knows one sentence.\n"
+            "Those who love him understand every\n"
+            "word of it."),
+        .pokemonScale = 305,
+        .pokemonOffset = 8,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Trunk,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 1),),
+        .frontAnimId = ANIM_FILM_TRUNK,
+        .backPic = gMonBackPic_Trunk,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_FILM_TRUNK,
+        .palette = gMonPalette_Trunk,
+        .shinyPalette = gMonShinyPalette_Trunk,
+        .iconSprite = gMonIcon_Trunk,
+        .iconPalIndex = 5,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 13, SHADOW_SIZE_L)
+        FOOTPRINT(Sudowoodo)
+        OVERWORLD(
+            sPicTable_Trunk,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_Trunk,
+            gShinyOverworldPalette_Trunk
+        )
+        .formSpeciesIdTable = sSudowoodoFormSpeciesIdTable,
+        .levelUpLearnset = sTrunkLevelUpLearnset,
         .teachableLearnset = sSudowoodoTeachableLearnset,
         .eggMoveLearnset = sSudowoodoEggMoveLearnset,
     },

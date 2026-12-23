@@ -1220,6 +1220,72 @@ const struct Tileset gTileset_AntNestFar =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Mixtape =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Mixtape,
+    .palettes = gTilesetPalettes_Mixtape,
+    .metatiles = gMetatiles_Mixtape,
+    .metatileAttributes = gMetatileAttributes_Mixtape,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_MixtapeFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_MixtapeFar,
+    .palettes = gTilesetPalettes_MixtapeFar,
+    .metatiles = gMetatiles_MixtapeFar,
+    .metatileAttributes = gMetatileAttributes_MixtapeFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EgoGarden =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EgoGarden,
+    .palettes = gTilesetPalettes_EgoGarden,
+    .metatiles = gMetatiles_EgoGarden,
+    .metatileAttributes = gMetatileAttributes_EgoGarden,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EgoGardenFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EgoGardenFar,
+    .palettes = gTilesetPalettes_EgoGardenFar,
+    .metatiles = gMetatiles_EgoGardenFar,
+    .metatileAttributes = gMetatileAttributes_EgoGardenFar,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EgoCore =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EgoCore,
+    .palettes = gTilesetPalettes_EgoCore,
+    .metatiles = gMetatiles_EgoCore,
+    .metatileAttributes = gMetatileAttributes_EgoCore,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_EgoCoreFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EgoCoreFar,
+    .palettes = gTilesetPalettes_EgoCoreFar,
+    .metatiles = gMetatiles_EgoCoreFar,
+    .metatileAttributes = gMetatileAttributes_EgoCoreFar,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

@@ -20,6 +20,11 @@ const u16 gObjectEventPal_HeatmorFace[] = INCGFX_U16("graphics/object_events/pal
 const u32 gObjectEventPic_TinyHouse[] = INCGFX_U32("graphics/object_events/pics/people/registones/tiny_house.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_TinyHouse[] = INCGFX_U16("graphics/object_events/palettes/registones/tiny_house.pal", ".gbapal");
 
+const u32 gObjectEventPic_QuillShip[] = INCGFX_U32("graphics/object_events/pics/people/registones/quill_ship.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_QuillShip[] = INCGFX_U16("graphics/object_events/palettes/registones/quill_ship.pal", ".gbapal");
+const u32 gObjectEventPic_EgoFace[] = INCGFX_U32("graphics/object_events/pics/people/registones/ego_face.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_EgoFace[] = INCGFX_U16("graphics/object_events/palettes/registones/ego_face.pal", ".gbapal");
+
 static const union AnimCmd sAnim_QueenProp[] =
 {
     ANIMCMD_FRAME(0, 24),
@@ -344,5 +349,53 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TinyHouse = {
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_QueenProp,
     .images = sPicTable_TinyHouse,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_QuillShip[] = {
+    overworld_frame(gObjectEventPic_QuillShip, 8, 8, 0),
+    overworld_frame(gObjectEventPic_QuillShip, 8, 8, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_QuillShip = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_QUILL_SHIP,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_QuillShip,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_EgoFace[] = {
+    overworld_frame(gObjectEventPic_EgoFace, 8, 8, 0),
+    overworld_frame(gObjectEventPic_EgoFace, 8, 8, 1),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EgoFace = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_EGO_FACE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_QueenProp,
+    .images = sPicTable_EgoFace,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

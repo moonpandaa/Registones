@@ -3484,6 +3484,13 @@ BattleScript_ActivateTerrainAbility:
 	restoretarget
 	return
 
+BattleScript_GravityWellActivates:: @ Registones: EGO
+	pause B_WAIT_TIME_SHORT
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_GRAVITYINTENSIFIED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_ElectricSurgeActivates::
 	pause B_WAIT_TIME_SHORT
 	call BattleScript_AbilityPopUp

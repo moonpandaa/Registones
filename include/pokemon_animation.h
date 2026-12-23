@@ -33,6 +33,7 @@ enum BackAnim
     BACK_ANIM_FILM_SPIDANTULA, // Registones
     BACK_ANIM_FILM_TWO_CANNONS, // Registones
     BACK_ANIM_FILM_ANTON, // Registones
+    BACK_ANIM_FILM_TRUNK, // Registones
 };
 
 // Pokémon animation function ids (for front and back)
@@ -205,6 +206,9 @@ enum AnimFunctionIDs
     ANIM_FILM_TWO_CANNONS_BACK,
     ANIM_FILM_ANTON,
     ANIM_FILM_ANTON_BACK,
+    ANIM_FILM_EGO,
+    ANIM_FILM_TRUNK,
+    ANIM_FILM_TRUNK_BACK,
     ANIM_COUNT,
 };
 

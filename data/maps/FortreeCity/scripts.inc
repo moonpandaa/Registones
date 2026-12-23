@@ -2,12 +2,18 @@ FortreeCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, FortreeCity_OnResume
 	map_script MAP_SCRIPT_ON_LOAD, FortreeCity_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, FortreeCity_OnFrame
 	.byte 0
 
 FortreeCity_OnTransition:
 	setflag FLAG_VISITED_FORTREE_CITY
+	call QuillQuest_EventScript_PhoneWillRing
 	call DinnerAtLast_EventScript_PlaceSusan
 	end
+
+FortreeCity_OnFrame:
+	map_script_2 VAR_TEMP_9, 1, QuillQuest_EventScript_QuillCalls
+	.2byte 0
 
 FortreeCity_OnLoad:
 	call DinnerAtLast_EventScript_SusansTrail

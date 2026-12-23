@@ -1,0 +1,74 @@
+#include "global.h"
+#include "bg.h"
+#include "event_data.h"
+#include "gpu_regs.h"
+#include "menu.h"
+#include "palette.h"
+#include "window.h"
+#include "constants/rgb.h"
+
+// Registones: a painted picture that covers everything above the message box. Painted by scripts/missions/quill/stills_art.py
+// Call these two only while the screen is black.
+
+#define STILL_WIDTH    30
+#define STILL_HEIGHT   13
+#define STILL_PALETTE  13
+#define STILL_HIDDEN   (DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON)
+
+static const u32 sCocoon_Gfx[] = INCGFX_U32("graphics/still_pictures/cocoon.png", ".4bpp.smol");
+static const u16 sCocoon_Pal[] = INCGFX_U16("graphics/still_pictures/cocoon.png", ".gbapal");
+static const u32 sMask_Gfx[] = INCGFX_U32("graphics/still_pictures/mask.png", ".4bpp.smol");
+static const u16 sMask_Pal[] = INCGFX_U16("graphics/still_pictures/mask.png", ".gbapal");
+static const u32 sLights_Gfx[] = INCGFX_U32("graphics/still_pictures/lights.png", ".4bpp.smol");
+static const u16 sLights_Pal[] = INCGFX_U16("graphics/still_pictures/lights.png", ".gbapal");
+
+static const struct
+{
+    const u32 *gfx;
+    const u16 *palette;
+} sStillPictures[] =
+{
+    {sCocoon_Gfx, sCocoon_Pal},
+    {sMask_Gfx,   sMask_Pal},
+    {sLights_Gfx, sLights_Pal},
+};
+
+static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up
+static EWRAM_DATA u16 sBackdrop = 0;
+
+void HideStillPicture(void)
+{
+    if (sStillWindowId == 0)
+        return;
+    SetGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
+    gPlttBufferUnfaded[0] = sBackdrop;
+    ClearWindowTilemap(sStillWindowId - 1);
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_MAP);
+    RemoveWindow(sStillWindowId - 1);
+    sStillWindowId = 0;
+}
+
+// VAR_0x8004: which picture, from 0
+void ShowStillPicture(void)
+{
+    struct WindowTemplate template;
+    u32 windowId;
+
+    if (gSpecialVar_0x8004 >= ARRAY_COUNT(sStillPictures))
+        return;
+    HideStillPicture();
+    template = CreateWindowTemplate(0, 0, 0, STILL_WIDTH, STILL_HEIGHT, STILL_PALETTE, 1);
+    windowId = AddWindow(&template);
+    if (windowId == WINDOW_NONE)
+        return;
+    sStillWindowId = windowId + 1;
+    // only the unfaded buffer: the screen is black, and the fade brings the colors up
+    CpuCopy16(sStillPictures[gSpecialVar_0x8004].palette, &gPlttBufferUnfaded[BG_PLTT_ID(STILL_PALETTE)], PLTT_SIZE_4BPP);
+    CopyToWindowPixelBuffer(windowId, sStillPictures[gSpecialVar_0x8004].gfx, 0, 0);
+    PutWindowTilemap(windowId);
+    // everything behind the message box is off, so that the rest of the screen stays black
+    ClearGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
+    sBackdrop = gPlttBufferUnfaded[0];
+    gPlttBufferUnfaded[0] = RGB_BLACK;
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}

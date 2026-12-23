@@ -334,6 +334,24 @@ const u16 gMetatileAttributes_AntNest[] = INCBIN_U16("data/tilesets/primary/antn
 const u16 gMetatiles_AntNestFar[] = INCBIN_U16("data/tilesets/secondary/antnest/metatiles.bin");
 const u16 gMetatileAttributes_AntNestFar[] = INCBIN_U16("data/tilesets/secondary/antnest/metatile_attributes.bin");
 
+const u16 gMetatiles_Mixtape[] = INCBIN_U16("data/tilesets/primary/mixtape/metatiles.bin");
+const u16 gMetatileAttributes_Mixtape[] = INCBIN_U16("data/tilesets/primary/mixtape/metatile_attributes.bin");
+
+const u16 gMetatiles_MixtapeFar[] = INCBIN_U16("data/tilesets/secondary/mixtape/metatiles.bin");
+const u16 gMetatileAttributes_MixtapeFar[] = INCBIN_U16("data/tilesets/secondary/mixtape/metatile_attributes.bin");
+
+const u16 gMetatiles_EgoGarden[] = INCBIN_U16("data/tilesets/primary/egogarden/metatiles.bin");
+const u16 gMetatileAttributes_EgoGarden[] = INCBIN_U16("data/tilesets/primary/egogarden/metatile_attributes.bin");
+
+const u16 gMetatiles_EgoGardenFar[] = INCBIN_U16("data/tilesets/secondary/egogarden/metatiles.bin");
+const u16 gMetatileAttributes_EgoGardenFar[] = INCBIN_U16("data/tilesets/secondary/egogarden/metatile_attributes.bin");
+
+const u16 gMetatiles_EgoCore[] = INCBIN_U16("data/tilesets/primary/egocore/metatiles.bin");
+const u16 gMetatileAttributes_EgoCore[] = INCBIN_U16("data/tilesets/primary/egocore/metatile_attributes.bin");
+
+const u16 gMetatiles_EgoCoreFar[] = INCBIN_U16("data/tilesets/secondary/egocore/metatiles.bin");
+const u16 gMetatileAttributes_EgoCoreFar[] = INCBIN_U16("data/tilesets/secondary/egocore/metatile_attributes.bin");
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

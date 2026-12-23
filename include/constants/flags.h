@@ -95,11 +95,11 @@
 #define FLAG_GAUNTLET_HAS_STONES 0x47 // Registones: HE took the stones out of the BAG
 #define FLAG_ONYX_GIFT           0x48 // Registones: ONYX gave you his ROCKY HELMET
 #define FLAG_HEARD_SCHMIDT       0x49 // Registones: SCHMIDT told you his story on MT. VOR already, so he keeps it short
-#define FLAG_UNUSED_0x04A    0x4A // Unused Flag
-#define FLAG_UNUSED_0x04B    0x4B // Unused Flag
-#define FLAG_UNUSED_0x04C    0x4C // Unused Flag
-#define FLAG_UNUSED_0x04D    0x4D // Unused Flag
-#define FLAG_UNUSED_0x04E    0x4E // Unused Flag
+#define FLAG_EGO_MET                        0x4A // Registones: EGO said hello
+#define FLAG_EGO_STORY_SEEN                 0x4B // Registones: you looked at all six glass eggs
+#define FLAG_EGO_SHOWED                     0x4C // Registones: EGO told QUILL what he did
+#define FLAG_EGO_GONE                       0x4D // Registones: the planet is gone
+#define FLAG_TRUNK_JOINED                   0x4E // Registones: you have TRUNK
 #define FLAG_UNUSED_0x04F    0x4F // Unused Flag
 
 // Scripts
@@ -108,8 +108,8 @@
 #define FLAG_RESCUED_BIRCH                       0x52
 #define FLAG_LEGENDARIES_IN_SOOTOPOLIS           0x53
 
-#define FLAG_UNUSED_0x054                    0x54  // Unused Flag
-#define FLAG_UNUSED_0x055                    0x55  // Unused Flag
+#define FLAG_MET_THE_CREW                   0x54 // Registones: you have been aboard
+#define FLAG_SHIP_AT_EGO                    0x55 // Registones: the ship stands in the garden, not in EXPO CITY
 
 #define FLAG_HIDE_CONTEST_POKE_BALL          0x56  // Always set after new game, object it hides is added directly
 #define FLAG_MET_RIVAL_MOM                   0x57
@@ -753,7 +753,7 @@
 #define FLAG_HEATMOR_GONE                   0x2B8 // Registones: the ant hill is safe
 #define FLAG_ANTON_JOINED                   0x2B9 // Registones: you have ANTON
 #define FLAG_ATE_THE_BERRY                  0x2BA // Registones: the giant berries in the ant hill
-#define FLAG_UNUSED_0x2BB  0x2BB // Unused Flag
+#define FLAG_QUILL_CALLED                   0x2BB // Registones: QUILL rang about his dad
 
 // Event Flags
 #define FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG                      0x2BC
@@ -778,7 +778,7 @@
 #define FLAG_HIDE_MOSSDEEP_CITY_STEVENS_HOUSE_INVISIBLE_NINJA_BOY   0x2D7
 #define FLAG_HIDE_PETALBURG_CITY_WALLYS_MOM                         0x2D8
 
-#define FLAG_UNUSED_0x2D9                                           0x2D9 // Unused Flag
+#define FLAG_SHIP_LANDED                    0x2D9 // Registones: you saw the ship come down in EXPO CITY
 
 #define FLAG_HIDE_LILYCOVE_FAN_CLUB_INTERVIEWER                     0x2DA
 #define FLAG_HIDE_RUSTBORO_CITY_AQUA_GRUNT                          0x2DB

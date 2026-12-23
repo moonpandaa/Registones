@@ -41,6 +41,14 @@ const u32 gObjectEventPic_Odd[] = INCGFX_U32("graphics/object_events/pics/people
 const u16 gObjectEventPal_Odd[] = INCGFX_U16("graphics/object_events/palettes/registones/odd.pal", ".gbapal");
 const u32 gObjectEventPic_Pimm[] = INCGFX_U32("graphics/object_events/pics/people/registones/pimm.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u16 gObjectEventPal_Pimm[] = INCGFX_U16("graphics/object_events/palettes/registones/pimm.pal", ".gbapal");
+const u32 gObjectEventPic_Quill[] = INCGFX_U32("graphics/object_events/pics/people/registones/quill.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Quill[] = INCGFX_U16("graphics/object_events/palettes/registones/quill.pal", ".gbapal");
+const u32 gObjectEventPic_Arthur[] = INCGFX_U32("graphics/object_events/pics/people/registones/arthur.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Arthur[] = INCGFX_U16("graphics/object_events/palettes/registones/arthur.pal", ".gbapal");
+const u32 gObjectEventPic_EgoMan[] = INCGFX_U32("graphics/object_events/pics/people/registones/egoman.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_EgoMan[] = INCGFX_U16("graphics/object_events/palettes/registones/egoman.pal", ".gbapal");
+const u32 gObjectEventPic_Yonder[] = INCGFX_U32("graphics/object_events/pics/people/registones/yonder.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u16 gObjectEventPal_Yonder[] = INCGFX_U16("graphics/object_events/palettes/registones/yonder.pal", ".gbapal");
 
 static const struct SpriteFrameImage sPicTable_Masters[] = {
     overworld_ascending_frames(gObjectEventPic_Masters, 4, 4),
@@ -522,5 +530,97 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Pimm = {
     .subspriteTables = sOamTables_16x32,
     .anims = sAnimTable_Standard,
     .images = sPicTable_Pimm,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Quill[] = {
+    overworld_ascending_frames(gObjectEventPic_Quill, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Quill = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_QUILL,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Quill,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Arthur[] = {
+    overworld_ascending_frames(gObjectEventPic_Arthur, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Arthur = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ARTHUR,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Arthur,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_EgoMan[] = {
+    overworld_ascending_frames(gObjectEventPic_EgoMan, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EgoMan = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_EGO_MAN,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_EgoMan,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+static const struct SpriteFrameImage sPicTable_Yonder[] = {
+    overworld_ascending_frames(gObjectEventPic_Yonder, 2, 4),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Yonder = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_YONDER,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Yonder,
     .affineAnims = gDummySpriteAffineAnimTable,
 };

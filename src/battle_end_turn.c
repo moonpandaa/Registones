@@ -1359,6 +1359,7 @@ static bool32 HandleEndTurnThirdEventBlock(struct BattleCalcValues *cv, enum Bat
         case ABILITY_PICKUP:
         case ABILITY_SAND_BODY:
         case ABILITY_UNSTOPPABLE:
+        case ABILITY_DEEP_ROOTS:
         case ABILITY_SPEED_BOOST:
             if (AbilityBattleEffects(ABILITYEFFECT_ENDTURN, battler, ability, MOVE_NONE, TRUE))
                 effect = TRUE;

@@ -1565,6 +1565,9 @@ static const struct SpriteFrameImage sPicTable_Bonsly[] = {
 static const struct SpriteFrameImage sPicTable_Sudowoodo[] = {
     overworld_ascending_frames(gObjectEventPic_Sudowoodo, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_Trunk[] = { // Registones
+    overworld_ascending_frames(gObjectEventPic_Trunk, 4, 4),
+};
 #if P_GENDER_DIFFERENCES
 static const struct SpriteFrameImage sPicTable_SudowoodoF[] = {
     overworld_ascending_frames(gObjectEventPic_SudowoodoF, 4, 4),

@@ -4834,6 +4834,70 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
     [SPECIES_MINIOR_CORE_BLUE]     = MINIOR_CORE_SPECIES_INFO(Blue,   BODY_COLOR_BLUE,   0, ITEM_HARD_STONE),
     [SPECIES_MINIOR_CORE_INDIGO]   = MINIOR_CORE_SPECIES_INFO(Indigo, BODY_COLOR_BLUE,   0, ITEM_HARD_STONE),
     [SPECIES_MINIOR_CORE_VIOLET]   = MINIOR_CORE_SPECIES_INFO(Violet, BODY_COLOR_PURPLE, 2, ITEM_FLOAT_STONE),
+
+    // Registones: the living planet, never caught
+    [SPECIES_EGO] =
+    {
+        .baseHP        = 130,
+        .baseAttack    = 80,
+        .baseDefense   = 110,
+        .baseSpeed     = 60,
+        .baseSpAttack  = 115,
+        .baseSpDefense = 100,
+        .types = MON_TYPES(TYPE_ROCK, TYPE_PSYCHIC),
+        .catchRate = 3,
+        .expYield = 255,
+        .evYield_HP = 3,
+        .genderRatio = MON_MALE,
+        .eggCycles = 120,
+        .friendship = 0,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_NO_EGGS_DISCOVERED),
+        .abilities = { ABILITY_GRAVITY_WELL, ABILITY_NONE, ABILITY_NONE },
+        .bodyColor = BODY_COLOR_RED,
+        .noFlip = TRUE,
+        .speciesName = _("Ego"),
+        .cryId = CRY_SOLROCK,
+        .natDexNum = NATIONAL_DEX_MINIOR,
+        .categoryName = _("Planet"),
+        .height = 999,
+        .weight = 9999,
+        .description = COMPOUND_STRING(
+            "He was alone for so long that he built\n"
+            "himself a face to smile with. Every\n"
+            "flower, every stone and every fountain\n"
+            "in his garden is him."),
+        .pokemonScale = 256,
+        .pokemonOffset = 0,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_Ego,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 0,
+        .frontAnimFrames = ANIM_FRAMES(ANIMCMD_FRAME(1, 1),),
+        .frontAnimId = ANIM_FILM_EGO,
+        .backPic = gMonBackPic_Ego,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .palette = gMonPalette_Ego,
+        .shinyPalette = gMonShinyPalette_Ego,
+        .iconSprite = gMonIcon_Ego,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 14, SHADOW_SIZE_L)
+        FOOTPRINT(Minior)
+        OVERWORLD(
+            sPicTable_MiniorMeteor,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_MiniorMeteor,
+            gShinyOverworldPalette_MiniorMeteor
+        )
+        .levelUpLearnset = sEgoLevelUpLearnset,
+        .teachableLearnset = sMiniorTeachableLearnset,
+    },
 #endif //P_FAMILY_MINIOR
 
 #if P_FAMILY_KOMALA

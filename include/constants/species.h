@@ -1707,6 +1707,8 @@ enum __attribute__((packed)) Species
     SPECIES_ZOROKI, // Registones: LOKI's ZORUA
     SPECIES_SPIDANTULA_NANO, // Registones: SPIDANTULA in MR. TONY's armor
     SPECIES_ANTON, // Registones: DR. PIMM's DURANT
+    SPECIES_EGO, // Registones: the living planet
+    SPECIES_TRUNK, // Registones: the SUDOWOODO of QUILL's crew
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

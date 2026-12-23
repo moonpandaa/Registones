@@ -493,9 +493,15 @@ enum
     OBJ_EVENT_GFX_ALDRICH, // Registones: the gala
     OBJ_EVENT_GFX_ODD, // Registones: the cape
     OBJ_EVENT_GFX_PIMM, // Registones: the ant hill
+    OBJ_EVENT_GFX_YONDER, // Registones: the ship
+    OBJ_EVENT_GFX_EGO_MAN, // Registones: the ship
+    OBJ_EVENT_GFX_ARTHUR, // Registones: the ship
+    OBJ_EVENT_GFX_QUILL, // Registones: the ship
     OBJ_EVENT_GFX_SUGAR_CUBE, // Registones: the ant hill
     OBJ_EVENT_GFX_HEATMOR_FACE, // Registones: the ant hill
     OBJ_EVENT_GFX_TINY_HOUSE, // Registones: the ant hill
+    OBJ_EVENT_GFX_EGO_FACE, // Registones: the ship
+    OBJ_EVENT_GFX_QUILL_SHIP, // Registones: the ship
     OBJ_EVENT_GFX_WILD_CAPE, // Registones: the cape
     OBJ_EVENT_GFX_STILL_CAPE, // Registones: the cape
     OBJ_EVENT_GFX_SPARK_RING, // Registones: the cape
@@ -783,9 +789,15 @@ enum
 #define OBJ_EVENT_PAL_TAG_ALDRICH                    0x11BD
 #define OBJ_EVENT_PAL_TAG_ODD                        0x11BE
 #define OBJ_EVENT_PAL_TAG_PIMM                       0x11C2
+#define OBJ_EVENT_PAL_TAG_YONDER                     0x11C9
+#define OBJ_EVENT_PAL_TAG_EGO_MAN                    0x11C8
+#define OBJ_EVENT_PAL_TAG_ARTHUR                     0x11C7
+#define OBJ_EVENT_PAL_TAG_QUILL                      0x11C6
 #define OBJ_EVENT_PAL_TAG_SUGAR_CUBE                 0x11C3
 #define OBJ_EVENT_PAL_TAG_HEATMOR_FACE               0x11C4
 #define OBJ_EVENT_PAL_TAG_TINY_HOUSE                 0x11C5
+#define OBJ_EVENT_PAL_TAG_EGO_FACE                   0x11CB
+#define OBJ_EVENT_PAL_TAG_QUILL_SHIP                 0x11CA
 #define OBJ_EVENT_PAL_TAG_WILD_CAPE                  0x11BF
 #define OBJ_EVENT_PAL_TAG_SPARK_RING                 0x11C0
 #define OBJ_EVENT_PAL_TAG_RELICS                     0x11C1

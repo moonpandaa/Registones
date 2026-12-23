@@ -266,7 +266,10 @@
     "RustboroCity_Flat2_2F",
     "RustboroCity_Flat2_3F",
     "RustboroCity_House3",
-    "TonyTech_Gala"
+    "TonyTech_Gala",
+    "QuillShip",
+    "EgoGarden",
+    "EgoCore"
   ],
   "gMapGroup_IndoorFortree": [
     "FortreeCity_House1",

@@ -217,6 +217,9 @@ static void Anim_FilmTwoCannons(struct Sprite *sprite);
 static void Anim_FilmTwoCannonsBack(struct Sprite *sprite);
 static void Anim_FilmAnton(struct Sprite *sprite);
 static void Anim_FilmAntonBack(struct Sprite *sprite);
+static void Anim_FilmEgo(struct Sprite *sprite);
+static void Anim_FilmTrunk(struct Sprite *sprite);
+static void Anim_FilmTrunkBack(struct Sprite *sprite);
 static void Anim_ShakeGlowPurple_Slow(struct Sprite *sprite);
 
 static void WaitAnimEnd(struct Sprite *sprite);
@@ -420,6 +423,9 @@ static void (*const sMonAnimFunctions[])(struct Sprite *sprite) =
     [ANIM_FILM_TWO_CANNONS_BACK]             = Anim_FilmTwoCannonsBack,
     [ANIM_FILM_ANTON]                        = Anim_FilmAnton,
     [ANIM_FILM_ANTON_BACK]                   = Anim_FilmAntonBack,
+    [ANIM_FILM_EGO]                          = Anim_FilmEgo,
+    [ANIM_FILM_TRUNK]                        = Anim_FilmTrunk,
+    [ANIM_FILM_TRUNK_BACK]                   = Anim_FilmTrunkBack,
 };
 
 // Each back anim set has 3 possible animations depending on nature
@@ -455,6 +461,7 @@ static const u8 sBackAnimationIds[] =
     [(BACK_ANIM_FILM_SPIDANTULA - 1) * 3]         = ANIM_FILM_SPIDANTULA_BACK, ANIM_FILM_SPIDANTULA_BACK, ANIM_FILM_SPIDANTULA_BACK,
     [(BACK_ANIM_FILM_TWO_CANNONS - 1) * 3]        = ANIM_FILM_TWO_CANNONS_BACK, ANIM_FILM_TWO_CANNONS_BACK, ANIM_FILM_TWO_CANNONS_BACK,
     [(BACK_ANIM_FILM_ANTON - 1) * 3]              = ANIM_FILM_ANTON_BACK, ANIM_FILM_ANTON_BACK, ANIM_FILM_ANTON_BACK,
+    [(BACK_ANIM_FILM_TRUNK - 1) * 3]              = ANIM_FILM_TRUNK_BACK, ANIM_FILM_TRUNK_BACK, ANIM_FILM_TRUNK_BACK,
 };
 
 static const union AffineAnimCmd sMonAffineAnim_0[] =
@@ -5436,6 +5443,38 @@ static void Anim_FilmAntonBack(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmAntonBack_Gfx, sFilmAntonSteps);
 }
 
+// EGO is a smiling man first
+static const u32 sFilmEgo_Gfx[] = INCGFX_U32("graphics/pokemon/minior/ego/film.png", ".4bpp");
+static const struct FilmStep sFilmEgoSteps[] =
+{
+    {0, 50}, {1, 7}, {0, 5}, {1, 8}, {2, 8}, {3, 8, 1}, {4, 10, 2}, {5, 26, 2}, {6, 7}, {7, 7}, {8, 7}, {7, 7},
+    {8, 0},
+};
+
+static void Anim_FilmEgo(struct Sprite *sprite)
+{
+    PlayFilmStrip(sprite, sFilmEgo_Gfx, sFilmEgoSteps);
+}
+
+// TRUNK grows from a twig
+static const u32 sFilmTrunk_Gfx[] = INCGFX_U32("graphics/pokemon/sudowoodo/trunk/film.png", ".4bpp");
+static const u32 sFilmTrunkBack_Gfx[] = INCGFX_U32("graphics/pokemon/sudowoodo/trunk/film_back.png", ".4bpp");
+static const struct FilmStep sFilmTrunkSteps[] =
+{
+    {0, 24}, {1, 14}, {2, 24}, {3, 7, 1}, {2, 4}, {3, 9, 1}, {4, 26, 2}, {5, 8}, {6, 8}, {5, 8},
+    {6, 0},
+};
+
+static void Anim_FilmTrunk(struct Sprite *sprite)
+{
+    PlayFilmStrip(sprite, sFilmTrunk_Gfx, sFilmTrunkSteps);
+}
+
+static void Anim_FilmTrunkBack(struct Sprite *sprite)
+{
+    PlayFilmStrip(sprite, sFilmTrunkBack_Gfx, sFilmTrunkSteps);
+}
+
 // The player's POKeMON have a single picture from behind. When a film starts on another one, this is what leaves the ball
 const u32 *GetBackFilmFirstPicture(enum Species species)
 {
@@ -5445,6 +5484,8 @@ const u32 *GetBackFilmFirstPicture(enum Species species)
         return sFilmTwoCannonsBack_Gfx;
     if (gSpeciesInfo[species].backAnimId == BACK_ANIM_FILM_ANTON)
         return sFilmAntonBack_Gfx;
+    if (gSpeciesInfo[species].backAnimId == BACK_ANIM_FILM_TRUNK)
+        return sFilmTrunkBack_Gfx;
     return NULL;
 }
 
@@ -5498,6 +5539,8 @@ bool32 DoesMonEnterOnSecondPicture(enum Species species)
     case ANIM_FILM_SPIDANTULA:
     case ANIM_FILM_TWO_CANNONS:
     case ANIM_FILM_ANTON:
+    case ANIM_FILM_EGO:
+    case ANIM_FILM_TRUNK:
         return TRUE;
     default:
         return FALSE;

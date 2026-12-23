@@ -1,4 +1,5 @@
 RustboroCity_House1_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, QuillQuest_HouseOnTransition
 	.byte 0
 
 RustboroCity_House1_EventScript_Trader::
@@ -24,10 +25,6 @@ RustboroCity_House1_EventScript_NotRequestedMon::
 RustboroCity_House1_EventScript_TradeCompleted::
 	msgbox RustboroCity_House1_Text_AnyPokemonCanBeCute, MSGBOX_DEFAULT
 	release
-	end
-
-RustboroCity_House1_EventScript_Hiker::
-	msgbox RustboroCity_House1_Text_AllSortsOfPlaces, MSGBOX_NPC
 	end
 
 RustboroCity_House1_Text_IllTradeIfYouWant:
@@ -58,9 +55,4 @@ RustboroCity_House1_Text_AnyPokemonCanBeCute:
 	.string "player apart. Then he put it back\l"
 	.string "together, and now it flies.\p"
 	.string "How's TWIG? Still TWIG?$"
-
-RustboroCity_House1_Text_AllSortsOfPlaces:
-	.string "QUILL says he's been to space. He\n"
-	.string "also says his dad is a planet.\p"
-	.string "I just nod.$"
 

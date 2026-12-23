@@ -7523,6 +7523,15 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_GBA_STYLE_SPECIES_ICONS
 #if P_FOOTPRINTS
     const u8 gMonFootprint_Sudowoodo[] = INCGFX_U8("graphics/pokemon/sudowoodo/footprint.png", ".1bpp");
+    // Registones: TRUNK
+    const u32 gMonFrontPic_Trunk[] = INCGFX_U32("graphics/pokemon/sudowoodo/trunk/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Trunk[] = INCGFX_U16("graphics/pokemon/sudowoodo/trunk/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Trunk[] = INCGFX_U32("graphics/pokemon/sudowoodo/trunk/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Trunk[] = INCGFX_U16("graphics/pokemon/sudowoodo/trunk/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Trunk[] = INCGFX_U8("graphics/pokemon/sudowoodo/trunk/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_Trunk[] = INCGFX_COMP("graphics/pokemon/sudowoodo/trunk/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u16 gOverworldPalette_Trunk[] = INCGFX_U16("graphics/pokemon/sudowoodo/trunk/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_Trunk[] = INCGFX_U16("graphics/pokemon/sudowoodo/trunk/overworld_shiny.pal", ".gbapal");
 #endif //P_FOOTPRINTS
 #if OW_POKEMON_OBJECT_EVENTS
     const u32 gObjectEventPic_Sudowoodo[] = INCGFX_COMP("graphics/pokemon/sudowoodo/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -22592,6 +22601,12 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //P_FAMILY_TYPE_NULL
 
 #if P_FAMILY_MINIOR
+    // Registones: EGO
+    const u32 gMonFrontPic_Ego[] = INCGFX_U32("graphics/pokemon/minior/ego/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Ego[] = INCGFX_U16("graphics/pokemon/minior/ego/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Ego[] = INCGFX_U32("graphics/pokemon/minior/ego/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Ego[] = INCGFX_U16("graphics/pokemon/minior/ego/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Ego[] = INCGFX_U8("graphics/pokemon/minior/ego/icon.png", ".4bpp.rlfast");
     const u32 gMonFrontPic_MiniorMeteor[] = INCGFX_U32("graphics/pokemon/minior/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_MiniorMeteor[] = INCGFX_U16("graphics/pokemon/minior/normal.pal", ".gbapal");
     const u32 gMonBackPic_MiniorMeteor[] = INCGFX_U32("graphics/pokemon/minior/back.png", ".4bpp.smol");

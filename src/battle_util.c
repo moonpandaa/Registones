@@ -3360,6 +3360,15 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 }
             }
             break;
+        case ABILITY_GRAVITY_WELL: // Registones: EGO is a planet
+            if (shouldAbilityTrigger && !(gFieldStatuses & STATUS_FIELD_GRAVITY))
+            {
+                gFieldStatuses |= STATUS_FIELD_GRAVITY;
+                gFieldTimers.gravityTimer = 8;
+                BattleScriptCall(BattleScript_GravityWellActivates);
+                effect++;
+            }
+            break;
         case ABILITY_TINY_TARGET: // Registones: ANTON shrinks
             if (shouldAbilityTrigger && CompareStat(battler, STAT_EVASION, MAX_STAT_STAGE, CMP_LESS_THAN, gLastUsedAbility))
             {
@@ -3612,6 +3621,14 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     gBattleMons[battler].volatiles.momentum++;
                     gBattleScripting.battler = battler;
                     BattleScriptCall(BattleScript_UnstoppableActivates);
+                    effect++;
+                }
+                break;
+            case ABILITY_DEEP_ROOTS: // Registones: TRUNK grows back
+                if (!IsBattlerAtMaxHp(battler) && !gBattleMons[battler].volatiles.healBlockTimer)
+                {
+                    SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+                    BattleScriptCall(BattleScript_AbilityHpHeal);
                     effect++;
                 }
                 break;

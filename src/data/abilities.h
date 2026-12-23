@@ -2734,4 +2734,18 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Raises evasion on entry."),
         .aiRating = 8,
     },
+
+    [ABILITY_GRAVITY_WELL] =
+    {
+        .name = _("Gravity Well"),
+        .description = COMPOUND_STRING("Makes gravity heavy on entry."),
+        .aiRating = 7,
+    },
+
+    [ABILITY_DEEP_ROOTS] =
+    {
+        .name = _("Deep Roots"),
+        .description = COMPOUND_STRING("Regrows a little every turn."),
+        .aiRating = 8,
+    },
 };

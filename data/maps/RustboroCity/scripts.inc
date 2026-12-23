@@ -1,11 +1,17 @@
 RustboroCity_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, RustboroCity_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RustboroCity_OnFrame
 	.byte 0
 
+RustboroCity_OnLoad:
+	call QuillQuest_EventScript_ShipIsSolid @ Registones
+	end
+
 RustboroCity_OnTransition:
 	setflag FLAG_VISITED_RUSTBORO_CITY
 	call Gala_EventScript_PlaceTheDoor
+	call QuillQuest_EventScript_PlaceShip
 	call Common_EventScript_SetupRivalGfxId
 	call_if_eq VAR_RUSTBORO_CITY_STATE, 6, RustboroCity_EventScript_HideMapNamePopup
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
@@ -26,6 +32,7 @@ RustboroCity_EventScript_HideMapNamePopup::
 	return
 
 RustboroCity_OnFrame:
+	map_script_2 VAR_TEMP_9, 1, QuillQuest_EventScript_ItLands
 	map_script_2 VAR_RUSTBORO_CITY_STATE, 6, RustboroCity_EventScript_ScientistAddMatchCall
 	.2byte 0
 

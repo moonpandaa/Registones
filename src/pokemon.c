@@ -5203,6 +5203,10 @@ u16 GetBattleBGM(void)
                 return MUS_VS_TRAINER;
         }
     }
+    else if (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES) == SPECIES_EGO)
+    {
+        return MUS_RS_VS_EGO;
+    }
     else
     {
         if (GetCurrentRegion() == REGION_KANTO)

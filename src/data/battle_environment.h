@@ -825,6 +825,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_CORE] =
+    {
+        .name = _("Inside Ego"),
+        .naturePower = MOVE_POWER_GEM,
+        .secretPowerAnimation = gBattleAnimMove_AncientPower,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_ROCK,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceCore),
+        .palette = gBattleEnvironmentPalette_PlaceCore,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     [BATTLE_ENVIRONMENT_ROOM] =
     {
         .name = _("Indoors"),

@@ -3201,13 +3201,17 @@ static void LaunchKOAnimation(enum BattlerId battlerId, u16 animId, bool32 isFro
     enum Species species = GetBattlerVisualSpecies(battlerId);
     u32 spriteId = gBattlerSpriteIds[battlerId];
 
+    bool32 isFilm = DoesMonEnterOnSecondPicture(species) || gSpeciesInfo[species].frontAnimId == ANIM_FILM_REGITIME;
+
+    if (isFilm) // Registones: the entry films are for entering only
+        animId = ANIM_V_SQUISH_AND_BOUNCE;
     gBattleStruct->battlerKOAnimsRunning++;
 
     if (isFront)
     {
         LaunchAnimationTaskForFrontSprite(&gSprites[spriteId], animId);
 
-        if (HasTwoFramesAnimation(species))
+        if (!isFilm && HasTwoFramesAnimation(species))
             StartSpriteAnim(&gSprites[spriteId], 1);
     }
     else
