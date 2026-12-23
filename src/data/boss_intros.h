@@ -1185,8 +1185,7 @@ static const u32 sMoveTheVoid11[] = INCGFX_U32("graphics/boss_intros/move_the_vo
 static const u32 sMoveTheVoid12[] = INCGFX_U32("graphics/boss_intros/move_the_void_12.png", ".4bpp.smol");
 static const u32 sMoveTheVoid13[] = INCGFX_U32("graphics/boss_intros/move_the_void_13.png", ".4bpp.smol");
 static const u32 sMoveTheVoid14[] = INCGFX_U32("graphics/boss_intros/move_the_void_14.png", ".4bpp.smol");
-static const u32 sMoveTheVoid15[] = INCGFX_U32("graphics/boss_intros/move_the_void_15.png", ".4bpp.smol");
-static const u32 *const sFramesTheVoid[] = {sMoveTheVoid1, sMoveTheVoid2, sMoveTheVoid3, sMoveTheVoid4, sMoveTheVoid5, sMoveTheVoid6, sMoveTheVoid7, sMoveTheVoid8, sMoveTheVoid9, sMoveTheVoid10, sMoveTheVoid11, sMoveTheVoid12, sMoveTheVoid13, sMoveTheVoid14, sMoveTheVoid15};
+static const u32 *const sFramesTheVoid[] = {sMoveTheVoid1, sMoveTheVoid2, sMoveTheVoid3, sMoveTheVoid4, sMoveTheVoid5, sMoveTheVoid6, sMoveTheVoid7, sMoveTheVoid8, sMoveTheVoid9, sMoveTheVoid10, sMoveTheVoid11, sMoveTheVoid12, sMoveTheVoid13, sMoveTheVoid14};
 static const struct BossFrame sStepsTheVoid[] =
 {
     {5, 20},
@@ -1220,12 +1219,10 @@ static const struct BossFrame sCardTheVoid[] =
     {12, 14, SE_M_NIGHTMARE, CARD_ERASE},
     {12, 18},
     {14, 6},
-    {12, 20},
-    {14, 5},
-    {12, 6},
-    {14, 5},
-    {15, 14},
-    {BOSS_LOOP, 22},
+    {12, 12},
+    {14, 6},
+    {12, 14},
+    {BOSS_LOOP, 18},
 };
 static const u32 sMoveVictor1[] = INCGFX_U32("graphics/boss_intros/move_victor_1.png", ".4bpp.smol");
 static const u32 sMoveVictor2[] = INCGFX_U32("graphics/boss_intros/move_victor_2.png", ".4bpp.smol");
