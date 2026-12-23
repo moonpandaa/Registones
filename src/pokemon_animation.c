@@ -5393,12 +5393,12 @@ static void Anim_FilmSpidantulaBack(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmSpidantulaBack_Gfx, sFilmSpidantulaSteps);
 }
 
-// ARMAROUGE's last stage aims both arms and charges them, blue
+// ARMAROUGE's last stage leaves the ball with plain arms. His cannons snap shut around them and charge up, blue
 static const u32 sFilmTwoCannons_Gfx[] = INCGFX_U32("graphics/pokemon/armarouge/mark_ii/film.png", ".4bpp");
 static const u32 sFilmTwoCannonsBack_Gfx[] = INCGFX_U32("graphics/pokemon/armarouge/mark_ii/film_back.png", ".4bpp");
 static const struct FilmStep sFilmTwoCannonsSteps[] =
 {
-    {0, 14}, {1, 6}, {2, 5}, {1, 4}, {2, 5}, {3, 5, 1}, {2, 3, 1}, {3, 6, 1}, {4, 5, 1}, {3, 4, 1}, {4, 5, 2}, {3, 3, 2}, {4, 9, 2}, {5, 6}, {6, 8},
+    {0, 18}, {1, 6}, {2, 4}, {3, 6, 2}, {4, 4}, {5, 4}, {4, 3}, {5, 4}, {6, 5, 1}, {7, 4, 1}, {6, 3, 1}, {7, 9, 2}, {8, 6}, {9, 8},
     {0, 0},
 };
 
