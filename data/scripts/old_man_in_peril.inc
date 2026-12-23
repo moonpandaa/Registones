@@ -276,7 +276,7 @@ OldManInPeril_Text_ExpoCityThanks:
 OldManInPeril_Text_Harbourton:
 	.string "There's an old man in this crate.\n"
 	.string "He's wearing sunglasses.\p"
-	.string "OLD MAN: Psst! Is this PACIFIDLOG?\n"
+	.string "OLD MAN: Psst! Is this ATLANTIS?\n"
 	.string "The ticket was four thousand!\p"
 	.string "This was only TWO!\p"
 	.string "Open the crate?$"

@@ -18372,62 +18372,74 @@ IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Roar
 
 === TRAINER_STEVEN ===
-Name: STEVEN
-Class: Rival
-Pic: Steven
+Name: MR. TIMELY
+Class: Champion
+Pic: Nathaniel
 Gender: Male
 Music: Male
-Items: Full Restore / Full Restore / Full Restore / Full Restore
+Items: Full Restore / Full Restore
 Double Battle: No
-AI: Basic Trainer
+AI: Smart Trainer / Ace Pokemon
 
-Skarmory
-Level: 77
+Slowking @ Leftovers
+Level: 72
+Ability: Own Tempo
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Toxic
-- Aerial Ace
-- Spikes
-- Steel Wing
+Quiet Nature
+- Trick Room
+- Scald
+- Psyshock
+- Slack Off
 
-Claydol
-Level: 75
+Aerodactyl
+Level: 72
+Ability: Rock Head
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Reflect
-- Light Screen
-- Ancient Power
+Jolly Nature
+- Dual Wingbeat
+- Stone Edge
+- Crunch
 - Earthquake
 
-Aggron
-Level: 76
+Porygon-Z
+Level: 73
+Ability: Adaptability
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Thunder
-- Earthquake
-- Solar Beam
+Modest Nature
+- Tri Attack
+- Thunderbolt
+- Ice Beam
+- Nasty Plot
+
+Kingdra
+Level: 73
+Ability: Swift Swim
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Hydro Pump
+- Dragon Pulse
+- Ice Beam
+- Rain Dance
+
+Roaring Moon
+Level: 74
+Ability: Protosynthesis
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
 - Dragon Claw
+- Crunch
+- Acrobatics
+- Dragon Dance
 
-Cradily
-Level: 76
+Celebi @ Lum Berry
+Level: 75
+Ability: Natural Cure
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Ancient Power
-- Ingrain
-- Confuse Ray
-
-Armaldo
-Level: 76
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Water Pulse
-- Ancient Power
-- Aerial Ace
-- Slash
-
-Metagross @ Sitrus Berry
-Level: 78
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
+Timid Nature
+- Leaf Storm
 - Psychic
-- Meteor Mash
-- Shadow Ball
+- Earth Power
+- Recover
 
 === TRAINER_ANABEL ===
 Name: ANABEL

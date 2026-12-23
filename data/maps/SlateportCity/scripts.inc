@@ -1179,15 +1179,12 @@ SlateportCity_Text_OhPlayerWeMadeDiscovery:
 	.string "that's said to have been long extinct.$"
 
 SlateportCity_Text_AquaWillAssumeControlOfSubmarine:
-	.string "Fufufu…\n"
-	.string "CAPT. STERN, I presume.\p"
-	.string "We of the BLACK HAND will assume\n"
-	.string "control of your submarine!\p"
-	.string "Your objections are meaningless!\n"
-	.string "We expect your total cooperation!\p"
-	.string "Fufufu…\n"
-	.string "Just watch and learn what TEAM\l"
-	.string "AQUA has planned!$"
+	.string "Good evening. CAPT. STERN, I presume.\p"
+	.string "I'm MAJOR STRIKE. I'll be taking your\n"
+	.string "SUBMARINE. I brought a paper that says\l"
+	.string "so.\p"
+	.string "Please don't argue. I'd have to stop\n"
+	.string "smiling.$"
 
 SlateportCity_Text_SternWhatWasAllThat:
 	.string "CAPT. STERN: What was that all about?\p"

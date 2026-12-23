@@ -182,9 +182,9 @@ static const u8 sText_SpaceSeconds[] = _(" seconds");
 static const u8 sText_SpaceTimes[] = _(" time(s)");
 
 static const u8 sText_Wallace[] = _("NATHANIEL");
-static const u8 sText_Steven[] = _("STEVEN");
-static const u8 sText_Brawly[] = _("BRAWLY");
-static const u8 sText_Winona[] = _("WINONA");
+static const u8 sText_Steven[] = _("MR. TIMELY");
+static const u8 sText_Brawly[] = _("ERIK");
+static const u8 sText_Winona[] = _("SCARLET");
 static const u8 sText_Phoebe[] = _("HELA");
 static const u8 sText_Glacia[] = _("ROTRON");
 
@@ -754,6 +754,18 @@ void MauvilleGymSetDefaultBarriers(void)
 }
 
 // Presses all switches and deactivates all beams.
+// Registones: someone turns into something else in front of you. VAR_0x8004 = local id, VAR_0x8005 = OBJ_EVENT_GFX_*
+void ChangeObjectLook(void)
+{
+    u32 id = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (id < OBJECT_EVENTS_COUNT)
+    {
+        ObjectEventSetGraphicsId(&gObjectEvents[id], gSpecialVar_0x8005);
+        ObjectEventTurn(&gObjectEvents[id], gObjectEvents[id].facingDirection); // draws the new picture right away
+    }
+}
+
 // Registones: the light of the SPACE STONE burns the mask off. VAR_0x8004 = his local id
 void SchmidtLosesHisFace(void)
 {

@@ -680,3 +680,4 @@ gSpecials::
 	def_special TakePupilBack
 	def_special HideSignalMap
 	def_special SchmidtLosesHisFace
+	def_special ChangeObjectLook

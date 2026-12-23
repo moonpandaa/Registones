@@ -165,6 +165,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Eddy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Otto;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Schmidt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtUnmasked;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddyEarly;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddyTouched;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Venom;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Timely;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tony;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Ben;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Jonny;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JonnyFire;
@@ -788,6 +793,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OTTO] = &gObjectEventGraphicsInfo_Otto,
     [OBJ_EVENT_GFX_SCHMIDT] = &gObjectEventGraphicsInfo_Schmidt,
     [OBJ_EVENT_GFX_SCHMIDT_UNMASKED] = &gObjectEventGraphicsInfo_SchmidtUnmasked,
+    [OBJ_EVENT_GFX_EDDY_EARLY] = &gObjectEventGraphicsInfo_EddyEarly,
+    [OBJ_EVENT_GFX_EDDY_TOUCHED] = &gObjectEventGraphicsInfo_EddyTouched,
+    [OBJ_EVENT_GFX_VENOM] = &gObjectEventGraphicsInfo_Venom,
+    [OBJ_EVENT_GFX_TIMELY] = &gObjectEventGraphicsInfo_Timely,
+    [OBJ_EVENT_GFX_TONY] = &gObjectEventGraphicsInfo_Tony,
     [OBJ_EVENT_GFX_BEN] = &gObjectEventGraphicsInfo_Ben,
     [OBJ_EVENT_GFX_JONNY] = &gObjectEventGraphicsInfo_Jonny,
     [OBJ_EVENT_GFX_JONNY_FIRE] = &gObjectEventGraphicsInfo_JonnyFire,

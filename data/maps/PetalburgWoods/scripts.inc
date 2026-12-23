@@ -331,7 +331,7 @@ PetalburgWoods_Text_IWasGoingToAmbushYou:
 	.string "I got sick of waiting, so here I am!$"
 
 PetalburgWoods_Text_HandOverThosePapers:
-	.string "You. DEVON RESEARCHER.\p"
+	.string "You. TONY TECH RESEARCHER.\p"
 	.string "The plans for the STONE SCANNER.\n"
 	.string "Give them to me.$"
 
@@ -382,7 +382,7 @@ PetalburgWoods_Text_ThatWasAwfullyClose:
 PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
 	.string "It said they want something\n"
 	.string "in EXPO CITY…\p"
-	.string "That's where DEVON is!\n"
+	.string "That's where TONY TECH is!\n"
 	.string "I have to warn everyone!$"
 
 PetalburgWoods_Text_ICantBeWastingTime:

@@ -475,6 +475,11 @@ enum
     OBJ_EVENT_GFX_OTTO, // Registones: the Blacklist
     OBJ_EVENT_GFX_SCHMIDT, // Registones: the Blacklist
     OBJ_EVENT_GFX_SCHMIDT_UNMASKED, // Registones: the Blacklist
+    OBJ_EVENT_GFX_EDDY_EARLY, // Registones: EDDY earlier in the story
+    OBJ_EVENT_GFX_EDDY_TOUCHED, // Registones: EDDY earlier in the story
+    OBJ_EVENT_GFX_VENOM, // Registones: EDDY earlier in the story
+    OBJ_EVENT_GFX_TIMELY, // Registones: people from the story
+    OBJ_EVENT_GFX_TONY, // Registones: people from the story
     OBJ_EVENT_GFX_BEN, // Registones: the crew
     OBJ_EVENT_GFX_JONNY, // Registones: the crew
     OBJ_EVENT_GFX_JONNY_FIRE, // Registones: the crew
@@ -739,6 +744,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_OTTO                       0x11AC
 #define OBJ_EVENT_PAL_TAG_SCHMIDT                    0x11AD
 #define OBJ_EVENT_PAL_TAG_SCHMIDT_UNMASKED           0x11AE
+#define OBJ_EVENT_PAL_TAG_EDDY_EARLY                 0x11AF
+#define OBJ_EVENT_PAL_TAG_EDDY_TOUCHED               0x11B0
+#define OBJ_EVENT_PAL_TAG_VENOM                      0x11B1
+#define OBJ_EVENT_PAL_TAG_TIMELY                     0x11B2
+#define OBJ_EVENT_PAL_TAG_TONY                       0x11B3
 // Registones: the crew
 #define OBJ_EVENT_PAL_TAG_BEN                        0x11A2
 #define OBJ_EVENT_PAL_TAG_JONNY                      0x11A3

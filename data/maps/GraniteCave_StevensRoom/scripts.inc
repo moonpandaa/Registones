@@ -154,43 +154,41 @@ GraniteCave_StevensRoom_Movement_PlayerApproach:
 	step_end
 
 GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
-	.string "Incredible… I heard the whole\n"
-	.string "cave shaking from outside.\p"
-	.string "My name is STEVEN.\n"
-	.string "I study rare stones.\p"
-	.string "That stone you're holding…\n"
-	.string "I've never seen energy like it.\p"
-	.string "Keep it safe. Those hooded\n"
-	.string "creatures will want it back.\p"
-	.string "Oh?\n"
-	.string "A LETTER for me?$"
+	.string "There it goes. The whole cave shook.\n"
+	.string "Right on time.\p"
+	.string "Hello, {PLAYER}. No, we haven't met. Not\n"
+	.string "in that order.\p"
+	.string "MR. TIMELY. I study stones, and the\n"
+	.string "trouble that comes looking for them.\p"
+	.string "That's the POWER STONE you're holding.\n"
+	.string "Keep it close. Those creatures will\l"
+	.string "want it back.\p"
+	.string "And you have a LETTER for me.$"
 
 GraniteCave_StevensRoom_Text_ThankYouTakeThis:
-	.string "STEVEN: Okay, thank you.\p"
-	.string "You went through all this trouble to\n"
-	.string "deliver that. I need to thank you.\p"
-	.string "Let me see…\n"
-	.string "I'll give you this TM.\p"
-	.string "It contains my favorite move,\n"
-	.string "STEEL WING.$"
+	.string "MR. TIMELY: “How did you know about the\n"
+	.string "robbery?” Ha! He underlined it four\l"
+	.string "times.\p"
+	.string "Tell him he'll work it out in about six\n"
+	.string "years. He'll be furious.\p"
+	.string "And this is for you. It's a TM for STEEL\n"
+	.string "WING.$"
 
 GraniteCave_StevensRoom_Text_CouldBecomeChampionLetsRegister:
-	.string "STEVEN: Your POKéMON appear quite\n"
-	.string "capable.\p"
-	.string "If you keep training, you could even\n"
-	.string "become the CHAMPION of the POKéMON\l"
-	.string "LEAGUE one day. That's what I think.\p"
-	.string "I know, since we've gotten to know each\n"
-	.string "other, let's register one another in\l"
-	.string "our POKéNAVS.\p"
+	.string "MR. TIMELY: You know, you could stand in\n"
+	.string "front of the CHAMPION one day.\p"
+	.string "I have a very good feeling about it.\p"
+	.string "Let's register each other in our\n"
+	.string "POKéNAVS. You'll need to call me… twice,\l"
+	.string "I think.\p"
 	.string "… … … … … …$"
 
 GraniteCave_StevensRoom_Text_RegisteredSteven:
-	.string "Registered STEVEN\n"
-	.string "in the POKéNAV.$"
+	.string "Registered MR. TIMELY in the POKéNAV.$"
 
 GraniteCave_StevensRoom_Text_IveGotToHurryAlong:
-	.string "Now, I've got to hurry along.$"
+	.string "I have to run. I'm late for something\n"
+	.string "that happened yesterday.$"
 
 GraniteCave_StevensRoom_Text_OhBagIsFull:
 	.string "Oh, your BAG is full…\n"

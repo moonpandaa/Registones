@@ -18,16 +18,15 @@ GraniteCave_1F_EventScript_ReceivedFlash::
 	end
 
 GraniteCave_1F_Text_GetsDarkAheadHereYouGo:
-	.string "Hey, you.\n"
-	.string "It gets awfully dark ahead.\l"
+	.string "Hey, you. It gets awfully dark ahead.\n"
 	.string "It'll be tough trying to explore.\p"
-	.string "That guy who came by earlier…\n"
-	.string "STEVEN, I think it was.\p"
-	.string "He knew how to use FLASH, so he ought\n"
-	.string "to be all right, but…\p"
-	.string "Well, for us HIKERS, helping out those\n"
-	.string "that we meet is our motto.\p"
-	.string "Here you go, I'll pass this on to you.$"
+	.string "A man with a pocket watch came by\n"
+	.string "earlier. MR. TIMELY, he said.\p"
+	.string "He walked in without a light, like he\n"
+	.string "knew where every rock was.\p"
+	.string "Well, us HIKERS help out anybody we\n"
+	.string "meet. Here you go, I'll pass this on to\l"
+	.string "you.$"
 
 GraniteCave_1F_Text_ExplainFlash:
 	.string "Teach that hidden move FLASH to\n"

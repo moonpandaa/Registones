@@ -445,15 +445,10 @@ SlateportCity_Harbor_Text_SameThugsTriedToRobAtMuseum:
 	.string "the STONE SCANNER at the MUSEUM.$"
 
 SlateportCity_Harbor_Text_ArchieYouAgainHideoutInLilycove:
-	.string "ARCHIE: Oh?\n"
-	.string "Not you again…\p"
-	.string "You are tenacious to track us here,\n"
-	.string "that much I will give you.\p"
-	.string "But now…\n"
-	.string "No one can stop us! No one!\p"
-	.string "Or, will you follow us back to our\n"
-	.string "HIDEOUT in SALEM CITY?\p"
-	.string "Fwahahahaha…$"
+	.string "MAJOR STRIKE: A witness. And such a\n"
+	.string "young one.\p"
+	.string "You didn't see a SUBMARINE today, kid.\n"
+	.string "That's an order.$"
 
 SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine:
 	.string "CAPT. STERN: A MAJOR walked in here with\n"

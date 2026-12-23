@@ -356,62 +356,61 @@ Route120_EventScript_Callie::
 	end
 
 Route120_Text_StevenGreeting:
-	.string "STEVEN: Hm? {PLAYER}{KUN}, hi.\n"
-	.string "It's been a while.\p"
-	.string "There's something here that you can't\n"
-	.string "see, right?\p"
-	.string "Now, if I were to use this device on\n"
-	.string "the invisible obstacle…\p"
-	.string "No, no. Rather than describing it,\n"
-	.string "I should just show you.\l"
-	.string "That would be more fun.\p"
-	.string "{PLAYER}{KUN}, are your POKéMON ready for\n"
-	.string "battle?$"
+	.string "MR. TIMELY: {PLAYER}. Four minutes\n"
+	.string "early! That's new.\p"
+	.string "There's something on this bridge that\n"
+	.string "you can't see.\p"
+	.string "I could tell you what it is, but the look\n"
+	.string "on your face is my favorite part.\p"
+	.string "Is your team ready for a battle?$"
 
 Route120_Text_StevenIllWaitHere:
-	.string "STEVEN: No?\p"
-	.string "I'll wait here, so you can get ready.$"
+	.string "MR. TIMELY: No? Take your time. I have\n"
+	.string "plenty.$"
 
 Route120_Text_StevenReadyForBattle:
-	.string "STEVEN: {PLAYER}{KUN}, are your POKéMON\n"
-	.string "ready for battle?$"
+	.string "MR. TIMELY: Is your team ready for a\n"
+	.string "battle?$"
 
 Route120_Text_StevenShowMeYourPower:
-	.string "STEVEN: {PLAYER}{KUN}, show me your true\n"
-	.string "power as a TRAINER!$"
+	.string "MR. TIMELY: Good. Watch the empty spot.\n"
+	.string "Three, two…$"
 
 Route120_Text_StevenUsedDevonScope:
-	.string "STEVEN used the DEVON SCOPE.\p"
+	.string "MR. TIMELY used the TECH SCOPE.\p"
 	.string "An invisible POKéMON became completely\n"
 	.string "visible!\p"
 	.string "The startled POKéMON attacked!$"
 
 Route120_Text_StevenGiveDevonScope:
-	.string "STEVEN: I see…\n"
-	.string "Your battle style is intriguing.\p"
-	.string "Your POKéMON have obviously grown\n"
-	.string "since I first met you in OAKTOWN.\p"
-	.string "I'd like you to have this\n"
-	.string "DEVON SCOPE.\p"
-	.string "Who knows, there may be other\n"
-	.string "concealed POKéMON.$"
+	.string "MR. TIMELY: There's the face! Worth the\n"
+	.string "walk.\p"
+	.string "Here, keep the TECH SCOPE. I borrowed\n"
+	.string "it from MR. TONY.\p"
+	.string "He hasn't noticed yet. He will on\n"
+	.string "Thursday.\p"
+	.string "There are more of those things around,\n"
+	.string "sitting where you'd swear there's\l"
+	.string "nothing.$"
 
 Route120_Text_StevenGoodbye:
-	.string "STEVEN: {PLAYER}{KUN}.\p"
-	.string "I enjoy seeing POKéMON and TRAINERS\n"
-	.string "who strive together.\p"
-	.string "I think you're doing great.\p"
-	.string "Well, let's meet again somewhere.$"
+	.string "MR. TIMELY: {PLAYER}. Your friend in the\n"
+	.string "blue coat? You get him back. It takes a\l"
+	.string "while.\p"
+	.string "That's all I'm allowed to say. I'm not\n"
+	.string "even allowed to say that.\p"
+	.string "The next time we meet, I'll be sitting\n"
+	.string "down.$"
 
 Kecleon_Text_SomethingUnseeable:
 	.string "Something unseeable is in the way.$"
 
 Kecleon_Text_WantToUseDevonScope:
 	.string "Something unseeable is in the way.\p"
-	.string "Want to use the DEVON SCOPE?$"
+	.string "Want to use the TECH SCOPE?$"
 
 Kecleon_Text_UseDevonScopeMonAttacked:
-	.string "{PLAYER} used the DEVON SCOPE.\p"
+	.string "{PLAYER} used the TECH SCOPE.\p"
 	.string "An invisible POKéMON became completely\n"
 	.string "visible!\p"
 	.string "The startled POKéMON attacked!$"

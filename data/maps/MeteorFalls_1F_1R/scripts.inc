@@ -64,6 +64,9 @@ MeteorFalls_1F_1R_EventScript_MagmaStealsMeteoriteScene::
 	waitse
 	msgbox MeteorFalls_1F_1R_Text_MeteoriteCracks, MSGBOX_DEFAULT
 	playse SE_M_TOXIC
+	setvar VAR_0x8004, LOCALID_METEOR_FALLS_ARCHIE
+	setvar VAR_0x8005, OBJ_EVENT_GFX_EDDY_TOUCHED
+	special ChangeObjectLook
 	waitse
 	msgbox MeteorFalls_1F_1R_Text_BeSeeingYouTeamAqua, MSGBOX_DEFAULT
 	closemessage

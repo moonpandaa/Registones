@@ -471,16 +471,16 @@ RusturfTunnel_Text_WhyCantTheyKeepDigging:
 	.string "… …\p"
 	.string "Why can't they keep digging?\n"
 	.string "Is the bedrock too hard?\p"
-	.string "My beloved awaits me in VERDANTURF\n"
-	.string "TOWN just beyond here…\p"
-	.string "If EXPO CITY and VERDANTURF were\n"
+	.string "My beloved awaits me in CAPE TOWN just\n"
+	.string "beyond here…\p"
+	.string "If EXPO CITY and CAPE TOWN were\n"
 	.string "joined by this tunnel, I could visit\l"
 	.string "her every day…\p"
 	.string "But this…\n"
 	.string "What am I to do?$"
 
 RusturfTunnel_Text_ToGetToVerdanturf:
-	.string "To get from EXPO CITY to VERDANTURF,\n"
+	.string "To get from EXPO CITY to CAPE TOWN,\n"
 	.string "you need to go to OAKTOWN, then pass\l"
 	.string "through HARBOURTON and QUEEN CITY…$"
 

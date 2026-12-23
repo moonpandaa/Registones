@@ -445,7 +445,7 @@ Route116_Text_RouteSignRustboro:
 
 Route116_Text_RusturfTunnelSign:
 	.string "RUSTURF TUNNEL\n"
-	.string "“Linking EXPO CITY and VERDANTURF\p"
+	.string "“Linking EXPO CITY and CAPE TOWN\p"
 	.string "“The tunnel project has been\n"
 	.string "canceled.”$"
 

@@ -1102,7 +1102,7 @@ MatchCall_PersonalizedText39::
 	.string "I just put on some suntan oil.\p"
 	.string "So my POKéNAV went whoopsy\n"
 	.string "out of my hand into the water!\p"
-	.string "But, boy, DEVON's POKéNAV is built\n"
+	.string "But, boy, TONY TECH's POKéNAV is built\n"
 	.string "tough. It survived that dunking!\p"
 	.string "Anyways, I'm busy sunbathing,\n"
 	.string "so let's chat another time.$"
@@ -2161,64 +2161,39 @@ MatchCall_Text_Flannery_PostRematch::
 	.string "better at training every time.$"
 
 MatchCall_Text_Winona_Preparing::
-	.string "WINONA: Hello, {PLAYER}!\p"
-	.string "Thanks to our battle, I've come\n"
-	.string "to understand my weak points!\p"
-	.string "When I reopen the GYM, I won't go\n"
-	.string "down in defeat again!$"
+	.string "SCHMIDT: This number is no longer in\n"
+	.string "use. Neither is the face.$"
 
 MatchCall_Text_Winona_PreparingPostGame::
-	.string "WINONA: You've done it, {PLAYER}!\p"
-	.string "News about the new CHAMPION\n"
-	.string "has reached us in ALPENWALD!\p"
-	.string "But… The next time we battle,\n"
-	.string "it's not going to end the same way.$"
+	.string "SCHMIDT: This number is no longer in\n"
+	.string "use. Neither is the face.$"
 
 MatchCall_Text_Winona_RematchReady::
-	.string "WINONA: Is this {PLAYER}?\n"
-	.string "Our GYM is back in operation!\p"
-	.string "We're waiting for you in ALPENWALD!$"
+	.string "SCHMIDT: You again. The bunker in\n"
+	.string "ALPENWALD is open. Bring the stone.$"
 
 MatchCall_Text_Winona_PostRematch::
-	.string "WINONA: {PLAYER}…\n"
-	.string "Though I have lost, my wings will\l"
-	.string "never break.\p"
-	.string "Yes, in exactly the same way that\n"
-	.string "you never lost sight of your dream.$"
+	.string "SCHMIDT: … … … He hung up.$"
 
 MatchCall_Text_TateLiza_Preparing::
-	.string "TATE: Oh! You're…\n"
-	.string "LIZA: {PLAYER}!\p"
-	.string "TATE: We're in training again…\n"
-	.string "LIZA: So we can reopen our GYM!\p"
-	.string "TATE: When our GYM is ready…\n"
-	.string "LIZA: When our GYM is ready…\p"
-	.string "TATE: A mark'll appear by our name…\n"
-	.string "LIZA: On the MATCH CALL list.$"
+	.string "SCARLET: {PLAYER}. It's quiet here now.\n"
+	.string "A good quiet.\p"
+	.string "I'm learning how to live in a house with\n"
+	.string "nobody pretending in it.$"
 
 MatchCall_Text_TateLiza_PreparingPostGame::
-	.string "TATE: {PLAYER}, congratulations!\n"
-	.string "LIZA: {PLAYER}, congratulations!\p"
-	.string "TATE: The two of us are…\n"
-	.string "LIZA: Still in training!\p"
-	.string "TATE: We need some more time, but…\n"
-	.string "LIZA: When our GYM is ready…\p"
-	.string "TATE: A mark'll appear by our name…\n"
-	.string "LIZA: On the MATCH CALL list.$"
+	.string "SCARLET: CHAMPION. The whole town\n"
+	.string "watched. In color!\p"
+	.string "I didn't make them clap. They just did.$"
 
 MatchCall_Text_TateLiza_RematchReady::
-	.string "TATE: {PLAYER}!\n"
-	.string "LIZA: {PLAYER}!\p"
-	.string "TATE: Our GYM is ready!\n"
-	.string "LIZA: Our GYM is ready!\p"
-	.string "TATE: Please come visit…\n"
-	.string "LIZA: WESTVILLE anytime!$"
+	.string "SCARLET: I'd like to battle again. A real\n"
+	.string "one this time, no show.\p"
+	.string "Come to WESTVILLE whenever you like.$"
 
 MatchCall_Text_TateLiza_PostRematch::
-	.string "TATE: {PLAYER}, the battle we had…\n"
-	.string "LIZA: Is an invaluable experience.\p"
-	.string "TATE: It would be nice if…\n"
-	.string "LIZA: We could all battle again!$"
+	.string "SCARLET: That was fun. I'd forgotten\n"
+	.string "the word for it.$"
 
 MatchCall_Text_Juan_Preparing::
 	.string "MAGNUS: You ran out of trainers to\n"
@@ -2226,28 +2201,18 @@ MatchCall_Text_Juan_Preparing::
 	.string "MAGNUS: …I'm flattered. Good night.$"
 
 MatchCall_Text_Juan_PreparingPostGame::
-	.string "JUAN: Fufu… {PLAYER}{KUN}…\n"
-	.string "You've finally achieved your goal.\p"
-	.string "My eye for appraising talent wasn't\n"
-	.string "mistaken…\p"
-	.string "I wish for another chance to meet\n"
-	.string "you, for you have scaled the peak\l"
-	.string "of power and prestige.$"
+	.string "MAGNUS: CHAMPION. I felt your TROPHIES\n"
+	.string "from here. All that metal, walking home.\p"
+	.string "I'm not proud. I'm only… nearby.$"
 
 MatchCall_Text_Juan_RematchReady::
-	.string "JUAN: Hoho… {PLAYER}{KUN}…\p"
-	.string "Our EISEN GYM has finally\n"
-	.string "reopened.\p"
-	.string "If you wish to see me, you are\n"
-	.string "welcome to visit anytime.$"
+	.string "MAGNUS: Come to EISEN CITY. I've been\n"
+	.string "bending the same spoon for a week.\p"
+	.string "I would like a better opponent.$"
 
 MatchCall_Text_Juan_PostRematch::
-	.string "JUAN: {PLAYER}{KUN}…\p"
-	.string "Like the finest music, the battles\n"
-	.string "we wage together strike chords\l"
-	.string "of inspiration in my heart…\p"
-	.string "When I close my eyes, I see visions\n"
-	.string "of you soaring with the melody…$"
+	.string "MAGNUS: You didn't flinch once. Remind\n"
+	.string "me never to tell you I noticed.$"
 
 MatchCall_Text_Sidney::
 	.string "CAIN: You want to fight again?\p"
@@ -2310,7 +2275,7 @@ MatchCall_Text_May4::
 	.string "JAMES: {PLAYER}{KUN}?\p"
 	.string "RUSTURF TUNNEL…\n"
 	.string "They named it that because it\l"
-	.string "joins EXPO CITY and VERDANTURF.$"
+	.string "joins EXPO CITY and CAPE TOWN.$"
 
 MatchCall_Text_May5::
 	.string "JAMES: {PLAYER}{KUN}, how are you?\p"
@@ -2383,7 +2348,7 @@ MatchCall_Text_Brendan4::
 	.string "JAMES: This voice… {PLAYER}?\p"
 	.string "They gave RUSTURF TUNNEL its name\n"
 	.string "because it joins EXPO CITY and\l"
-	.string "VERDANTURF.\p"
+	.string "CAPE TOWN.\p"
 	.string "Did you know that?$"
 
 MatchCall_Text_Brendan5::
@@ -2439,7 +2404,7 @@ MatchCall_Text_Wally2::
 MatchCall_Text_Wally3::
 	.string "WALLY: Oh, {PLAYER}!\p"
 	.string "I… I left my uncle's place in\n"
-	.string "VERDANTURF without telling anyone.\p"
+	.string "CAPE TOWN without telling anyone.\p"
 	.string "I wonder if he's furious with me…\p"
 	.string "{PLAYER}, you understand how\n"
 	.string "I feel, don't you?$"
@@ -2508,13 +2473,11 @@ MatchCall_Text_Scott3::
 
 MatchCall_Text_Scott4::
 	.string "SCOTT: Hi, {PLAYER}{KUN}!\p"
-	.string "I've been hearing about these odd\n"
-	.string "gangs being a nuisance.\p"
-	.string "BLACK HAND and BLACK HAND,\n"
-	.string "I think they were.\p"
-	.string "I would think there'd be some\n"
-	.string "skilled TRAINERS among them.\p"
-	.string "…But if they're thugs…$"
+	.string "I keep hearing about the BLACK HAND.\n"
+	.string "People cross the street when I say it\l"
+	.string "out loud!\p"
+	.string "I took a picture of one for you. It's\n"
+	.string "blurry. I was running.$"
 
 MatchCall_Text_Scott5::
 	.string "SCOTT: Oh, hi, {PLAYER}{KUN}.\p"
@@ -2579,10 +2542,11 @@ MatchCall_Text_Norman4::
 
 MatchCall_Text_Norman5::
 	.string "DAD: Oh, hi, {PLAYER}!\p"
-	.string "What's that? MAGMA EMBLEM?\n"
-	.string "I don't know what that's about.\p"
-	.string "But with a name like that, it may\n"
-	.string "be somehow linked to a volcano!$"
+	.string "DR. OTTO built a coffee machine with\n"
+	.string "the spare arms. It's the best coffee\l"
+	.string "I've ever had.\p"
+	.string "It also hugs you. You don't get a\n"
+	.string "choice.$"
 
 MatchCall_Text_Norman_Preparing::
 	.string "DAD: Hiyah! Haah! Dwah!\p"
@@ -2609,62 +2573,48 @@ MatchCall_Text_Norman_PostRematch::
 	.string "How much higher will you soar?$"
 
 MatchCall_Text_Steven1::
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
-	.string "Have you been to QUEEN CITY\n"
-	.string "already?\p"
-	.string "You should visit the BIKE SHOP\n"
-	.string "and get a MACH BIKE.\p"
-	.string "Then, try exploring the GRANITE\n"
-	.string "CAVE thoroughly.\p"
-	.string "You may make a new discovery\n"
-	.string "there.$"
+	.string "MR. TIMELY: {PLAYER}! That's one.\p"
+	.string "You went to all that trouble to see if\n"
+	.string "I'd pick up. I picked up before it rang.\p"
+	.string "You'll be in QUEEN CITY soon. When the\n"
+	.string "lights flicker, don't look up.$"
 
 MatchCall_Text_Steven2::
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
-	.string "I've met a lot of different\n"
-	.string "TRAINERS so far.\p"
-	.string "But you're one of a kind.\n"
-	.string "You're not like anyone else.$"
+	.string "MR. TIMELY: Hello, {PLAYER}. I've met a\n"
+	.string "lot of TRAINERS.\p"
+	.string "Most of them ask me who wins. You never\n"
+	.string "ask. I like that about you.$"
 
 MatchCall_Text_Steven3::
-	.string "STEVEN: Hi, {PLAYER}{KUN}!\p"
-	.string "When you're on an adventure with\n"
-	.string "your POKéMON, what do you think?\p"
-	.string "Do you consider them to be strong\n"
-	.string "partners?\p"
-	.string "Do you think of them as fun\n"
-	.string "companions?\p"
-	.string "Depending on how you think, your\n"
-	.string "adventure's significance changes.$"
+	.string "MR. TIMELY: A question, {PLAYER}. If you\n"
+	.string "could see the end of a story, would you\l"
+	.string "still read it?\p"
+	.string "I used to say yes very quickly.$"
 
 MatchCall_Text_Steven4::
-	.string "STEVEN: {PLAYER}{KUN}. I heard somebody\n"
+	.string "MR. TIMELY: {PLAYER}. I heard somebody\n"
 	.string "opened every cage in SALEM CITY.\p"
-	.string "Funny. I always thought that lab\n"
-	.string "would close on its own one day.\p"
-	.string "I suppose somebody had to walk in\n"
-	.string "and close it.$"
+	.string "Funny. I always thought that lab would\n"
+	.string "close on its own one day.\p"
+	.string "I suppose somebody had to walk in and\n"
+	.string "close it.$"
 
 MatchCall_Text_Steven5::
-	.string "STEVEN: Oh!\n"
-	.string "{PLAYER}{KUN}!\p"
-	.string "There's no need to talk.\n"
-	.string "It's past time for talking.\p"
-	.string "You have to believe in yourself\n"
-	.string "and do what's right.$"
+	.string "MR. TIMELY: Oh! {PLAYER}! I can't talk\n"
+	.string "now. You're about to need both hands.$"
 
 MatchCall_Text_Steven6::
 	.string "… … … … … …\p"
-	.string "STEVEN appears not to be getting\n"
-	.string "the call…$"
+	.string "It's ringing. You can hear another\n"
+	.string "phone ring at the same time, somewhere\l"
+	.string "far above you.$"
 
 MatchCall_Text_Steven7::
-	.string "STEVEN: {PLAYER}{KUN}… Congratulations\n"
-	.string "for entering the HALL OF FAME.\p"
-	.string "… … … … … …\n"
-	.string "… … … … … …\p"
-	.string "I hope we can meet again\n"
-	.string "somewhere!$"
+	.string "MR. TIMELY: {PLAYER}! CHAMPION!\p"
+	.string "I didn't know you were going to call.\n"
+	.string "The phone RANG, and I JUMPED!\p"
+	.string "Best call of my life. Do it again\n"
+	.string "sometime. Don't tell me when.$"
 
 MatchCall_Text_BirchRegisterCall:
 	.string "DR. RICHARDS: Oh, {PLAYER}{KUN}!\n"
@@ -2687,73 +2637,59 @@ MatchCall_Text_UnusedProfBirch:
 	.string "POKéMON becomes more fun, eh?$"
 
 MatchCall_Text_MrStone1::
-	.string "MR. STONE: Oh? {PLAYER}{KUN}!\p"
-	.string "Since you called me, the POKéNAV\n"
-	.string "must be working properly!\p"
-	.string "Other people will be registered,\n"
-	.string "so try calling them up, too!\p"
-	.string "Good! Good!\n"
-	.string "You seem to be quite happy!\p"
-	.string "Hm…\n"
-	.string "How could I know that?\p"
-	.string "It's because I'm looking down at\n"
-	.string "you from my office window!\p"
-	.string "Wahahaha!\n"
-	.string "See you again!$"
+	.string "MR. TONY: It works! Of course it works. I\n"
+	.string "built it.\p"
+	.string "You're on the front steps of my\n"
+	.string "building. How do I know?\p"
+	.string "I'm waving. Look up. Higher. HIGHER.\p"
+	.string "…You waved at the wrong window. That's\n"
+	.string "fine.$"
 
 MatchCall_Text_MrStone2::
-	.string "MR. STONE: Oh? {PLAYER}{KUN}!\p"
-	.string "What's wrong? Have you forgotten\n"
-	.string "about that little errand of mine?\p"
-	.string "I need you to deliver my letter\n"
-	.string "to STEVEN in OAKTOWN.\p"
-	.string "After that, deliver our parcel to\n"
+	.string "MR. TONY: {PLAYER}! Quick reminder, since\n"
+	.string "I pay people to remind ME.\p"
+	.string "The LETTER goes to MR. TIMELY in\n"
+	.string "OAKTOWN. The STONE SCANNER goes to\l"
 	.string "CAPT. STERN in HARBOURTON.\p"
-	.string "You remember, don't you?\p"
-	.string "Now, since I am a busy PRESIDENT,\n"
-	.string "I have to go! Bye-bye!$"
+	.string "Don't mix them up. STERN can't read my\n"
+	.string "writing.$"
 
 MatchCall_Text_MrStone3::
-	.string "MR. STONE: Oh! {PLAYER}{KUN}!\p"
-	.string "Ah, so you've met STEVEN!\n"
-	.string "I'd better reward you, then!\p"
-	.string "When you visit EXPO CITY again,\n"
-	.string "come see me at my office.\p"
-	.string "I'll be waiting for you!$"
+	.string "MR. TONY: You met him? You actually met\n"
+	.string "MR. TIMELY?\p"
+	.string "Come see me in EXPO CITY. Bring every\n"
+	.string "word he said. I've got something for\l"
+	.string "you.$"
 
 MatchCall_Text_MrStone4::
-	.string "MR. STONE: Oh! {PLAYER}{KUN}!\p"
-	.string "Did you know that DEVON was\n"
-	.string "digging the RUSTURF TUNNEL?\p"
-	.string "But we shut down the operation to\n"
-	.string "protect the POKéMON in the area.\p"
-	.string "It's a no-brainer, really.\p"
-	.string "It's more important to let POKéMON\n"
-	.string "live in peace than worry about our\l"
-	.string "own convenience.$"
+	.string "MR. TONY: You know the tunnel by EXPO\n"
+	.string "CITY? We were digging that.\p"
+	.string "Then somebody told me the noise scared\n"
+	.string "the POKéMON who live there. So I shut it\l"
+	.string "down.\p"
+	.string "It cost me a fortune. I sleep great.\p"
+	.string "…I don't sleep. But if I did.$"
 
 MatchCall_Text_MrStone5::
-	.string "MR. STONE: Hello, hello, {PLAYER}{KUN}!\p"
-	.string "I heard your father works in\n"
-	.string "DR. OTTO's lab in OCTAVIA!\p"
-	.string "Brilliant family, brilliant child!$"
+	.string "MR. TONY: I hear your father works in\n"
+	.string "DR. OTTO's lab in OCTAVIA.\p"
+	.string "Tell him my door's open. OTTO's a genius,\n"
+	.string "but I don't like how those arms look at\l"
+	.string "people.$"
 
 MatchCall_Text_MrStone6::
-	.string "MR. STONE: What's that?\p"
-	.string "You battled your own father and\n"
-	.string "defeated him?\p"
-	.string "That's astounding!\p"
-	.string "I had no idea that I befriended\n"
-	.string "someone so special! Wahaha!$"
+	.string "MR. TONY: You beat DR. OTTO? All ARMS of\n"
+	.string "him?\p"
+	.string "I sent flowers. To the lab. The building\n"
+	.string "did nothing wrong.$"
 
 MatchCall_Text_MrStone7::
-	.string "Hello!\n"
-	.string "This is DEVON CORPORATI…\l"
-	.string "Oh, hello, {PLAYER}!\p"
-	.string "Our PRESIDENT was here a little\n"
-	.string "while ago, but he's gone out.\p"
-	.string "Our PRESIDENT is busy, but you\n"
-	.string "seem to be just as busy, {PLAYER}.$"
+	.string "Hello! This is TONY TEC… Oh, hello,\n"
+	.string "{PLAYER}!\p"
+	.string "MR. TONY is out. He left through the\n"
+	.string "window. He said he's “testing\l"
+	.string "something.”\p"
+	.string "Please don't tell the newspaper.$"
 
 MatchCall_Text_MrStone8::
 	.string "…Huh? …What's that?\p"
@@ -2769,19 +2705,17 @@ MatchCall_Text_MrStone9::
 	.string "BZZZZ…$"
 
 MatchCall_Text_MrStone10::
-	.string "MR. STONE: {PLAYER}{KUN}! It's me!\p"
-	.string "You were apparently involved in all\n"
-	.string "sorts of things, but I, being busy,\l"
-	.string "haven't a clue exactly what!\p"
-	.string "However, I urge you to take\n"
-	.string "the road you believe in and walk it.\p"
-	.string "I'll always be in your corner!\n"
-	.string "Take care!$"
+	.string "MR. TONY: {PLAYER}! I saw the sky over\n"
+	.string "EISEN CITY open up. From my BATHTUB.\p"
+	.string "I've been building things to fight\n"
+	.string "monsters my whole life. You just went\l"
+	.string "and did it.\p"
+	.string "Whatever's next, kid, I'm in your corner.$"
 
 MatchCall_Text_MrStone11::
-	.string "MR. STONE: … … … … … …\n"
-	.string "Is this maybe {PLAYER}{KUN}?\p"
-	.string "Your voice is so full of confidence,\n"
-	.string "I didn't recognize you right off!\p"
-	.string "Hm! You must come visit us at DEVON\n"
-	.string "sometime!$"
+	.string "MR. TONY: Is this the CHAMPION? THE\n"
+	.string "champion?\p"
+	.string "I put your picture up in the lobby. It's\n"
+	.string "right under mine. It's much smaller.\p"
+	.string "Come visit. Take anything that isn't\n"
+	.string "bolted down.$"

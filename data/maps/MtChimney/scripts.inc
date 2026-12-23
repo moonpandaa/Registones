@@ -74,6 +74,20 @@ MtChimney_EventScript_Maxie::
 	closemessage
 	playse SE_M_TOXIC
 	fadescreen FADE_TO_WHITE
+	setvar VAR_0x8004, LOCALID_MT_CHIMNEY_ARCHIE
+	setvar VAR_0x8005, OBJ_EVENT_GFX_VENOM
+	special ChangeObjectLook
+	turnobject LOCALID_MT_CHIMNEY_ARCHIE, DIR_SOUTH
+	fadescreen FADE_FROM_WHITE
+	waitse
+	msgbox MtChimney_Text_EddyIsGone, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_TOXIC
+	fadescreen FADE_TO_WHITE
+	setvar VAR_0x8004, LOCALID_MT_CHIMNEY_ARCHIE
+	setvar VAR_0x8005, OBJ_EVENT_GFX_EDDY_TOUCHED
+	special ChangeObjectLook
+	turnobject LOCALID_MT_CHIMNEY_ARCHIE, DIR_EAST
 	fadescreen FADE_FROM_WHITE
 	waitse
 	msgbox MtChimney_Text_EddyAfterLosingControl, MSGBOX_DEFAULT
@@ -682,7 +696,9 @@ MtChimney_Text_ArchieThankYou:
 MtChimney_Text_EddyLosesControl:
 	.string "EDDY suddenly doubled over!\p"
 	.string "Black goo burst out of his collar\n"
-	.string "and poured over him…\p"
+	.string "and poured over him…$"
+
+MtChimney_Text_EddyIsGone:
 	.string "A huge, grinning shape stood where\n"
 	.string "EDDY had been.\p"
 	.string "???: THEY TOOK WHAT IS OURS.\p"

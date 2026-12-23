@@ -216,8 +216,11 @@ EverGrandeCity_ChampionsRoom_Text_Late:
 EverGrandeCity_ChampionsRoom_Text_IntroSpeech:
 	.string "NATHANIEL: Don't sit down. There's only\n"
 	.string "one chair.\p"
-	.string "NATHANIEL: I'm NATHANIEL. I'm the\n"
-	.string "CHAMPION. I've also seen how\l"
+	.string "NATHANIEL: You know me. MR. TIMELY,\n"
+	.string "with the postcards. I told you I'd be\l"
+	.string "sitting down.\p"
+	.string "NATHANIEL: My real name is NATHANIEL.\n"
+	.string "I'm the CHAMPION. I've also seen how\l"
 	.string "everything ends, but that's more of a\l"
 	.string "hobby.\p"
 	.string "NATHANIEL: You picked your partner in\n"

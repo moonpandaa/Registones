@@ -1013,10 +1013,10 @@ RustboroCity_EventScript_Boy1::
 	end
 
 RustboroCity_Text_WeShortenItToDevon:
-	.string "The DEVON CORPORATION…\n"
-	.string "We all just shorten it to DEVON.\p"
-	.string "That company makes all sorts of\n"
-	.string "convenient products.$"
+	.string "The big building is TONY TECH.\p"
+	.string "MR. TONY put his name on the front, the\n"
+	.string "back, and the roof. The roof is for\l"
+	.string "birds.$"
 
 RustboroCity_Text_SneakyLookingManWentAroundCorner:
 	.string "Hm? A sneaky-looking man?\p"
@@ -1096,8 +1096,8 @@ RustboroCity_Text_HelpMeIWasRobbed:
 	.string "Oh, it's you!\p"
 	.string "You're that TRAINER who helped me\n"
 	.string "in OCTAVIA WOODS!\p"
-	.string "Help me! One of those hooded\n"
-	.string "BLACK HAND things broke into DEVON!\p"
+	.string "Help me! One of those hooded BLACK\n"
+	.string "HAND things broke into TONY TECH!\p"
 	.string "It just walked through the wall\n"
 	.string "and took the STONE SCANNER!\p"
 	.string "It ran toward the tunnel east\n"
@@ -1225,7 +1225,7 @@ RustboroCity_Text_TunnelNearingCompletion:
 	.string "across it in red paint…$"
 
 RustboroCity_Text_DevonCorpSign:
-	.string "DEVON CORPORATION\p"
+	.string "TONY TECH\p"
 	.string "“For all your living needs, we make\n"
 	.string "it all.”$"
 
@@ -1235,8 +1235,8 @@ RustboroCity_Text_GymSign:
 	.string "“The copycat who never forgets!”$"
 
 RustboroCity_Text_DevonCorpBranchOfficeSign:
-	.string "DEVON CORP. BRANCH OFFICE\p"
-	.string "“Access limited to DEVON employees\n"
+	.string "TONY TECH BRANCH OFFICE\p"
+	.string "“Access limited to TONY TECH employees\n"
 	.string "and authorized personnel.”$"
 
 RustboroCity_Text_CitySign:
@@ -1257,7 +1257,7 @@ RustboroCity_Text_DevelopedNewPokenavFeature:
 	.string "for the POKéNAV…\p"
 	.string "And it turned out great!\p"
 	.string "{PLAYER}, may I see that POKéNAV?\n"
-	.string "The one our PRESIDENT gave you?$"
+	.string "The one MR. TONY gave you?$"
 
 RustboroCity_Text_AddedMatchCallPleaseCallMrStone:
 	.string "There you go, {PLAYER}!\p"
@@ -1266,10 +1266,10 @@ RustboroCity_Text_AddedMatchCallPleaseCallMrStone:
 	.string "Using the MATCH CALL feature,\n"
 	.string "you can chat with people who have\l"
 	.string "been registered in your POKéNAV.\p"
-	.string "{PLAYER}, our PRESIDENT STONE should\n"
+	.string "{PLAYER}, MR. TONY should\n"
 	.string "be registered in your POKéNAV.\p"
 	.string "Test it out.\n"
-	.string "Please give our PRESIDENT a call.$"
+	.string "Please give MR. TONY a call.$"
 
 RustboroCity_Text_PleaseSelectPokenav:
 	.string "Please select the POKéNAV.$"

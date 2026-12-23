@@ -14427,9 +14427,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Letter"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A letter to Steven\n"
-            "from the President\n"
-            "of the Devon Corp."),
+            "A letter from\n"
+            "Mr. Tony to a man\n"
+            "named Mr. Timely."),
         .importance = 2,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -14444,7 +14444,7 @@ const struct ItemInfo gItemsInfo[] =
         .pluralName = ITEM_PLURAL_NAME("Stone Scanners"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A Devon device that\n"
+            "A machine that\n"
             "detects strange\n"
             "stone energy."),
         .importance = 2,
@@ -14474,10 +14474,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_DEVON_SCOPE] =
     {
-        .name = ITEM_NAME("Devon Scope"),
+        .name = ITEM_NAME("Tech Scope"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A device by Devon\n"
+            "A Tony Tech device\n"
             "that signals any\n"
             "unseeable Pokémon."),
         .importance = 1,

@@ -27,31 +27,23 @@ MeteorFalls_StevensCave_EventScript_Defeated::
 	end
 
 MeteorFalls_StevensCave_Text_ShouldKnowHowGoodIAmExpectWorst:
-	.string "STEVEN: Oh, wow, {PLAYER}{KUN}.\n"
-	.string "I'm amazed you knew where to find me.\p"
-	.string "Do you, uh…maybe think of me as\n"
-	.string "just a rock maniac?\p"
-	.string "No, that can't be right.\p"
-	.string "We battled alongside each other at\n"
-	.string "the EISEN SPACE CENTER.\p"
-	.string "You should have a very good idea\n"
-	.string "about how good I am.\p"
-	.string "Okay, {PLAYER}{KUN}, if you're going to mount\n"
-	.string "a serious challenge, expect the worst!$"
+	.string "MR. TIMELY: You found the last room. I\n"
+	.string "didn't know you would. I LOVE not\l"
+	.string "knowing!\p"
+	.string "No time door this time. Just a man in a\n"
+	.string "cave who wants to see how good you\l"
+	.string "got. Yes, I brought the chair.\p"
+	.string "Don't be polite, {PLAYER}. I won't be.$"
 
 MeteorFalls_StevensCave_Text_StevenDefeat:
-	.string "You…\n"
-	.string "I had no idea you'd become so strong…$"
+	.string "Again! You did it AGAIN!$"
 
 MeteorFalls_StevensCave_Text_MyPredictionCameTrue:
-	.string "STEVEN: Come to think of it, ever since\n"
-	.string "our paths first crossed in GRANITE\l"
-	.string "CAVE in OAKTOWN, I had this feeling.\p"
-	.string "I thought that you would eventually\n"
-	.string "become the CHAMPION.\p"
-	.string "My predictions usually come true.\p"
-	.string "And where will you go from here?\p"
-	.string "… … … … … …\n"
+	.string "MR. TIMELY: The first time we met, you'd\n"
+	.string "just shaken a whole cave to pieces.\p"
+	.string "I already knew how it would end. I was\n"
+	.string "wrong. It was much better.\p"
+	.string "Where do you go from here?\p"
 	.string "… … … … … …\p"
-	.string "Fufufu, even I couldn't tell you that.$"
+	.string "I have no idea. Isn't that wonderful?$"
 

@@ -585,12 +585,12 @@ LilycoveCity_Text_GoingToMoveDeleterForHMs:
 	.string "One of them was crying. I waved.$"
 
 LilycoveCity_Text_ImFromKanto:
-	.string "I came from KANTO.\p"
-	.string "The TITAN region is beautiful with\n"
-	.string "all its water and verdant nature.\p"
-	.string "Hunh? Wait a second…\p"
-	.string "Could there be rare POKéMON that live\n"
-	.string "only in this area?$"
+	.string "I came here from far away, across the\n"
+	.string "whole sea.\p"
+	.string "TITAN is beautiful. All this water, all\n"
+	.string "these trees.\p"
+	.string "Nobody told me about the men in\n"
+	.string "helmets.$"
 
 LilycoveCity_Text_TeamAquaBeenTrainingWailmer:
 	.string "Nobody's sailing east. Those guards\n"
