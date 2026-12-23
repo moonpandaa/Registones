@@ -213,6 +213,8 @@ static void Anim_FilmRegisoul(struct Sprite *sprite);
 static void Anim_FilmRegireal(struct Sprite *sprite);
 static void Anim_FilmSpidantula(struct Sprite *sprite);
 static void Anim_FilmSpidantulaBack(struct Sprite *sprite);
+static void Anim_FilmTwoCannons(struct Sprite *sprite);
+static void Anim_FilmTwoCannonsBack(struct Sprite *sprite);
 static void Anim_ShakeGlowPurple_Slow(struct Sprite *sprite);
 
 static void WaitAnimEnd(struct Sprite *sprite);
@@ -412,6 +414,8 @@ static void (*const sMonAnimFunctions[])(struct Sprite *sprite) =
     [ANIM_FILM_REGIREAL]                     = Anim_FilmRegireal,
     [ANIM_FILM_SPIDANTULA]                   = Anim_FilmSpidantula,
     [ANIM_FILM_SPIDANTULA_BACK]              = Anim_FilmSpidantulaBack,
+    [ANIM_FILM_TWO_CANNONS]                  = Anim_FilmTwoCannons,
+    [ANIM_FILM_TWO_CANNONS_BACK]             = Anim_FilmTwoCannonsBack,
 };
 
 // Each back anim set has 3 possible animations depending on nature
@@ -445,6 +449,7 @@ static const u8 sBackAnimationIds[] =
     [(BACK_ANIM_SHAKE_GLOW_GREEN - 1) * 3]        = ANIM_SHAKE_GLOW_GREEN_FAST, ANIM_SHAKE_GLOW_GREEN, ANIM_SHAKE_GLOW_GREEN_SLOW,
     [(BACK_ANIM_SHAKE_GLOW_BLUE - 1) * 3]         = ANIM_SHAKE_GLOW_BLUE_FAST, ANIM_SHAKE_GLOW_BLUE, ANIM_SHAKE_GLOW_BLUE_SLOW,
     [(BACK_ANIM_FILM_SPIDANTULA - 1) * 3]         = ANIM_FILM_SPIDANTULA_BACK, ANIM_FILM_SPIDANTULA_BACK, ANIM_FILM_SPIDANTULA_BACK,
+    [(BACK_ANIM_FILM_TWO_CANNONS - 1) * 3]        = ANIM_FILM_TWO_CANNONS_BACK, ANIM_FILM_TWO_CANNONS_BACK, ANIM_FILM_TWO_CANNONS_BACK,
 };
 
 static const union AffineAnimCmd sMonAffineAnim_0[] =
@@ -5388,11 +5393,32 @@ static void Anim_FilmSpidantulaBack(struct Sprite *sprite)
     PlayFilmStrip(sprite, sFilmSpidantulaBack_Gfx, sFilmSpidantulaSteps);
 }
 
+// ARMAROUGE's last stage aims both arms and charges them, blue
+static const u32 sFilmTwoCannons_Gfx[] = INCGFX_U32("graphics/pokemon/armarouge/mark_ii/film.png", ".4bpp");
+static const u32 sFilmTwoCannonsBack_Gfx[] = INCGFX_U32("graphics/pokemon/armarouge/mark_ii/film_back.png", ".4bpp");
+static const struct FilmStep sFilmTwoCannonsSteps[] =
+{
+    {0, 14}, {1, 6}, {2, 5}, {1, 4}, {2, 5}, {3, 5, 1}, {2, 3, 1}, {3, 6, 1}, {4, 5, 1}, {3, 4, 1}, {4, 5, 2}, {3, 3, 2}, {4, 9, 2}, {5, 6}, {6, 8},
+    {0, 0},
+};
+
+static void Anim_FilmTwoCannons(struct Sprite *sprite)
+{
+    PlayFilmStrip(sprite, sFilmTwoCannons_Gfx, sFilmTwoCannonsSteps);
+}
+
+static void Anim_FilmTwoCannonsBack(struct Sprite *sprite)
+{
+    PlayFilmStrip(sprite, sFilmTwoCannonsBack_Gfx, sFilmTwoCannonsSteps);
+}
+
 // The player's POKeMON have a single picture from behind. When a film starts on another one, this is what leaves the ball
 const u32 *GetBackFilmFirstPicture(enum Species species)
 {
     if (gSpeciesInfo[species].backAnimId == BACK_ANIM_FILM_SPIDANTULA)
         return sFilmSpidantulaBack_Gfx;
+    if (gSpeciesInfo[species].backAnimId == BACK_ANIM_FILM_TWO_CANNONS)
+        return sFilmTwoCannonsBack_Gfx;
     return NULL;
 }
 
@@ -5444,6 +5470,7 @@ bool32 DoesMonEnterOnSecondPicture(enum Species species)
     case ANIM_FILM_REGISOUL:
     case ANIM_FILM_REGIREAL:
     case ANIM_FILM_SPIDANTULA:
+    case ANIM_FILM_TWO_CANNONS:
         return TRUE;
     default:
         return FALSE;

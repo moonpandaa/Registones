@@ -31,6 +31,7 @@ enum BackAnim
     BACK_ANIM_SHAKE_GLOW_GREEN,
     BACK_ANIM_SHAKE_GLOW_BLUE,
     BACK_ANIM_FILM_SPIDANTULA, // Registones
+    BACK_ANIM_FILM_TWO_CANNONS, // Registones
 };
 
 // Pokémon animation function ids (for front and back)
@@ -199,6 +200,8 @@ enum AnimFunctionIDs
     ANIM_FILM_REGIREAL,
     ANIM_FILM_SPIDANTULA,
     ANIM_FILM_SPIDANTULA_BACK,
+    ANIM_FILM_TWO_CANNONS,
+    ANIM_FILM_TWO_CANNONS_BACK,
     ANIM_COUNT,
 };
 
