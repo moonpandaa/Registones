@@ -1007,6 +1007,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_THEPIT] =
+    {
+        .name = _("The Pit"),
+        .naturePower = MOVE_BRICK_BREAK,
+        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
+        .camouflageType = TYPE_FIGHTING,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceThepit),
+        .palette = gBattleEnvironmentPalette_PlaceThepit,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

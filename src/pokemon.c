@@ -5112,6 +5112,8 @@ bool32 IsSpeciesInHoennDex(enum Species species)
 
 u16 GetBattleBGM(void)
 {
+    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_THE_PIT) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_THE_PIT)) // Registones
+        return MUS_RS_VS_PIT;
     if (HasAnyBattleFlags(BATTLE_TYPE_LEGENDARY))
     {
         switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
@@ -6838,7 +6840,7 @@ u32 GiveScriptedMonToPlayer(struct Pokemon *mon, u8 slot)
             gPartiesCount[B_TRAINER_PLAYER] = i + 1;
         }
     }
-    if (sentToPc != MON_CANT_GIVE)
+    if (sentToPc != MON_CANT_GIVE && slot >= PARTY_SIZE) // Registones: a borrowed one is not caught
     {
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_SEEN);
         HandleSetPokedexFlagFromMon(mon, FLAG_SET_CAUGHT);

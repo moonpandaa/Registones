@@ -108,7 +108,7 @@
 #define VAR_DEWFORD_TOWN_STATE                           0x4052 // Unused Var
 #define VAR_LAVARIDGE_TOWN_STATE                         0x4053
 #define VAR_CURRENT_SECRET_BASE                          0x4054 // was probably allocated for VAR_FALLARBOR_TOWN_STATE at one point
-#define VAR_VERDANTURF_TOWN_STATE                        0x4055 // Unused Var
+#define VAR_THE_PIT                                      0x4055 // Registones: 0 not awake yet, 1 to 5 the next fight, 6 out
 #define VAR_ABYSS_ACT                            0x4056 // Registones: the masts and the ship, while VAR_POST_GAME_STATE is 13. See scripts/post/abyss
 #define VAR_PETALBURG_CITY_STATE                         0x4057
 #define VAR_SLATEPORT_CITY_STATE                         0x4058

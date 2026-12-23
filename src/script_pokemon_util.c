@@ -556,3 +556,10 @@ void Script_GiveRandomBerry(struct ScriptContext *ctx)
 
     gSpecialVar_Result = BerryTypeToItemId(RandomUniform(RNG_RANDOM_BERRY, loBerry, hiBerry));
 }
+
+// Registones: THE PIT. The real team is in the save block (SavePlayerParty), so this makes room for the borrowed one
+void EmptyPlayerParty(void)
+{
+    ZeroPlayerPartyMons();
+    CalculatePlayerPartyCount();
+}

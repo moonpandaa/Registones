@@ -58,6 +58,7 @@ gSpecials::
 	def_special GetLinkPartnerNames
 	def_special SpawnLinkPartnerObjectEvent
 	def_special SavePlayerParty
+	def_special EmptyPlayerParty
 	def_special LoadPlayerParty
 	def_special ChoosePartyForBattle, waitstate=1
 	def_special Script_ShowLinkTrainerCard, waitstate=1

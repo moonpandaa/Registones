@@ -1239,7 +1239,7 @@
 #define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag
 #define FLAG_UNUSED_0x49F                                           0x49F // Unused Flag
 #define FLAG_SIGNED_THE_GUEST_BOOK          0x4A0 // Registones: you put your name in HIS book
-#define FLAG_UNUSED_0x4A1                                           0x4A1 // Unused Flag
+#define FLAG_PIT_NEWS                       0x4A1 // Registones: somebody new is in the cell
 #define FLAG_BOB_IS_BACK                    0x4A2 // Registones: set for one map load: BOB wakes up by the fountain
 #define FLAG_SAW_THE_GARDEN                 0x4A3 // Registones: you have reached the VOID once
 #define FLAG_GOT_DARKRAI                    0x4A4 // Registones: it wanted to go with somebody
@@ -1253,7 +1253,7 @@
 #define FLAG_WENT_TO_THE_CASTLE             0x4AC // Registones: NATE has opened his door once
 #define FLAG_BEAT_THE_GATE                  0x4AD // Registones: the two iron men who are the door
 #define FLAG_FACED_VICTOR                   0x4AE // Registones: he has explained
-#define FLAG_UNUSED_0x4AF                                           0x4AF // Unused Flag
+#define FLAG_NO_WHITEOUT                    0x4AF // Registones: losing a fight goes on with the script (THE PIT)
 #define FLAG_EDDY_CALLED                    0x4B0 // Registones: EDDY rang about ULKA HOLLOW
 #define FLAG_CARNAGE_BEATEN                 0x4B1 // Registones: CARNAGE is beaten, EDDY has VENOM back
 #define FLAG_SILVA_CALLED                   0x4B2 // Registones: DR. RICHARDS rang about the thing on SKY PILLAR

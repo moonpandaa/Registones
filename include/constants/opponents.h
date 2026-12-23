@@ -917,6 +917,10 @@
 #define TRAINER_BOBS_SHADOW                 928
 #define TRAINER_CONQUEROR                   929
 #define TRAINER_KING_VICTOR                 930
+#define TRAINER_PIT_JONNY                   931
+#define TRAINER_PIT_PETER                   932
+#define TRAINER_PIT_LOKI                    933
+#define TRAINER_PIT_CENTURION               934
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906

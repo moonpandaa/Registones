@@ -595,6 +595,8 @@
 #define MUS_RS_PURPLE_MEN           652
 #define MUS_RS_VS_SENTINEL          653
 #define MUS_RS_VICTORS_CASTLE       654
+#define MUS_RS_THE_PIT              655
+#define MUS_RS_VS_PIT               656
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

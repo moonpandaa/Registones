@@ -442,6 +442,15 @@ const u16 gMetatileAttributes_VictorsCastleFar[] = INCBIN_U16("data/tilesets/sec
 
 // end of VictorsCastle
 
+// Blacklist room: ThePit
+const u16 gMetatiles_ThePit[] = INCBIN_U16("data/tilesets/primary/the_pit/metatiles.bin");
+const u16 gMetatileAttributes_ThePit[] = INCBIN_U16("data/tilesets/primary/the_pit/metatile_attributes.bin");
+
+const u16 gMetatiles_ThePitFar[] = INCBIN_U16("data/tilesets/secondary/the_pit/metatiles.bin");
+const u16 gMetatileAttributes_ThePitFar[] = INCBIN_U16("data/tilesets/secondary/the_pit/metatile_attributes.bin");
+
+// end of ThePit
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

@@ -656,8 +656,8 @@ void StartSentinelBattle(void)
 {
     LockPlayerFieldControls();
     gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = (gSpecialVar_0x8004 == 2) ? BATTLE_TYPE_DOUBLE : BATTLE_TYPE_LEGENDARY;
-    CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_RS_VS_SENTINEL);
+    gBattleTypeFlags = (gSpecialVar_0x8004 >= 2) ? BATTLE_TYPE_DOUBLE : BATTLE_TYPE_LEGENDARY;
+    CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, gSpecialVar_0x8004 == 3 ? MUS_RS_VS_PIT : MUS_RS_VS_SENTINEL); // 3 = MACHOLK and the red TYRANTRUM
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
@@ -743,7 +743,7 @@ static void CB2_EndScriptedWildBattle(void)
 
     if (IsPlayerDefeated(gBattleOutcome) == TRUE)
     {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || FlagGet(B_FLAG_NO_WHITEOUT))
             SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
         else
             SetMainCallback2(CB2_WhiteOut);

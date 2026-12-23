@@ -661,6 +661,8 @@ gSongTable::
 	song mus_rs_purple_men, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_sentinel, MUSIC_PLAYER_BGM, 0
 	song mus_rs_victors_castle, MUSIC_PLAYER_BGM, 0
+	song mus_rs_the_pit, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_pit, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

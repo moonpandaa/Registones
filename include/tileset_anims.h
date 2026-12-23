@@ -87,6 +87,10 @@ void InitTilesetAnim_EveryChair(void);
 void InitTilesetAnim_VictorsCastle(void);
 // end of VictorsCastle
 
+// Blacklist room: ThePit
+void InitTilesetAnim_ThePit(void);
+// end of ThePit
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

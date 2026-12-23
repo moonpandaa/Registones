@@ -22119,6 +22119,162 @@ Adamant Nature
 - Extreme Speed
 - Dragon Dance
 
+=== TRAINER_PIT_JONNY ===
+Name: JONNY
+Class: Hothead
+Pic: Jonny
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Talonflame @ Sharp Beak
+Level: 100
+Ability: Gale Wings
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Brave Bird
+- Flare Blitz
+- U-turn
+- Will-O-Wisp
+
+Houndoom @ Focus Sash
+Level: 100
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Rapidash @ Life Orb
+Level: 100
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Flare Blitz
+- High Horsepower
+- Wild Charge
+- Megahorn
+
+=== TRAINER_PIT_PETER ===
+Name: PETER
+Class: Friendly
+Pic: Six Peter
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Araquanid @ Leftovers
+Level: 100
+Ability: Water Bubble
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Liquidation
+- Leech Life
+- Sticky Web
+- Crunch
+
+Ariados @ Focus Sash
+Level: 100
+Ability: Sniper
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Megahorn
+- Poison Jab
+- Sucker Punch
+- Toxic Thread
+
+Spidantula @ Life Orb
+Level: 100
+Ability: Spider Sense
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Thunderbolt
+- Bug Buzz
+- Energy Ball
+- Volt Switch
+
+=== TRAINER_PIT_LOKI ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Grimmsnarl @ Light Clay
+Level: 100
+Ability: Prankster
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Spirit Break
+- Darkest Lariat
+- Thunder Wave
+- Reflect
+
+Malamar @ Leftovers
+Level: 100
+Ability: Contrary
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Careful Nature
+- Superpower
+- Night Slash
+- Psycho Cut
+- Rest
+
+Zoroark @ Life Orb
+Level: 100
+Ability: Illusion
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Dark Pulse
+- Flamethrower
+- Sludge Bomb
+- Focus Blast
+
+=== TRAINER_PIT_CENTURION ===
+Name: NATHANIEL
+Class: Centurion
+Pic: Centurion
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Falinks @ Sitrus Berry
+Level: 100
+Ability: Defiant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Close Combat
+- Megahorn
+- Rock Slide
+- Iron Head
+
+Infernape @ Focus Sash
+Level: 100
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Close Combat
+- Flare Blitz
+- Thunder Punch
+- Mach Punch
+
+Blaziken @ Life Orb
+Level: 100
+Ability: Speed Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote
@@ -28539,6 +28695,126 @@ Modest Nature
 - Flash Cannon
 - Aura Sphere
 - Earth Power
+
+=== TRAINER_PIT_JONNY ===
+Name: JONNY
+Class: Hothead
+Pic: Jonny
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Talonflame @ Sharp Beak
+Level: 100
+Ability: Gale Wings
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Brave Bird
+- Flare Blitz
+- U-turn
+- Will-O-Wisp
+
+Houndoom @ Focus Sash
+Level: 100
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Heat Wave
+- Dark Pulse
+- Sludge Bomb
+- Nasty Plot
+
+Rapidash @ Life Orb
+Level: 100
+Ability: Flash Fire
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Flare Blitz
+- High Horsepower
+- Wild Charge
+- Megahorn
+
+=== TRAINER_PIT_LOKI ===
+Name: LOKI
+Class: Trickster
+Pic: Loki
+Gender: Male
+Music: Suspicious
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Grimmsnarl @ Light Clay
+Level: 100
+Ability: Prankster
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Spirit Break
+- Darkest Lariat
+- Thunder Wave
+- Reflect
+
+Malamar @ Leftovers
+Level: 100
+Ability: Contrary
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Careful Nature
+- Superpower
+- Night Slash
+- Psycho Cut
+- Rest
+
+Zoroark @ Life Orb
+Level: 100
+Ability: Illusion
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Timid Nature
+- Dark Pulse
+- Flamethrower
+- Sludge Bomb
+- Focus Blast
+
+=== TRAINER_PIT_CENTURION ===
+Name: NATHANIEL
+Class: Centurion
+Pic: Centurion
+Gender: Male
+Music: Cool
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Difficulty: Easy
+
+Falinks @ Sitrus Berry
+Level: 100
+Ability: Defiant
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Close Combat
+- Megahorn
+- Rock Slide
+- Iron Head
+
+Infernape @ Focus Sash
+Level: 100
+Ability: Iron Fist
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Jolly Nature
+- Close Combat
+- Flare Blitz
+- Thunder Punch
+- Mach Punch
+
+Blaziken @ Life Orb
+Level: 100
+Ability: Speed Boost
+IVs: 20 HP / 20 Atk / 20 Def / 20 SpA / 20 SpD / 20 Spe
+Adamant Nature
+- Flare Blitz
+- Close Combat
+- Knock Off
+- Protect
 
 === TRAINER_CARNAGE ===
 Name: CARNAGE

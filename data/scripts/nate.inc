@@ -104,6 +104,7 @@ Nate_EventScript_HomeMays::
 
 Nate_EventScript_MomFirst::
 	goto_if_eq VAR_POST_GAME_STATE, 33, VictorsCastle_EventScript_MomLater
+	goto_if_eq VAR_POST_GAME_STATE, 35, VictorsCastle_EventScript_MomLater
 	goto_if_ge VAR_POST_GAME_STATE, 25, Conqueror_EventScript_Mom
 	goto_if_lt VAR_POST_GAME_STATE, 22, Common_EventScript_NopReturn
 	lock

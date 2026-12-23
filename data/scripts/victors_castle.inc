@@ -520,7 +520,7 @@ VictorsCastle_EventScript_Fight::
 	delay 60
 	setvar VAR_POST_GAME_STATE, 33
 	special HealPlayerParty
-	goto VictorsCastle_EventScript_WhatNext
+	goto ThePit_EventScript_GoIn
 
 
 VictorsCastle_EventScript_M_Up3:
@@ -612,6 +612,7 @@ VictorsCastle_EventScript_WakeMays::
 	end
 
 VictorsCastle_EventScript_MomLater::
+	goto_if_eq VAR_POST_GAME_STATE, 33, ThePit_EventScript_Sleepy
 	lock
 	faceplayer
 	msgbox VictorsCastle_Text_ContMom, MSGBOX_DEFAULT

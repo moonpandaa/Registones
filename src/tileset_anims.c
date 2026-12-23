@@ -1067,6 +1067,15 @@ void InitTilesetAnim_VictorsCastle(void)
 }
 // end of VictorsCastle
 
+// Blacklist room: ThePit
+static const u16 sBlacklistRoomFrames_ThePit[] = INCGFX_U16("data/tilesets/primary/the_pit/anim.png", ".4bpp");
+
+void InitTilesetAnim_ThePit(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_ThePit, 50, 4, 10);
+}
+// end of ThePit
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

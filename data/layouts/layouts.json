@@ -9756,6 +9756,17 @@
       "border_filepath": "data/layouts/VictorsCastle/border.bin",
       "blockdata_filepath": "data/layouts/VictorsCastle/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_THE_PIT",
+      "name": "ThePit_Layout",
+      "width": 15,
+      "height": 34,
+      "primary_tileset": "gTileset_ThePit",
+      "secondary_tileset": "gTileset_ThePitFar",
+      "border_filepath": "data/layouts/ThePit/border.bin",
+      "blockdata_filepath": "data/layouts/ThePit/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
