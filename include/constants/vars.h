@@ -124,7 +124,7 @@
 #define VAR_ROUTE103_STATE                               0x4062 // Unused Var
 #define VAR_ROUTE104_STATE                               0x4063
 #define VAR_TOMB_SCENE                           0x4064 // Registones: which hourglass scene is waiting. See scripts/post/pharaoh
-#define VAR_ROUTE106_STATE                               0x4065 // Unused Var
+#define VAR_SAVE_PIPER                                   0x4065 // Registones: see scripts/missions/piper
 #define VAR_ROUTE107_STATE                               0x4066 // Unused Var
 #define VAR_ROUTE108_STATE                               0x4067 // Unused Var
 #define VAR_ROUTE109_STATE                               0x4068 // Unused Var

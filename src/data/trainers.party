@@ -22485,6 +22485,196 @@ Jolly Nature
 - Earthquake
 - Recover
 
+=== TRAINER_BETTER_RON ===
+Name: RON
+Class: Better
+Pic: Better M
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Coalossal @ Leftovers
+Level: 100
+Ability: Steam Engine
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Rock Slide
+- Flare Blitz
+- Earthquake
+- Rapid Spin
+
+Drifblim @ Flame Orb
+Level: 100
+Ability: Flare Boost
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Shadow Ball
+- Air Slash
+- Hex
+- Thunderbolt
+
+Camerupt @ Sitrus Berry
+Level: 100
+Ability: Solid Rock
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Earth Power
+- Fire Blast
+- Rock Slide
+- Protect
+
+Conkeldurr @ Flame Orb
+Level: 100
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Drain Punch
+- Facade
+- Mach Punch
+- Knock Off
+
+=== TRAINER_BETTER_ELLEN ===
+Name: ELLEN
+Class: Better
+Pic: Better F
+Gender: Female
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Ninetales @ Heat Rock
+Level: 100
+Ability: Drought
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Flamethrower
+- Solar Beam
+- Will-O-Wisp
+- Psyshock
+
+Houndoom @ Life Orb
+Level: 100
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Fire Blast
+- Dark Pulse
+- Solar Beam
+- Sludge Bomb
+
+Chandelure @ Leftovers
+Level: 100
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Shadow Ball
+- Flamethrower
+- Energy Ball
+- Calm Mind
+
+Talonflame @ Sharp Beak
+Level: 100
+Ability: Gale Wings
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Brave Bird
+- Flare Blitz
+- U-turn
+- Roost
+
+Volcarona @ Lum Berry
+Level: 100
+Ability: Flame Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Quiver Dance
+- Fiery Dance
+- Bug Buzz
+- Giga Drain
+
+=== TRAINER_BETTER_ALDRICH ===
+Name: ALDRICH
+Class: Better
+Pic: Aldrich
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Torkoal @ Heat Rock
+Level: 100
+Ability: Drought
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Quiet Nature
+- Heat Wave
+- Earth Power
+- Solar Beam
+- Protect
+
+Typhlosion @ Expert Belt
+Level: 100
+Ability: Flash Fire
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Timid Nature
+- Eruption
+- Focus Blast
+- Shadow Ball
+- Protect
+
+Magmortar @ Life Orb
+Level: 100
+Ability: Vital Spirit
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Heat Wave
+- Thunderbolt
+- Focus Blast
+- Protect
+
+=== TRAINER_BETTER_CHAD ===
+Name: CHAD
+Class: Better
+Pic: Better M
+Gender: Male
+Music: Suspicious
+Items: Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+
+Machamp @ Flame Orb
+Level: 100
+Ability: Guts
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Facade
+- Close Combat
+- Bullet Punch
+- Protect
+
+Infernape @ Focus Sash
+Level: 100
+Ability: Iron Fist
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Jolly Nature
+- Fake Out
+- Close Combat
+- Fire Punch
+- Thunder Punch
+
+Emboar @ Sitrus Berry
+Level: 100
+Ability: Reckless
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Flare Blitz
+- Hammer Arm
+- Wild Charge
+- Protect
+
 === TRAINER_CARNAGE ===
 Name: CARNAGE
 Class: Symbiote

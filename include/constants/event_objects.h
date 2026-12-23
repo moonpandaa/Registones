@@ -603,6 +603,11 @@ enum
     OBJ_EVENT_GFX_JAMES_TUBE, // Registones: VICTOR
     OBJ_EVENT_GFX_YOUNG_VICTOR, // Registones: VICTOR
     OBJ_EVENT_GFX_SUPPER_TABLE, // Registones: VICTOR
+    OBJ_EVENT_GFX_ALDRICH_HOT, // Registones: save PIPER
+    OBJ_EVENT_GFX_PIPER_HOT, // Registones: save PIPER
+    OBJ_EVENT_GFX_BETTER_BIG, // Registones: save PIPER
+    OBJ_EVENT_GFX_BETTER_MAN, // Registones: save PIPER
+    OBJ_EVENT_GFX_BETTER_WOMAN, // Registones: save PIPER
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -885,6 +890,11 @@ enum
 #define OBJ_EVENT_PAL_TAG_CARNAGE                    0x11DC
 #define OBJ_EVENT_PAL_TAG_BOB                        0x11DD
 #define OBJ_EVENT_PAL_TAG_CLINT                      0x11DE
+#define OBJ_EVENT_PAL_TAG_BETTER_WOMAN               0x113D
+#define OBJ_EVENT_PAL_TAG_BETTER_MAN                 0x113C
+#define OBJ_EVENT_PAL_TAG_BETTER_BIG                 0x113B
+#define OBJ_EVENT_PAL_TAG_PIPER_HOT                  0x113A
+#define OBJ_EVENT_PAL_TAG_ALDRICH_HOT                0x1139
 #define OBJ_EVENT_PAL_TAG_SUPPER_TABLE               0x1138
 #define OBJ_EVENT_PAL_TAG_YOUNG_VICTOR               0x1137
 #define OBJ_EVENT_PAL_TAG_JAMES_TUBE                 0x1136

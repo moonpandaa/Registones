@@ -666,6 +666,8 @@ gSongTable::
 	song mus_rs_kaisers_titan, MUSIC_PLAYER_BGM, 0
 	song mus_rs_old_kitchen, MUSIC_PLAYER_BGM, 0
 	song mus_rs_vs_kaiser, MUSIC_PLAYER_BGM, 0
+	song mus_rs_seven_oclock, MUSIC_PLAYER_BGM, 0
+	song mus_rs_vs_aldrich, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

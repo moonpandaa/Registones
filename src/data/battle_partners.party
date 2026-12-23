@@ -608,3 +608,41 @@ Modest Nature
 - Flash Cannon
 - Volt Switch
 - Protect
+
+=== PARTNER_TONY ===
+Name: MR. TONY
+Class: Rich Boy
+Pic: Tony
+Gender: Male
+Music: Male
+AI: Smart Trainer
+
+Magnezone @ Assault Vest
+Level: 100
+Ability: Sturdy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Modest Nature
+- Thunderbolt
+- Flash Cannon
+- Volt Switch
+- Mirror Shot
+
+Corviknight @ Leftovers
+Level: 100
+Ability: Mirror Armor
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Impish Nature
+- Brave Bird
+- Body Press
+- Tailwind
+- Roost
+
+Metagross @ Lum Berry
+Level: 100
+Ability: Clear Body
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+Adamant Nature
+- Meteor Mash
+- Zen Headbutt
+- Earthquake
+- Bullet Punch

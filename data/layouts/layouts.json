@@ -9778,6 +9778,17 @@
       "border_filepath": "data/layouts/TheOldKitchen/border.bin",
       "blockdata_filepath": "data/layouts/TheOldKitchen/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SHIPYARD_NIGHT",
+      "name": "ShipyardNight_Layout",
+      "width": 15,
+      "height": 34,
+      "primary_tileset": "gTileset_ShipyardNight",
+      "secondary_tileset": "gTileset_ShipyardNightFar",
+      "border_filepath": "data/layouts/ShipyardNight/border.bin",
+      "blockdata_filepath": "data/layouts/ShipyardNight/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

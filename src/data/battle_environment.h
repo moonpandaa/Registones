@@ -1035,6 +1035,20 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_DRYDOCK] =
+    {
+        .name = _("The dry dock at night"),
+        .naturePower = MOVE_STEAM_ERUPTION,
+        .secretPowerAnimation = gBattleAnimMove_AncientPower,
+        .secretPowerEffect = MOVE_EFFECT_BURN,
+        .camouflageType = TYPE_FIRE,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(PlaceDrydock),
+        .palette = gBattleEnvironmentPalette_PlaceDrydock,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // PLACES END
 };
 

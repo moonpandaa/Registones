@@ -1,0 +1,4 @@
+ShipyardNight_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Piper_EventScript_SetUpYard
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Piper_EventScript_YardFrame
+	.byte 0

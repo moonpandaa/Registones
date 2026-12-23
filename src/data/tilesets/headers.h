@@ -1594,6 +1594,31 @@ const struct Tileset gTileset_TheOldKitchenFar =
 
 // end of TheOldKitchen
 
+// Blacklist room: ShipyardNight
+const struct Tileset gTileset_ShipyardNight =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ShipyardNight,
+    .palettes = gTilesetPalettes_ShipyardNight,
+    .metatiles = gMetatiles_ShipyardNight,
+    .metatileAttributes = gMetatileAttributes_ShipyardNight,
+    .callback = InitTilesetAnim_ShipyardNight,
+};
+
+const struct Tileset gTileset_ShipyardNightFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ShipyardNightFar,
+    .palettes = gTilesetPalettes_ShipyardNightFar,
+    .metatiles = gMetatiles_ShipyardNightFar,
+    .metatileAttributes = gMetatileAttributes_ShipyardNightFar,
+    .callback = NULL,
+};
+
+// end of ShipyardNight
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

@@ -444,6 +444,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_CONQUEROR] =            { _("CONQUEROR"), 120, BALL_TIMER },
     [TRAINER_CLASS_IRON_KING] =            { _("IRON KING"), 150, BALL_LUXURY },
     [TRAINER_CLASS_KAISER] =               { _("KAISER"), 200, BALL_MASTER },
+    [TRAINER_CLASS_BETTER] =               { _("BETTER"), 60, BALL_ULTRA },
     [TRAINER_CLASS_KAISERS_HAND] =         { _("KAISERS HAND"), 100, BALL_LUXURY },
     [TRAINER_CLASS_THE_VOID] =             { _("BOB'S"), 120, BALL_DUSK },
     [TRAINER_CLASS_YOUNG_ONE] =            { _("YOUNG ONE"), 120, BALL_PREMIER },
@@ -5190,6 +5191,7 @@ static void HandleEndTurn_BattleWon(void)
         case TRAINER_CLASS_CONQUEROR:
         case TRAINER_CLASS_IRON_KING:
         case TRAINER_CLASS_KAISER:
+        case TRAINER_CLASS_BETTER:
         case TRAINER_CLASS_KAISERS_HAND:
         case TRAINER_CLASS_THE_VOID:
         case TRAINER_CLASS_YOUNG_ONE:

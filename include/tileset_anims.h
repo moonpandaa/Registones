@@ -95,6 +95,10 @@ void InitTilesetAnim_ThePit(void);
 void InitTilesetAnim_TheOldKitchen(void);
 // end of TheOldKitchen
 
+// Blacklist room: ShipyardNight
+void InitTilesetAnim_ShipyardNight(void);
+// end of ShipyardNight
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

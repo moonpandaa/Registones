@@ -61,6 +61,7 @@ Kaiser_EventScript_SetUpTown::
 	return
 
 Kaiser_EventScript_SetUpTownAfter::
+	call Piper_EventScript_Ring
 	clearflag FLAG_TEMP_1B
 	clearflag FLAG_TEMP_1D
 	return

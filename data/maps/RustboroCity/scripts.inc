@@ -13,6 +13,7 @@ RustboroCity_OnTransition:
 	call Arena_EventScript_SetUpTown
 	call Void_EventScript_SetUpTown
 	call Kaiser_EventScript_SetUpExpo
+	call Piper_EventScript_SetUpExpo
 	call Gala_EventScript_PlaceTheDoor
 	call QuillQuest_EventScript_PlaceShip
 	call Common_EventScript_SetupRivalGfxId
@@ -35,6 +36,7 @@ RustboroCity_EventScript_HideMapNamePopup::
 	return
 
 RustboroCity_OnFrame:
+	map_script_2 VAR_TEMP_7, 1, Piper_EventScript_Morning
 	map_script_2 VAR_TEMP_9, 1, QuillQuest_EventScript_ItLands
 	map_script_2 VAR_TEMP_8, 1, Void_EventScript_WakesUp
 	map_script_2 VAR_RUSTBORO_CITY_STATE, 6, RustboroCity_EventScript_ScientistAddMatchCall

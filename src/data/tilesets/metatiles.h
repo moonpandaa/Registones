@@ -460,6 +460,15 @@ const u16 gMetatileAttributes_TheOldKitchenFar[] = INCBIN_U16("data/tilesets/sec
 
 // end of TheOldKitchen
 
+// Blacklist room: ShipyardNight
+const u16 gMetatiles_ShipyardNight[] = INCBIN_U16("data/tilesets/primary/shipyard_night/metatiles.bin");
+const u16 gMetatileAttributes_ShipyardNight[] = INCBIN_U16("data/tilesets/primary/shipyard_night/metatile_attributes.bin");
+
+const u16 gMetatiles_ShipyardNightFar[] = INCBIN_U16("data/tilesets/secondary/shipyard_night/metatiles.bin");
+const u16 gMetatileAttributes_ShipyardNightFar[] = INCBIN_U16("data/tilesets/secondary/shipyard_night/metatile_attributes.bin");
+
+// end of ShipyardNight
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

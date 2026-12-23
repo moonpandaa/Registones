@@ -3145,6 +3145,53 @@ const u16 gTilesetPalettes_TheOldKitchenFar[][16] =
 
 // end of TheOldKitchen
 
+// Blacklist room: ShipyardNight
+const u32 gTilesetTiles_ShipyardNight[] = INCGFX_U32("data/tilesets/primary/shipyard_night/tiles.png", ".4bpp.fastSmol", "-num_tiles 421 -Wnum_tiles");
+
+const u16 gTilesetPalettes_ShipyardNight[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/shipyard_night/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_ShipyardNightFar[] = INCGFX_U32("data/tilesets/secondary/shipyard_night/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
+
+const u16 gTilesetPalettes_ShipyardNightFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shipyard_night/palettes/15.pal", ".gbapal"),
+};
+
+// end of ShipyardNight
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

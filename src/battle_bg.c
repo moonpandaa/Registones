@@ -973,6 +973,7 @@ static const struct {
     u16 map;
     u8 battleEnvironment;
 } sPlaces[] = {
+    {MAP_SHIPYARD_NIGHT, BATTLE_ENVIRONMENT_DRYDOCK},
     {MAP_PETALBURG_WOODS, BATTLE_ENVIRONMENT_FOREST},
     {MAP_ROUTE119, BATTLE_ENVIRONMENT_FOREST},
     {MAP_ROUTE120, BATTLE_ENVIRONMENT_FOREST},
@@ -1048,8 +1049,6 @@ static u32 GetPlaceEnvironment(void)
     {
         if (sPlaces[i].map == map)
             place = sPlaces[i].battleEnvironment;
-            if (place == BATTLE_ENVIRONMENT_CASTLE && VarGet(VAR_POST_GAME_STATE) >= EXPO_CITY_GETS_RICHARDS_BACK)
-                place = BATTLE_ENVIRONMENT_KAISERHALL;
     }
 
     switch (gBattleEnvironment)

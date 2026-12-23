@@ -1231,9 +1231,9 @@
 #define FLAG_READ_THE_LETTER                0x496 // Registones: you opened it, as VICTOR
 #define FLAG_FACED_KAISER                   0x497 // Registones: he has said it all once
 #define FLAG_GOT_ARCEUS                     0x498 // Registones: it came down
-#define FLAG_UNUSED_0x499                                           0x499 // Unused Flag
-#define FLAG_UNUSED_0x49A                                           0x49A // Unused Flag
-#define FLAG_UNUSED_0x49B                                           0x49B // Unused Flag
+#define FLAG_BEAT_RON                       0x499 // Registones: his back is back
+#define FLAG_BEAT_ELLEN                     0x49A // Registones: it went quiet
+#define FLAG_HEARD_ALDRICH                  0x49B // Registones: you know about the roof
 #define FLAG_UNUSED_0x49C                                           0x49C // Unused Flag
 #define FLAG_UNUSED_0x49D                                           0x49D // Unused Flag
 #define FLAG_UNUSED_0x49E                                           0x49E // Unused Flag

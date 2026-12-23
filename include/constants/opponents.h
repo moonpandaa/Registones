@@ -925,6 +925,10 @@
 #define TRAINER_KAISERS_RICHARDS            936
 #define TRAINER_KAISERS_SENTINEL            937
 #define TRAINER_KAISER_VICTOR               938
+#define TRAINER_BETTER_RON                  939
+#define TRAINER_BETTER_ELLEN                940
+#define TRAINER_BETTER_ALDRICH              941
+#define TRAINER_BETTER_CHAD                 942
 #define TRAINER_ABYSS_HARBOUR_A             904
 #define TRAINER_ABYSS_HARBOUR_B             905
 #define TRAINER_BONES                       906

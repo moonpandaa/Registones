@@ -11,6 +11,7 @@ SlateportCity_OnTransition:
 	call DinnerAtLast_EventScript_PlaceBensKids
 	call LokiQuest_EventScript_PlaceFatMan
 	call Abyss_EventScript_Harbour_SetUp
+	call Piper_EventScript_SetUpHarbour
 	end
 
 SlateportCity_EventScript_EnterSlateport::

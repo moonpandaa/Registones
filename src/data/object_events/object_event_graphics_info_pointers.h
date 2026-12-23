@@ -231,6 +231,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ManInPerilH
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Franklin;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GreenCloak;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BetterWoman;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BetterMan;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BetterBig;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PiperHot;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AldrichHot;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SupperTable;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_YoungVictor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_JamesTube;
@@ -874,6 +879,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ONYX] = &gObjectEventGraphicsInfo_Onyx,
     [OBJ_EVENT_GFX_NUCLEA] = &gObjectEventGraphicsInfo_Nuclea,
     [OBJ_EVENT_GFX_GREEN_CLOAK] = &gObjectEventGraphicsInfo_GreenCloak,
+    [OBJ_EVENT_GFX_BETTER_WOMAN] = &gObjectEventGraphicsInfo_BetterWoman,
+    [OBJ_EVENT_GFX_BETTER_MAN] = &gObjectEventGraphicsInfo_BetterMan,
+    [OBJ_EVENT_GFX_BETTER_BIG] = &gObjectEventGraphicsInfo_BetterBig,
+    [OBJ_EVENT_GFX_PIPER_HOT] = &gObjectEventGraphicsInfo_PiperHot,
+    [OBJ_EVENT_GFX_ALDRICH_HOT] = &gObjectEventGraphicsInfo_AldrichHot,
     [OBJ_EVENT_GFX_SUPPER_TABLE] = &gObjectEventGraphicsInfo_SupperTable,
     [OBJ_EVENT_GFX_YOUNG_VICTOR] = &gObjectEventGraphicsInfo_YoungVictor,
     [OBJ_EVENT_GFX_JAMES_TUBE] = &gObjectEventGraphicsInfo_JamesTube,

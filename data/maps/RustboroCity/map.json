@@ -454,6 +454,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Kaiser_EventScript_ExpoMagnus",
       "flag": "FLAG_TEMP_1A"
+    },
+    {
+      "local_id": "LOCALID_PIPER_EXPO",
+      "graphics_id": "OBJ_EVENT_GFX_PIPER_HOT",
+      "x": 13,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Piper_EventScript_Expo",
+      "flag": "FLAG_TEMP_1C"
     }
   ],
   "warp_events": [

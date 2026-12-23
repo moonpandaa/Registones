@@ -1085,6 +1085,15 @@ void InitTilesetAnim_TheOldKitchen(void)
 }
 // end of TheOldKitchen
 
+// Blacklist room: ShipyardNight
+static const u16 sBlacklistRoomFrames_ShipyardNight[] = INCGFX_U16("data/tilesets/primary/shipyard_night/anim.png", ".4bpp");
+
+void InitTilesetAnim_ShipyardNight(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_ShipyardNight, 167, 4, 9);
+}
+// end of ShipyardNight
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

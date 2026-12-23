@@ -600,6 +600,8 @@
 #define MUS_RS_KAISERS_TITAN        657
 #define MUS_RS_OLD_KITCHEN          658
 #define MUS_RS_VS_KAISER            659
+#define MUS_RS_SEVEN_OCLOCK         660
+#define MUS_RS_VS_ALDRICH           661
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF
