@@ -185,7 +185,8 @@ SeafloorCavern_Room9_EventScript_JamesRemembers::
 	special ShakeCamera
 	waitstate
 	waitmovement 0
-	playmoncry SPECIES_REGIREAL, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGIREAL
+	special RegiRoars
 	waitmoncry
 	msgbox SeafloorCavern_Room9_Text_IvoryMakeItSo, MSGBOX_DEFAULT
 	closemessage
@@ -305,7 +306,8 @@ SeafloorCavern_Room9_EventScript_Lake::
 	special DoStoneGlowEffect
 	waitstate
 	waitse
-	playmoncry SPECIES_REGIREAL, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGIREAL
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
@@ -699,7 +701,8 @@ SeafloorCavern_Room9_Text_Home_BestOfThree:
 
 SeafloorCavern_Room9_EventScript_RegiHomeFight::
 	waitse
-	playmoncry SPECIES_REGIREAL, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGIREAL
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_REGIREAL, 65

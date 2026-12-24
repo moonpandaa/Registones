@@ -5258,6 +5258,8 @@ static void Anim_EyeOpen(struct Sprite *sprite)
         HandleStartAffineAnim(sprite);
 
     timer = sprite->data[2]++;
+    if (timer == 38 && gMain.inBattle)
+        PlayRegiRoar(SPECIES_REGIMIND);
     if (timer >= 30 && timer < 30 + ARRAY_COUNT(sOpening))
         height = sOpening[timer - 30];
     else if (timer >= 73 && timer < 73 + ARRAY_COUNT(sBlink))
@@ -5336,6 +5338,7 @@ static void Anim_FilmRegisoul(struct Sprite *sprite)
         {17, 5}, {18, 5}, {19, 5}, {20, 6}, {21, 6}, {22, 7}, {23, 7}, {24, 8},
         {0, 0},
     };
+    CryOnPicture(sprite, sSteps, 22, SPECIES_REGISOUL);
     PlayFilmStrip(sprite, sFilmRegisoul_Gfx, sSteps);
 }
 
@@ -5350,6 +5353,7 @@ static void Anim_FilmRegitime(struct Sprite *sprite)
         {1, 6, 0, 0}, {2, 6, 0, 1}, {3, 6, 0, 1}, {4, 6, 0, 1}, {5, 6, 0, 0}, {6, 6, 0, 0},
         {0, 0},
     };
+    CryOnPicture(sprite, sSteps, 8, SPECIES_REGITIME);
     PlayFilmStrip(sprite, sFilmRegitime_Gfx, sSteps);
 }
 
@@ -5381,6 +5385,7 @@ static void Anim_FilmRegispace(struct Sprite *sprite)
         {7, 5}, {8, 5}, {9, 5}, {10, 5}, {11, 5}, {12, 5}, {13, 6}, {14, 6}, {15, 6}, {16, 7}, {17, 7}, {18, 8}, {19, 8},
         {0, 0},
     };
+    CryOnPicture(sprite, sSteps, 11, SPECIES_REGISPACE);
     PlayFilmStrip(sprite, sFilmRegispace_Gfx, sSteps);
 }
 
@@ -5396,6 +5401,7 @@ static void Anim_FilmRegireal(struct Sprite *sprite)
         {11, 6},
         {0, 0},
     };
+    CryOnPicture(sprite, sSteps, 7, SPECIES_REGIREAL);
     PlayFilmStrip(sprite, sFilmRegireal_Gfx, sSteps);
 }
 

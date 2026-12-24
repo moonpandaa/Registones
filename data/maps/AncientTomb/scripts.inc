@@ -21,6 +21,7 @@ AncientTomb_EventScript_TryRemoveRegi::
 @ FLAG_UNUSED_0x02F hides NUCLEA, FLAG_UNUSED_0x030 hides Regispace
 AncientTomb_OnTransition:
 	setflag FLAG_LANDMARK_ANCIENT_TOMB
+	special PutRegiToSleep
 	call_if_ge VAR_UNUSED_0x4091, 1, AncientTomb_EventScript_HideNuclea
 	call_if_ge VAR_UNUSED_0x4091, 2, AncientTomb_EventScript_HideRegispace
 	call AncientTomb_EventScript_SetUpRegiHome
@@ -66,17 +67,31 @@ AncientTomb_EventScript_Regispace::
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 1, AncientTomb_EventScript_RegiHome
-	setvar VAR_0x8004, STONE_GLOW_SPACE
-	setvar VAR_0x8005, LOCALID_ANCIENT_TOMB_REGISPACE
-	playse SE_ORB
-	special DoStoneGlowEffect
+	msgbox AncientTomb_Text_YouReachOut, MSGBOX_DEFAULT
+	closemessage
+	@ It's here, it's there, it's over there. And then it's right where it was
+	setvar VAR_0x8008, 5
+	setvar VAR_0x8009, 5
+	call AncientTomb_EventScript_IsSomewhereElse
+	setvar VAR_0x8008, 11
+	setvar VAR_0x8009, 6
+	call AncientTomb_EventScript_IsSomewhereElse
+	setvar VAR_0x8008, 5
+	setvar VAR_0x8009, 9
+	call AncientTomb_EventScript_IsSomewhereElse
+	setvar VAR_0x8008, 8
+	setvar VAR_0x8009, 7
+	call AncientTomb_EventScript_IsSomewhereElse
+	playse SE_PIN
+	call RegiWakes_EventScript_StepBack
+	fadeoutbgm 1
+	delay 30
+	setvar VAR_0x8005, SPECIES_REGISPACE
+	special ShowRegiTrueForm
 	waitstate
+	waitmoncry
 	msgbox AncientTomb_Text_RegiChallenge, MSGBOX_DEFAULT
 	closemessage
-	waitse
-	playmoncry SPECIES_REGISPACE, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
 	setwildbattle SPECIES_REGISPACE, 35
@@ -92,6 +107,16 @@ AncientTomb_EventScript_Regispace::
 	msgbox AncientTomb_Text_RegiStillAwake, MSGBOX_DEFAULT
 	release
 	end
+
+AncientTomb_EventScript_IsSomewhereElse::
+	playse SE_M_TELEPORT
+	applymovement LOCALID_ANCIENT_TOMB_REGISPACE, AncientTomb_Movement_BlinkOut
+	waitmovement 0
+	setobjectxy LOCALID_ANCIENT_TOMB_REGISPACE, VAR_0x8008, VAR_0x8009
+	applymovement LOCALID_ANCIENT_TOMB_REGISPACE, AncientTomb_Movement_BlinkIn
+	waitmovement 0
+	delay 16
+	return
 
 AncientTomb_EventScript_DefeatedRegispace::
 	fadescreen FADE_TO_WHITE
@@ -158,9 +183,13 @@ AncientTomb_Text_AirBending:
 	.string "bending… like heat over a road.\p"
 	.string "Something in there is humming.$"
 
+AncientTomb_Text_YouReachOut:
+	.string "A tiny blue light is floating in the\n"
+	.string "dark. You reach out for it…$"
+
 AncientTomb_Text_RegiChallenge:
-	.string "A galaxy is floating in the dark.\n"
-	.string "A blue gem hums underneath it.\p"
+	.string "There is a whole galaxy in this room.\n"
+	.string "It was always bigger than the room.\p"
 	.string "The walls around it stretch and bend,\n"
 	.string "like the room is breathing.\p"
 	.string "It has noticed you!$"
@@ -377,7 +406,8 @@ AncientTomb_Text_Home_NoMoreTag:
 
 AncientTomb_EventScript_RegiHomeFight::
 	waitse
-	playmoncry SPECIES_REGISPACE, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGISPACE
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_REGISPACE, 65

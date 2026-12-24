@@ -12,6 +12,9 @@ void TurnRoomBack(void);
 void PutRegiToSleep(void);
 void WakeRegi(void);
 void BlockSidesOfPile(void);
+void DarkenRegiRoom(void);
+void ShowRegiTrueForm(void);
+void RegiRoars(void);
 
 // OBJ_EVENT_GFX_POWER_PILE: everything before this is the sleeping pile, whichever way it faces
 #define POWER_PILE_ANIM_STIRS  20

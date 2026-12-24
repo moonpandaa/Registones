@@ -318,6 +318,9 @@ gSpecials::
 	def_special StartStarterBattle, waitstate=1
 	def_special WakeRegi
 	def_special BlockSidesOfPile
+	def_special DarkenRegiRoom
+	def_special ShowRegiTrueForm
+	def_special RegiRoars
 	def_special ShiftRoomHue
 	def_special TurnRoomRed
 	def_special TurnRoomBack

@@ -6,6 +6,7 @@
 #include "fieldmap.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pokemon.h"
 #include "post_game.h"
 #include "script.h"
 #include "sprite.h"
@@ -50,14 +51,15 @@ struct StonePlace
     u8 homeStrength; // how brightly it shines after the story, if that is different
     u8 pileLocalId; // the room is dark, and this pile of stones is the only light in it until it wakes up. See "The sleeping stones" below
     u8 pileX, pileY;
+    u8 darkUntilY; // the room is dark down to this row until the Regi shows its true form. 0 = it is never dark. See "True forms" below
 };
 
 static const struct StonePlace sStonePlaces[] =
 {
     {MAP_GRANITE_CAVE_STEVENS_ROOM, VAR_UNUSED_0x408B, STONE_GLOW_POWER, LOCALID_GRANITE_CAVE_REGIPOWER, HUE_STRENGTH_MAX, .pileLocalId = LOCALID_GRANITE_CAVE_PILE, .pileX = 9, .pileY = 7},
-    {MAP_DESERT_RUINS,              VAR_UNUSED_0x40B8, STONE_GLOW_TIME,  LOCALID_DESERT_RUINS_REGITIME, HUE_STRENGTH_MAX},
-    {MAP_ANCIENT_TOMB,              VAR_UNUSED_0x4091, STONE_GLOW_SPACE, LOCALID_ANCIENT_TOMB_REGISPACE, HUE_STRENGTH_MAX},
-    {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, VAR_MIND_STONE_STATE, STONE_GLOW_MIND, LOCALID_SHOAL_CAVE_REGIMIND, HUE_STRENGTH_MAX},
+    {MAP_DESERT_RUINS,              VAR_UNUSED_0x40B8, STONE_GLOW_TIME,  LOCALID_DESERT_RUINS_REGITIME, HUE_STRENGTH_MAX, .pileX = 8, .pileY = 7, .darkUntilY = 14},
+    {MAP_ANCIENT_TOMB,              VAR_UNUSED_0x4091, STONE_GLOW_SPACE, LOCALID_ANCIENT_TOMB_REGISPACE, HUE_STRENGTH_MAX, .pileX = 8, .pileY = 7, .darkUntilY = 14},
+    {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, VAR_MIND_STONE_STATE, STONE_GLOW_MIND, LOCALID_SHOAL_CAVE_REGIMIND, HUE_STRENGTH_MAX, .pileX = 8, .pileY = 7, .darkUntilY = 30},
     {MAP_SEAFLOOR_CAVERN_ENTRANCE, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 2},
     {MAP_SEAFLOOR_CAVERN_ROOM1, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 4},
     {MAP_SEAFLOOR_CAVERN_ROOM2, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 5},
@@ -123,7 +125,15 @@ static const union AnimCmd *const sAnims_StoneGlow[] =
 static void SpriteCB_StoneGlow(struct Sprite *sprite);
 static bool32 LightRoomFromPile(const struct StonePlace *place, u32 offset, u32 count, bool32 skipFaded);
 static void Task_LightFromPile(u8 taskId);
+static void Task_LightDarkRoom(u8 taskId);
+static bool32 IsRoomDark(const struct StonePlace *place);
+static u32 GetDarkRoomLight(void);
+static u16 ScaleColor(u16 color, u32 light);
+static bool32 IsTrueFormOnScreen(void);
+static u32 MixLight(u32 asleep, u32 awake);
 
+static EWRAM_DATA s8 sTrueFormGlowX = 0;
+static EWRAM_DATA s8 sTrueFormGlowY = 0;
 static EWRAM_DATA u8 sRegiAwake = 0; // 0 = a pile of stones in the dark, 16 = up on its feet, and the whole room shines with it
 
 static const struct SpriteTemplate sSpriteTemplate_StoneGlow =
@@ -207,6 +217,12 @@ void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
         gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], GetStoneStrength(place));
         if (!skipFaded)
             gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], GetStoneStrength(place));
+        if (!gMain.inBattle && IsRoomDark(place))
+        {
+            gPlttBufferUnfaded[i] = ScaleColor(gPlttBufferUnfaded[i], GetDarkRoomLight());
+            if (!skipFaded)
+                gPlttBufferFaded[i] = ScaleColor(gPlttBufferFaded[i], GetDarkRoomLight());
+        }
     }
 }
 
@@ -270,6 +286,14 @@ static void SpriteCB_StoneGlow(struct Sprite *sprite)
     // and so does the pile, until it gets up
     if (object->graphicsId == OBJ_EVENT_GFX_POWER_PILE)
         sprite->y += (16 - sRegiAwake) * 3 / 2;
+    if (IsTrueFormOnScreen())
+    {
+        // It starts at the gem, and spreads over all of it
+        sprite->x += sTrueFormGlowX * (16 - sRegiAwake) / 16;
+        sprite->y += sTrueFormGlowY + (-14 - sTrueFormGlowY) * sRegiAwake / 16;
+        sprite->invisible = FALSE;
+        return;
+    }
     // REGIREAL's stone is in the palm of its hand, so there's nothing to see until the hand is out of the water
     sprite->invisible = object->invisible || (object->graphicsId == OBJ_EVENT_GFX_GIANT_HAND && object->facingDirection != DIR_NORTH);
 }
@@ -342,6 +366,8 @@ void TryCreateStoneGlow(void)
         CreateTask(Task_WaitForStoneGlow, 80);
     if (place->pileLocalId && !FuncIsActiveTask(Task_LightFromPile))
         CreateTask(Task_LightFromPile, 79);
+    if (IsRoomDark(place) && !FuncIsActiveTask(Task_LightDarkRoom))
+        CreateTask(Task_LightDarkRoom, 79);
 }
 
 #define tTimer       data[0]
@@ -865,3 +891,327 @@ void BlockSidesOfPile(void)
     MapGridSetMetatileImpassabilityAt(place->pileX - 1 + MAP_OFFSET, place->pileY + MAP_OFFSET, gSpecialVar_0x8004);
     MapGridSetMetatileImpassabilityAt(place->pileX + 1 + MAP_OFFSET, place->pileY + MAP_OFFSET, gSpecialVar_0x8004);
 }
+
+// True forms.
+// REGITIME, REGISPACE and REGIMIND wait in a dark room, and all you can see is the light around them. When you touch them
+// they show you what they really look like: as big as in a battle, with the pictures of graphics/pokemon/*/wake.png and film.png.
+#define TAG_TRUE_FORM 0x7E11
+#define TRUE_FORM_SIZE (64 * 64 / 2)
+
+#define LIGHT_ASLEEP 8 // out of 32
+#define CAMERA_OVER_TRUE_FORM 24 // pixels
+#define FRAMES_ROAR_STARTS 24
+#define FRAMES_ROAR_FADES 128
+#define FRAMES_ROAR_ENDS 170
+
+enum
+{
+    TRUE_FORM_COMES, // the pictures up to the roar. The room lights up with them
+    TRUE_FORM_ROARS,
+};
+
+struct TrueFormStep
+{
+    u8 picture;
+    u8 ticks; // 0 ends it
+    u8 light; // of the room, out of 16
+    u8 shake;
+};
+
+struct TrueForm
+{
+    u16 species;
+    const u32 *pictures;
+    const struct TrueFormStep *steps;
+    u8 roarFrom, roarTo; // these pictures go round while it roars
+    u8 ticks;
+    u16 sound; // for every new picture that shakes the room
+    s8 gemX, gemY; // where its light begins
+};
+
+static const u32 sTrueFormRegitime_Gfx[] = INCGFX_U32("graphics/pokemon/regitime/wake.png", ".4bpp");
+static const u32 sTrueFormRegimind_Gfx[] = INCGFX_U32("graphics/pokemon/regimind/wake.png", ".4bpp");
+static const u32 sTrueFormRegispace_Gfx[] = INCGFX_U32("graphics/pokemon/regispace/film.png", ".4bpp");
+
+// The gem swings alone, then a shape holds it, and then you can see what it is
+static const struct TrueFormStep sTrueFormStepsRegitime[] =
+{
+    {0, 7}, {1, 7}, {2, 7}, {3, 7}, {4, 7}, {5, 7}, {6, 7}, {7, 7}, {8, 7}, {9, 7}, {10, 7}, {11, 7},
+    {12, 7, 2}, {13, 7, 2}, {14, 7, 2}, {15, 7, 2}, {16, 7, 3}, {17, 7, 3}, {18, 7, 3}, {19, 7, 3}, {20, 7, 4}, {21, 7, 4}, {22, 7, 4}, {23, 7, 4},
+    {24, 6, 10, 2}, {25, 6, 16}, {26, 6, 16}, {27, 6, 16}, {28, 6, 16}, {29, 6, 16}, {30, 6, 16}, {31, 6, 16}, {32, 6, 16}, {33, 6, 16},
+    {0, 0},
+};
+
+// Its gem cracks, and a galaxy pours up out of it
+static const struct TrueFormStep sTrueFormStepsRegispace[] =
+{
+    {0, 40}, {1, 6, 0, 1}, {0, 24}, {1, 6, 0, 1}, {0, 12}, {1, 14, 1, 1},
+    {2, 6, 2, 2}, {3, 6, 3}, {4, 6, 4}, {5, 6, 6}, {6, 6, 8}, {7, 6, 10, 1}, {8, 6, 12}, {9, 6, 13}, {10, 6, 14}, {11, 6, 15},
+    {12, 6, 16, 2}, {13, 6, 16}, {14, 6, 16}, {15, 7, 16}, {16, 7, 16}, {17, 8, 16}, {18, 8, 16}, {19, 14, 16},
+    {0, 0},
+};
+
+// It opens, it looks for you, and it finds you
+static const struct TrueFormStep sTrueFormStepsRegimind[] =
+{
+    {0, 50}, {1, 5, 1}, {0, 30}, {1, 5, 1}, {2, 6, 3, 1}, {3, 6, 6}, {4, 6, 9}, {5, 34, 10},
+    {6, 26, 10}, {5, 5, 10}, {7, 30, 10}, {5, 5, 10}, {10, 4, 10}, {0, 5, 10}, {10, 4, 10}, {5, 40, 10},
+    {8, 16, 16, 2},
+    {0, 0},
+};
+
+static const struct TrueForm sTrueForms[] =
+{
+    {SPECIES_REGITIME, sTrueFormRegitime_Gfx, sTrueFormStepsRegitime, 36, 47, 3, SE_M_SELF_DESTRUCT, -14, 4},
+    {SPECIES_REGISPACE, sTrueFormRegispace_Gfx, sTrueFormStepsRegispace, 7, 19, 3, SE_M_ROCK_THROW, 0, 7},
+    {SPECIES_REGIMIND, sTrueFormRegimind_Gfx, sTrueFormStepsRegimind, 8, 9, 4, SE_M_DETECT, 0, -16},
+};
+
+static const struct OamData sOamData_TrueForm =
+{
+    .shape = SPRITE_SHAPE(64x64),
+    .size = SPRITE_SIZE(64x64),
+    .priority = 1,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_TrueForm =
+{
+    .tileTag = TAG_TRUE_FORM,
+    .paletteTag = TAG_TRUE_FORM,
+    .oam = &sOamData_TrueForm,
+    .anims = gDummySpriteAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
+static bool32 IsTrueFormOnScreen(void)
+{
+    return GetSpriteTileStartByTag(TAG_TRUE_FORM) != 0xFFFF;
+}
+
+static bool32 IsRoomDark(const struct StonePlace *place)
+{
+    return place != NULL
+        && place->darkUntilY > gSaveBlock1Ptr->pos.y
+        && VarGet(VAR_POST_GAME_STATE) == 0
+        && VarGet(place->stateVar) == 1;
+}
+
+static u32 GetDarkRoomLight(void)
+{
+    return MixLight(LIGHT_ASLEEP, 32);
+}
+
+static void LightDarkRoom(const struct StonePlace *place)
+{
+    u32 i;
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    u32 numPrimary = GetNumPalsInPrimary(layout);
+
+    for (i = 1; i < NUM_PALS_TOTAL * 16; i++)
+    {
+        const struct Tileset *tileset = (i / 16 < numPrimary) ? layout->primaryTileset : layout->secondaryTileset;
+
+        gPlttBufferUnfaded[i] = ScaleColor(GetHuedColor(tileset->palettes[i / 16][i % 16], sStoneColors[place->stone], place->strength), GetDarkRoomLight());
+        if (!gPaletteFade.active)
+            gPlttBufferFaded[i] = gPlttBufferUnfaded[i];
+    }
+}
+
+static void Task_LightDarkRoom(u8 taskId)
+{
+    const struct StonePlace *place = GetCurrentStonePlace();
+
+    if (IsRoomDark(place))
+        LightPeopleFromPile(place, FALSE);
+    else
+        DestroyTask(taskId);
+}
+
+// The lights go out while you're in the room.
+// Script use, on a black screen: special DarkenRegiRoom
+void DarkenRegiRoom(void)
+{
+    const struct StonePlace *place = GetCurrentStonePlace();
+
+    PutRegiToSleep();
+    if (!IsRoomDark(place))
+        return;
+    LightDarkRoom(place);
+    if (!FuncIsActiveTask(Task_LightDarkRoom))
+        CreateTask(Task_LightDarkRoom, 79);
+}
+
+#define tTimer    data[0]
+#define tPart     data[1]
+#define tStep     data[2]
+#define tSpriteId data[3]
+#define tFrame    data[4]
+#define tForm     data[5]
+#define tPan      data[6]
+
+static void ShowTrueFormPicture(const struct TrueForm *form, const struct Sprite *sprite, u32 picture)
+{
+    RequestSpriteCopy((const u8 *)form->pictures + picture * TRUE_FORM_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, TRUE_FORM_SIZE, FALSE, 0);
+}
+
+static void Task_ShowTrueForm(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    const struct StonePlace *place = GetCurrentStonePlace();
+    const struct TrueForm *form = &sTrueForms[tForm];
+    struct Sprite *sprite = &gSprites[tSpriteId];
+
+    if (tPart == TRUE_FORM_COMES)
+    {
+        const struct TrueFormStep *step = &form->steps[tStep];
+
+        if (step->ticks == 0)
+        {
+            tPart = TRUE_FORM_ROARS;
+            tTimer = 0;
+            tFrame = 0;
+            return;
+        }
+        if (tTimer == 0)
+        {
+            ShowTrueFormPicture(form, sprite, step->picture);
+            sprite->invisible = FALSE;
+            if (step->shake)
+                PlaySE(form->sound);
+        }
+        if (sRegiAwake < step->light)
+        {
+            sRegiAwake++;
+            LightDarkRoom(place);
+        }
+        if (tPan < CAMERA_OVER_TRUE_FORM && tTimer % 2)
+            tPan++;
+        SetCameraPanning(0, -tPan + ((tTimer / 2) % 2 ? step->shake : -step->shake));
+        if (++tTimer >= step->ticks)
+        {
+            tTimer = 0;
+            tStep++;
+        }
+        return;
+    }
+
+    // It holds still. And then all of it at once
+    if (tTimer == FRAMES_ROAR_STARTS)
+    {
+        sRegiAwake = 16;
+        LightDarkRoom(place);
+        SetStoneGlowAnim(GLOW_ANIM_FLARE);
+        PlayRegiRoar(form->species);
+    }
+    if (tTimer >= FRAMES_ROAR_STARTS && tTimer % form->ticks == 0)
+    {
+        ShowTrueFormPicture(form, sprite, form->roarFrom + tFrame);
+        if (++tFrame > form->roarTo - form->roarFrom)
+            tFrame = 0;
+    }
+    if (tTimer >= FRAMES_ROAR_STARTS && tTimer < FRAMES_ROAR_FADES)
+    {
+        s32 beat = tTimer % 12;
+        s32 strength = tTimer < FRAMES_ROAR_FADES - 30 ? 3 : 1;
+
+        SetCameraPanning(0, -tPan + ((tTimer / 2) % 2 ? strength : -strength));
+        BlendPalettes(PALETTES_MAP, tTimer < FRAMES_ROAR_FADES - 12 ? (beat < 6 ? beat : 12 - beat) : 0, sStoneColors[place->stone]);
+    }
+    else if (tTimer == FRAMES_ROAR_FADES)
+    {
+        BlendPalettes(PALETTES_MAP, 0, RGB_BLACK);
+        SetCameraPanning(0, -tPan);
+        SetStoneGlowAnim(GLOW_ANIM_REST);
+    }
+    if (tTimer == FRAMES_ROAR_ENDS)
+        ScriptContext_Enable(); // but it doesn't stop moving
+    if (tTimer <= FRAMES_ROAR_ENDS)
+        tTimer++;
+    else if (++tTimer >= FRAMES_ROAR_ENDS + 1 + form->ticks * 12)
+        tTimer = FRAMES_ROAR_ENDS + 1;
+}
+
+// Script use: setvar VAR_0x8005, <species>; special ShowRegiTrueForm; waitstate
+// It stays until the battle begins
+void ShowRegiTrueForm(void)
+{
+    const struct StonePlace *place = GetCurrentStonePlace();
+    u32 i, spriteId, taskId, objectId;
+    struct SpriteSheet sheet = {NULL, TRUE_FORM_SIZE, TAG_TRUE_FORM};
+    struct SpritePalette palette = {NULL, TAG_TRUE_FORM};
+
+    for (i = 0; i < ARRAY_COUNT(sTrueForms); i++)
+    {
+        if (sTrueForms[i].species == gSpecialVar_0x8005)
+            break;
+    }
+    if (place == NULL || i == ARRAY_COUNT(sTrueForms))
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    objectId = GetObjectEventIdByLocalId(place->localId);
+    if (objectId >= OBJECT_EVENTS_COUNT)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+
+    sheet.data = sTrueForms[i].pictures;
+    palette.data = GetMonSpritePalFromSpecies(sTrueForms[i].species, FALSE, FALSE);
+    LoadSpriteSheet(&sheet);
+    LoadSpritePalette(&palette);
+    spriteId = CreateSprite(&sSpriteTemplate_TrueForm, 0, 0, 0xF0);
+    if (spriteId == MAX_SPRITES)
+    {
+        FreeSpriteTilesByTag(TAG_TRUE_FORM);
+        FreeSpritePaletteByTag(TAG_TRUE_FORM);
+        ScriptContext_Enable();
+        return;
+    }
+    // It stands where the small one stood
+    gSprites[spriteId].x = gSprites[gObjectEvents[objectId].spriteId].x;
+    gSprites[spriteId].y = gSprites[gObjectEvents[objectId].spriteId].y - 16;
+    gSprites[spriteId].coordOffsetEnabled = TRUE;
+    gSprites[spriteId].invisible = TRUE;
+    sTrueFormGlowX = sTrueForms[i].gemX;
+    sTrueFormGlowY = sTrueForms[i].gemY;
+    gObjectEvents[objectId].invisible = TRUE;
+
+    SetCameraPanningCallback(NULL);
+    taskId = CreateTask(Task_ShowTrueForm, 78);
+    gTasks[taskId].tSpriteId = spriteId;
+    gTasks[taskId].tForm = i;
+}
+
+#undef tTimer
+#undef tPart
+#undef tStep
+#undef tSpriteId
+#undef tFrame
+#undef tForm
+#undef tPan
+
+#define tTimer data[0]
+
+static void Task_RegiRoars(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    SetCameraPanning(0, tTimer >= 96 ? 0 : ((tTimer / 2) % 2 ? 1 : -1) * (tTimer < 66 ? 2 : 1));
+    if (++tTimer > 96)
+    {
+        InstallCameraPanAheadCallback();
+        DestroyTask(taskId);
+    }
+}
+
+// Script use: setvar VAR_0x8004, <species>; special RegiRoars; and waitmoncry
+void RegiRoars(void)
+{
+    PlayRegiRoar(gSpecialVar_0x8004);
+    SetCameraPanningCallback(NULL);
+    CreateTask(Task_RegiRoars, 80);
+}
+
+#undef tTimer

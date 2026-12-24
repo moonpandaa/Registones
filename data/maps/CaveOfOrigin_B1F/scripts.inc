@@ -163,7 +163,8 @@ CaveOfOrigin_B1F_EventScript_WakeUp::
 	addobject LOCALID_REGIMON
 	setvar VAR_EISEN_CITY_STATE, 9
 	delay 40
-	playmoncry SPECIES_REGIMON, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGIMON
+	special RegiRoars
 	fadescreenspeed FADE_FROM_WHITE, 2
 	waitmoncry
 	delay 40

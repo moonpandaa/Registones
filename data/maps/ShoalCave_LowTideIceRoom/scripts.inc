@@ -15,6 +15,7 @@ ShoalCave_LowTideIceRoom_EventScript_TryRemoveRegi::
 	return
 
 ShoalCave_LowTideIceRoom_OnTransition:
+	special PutRegiToSleep
 	call ShoalCave_EventScript_SetBlackHand
 	call ShoalCave_LowTideIceRoom_EventScript_SetUpRegiHome
 	end
@@ -81,6 +82,7 @@ ShoalCave_LowTideIceRoom_EventScript_IvoryScene::
 	setflag FLAG_HIDE_SHOAL_CAVE_BLACK_HAND
 	setvar VAR_MIND_STONE_STATE, 1
 	setvar VAR_TEMP_1, 0
+	special DarkenRegiRoom
 	fadedefaultbgm
 	delay 40
 	fadescreen FADE_FROM_BLACK
@@ -112,17 +114,19 @@ ShoalCave_LowTideIceRoom_EventScript_Regimind::
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 1, ShoalCave_LowTideIceRoom_EventScript_RegiHome
-	setvar VAR_0x8004, STONE_GLOW_MIND
-	setvar VAR_0x8005, LOCALID_SHOAL_CAVE_REGIMIND
-	playse SE_ORB
-	special DoStoneGlowEffect
+	msgbox ShoalCave_LowTideIceRoom_Text_ItThinksForYou, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	playse SE_PIN
+	call RegiWakes_EventScript_StepBack
+	fadeoutbgm 1
+	delay 30
+	setvar VAR_0x8005, SPECIES_REGIMIND
+	special ShowRegiTrueForm
 	waitstate
+	waitmoncry
 	msgbox ShoalCave_LowTideIceRoom_Text_RegiChallenge, MSGBOX_DEFAULT
 	closemessage
-	waitse
-	playmoncry SPECIES_REGIMIND, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
 	setwildbattle SPECIES_REGIMIND, 45
@@ -224,8 +228,15 @@ ShoalCave_LowTideIceRoom_Text_Humming:
 	.string "Behind the ice, something is humming\n"
 	.string "a song you were just thinking of…$"
 
+ShoalCave_LowTideIceRoom_Text_ItThinksForYou:
+	.string "It's dark, and you think: don't touch\n"
+	.string "it.\p"
+	.string "You think: I should go back.\p"
+	.string "You think: hello, {PLAYER}.\p"
+	.string "…That last one wasn't you.$"
+
 ShoalCave_LowTideIceRoom_Text_RegiChallenge:
-	.string "An eye opens in the empty air.\p"
+	.string "REGIMIND sees you.\p"
 	.string "It knows your name. It knows what you\n"
 	.string "had for breakfast.\p"
 	.string "It knows you're about to fight it!$"
@@ -328,7 +339,8 @@ ShoalCave_LowTideIceRoom_Text_Home_Honest:
 
 ShoalCave_LowTideIceRoom_EventScript_RegiHomeFight::
 	waitse
-	playmoncry SPECIES_REGIMIND, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGIMIND
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_REGIMIND, 65

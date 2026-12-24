@@ -52,3 +52,62 @@ RegiWorld_Text_Shadow:
 	.string "It's only a shadow. It looks at you for\n"
 	.string "a long time.\p"
 	.string "It isn't angry. It never was.$"
+
+@ REGITIME, REGISPACE and REGIMIND stand at (8, 7). Wherever you touched it from, you end up in front of it with room between you
+RegiWakes_EventScript_StepBack::
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	getplayerxy VAR_0x8008, VAR_0x8009
+	call_if_eq VAR_0x8009, 8, RegiWakes_EventScript_StepBackFromBelow
+	call_if_eq VAR_0x8009, 6, RegiWakes_EventScript_StepBackFromBehind
+	call_if_eq VAR_0x8008, 7, RegiWakes_EventScript_StepBackFromTheLeft
+	call_if_eq VAR_0x8008, 9, RegiWakes_EventScript_StepBackFromTheRight
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+RegiWakes_EventScript_StepBackFromBelow::
+	applymovement LOCALID_PLAYER, RegiWakes_Movement_StepBackFromBelow
+	waitmovement 0
+	return
+
+RegiWakes_EventScript_StepBackFromBehind::
+	applymovement LOCALID_PLAYER, RegiWakes_Movement_StepBackFromBehind
+	waitmovement 0
+	return
+
+RegiWakes_EventScript_StepBackFromTheLeft::
+	applymovement LOCALID_PLAYER, RegiWakes_Movement_StepBackFromTheLeft
+	waitmovement 0
+	return
+
+RegiWakes_EventScript_StepBackFromTheRight::
+	applymovement LOCALID_PLAYER, RegiWakes_Movement_StepBackFromTheRight
+	waitmovement 0
+	return
+
+RegiWakes_Movement_StepBackFromBelow:
+	lock_facing_direction
+	jump_down
+	unlock_facing_direction
+	step_end
+
+RegiWakes_Movement_StepBackFromBehind:
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	step_end
+
+RegiWakes_Movement_StepBackFromTheLeft:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	step_end
+
+RegiWakes_Movement_StepBackFromTheRight:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	step_end

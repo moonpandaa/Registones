@@ -342,7 +342,8 @@ MtPyre_Summit_EventScript_GiveNothingUp::
 	turnobject LOCALID_MT_VOR_STONE_HEAD, DIR_NORTH
 	delay 30
 	waitse
-	playmoncry SPECIES_REGISOUL, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGISOUL
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
@@ -1500,7 +1501,8 @@ MtPyre_Summit_Text_Home_NameStoneIsWarm:
 
 MtPyre_Summit_EventScript_RegiHomeFight::
 	waitse
-	playmoncry SPECIES_REGISOUL, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGISOUL
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_REGISOUL, 65

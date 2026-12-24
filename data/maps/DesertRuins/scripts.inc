@@ -32,6 +32,7 @@ DesertRuins_EventScript_HideRegiEntrance::
 @ FLAG_UNUSED_0x02D hides CORBYS, FLAG_UNUSED_0x02E hides Regitime
 DesertRuins_OnTransition:
 	setflag FLAG_LANDMARK_DESERT_RUINS
+	special PutRegiToSleep
 	call_if_ge VAR_UNUSED_0x40B8, 1, DesertRuins_EventScript_HideCorbys
 	call_if_ge VAR_UNUSED_0x40B8, 2, DesertRuins_EventScript_HideRegitime
 	call DesertRuins_EventScript_SetUpRegiHome
@@ -77,17 +78,32 @@ DesertRuins_EventScript_Regitime::
 	lock
 	faceplayer
 	goto_if_ge VAR_POST_GAME_STATE, 1, DesertRuins_EventScript_RegiHome
-	setvar VAR_0x8004, STONE_GLOW_TIME
-	setvar VAR_0x8005, LOCALID_DESERT_RUINS_REGITIME
-	playse SE_ORB
-	special DoStoneGlowEffect
+	msgbox DesertRuins_Text_TickTock, MSGBOX_DEFAULT
+	closemessage
+	@ It ticks slower and slower. And then it doesn't
+	playse SE_CLICK
+	delay 20
+	playse SE_CLICK
+	delay 28
+	playse SE_CLICK
+	delay 40
+	playse SE_CLICK
+	delay 56
+	playse SE_CLICK
+	delay 90
+	msgbox DesertRuins_Text_ItStopped, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_PIN
+	call RegiWakes_EventScript_StepBack
+	fadeoutbgm 1
+	delay 30
+	setvar VAR_0x8005, SPECIES_REGITIME
+	special ShowRegiTrueForm
 	waitstate
+	waitmoncry
 	msgbox DesertRuins_Text_RegiChallenge, MSGBOX_DEFAULT
 	closemessage
-	waitse
-	playmoncry SPECIES_REGITIME, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
 	setwildbattle SPECIES_REGITIME, 30
@@ -202,11 +218,19 @@ DesertRuins_Text_SomethingTicking:
 	.string "ticking…\p"
 	.string "Tick… tock… tick… tock…$"
 
+DesertRuins_Text_TickTock:
+	.string "It's dark. Something small and green\n"
+	.string "is swinging in front of you.\p"
+	.string "Tick… tock… tick… tock…$"
+
+DesertRuins_Text_ItStopped:
+	.string "…It stopped.$"
+
 DesertRuins_Text_RegiChallenge:
-	.string "A hooded figure floats in the dark.\n"
-	.string "A green gem swings from its hands\l"
-	.string "like the pendulum of a clock.\p"
-	.string "It turns to face you!$"
+	.string "It was already old when the first\n"
+	.string "clock was built, and it has counted\l"
+	.string "every second since.\p"
+	.string "REGITIME has counted yours!$"
 
 DesertRuins_Text_RegiStillAwake:
 	.string "The green gem keeps ticking.\n"
@@ -391,7 +415,8 @@ DesertRuins_Text_Home_Again:
 
 DesertRuins_EventScript_RegiHomeFight::
 	waitse
-	playmoncry SPECIES_REGITIME, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGITIME
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_REGITIME, 65

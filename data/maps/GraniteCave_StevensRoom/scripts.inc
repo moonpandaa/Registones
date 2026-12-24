@@ -375,7 +375,8 @@ GraniteCave_StevensRoom_Text_Home_ShowMe:
 
 GraniteCave_StevensRoom_EventScript_RegiHomeFight::
 	waitse
-	playmoncry SPECIES_REGIPOWER, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, SPECIES_REGIPOWER
+	special RegiRoars
 	delay 40
 	waitmoncry
 	setwildbattle SPECIES_REGIPOWER, 65
