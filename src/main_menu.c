@@ -1422,6 +1422,7 @@ static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId)
     if (!gPaletteFade.active && !RunTextPrintersAndIsPrinter0Active())
     {
         gTasks[taskId].func = Task_NewGameBirchSpeech_MainSpeech;
+        PullRichardsArmBack();
         StringExpandPlaceholders(gStringVar4, gText_ThisIsAPokemon);
         AddTextPrinterWithCallbackForMessage(TRUE, NewGameBirchSpeech_WaitForThisIsPokemonText);
         sBirchSpeechMainTaskId = taskId;
@@ -2329,15 +2330,19 @@ static void NewGameBirchSpeech_ClearWindow(u8 windowId)
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 
-// "I've been stretched a little thin today." When the next page starts, his arm slides back
+// "I've been stretched a little thin today." That's the last page, and while he says it he reaches for his board
 static void NewGameBirchSpeech_WaitForStretchedThin(struct TextPrinterTemplate *printer, u16 renderCmd)
 {
-    const u8 *page = gStringVar4;
+    const u8 *str;
+    u32 pagesLeft = 0;
 
-    while (*page != CHAR_PROMPT_CLEAR && *page != EOS)
-        page++;
-    if (printer->currentChar > page + 1)
-        PullRichardsArmBack();
+    for (str = printer->currentChar; *str != EOS; str++)
+    {
+        if (*str == CHAR_PROMPT_CLEAR)
+            pagesLeft++;
+    }
+    if (pagesLeft == 1 && *(printer->currentChar - 1) != CHAR_PROMPT_CLEAR)
+        ReachForBoard();
 }
 
 static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *printer, u16 renderCmd)

@@ -9,7 +9,7 @@
 #include "trig.h"
 #include "constants/rgb.h"
 
-// The start of a new game: DR. RICHARDS writes on a board at the other end of his lab, and cars fly past his window.
+// The start of a new game: DR. RICHARDS reaches for a board that is too far away, and cars fly past his window.
 // The pictures come from scripts/ending/bright_lab.py (project files)
 
 #define TAG_ARMS 0x7E20
@@ -21,36 +21,22 @@
 #define NUM_ARM_SPRITES 2
 
 static const u32 sLeftArm_Gfx[] = INCGFX_U32("graphics/birch_speech/left_arm.png", ".4bpp");
-static const u32 sRichards_Gfx[] = INCGFX_U32("graphics/birch_speech/birch_arms.png", ".4bpp"); // whole, without the arm
+static const u32 sRichards_Gfx[] = INCGFX_U32("graphics/birch_speech/birch_arms.png", ".4bpp"); // whole, without his left hand
 static const u32 sCars_Gfx[] = INCGFX_U32("graphics/birch_speech/cars.png", ".4bpp");
 static const u16 sCars_Pal[] = INCGFX_U16("graphics/birch_speech/cars.png", ".gbapal");
 
 enum
 {
+    ARM_RESTS,
+    ARM_REACHES,
     ARM_WRITES,
     ARM_SLIDES_BACK,
-    ARM_RESTS,
 };
 
-enum
-{
-    RICHARDS_WHOLE,
-    RICHARDS_WITHOUT_ARM,
-};
-
-static const struct
-{
-    u8 first;
-    u8 count;
-    u8 ticks;
-    u8 body;
-    u8 next;
-} sArmMoves[] =
-{
-    [ARM_WRITES]      = {0, 4, 12, RICHARDS_WITHOUT_ARM, ARM_WRITES},
-    [ARM_SLIDES_BACK] = {4, 12, 4, RICHARDS_WITHOUT_ARM, ARM_RESTS},
-    [ARM_RESTS]       = {0, 1, 0, RICHARDS_WHOLE, ARM_RESTS},
-};
+#define NUM_REACH_PICTURES 12
+#define NUM_WRITE_PICTURES 4
+#define REACH_TICKS 4
+#define WRITE_TICKS 12
 
 static const struct OamData sOamData_Arm =
 {
@@ -77,17 +63,17 @@ static const s16 sArmPositions[NUM_ARM_SPRITES] = {8 + 32, 72 + 32};
 #define tRichardsId data[3]
 #define tArmIds(n)  data[4 + (n)]
 
+static void ShowRichards(u32 richardsSpriteId, bool32 isWhole)
+{
+    RequestSpriteCopy((const u8 *)sRichards_Gfx + (isWhole ? 0 : ARM_HALF_SIZE), (u8 *)OBJ_VRAM0 + gSprites[richardsSpriteId].oam.tileNum * TILE_SIZE_4BPP, ARM_HALF_SIZE, FALSE, 0);
+}
+
 static void ShowArm(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u32 frame = sArmMoves[tMove].first + tFrame;
-    u8 *vram = (u8 *)OBJ_VRAM0 + gSprites[tArmIds(0)].oam.tileNum * TILE_SIZE_4BPP;
+    u32 picture = tFrame + (tMove == ARM_WRITES ? NUM_REACH_PICTURES : 0);
 
-    if (tFrame == 0)
-        RequestSpriteCopy((const u8 *)sRichards_Gfx + sArmMoves[tMove].body * ARM_HALF_SIZE, (u8 *)OBJ_VRAM0 + gSprites[tRichardsId].oam.tileNum * TILE_SIZE_4BPP, ARM_HALF_SIZE, FALSE, 0);
-    if (tMove == ARM_RESTS)
-        return;
-    RequestSpriteCopy((const u8 *)sLeftArm_Gfx + frame * ARM_SIZE, vram, ARM_SIZE, FALSE, 0);
+    RequestSpriteCopy((const u8 *)sLeftArm_Gfx + picture * ARM_SIZE, (u8 *)OBJ_VRAM0 + gSprites[tArmIds(0)].oam.tileNum * TILE_SIZE_4BPP, ARM_SIZE, FALSE, 0);
 }
 
 static void Task_RichardsArm(u8 taskId)
@@ -96,15 +82,31 @@ static void Task_RichardsArm(u8 taskId)
     struct Sprite *richards = &gSprites[tRichardsId];
     u32 i;
 
-    if (sArmMoves[tMove].ticks != 0 && ++tTicks >= sArmMoves[tMove].ticks)
+    if (tMove != ARM_RESTS && ++tTicks >= (tMove == ARM_WRITES ? WRITE_TICKS : REACH_TICKS))
     {
         tTicks = 0;
-        if (++tFrame >= sArmMoves[tMove].count)
+        switch (tMove)
         {
-            tFrame = 0;
-            tMove = sArmMoves[tMove].next;
+        case ARM_REACHES:
+            if (++tFrame == NUM_REACH_PICTURES)
+            {
+                tMove = ARM_WRITES;
+                tFrame = 0;
+            }
+            break;
+        case ARM_WRITES:
+            tFrame = (tFrame + 1) % NUM_WRITE_PICTURES;
+            break;
+        case ARM_SLIDES_BACK:
+            if (--tFrame < 0)
+            {
+                tMove = ARM_RESTS;
+                ShowRichards(tRichardsId, TRUE);
+            }
+            break;
         }
-        ShowArm(taskId);
+        if (tMove != ARM_RESTS)
+            ShowArm(taskId);
     }
     // It comes and goes with him
     for (i = 0; i < NUM_ARM_SPRITES; i++)
@@ -114,14 +116,6 @@ static void Task_RichardsArm(u8 taskId)
         arm->invisible = richards->invisible || tMove == ARM_RESTS;
         arm->oam.objMode = richards->oam.objMode;
     }
-}
-
-static void StartArmMove(u8 taskId, u32 move)
-{
-    gTasks[taskId].tMove = move;
-    gTasks[taskId].tFrame = 0;
-    gTasks[taskId].tTicks = 0;
-    ShowArm(taskId);
 }
 
 void CreateRichardsArm(u32 richardsSpriteId)
@@ -136,23 +130,38 @@ void CreateRichardsArm(u32 richardsSpriteId)
     gTasks[taskId].tRichardsId = richardsSpriteId;
     for (i = 0; i < NUM_ARM_SPRITES; i++)
     {
-        spriteId = CreateSprite(&sSpriteTemplate_Arm, sArmPositions[i], ARM_Y, 0);
+        spriteId = CreateSprite(&sSpriteTemplate_Arm, sArmPositions[i], ARM_Y, 2); // behind him, so that it comes out of his sleeve
         gTasks[taskId].tArmIds(i) = spriteId;
         gSprites[spriteId].oam.tileNum += i * ARM_HALF_SIZE / TILE_SIZE_4BPP;
         gSprites[spriteId].invisible = TRUE;
     }
-    // His own sprite must have loaded its picture before another one goes over it
-    gSprites[richardsSpriteId].animBeginning = FALSE;
-    gSprites[richardsSpriteId].animEnded = TRUE;
-    StartArmMove(taskId, ARM_WRITES);
+}
+
+void ReachForBoard(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_RichardsArm);
+
+    if (taskId != TASK_NONE && gTasks[taskId].tMove == ARM_RESTS)
+    {
+        gTasks[taskId].tMove = ARM_REACHES;
+        gTasks[taskId].tFrame = 0;
+        gTasks[taskId].tTicks = 0;
+        ShowArm(taskId);
+        ShowRichards(gTasks[taskId].tRichardsId, FALSE);
+    }
 }
 
 void PullRichardsArmBack(void)
 {
     u32 taskId = FindTaskIdByFunc(Task_RichardsArm);
 
-    if (taskId != TASK_NONE && gTasks[taskId].tMove == ARM_WRITES)
-        StartArmMove(taskId, ARM_SLIDES_BACK);
+    if (taskId != TASK_NONE && (gTasks[taskId].tMove == ARM_REACHES || gTasks[taskId].tMove == ARM_WRITES))
+    {
+        if (gTasks[taskId].tMove == ARM_WRITES)
+            gTasks[taskId].tFrame = NUM_REACH_PICTURES - 1;
+        gTasks[taskId].tMove = ARM_SLIDES_BACK;
+        gTasks[taskId].tTicks = 0;
+    }
 }
 
 #undef tMove

@@ -1,12 +1,12 @@
 gText_Birch_Welcome::
-	.string "Oh, hello! Sorry to keep you waiting.\n"
-	.string "I've been stretched a little thin\l"
-	.string "today.\p"
+	.string "Oh, hello! Sorry to keep you waiting.\p"
 	.string "Welcome to the TITAN region!\p"
 	.string "My name is DR. RICHARDS. People call\n"
 	.string "me the smartest man in TITAN.\p"
 	.string "I used to argue. It takes less time\n"
 	.string "to just agree.\p"
+	.string "One second. I've been stretched a\n"
+	.string "little thin today.\p"
 	.string "$"
 
 gText_Birch_Pokemon::
