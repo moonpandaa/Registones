@@ -1328,6 +1328,14 @@ static void ClearVramOamPltt_LoadHofPal(void)
     LoadPalette(sHallOfFame_Pal, BG_PLTT_ID(0), sizeof(sHallOfFame_Pal));
 }
 
+// For the credits
+void LoadDawnPicture(u16 *tilemap)
+{
+    DecompressDataWithHeaderVram(sHallOfFame_Gfx, (void *)BG_CHAR_ADDR(0));
+    LoadPalette(sHallOfFame_Pal, BG_PLTT_ID(0), sizeof(sHallOfFame_Pal));
+    CpuCopy16(sHallOfFame_Tilemap, tilemap, sizeof(sHallOfFame_Tilemap));
+}
+
 static void LoadHofGfx(void)
 {
     ScanlineEffect_Stop();

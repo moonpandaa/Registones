@@ -1613,6 +1613,18 @@ static bool32 TryChangeCardTheme(void)
     return TRUE;
 }
 
+// For the credits
+void LoadCardThemePicture(u32 theme, u16 *tilemap)
+{
+    u32 y;
+
+    DecompressDataWithHeaderVram(sCardThemes[theme].tiles, (void *)(BG_VRAM + THEME_TILE * TILE_SIZE_4BPP));
+    LoadPalette(sCardThemes[theme].palettes, BG_PLTT_ID(THEME_PAL), PLTT_SIZE_4BPP);
+    CpuFill16(0, tilemap, BG_SCREEN_SIZE);
+    for (y = 0; y < DISPLAY_TILE_HEIGHT; y++)
+        CpuCopy16(&sCardThemes[theme].tilemap[y * DISPLAY_TILE_WIDTH], &tilemap[y * 32], DISPLAY_TILE_WIDTH * sizeof(u16));
+}
+
 static void LoadCardTheme(void)
 {
     // Each star changes the color of the title and the frame's lights: purple, bronze, green, silver, gold
