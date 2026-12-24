@@ -60,6 +60,7 @@
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "secret_base.h"
+#include "seen_map.h"
 #include "sound.h"
 #include "sprite.h"
 #include "start_menu.h"
@@ -896,6 +897,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 
     ApplyCurrentWarp();
     LoadCurrentMapData();
+    SeePlace(gMapHeader.regionMapSectionId);
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();
@@ -948,6 +950,7 @@ static void LoadMapFromWarp(bool32 a1)
     bool8 isIndoors;
 
     LoadCurrentMapData();
+    SeePlace(gMapHeader.regionMapSectionId);
     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
     {
         if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)

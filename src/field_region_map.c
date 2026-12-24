@@ -10,6 +10,8 @@
 #include "overworld.h"
 #include "palette.h"
 #include "region_map.h"
+#include "seen_map.h"
+#include "string_util.h"
 #include "sound.h"
 #include "strings.h"
 #include "text.h"
@@ -231,12 +233,18 @@ static void PrintRegionMapSecName(void)
 static void PrintTitleWindowText(void)
 {
     static const u8 FlyPromptText[] = _("{R_BUTTON} FLY");
+    static const u8 sText_TitanSeen[] = _("TITAN {STR_VAR_1}%");
     const u8 *region;
     if (IS_FRLG)
         region = gText_Kanto;
     else
-        region = gText_Hoenn;
-    u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NORMAL, region, 0x38);
+    {
+        // How much of TITAN has lit up
+        ConvertIntToDecimalStringN(gStringVar1, GetPercentOfTitanSeen(), STR_CONV_MODE_LEFT_ALIGN, 3);
+        StringExpandPlaceholders(gStringVar4, sText_TitanSeen);
+        region = gStringVar4;
+    }
+    u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NARROW, region, 0x38);
     u32 flyOffset = GetStringCenterAlignXOffset(FONT_NORMAL, FlyPromptText, 0x38);
 
     FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(1));
@@ -249,7 +257,7 @@ static void PrintTitleWindowText(void)
     }
     else
     {
-        AddTextPrinterParameterized(WIN_TITLE, FONT_NORMAL, region, hoennOffset, 1, 0, NULL);
+        AddTextPrinterParameterized(WIN_TITLE, FONT_NARROW, region, hoennOffset, 1, 0, NULL);
         CopyWindowToVram(WIN_TITLE, COPYWIN_FULL);
     }
 }

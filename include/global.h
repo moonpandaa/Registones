@@ -708,6 +708,9 @@ struct SaveBlock3
     // Registones: more vars (0x4100 and up) and more flags (also 0x4100 and up)
     u16 extraVars[NUM_EXTRA_VARS];
     u8 extraFlags[NUM_EXTRA_FLAGS / 8];
+    // Registones: which of the routes the player has been on, for the map that lights up
+    u8 seenRoutesReady;
+    u8 seenRoutes[5];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

@@ -21,6 +21,7 @@
 #include "fldeff.h"
 #include "regions.h"
 #include "region_map.h"
+#include "seen_map.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
@@ -81,6 +82,7 @@ static EWRAM_DATA struct {
 } *sFlyMap = NULL;
 
 static bool32 sDrawFlyDestTextWindow;
+static EWRAM_DATA bool8 sSeenMapDrawn = FALSE;
 
 static u8 ProcessRegionMapInput_Full(void);
 static u8 MoveRegionMapCursor_Full(void);
@@ -742,12 +744,19 @@ bool8 LoadRegionMapGfx(void)
     {
     case 0:
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
+        // The map of TITAN is dark where the player has not been yet
+        sSeenMapDrawn = regionMapType == REGION_MAP_HOENN
+                     && DrawSeenMap(gRegionMapInfos[regionMapType].regionMapGfx, gRegionMapInfos[regionMapType].regionMapTilemap, sRegionMap->charBaseIdx, sRegionMap->mapBaseIdx);
+        if (sSeenMapDrawn)
+            break;
         if (sRegionMap->bgManaged)
             DecompressAndCopyTileDataToVram(sRegionMap->bgNum, gRegionMapInfos[regionMapType].regionMapGfx, 0, 0, 0);
         else
             DecompressDataWithHeaderVram(gRegionMapInfos[regionMapType].regionMapGfx, (u16 *)BG_CHAR_ADDR(2));
         break;
     case 1:
+        if (sSeenMapDrawn)
+            break;
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
         if (sRegionMap->bgManaged)
         {
@@ -761,7 +770,9 @@ bool8 LoadRegionMapGfx(void)
         break;
     case 2:
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
-        if (!FreeTempTileDataBuffersIfPossible())
+        if (sSeenMapDrawn)
+            LoadSeenMapPalette(BG_PLTT_ID(7));
+        else if (!FreeTempTileDataBuffersIfPossible())
             LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
         break;
     case 3:
