@@ -92,6 +92,10 @@ struct TrainerCardData
     u16 bgTilemapBuffer[0x1000];
     u16 cardTop;
     u8 language;
+    u8 theme;
+    u8 newTheme;
+    bool8 isTurningToBack;
+    u8 themeNameTimer; // while the name of the new theme stands where your number is
 };
 
 // EWRAM
@@ -169,6 +173,12 @@ static bool8 Task_AnimateCardFlipUp(struct Task *task);
 static bool8 Task_EndCardFlip(struct Task *task);
 static void UpdateCardFlipRegs(u16);
 static void LoadMonIconGfx(void);
+static bool32 IsBlacklistCard(void);
+static bool32 HasOtherCardThemes(void);
+static bool32 TryChangeCardTheme(void);
+static void LoadCardTheme(void);
+static void SetThemeGlass(void);
+static void PrintThemeName(void);
 
 static const u32 sTrainerCardStickers_Gfx[]      = INCGFX_U32("graphics/trainer_card/frlg/stickers.png", ".4bpp.smol");
 static const u16 sUnused_Pal[]                   = INCGFX_U16("graphics/trainer_card/unused.pal", ".gbapal");
@@ -193,19 +203,44 @@ static const u32 sHoennTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_
 static const u32 sKantoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/frlg/badges.png", ".4bpp.smol");
 
 // Registones: the player's own card, painted by scripts/card/art.py. Its tiles and the Blacklist badges lie behind everything the old card uses
-#define BLACKLIST_TILE        624
-#define BLACKLIST_BADGE_TILE  757
+#define BLACKLIST_TILE        794
+#define BLACKLIST_BADGE_TILE  930
+#define THEME_TILE            192 // up to 512 of them, see scripts/card/themes/build.py
+#define THEME_PAL             11
 #define BLACKLIST_PAL_CARD    12
 #define BLACKLIST_PAL_RING    13
 #define BLACKLIST_PAL_BADGES  14
 
 static const u32 sBlacklistCard_Gfx[]     = INCGFX_U32("graphics/trainer_card/blacklist/tiles.png", ".4bpp.smol");
-static const u16 sBlacklistCardBg_Map[]    = INCBIN_U16("graphics/trainer_card/blacklist/bg.bin");
 static const u16 sBlacklistCardFront_Map[] = INCBIN_U16("graphics/trainer_card/blacklist/front.bin");
 static const u16 sBlacklistCardBack_Map[]  = INCBIN_U16("graphics/trainer_card/blacklist/back.bin");
-static const u16 sBlacklistCard_Pal[]      = INCGFX_U16("graphics/trainer_card/blacklist/card.pal", ".gbapal");
 static const u16 sBlacklistRing_Pal[]      = INCGFX_U16("graphics/trainer_card/blacklist/ring.pal", ".gbapal");
 static const u16 sBlacklistBadges_Pal[]    = INCGFX_U16("graphics/trainer_card/blacklist/badges.pal", ".gbapal");
+
+// Whoever you beat gives you a theme for the card. Left and right change it, on both sides of the card
+struct CardTheme
+{
+    const u32 *tiles;
+    const u16 *tilemap;
+    const u16 *palettes; // of the picture, and of the card
+    const u8 *name;
+    const u8 *words;
+    u8 wonBy;
+    u8 value;
+};
+
+enum
+{
+    CARD_THEME_ALWAYS,
+    CARD_THEME_TROPHY, // value = whose
+    CARD_THEME_GAME_CLEAR,
+    CARD_THEME_POST_GAME, // value = VAR_POST_GAME_STATE
+    CARD_THEME_LEADER, // value = VAR_THE_LEADER
+};
+
+#include "data/card_themes.h"
+
+#define THEME_NAME_TIME 100 // frames
 
 // The REGIGEMS around the player's picture, clockwise from the top right
 static const u16 sBlacklistGems[] =
@@ -285,7 +320,7 @@ static const struct WindowTemplate sTrainerCardWindowTemplates[] =
         .width = 9,
         .height = 10,
         .paletteNum = 8,
-        .baseBlock = 0x150,
+        .baseBlock = 0x200,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -310,6 +345,7 @@ static const u16 *const sKantoTrainerCardPals[] =
 
 static const u8 sTrainerCardTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
 static const u8 sTrainerCardStatColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_RED, TEXT_COLOR_RED};
+static const u8 sThemeWordsColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_DARK_GRAY};
 static const u8 sTimeColonInvisibleTextColors[6] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT};
 
 static const u8 sTrainerPicOffset[2][GENDER_COUNT][2] =
@@ -401,6 +437,8 @@ static void CloseTrainerCard(u8 taskId)
 #define STATE_CLOSE_CARD          14
 #define STATE_WAIT_LINK_PARTNER   15
 #define STATE_CLOSE_CARD_LINK     16
+#define STATE_LOAD_THEME          17
+#define STATE_SHOW_THEME          18
 
 static void Task_TrainerCard(u8 taskId)
 {
@@ -471,7 +509,16 @@ static void Task_TrainerCard(u8 taskId)
             DrawTrainerCardWindow(WIN_CARD_TEXT);
             sData->timeColonNeedDraw = FALSE;
         }
-        if (JOY_NEW(A_BUTTON))
+        if (sData->themeNameTimer != 0 && --sData->themeNameTimer == 0)
+        {
+            PrintIdOnCard();
+            DrawTrainerCardWindow(WIN_CARD_TEXT);
+        }
+        if (TryChangeCardTheme())
+        {
+            sData->mainState = STATE_LOAD_THEME;
+        }
+        else if (JOY_NEW(A_BUTTON))
         {
             FlipTrainerCard();
             PlaySE(SE_RG_CARD_FLIP);
@@ -498,7 +545,11 @@ static void Task_TrainerCard(u8 taskId)
         }
         break;
     case STATE_HANDLE_INPUT_BACK:
-        if (JOY_NEW(B_BUTTON))
+        if (TryChangeCardTheme())
+        {
+            sData->mainState = STATE_LOAD_THEME;
+        }
+        else if (JOY_NEW(B_BUTTON))
         {
             if (gReceivedRemoteLinkPlayers && sData->isLink && InUnionRoom() == TRUE)
             {
@@ -546,6 +597,25 @@ static void Task_TrainerCard(u8 taskId)
     case STATE_CLOSE_CARD:
         if (!UpdatePaletteFade())
             CloseTrainerCard(taskId);
+        break;
+    case STATE_LOAD_THEME:
+        if (UpdatePaletteFade())
+            break;
+        sData->theme = sData->newTheme;
+        VarSet(VAR_CARD_THEME, sData->theme);
+        LoadCardTheme();
+        DrawCardScreenBackground(sData->bgTilemap);
+        PrintThemeName();
+        DrawTrainerCardWindow(WIN_CARD_TEXT);
+        BlendPalettes(PALETTES_BG, 16, RGB_BLACK);
+        sData->mainState = STATE_SHOW_THEME;
+        break;
+    case STATE_SHOW_THEME:
+        if (IsDma3ManagerBusyWithBgCopy())
+            break;
+        BeginNormalPaletteFade(PALETTES_BG, -1, 16, 0, RGB_BLACK);
+        PlaySE(SE_RG_CARD_OPEN);
+        sData->mainState = sData->onBack ? STATE_HANDLE_INPUT_BACK : STATE_HANDLE_INPUT_FRONT;
         break;
     case STATE_WAIT_FLIP_TO_FRONT:
         if (IsCardFlipTaskActive() && Overworld_IsRecvQueueAtMax() != TRUE)
@@ -907,6 +977,8 @@ static void InitGpuRegs(void)
     ShowBg(3);
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_DARKEN);
     SetGpuReg(REG_OFFSET_BLDY, 0);
+    if (IsBlacklistCard())
+        SetThemeGlass();
     SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR);
     SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_BG3 | WINOUT_WIN01_OBJ);
     SetGpuReg(REG_OFFSET_WIN0V, DISPLAY_HEIGHT);
@@ -991,6 +1063,11 @@ static bool8 PrintAllOnCardFront(void)
         break;
     case 5:
         PrintProfilePhraseOnCard();
+        if (HasOtherCardThemes())
+        {
+            AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 0, 65, sTrainerCardTextColors, TEXT_SKIP_DRAW, COMPOUND_STRING("{LEFT_ARROW}"));
+            AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 217, 65, sTrainerCardTextColors, TEXT_SKIP_DRAW, COMPOUND_STRING("{RIGHT_ARROW}"));
+        }
         break;
     default:
         sData->printState = 0;
@@ -1030,6 +1107,12 @@ static bool8 PrintAllOnCardBack(void)
         break;
     case 7:
         PrintStickersOnCard();
+        if (IsBlacklistCard())
+        {
+            sData->isTurningToBack = TRUE;
+            PrintThemeName();
+            sData->isTurningToBack = FALSE;
+        }
         break;
     default:
         sData->printState = 0;
@@ -1084,6 +1167,8 @@ static void PrintIdOnCard(void)
         top = 9;
     }
 
+    if (IsBlacklistCard())
+        FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(0), 116, 9, 108, 16);
     AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, xPos, top, sTrainerCardTextColors, TEXT_SKIP_DRAW, buffer);
 }
 
@@ -1475,7 +1560,60 @@ static bool32 IsBlacklistCard(void)
     return sData->cardType == CARD_TYPE_EMERALD && !sData->isLink;
 }
 
-static void LoadBlacklistCard(void)
+static bool32 IsCardThemeWon(u32 theme)
+{
+    switch (sCardThemes[theme].wonBy)
+    {
+    case CARD_THEME_TROPHY:
+        return FlagGet(FLAG_BADGE01_GET + sCardThemes[theme].value);
+    case CARD_THEME_GAME_CLEAR:
+        return FlagGet(FLAG_SYS_GAME_CLEAR);
+    case CARD_THEME_POST_GAME:
+        return VarGet(VAR_POST_GAME_STATE) >= sCardThemes[theme].value;
+    case CARD_THEME_LEADER:
+        return VarGet(VAR_THE_LEADER) >= sCardThemes[theme].value;
+    default:
+        return TRUE;
+    }
+}
+
+static u32 CountCardThemes(void)
+{
+    u32 i, count = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sCardThemes); i++)
+        count += IsCardThemeWon(i);
+    return count;
+}
+
+static bool32 HasOtherCardThemes(void)
+{
+    return IsBlacklistCard() && CountCardThemes() > 1;
+}
+
+static bool32 TryChangeCardTheme(void)
+{
+    s32 step = 0;
+
+    if (JOY_NEW(DPAD_RIGHT))
+        step = 1;
+    else if (JOY_NEW(DPAD_LEFT))
+        step = -1;
+    if (step == 0 || gPaletteFade.active || !HasOtherCardThemes())
+        return FALSE;
+
+    sData->newTheme = sData->theme;
+    do
+    {
+        sData->newTheme = (sData->newTheme + ARRAY_COUNT(sCardThemes) + step) % ARRAY_COUNT(sCardThemes);
+    } while (!IsCardThemeWon(sData->newTheme));
+
+    PlaySE(SE_SELECT);
+    BeginNormalPaletteFade(PALETTES_BG, -1, 0, 16, RGB_BLACK);
+    return TRUE;
+}
+
+static void LoadCardTheme(void)
 {
     // Each star changes the color of the title and the frame's lights: purple, bronze, green, silver, gold
     static const u16 sAccents[][3] =
@@ -1487,10 +1625,53 @@ static void LoadBlacklistCard(void)
         {RGB(13, 9,  1), RGB(27, 20, 4), RGB(31, 28, 14)},
     };
 
+    DecompressDataWithHeaderVram(sCardThemes[sData->theme].tiles, (void *)(BG_VRAM + THEME_TILE * TILE_SIZE_4BPP));
+    LoadPalette(sCardThemes[sData->theme].palettes, BG_PLTT_ID(THEME_PAL), PLTT_SIZE_4BPP);
+    LoadPalette(&sCardThemes[sData->theme].palettes[16], BG_PLTT_ID(BLACKLIST_PAL_CARD), PLTT_SIZE_4BPP);
+    // The ring around you is made of the same glass
+    LoadPalette(&sCardThemes[sData->theme].palettes[16 + 1], BG_PLTT_ID(BLACKLIST_PAL_RING) + 1, PLTT_SIZEOF(1));
+    LoadPalette(&sCardThemes[sData->theme].palettes[16 + 3], BG_PLTT_ID(BLACKLIST_PAL_RING) + 2, PLTT_SIZEOF(1));
+    LoadPalette(&sCardThemes[sData->theme].palettes[16 + 6], BG_PLTT_ID(BLACKLIST_PAL_RING) + 3, PLTT_SIZEOF(1));
+    if (sData->theme == 0)
+        LoadPalette(sAccents[min(sData->trainerCard.stars, ARRAY_COUNT(sAccents) - 1)], BG_PLTT_ID(BLACKLIST_PAL_CARD) + 8, sizeof(sAccents[0]));
+}
+
+// The card is made of dark glass, and the picture of the theme shines through
+static void SetThemeGlass(void)
+{
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BD | BLDCNT_EFFECT_BLEND);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(12, 6));
+}
+
+// On the front it takes the place of your number for a moment. On the back it has its own place
+static void PrintThemeName(void)
+{
+    const struct CardTheme *theme = &sCardThemes[sData->theme];
+    u8 text[16];
+
+    if (!sData->onBack && !sData->isTurningToBack)
+    {
+        FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(0), 116, 9, 108, 16);
+        AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 120 + GetStringCenterAlignXOffset(FONT_NORMAL, theme->name, 96), 9, sTrainerCardTextColors, TEXT_SKIP_DRAW, theme->name);
+        sData->themeNameTimer = THEME_NAME_TIME;
+        return;
+    }
+    FillWindowPixelRect(WIN_CARD_TEXT, PIXEL_FILL(0), 0, 109, 224, 35);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 8, 110, sTrainerCardTextColors, TEXT_SKIP_DRAW, theme->name);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, 8, 125, sThemeWordsColors, TEXT_SKIP_DRAW, theme->words);
+    if (!HasOtherCardThemes())
+        return;
+    // How many you have, and that you can change them
+    StringCopy(ConvertIntToDecimalStringN(text, CountCardThemes(), STR_CONV_MODE_LEFT_ALIGN, 2), COMPOUND_STRING("/"));
+    ConvertIntToDecimalStringN(&text[StringLength(text)], ARRAY_COUNT(sCardThemes), STR_CONV_MODE_LEFT_ALIGN, 2);
+    AddTextPrinterParameterized3(WIN_CARD_TEXT, FONT_NORMAL, GetStringRightAlignXOffset(FONT_NORMAL, text, 216), 110, sTrainerCardTextColors, TEXT_SKIP_DRAW, text);
+}
+
+static void LoadBlacklistCard(void)
+{
     DecompressDataWithHeaderVram(sBlacklistCard_Gfx, (void *)(BG_VRAM + BLACKLIST_TILE * TILE_SIZE_4BPP));
-    LoadPalette(sBlacklistCard_Pal, BG_PLTT_ID(BLACKLIST_PAL_CARD), PLTT_SIZE_4BPP);
-    LoadPalette(sAccents[min(sData->trainerCard.stars, ARRAY_COUNT(sAccents) - 1)], BG_PLTT_ID(BLACKLIST_PAL_CARD) + 8, sizeof(sAccents[0]));
     LoadPalette(sBlacklistRing_Pal, BG_PLTT_ID(BLACKLIST_PAL_RING), PLTT_SIZE_4BPP);
+    LoadCardTheme();
     LoadPalette(sBlacklistBadges_Pal, BG_PLTT_ID(BLACKLIST_PAL_BADGES), PLTT_SIZE_4BPP);
 
     // Every gem has two colors of its own. A gem you don't have is only an empty place
@@ -1554,7 +1735,7 @@ static void DrawCardScreenBackground(u16 *ptr)
     u16 *dst = sData->bgTilemapBuffer;
 
     if (IsBlacklistCard())
-        ptr = (u16 *)sBlacklistCardBg_Map;
+        ptr = (u16 *)sCardThemes[sData->theme].tilemap;
 
     for (i = 0; i < 20; i++)
     {
@@ -1585,6 +1766,15 @@ static void DrawCardFrontOrBack(u16 *ptr)
                 dst[32 * i + j] = ptr[30 * i + j];
             else
                 dst[32 * i + j] = ptr[0];
+        }
+    }
+    // Nothing to say about the HALL OF FAME yet
+    if (IsBlacklistCard() && ptr == sBlacklistCardBack_Map && !sData->hasHofResult)
+    {
+        for (i = 5; i < 7; i++)
+        {
+            for (j = 1; j < 29; j++)
+                dst[32 * i + j] = dst[32 * 8 + j];
         }
     }
     CopyBgTilemapBufferToVram(0);
@@ -1942,6 +2132,9 @@ static void InitTrainerCardData(void)
     sData->onBack = FALSE;
     sData->flipBlendY = 0;
     sData->cardType = GetSetCardType();
+    sData->theme = VarGet(VAR_CARD_THEME);
+    if (sData->theme >= ARRAY_COUNT(sCardThemes) || !IsCardThemeWon(sData->theme))
+        sData->theme = 0;
     for (i = 0; i < TRAINER_CARD_PROFILE_LENGTH; i++)
         CopyEasyChatWord(sData->easyChatProfile[i], sData->trainerCard.easyChatProfile[i]);
 }
