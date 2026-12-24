@@ -1057,3 +1057,29 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabMeteor = {
     .images = sPicTable_LabMeteor,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+const u32 gObjectEventPic_SpaceGem[] = INCGFX_U32("graphics/pokemon/regispace/gem.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_SpaceGem[] = INCGFX_U16("graphics/pokemon/regispace/normal.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_SpaceGem[] = {
+    overworld_frame(gObjectEventPic_SpaceGem, 4, 4, 0),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpaceGem = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SPACE_GEM,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_SpaceGem,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

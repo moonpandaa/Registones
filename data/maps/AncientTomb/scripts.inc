@@ -22,10 +22,17 @@ AncientTomb_EventScript_TryRemoveRegi::
 AncientTomb_OnTransition:
 	setflag FLAG_LANDMARK_ANCIENT_TOMB
 	special PutRegiToSleep
+	@ In the story there is only its gem in the dark. The rest of it is a surprise
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SPACE_GEM
+	call_if_ge VAR_POST_GAME_STATE, 1, AncientTomb_EventScript_RegispaceIsAwake
 	call_if_ge VAR_UNUSED_0x4091, 1, AncientTomb_EventScript_HideNuclea
 	call_if_ge VAR_UNUSED_0x4091, 2, AncientTomb_EventScript_HideRegispace
 	call AncientTomb_EventScript_SetUpRegiHome
 	end
+
+AncientTomb_EventScript_RegispaceIsAwake::
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SPECIES(REGISPACE)
+	return
 
 AncientTomb_EventScript_HideNuclea::
 	setflag FLAG_UNUSED_0x02F
@@ -69,23 +76,15 @@ AncientTomb_EventScript_Regispace::
 	goto_if_ge VAR_POST_GAME_STATE, 1, AncientTomb_EventScript_RegiHome
 	msgbox AncientTomb_Text_YouReachOut, MSGBOX_DEFAULT
 	closemessage
-	@ It's here, it's there, it's over there. And then it's right where it was
-	setvar VAR_0x8008, 5
-	setvar VAR_0x8009, 5
-	call AncientTomb_EventScript_IsSomewhereElse
-	setvar VAR_0x8008, 11
-	setvar VAR_0x8009, 6
-	call AncientTomb_EventScript_IsSomewhereElse
-	setvar VAR_0x8008, 5
-	setvar VAR_0x8009, 9
-	call AncientTomb_EventScript_IsSomewhereElse
-	setvar VAR_0x8008, 8
-	setvar VAR_0x8009, 7
-	call AncientTomb_EventScript_IsSomewhereElse
 	playse SE_PIN
 	call RegiWakes_EventScript_StepBack
 	fadeoutbgm 1
-	delay 30
+	delay 20
+	@ The gem shoots off, spirals around the whole room, and stops where it was. You can't keep your eyes on it
+	special SwirlSpaceGem
+	applymovement LOCALID_PLAYER, AncientTomb_Movement_WatchTheGem
+	waitstate
+	waitmovement 0
 	setvar VAR_0x8005, SPECIES_REGISPACE
 	special ShowRegiTrueForm
 	waitstate
@@ -108,15 +107,31 @@ AncientTomb_EventScript_Regispace::
 	release
 	end
 
-AncientTomb_EventScript_IsSomewhereElse::
-	playse SE_M_TELEPORT
-	applymovement LOCALID_ANCIENT_TOMB_REGISPACE, AncientTomb_Movement_BlinkOut
-	waitmovement 0
-	setobjectxy LOCALID_ANCIENT_TOMB_REGISPACE, VAR_0x8008, VAR_0x8009
-	applymovement LOCALID_ANCIENT_TOMB_REGISPACE, AncientTomb_Movement_BlinkIn
-	waitmovement 0
-	delay 16
-	return
+AncientTomb_Movement_WatchTheGem:
+	delay_16
+	delay_16
+	delay_16
+	face_left
+	delay_16
+	delay_16
+	face_up
+	delay_16
+	face_right
+	delay_16
+	face_down
+	delay_16
+	face_left
+	delay_16
+	face_up
+	delay_8
+	face_right
+	delay_8
+	face_down
+	delay_8
+	face_left
+	delay_8
+	face_up
+	step_end
 
 AncientTomb_EventScript_DefeatedRegispace::
 	fadescreen FADE_TO_WHITE

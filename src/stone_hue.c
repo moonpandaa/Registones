@@ -8,11 +8,14 @@
 #include "palette.h"
 #include "pokemon.h"
 #include "post_game.h"
+#include "gpu_regs.h"
+#include "scanline_effect.h"
 #include "script.h"
 #include "sprite.h"
 #include "sound.h"
 #include "stone_hue.h"
 #include "task.h"
+#include "trig.h"
 #include "constants/event_objects.h"
 #include "constants/field_specials.h"
 #include "constants/map_event_ids.h"
@@ -131,9 +134,12 @@ static u32 GetDarkRoomLight(void);
 static u16 ScaleColor(u16 color, u32 light);
 static bool32 IsTrueFormOnScreen(void);
 static u32 MixLight(u32 asleep, u32 awake);
+static bool32 IsEyeOpen(void);
+static bool32 IsSpaceGem(const struct ObjectEvent *object);
 
 static EWRAM_DATA s8 sTrueFormGlowX = 0;
 static EWRAM_DATA s8 sTrueFormGlowY = 0;
+static EWRAM_DATA u8 sEyeOnPlayer = 0; // out of 16: how much of REGIMIND's look falls on you
 static EWRAM_DATA u8 sRegiAwake = 0; // 0 = a pile of stones in the dark, 16 = up on its feet, and the whole room shines with it
 
 static const struct SpriteTemplate sSpriteTemplate_StoneGlow =
@@ -278,14 +284,16 @@ static void SpriteCB_StoneGlow(struct Sprite *sprite)
         return;
     }
 
-    sprite->x = gSprites[object->spriteId].x + sprite->sCornerX;
-    sprite->y = gSprites[object->spriteId].y + sprite->sCornerY;
+    sprite->x = gSprites[object->spriteId].x + gSprites[object->spriteId].x2 + sprite->sCornerX;
+    sprite->y = gSprites[object->spriteId].y + gSprites[object->spriteId].y2 + sprite->sCornerY;
     // The stone face lies at the bottom of its big picture
     if (object->graphicsId == OBJ_EVENT_GFX_SOUL_HEAD)
         sprite->y += 18;
     // and so does the pile, until it gets up
     if (object->graphicsId == OBJ_EVENT_GFX_POWER_PILE)
         sprite->y += (16 - sRegiAwake) * 3 / 2;
+    if (IsSpaceGem(object) && !IsTrueFormOnScreen())
+        sprite->y += 7;
     if (IsTrueFormOnScreen())
     {
         // It starts at the gem, and spreads over all of it
@@ -454,6 +462,26 @@ static void WriteMapPalettes(const struct StonePlace *place, u32 strength)
     }
 }
 
+// The light leaves the people in the room, too
+static void WritePeoplePalettes(const struct StonePlace *place, u32 strength)
+{
+    u32 i, j;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        const u16 *colors;
+        u32 slot = gSprites[gObjectEvents[i].spriteId].oam.paletteNum;
+
+        if (!gObjectEvents[i].active)
+            continue;
+        colors = GetObjectEventPaletteColors(GetSpritePaletteTagByPaletteNum(slot));
+        if (colors == NULL)
+            continue;
+        for (j = 1; j < 16; j++)
+            gPlttBufferUnfaded[OBJ_PLTT_ID(slot) + j] = gPlttBufferFaded[OBJ_PLTT_ID(slot) + j] = GetHuedColor(colors[j], sStoneColors[place->stone], strength);
+    }
+}
+
 static void Task_DrainStoneHue(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -464,6 +492,7 @@ static void Task_DrainStoneHue(u8 taskId)
     tTimer = 0;
     tStrength--;
     WriteMapPalettes(GetCurrentStonePlace(), tStrength);
+    WritePeoplePalettes(GetCurrentStonePlace(), tStrength / 3);
     if (tStrength == 0)
     {
         ScriptContext_Enable();
@@ -591,9 +620,14 @@ static u32 GetRegiAwake(void)
     return VarGet(VAR_POST_GAME_STATE) != 0 ? 16 : sRegiAwake; // back home after the story it never sleeps
 }
 
+static u32 MixLightBy(u32 asleep, u32 awake, u32 share)
+{
+    return asleep + ((s32)awake - (s32)asleep) * (s32)share / 16;
+}
+
 static u32 MixLight(u32 asleep, u32 awake)
 {
-    return asleep + ((s32)awake - (s32)asleep) * (s32)GetRegiAwake() / 16;
+    return MixLightBy(asleep, awake, GetRegiAwake());
 }
 
 // The light breathes, slowly while it sleeps
@@ -657,10 +691,20 @@ static u16 GetPaletteCheck(u32 offset)
 }
 
 // Everybody in the room is as bright as the place they're standing in
+// Out of 16
+static u32 GetLightOnPerson(const struct StonePlace *place, const struct ObjectEvent *object)
+{
+    // REGIMIND only lights up what it looks at
+    if (place->stone == STONE_GLOW_MIND && place->darkUntilY && VarGet(VAR_POST_GAME_STATE) == 0)
+        return (IsEyeOpen() && object->isPlayer) ? sEyeOnPlayer : 0;
+    return GetRegiAwake();
+}
+
 static void LightPeopleFromPile(const struct StonePlace *place, bool32 all)
 {
     u32 i, j;
     u8 distances[16];
+    u8 awake[16];
 
     memset(distances, 0xFF, sizeof(distances));
     for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
@@ -672,6 +716,7 @@ static void LightPeopleFromPile(const struct StonePlace *place, bool32 all)
             continue;
         slot = gSprites[object->spriteId].oam.paletteNum;
         distances[slot] = min(distances[slot], GetDistanceFromPile(place, object));
+        awake[slot] = GetLightOnPerson(place, object);
     }
 
     for (i = 0; i < 16; i++)
@@ -684,21 +729,21 @@ static void LightPeopleFromPile(const struct StonePlace *place, bool32 all)
             continue;
         tag = GetSpritePaletteTagByPaletteNum(i);
         light = distances[i];
-        if (!all && sLitPalettes[i].tag == tag && sLitPalettes[i].light == light && sLitPalettes[i].awake == GetRegiAwake() && sLitPalettes[i].check == GetPaletteCheck(offset))
+        if (!all && sLitPalettes[i].tag == tag && sLitPalettes[i].light == light && sLitPalettes[i].awake == awake[i] && sLitPalettes[i].check == GetPaletteCheck(offset))
             continue;
         colors = GetObjectEventPaletteColors(tag);
         if (colors == NULL)
             continue;
 
-        strength = MixLight(max(5, 14 - (s32)light), 4);
-        light = MixLight(sPeopleLightAsleep[light], 32);
+        strength = MixLightBy(max(5, 14 - (s32)light), 4, awake[i]);
+        light = MixLightBy(sPeopleLightAsleep[light], 32, awake[i]);
         for (j = 1; j < 16; j++)
             gPlttBufferUnfaded[offset + j] = ScaleColor(GetHuedColor(colors[j], sStoneColors[place->stone], strength), light);
         if (!gPaletteFade.active)
             CpuCopy16(&gPlttBufferUnfaded[offset + 1], &gPlttBufferFaded[offset + 1], 15 * sizeof(u16));
         sLitPalettes[i].tag = tag;
         sLitPalettes[i].light = distances[i];
-        sLitPalettes[i].awake = GetRegiAwake();
+        sLitPalettes[i].awake = awake[i];
         sLitPalettes[i].check = GetPaletteCheck(offset);
     }
 }
@@ -916,6 +961,8 @@ struct TrueFormStep
     u8 ticks; // 0 ends it
     u8 light; // of the room, out of 16
     u8 shake;
+    s8 look; // REGIMIND: where the eye looks. The slope of its look, out of 64
+    u8 wide; // REGIMIND: how far it sees to both sides. 0 = the eye is closed
 };
 
 struct TrueForm
@@ -954,9 +1001,9 @@ static const struct TrueFormStep sTrueFormStepsRegispace[] =
 // It opens, it looks for you, and it finds you
 static const struct TrueFormStep sTrueFormStepsRegimind[] =
 {
-    {0, 50}, {1, 5, 1}, {0, 30}, {1, 5, 1}, {2, 6, 3, 1}, {3, 6, 6}, {4, 6, 9}, {5, 34, 10},
-    {6, 26, 10}, {5, 5, 10}, {7, 30, 10}, {5, 5, 10}, {10, 4, 10}, {0, 5, 10}, {10, 4, 10}, {5, 40, 10},
-    {8, 16, 16, 2},
+    {0, 50}, {1, 5, 1, 0, 0, 3}, {0, 30}, {1, 5, 1, 0, 0, 3}, {2, 6, 3, 1, 0, 10}, {3, 6, 6, 0, 0, 20}, {4, 6, 9, 0, 0, 26}, {5, 34, 10, 0, 0, 28},
+    {6, 44, 10, 0, -84, 28}, {5, 5, 10, 0, 0, 26}, {7, 44, 10, 0, 84, 28}, {5, 5, 10, 0, 0, 26}, {10, 4, 10}, {0, 5, 10}, {10, 4, 10}, {5, 40, 10, 0, 0, 24},
+    {8, 16, 16, 2, 0, 18},
     {0, 0},
 };
 
@@ -998,6 +1045,9 @@ static bool32 IsRoomDark(const struct StonePlace *place)
 
 static u32 GetDarkRoomLight(void)
 {
+    // REGIMIND doesn't light up the room. While it's looking, the darkness is laid over everything its look doesn't reach
+    if (GetCurrentStonePlace()->stone == STONE_GLOW_MIND)
+        return IsEyeOpen() ? 34 : LIGHT_ASLEEP;
     return MixLight(LIGHT_ASLEEP, 32);
 }
 
@@ -1049,6 +1099,84 @@ void DarkenRegiRoom(void)
 #define tForm     data[5]
 #define tPan      data[6]
 
+// The look of REGIMIND: a beam that falls out of its eye. Outside of it the screen is darkened, and the beam is a window without that
+#define EYE_DARKNESS 12 // out of 16. As dark as LIGHT_ASLEEP
+#define EYE_SOFT_EDGE 4 // pixels, on every second line
+
+static EWRAM_DATA s16 sEyeLook = 0; // where it looks now, and how wide. It gets there step by step. Slopes, out of 1024
+static EWRAM_DATA s16 sEyeWide = 0;
+static EWRAM_DATA s16 sEyeLookGoal = 0;
+static EWRAM_DATA s16 sEyeWideGoal = 0;
+
+static const struct ScanlineEffectParams sEyeBeamParams =
+{
+    &REG_WIN0H,
+    ((DMA_ENABLE | DMA_START_HBLANK | DMA_REPEAT | DMA_DEST_RELOAD) << 16) | 1,
+    1,
+    0,
+};
+
+static void DrawEyeBeam(const struct Sprite *sprite, u16 *lines)
+{
+    s32 y;
+    s32 eyeX = sprite->x + gSpriteCoordOffsetX + sEyeLook / 128; // the pupil moves with it
+    s32 eyeY = sprite->y + gSpriteCoordOffsetY;
+
+    for (y = 0; y < DISPLAY_HEIGHT; y++)
+    {
+        s32 down = y - eyeY, left, right, edge;
+
+        if (down < 0 || sEyeWide < 32)
+        {
+            lines[y] = 0;
+            continue;
+        }
+        edge = (y % 2) ? min(down / 6, EYE_SOFT_EDGE) : 0;
+        left = eyeX - 4 - edge + down * (sEyeLook - sEyeWide) / 1024;
+        right = eyeX + 4 + edge + down * (sEyeLook + sEyeWide) / 1024;
+        lines[y] = WIN_RANGE(max(0, min(left, DISPLAY_WIDTH)), max(0, min(right, DISPLAY_WIDTH)));
+    }
+}
+
+static void Task_EyeBeam(u8 taskId)
+{
+    s32 onPlayer = 0;
+
+    sEyeLook += (sEyeLookGoal - sEyeLook) / 6;
+    sEyeWide += (sEyeWideGoal - sEyeWide) / 3;
+    if (sEyeWideGoal == 0)
+        sEyeWide = 0; // an eye shuts at once
+    if (sEyeWide >= 32 && abs(sEyeLook) < sEyeWide + 160)
+        onPlayer = 16;
+    if (sEyeOnPlayer < onPlayer)
+        sEyeOnPlayer += 4;
+    else if (sEyeOnPlayer > onPlayer)
+        sEyeOnPlayer -= 4;
+    if (gScanlineEffect.state != 0)
+        DrawEyeBeam(&gSprites[gTasks[taskId].tSpriteId], gScanlineEffectRegBuffers[gScanlineEffect.srcBuffer]);
+}
+
+static bool32 IsEyeOpen(void)
+{
+    return FuncIsActiveTask(Task_EyeBeam);
+}
+
+static void OpenEye(const struct StonePlace *place, u32 spriteId)
+{
+    u32 taskId = CreateTask(Task_EyeBeam, 79);
+
+    gTasks[taskId].tSpriteId = spriteId;
+    sEyeLook = sEyeWide = sEyeLookGoal = sEyeWideGoal = 0;
+    sEyeOnPlayer = 0;
+    CpuFill16(0, gScanlineEffectRegBuffers, sizeof(gScanlineEffectRegBuffers));
+    ScanlineEffect_SetParams(sEyeBeamParams);
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(0, DISPLAY_HEIGHT));
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR | WINOUT_WINOBJ_BG0);
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ | BLDCNT_EFFECT_DARKEN);
+    SetGpuReg(REG_OFFSET_BLDY, EYE_DARKNESS);
+    LightDarkRoom(place);
+}
+
 static void ShowTrueFormPicture(const struct TrueForm *form, const struct Sprite *sprite, u32 picture)
 {
     RequestSpriteCopy((const u8 *)form->pictures + picture * TRUE_FORM_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, TRUE_FORM_SIZE, FALSE, 0);
@@ -1078,6 +1206,8 @@ static void Task_ShowTrueForm(u8 taskId)
             sprite->invisible = FALSE;
             if (step->shake)
                 PlaySE(form->sound);
+            sEyeLookGoal = step->look * 16;
+            sEyeWideGoal = step->wide * 16;
         }
         if (sRegiAwake < step->light)
         {
@@ -1115,12 +1245,14 @@ static void Task_ShowTrueForm(u8 taskId)
         s32 strength = tTimer < FRAMES_ROAR_FADES - 30 ? 3 : 1;
 
         SetCameraPanning(0, -tPan + ((tTimer / 2) % 2 ? strength : -strength));
+        sEyeWideGoal = 440 + (beat < 6 ? beat : 12 - beat) * 24;
         BlendPalettes(PALETTES_MAP, tTimer < FRAMES_ROAR_FADES - 12 ? (beat < 6 ? beat : 12 - beat) : 0, sStoneColors[place->stone]);
     }
     else if (tTimer == FRAMES_ROAR_FADES)
     {
         BlendPalettes(PALETTES_MAP, 0, RGB_BLACK);
         SetCameraPanning(0, -tPan);
+        sEyeWideGoal = 400;
         SetStoneGlowAnim(GLOW_ANIM_REST);
     }
     if (tTimer == FRAMES_ROAR_ENDS)
@@ -1182,6 +1314,8 @@ void ShowRegiTrueForm(void)
     taskId = CreateTask(Task_ShowTrueForm, 78);
     gTasks[taskId].tSpriteId = spriteId;
     gTasks[taskId].tForm = i;
+    if (place->stone == STONE_GLOW_MIND)
+        OpenEye(place, spriteId);
 }
 
 #undef tTimer
@@ -1215,3 +1349,136 @@ void RegiRoars(void)
 }
 
 #undef tTimer
+
+// REGISPACE's gem shoots off and spirals around the room, faster and faster, until it stops dead where it began
+#define SWIRL_GROWS 90
+#define SWIRL_SHRINKS 200
+#define SWIRL_STOPS 280
+#define SWIRL_ENDS 296
+#define SWIRL_WIDTH 92
+#define SWIRL_HEIGHT 48
+#define NUM_SWIRL_TRAILS 7
+
+#define tTimer  data[0]
+#define tObject data[1]
+#define tLap    data[2]
+#define tTrail  data[3] // and the ones after it
+
+static bool32 IsSpaceGem(const struct ObjectEvent *object)
+{
+    return object->graphicsId == OBJ_EVENT_GFX_VAR_0 && VarGet(VAR_OBJ_GFX_ID_0) == OBJ_EVENT_GFX_SPACE_GEM;
+}
+
+static u32 GetSwirlAngle(s32 time)
+{
+    return 192 + time * 2 + time * time / 64;
+}
+
+static void GetSwirlPosition(s32 time, s32 *x, s32 *y)
+{
+    s32 angle, size;
+
+    time = max(0, min(time, SWIRL_STOPS));
+    angle = GetSwirlAngle(time) & 0xFF;
+    if (time < SWIRL_GROWS)
+        size = time * 256 / SWIRL_GROWS;
+    else if (time < SWIRL_SHRINKS)
+        size = 256;
+    else
+        size = (SWIRL_STOPS - time) * 256 / (SWIRL_STOPS - SWIRL_SHRINKS);
+    *x = Cos(angle, SWIRL_WIDTH) * size / 256;
+    *y = (Sin(angle, SWIRL_HEIGHT) + 14) * size / 256;
+}
+
+// The faster it is, the closer together they follow it
+static s32 GetTrailTime(s32 time, u32 trail)
+{
+    return time - (s32)(trail + 1) * (time < SWIRL_GROWS ? 2 : 1);
+}
+
+static void Task_SwirlSpaceGem(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    struct ObjectEvent *object = &gObjectEvents[tObject];
+    struct Sprite *gem = &gSprites[object->spriteId];
+    s32 x, y, i;
+
+    GetSwirlPosition(tTimer, &x, &y);
+    gem->x2 = x;
+    gem->y2 = y;
+    gem->subpriority = y > 24 ? 0 : 0xF0; // in front of you, and behind you
+    for (i = 0; i < NUM_SWIRL_TRAILS; i++)
+    {
+        struct Sprite *trail = &gSprites[(&tTrail)[i]];
+
+        if ((&tTrail)[i] == MAX_SPRITES)
+            continue;
+        GetSwirlPosition(GetTrailTime(tTimer, i), &x, &y);
+        trail->x = gem->x + x;
+        trail->y = gem->y + y;
+        trail->subpriority = y > 24 ? 1 : 0xF1;
+        // The end of the trail is only half there
+        trail->invisible = tTimer < 4 || GetTrailTime(tTimer, i) >= SWIRL_STOPS || (i > 2 && (tTimer + i) % 2);
+    }
+    if (tTimer < SWIRL_STOPS && GetSwirlAngle(tTimer) / 256 != tLap)
+    {
+        tLap = GetSwirlAngle(tTimer) / 256;
+        PlaySE(tTimer < SWIRL_SHRINKS ? SE_M_RAZOR_WIND : SE_M_RAZOR_WIND2);
+    }
+    if (tTimer == SWIRL_STOPS)
+        PlaySE(SE_M_ICY_WIND);
+    if (tTimer >= SWIRL_STOPS)
+        SetCameraPanning(0, tTimer < SWIRL_ENDS ? ((tTimer / 2) % 2 ? 2 : -2) : 0);
+    if (++tTimer <= SWIRL_ENDS)
+        return;
+
+    for (i = 0; i < NUM_SWIRL_TRAILS; i++)
+    {
+        if ((&tTrail)[i] != MAX_SPRITES)
+            DestroySprite(&gSprites[(&tTrail)[i]]);
+    }
+    object->fixedPriority = FALSE;
+    InstallCameraPanAheadCallback();
+    ScriptContext_Enable();
+    DestroyTask(taskId);
+}
+
+// Script use: special SwirlSpaceGem; waitstate
+void SwirlSpaceGem(void)
+{
+    u32 i, objectId = GetObjectEventIdByLocalId(LOCALID_ANCIENT_TOMB_REGISPACE);
+    u32 taskId;
+    const struct Sprite *gem;
+
+    if (objectId >= OBJECT_EVENTS_COUNT)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    gem = &gSprites[gObjectEvents[objectId].spriteId];
+    gObjectEvents[objectId].fixedPriority = TRUE;
+    SetCameraPanningCallback(NULL);
+    taskId = CreateTask(Task_SwirlSpaceGem, 78);
+    gTasks[taskId].tObject = objectId;
+    for (i = 0; i < NUM_SWIRL_TRAILS; i++)
+    {
+        // They borrow the picture of the gem
+        u32 spriteId = CreateSprite(&gDummySpriteTemplate, 0, 0, 0xF1);
+
+        (&gTasks[taskId].tTrail)[i] = spriteId;
+        if (spriteId == MAX_SPRITES)
+            continue;
+        gSprites[spriteId].oam = gem->oam;
+        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+        gSprites[spriteId].usingSheet = TRUE;
+        gSprites[spriteId].centerToCornerVecX = gem->centerToCornerVecX;
+        gSprites[spriteId].centerToCornerVecY = gem->centerToCornerVecY;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].invisible = TRUE;
+    }
+}
+
+#undef tTimer
+#undef tObject
+#undef tLap
+#undef tTrail

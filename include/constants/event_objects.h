@@ -621,6 +621,7 @@ enum
     OBJ_EVENT_GFX_GREEN_HAND, // Registones: DR. STERN rang her
     OBJ_EVENT_GFX_LAB_METEOR, // Registones: the rock in DR. RICHARDS's machine
     OBJ_EVENT_GFX_POWER_PILE, // Registones: the stones that REGIPOWER builds itself from
+    OBJ_EVENT_GFX_SPACE_GEM, // Registones: REGISPACE before its gem cracks open
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -970,6 +971,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_PIET                       0x11A7
 // Registones LERNA palettes
 #define OBJ_EVENT_PAL_TAG_POWER_PILE               0x1148
+#define OBJ_EVENT_PAL_TAG_SPACE_GEM                0x114A
 #define OBJ_EVENT_PAL_TAG_LAB_METEOR               0x1149
 #define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
 #define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198

@@ -320,6 +320,7 @@ gSpecials::
 	def_special BlockSidesOfPile
 	def_special DarkenRegiRoom
 	def_special ShowRegiTrueForm
+	def_special SwirlSpaceGem
 	def_special RegiRoars
 	def_special ShiftRoomHue
 	def_special TurnRoomRed
