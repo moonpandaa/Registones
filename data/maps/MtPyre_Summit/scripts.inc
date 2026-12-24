@@ -333,18 +333,14 @@ MtPyre_Summit_EventScript_GiveNothingUp::
 	special ShakeCamera
 	waitstate
 	delay 20
-	setvar VAR_0x8004, STONE_GLOW_SOUL
-	setvar VAR_0x8005, LOCALID_MT_VOR_STONE_HEAD
-	playse SE_ORB
-	special DoStoneGlowEffect
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	call MtPyre_Summit_EventScript_BackToTheMiddle
+	fadeoutbgm 1
+	delay 20
+	setvar VAR_0x8005, SPECIES_REGISOUL
+	special ShowRegiTrueForm
 	waitstate
-	playse SE_M_FLAME_WHEEL2
-	turnobject LOCALID_MT_VOR_STONE_HEAD, DIR_NORTH
-	delay 30
-	waitse
-	setvar VAR_0x8004, SPECIES_REGISOUL
-	special RegiRoars
-	delay 40
 	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
@@ -363,6 +359,7 @@ MtPyre_Summit_EventScript_GiveNothingUp::
 
 MtPyre_Summit_EventScript_BeatRegisoul::
 	lockall
+	showobjectat LOCALID_MT_VOR_STONE_HEAD, MAP_MT_PYRE_SUMMIT
 	turnobject LOCALID_MT_VOR_STONE_HEAD, DIR_NORTH
 	delay 40
 	msgbox MtPyre_Summit_Text_NobodySaidNo, MSGBOX_DEFAULT

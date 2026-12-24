@@ -133,7 +133,7 @@ void RegimonBecomesRegisoul(void)
     SetMonData(mon, MON_DATA_HP, &hp);
     CleanupOverworldWindowsAndTilemaps();
     gCB2_AfterEvolution = CB2_ReturnToFieldContinueScript;
-    BeginEvolutionScene(mon, SPECIES_REGISOUL, FALSE, slot);
+    BeginEvolutionSceneAtItsEnd(mon, SPECIES_REGISOUL, slot);
 }
 
 // The POKéMON in slot VAR_0x8004 is gone. Its name stays in the save file, and whatever it held goes back to the player.

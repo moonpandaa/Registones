@@ -55,6 +55,9 @@ COMMON_DATA void (*gCB2_AfterEvolution)(void) = NULL;
 #define sEvoCursorPos           gBattleCommunication[1] // when learning a new move
 #define sEvoGraphicsTaskId      gBattleCommunication[2]
 
+// Registones: the player has just seen it happen, so only what comes after it is left
+static EWRAM_DATA bool8 sHasAlreadyEvolved = FALSE;
+
 static void Task_EvolutionScene(u8 taskId);
 static void Task_TradeEvolutionScene(u8 taskId);
 static void CB2_EvolutionSceneUpdate(void);
@@ -206,6 +209,13 @@ void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool3
     gTasks[taskId].tCanStop = canStopEvo;
     gTasks[taskId].tPartyId = partyId;
     SetMainCallback2(CB2_BeginEvolutionScene);
+}
+
+// The screen is white or black already
+void BeginEvolutionSceneAtItsEnd(struct Pokemon *mon, enum Species postEvoSpecies, u8 partyId)
+{
+    sHasAlreadyEvolved = TRUE;
+    EvolutionScene(mon, postEvoSpecies, FALSE, partyId);
 }
 
 void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, enum PartySlot partyId)
@@ -673,8 +683,17 @@ static void Task_EvolutionScene(u8 taskId)
     {
     case EVOSTATE_FADE_IN:
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
-        gSprites[sEvoStructPtr->preEvoSpriteId].invisible = FALSE;
-        gTasks[taskId].tState++;
+        if (sHasAlreadyEvolved)
+        {
+            gSprites[sEvoStructPtr->postEvoSpriteId].invisible = FALSE;
+            gTasks[taskId].tState = EVOSTATE_EVO_MON_ANIM;
+            sHasAlreadyEvolved = FALSE;
+        }
+        else
+        {
+            gSprites[sEvoStructPtr->preEvoSpriteId].invisible = FALSE;
+            gTasks[taskId].tState++;
+        }
         ShowBg(0);
         ShowBg(1);
         ShowBg(2);

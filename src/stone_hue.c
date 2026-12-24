@@ -938,6 +938,7 @@ void BlockSidesOfPile(void)
 }
 
 // True forms.
+// REGIREAL and REGISOUL do it in the open: there the world goes dark for as long as it takes.
 // REGITIME, REGISPACE and REGIMIND wait in a dark room, and all you can see is the light around them. When you touch them
 // they show you what they really look like: as big as in a battle, with the pictures of graphics/pokemon/*/wake.png and film.png.
 #define TAG_TRUE_FORM 0x7E11
@@ -963,6 +964,8 @@ struct TrueFormStep
     u8 shake;
     s8 look; // REGIMIND: where the eye looks. The slope of its look, out of 64
     u8 wide; // REGIMIND: how far it sees to both sides. 0 = the eye is closed
+    bool8 flips; // REGIREAL: every color turns into its opposite
+    u16 sound; // instead of the one below
 };
 
 struct TrueForm
@@ -978,6 +981,8 @@ struct TrueForm
 
 static const u32 sTrueFormRegitime_Gfx[] = INCGFX_U32("graphics/pokemon/regitime/wake.png", ".4bpp");
 static const u32 sTrueFormRegimind_Gfx[] = INCGFX_U32("graphics/pokemon/regimind/wake.png", ".4bpp");
+static const u32 sTrueFormRegisoul_Gfx[] = INCGFX_U32("graphics/pokemon/regisoul/wake.png", ".4bpp");
+static const u32 sTrueFormRegireal_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/wake.png", ".4bpp");
 static const u32 sTrueFormRegispace_Gfx[] = INCGFX_U32("graphics/pokemon/regispace/film.png", ".4bpp");
 
 // The gem swings alone, then a shape holds it, and then you can see what it is
@@ -1007,11 +1012,48 @@ static const struct TrueFormStep sTrueFormStepsRegimind[] =
     {0, 0},
 };
 
+// The hand goes back under, and a mirror comes up. Something on the other side of it wants out
+static const struct TrueFormStep sTrueFormStepsRegireal[] =
+{
+    {13, 20, 14}, {14, 6, 12}, {15, 14, 10}, {0, 70, 4, .sound = SE_M_DIVE},
+    {1, 7, 4, 1, .sound = SE_M_WHIRLPOOL}, {2, 7, 4}, {3, 7, 5}, {4, 7, 5}, {5, 7, 6}, {6, 50, 6},
+    {7, 10, 6, .sound = SE_PIN}, {6, 24, 6}, {7, 40, 6, .sound = SE_PIN},
+    {8, 34, 7, 1, .sound = SE_M_HEADBUTT}, {7, 16, 7}, {8, 26, 7, 1, .sound = SE_M_HEADBUTT},
+    {9, 30, 9, 1, .sound = SE_ICE_CRACK}, {10, 34, 12, 1, .sound = SE_ICE_CRACK},
+    {11, 7, 16, 3, .flips = TRUE, .sound = SE_ICE_BREAK}, {12, 9, 16, 2, .flips = TRUE}, {13, 30, 16},
+    {0, 0},
+};
+
+// First the head of an old one: all of its stones come back to it, and it stands up like it used to
+#define REGISOUL_STONES_COME_BACK \
+    {24, 40, 12}, {25, 10, 10, 1, .sound = SE_M_FLAME_WHEEL2}, {24, 20, 8}, {25, 24, 8, 1, .sound = SE_M_FLAME_WHEEL2}, \
+    {22, 5, 8, 1, .sound = SE_M_ROCK_THROW}, {21, 5, 8}, {20, 5, 8, 1, .sound = SE_M_ROCK_THROW}, {19, 5, 8}, {18, 5, 8, 1, .sound = SE_M_STRENGTH}
+
+// Then it starts to act strangely, its head throbs, it breaks to pieces, and its head breaks open
+#define REGISOUL_BREAKS_OUT \
+    {0, 30, 8}, {1, 16, 8}, {0, 16, 8}, {1, 16, 8}, {0, 24, 8}, \
+    {2, 3, 7, 1, .sound = SE_M_ROCK_THROW}, {3, 3, 7}, {2, 3, 7}, {0, 34, 7}, {4, 5, 7, 1, .sound = SE_M_ROCK_THROW}, {0, 14, 7}, {5, 5, 7, 1, .sound = SE_M_ROCK_THROW}, {6, 26, 7}, {0, 8, 6}, \
+    {2, 3, 6, 1, .sound = SE_M_ROCK_THROW}, {3, 3, 6}, {5, 3, 6}, {4, 3, 6}, {6, 3, 6}, {3, 3, 6}, {0, 20, 6}, \
+    {7, 26, 5}, {8, 7, 6, 1, .sound = SE_M_BELLY_DRUM}, {7, 24, 5}, {8, 7, 6, 1, .sound = SE_M_BELLY_DRUM}, {9, 18, 5}, {10, 7, 7, 1, .sound = SE_M_BELLY_DRUM}, {9, 14, 5}, \
+    {10, 7, 7, 1, .sound = SE_M_BELLY_DRUM}, {11, 10, 6}, {12, 7, 9, 2, .sound = SE_M_BELLY_DRUM}, {11, 8, 6}, {12, 7, 9, 2, .sound = SE_M_BELLY_DRUM}, {11, 6, 6}, {12, 7, 9, 2, .sound = SE_M_BELLY_DRUM}, \
+    {13, 22, 6, 1, .sound = SE_ICE_CRACK}, {14, 18, 8, 1, .sound = SE_ICE_CRACK}, {15, 12, 12, 2, .sound = SE_ICE_CRACK}, \
+    {16, 4, 16, 4, .sound = SE_M_SELF_DESTRUCT}, {17, 5, 16, 4}, {18, 5, 14, 3}, {19, 5, 11, 2}, {20, 5, 9, 1}, {21, 5, 8}, {22, 5, 7}, {23, 9, 6, 2, .sound = SE_M_STRENGTH}, {24, 60, 5}
+
+#define REGISOUL_COMES_OUT \
+    {25, 14, 6, .sound = SE_M_FLAME_WHEEL2}, {24, 10, 6}, {25, 22, 7, .sound = SE_M_FLAME_WHEEL2}, {26, 14, 8, 1, .sound = SE_ICE_CRACK}, {27, 16, 10, 1, .sound = SE_ICE_CRACK}, \
+    {28, 6, 16, 3, .sound = SE_M_SELF_DESTRUCT}, {29, 6, 16, 2}, {30, 6, 16, 1}, {31, 6, 16}, {32, 6, 16}, {33, 6, 16}, {34, 6, 16}, {35, 6, 16}, \
+    {0, 0}
+
+static const struct TrueFormStep sTrueFormStepsRegisoul[] = {REGISOUL_BREAKS_OUT, REGISOUL_COMES_OUT};
+static const struct TrueFormStep sTrueFormStepsRegisoulAltar[] = {REGISOUL_STONES_COME_BACK, REGISOUL_BREAKS_OUT, REGISOUL_COMES_OUT};
+
 static const struct TrueForm sTrueForms[] =
 {
     {SPECIES_REGITIME, sTrueFormRegitime_Gfx, sTrueFormStepsRegitime, 36, 47, 3, SE_M_SELF_DESTRUCT, -14, 4},
     {SPECIES_REGISPACE, sTrueFormRegispace_Gfx, sTrueFormStepsRegispace, 7, 19, 3, SE_M_ROCK_THROW, 0, 7},
     {SPECIES_REGIMIND, sTrueFormRegimind_Gfx, sTrueFormStepsRegimind, 8, 9, 4, SE_M_DETECT, 0, -16},
+    {SPECIES_REGIREAL, sTrueFormRegireal_Gfx, sTrueFormStepsRegireal, 13, 17, 5, SE_ICE_CRACK, 0, 0},
+    {SPECIES_REGISOUL, sTrueFormRegisoul_Gfx, sTrueFormStepsRegisoul, 36, 49, 4, SE_M_ROCK_THROW, 0, 2},
 };
 
 static const struct OamData sOamData_TrueForm =
@@ -1098,6 +1140,7 @@ void DarkenRegiRoom(void)
 #define tFrame    data[4]
 #define tForm     data[5]
 #define tPan      data[6]
+#define tFromAltar data[7]
 
 // The look of REGIMIND: a beam that falls out of its eye. Outside of it the screen is darkened, and the beam is a window without that
 #define EYE_DARKNESS 12 // out of 16. As dark as LIGHT_ASLEEP
@@ -1177,6 +1220,29 @@ static void OpenEye(const struct StonePlace *place, u32 spriteId)
     LightDarkRoom(place);
 }
 
+#define OPEN_WORLD_DARKNESS 13 // out of 16
+#define FRAMES_WORLD_FLIPS 40 // REGIREAL snaps its fingers this often
+
+static EWRAM_DATA u8 sOpenWorldDarkness = 0;
+static EWRAM_DATA bool8 sIsWorldFlipped = FALSE;
+
+static u32 GetPalettesAroundTrueForm(void)
+{
+    return PALETTES_ALL & ~(0x10000 << IndexOfSpritePaletteTag(TAG_TRUE_FORM));
+}
+
+// Everything but the REGI goes dark, and sometimes every color turns into its opposite
+static void LightOpenWorld(u32 darkness, bool32 flips)
+{
+    if (sOpenWorldDarkness == darkness && sIsWorldFlipped == flips)
+        return;
+    sOpenWorldDarkness = darkness;
+    sIsWorldFlipped = flips;
+    BlendPalettes(GetPalettesAroundTrueForm(), darkness, RGB_BLACK);
+    if (flips)
+        InvertPlttBuffer(GetPalettesAroundTrueForm());
+}
+
 static void ShowTrueFormPicture(const struct TrueForm *form, const struct Sprite *sprite, u32 picture)
 {
     RequestSpriteCopy((const u8 *)form->pictures + picture * TRUE_FORM_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, TRUE_FORM_SIZE, FALSE, 0);
@@ -1191,7 +1257,7 @@ static void Task_ShowTrueForm(u8 taskId)
 
     if (tPart == TRUE_FORM_COMES)
     {
-        const struct TrueFormStep *step = &form->steps[tStep];
+        const struct TrueFormStep *step = &(tFromAltar ? sTrueFormStepsRegisoulAltar : form->steps)[tStep];
 
         if (step->ticks == 0)
         {
@@ -1204,12 +1270,25 @@ static void Task_ShowTrueForm(u8 taskId)
         {
             ShowTrueFormPicture(form, sprite, step->picture);
             sprite->invisible = FALSE;
-            if (step->shake)
+            if (step->sound)
+                PlaySE(step->sound);
+            else if (step->shake)
                 PlaySE(form->sound);
             sEyeLookGoal = step->look * 16;
             sEyeWideGoal = step->wide * 16;
         }
-        if (sRegiAwake < step->light)
+        if (!IsRoomDark(place))
+        {
+            s32 goal = OPEN_WORLD_DARKNESS * (16 - step->light) / 16;
+
+            if (tTimer % 2 == 0)
+                goal = sOpenWorldDarkness;
+            else
+                goal = sOpenWorldDarkness + (goal > sOpenWorldDarkness) - (goal < sOpenWorldDarkness);
+            sRegiAwake = step->light;
+            LightOpenWorld(goal, step->flips);
+        }
+        else if (sRegiAwake < step->light)
         {
             sRegiAwake++;
             LightDarkRoom(place);
@@ -1229,7 +1308,10 @@ static void Task_ShowTrueForm(u8 taskId)
     if (tTimer == FRAMES_ROAR_STARTS)
     {
         sRegiAwake = 16;
-        LightDarkRoom(place);
+        if (IsRoomDark(place))
+            LightDarkRoom(place);
+        else
+            LightOpenWorld(0, FALSE);
         SetStoneGlowAnim(GLOW_ANIM_FLARE);
         PlayRegiRoar(form->species);
     }
@@ -1246,10 +1328,14 @@ static void Task_ShowTrueForm(u8 taskId)
 
         SetCameraPanning(0, -tPan + ((tTimer / 2) % 2 ? strength : -strength));
         sEyeWideGoal = 440 + (beat < 6 ? beat : 12 - beat) * 24;
-        BlendPalettes(PALETTES_MAP, tTimer < FRAMES_ROAR_FADES - 12 ? (beat < 6 ? beat : 12 - beat) : 0, sStoneColors[place->stone]);
+        if (form->species == SPECIES_REGIREAL)
+            LightOpenWorld(0, (tTimer - FRAMES_ROAR_STARTS) % FRAMES_WORLD_FLIPS >= FRAMES_WORLD_FLIPS / 2);
+        else
+            BlendPalettes(PALETTES_MAP, tTimer < FRAMES_ROAR_FADES - 12 ? (beat < 6 ? beat : 12 - beat) : 0, sStoneColors[place != NULL ? place->stone : STONE_GLOW_SOUL]);
     }
     else if (tTimer == FRAMES_ROAR_FADES)
     {
+        LightOpenWorld(0, FALSE);
         BlendPalettes(PALETTES_MAP, 0, RGB_BLACK);
         SetCameraPanning(0, -tPan);
         sEyeWideGoal = 400;
@@ -1264,6 +1350,7 @@ static void Task_ShowTrueForm(u8 taskId)
 }
 
 // Script use: setvar VAR_0x8005, <species>; special ShowRegiTrueForm; waitstate
+// In a place without a gem of its own also: setvar VAR_0x8004, <local id of whoever stands in its place>
 // It stays until the battle begins
 void ShowRegiTrueForm(void)
 {
@@ -1277,12 +1364,13 @@ void ShowRegiTrueForm(void)
         if (sTrueForms[i].species == gSpecialVar_0x8005)
             break;
     }
-    if (place == NULL || i == ARRAY_COUNT(sTrueForms))
+    if (i == ARRAY_COUNT(sTrueForms))
     {
         ScriptContext_Enable();
         return;
     }
-    objectId = GetObjectEventIdByLocalId(place->localId);
+    // Where there's no gem around, the script says who it is
+    objectId = GetObjectEventIdByLocalId(place != NULL ? place->localId : gSpecialVar_0x8004);
     if (objectId >= OBJECT_EVENTS_COUNT)
     {
         ScriptContext_Enable();
@@ -1301,9 +1389,9 @@ void ShowRegiTrueForm(void)
         ScriptContext_Enable();
         return;
     }
-    // It stands where the small one stood
+    // It stands where the small one stood, on the same ground
     gSprites[spriteId].x = gSprites[gObjectEvents[objectId].spriteId].x;
-    gSprites[spriteId].y = gSprites[gObjectEvents[objectId].spriteId].y - 16;
+    gSprites[spriteId].y = gSprites[gObjectEvents[objectId].spriteId].y - gSprites[gObjectEvents[objectId].spriteId].centerToCornerVecY - 32;
     gSprites[spriteId].coordOffsetEnabled = TRUE;
     gSprites[spriteId].invisible = TRUE;
     sTrueFormGlowX = sTrueForms[i].gemX;
@@ -1314,7 +1402,10 @@ void ShowRegiTrueForm(void)
     taskId = CreateTask(Task_ShowTrueForm, 78);
     gTasks[taskId].tSpriteId = spriteId;
     gTasks[taskId].tForm = i;
-    if (place->stone == STONE_GLOW_MIND)
+    gTasks[taskId].tFromAltar = (sTrueForms[i].species == SPECIES_REGISOUL && place != NULL);
+    sOpenWorldDarkness = 0;
+    sIsWorldFlipped = FALSE;
+    if (place != NULL && place->stone == STONE_GLOW_MIND)
         OpenEye(place, spriteId);
 }
 
@@ -1325,6 +1416,7 @@ void ShowRegiTrueForm(void)
 #undef tFrame
 #undef tForm
 #undef tPan
+#undef tFromAltar
 
 #define tTimer data[0]
 

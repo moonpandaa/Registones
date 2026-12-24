@@ -300,15 +300,13 @@ SeafloorCavern_Room9_EventScript_Lake::
 	msgbox SeafloorCavern_Room9_Text_AreYouSure, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SeafloorCavern_Room9_EventScript_NotSure
 	closemessage
-	setvar VAR_0x8004, STONE_GLOW_REALITY
-	setvar VAR_0x8005, LOCALID_SEAFLOOR_CAVERN_HAND
-	playse SE_ORB
-	special DoStoneGlowEffect
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	fadeoutbgm 1
+	delay 20
+	setvar VAR_0x8005, SPECIES_REGIREAL
+	special ShowRegiTrueForm
 	waitstate
-	waitse
-	setvar VAR_0x8004, SPECIES_REGIREAL
-	special RegiRoars
-	delay 40
 	waitmoncry
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
@@ -341,6 +339,7 @@ SeafloorCavern_Room9_EventScript_JustALake::
 	end
 
 SeafloorCavern_Room9_EventScript_DefeatedRegireal::
+	showobjectat LOCALID_SEAFLOOR_CAVERN_HAND, MAP_SEAFLOOR_CAVERN_ROOM9
 	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandSinks
 	playse SE_M_WATERFALL
 	waitmovement 0

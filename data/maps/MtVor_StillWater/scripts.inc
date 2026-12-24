@@ -122,11 +122,25 @@ MtVor_StillWater_EventScript_AnEmptyOne::
 	applymovement LOCALID_CAMERA, MtVor_StillWater_Movement_LookDown
 	waitmovement 0
 	special RemoveCameraObject
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	@ It holds the gem, and the gem gets into it
+	setobjectxyperm LOCALID_STILL_WATER_STONE, 8, 6
+	clearflag FLAG_TEMP_12
+	addobject LOCALID_STILL_WATER_STONE
+	fadeoutbgm 1
+	setvar VAR_0x8004, LOCALID_STILL_WATER_STONE
+	setvar VAR_0x8005, SPECIES_REGISOUL
+	special ShowRegiTrueForm
+	waitstate
+	waitmoncry
 	playse SE_M_MORNING_SUN
 	fadescreenspeed FADE_TO_WHITE, 4
+	setflag FLAG_TEMP_12
 	special RegimonBecomesRegisoul
 	waitstate
 	lockall
+	removeobject LOCALID_STILL_WATER_STONE
 	delay 40
 	special BufferGivenUpMon
 	msgbox MtVor_StillWater_Text_ForOneSecond, MSGBOX_DEFAULT
