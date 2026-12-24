@@ -17,6 +17,7 @@
 #include "stone_hue.h"
 #include "task.h"
 #include "trig.h"
+#include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
 #include "constants/field_specials.h"
 #include "constants/map_event_ids.h"
@@ -55,6 +56,7 @@ struct StonePlace
     u8 homeStrength; // how brightly it shines after the story, if that is different
     u8 pileLocalId; // the room is dark, and this pile of stones is the only light in it until it wakes up. See "The sleeping stones" below
     u8 pileX, pileY;
+    u8 lakePalette; // the water in this room shines in the color of the stone more than anything else
     u8 darkUntilY; // the room is dark down to this row until the Regi shows its true form. 0 = it is never dark. See "True forms" below
 };
 
@@ -73,7 +75,7 @@ static const struct StonePlace sStonePlaces[] =
     {MAP_SEAFLOOR_CAVERN_ROOM7, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 6},
     {MAP_SEAFLOOR_CAVERN_ROOM3, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 8},
     {MAP_SEAFLOOR_CAVERN_ROOM8, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_NONE, 10},
-    {MAP_SEAFLOOR_CAVERN_ROOM9, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_SEAFLOOR_CAVERN_HAND, HUE_STRENGTH_MAX},
+    {MAP_SEAFLOOR_CAVERN_ROOM9, VAR_SEAFLOOR_CAVERN_STATE, STONE_GLOW_REALITY, LOCALID_SEAFLOOR_CAVERN_HAND, HUE_STRENGTH_MAX, .lakePalette = 4},
     // The top of MT. VOR stays orange until the stones fly home
     {MAP_MT_PYRE_SUMMIT, VAR_MT_VOR_STATE, STONE_GLOW_SOUL, LOCALID_MT_VOR_STONE_HEAD, 12, .firstState = 2, .endState = 7, .homeLocalId = LOCALID_MT_VOR_REGISOUL, .homeStrength = 7},
     // Not a stone: this is the kind of light VICTOR walks around in
@@ -137,6 +139,10 @@ static bool32 IsTrueFormOnScreen(void);
 static u32 MixLight(u32 asleep, u32 awake);
 static bool32 IsEyeOpen(void);
 static bool32 IsSpaceGem(const struct ObjectEvent *object);
+static bool32 IsLightInLake(const struct ObjectEvent *object);
+static void TryCreateLakeLight(const struct StonePlace *place);
+
+#define LAKE_LIGHT_Y 17 // pixels, below the middle of the hand that isn't there yet
 
 static EWRAM_DATA s8 sTrueFormGlowX = 0;
 static EWRAM_DATA s8 sTrueFormGlowY = 0;
@@ -208,8 +214,22 @@ static u16 GetHuedColor(u16 color, u16 hue, u32 strength)
     return RGB2(r, g, b);
 }
 
+// The same for the map, where the lake is redder than the rest
+static u16 GetHuedMapColor(const struct StonePlace *place, u32 i, u16 color, u32 strength)
+{
+    s32 light, share;
+
+    if (place->lakePalette == 0 || i / 16 != place->lakePalette)
+        return GetHuedColor(color, sStoneColors[place->stone], strength);
+    light = (GET_R(color) * 5 + GET_G(color) * 9 + GET_B(color) * 2) / 16;
+    share = min(16, strength * 16 / place->strength);
+    return RGB2(GET_R(color) + (min(31, light * 9 / 8) - GET_R(color)) * share / 16,
+                GET_G(color) + (light / 12 - GET_G(color)) * share / 16,
+                GET_B(color) + (light / 8 - GET_B(color)) * share / 16);
+}
+
 // Called right after map or battle background palettes were loaded
-void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
+void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded, bool32 isMap)
 {
     u32 i;
     const struct StonePlace *place = GetCurrentStonePlace();
@@ -221,9 +241,18 @@ void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
 
     for (i = offset; i < offset + count; i++)
     {
-        gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], GetStoneStrength(place));
-        if (!skipFaded)
-            gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], GetStoneStrength(place));
+        if (!isMap)
+        {
+            gPlttBufferUnfaded[i] = GetHuedColor(gPlttBufferUnfaded[i], sStoneColors[place->stone], GetStoneStrength(place));
+            if (!skipFaded)
+                gPlttBufferFaded[i] = GetHuedColor(gPlttBufferFaded[i], sStoneColors[place->stone], GetStoneStrength(place));
+        }
+        else
+        {
+            gPlttBufferUnfaded[i] = GetHuedMapColor(place, i, gPlttBufferUnfaded[i], GetStoneStrength(place));
+            if (!skipFaded)
+                gPlttBufferFaded[i] = GetHuedMapColor(place, i, gPlttBufferFaded[i], GetStoneStrength(place));
+        }
         if (!gMain.inBattle && IsRoomDark(place))
         {
             gPlttBufferUnfaded[i] = ScaleColor(gPlttBufferUnfaded[i], GetDarkRoomLight());
@@ -295,6 +324,13 @@ static void SpriteCB_StoneGlow(struct Sprite *sprite)
         sprite->y += (16 - sRegiAwake) * 3 / 2;
     if (IsSpaceGem(object) && !IsTrueFormOnScreen())
         sprite->y += 7;
+    // Until REGIREAL breaks out, all there is of it is a light in the middle of the lake
+    if (IsLightInLake(object) && !(IsTrueFormOnScreen() && sRegiAwake == 16))
+    {
+        sprite->y += LAKE_LIGHT_Y;
+        sprite->invisible = FALSE;
+        return;
+    }
     if (IsTrueFormOnScreen())
     {
         // It starts at the gem, and spreads over all of it
@@ -303,7 +339,7 @@ static void SpriteCB_StoneGlow(struct Sprite *sprite)
         sprite->invisible = FALSE;
         return;
     }
-    // REGIREAL's stone is in the palm of its hand, so there's nothing to see until the hand is out of the water
+    // Its stone is in the palm of its hand, so there's nothing to see until the hand is out of the water
     sprite->invisible = object->invisible || (object->graphicsId == OBJ_EVENT_GFX_GIANT_HAND && object->facingDirection != DIR_NORTH);
 }
 
@@ -358,8 +394,12 @@ static void Task_WaitForStoneGlow(u8 taskId)
 
     if (!IsStonePlaceLit(place))
         DestroyTask(taskId);
-    else if (++gTasks[taskId].data[0] % 8 == 0 && !IsStoneGlowOnScreen())
-        CreateStoneGlow(place->stone, GetGuardianLocalId(place));
+    else if (++gTasks[taskId].data[0] % 8 == 0)
+    {
+        if (!IsStoneGlowOnScreen())
+            CreateStoneGlow(place->stone, GetGuardianLocalId(place));
+        TryCreateLakeLight(place);
+    }
 }
 
 // Called once the map's object events have been put in place
@@ -371,6 +411,7 @@ void TryCreateStoneGlow(void)
         return;
 
     CreateStoneGlow(place->stone, GetGuardianLocalId(place));
+    TryCreateLakeLight(place);
     if (!FuncIsActiveTask(Task_WaitForStoneGlow))
         CreateTask(Task_WaitForStoneGlow, 80);
     if (place->pileLocalId && !FuncIsActiveTask(Task_LightFromPile))
@@ -454,7 +495,7 @@ static void WriteMapPalettes(const struct StonePlace *place, u32 strength)
     for (i = 1; i < NUM_PALS_TOTAL * 16; i++)
     {
         const struct Tileset *tileset = (i / 16 < numPrimary) ? layout->primaryTileset : layout->secondaryTileset;
-        u16 color = GetHuedColor(tileset->palettes[i / 16][i % 16], sStoneColors[place->stone], strength);
+        u16 color = GetHuedMapColor(place, i, tileset->palettes[i / 16][i % 16], strength);
 
         if (place->pileLocalId && i % 16 != 0) // brighter the closer it is
             color = ScaleColor(color, 32 + (sRoomLightAwake[min(NUM_DISTANCES - 1, i / 16 + (i % 16 - 1) / NUM_CAVE_COLORS)] - 32) * (s32)strength / place->strength);
@@ -951,7 +992,7 @@ void BlockSidesOfPile(void)
 #define FRAMES_ROAR_STARTS 24
 #define FRAMES_ROAR_FADES 128
 #define FRAMES_ROAR_ENDS 170
-#define REGIREAL_NOTHING 0xFF // only the whirlpool
+#define REGIREAL_NOTHING 0xFF // only the lake
 
 enum
 {
@@ -1018,23 +1059,23 @@ static const struct TrueFormStep sTrueFormStepsRegimind[] =
     {0, 0},
 };
 
-// The hand goes back under and the lake begins to spin. In the middle of the whirlpool a red void tears open and grows,
+// There's a light in the red lake, and its heart beats. Then the lake begins to spin around it. In the middle of the whirlpool a red void tears open and grows,
 // a mirror comes up out of it, and something on the other side of the mirror bangs on it until it breaks
 static const struct TrueFormStep sTrueFormStepsRegireal[] =
 {
-    {0, 20, 14}, {1, 6, 12}, {2, 16, 12}, {3, 5, 11, .sound = SE_M_DIVE}, {4, 5, 11}, {5, 5, 10}, {6, 5, 10}, {7, 5, 10},
+    {REGIREAL_NOTHING, 36, 14}, {REGIREAL_NOTHING, 34, 13, 1, .sound = SE_M_BELLY_DRUM}, {REGIREAL_NOTHING, 28, 12, 1, .sound = SE_M_BELLY_DRUM}, {REGIREAL_NOTHING, 22, 11, 1, .sound = SE_M_BELLY_DRUM},
     {REGIREAL_NOTHING, 90, 10, .whirlpool = TRUE, .sound = SE_M_WHIRLPOOL}, {REGIREAL_NOTHING, 50, 8, 1, .sound = SE_M_WHIRLPOOL},
-    {8, 5, 7, .sound = SE_M_FLAME_WHEEL2}, {REGIREAL_NOTHING, 26, 7}, {8, 5, 7}, {9, 7, 7, 1, .sound = SE_M_FLAME_WHEEL2}, {10, 5, 7}, {9, 5, 7}, {10, 16, 7},
-    {11, 6, 7, 2, .sound = SE_ICE_CRACK}, {12, 7, 7}, {13, 6, 7, 1}, {14, 14, 7}, {15, 6, 8, 2, .sound = SE_ICE_CRACK}, {16, 7, 8}, {17, 6, 8, 1}, {18, 12, 8},
-    {19, 6, 9, 3, .sound = SE_M_SELF_DESTRUCT}, {20, 6, 9, 2}, {21, 6, 9, 1}, {22, 6, 9}, {20, 6, 8}, {21, 6, 8}, {22, 6, 8}, {20, 6, 7}, {21, 6, 7},
-    {23, 7, 6, 1, .sound = SE_M_WHIRLPOOL}, {24, 7, 6}, {25, 7, 6}, {26, 7, 6}, {27, 7, 6}, {28, 7, 6}, {29, 7, 6}, {30, 7, 6}, {31, 7, 6}, {32, 7, 6},
-    {33, 7, 6}, {34, 7, 6}, {35, 7, 6}, {33, 7, 6}, {34, 7, 6}, {35, 7, 6}, {33, 7, 6}, {36, 12, 6, .sound = SE_PIN}, {34, 7, 5}, {35, 7, 5}, {33, 7, 5}, {36, 26, 5, .sound = SE_PIN},
-    {38, 5, 7, 2, .sound = SE_M_HEADBUTT}, {37, 20, 6}, {34, 7, 6}, {35, 7, 6}, {33, 7, 6}, {34, 7, 6},
-    {39, 5, 8, 2, .sound = SE_M_HEADBUTT}, {37, 14, 7}, {33, 7, 7}, {34, 7, 7},
-    {40, 5, 9, 3, .sound = SE_M_STRENGTH}, {37, 8, 8}, {38, 5, 9, 3, .sound = SE_M_HEADBUTT}, {37, 7, 8}, {39, 5, 9, 3, .sound = SE_M_HEADBUTT}, {37, 22, 7},
-    {41, 6, 11, 3, .sound = SE_ICE_CRACK}, {42, 24, 9}, {41, 5, 11, 3, .sound = SE_M_HEADBUTT}, {42, 14, 10},
-    {43, 6, 13, 4, .sound = SE_ICE_CRACK}, {44, 30, 12},
-    {45, 7, 16, 4, .flips = TRUE, .sound = SE_ICE_BREAK}, {46, 9, 16, 2, .flips = TRUE}, {47, 30, 16},
+    {0, 5, 7, .sound = SE_M_FLAME_WHEEL2}, {REGIREAL_NOTHING, 26, 7}, {0, 5, 7}, {1, 7, 7, 1, .sound = SE_M_FLAME_WHEEL2}, {2, 5, 7}, {1, 5, 7}, {2, 16, 7},
+    {3, 6, 7, 2, .sound = SE_ICE_CRACK}, {4, 7, 7}, {5, 6, 7, 1}, {6, 14, 7}, {7, 6, 8, 2, .sound = SE_ICE_CRACK}, {8, 7, 8}, {9, 6, 8, 1}, {10, 12, 8},
+    {11, 6, 9, 3, .sound = SE_M_SELF_DESTRUCT}, {12, 6, 9, 2}, {13, 6, 9, 1}, {14, 6, 9}, {12, 6, 8}, {13, 6, 8}, {14, 6, 8}, {12, 6, 7}, {13, 6, 7},
+    {15, 7, 6, 1, .sound = SE_M_WHIRLPOOL}, {16, 7, 6}, {17, 7, 6}, {18, 7, 6}, {19, 7, 6}, {20, 7, 6}, {21, 7, 6}, {22, 7, 6}, {23, 7, 6}, {24, 7, 6},
+    {25, 7, 6}, {26, 7, 6}, {27, 7, 6}, {25, 7, 6}, {26, 7, 6}, {27, 7, 6}, {25, 7, 6}, {26, 7, 5}, {27, 7, 5}, {25, 7, 5}, {26, 7, 5}, {27, 7, 5},
+    {30, 5, 7, 2, .sound = SE_M_HEADBUTT}, {29, 20, 6}, {26, 7, 6}, {27, 7, 6}, {25, 7, 6}, {26, 7, 6},
+    {31, 5, 8, 2, .sound = SE_M_HEADBUTT}, {29, 14, 7}, {25, 7, 7}, {26, 7, 7},
+    {32, 5, 9, 3, .sound = SE_M_STRENGTH}, {29, 8, 8}, {30, 5, 9, 3, .sound = SE_M_HEADBUTT}, {29, 7, 8}, {31, 5, 9, 3, .sound = SE_M_HEADBUTT}, {29, 22, 7},
+    {33, 6, 11, 3, .sound = SE_ICE_CRACK}, {34, 24, 9}, {33, 5, 11, 3, .sound = SE_M_HEADBUTT}, {34, 14, 10},
+    {35, 6, 13, 4, .sound = SE_ICE_CRACK}, {36, 30, 12},
+    {37, 7, 16, 4, .flips = TRUE, .sound = SE_ICE_BREAK}, {38, 9, 16, 2, .flips = TRUE}, {39, 30, 16},
     {0, 0},
 };
 
@@ -1066,7 +1107,7 @@ static const struct TrueForm sTrueForms[] =
     {SPECIES_REGITIME, sTrueFormRegitime_Gfx, sTrueFormStepsRegitime, 36, 47, 3, SE_M_SELF_DESTRUCT, -14, 4},
     {SPECIES_REGISPACE, sTrueFormRegispace_Gfx, sTrueFormStepsRegispace, 7, 19, 3, SE_M_ROCK_THROW, 0, 7},
     {SPECIES_REGIMIND, sTrueFormRegimind_Gfx, sTrueFormStepsRegimind, 8, 9, 4, SE_M_DETECT, 0, -16},
-    {SPECIES_REGIREAL, sTrueFormRegireal_Gfx, sTrueFormStepsRegireal, 47, 51, 5, SE_ICE_CRACK, 0, 0},
+    {SPECIES_REGIREAL, sTrueFormRegireal_Gfx, sTrueFormStepsRegireal, 39, 43, 5, SE_ICE_CRACK, 0, 0},
     {SPECIES_REGISOUL, sTrueFormRegisoul_Gfx, sTrueFormStepsRegisoul, 36, 49, 4, SE_M_ROCK_THROW, 0, 2},
 };
 
@@ -1264,32 +1305,79 @@ static void LightOpenWorld(u32 darkness, bool32 flips)
         InvertPlttBuffer(GetPalettesAroundTrueForm());
 }
 
-// The whirlpool in REGIREAL's lake: two sprites next to each other. First it grows, then it keeps turning
+// REGIREAL's lake: two sprites next to each other. First there's a light under the water, then a whirlpool grows out of it and keeps turning
 #define WHIRLPOOL_SIZE (2 * TRUE_FORM_SIZE)
 #define WHIRLPOOL_LOWER 15 // pixels, so that its middle is where the void opens
 #define WHIRLPOOL_TICKS 4
+#define LAKE_LIGHT_TICKS 9
+#define NUM_LAKE_LIGHTS 4
 #define NUM_WHIRLPOOL_GROWS 14
 #define NUM_WHIRLPOOL_TURNS 10
 
-#define sTicks   data[0]
-#define sPicture data[1]
+#define sTicks     data[0]
+#define sPicture   data[1]
+#define sHandObjectId  data[2]
+#define sRightId   data[3]
+#define sIsTurning data[4]
+#define sHandLocalId data[5]
+
+// It's REGIREAL, but nobody has seen it yet
+static bool32 IsLightInLake(const struct ObjectEvent *object)
+{
+    return object->graphicsId == OBJ_EVENT_GFX_GIANT_HAND && object->movementType == MOVEMENT_TYPE_INVISIBLE && object->invisible;
+}
 
 static void SpriteCB_Whirlpool(struct Sprite *sprite)
 {
-    if (++sprite->sTicks < WHIRLPOOL_TICKS)
+    const struct ObjectEvent *object = &gObjectEvents[sprite->sHandObjectId];
+    const struct Sprite *hand = &gSprites[object->spriteId];
+    struct Sprite *right = &gSprites[sprite->sRightId];
+    u32 picture;
+
+    if (!object->active || object->localId != sprite->sHandLocalId)
+    {
+        DestroySprite(right);
+        DestroySprite(sprite);
+        FreeSpriteTilesByTag(TAG_WHIRLPOOL);
+        FreeSpritePaletteByTag(TAG_WHIRLPOOL);
+        return;
+    }
+    sprite->x = hand->x - 32;
+    right->x = hand->x + 32;
+    sprite->y = right->y = hand->y + WHIRLPOOL_LOWER;
+    sprite->invisible = right->invisible = !object->invisible;
+
+    if (++sprite->sTicks < (sprite->sIsTurning ? WHIRLPOOL_TICKS : LAKE_LIGHT_TICKS))
         return;
     sprite->sTicks = 0;
-    if (++sprite->sPicture >= NUM_WHIRLPOOL_GROWS + NUM_WHIRLPOOL_TURNS)
-        sprite->sPicture = NUM_WHIRLPOOL_GROWS;
-    RequestSpriteCopy((const u8 *)sWhirlpool_Gfx + sprite->sPicture * WHIRLPOOL_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, WHIRLPOOL_SIZE, FALSE, 0);
+    sprite->sPicture++;
+    if (sprite->sIsTurning)
+    {
+        if (sprite->sPicture >= NUM_LAKE_LIGHTS + NUM_WHIRLPOOL_GROWS + NUM_WHIRLPOOL_TURNS)
+            sprite->sPicture = NUM_LAKE_LIGHTS + NUM_WHIRLPOOL_GROWS;
+        picture = sprite->sPicture;
+    }
+    else
+    {
+        // brighter and darker
+        sprite->sPicture %= 2 * (NUM_LAKE_LIGHTS - 1);
+        picture = min(sprite->sPicture, 2 * (NUM_LAKE_LIGHTS - 1) - sprite->sPicture);
+    }
+    RequestSpriteCopy((const u8 *)sWhirlpool_Gfx + picture * WHIRLPOOL_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, WHIRLPOOL_SIZE, FALSE, 0);
 }
 
-static void CreateWhirlpool(const struct Sprite *form)
+static void TryCreateLakeLight(const struct StonePlace *place)
 {
     static const struct SpriteSheet sheet = {sWhirlpool_Gfx, WHIRLPOOL_SIZE, TAG_WHIRLPOOL};
     static const struct SpritePalette palette = {sWhirlpool_Pal, TAG_WHIRLPOOL};
     struct SpriteTemplate template = sSpriteTemplate_TrueForm;
-    u32 i;
+    struct OamData oam = sOamData_TrueForm;
+    u32 left, right;
+    u32 objectId = GetObjectEventIdByLocalId(place->localId);
+
+    if (place->lakePalette == 0 || objectId >= OBJECT_EVENTS_COUNT || gObjectEvents[objectId].movementType != MOVEMENT_TYPE_INVISIBLE
+     || GetSpriteTileStartByTag(TAG_WHIRLPOOL) != 0xFFFF)
+        return;
 
     LoadSpriteSheet(&sheet);
     if (GetSpriteTileStartByTag(TAG_WHIRLPOOL) == 0xFFFF)
@@ -1299,23 +1387,49 @@ static void CreateWhirlpool(const struct Sprite *form)
         FreeSpriteTilesByTag(TAG_WHIRLPOOL);
         return;
     }
+    oam.priority = 2;
     template.tileTag = template.paletteTag = TAG_WHIRLPOOL;
-    for (i = 0; i < 2; i++)
+    template.oam = &oam;
+    left = CreateSprite(&template, 0, 0, 0xF2);
+    right = CreateSprite(&template, 0, 0, 0xF2);
+    if (left == MAX_SPRITES || right == MAX_SPRITES)
     {
-        u32 spriteId = CreateSprite(&template, form->x + (i == 0 ? -32 : 32), form->y + WHIRLPOOL_LOWER, 0xF2);
+        if (left != MAX_SPRITES)
+            DestroySprite(&gSprites[left]);
+        FreeSpriteTilesByTag(TAG_WHIRLPOOL);
+        FreeSpritePaletteByTag(TAG_WHIRLPOOL);
+        return;
+    }
+    gSprites[left].coordOffsetEnabled = gSprites[right].coordOffsetEnabled = TRUE;
+    gSprites[left].invisible = gSprites[right].invisible = TRUE;
+    gSprites[left].callback = SpriteCB_Whirlpool;
+    gSprites[left].sHandObjectId = objectId;
+    gSprites[left].sHandLocalId = place->localId;
+    gSprites[left].sRightId = right;
+    gSprites[right].oam.tileNum += TRUE_FORM_SIZE / TILE_SIZE_4BPP;
+}
 
-        if (spriteId == MAX_SPRITES)
-            break;
-        gSprites[spriteId].coordOffsetEnabled = TRUE;
-        if (i == 0)
-            gSprites[spriteId].callback = SpriteCB_Whirlpool;
-        else
-            gSprites[spriteId].oam.tileNum += TRUE_FORM_SIZE / TILE_SIZE_4BPP;
+static void StartWhirlpool(void)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].callback == SpriteCB_Whirlpool)
+        {
+            gSprites[i].sIsTurning = TRUE;
+            gSprites[i].sPicture = NUM_LAKE_LIGHTS - 1;
+            gSprites[i].sTicks = 0;
+        }
     }
 }
 
 #undef sTicks
 #undef sPicture
+#undef sHandObjectId
+#undef sRightId
+#undef sIsTurning
+#undef sHandLocalId
 
 static void ShowTrueFormPicture(const struct TrueForm *form, const struct Sprite *sprite, u32 picture)
 {
@@ -1346,7 +1460,7 @@ static void Task_ShowTrueForm(u8 taskId)
             if (!sprite->invisible)
                 ShowTrueFormPicture(form, sprite, step->picture);
             if (step->whirlpool)
-                CreateWhirlpool(sprite);
+                StartWhirlpool();
             if (step->sound)
                 PlaySE(step->sound);
             else if (step->shake)

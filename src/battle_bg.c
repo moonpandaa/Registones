@@ -908,7 +908,7 @@ static void LoadBattleEnvironmentPalette(u16 environment)
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED | BATTLE_TYPE_FRONTIER)))
     {
         if (environment != BATTLE_ENVIRONMENT_MT_VOR && environment != BATTLE_ENVIRONMENT_MT_VOR_MORNING && environment != BATTLE_ENVIRONMENT_MT_VOR_PORTAL) // they were painted in the SOUL STONE's light already
-            TintPalettesWithStoneHue(BG_PLTT_ID(2), 3 * 16, FALSE);
+            TintPalettesWithStoneHue(BG_PLTT_ID(2), 3 * 16, FALSE, FALSE);
         GreyOutBattleBackground(BG_PLTT_ID(2), 3 * 16);
     }
     DarkenBackgroundInBlackout();

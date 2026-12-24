@@ -1006,7 +1006,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
             LoadPalette((const u16 *)tileset->palettes, destOffset, size);
             ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
         }
-        TintPalettesWithStoneHue(destOffset, size / PLTT_SIZEOF(1), skipFaded);
+        TintPalettesWithStoneHue(destOffset, size / PLTT_SIZEOF(1), skipFaded, TRUE);
         TintPalettesWithLabLight(destOffset, size / PLTT_SIZEOF(1), skipFaded);
     }
 }

@@ -26,6 +26,7 @@ SeafloorCavern_Room9_OnTransition:
 	end
 
 SeafloorCavern_Room9_EventScript_SetUpAsleep::
+	setobjectmovementtype LOCALID_SEAFLOOR_CAVERN_HAND, MOVEMENT_TYPE_INVISIBLE
 	clearflag FLAG_TEMP_1
 	clearflag FLAG_TEMP_2
 	clearflag FLAG_TEMP_4
@@ -36,7 +37,7 @@ SeafloorCavern_Room9_EventScript_SetUpAwake::
 	clearflag FLAG_TEMP_4
 	setobjectxyperm LOCALID_SEAFLOOR_CAVERN_JAMES, 15, 43
 	setobjectmovementtype LOCALID_SEAFLOOR_CAVERN_JAMES, MOVEMENT_TYPE_FACE_UP
-	setobjectmovementtype LOCALID_SEAFLOOR_CAVERN_HAND, MOVEMENT_TYPE_FACE_UP
+	setobjectmovementtype LOCALID_SEAFLOOR_CAVERN_HAND, MOVEMENT_TYPE_INVISIBLE
 	return
 
 SeafloorCavern_Room9_EventScript_Trigger41::
@@ -149,7 +150,7 @@ SeafloorCavern_Room9_EventScript_JamesRemembers::
 	closemessage
 	applymovement LOCALID_SEAFLOOR_CAVERN_IVORY, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0
-	@ The hand comes out of the lake
+	@ Something moves under the light in the lake. Nobody sees what it is until it breaks out of its mirror
 	playse SE_M_EARTHQUAKE
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, 1
@@ -157,7 +158,6 @@ SeafloorCavern_Room9_EventScript_JamesRemembers::
 	setvar VAR_0x8007, 4
 	special ShakeCamera
 	waitstate
-	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandRises1
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	applymovement LOCALID_SEAFLOOR_CAVERN_JAMES, Common_Movement_WalkInPlaceFasterUp
 	setvar VAR_0x8004, 1
@@ -168,7 +168,6 @@ SeafloorCavern_Room9_EventScript_JamesRemembers::
 	waitstate
 	waitmovement 0
 	playse SE_M_WATERFALL
-	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandRises2
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, 1
 	setvar VAR_0x8006, 10
@@ -177,7 +176,6 @@ SeafloorCavern_Room9_EventScript_JamesRemembers::
 	waitstate
 	waitmovement 0
 	playse SE_M_WATERFALL
-	applymovement LOCALID_SEAFLOOR_CAVERN_HAND, SeafloorCavern_Room9_Movement_HandRises3
 	setvar VAR_0x8004, 2
 	setvar VAR_0x8005, 2
 	setvar VAR_0x8006, 12
@@ -230,7 +228,7 @@ SeafloorCavern_Room9_EventScript_JamesRemembers::
 	applymovement LOCALID_SEAFLOOR_CAVERN_JAMES, SeafloorCavern_Room9_Movement_JamesOutOfTheWay
 	waitmovement 0
 	copyobjectxytoperm LOCALID_SEAFLOOR_CAVERN_JAMES
-	msgbox SeafloorCavern_Room9_Text_JamesHandsYours, MSGBOX_DEFAULT
+	msgbox SeafloorCavern_Room9_Text_JamesItsYours, MSGBOX_DEFAULT
 	setvar VAR_SEAFLOOR_CAVERN_STATE, 1
 	fadedefaultbgm
 	releaseall
@@ -296,7 +294,7 @@ SeafloorCavern_Room9_EventScript_Lake::
 	goto_if_eq VAR_SEAFLOOR_CAVERN_STATE, 0, SeafloorCavern_Room9_EventScript_LeaveLake
 	goto_if_ge VAR_POST_GAME_STATE, 1, SeafloorCavern_Room9_EventScript_RegiHome
 	goto_if_ge VAR_SEAFLOOR_CAVERN_STATE, 2, SeafloorCavern_Room9_EventScript_JustALake
-	msgbox SeafloorCavern_Room9_Text_HandLooksAtYou, MSGBOX_DEFAULT
+	msgbox SeafloorCavern_Room9_Text_LightLooksAtYou, MSGBOX_DEFAULT
 	msgbox SeafloorCavern_Room9_Text_AreYouSure, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SeafloorCavern_Room9_EventScript_NotSure
 	closemessage
@@ -457,6 +455,7 @@ SeafloorCavern_Room9_Text_IvoryMakeItSo:
 	.string "child was never b$"
 
 SeafloorCavern_Room9_Text_ChessPiece:
+	.string "Fingers snapped, deep under the water.\p"
 	.string "Where IVORY was standing, there's a\n"
 	.string "little white chess piece.\p"
 	.string "It's frowning.$"
@@ -477,31 +476,31 @@ SeafloorCavern_Room9_Text_JamesThatWasUpThere:
 
 SeafloorCavern_Room9_Text_JamesSorry:
 	.string "JAMES: {PLAYER}, I'm sorry. For all of it.\n"
-	.string "I'll say it properly when there isn't a\l"
-	.string "giant hand behind you.\p"
+	.string "I'll say it properly when the lake\l"
+	.string "behind you isn't staring at us.\p"
 	.string "Here. They made me carry medicine for\n"
 	.string "everybody. Nobody ever said thanks.$"
 
-SeafloorCavern_Room9_Text_JamesHandsYours:
-	.string "JAMES: The hand is yours. I've got your\n"
-	.string "back.\p"
+SeafloorCavern_Room9_Text_JamesItsYours:
+	.string "JAMES: Whatever's in there is yours.\n"
+	.string "I've got your back.\p"
 	.string "I should have had it this whole time.$"
 
 SeafloorCavern_Room9_Text_JamesNeedABreather:
 	.string "JAMES: Need a breather?$"
 
 SeafloorCavern_Room9_Text_JamesReady:
-	.string "JAMES: It's not going anywhere. It's a\n"
-	.string "hand.$"
+	.string "JAMES: It's not going anywhere. It lives\n"
+	.string "in a lake.$"
 
-SeafloorCavern_Room9_Text_HandLooksAtYou:
-	.string "A giant hand is standing in the lake.\n"
-	.string "There's a red hole in its palm.\p"
+SeafloorCavern_Room9_Text_LightLooksAtYou:
+	.string "The lake is as red as blood. Something\n"
+	.string "is glowing in the middle of it.\p"
 	.string "You can't see the bottom. It feels like\n"
-	.string "the hole is looking at you.$"
+	.string "the light is looking at you.$"
 
 SeafloorCavern_Room9_Text_AreYouSure:
-	.string "One finger bends, very slowly.\p"
+	.string "The light gets brighter, very slowly.\p"
 	.string "Are you sure?$"
 
 SeafloorCavern_Room9_Text_JamesTakeYourTime:
@@ -509,7 +508,7 @@ SeafloorCavern_Room9_Text_JamesTakeYourTime:
 	.string "for a thousand years.$"
 
 SeafloorCavern_Room9_Text_StillThere:
-	.string "The hand is still standing there. It's\n"
+	.string "The light is still down there. It's\n"
 	.string "still asking.$"
 
 SeafloorCavern_Room9_Text_HandClosed:
