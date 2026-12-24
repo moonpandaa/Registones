@@ -45,16 +45,16 @@ FortreeCity_Gym_EventScript_SchmidtNotYet::
 	end
 
 FortreeCity_Gym_EventScript_WinonaDefeated::
+	additem ITEM_CUBE_SHARD
 	message FortreeCity_Gym_Text_ReceivedFeatherBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox FortreeCity_Gym_Text_ExplainCubeShard, MSGBOX_DEFAULT
 	msgbox FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_FORTREE_GYM
 	setflag FLAG_BADGE06_GET
 	setvar VAR_0x8008, 6
 	call Common_EventScript_SetGymTrainers
-	giveitem ITEM_CUBE_SHARD
-	msgbox FortreeCity_Gym_Text_ExplainCubeShard, MSGBOX_DEFAULT
 	call FortreeCity_Gym_EventScript_GiveAerialAce
 	closemessage
 	delay 30
@@ -355,17 +355,17 @@ FortreeCity_Gym_Text_WinonaIntro:
 FortreeCity_Gym_Text_WinonaDefeat:
 	.string "… … …\p"
 	.string "Remarkable. Truly.\p"
-	.string "Take your BADGE. You have earned it.$"
+	.string "Take your TROPHY. You have earned it.$"
 
 FortreeCity_Gym_Text_ReceivedFeatherBadge:
-	.string "{PLAYER} received the FEATHER BADGE\n"
-	.string "from SCHMIDT.$"
+	.string "{PLAYER} won the TROPHY of SCHMIDT,\n"
+	.string "the CUBE SHARD!$"
 
 FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
-	.string "SCHMIDT: With that BADGE, the level\n"
-	.string "cap goes up again, and POKéMON can\l"
+	.string "SCHMIDT: And of course, the level cap\n"
+	.string "goes up again, and POKéMON can\l"
 	.string "use FLY outside of battle.\p"
-	.string "And these, for your collection.$"
+	.string "And this, for your collection.$"
 
 FortreeCity_Gym_Text_ExplainAerialAce:
 	.string "SCHMIDT: TM50 is OVERHEAT.\p"

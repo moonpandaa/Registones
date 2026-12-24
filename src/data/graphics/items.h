@@ -2142,3 +2142,21 @@ const u16 gItemIconPalette_SwapSnack[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_TwiceSpicedRadish[] = INCGFX_U32("graphics/items/icons/twice_spiced_radish.png", ".4bpp.smol");
 const u16 gItemIconPalette_TwiceSpicedRadish[] = INCGFX_U16("graphics/items/icon_palettes/twice_spiced_radish.pal", ".gbapal");
+
+const u32 gItemIcon_MastersMask[] = INCGFX_U32("graphics/items/icons/masters_mask.png", ".4bpp.smol");
+const u16 gItemIconPalette_MastersMask[] = INCGFX_U16("graphics/items/icons/masters_mask.png", ".gbapal");
+
+const u32 gItemIcon_EriksRing[] = INCGFX_U32("graphics/items/icons/eriks_ring.png", ".4bpp.smol");
+const u16 gItemIconPalette_EriksRing[] = INCGFX_U16("graphics/items/icons/eriks_ring.png", ".gbapal");
+
+const u32 gItemIcon_SandJar[] = INCGFX_U32("graphics/items/icons/sand_jar.png", ".4bpp.smol");
+const u16 gItemIconPalette_SandJar[] = INCGFX_U16("graphics/items/icons/sand_jar.png", ".gbapal");
+
+const u32 gItemIcon_SymbioteGoo[] = INCGFX_U32("graphics/items/icons/symbiote_goo.png", ".4bpp.smol");
+const u16 gItemIconPalette_SymbioteGoo[] = INCGFX_U16("graphics/items/icons/symbiote_goo.png", ".gbapal");
+
+const u32 gItemIcon_TentacleArm[] = INCGFX_U32("graphics/items/icons/tentacle_arm.png", ".4bpp.smol");
+const u16 gItemIconPalette_TentacleArm[] = INCGFX_U16("graphics/items/icons/tentacle_arm.png", ".gbapal");
+
+const u32 gItemIcon_CubeShard[] = INCGFX_U32("graphics/items/icons/cube_shard.png", ".4bpp.smol");
+const u16 gItemIconPalette_CubeShard[] = INCGFX_U16("graphics/items/icons/cube_shard.png", ".gbapal");

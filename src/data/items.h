@@ -16135,8 +16135,8 @@ const struct ItemInfo gItemsInfo[] =
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_CornerstoneMask,
-        .iconPalette = gItemIconPalette_CornerstoneMask,
+        .iconPic = gItemIcon_MastersMask,
+        .iconPalette = gItemIconPalette_MastersMask,
     },
 
     [ITEM_ERIKS_RING] =
@@ -16152,8 +16152,8 @@ const struct ItemInfo gItemsInfo[] =
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_RingTarget,
-        .iconPalette = gItemIconPalette_RingTarget,
+        .iconPic = gItemIcon_EriksRing,
+        .iconPalette = gItemIconPalette_EriksRing,
     },
 
     [ITEM_SAND_JAR] =
@@ -16171,8 +16171,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .secondaryId = TYPE_GROUND,
-        .iconPic = gItemIcon_Sand,
-        .iconPalette = gItemIconPalette_SoftSand,
+        .iconPic = gItemIcon_SandJar,
+        .iconPalette = gItemIconPalette_SandJar,
     },
 
     [ITEM_STAR_SHIELD] =
@@ -16243,8 +16243,8 @@ const struct ItemInfo gItemsInfo[] =
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_BlackSludge,
-        .iconPalette = gItemIconPalette_BlackSludge,
+        .iconPic = gItemIcon_SymbioteGoo,
+        .iconPalette = gItemIconPalette_SymbioteGoo,
     },
 
     [ITEM_TIME_STONE] =
@@ -16276,8 +16276,8 @@ const struct ItemInfo gItemsInfo[] =
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_GripClaw,
-        .iconPalette = gItemIconPalette_GripClaw,
+        .iconPic = gItemIcon_TentacleArm,
+        .iconPalette = gItemIconPalette_TentacleArm,
     },
 
     [ITEM_CUBE_SHARD] =
@@ -16294,8 +16294,8 @@ const struct ItemInfo gItemsInfo[] =
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_Shard,
-        .iconPalette = gItemIconPalette_BlueShard,
+        .iconPic = gItemIcon_CubeShard,
+        .iconPalette = gItemIconPalette_CubeShard,
     },
 
     [ITEM_SPACE_STONE] =

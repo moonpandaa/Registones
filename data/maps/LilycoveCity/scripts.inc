@@ -500,7 +500,7 @@ LilycoveCity_EventScript_DontKnowAboutBerryBlender::
 LilycoveCity_Text_BruseGearFirst:
 	.string "DR. BRUSE: {PLAYER}! You walked right\n"
 	.string "past me in ALPENWALD!\p"
-	.string "Six BADGES. A promise is a promise. This\n"
+	.string "Six TROPHIES. A promise is a promise. This\n"
 	.string "is for your partner.$"
 
 LilycoveCity_Text_BruseGearUse:

@@ -1041,13 +1041,13 @@ RustboroCity_Text_SneakyLookingManWentAroundCorner:
 
 RustboroCity_Text_HaveYouChallengedGym:
 	.string "Have you taken the HIDEOUT challenge?\p"
-	.string "When you get that shiny BADGE in hand,\n"
+	.string "When you get that first TROPHY in hand,\n"
 	.string "I guess TRAINERS begin to realize what\l"
 	.string "is required of them.$"
 
 RustboroCity_Text_HeyThatsRustborosGymBadge:
-	.string "Hey, that's EXPO CITY's BADGE!\p"
-	.string "Out of all the BADGES, EXPO CITY's is\n"
+	.string "Hey, that's the TROPHY of MASTERS!\p"
+	.string "Out of all the TROPHIES, that one is\n"
 	.string "the coolest, I'd say.$"
 
 RustboroCity_Text_YoureNewAroundHere:

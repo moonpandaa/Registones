@@ -458,7 +458,7 @@ PetalburgWoods_Text_HiddenItemsExplanation:
 	.string "walking.$"
 
 PetalburgWoods_Text_TryUsingThisItem:
-	.string "Oh, neat! That's the BADGE from\n"
+	.string "Oh, neat! That's the MASK from\n"
 	.string "MASTERS!\p"
 	.string "You must be a TRAINER. You should try\n"
 	.string "using this item.$"

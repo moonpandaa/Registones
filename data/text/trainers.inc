@@ -1089,8 +1089,8 @@ Route110_Text_JasmineDefeated:
 	.string "I'm worried about muscle cramps…$"
 
 Route110_Text_JasminePostBattle:
-	.string "Oh, you have some BADGES? No wonder\n"
-	.string "you're so strong!$"
+	.string "Oh, you have some TROPHIES? No\n"
+	.string "wonder you're so strong!$"
 
 Route110_Text_EdwardIntro:
 	.string "I have foreseen your intentions!\n"
@@ -3350,15 +3350,15 @@ Route123_Text_WendyPostBattle:
 
 Route123_Text_BraxtonIntro:
 	.string "You seem to have a big collection of\n"
-	.string "BADGES.\p"
+	.string "TROPHIES.\p"
 	.string "Let me see if you're actually worthy of\n"
-	.string "those BADGES!$"
+	.string "those TROPHIES!$"
 
 Route123_Text_BraxtonDefeat:
 	.string "Oh, you're worthy, all right!$"
 
 Route123_Text_BraxtonPostBattle:
-	.string "You did your BADGES proud in that\n"
+	.string "You did your TROPHIES proud in that\n"
 	.string "match!$"
 
 Route123_Text_VioletIntro:
@@ -4238,7 +4238,7 @@ Route128_Text_WayneDefeat:
 Route128_Text_WaynePostBattle:
 	.string "Awww, phooey!\p"
 	.string "My POKéMON knows WATERFALL, but I\n"
-	.string "don't have the EISEN CITY BADGE!$"
+	.string "don't have the EISEN CITY TROPHY!$"
 
 Route128_Text_HarrisonIntro:
 	.string "You're looking awfully tough.\n"

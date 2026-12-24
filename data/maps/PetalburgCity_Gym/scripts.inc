@@ -381,9 +381,11 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 PetalburgCity_Gym_EventScript_NormanBattleFull::
 	trainerbattle_no_intro TRAINER_NORMAN_1, PetalburgCity_Gym_Text_NormanDefeat
 PetalburgCity_Gym_EventScript_NormanDefeated::
+	additem ITEM_TENTACLE_ARM
 	message PetalburgCity_Gym_Text_ReceivedBalanceBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox PetalburgCity_Gym_Text_ExplainTentacleArm, MSGBOX_DEFAULT
 	msgbox PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_PETALBURG_GYM
 	setvar VAR_PETALBURG_GYM_STATE, 7
@@ -397,8 +399,6 @@ PetalburgCity_Gym_EventScript_NormanDefeated::
 	clearflag FLAG_HIDE_DEWFORD_HALL_SLUDGE_BOMB_MAN
 	call PetalburgCity_Gym_EventScript_UnlockAllDoors
 	special DrawWholeMapView
-	giveitem ITEM_TENTACLE_ARM
-	msgbox PetalburgCity_Gym_Text_ExplainTentacleArm, MSGBOX_DEFAULT
 	call PetalburgCity_Gym_EventScript_GiveFacade
 	delay 30
 	msgbox PetalburgCity_Gym_Text_DadHappyAndSad, MSGBOX_DEFAULT
@@ -1279,15 +1279,15 @@ PetalburgCity_Gym_Text_NormanDefeat:
 	.string "Here. You've earned this.$"
 
 PetalburgCity_Gym_Text_ReceivedBalanceBadge:
-	.string "{PLAYER} received the BALANCE BADGE\n"
-	.string "from OTTO!$"
+	.string "{PLAYER} won the TROPHY of DR. OTTO,\n"
+	.string "the TENTACLE ARM!$"
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
-	.string "OTTO: With that BADGE, the level\n"
-	.string "cap goes up again.\p"
+	.string "OTTO: The level cap goes up again,\n"
+	.string "too.\p"
 	.string "POKéMON that know SURF will be\n"
 	.string "able to travel over water.\p"
-	.string "Take these, too.$"
+	.string "Take this, too.$"
 
 PetalburgCity_Gym_Text_ExplainFacade:
 	.string "OTTO: That TM is WATER PULSE.\p"

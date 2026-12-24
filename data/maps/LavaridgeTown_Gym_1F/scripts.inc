@@ -67,9 +67,11 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryBattle::
 	end
 
 LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
+	additem ITEM_SYMBIOTE_GOO
 	message LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
+	msgbox LavaridgeTown_Gym_1F_Text_ExplainSymbioteGoo, MSGBOX_DEFAULT
 	msgbox LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_WHITEOUT_TO_LAVARIDGE
 	setflag FLAG_DEFEATED_LAVARIDGE_GYM
@@ -80,8 +82,6 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
 	call Common_EventScript_SetGymTrainers
 	setflag FLAG_HIDE_VERDANTURF_TOWN_WANDAS_HOUSE_WALLY
 	setvar VAR_LAVARIDGE_TOWN_STATE, 1
-	giveitem ITEM_SYMBIOTE_GOO
-	msgbox LavaridgeTown_Gym_1F_Text_ExplainSymbioteGoo, MSGBOX_DEFAULT
 	call LavaridgeTown_Gym_1F_EventScript_GiveOverheat
 	closemessage
 	delay 30
@@ -328,13 +328,13 @@ LavaridgeTown_Gym_1F_Text_FlanneryDefeat:
 	.string "You earned this, kid.$"
 
 LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
-	.string "{PLAYER} received the HEAT BADGE\n"
-	.string "from EDDY.$"
+	.string "{PLAYER} won the TROPHY of EDDY,\n"
+	.string "the SYMBIOTE GOO!$"
 
 LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
-	.string "EDDY: With the HEAT BADGE, the level cap\n"
-	.string "goes up again.\p"
-	.string "Here, take these, too.$"
+	.string "EDDY: Oh, and the level cap goes up\n"
+	.string "again.\p"
+	.string "Here, take this, too.$"
 
 LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "EDDY: That TM contains SLUDGE BOMB.\p"

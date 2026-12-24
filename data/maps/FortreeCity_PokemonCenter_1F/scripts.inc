@@ -94,7 +94,7 @@ FortreeCity_PokemonCenter_1F_Text_DoYouKnowAboutPokenav:
 
 FortreeCity_PokemonCenter_1F_Text_BruseGearReady:
 	.string "DR. BRUSE: {PLAYER}! There you are!\p"
-	.string "Six BADGES! I told you I'd find you.\n"
+	.string "Six TROPHIES! I told you I'd find you.\n"
 	.string "Your partner is ready, and so is\l"
 	.string "the gear I promised. Here!$"
 

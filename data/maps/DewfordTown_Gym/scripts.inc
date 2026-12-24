@@ -164,12 +164,12 @@ DewfordTown_Gym_EventScript_BrawlyCaveHint::
 
 DewfordTown_Gym_EventScript_BrawlyDefeated::
 	call DewfordTown_Gym_EventScript_AnimateFlashFullBrightness
+	additem ITEM_ERIKS_RING
 	message DewfordTown_Gym_Text_ReceivedKnuckleBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_ERIKS_RING
 	msgbox DewfordTown_Gym_Text_ExplainEriksRing, MSGBOX_DEFAULT
+	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
 	addvar VAR_PETALBURG_GYM_STATE, 1
@@ -426,19 +426,19 @@ DewfordTown_Gym_Text_BrawlyDefeat:
 	.string "…Huh.\p"
 	.string "Nobody's knocked me down like\n"
 	.string "that in a long time.\p"
-	.string "Fine. You earned it. Take this BADGE.$"
+	.string "Fine. You earned it. Take my RING.$"
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
-	.string "{PLAYER} received the KNUCKLE BADGE\n"
-	.string "from ERIK.$"
+	.string "{PLAYER} won the TROPHY of ERIK,\n"
+	.string "ERIK's RING!$"
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
-	.string "ERIK: That BADGE makes all POKéMON up to\n"
-	.string "Level 30 obey without question.\p"
+	.string "ERIK: POKéMON up to Level 30 will obey\n"
+	.string "whoever carries it.\p"
 	.string "And you can use FLASH outside of\n"
 	.string "battle. Not that you need light\l"
 	.string "to win, apparently.\p"
-	.string "Here, take these, too.$"
+	.string "Here, take this, too.$"
 
 DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "ERIK: That TM46 contains THIEF.\p"
@@ -455,7 +455,7 @@ DewfordTown_Gym_Text_BrawlyCaveHint:
 	.string "CAVE. The ground shook when it did.\p"
 	.string "The BLACK HAND, my people say. It's on\n"
 	.string "ROUTE 106, up along the beach.\p"
-	.string "It's dark in there. My BADGE lets your\n"
+	.string "It's dark in there. My RING lets your\n"
 	.string "POKéMON use FLASH.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
@@ -497,9 +497,7 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	.string "I want a real fight.$"
 
 DewfordTown_Gym_Text_ExplainEriksRing:
-	.string "ERIK: And take my RING.\n"
-	.string "That's your TROPHY.\p"
-	.string "Whoever holds it lands critical\n"
+	.string "ERIK: Whoever holds it lands critical\n"
 	.string "hits a lot more often.\p"
 	.string "It was my father's. Don't lose it.$"
 

@@ -111,7 +111,7 @@ EisenCity_Gym_EventScript_Magnus::
 	delay 20
 	fadeinbgm 1
 	msgbox EisenCity_Gym_Text_MagnusTakesHelmetOff, MSGBOX_DEFAULT
-	giveitem ITEM_MAGNUS_HELMET
+	additem ITEM_MAGNUS_HELMET
 	message EisenCity_Gym_Text_ReceivedHelmet
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare

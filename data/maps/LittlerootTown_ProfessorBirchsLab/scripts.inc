@@ -1214,7 +1214,7 @@ LittlerootTown_ProfessorBirchsLab_Text_BruseGearHint:
 	.string "fast. Someday it'll need special gear\l"
 	.string "to reach its final form.\p"
 	.string "I'll start building it right away.\n"
-	.string "Find me after your sixth BADGE!$"
+	.string "Find me after your sixth TROPHY!$"
 
 @ ------------------------------------------------------------------ after the credits. src/mt_vor.c starts this one, and the screen is still black
 @ It has to do something, or the game skips it and goes on to the next line of the table
@@ -2349,7 +2349,7 @@ LittlerootTown_ProfessorBirchsLab_Text_JamesIsComing:
 LittlerootTown_ProfessorBirchsLab_Text_WhereToGo:
 	.string "DR. RICHARDS: Then listen, both of you.\n"
 	.string "Go through OCTAVIA to EXPO CITY, and\l"
-	.string "win a BADGE there.\p"
+	.string "win a TROPHY there.\p"
 	.string "I don't know what's making that noise.\n"
 	.string "Whatever it is, I want your POKéMON to\l"
 	.string "be strong when you meet it.\p"

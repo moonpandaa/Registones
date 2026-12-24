@@ -536,7 +536,7 @@ Route119_Text_MayPresentForYou:
 
 Route119_Text_MayExplainFly:
 	.string "JAMES: It's FLY. Once you have the\n"
-	.string "badge from ALPENWALD, your POKéMON can\l"
+	.string "TROPHY from ALPENWALD, your POKéMON can\l"
 	.string "carry you to any town you've seen.\p"
 	.string "… … …\p"
 	.string "Don't follow me, {PLAYER}.\p"
@@ -556,7 +556,7 @@ Route119_Text_BrendanIllGiveYouThis:
 
 Route119_Text_BrendanExplainFly:
 	.string "JAMES: It's FLY. Once you have the\n"
-	.string "badge from ALPENWALD, your POKéMON can\l"
+	.string "TROPHY from ALPENWALD, your POKéMON can\l"
 	.string "carry you to any town you've seen.\p"
 	.string "… … …\p"
 	.string "Don't follow me, {PLAYER}.\p"

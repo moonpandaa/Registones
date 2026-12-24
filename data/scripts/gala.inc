@@ -183,8 +183,8 @@ Gala_Text_JoyRetry:
 Gala_Text_JoyPhone:
 	.string "JOY: Hold on. My ear is talking.\p"
 	.string "…\p"
-	.string "Yes, boss. A kid. About this tall. BADGES\n"
-	.string "all over the place.\p"
+	.string "Yes, boss. A kid. About this tall.\n"
+	.string "TROPHIES all over the place.\p"
 	.string "…\p"
 	.string "Oh.\p"
 	.string "…\p"

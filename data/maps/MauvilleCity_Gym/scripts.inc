@@ -101,12 +101,12 @@ MauvilleCity_Gym_EventScript_WattsonBattle::
 	end
 
 MauvilleCity_Gym_EventScript_WattsonDefeated::
+	additem ITEM_SAND_JAR
 	message MauvilleCity_Gym_Text_ReceivedDynamoBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_SAND_JAR
 	msgbox MauvilleCity_Gym_Text_ExplainSandJar, MSGBOX_DEFAULT
+	msgbox MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis, MSGBOX_DEFAULT
 	setvar VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 3
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
 	setflag FLAG_DEFEATED_MAUVILLE_GYM
@@ -367,18 +367,18 @@ MauvilleCity_Gym_Text_WattsonDefeat:
 	.string "Huh…\n"
 	.string "You slipped right through my fingers.\p"
 	.string "Like sand, kid. Like sand.\p"
-	.string "Fine. Take this BADGE.$"
+	.string "Fine. Take it. My favorite jar.$"
 
 MauvilleCity_Gym_Text_ReceivedDynamoBadge:
-	.string "{PLAYER} received the DYNAMO BADGE\n"
-	.string "from FLINT.$"
+	.string "{PLAYER} won the TROPHY of FLINT,\n"
+	.string "the SAND JAR!$"
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
-	.string "FLINT: With that BADGE, POKéMON can use\n"
+	.string "FLINT: Carry that, and POKéMON can use\n"
 	.string "ROCK SMASH out of battle.\p"
 	.string "It makes your POKéMON a little\n"
 	.string "faster, too.\p"
-	.string "Here, take these, too.$"
+	.string "Here, take this, too.$"
 
 MauvilleCity_Gym_Text_ExplainShockWave:
 	.string "FLINT: That TM28 has DIG in it.\p"
@@ -429,9 +429,7 @@ MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
 	.string "Come back with two or more, kid.$"
 
 MauvilleCity_Gym_Text_ExplainSandJar:
-	.string "FLINT: And this is my TROPHY,\n"
-	.string "the SAND JAR.\p"
-	.string "Sand from the beach where I first\n"
+	.string "FLINT: Sand from the beach where I first\n"
 	.string "caught my SANDSHREW.\p"
 	.string "Hold it, and GROUND moves hit\n"
 	.string "20% harder.$"

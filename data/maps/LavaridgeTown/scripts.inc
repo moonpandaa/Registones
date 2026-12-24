@@ -284,7 +284,7 @@ LavaridgeTown_EventScript_HerbShopSign::
 LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	.string "JAMES: {PLAYER}{KUN}! Long time no see!\p"
 	.string "Oh? While I visited the hot springs, you\n"
-	.string "got the FRISCO SPRINGS BADGE.\p"
+	.string "got the TROPHY of FRISCO SPRINGS.\p"
 	.string "You must have collected\n"
 	.string "good POKéMON…\l"
 	.string "No, I believe you raised some.\p"
@@ -307,7 +307,7 @@ LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
 	.string "JAMES: {PLAYER}, hey, it's been a while.\n"
 	.string "How's it going?\p"
 	.string "Hmm…\n"
-	.string "That's a decent collection of BADGES.\p"
+	.string "That's a decent collection of TROPHIES.\p"
 	.string "All right, then.\n"
 	.string "You may as well have this.$"
 
@@ -495,7 +495,7 @@ LavaridgeTown_Text_TinyHello:
 	.string "The door opens, and somebody the size\n"
 	.string "of a peanut looks all the way up at you.\p"
 	.string "DR. PIMM: You're blocking my sun!\p"
-	.string "Wait. Is that EDDY's badge? Then you're\n"
+	.string "Wait. Is that EDDY's goo? Then you're\n"
 	.string "not a salesman. You can fight.\p"
 	.string "I need somebody who can fight. I also\n"
 	.string "need somebody a lot SHORTER. Hold\l"

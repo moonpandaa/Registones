@@ -26,12 +26,12 @@ RustboroCity_Gym_EventScript_RoxanneBattle::
 	end
 
 RustboroCity_Gym_EventScript_RoxanneDefeated::
+	additem ITEM_MASTERS_MASK
 	message RustboroCity_Gym_Text_ReceivedStoneBadge
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox RustboroCity_Gym_Text_StoneBadgeInfoTakeThis, MSGBOX_DEFAULT
-	giveitem ITEM_MASTERS_MASK
 	msgbox RustboroCity_Gym_Text_ExplainMastersMask, MSGBOX_DEFAULT
+	msgbox RustboroCity_Gym_Text_StoneBadgeInfoTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_RUSTBORO_GYM
 	setflag FLAG_BADGE01_GET
 	setvar VAR_RUSTBORO_CITY_STATE, 1
@@ -129,7 +129,7 @@ RustboroCity_Gym_Text_GymGuideAdvice:
 	.string "That's settled, then! We'll aim for the\n"
 	.string "POKéMON CHAMPIONSHIP together!\p"
 	.string "It's your job as a TRAINER to collect\n"
-	.string "BADGES, am I right?\p"
+	.string "TROPHIES, am I right?\p"
 	.string "But LEADERS aren't pushovers!\p"
 	.string "And that's where I come in!\n"
 	.string "I'm here to provide expert advice!\p"
@@ -147,7 +147,7 @@ RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "My cheering must've worked!\p"
 	.string "Great!\n"
 	.string "Check your TRAINER CARD.\p"
-	.string "The STONE BADGE you got should be\n"
+	.string "The TROPHY you won should be\n"
 	.string "properly recorded on it.\p"
 	.string "In other words…\p"
 	.string "You've climbed the first step on\n"
@@ -206,15 +206,16 @@ RustboroCity_Gym_Text_RoxanneDefeat:
 	.string "Take it. Wear it well.$"
 
 RustboroCity_Gym_Text_ReceivedStoneBadge:
-	.string "{PLAYER} received the STONE BADGE\n"
-	.string "from MASTERS.$"
+	.string "{PLAYER} won the TROPHY of MASTERS,\n"
+	.string "MASTERS's MASK!$"
 
 RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
-	.string "MASTERS: The STONE BADGE heightens the ATTACK\n"
-	.string "power of your POKéMON.\p"
-	.string "It also enables them to use the HM move\n"
-	.string "CUT outside of battle.\p"
-	.string "Please take this with you, too.$"
+	.string "MASTERS: It goes on your TRAINER CARD,\n"
+	.string "too. People look at those.\p"
+	.string "And the more TROPHIES you have, the\n"
+	.string "stronger the POKéMON that will listen\l"
+	.string "to you.\p"
+	.string "Take this with you as well.$"
 
 RustboroCity_Gym_Text_ExplainRockTomb:
 	.string "MASTERS: That TECHNICAL MACHINE, TM39,\n"
@@ -291,10 +292,10 @@ RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons:
 	.string "POKéMON.$"
 
 RustboroCity_Gym_Text_ExplainMastersMask:
-	.string "MASTERS: Every BLACKLIST leader gives\n"
-	.string "a TROPHY to those who beat them.\p"
-	.string "That's my MASK. Hold it, and your\n"
-	.string "POKéMON's moves land 20% more often.\p"
+	.string "MASTERS: Everybody on the BLACKLIST has\n"
+	.string "a TROPHY. Beat us and it's yours.\p"
+	.string "That's my MASK. A POKéMON that holds it\n"
+	.string "hits its target 20% more often.\p"
 	.string "Copied that trick from a sniper.$"
 
 RustboroCity_Gym_Text_GymRule:

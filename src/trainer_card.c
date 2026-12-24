@@ -26,9 +26,11 @@
 #include "pokemon_icon.h"
 #include "trainer_pokemon_sprites.h"
 #include "contest_util.h"
+#include "item.h"
 #include "decompress.h"
 #include "constants/songs.h"
 #include "constants/game_stat.h"
+#include "constants/items.h"
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
 #include "constants/trainers.h"
@@ -190,6 +192,32 @@ static const u16 sTrainerCardSticker4_Pal[]      = INCGFX_U16("graphics/trainer_
 static const u32 sHoennTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/badges.png", ".4bpp.smol");
 static const u32 sKantoTrainerCardBadges_Gfx[]   = INCGFX_U32("graphics/trainer_card/frlg/badges.png", ".4bpp.smol");
 
+// Registones: the player's own card, painted by scripts/card/art.py. Its tiles and the Blacklist badges lie behind everything the old card uses
+#define BLACKLIST_TILE        624
+#define BLACKLIST_BADGE_TILE  757
+#define BLACKLIST_PAL_CARD    12
+#define BLACKLIST_PAL_RING    13
+#define BLACKLIST_PAL_BADGES  14
+
+static const u32 sBlacklistCard_Gfx[]     = INCGFX_U32("graphics/trainer_card/blacklist/tiles.png", ".4bpp.smol");
+static const u16 sBlacklistCardBg_Map[]    = INCBIN_U16("graphics/trainer_card/blacklist/bg.bin");
+static const u16 sBlacklistCardFront_Map[] = INCBIN_U16("graphics/trainer_card/blacklist/front.bin");
+static const u16 sBlacklistCardBack_Map[]  = INCBIN_U16("graphics/trainer_card/blacklist/back.bin");
+static const u16 sBlacklistCard_Pal[]      = INCGFX_U16("graphics/trainer_card/blacklist/card.pal", ".gbapal");
+static const u16 sBlacklistRing_Pal[]      = INCGFX_U16("graphics/trainer_card/blacklist/ring.pal", ".gbapal");
+static const u16 sBlacklistBadges_Pal[]    = INCGFX_U16("graphics/trainer_card/blacklist/badges.pal", ".gbapal");
+
+// The REGIGEMS around the player's picture, clockwise from the top right
+static const u16 sBlacklistGems[] =
+{
+    ITEM_POWER_STONE,
+    ITEM_TIME_STONE,
+    ITEM_SPACE_STONE,
+    ITEM_MIND_STONE,
+    ITEM_REALITY_STONE,
+    ITEM_SOUL_STONE,
+};
+
 static const struct BgTemplate sTrainerCardBgTemplates[4] =
 {
     {
@@ -280,8 +308,8 @@ static const u16 *const sKantoTrainerCardPals[] =
     sKantoTrainerCardGold_Pal,   // 4 stars
 };
 
-static const u8 sTrainerCardTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
-static const u8 sTrainerCardStatColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED};
+static const u8 sTrainerCardTextColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+static const u8 sTrainerCardStatColors[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_RED, TEXT_COLOR_RED};
 static const u8 sTimeColonInvisibleTextColors[6] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT, TEXT_COLOR_TRANSPARENT};
 
 static const u8 sTrainerPicOffset[2][GENDER_COUNT][2] =
@@ -1442,6 +1470,39 @@ static void DrawTrainerCardWindow(u8 windowId)
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
+static bool32 IsBlacklistCard(void)
+{
+    return sData->cardType == CARD_TYPE_EMERALD && !sData->isLink;
+}
+
+static void LoadBlacklistCard(void)
+{
+    // Each star changes the color of the title and the frame's lights: purple, bronze, green, silver, gold
+    static const u16 sAccents[][3] =
+    {
+        {RGB( 8, 3, 13), RGB(16, 7, 25), RGB(24, 17, 31)},
+        {RGB(12, 6,  2), RGB(23, 13, 5), RGB(30, 21, 12)},
+        {RGB( 2, 9,  6), RGB( 5, 20, 12), RGB(15, 29, 20)},
+        {RGB( 9, 10, 13), RGB(19, 21, 25), RGB(28, 29, 31)},
+        {RGB(13, 9,  1), RGB(27, 20, 4), RGB(31, 28, 14)},
+    };
+
+    DecompressDataWithHeaderVram(sBlacklistCard_Gfx, (void *)(BG_VRAM + BLACKLIST_TILE * TILE_SIZE_4BPP));
+    LoadPalette(sBlacklistCard_Pal, BG_PLTT_ID(BLACKLIST_PAL_CARD), PLTT_SIZE_4BPP);
+    LoadPalette(sAccents[min(sData->trainerCard.stars, ARRAY_COUNT(sAccents) - 1)], BG_PLTT_ID(BLACKLIST_PAL_CARD) + 8, sizeof(sAccents[0]));
+    LoadPalette(sBlacklistRing_Pal, BG_PLTT_ID(BLACKLIST_PAL_RING), PLTT_SIZE_4BPP);
+    LoadPalette(sBlacklistBadges_Pal, BG_PLTT_ID(BLACKLIST_PAL_BADGES), PLTT_SIZE_4BPP);
+
+    // Every gem has two colors of its own. A gem you don't have is only an empty place
+    for (u32 i = 0; i < ARRAY_COUNT(sBlacklistGems); i++)
+    {
+        static const u16 sEmpty[] = {RGB(3, 3, 5), RGB(5, 4, 7)};
+
+        if (!CheckBagHasItem(sBlacklistGems[i], 1) && !FlagGet(FLAG_SYS_GAME_CLEAR))
+            LoadPalette(sEmpty, BG_PLTT_ID(BLACKLIST_PAL_RING) + 4 + 2 * i, sizeof(sEmpty));
+    }
+}
+
 static u8 SetCardBgsAndPals(void)
 {
     switch (sData->bgPalLoadState)
@@ -1468,6 +1529,8 @@ static u8 SetCardBgsAndPals(void)
                 LoadPalette(sKantoTrainerCardFemaleBg_Pal, BG_PLTT_ID(1), PLTT_SIZE_4BPP);
         }
         LoadPalette(sTrainerCardStar_Pal, BG_PLTT_ID(4), PLTT_SIZE_4BPP);
+        if (IsBlacklistCard())
+            LoadBlacklistCard();
         break;
     case 3:
         SetBgTilemapBuffer(0, sData->cardTilemapBuffer);
@@ -1490,6 +1553,9 @@ static void DrawCardScreenBackground(u16 *ptr)
     s16 i, j;
     u16 *dst = sData->bgTilemapBuffer;
 
+    if (IsBlacklistCard())
+        ptr = (u16 *)sBlacklistCardBg_Map;
+
     for (i = 0; i < 20; i++)
     {
         for (j = 0; j < 32; j++)
@@ -1507,6 +1573,9 @@ static void DrawCardFrontOrBack(u16 *ptr)
 {
     s16 i, j;
     u16 *dst = sData->cardTilemapBuffer;
+
+    if (IsBlacklistCard())
+        ptr = (u16 *)(ptr == sData->frontTilemap ? sBlacklistCardFront_Map : sBlacklistCardBack_Map);
 
     for (i = 0; i < 20; i++)
     {
@@ -1530,7 +1599,20 @@ static void DrawStarsAndBadgesOnCard(void)
     u8 palNum = 3;
 
     FillBgTilemapBufferRect(3, 143, 15, yOffsets[sData->isHoenn], sData->trainerCard.stars, 1, 4);
-    if (!sData->isLink)
+    if (IsBlacklistCard())
+    {
+        for (i = 0; i < NUM_BADGES; i++)
+        {
+            if (!sData->badgeCount[i])
+                continue;
+            for (y = 0; y < 3; y++)
+            {
+                for (x = 0; x < 3; x++)
+                    FillBgTilemapBufferRect(3, BLACKLIST_BADGE_TILE + i * 9 + y * 3 + x, 3 + i * 3 + x, 15 + y, 1, 1, BLACKLIST_PAL_BADGES);
+            }
+        }
+    }
+    else if (!sData->isLink)
     {
         x = 4;
         y = IS_FRLG ? 16 : 15;

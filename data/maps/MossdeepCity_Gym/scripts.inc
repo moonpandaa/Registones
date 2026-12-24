@@ -157,7 +157,7 @@ MossdeepCity_Gym_EventScript_ScarletDefeated::
 	msgbox MossdeepCity_Gym_Text_ScarletTellsAboutIvory, MSGBOX_DEFAULT
 	closemessage
 	call MossdeepCity_Gym_EventScript_TwinsComeHome
-	giveitem ITEM_TOMMYS_SNEAKERS
+	additem ITEM_TOMMYS_SNEAKERS
 	message MossdeepCity_Gym_Text_ReceivedSneakers
 	waitmessage
 	call Common_EventScript_PlayGymBadgeFanfare
@@ -935,8 +935,8 @@ MossdeepCity_Gym_Text_TommyGivesSneakers:
 	.string "can hold them!$"
 
 MossdeepCity_Gym_Text_ReceivedSneakers:
-	.string "{PLAYER} won the Trophy\n"
-	.string "TOMMY'S SNEAKERS!$"
+	.string "{PLAYER} won the TROPHY of SCARLET,\n"
+	.string "TOMMY's SNEAKERS!$"
 
 MossdeepCity_Gym_Text_ExplainSneakers:
 	.string "BILLY: They're lucky! A POKéMON that\n"
