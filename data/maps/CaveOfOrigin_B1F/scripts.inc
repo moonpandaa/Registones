@@ -427,33 +427,33 @@ CaveOfOrigin_B1F_Text_EmptyHouse:
 	.string "DR. BRUSE: I listened to its chest. It\n"
 	.string "sounds like an empty house.\p"
 	.string "DR. RICHARDS: Because it IS empty!\n"
-	.string "Look. There's a hole where the gem\l"
+	.string "Look. There's a hole where the stone\l"
 	.string "should be.\p"
 	.string "DR. RICHARDS: And six stands around it.\n"
-	.string "{PLAYER}, put your gems down. One at a\l"
+	.string "{PLAYER}, put your stones down. One at a\l"
 	.string "time, please.\p"
 	.string "DR. BRUSE: If it wakes up angry, I'm\n"
 	.string "going to need everybody to stand\l"
 	.string "behind me.$"
 
 CaveOfOrigin_B1F_Text_PowerStone:
-	.string "You put down the purple gem.$"
+	.string "You put down the purple stone.$"
 
 CaveOfOrigin_B1F_Text_SpaceStone:
-	.string "You put down the blue gem.$"
+	.string "You put down the blue stone.$"
 
 CaveOfOrigin_B1F_Text_TimeStone:
-	.string "You put down the green gem.$"
+	.string "You put down the green stone.$"
 
 CaveOfOrigin_B1F_Text_MindStone:
-	.string "You put down the golden gem.$"
+	.string "You put down the golden stone.$"
 
 CaveOfOrigin_B1F_Text_RealityStone:
-	.string "You put down the red gem.$"
+	.string "You put down the red stone.$"
 
 CaveOfOrigin_B1F_Text_SixthStand:
 	.string "DR. BRUSE: One of them is still dark.\p"
-	.string "DR. RICHARDS: The SOUL REGIGEM. SCHMIDT\n"
+	.string "DR. RICHARDS: The SOUL REGISTONE. SCHMIDT\n"
 	.string "is looking for that one. I'd hoped five\l"
 	.string "would be enough.\p"
 	.string "DR. RICHARDS: …\p"
@@ -470,7 +470,7 @@ CaveOfOrigin_B1F_Text_ItIsAwake:
 	.string "BRUSE, write that down!\p"
 	.string "DR. BRUSE: With what? I'm holding lunch.\p"
 	.string "DR. RICHARDS: It only took a spark from\n"
-	.string "each one. Your gems are all still\l"
+	.string "each one. Your stones are all still\l"
 	.string "there, {PLAYER}. I counted twice.$"
 
 CaveOfOrigin_B1F_Text_FistBump:
@@ -498,7 +498,7 @@ CaveOfOrigin_B1F_Text_EmptyIsThePoint:
 	.string "Whatever it goes through with you is\l"
 	.string "what's going to fill it up.\p"
 	.string "DR. RICHARDS: There are six ways to do\n"
-	.string "it, one for every gem. The first one\l"
+	.string "it, one for every stone. The first one\l"
 	.string "it finishes, it keeps for good.\p"
 	.string "DR. BRUSE: They're written on the wall\n"
 	.string "down here. I can read them to you.\p"

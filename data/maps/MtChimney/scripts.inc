@@ -572,13 +572,13 @@ MtChimney_EventScript_SawyerRematch::
 
 MtChimney_Text_MeteoriteWillActivateVolcano:
 	.string "This star fell from where the\n"
-	.string "gems were born. It still carries\l"
+	.string "stones were born. It still carries\l"
 	.string "their dust.\p"
 	.string "Fed by the heat of a living\n"
 	.string "volcano, it will power HIS scanner,\l"
 	.string "and the scanner will follow that\l"
 	.string "dust across all of TITAN.\p"
-	.string "No gem will hide from HIM again…$"
+	.string "No stone will hide from HIM again…$"
 
 MtChimney_Text_MaxieIntro:
 	.string "PROXY: Hm?\n"
@@ -592,7 +592,7 @@ MtChimney_Text_MaxieIntro:
 	.string "foolish.\p"
 	.string "I am PROXY. I have knelt before HIM\n"
 	.string "since before your world had a name.\p"
-	.string "HE asked for the gems, and I will\n"
+	.string "HE asked for the stones, and I will\n"
 	.string "bring HIM every last one.\p"
 	.string "Stand aside, or I will throw you\n"
 	.string "off this mountain myself!$"
@@ -605,7 +605,7 @@ MtChimney_Text_MaxieYouHaventSeenLastOfMagma:
 	.string "PROXY: … … …\p"
 	.string "It does not matter. Look.\n"
 	.string "The scanner has already seen it.\p"
-	.string "The next gem sleeps under the\n"
+	.string "The next stone sleeps under the\n"
 	.string "sand, in the ruins to the north.\p"
 	.string "CORBYS will be there before you.\n"
 	.string "Pray you never meet him.\p"
@@ -670,7 +670,7 @@ MtChimney_Text_DouseThemInFire:
 	.string "for PROXY!$"
 
 MtChimney_Text_KeepMakingMoreLand:
-	.string "One more gem… then another…\n"
+	.string "One more stone… then another…\n"
 	.string "then HE comes.$"
 
 MtChimney_Text_Bufoh:

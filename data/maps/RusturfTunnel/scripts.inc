@@ -440,7 +440,7 @@ RusturfTunnel_Text_GruntTakePackage:
 	.string "We don't need it anymore.\p"
 	.string "It already showed us what\n"
 	.string "we came for.\p"
-	.string "One of the gems sleeps in a cave\n"
+	.string "One of the stones sleeps in a cave\n"
 	.string "across the sea. ONYX has gone\l"
 	.string "to claim it.\p"
 	.string "HE is coming, child.\n"

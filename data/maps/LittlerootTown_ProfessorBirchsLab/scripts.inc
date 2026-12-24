@@ -1326,7 +1326,7 @@ LittlerootTown_ProfessorBirchsLab_Text_FoldedPhotograph:
 	.string "sentimental.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_LikeBirds:
-	.string "???: Six gems. The six most powerful\n"
+	.string "???: Six stones. The six most powerful\n"
 	.string "objects there are. And RICHARDS stood\l"
 	.string "there, and he let them fly away. Like\l"
 	.string "PIGEONS.\p"
@@ -1356,7 +1356,7 @@ LittlerootTown_ProfessorBirchsLab_Text_WillReturn:
 	.string "VICTOR WILL RETURN.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_WhereIsMyMask:
-	.string "DR. RICHARDS: The gems are home, the\n"
+	.string "DR. RICHARDS: The stones are home, the\n"
 	.string "sky's the right color, and you're the\l"
 	.string "CHAMPION. You could sit down for a\l"
 	.string "while, you know.\p"
@@ -1879,8 +1879,8 @@ LittlerootTown_ProfessorBirchsLab_Text_Interesting:
 
 LittlerootTown_ProfessorBirchsLab_Text_TheStonesFlewHome:
 	.string "DR. RICHARDS: Now, here's what kept me\n"
-	.string "up all night. The gems flew home.\p"
-	.string "DR. RICHARDS: And a gem is never\n"
+	.string "up all night. The stones flew home.\p"
+	.string "DR. RICHARDS: And a stone is never\n"
 	.string "alone for long. The REGIS will be waking\l"
 	.string "up, right where you first met them.\p"
 	.string "DR. RICHARDS: The last thing they\n"
@@ -1893,7 +1893,7 @@ LittlerootTown_ProfessorBirchsLab_Text_AskThem:
 	.string "don't just beat them this time. Ask\l"
 	.string "them to come WITH you.\p"
 	.string "DR. RICHARDS: The first time, they were\n"
-	.string "guarding their gems, and no BALL\l"
+	.string "guarding their stones, and no BALL\l"
 	.string "would have held them. I think they'd\l"
 	.string "like some company now.\p"
 	.string "DR. RICHARDS: They've had a good long\n"
@@ -1936,12 +1936,12 @@ LittlerootTown_ProfessorBirchsLab_Text_GauntletLooksUp:
 
 LittlerootTown_ProfessorBirchsLab_Text_MachineListens:
 	.string "The big machine is listening for the six\n"
-	.string "gems.$"
+	.string "stones.$"
 
 
 LittlerootTown_ProfessorBirchsLab_Text_SeventhLight:
 	.string "…There's a seventh light on the screen.\n"
-	.string "It isn't a gem.\p"
+	.string "It isn't a stone.\p"
 	.string "It's right under your feet.$"
 
 
@@ -2035,7 +2035,7 @@ LittlerootTown_ProfessorBirchsLab_Text_TheCrackCloses:
 
 
 LittlerootTown_ProfessorBirchsLab_Text_NobodyEverAsked:
-	.string "DR. RICHARDS: HE tore the gems out of\n"
+	.string "DR. RICHARDS: HE tore the stones out of\n"
 	.string "them, and HE got a glove that broke.\p"
 	.string "DR. RICHARDS: And you just let them\n"
 	.string "share. Nobody ever ASKED them before.\p"

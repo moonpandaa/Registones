@@ -24,7 +24,7 @@ CaveOfOrigin_1F_Text_SlabOne:
 	.string "“I CAN HOLD ONE.”$"
 
 CaveOfOrigin_1F_Text_SlabSix:
-	.string "Six gems in a circle. No two are cut\n"
+	.string "Six stones in a circle. No two are cut\n"
 	.string "the same way.\p"
 	.string "“SIX WAYS TO BE FULL.\n"
 	.string "CHOOSE ONCE.”$"

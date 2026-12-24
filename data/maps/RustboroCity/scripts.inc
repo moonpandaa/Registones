@@ -1091,8 +1091,8 @@ RustboroCity_Text_CatchRarePokemonIfIGoToSchool:
 	.string "spell?$"
 
 RustboroCity_Text_PokemonCanChangeLookFromExp:
-	.string "If you put all six magic gems\n"
-	.string "together, do you get one giant gem?$"
+	.string "If you put all six magic stones\n"
+	.string "together, do you get one giant stone?$"
 
 RustboroCity_Text_PokemonChangeShape:
 	.string "No, silly! You get one giant problem!$"

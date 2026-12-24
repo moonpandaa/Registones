@@ -401,9 +401,9 @@ SeafloorCavern_Room9_Text_DidYouLikeYourMother:
 	.string "IVORY: Did you like your mother? I made\n"
 	.string "her myself.\p"
 	.string "The hands are always the hardest part.\p"
-	.string "People think the REALITY REGIGEM breaks\n"
-	.string "things. It doesn't. It only asks one\l"
-	.string "little question.\p"
+	.string "People think the REALITY REGISTONE\n"
+	.string "breaks things. It doesn't. It only\l"
+	.string "asks one little question.\p"
 	.string "“Are you sure?”$"
 
 SeafloorCavern_Room9_Text_FinishIt:
@@ -426,7 +426,7 @@ SeafloorCavern_Room9_Text_JamesDontKnowYou:
 	.string "{HUGE}I DON'T KNOW YOU!$"
 
 SeafloorCavern_Room9_Text_MindStoneBurns:
-	.string "The golden gem is so hot that you can\n"
+	.string "The golden stone is so hot that you can\n"
 	.string "feel it through your BAG.\p"
 	.string "You take it out and hold it up to him.$"
 

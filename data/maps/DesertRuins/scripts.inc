@@ -233,7 +233,7 @@ DesertRuins_Text_RegiChallenge:
 	.string "REGITIME has counted yours!$"
 
 DesertRuins_Text_RegiStillAwake:
-	.string "The green gem keeps ticking.\n"
+	.string "The green stone keeps ticking.\n"
 	.string "REGITIME is still waiting…$"
 
 DesertRuins_Text_RegiCrumbled:
@@ -243,9 +243,9 @@ DesertRuins_Text_RegiCrumbled:
 	.string "left behind.$"
 
 DesertRuins_Text_TimeStoneTicks:
-	.string "The TIME REGIGEM ticks softly, in\n"
+	.string "The TIME REGISTONE ticks softly, in\n"
 	.string "time with your heartbeat.\p"
-	.string "Two gems down.$"
+	.string "Two stones down.$"
 
 @ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
 DesertRuins_EventScript_SetUpRegiHome::

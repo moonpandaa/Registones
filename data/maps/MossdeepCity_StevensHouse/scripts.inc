@@ -204,7 +204,7 @@ MossdeepCity_StevensHouse_Text_ExplainDive:
 	.string "open like a dropped book.\p"
 	.string "I read one page.\p"
 	.string "There's a cavern on the sea floor,\n"
-	.string "under ROUTE 128. A red gem is down\l"
+	.string "under ROUTE 128. A red stone is down\l"
 	.string "there. HE wants it next.\p"
 	.string "That's where they're taking JAMES.\p"
 	.string "He said NO, {PLAYER}. Do you know how\n"

@@ -183,12 +183,12 @@ ShoalCave_LowTideIceRoom_Text_IvoryListening:
 
 ShoalCave_LowTideIceRoom_Text_IvoryIntro:
 	.string "IVORY: Ah. The loud one.\p"
-	.string "Do you know what this gem does,\n"
+	.string "Do you know what this stone does,\n"
 	.string "child? People think it breaks minds.\p"
 	.string "It doesn't. It asks them. So nicely\n"
 	.string "that nobody ever says no.\p"
 	.string "This boy took me months. With that\n"
-	.string "gem, I could do a whole world\l"
+	.string "stone, I could do a whole world\l"
 	.string "before supper.\p"
 	.string "HE will finally have some quiet.\n"
 	.string "Let's start with you.$"
@@ -217,7 +217,7 @@ ShoalCave_LowTideIceRoom_Text_JamesRun:
 	.string "JAMES: {PLAYER}… run…$"
 
 ShoalCave_LowTideIceRoom_Text_IvoryKeepIt:
-	.string "IVORY: Take the gem, child, if it\n"
+	.string "IVORY: Take the stone, child, if it\n"
 	.string "lets you. Put it with the others.\p"
 	.string "HE has waited a very long time. HE\n"
 	.string "can wait a little longer…\p"
@@ -252,11 +252,11 @@ ShoalCave_LowTideIceRoom_Text_RegiClosed:
 	.string "onto the ice.$"
 
 ShoalCave_LowTideIceRoom_Text_MindStoneHums:
-	.string "The gem is warm. When you hold\n"
+	.string "The stone is warm. When you hold\n"
 	.string "it, you hear a lot of voices at once.\p"
 	.string "One of them is JAMES. He's far away,\n"
 	.string "and he's counting to stay awake.\p"
-	.string "Four gems down.$"
+	.string "Four stones down.$"
 
 ShoalCave_LowTideIceRoom_Text_GoldenIce:
 	.string "The ice is warm here. A golden light\n"

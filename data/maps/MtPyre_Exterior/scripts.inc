@@ -213,7 +213,7 @@ MtPyre_Exterior_Text_NucleaLookAtMe:
 	.string "you, FATHER.”\p"
 	.string "NUCLEA: And today HE didn't even look\n"
 	.string "at me.\p"
-	.string "NUCLEA: If I bring HIM your gems,\n"
+	.string "NUCLEA: If I bring HIM your stones,\n"
 	.string "HE'll have to look at me.\p"
 	.string "NUCLEA: Calculating your odds…\n"
 	.string "… … …\p"
@@ -255,7 +255,7 @@ MtPyre_Exterior_Text_SensorsLeaking:
 	.string "you stop calling it a leak.$"
 
 MtPyre_Exterior_Text_MoraTheStone:
-	.string "MORA: The gem is awake, {PLAYER}. It\n"
+	.string "MORA: The stone is awake, {PLAYER}. It\n"
 	.string "asks you for something you love.\p"
 	.string "MORA: HE brought me here once, when I\n"
 	.string "was little. HE stood at the edge, and HE\l"

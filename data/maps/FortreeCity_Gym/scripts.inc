@@ -213,7 +213,7 @@ FortreeCity_Gym_Text_ExplainCubeShard:
 
 FortreeCity_Gym_Text_SchmidtMayISee:
 	.string "SCHMIDT: Now. May I see it?\p"
-	.string "The gem. Just for a moment.$"
+	.string "The stone. Just for a moment.$"
 
 FortreeCity_Gym_Text_CubePulls:
 	.string "The CUBE in SCHMIDT's hand is\n"
@@ -235,8 +235,8 @@ FortreeCity_Gym_Text_SchmidtRevealed:
 	.string "I suppose the face came off, didn't\n"
 	.string "it? It was only ever a mask.\p"
 	.string "The BLACK HAND think they are\n"
-	.string "hunting the gems. Fools.\p"
-	.string "The gems were always meant\n"
+	.string "hunting the stones. Fools.\p"
+	.string "The stones were always meant\n"
 	.string "for me.\p"
 	.string "Let them fight over the scraps.\n"
 	.string "I will be waiting at the end.\p"
@@ -246,7 +246,7 @@ FortreeCity_Gym_Text_SchmidtRevealed:
 FortreeCity_Gym_Text_SchmidtGone:
 	.string "The CUBE flashed, and SCHMIDT\n"
 	.string "was gone.\p"
-	.string "The blue gem is still in your bag.\n"
+	.string "The blue stone is still in your bag.\n"
 	.string "It's hot to the touch.$"
 
 FortreeCity_Gym_Text_GymGuideAdvice:

@@ -16107,10 +16107,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_POWER_STONE] =
     {
-        .name = ITEM_NAME("Power Regigem"),
+        .name = ITEM_NAME("Power Registone"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A purple gem\n"
+            "A purple stone\n"
             "humming with\n"
             "endless power."),
         .importance = 1,
@@ -16249,10 +16249,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_TIME_STONE] =
     {
-        .name = ITEM_NAME("Time Regigem"),
+        .name = ITEM_NAME("Time Registone"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A green gem that\n"
+            "A green stone that\n"
             "ticks softly, like\n"
             "a heartbeat."),
         .importance = 1,
@@ -16300,10 +16300,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_SPACE_STONE] =
     {
-        .name = ITEM_NAME("Space Regigem"),
+        .name = ITEM_NAME("Space Registone"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A blue gem. The\n"
+            "A blue stone. The\n"
             "air around it bends\n"
             "like a folded map."),
         .importance = 1,
@@ -16332,10 +16332,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_MIND_STONE] =
     {
-        .name = ITEM_NAME("Mind Regigem"),
+        .name = ITEM_NAME("Mind Registone"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A golden gem. It\n"
+            "A golden stone. It\n"
             "hums with thoughts\n"
             "that aren't yours."),
         .importance = 1,
@@ -16364,10 +16364,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_REALITY_STONE] =
     {
-        .name = ITEM_NAME("Reality Regigem"),
+        .name = ITEM_NAME("Reality Registone"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A red gem. It\n"
+            "A red stone. It\n"
             "keeps asking if\n"
             "you're sure."),
         .importance = 1,
@@ -16380,10 +16380,10 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_SOUL_STONE] =
     {
-        .name = ITEM_NAME("Soul Regigem"),
+        .name = ITEM_NAME("Soul Registone"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "An orange gem. It\n"
+            "An orange stone. It\n"
             "remembers who you\n"
             "gave up for it."),
         .importance = 1,

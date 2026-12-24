@@ -210,7 +210,7 @@ AncientTomb_Text_RegiChallenge:
 	.string "It has noticed you!$"
 
 AncientTomb_Text_RegiStillAwake:
-	.string "The blue gem keeps humming.\n"
+	.string "The blue stone keeps humming.\n"
 	.string "REGISPACE is still waiting…$"
 
 AncientTomb_Text_RegiFolded:
@@ -220,9 +220,9 @@ AncientTomb_Text_RegiFolded:
 	.string "left behind.$"
 
 AncientTomb_Text_SpaceStoneHums:
-	.string "The SPACE REGIGEM hums. Everything\n"
+	.string "The SPACE REGISTONE hums. Everything\n"
 	.string "around it feels a little farther away.\p"
-	.string "Three gems down.$"
+	.string "Three stones down.$"
 
 @ ------------------------------------------------------------------ after the story: the REGI is back, and this time it can be caught
 AncientTomb_EventScript_SetUpRegiHome::

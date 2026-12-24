@@ -749,7 +749,7 @@ MtPyre_Summit_Text_WillYouHearOutMyTale:
 	.string "Do you want to hear it?$"
 
 MtPyre_Summit_Text_StoneTale:
-	.string "They say a gem sleeps inside MT. VOR.\p"
+	.string "They say a stone sleeps inside MT. VOR.\p"
 	.string "It isn't the strongest one. It isn't the\n"
 	.string "brightest. But it's the only one that\l"
 	.string "asks a question.\p"
@@ -777,7 +777,7 @@ MtPyre_Summit_Text_GoodKindOfQuiet:
 	.string "GOOD kind.$"
 
 MtPyre_Summit_Text_SomebodySaidNo:
-	.string "The gem that asked a question isn't\n"
+	.string "The stone that asked a question isn't\n"
 	.string "asking anymore. Somebody told it no, I\l"
 	.string "heard.\p"
 	.string "Good for them, dear. Somebody should\n"
@@ -803,7 +803,7 @@ MtPyre_Summit_Text_ALeftNote:
 
 MtPyre_Summit_Text_ScaredToGo:
 	.string "DR. RICHARDS: …I've sent you after\n"
-	.string "every one of those gems. I always\l"
+	.string "every one of those stones. I always\l"
 	.string "had a reason why it couldn't be me.\p"
 	.string "DR. RICHARDS: The real reason is that I\n"
 	.string "was scared. So I came up here to do the\l"
@@ -856,7 +856,7 @@ MtPyre_Summit_Text_JamesReady:
 	.string "know why I keep saying that.$"
 
 MtPyre_Summit_Text_RichardsThisOneAsks:
-	.string "DR. RICHARDS: The other five gems\n"
+	.string "DR. RICHARDS: The other five stones\n"
 	.string "each DO something. The sixth one is\l"
 	.string "different.\p"
 	.string "DR. RICHARDS: It ASKS you something.$"
@@ -875,7 +875,7 @@ MtPyre_Summit_Text_RichardsPolite:
 
 MtPyre_Summit_Text_SchmidtWelcome:
 	.string "???: Welcome, {PLAYER} of BROOKLET\n"
-	.string "TOWN. Eight TROPHIES. Five gems. One\l"
+	.string "TOWN. Eight TROPHIES. Five stones. One\l"
 	.string "good friend.\p"
 	.string "???: Forgive me. You don't know me\n"
 	.string "without my manners.\p"
@@ -884,9 +884,9 @@ MtPyre_Summit_Text_SchmidtWelcome:
 
 MtPyre_Summit_Text_SchmidtSenseOfHumor:
 	.string "SCHMIDT: I held up my CUBE, and I told\n"
-	.string "it to take me to the gems. It has a\l"
+	.string "it to take me to the stones. It has a\l"
 	.string "sense of humor. It brought me HERE.\p"
-	.string "SCHMIDT: I can see the gem. I can\n"
+	.string "SCHMIDT: I can see the stone. I can\n"
 	.string "explain it to people. I can never have\l"
 	.string "it.\p"
 	.string "SCHMIDT: It asks you for somebody you\n"
@@ -956,7 +956,7 @@ MtPyre_Summit_Text_WhatWouldYouGiveUp:
 MtPyre_Summit_Text_TheRules:
 	.string "If you give up a POKéMON, it's gone for\n"
 	.string "good. If you give up nothing, you'll\l"
-	.string "have to fight for the gem.$"
+	.string "have to fight for the stone.$"
 
 MtPyre_Summit_Text_OptionPokemon:
 	.string "A POKéMON$"
@@ -1041,7 +1041,7 @@ MtPyre_Summit_Text_StoneLeftBehind:
 	.string "small and orange is lying in the grass.$"
 
 MtPyre_Summit_Text_SixOutOfSix:
-	.string "The sixth gem is warm, like a hand.\p"
+	.string "The sixth stone is warm, like a hand.\p"
 	.string "That's all six.$"
 
 MtPyre_Summit_Text_JamesSawTheFire:
@@ -1178,7 +1178,7 @@ MtPyre_Summit_Text_WhatWasItsName:
 MtPyre_Summit_Text_IMeantItToBe:
 	.string "THANATOS: It was going to be you, MORA.\n"
 	.string "I won't insult you by saying it wasn't.\p"
-	.string "THANATOS: The gem asks for what you\n"
+	.string "THANATOS: The stone asks for what you\n"
 	.string "love. My list is two names long.$"
 
 MtPyre_Summit_Text_YouSaidNo:
@@ -1194,7 +1194,7 @@ MtPyre_Summit_Text_MayI:
 MtPyre_Summit_Text_BagIsLighter:
 	.string "Your BAG is lighter. You never saw him\n"
 	.string "move.\p"
-	.string "All six gems are in his hand. He puts\n"
+	.string "All six stones are in his hand. He puts\n"
 	.string "them in one by one. He's very careful\l"
 	.string "with them.$"
 
@@ -1451,7 +1451,7 @@ MtPyre_Summit_EventScript_NameStoneIsWarm::
 
 MtPyre_Summit_Text_Home_Scarf:
 	.string "It came home on the same night as the\n"
-	.string "gems. It just sat down next to us.\p"
+	.string "stones. It just sat down next to us.\p"
 	.string "My wife knitted it a scarf. It burned\n"
 	.string "the scarf.\p"
 	.string "It felt TERRIBLE about it.$"

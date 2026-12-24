@@ -142,7 +142,7 @@ static const u8 sMonInfoTextColors[4] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHIT
 static const u8 sPlayerInfoTextColors[4] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 static const u8 sUnusedTextColors[4] = {TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED, TEXT_COLOR_TRANSPARENT};
 
-// Registones: shards of the six REGIGEMS fall instead of confetti
+// Registones: shards of the six REGISTONES fall instead of confetti
 static const u32 sGemShards_Gfx[] = INCGFX_U32("graphics/hall_of_fame/shards.png", ".4bpp.smol");
 static const u16 sGemShards_Pal[] = INCGFX_U16("graphics/hall_of_fame/shards.png", ".gbapal");
 
@@ -825,7 +825,7 @@ static void Task_Hof_WaitAndPrintPlayerInfo(u8 taskId)
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 0x20, 0x20);
         HallOfFame_PrintPlayerInfo(1, 2);
         DrawDialogueFrame(0, FALSE);
-        AddTextPrinterParameterized2(0, FONT_NORMAL, COMPOUND_STRING("Six REGIGEMS. One THANATOS.\nAnd it was you who ended it."), 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+        AddTextPrinterParameterized2(0, FONT_NORMAL, COMPOUND_STRING("Six REGISTONES. One THANATOS.\nAnd it was you who ended it."), 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
         CopyWindowToVram(0, COPYWIN_FULL);
         gTasks[taskId].func = Task_Hof_ExitOnKeyPressed;
     }

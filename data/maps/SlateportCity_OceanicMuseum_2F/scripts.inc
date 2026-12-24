@@ -328,7 +328,7 @@ SlateportCity_OceanicMuseum_2F_Text_ArchieWarning:
 	.string "me piece by piece, every time I\l"
 	.string "failed HIM.\p"
 	.string "I will not fail HIM again.\p"
-	.string "A gem sleeps beneath your ocean.\n"
+	.string "A stone sleeps beneath your ocean.\n"
 	.string "With that submarine, I would have\l"
 	.string "reached it.\p"
 	.string "No matter. I will find another way.\p"

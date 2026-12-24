@@ -51,7 +51,7 @@ FortreeCity_Mart_Text_StockUpOnItems:
 
 FortreeCity_Mart_Text_RareCandyMakesMonGrow:
 	.string "My mom has a song about the six\n"
-	.string "gems. POWER, SPACE, TIME, MIND,\l"
+	.string "stones. POWER, SPACE, TIME, MIND,\l"
 	.string "SOUL, and…\p"
 	.string "Huh. I always forget the last one.\n"
 	.string "It's like it keeps changing.$"

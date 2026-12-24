@@ -685,7 +685,7 @@ MossdeepCity_Text_IvoryNoMoreShows:
 	.string "???: Quiet now, all of you. The town is\n"
 	.string "waking up. There will be no more shows.\p"
 	.string "The great dish has nearly found it.\n"
-	.string "One more gem for HIM.$"
+	.string "One more stone for HIM.$"
 
 MossdeepCity_Text_IvoryBoyDoesAsTold:
 	.string "???: And our soldier will do as he is told.\p"

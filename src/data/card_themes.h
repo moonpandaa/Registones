@@ -80,7 +80,7 @@ static const u16 sCardThemeKaiser_Pal[] = INCGFX_U16("graphics/trainer_card/them
 
 static const struct CardTheme sCardThemes[] =
 {
-    {sCardThemeTitan_Gfx, sCardThemeTitan_Map, sCardThemeTitan_Pal, COMPOUND_STRING("REGISTONES"), COMPOUND_STRING("SIX GEMS. ONE OF YOU."), CARD_THEME_ALWAYS, 0},
+    {sCardThemeTitan_Gfx, sCardThemeTitan_Map, sCardThemeTitan_Pal, COMPOUND_STRING("REGISTONES"), COMPOUND_STRING("SIX STONES. ONE OF YOU."), CARD_THEME_ALWAYS, 0},
     {sCardThemeMasters_Gfx, sCardThemeMasters_Map, sCardThemeMasters_Pal, COMPOUND_STRING("MASTERS"), COMPOUND_STRING("NO. 8 ON THE BLACKLIST"), CARD_THEME_TROPHY, 0},
     {sCardThemeErik_Gfx, sCardThemeErik_Map, sCardThemeErik_Pal, COMPOUND_STRING("ERIK"), COMPOUND_STRING("NO. 7 ON THE BLACKLIST"), CARD_THEME_TROPHY, 1},
     {sCardThemeFlint_Gfx, sCardThemeFlint_Map, sCardThemeFlint_Pal, COMPOUND_STRING("FLINT"), COMPOUND_STRING("NO. 6 ON THE BLACKLIST"), CARD_THEME_TROPHY, 2},

@@ -242,7 +242,7 @@ enum
 
 #define THEME_NAME_TIME 100 // frames
 
-// The REGIGEMS around the player's picture, clockwise from the top right
+// The REGISTONES around the player's picture, clockwise from the top right
 static const u16 sBlacklistGems[] =
 {
     ITEM_POWER_STONE,
