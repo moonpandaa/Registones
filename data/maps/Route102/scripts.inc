@@ -90,15 +90,16 @@ Route102_Text_LetsGoBack:
 	.string "DR. OTTO's!$"
 
 Route102_Text_ImNotVeryTall:
-	.string "I'm…not very tall, so I sink right\n"
-	.string "into tall grass.\p"
-	.string "The grass goes up my nose and…\n"
-	.string "Fwafwafwafwafwa…\p"
-	.string "Fwatchoo!$"
+	.string "I'm… not very tall, so this grass is a\n"
+	.string "jungle to me.\p"
+	.string "It's the perfect place to hide from my\n"
+	.string "sister. And from the…\l"
+	.string "Fwa… Fwatchoo!$"
 
 Route102_Text_CatchWholeBunchOfPokemon:
-	.string "I'm going to catch a whole bunch of\n"
-	.string "POKéMON!$"
+	.string "I'm going to catch a whole team, and\n"
+	.string "then I'm going after the BLACKLIST!\p"
+	.string "Don't tell my mom.$"
 
 Route102_Text_RouteSignOldale:
 	.string "ROUTE 102\n"

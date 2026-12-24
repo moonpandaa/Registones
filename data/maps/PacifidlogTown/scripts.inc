@@ -37,9 +37,10 @@ PacifidlogTown_Text_FastRunningCurrent:
 	.string "up swept away somewhere else.$"
 
 PacifidlogTown_Text_NeatHousesOnWater:
-	.string "See, isn't it neat?\n"
-	.string "These houses are on water!\p"
-	.string "I was born here!$"
+	.string "Our houses float! I was born here!\p"
+	.string "At night you can see lights moving\n"
+	.string "under the floor. Mom says to wave at\l"
+	.string "them.$"
 
 PacifidlogTown_Text_SkyPillarTooScary:
 	.string "The SKY PILLAR?\p"

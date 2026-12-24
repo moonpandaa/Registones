@@ -142,13 +142,14 @@ LilycoveCity_DepartmentStore_1F_Text_WelcomeToDeptStore:
 	.string "Welcome to SALEM DEPARTMENT STORE.$"
 
 LilycoveCity_DepartmentStore_1F_Text_IBuyAllSortsOfThings:
-	.string "Whenever I come to the DEPARTMENT\n"
-	.string "STORE, I always end up buying all sorts\l"
-	.string "of things because it's so fun.$"
+	.string "I came in for one candle.\n"
+	.string "That was three hours ago. Please tell\l"
+	.string "my family.$"
 
 LilycoveCity_DepartmentStore_1F_Text_MomBuyingMeFurniture:
-	.string "Today, my mom is going to buy me some\n"
-	.string "nice furniture.$"
+	.string "My mom's buying me a bed! With a secret\n"
+	.string "drawer!\l"
+	.string "For my secret identity!$"
 
 LilycoveCity_DepartmentStore_1F_Text_BuyingSomethingForAzumarill:
 	.string "I'm buying something for my AZUMARILL\n"
@@ -177,6 +178,8 @@ LilycoveCity_DepartmentStore_1F_Text_WirelessCommIsFun:
 
 @ Unused
 LilycoveCity_DepartmentStore_1F_Text_SpreadWordAboutWirelessComm:
-	.string "I want to spread the word about how\n"
-	.string "fun Wireless Communication can be.$"
+	.string "You can battle and trade without a\n"
+	.string "cable now!\l"
+	.string "No strings attached. Get it?\p"
+	.string "…I've been saying that all day.$"
 

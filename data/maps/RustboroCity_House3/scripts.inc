@@ -21,16 +21,16 @@ RustboroCity_House3_EventScript_Pekachu::
 	end
 
 RustboroCity_House3_Text_IGivePerfectlySuitedNicknames:
-	.string "For my own POKéMON, I give them\n"
-	.string "perfectly suited nicknames!\p"
-	.string "It's my expression of, uh…\n"
-	.string "originality, yes, that's it!$"
+	.string "Every hero needs a good name, and so\n"
+	.string "does every POKéMON!\p"
+	.string "Mine is called PEKACHU. It strikes fear\n"
+	.string "into the hearts of villains.$"
 
 RustboroCity_House3_Text_NamingPikachuPekachu:
-	.string "But giving the name PEKACHU to\n"
-	.string "a PIKACHU? It seems pointless.\p"
-	.string "I suppose it is good to use a name\n"
-	.string "that's easy to understand, but…$"
+	.string "He named our PIKACHU “PEKACHU.” He was\n"
+	.string "up all night thinking about it.\p"
+	.string "I said it was wonderful. That's what\n"
+	.string "love is.$"
 
 RustboroCity_House3_Text_Pekachu:
 	.string "PEKACHU: Peka!$"

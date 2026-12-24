@@ -336,16 +336,16 @@ Route101_Text_YouSavedMe:
 	.string "do it in tall grass.$"
 
 Route101_Text_TakeTiredPokemonToPokeCenter:
-	.string "If POKéMON get tired, take them to\n"
-	.string "a POKéMON CENTER.\p"
-	.string "There's a POKéMON CENTER in BRONXTON\n"
-	.string "TOWN right close by.$"
+	.string "If your POKéMON are hurt, take them to\n"
+	.string "a POKéMON CENTER. It's free!\p"
+	.string "There's one in BRONXTON, just up the\n"
+	.string "road. Go often. Nobody will laugh.$"
 
 Route101_Text_WildPokemonInTallGrass:
-	.string "Wild POKéMON will jump out at you in\n"
-	.string "tall grass.\p"
-	.string "If you want to catch POKéMON, you have\n"
-	.string "to go into the tall grass and search.$"
+	.string "Wild POKéMON live in the tall grass.\p"
+	.string "Lately some of them stumble around\n"
+	.string "like they hit their heads.\l"
+	.string "It started the night the sky lit up.$"
 
 Route101_Text_RouteSign:
 	.string "ROUTE 101\n"

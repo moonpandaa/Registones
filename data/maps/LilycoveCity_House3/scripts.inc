@@ -143,10 +143,11 @@ LilycoveCity_House3_Text_ExplainPokeblocks:
 	.string "Don't give up, dear!$"
 
 LilycoveCity_House3_Text_HappyToHaveQuadruplets:
-	.string "When my wife gave birth to quadruplets,\n"
-	.string "you bet I was shocked.\p"
-	.string "But, now, seeing them play together,\n"
-	.string "it makes me happy.$"
+	.string "When my wife had four babies at once, I\n"
+	.string "fainted.\p"
+	.string "One of them started floating last week.\n"
+	.string "I fainted again.\l"
+	.string "I'm so happy, though.$"
 
 LilycoveCity_House3_Text_GoingToWinMultiBattles:
 	.string "We're having MULTI BATTLES, but I know\n"

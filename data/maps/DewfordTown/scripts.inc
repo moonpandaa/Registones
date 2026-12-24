@@ -638,7 +638,7 @@ DewfordTown_Text_TinyIslandCommunity:
 
 DewfordTown_Text_TownSign:
 	.string "OAKTOWN\n"
-	.string "“A tiny island in the blue sea.”$"
+	.string "“A tiny island that ERIK thinks is his.”$"
 
 DewfordTown_Text_GymSign:
 	.string "ERIK's STRONGHOLD\n"
@@ -696,7 +696,8 @@ DewfordTown_Text_JustTellMeWhenYouNeedToSetSail:
 	.string "you need to set sail again!$"
 
 DewfordTown_Text_GettingItchToFish:
-	.string "This is a renowned fishing spot.\n"
+	.string "Best fishing in TITAN, right here. And\n"
+	.string "the fish don't care who's on any list.\p"
 	.string "Are you getting the itch to fish?$"
 
 DewfordTown_Text_GiveYouOneOfMyRods:

@@ -35,10 +35,10 @@ MauvilleCity_PokemonCenter_1F_EventScript_Youngster::
 	end
 
 MauvilleCity_PokemonCenter_1F_Text_ManOverThereSaysWeirdThings:
-	.string "That man over there, he says weird\n"
-	.string "things!\p"
-	.string "He's funny in a weird way.\n"
-	.string "I doubt I'll forget about him!$"
+	.string "That man over there says the\n"
+	.string "strangest things.\p"
+	.string "But he was right about the sandstorm.\n"
+	.string "So now I write it all down.$"
 
 MauvilleCity_PokemonCenter_1F_Text_MyDataUpdatedFromRecordCorner:
 	.string "THE DAILY HORN pays for pictures of\n"

@@ -180,9 +180,10 @@ Route121_Text_OkayMoveOutToMtPyre:
 	.string "Move!$"
 
 Route121_Text_AheadLoomsMtPyre:
-	.string "Ahead looms MT. VOR…\p"
-	.string "It is a natural monument to the spirits \n"
-	.string "of departed POKéMON…$"
+	.string "That's MT. VOR over there. People go\n"
+	.string "there to say goodbye to their POKéMON.\p"
+	.string "They say if you're very quiet at the\n"
+	.string "top, somebody answers.$"
 
 Route121_Text_MtPyrePierSign:
 	.string "MT. VOR PIER\p"

@@ -27,13 +27,13 @@ DewfordTown_House2_EventScript_Boy::
 	end
 
 DewfordTown_House2_Text_WantYouToHaveSilkScarf:
-	.string "Gorge your eyes on this!\p"
-	.string "It's a SILK SCARF. It's right at the\n"
-	.string "cutting edge of fashion, yeah!\p"
-	.string "Oh, I can see your eyes twinkling!\n"
-	.string "You appreciate my dazzling style!\p"
-	.string "Oh, you're a delight!\n"
-	.string "Here you go. I want you to have it!$"
+	.string "Feast your eyes on this!\n"
+	.string "It's a SILK SCARF. All the best heroes\l"
+	.string "wear something that flaps in the wind!\p"
+	.string "Oh, your eyes are sparkling! You\n"
+	.string "understand me!\p"
+	.string "A cape would be too much for you. This\n"
+	.string "is perfect. Here, take it!$"
 
 DewfordTown_House2_Text_NoRoom:
 	.string "Oh, you don't have room?\p"

@@ -1035,9 +1035,11 @@ RustboroCity_Text_WeShortenItToDevon:
 	.string "birds.$"
 
 RustboroCity_Text_SneakyLookingManWentAroundCorner:
-	.string "Hm? A sneaky-looking man?\p"
-	.string "Come to think of it, yes, a shady-\n"
-	.string "looking guy went around the corner.$"
+	.string "A sneaky-looking man?\p"
+	.string "In EXPO CITY? You'll have to be more\n"
+	.string "specific.\p"
+	.string "…There was one in a black hood who ran\n"
+	.string "around that corner, though.$"
 
 RustboroCity_Text_HaveYouChallengedGym:
 	.string "Have you taken the HIDEOUT challenge?\p"
@@ -1257,14 +1259,13 @@ RustboroCity_Text_DevonCorpBranchOfficeSign:
 	.string "and authorized personnel.”$"
 
 RustboroCity_Text_CitySign:
-	.string "EXPO CITY\p"
-	.string "“The city probing the integration of\n"
-	.string "nature and science.”$"
+	.string "EXPO CITY\n"
+	.string "“The city of tomorrow, today.”$"
 
 RustboroCity_Text_TrainersSchoolSign:
-	.string "POKéMON TRAINER'S SCHOOL\p"
-	.string "“We'll teach you anything about\n"
-	.string "POKéMON!”$"
+	.string "POKéMON TRAINER'S SCHOOL\n"
+	.string "“Not every hero can fly. Every hero can\l"
+	.string "study.”$"
 
 RustboroCity_Text_CuttersHouse:
 	.string "CUTTER'S HOUSE$"

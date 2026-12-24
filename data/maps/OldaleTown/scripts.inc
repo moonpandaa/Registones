@@ -340,8 +340,9 @@ OldaleTown_Movement_ReturnToOriginalPosition:
 	step_end
 
 OldaleTown_Text_SavingMyProgress:
-	.string "I want to take a rest, so I'm saving my\n"
-	.string "progress.$"
+	.string "I save my progress before I do\n"
+	.string "anything brave.\l"
+	.string "Then I usually don't do it.$"
 
 OldaleTown_Text_IWorkAtPokemonMart:
 	.string "Hi!\n"
@@ -363,24 +364,22 @@ OldaleTown_Text_PotionExplanation:
 	.string "buy one more. Trust me.$"
 
 OldaleTown_Text_WaitDontComeInHere:
-	.string "Aaaaah! Wait!\n"
-	.string "Please don't come in here.\p"
-	.string "I just discovered the footprints of\n"
-	.string "a rare POKéMON!\p"
-	.string "Wait until I finish sketching\n"
-	.string "them, okay?$"
+	.string "Aaaaah! Wait! Don't step there!\p"
+	.string "Something heavy walked through here\n"
+	.string "last night. Look at these footprints!\p"
+	.string "Let me finish my sketch, okay?$"
 
 OldaleTown_Text_DiscoveredFootprints:
-	.string "I just discovered the footprints of\n"
-	.string "a rare POKéMON!\p"
-	.string "Wait until I finish sketching\n"
-	.string "them, okay?$"
+	.string "Something heavy walked through here\n"
+	.string "last night. Look at these footprints!\p"
+	.string "Let me finish my sketch, okay?$"
 
 OldaleTown_Text_FinishedSketchingFootprints:
-	.string "I finished sketching the footprints of\n"
-	.string "a rare POKéMON.\p"
-	.string "But it turns out they were only my\n"
-	.string "own footprints…$"
+	.string "I finished my sketch of the monster's\n"
+	.string "footprints.\p"
+	.string "They're my boots. I walked in a circle\n"
+	.string "all night.\p"
+	.string "Please don't tell anyone.$"
 
 OldaleTown_Text_MayLetsGoBack:
 	.string "JAMES: {PLAYER}{KUN}!\n"

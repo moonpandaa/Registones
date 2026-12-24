@@ -45,10 +45,11 @@ VerdanturfTown_Mart_Text_XSpecialIsCrucial:
 	.string "safety.” Even the little round ones!$"
 
 VerdanturfTown_Mart_Text_NoStrategyGuidesForBattleTent:
-	.string "They don't seem to sell any winning\n"
-	.string "strategy guides for the BATTLE TENT…\p"
-	.string "It seems one must rely on one's\n"
-	.string "own wits after all…$"
+	.string "They don't sell a strategy guide for\n"
+	.string "the BATTLE TENT…\p"
+	.string "They don't sell one for the BLACKLIST\n"
+	.string "either. I asked. The clerk just hugged\l"
+	.string "me.$"
 
 VerdanturfTown_Mart_Text_NestBallOnWeakenedPokemon:
 	.string "The NEST BALL works better on\n"

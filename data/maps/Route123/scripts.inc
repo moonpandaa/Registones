@@ -182,8 +182,11 @@ Route123_Text_YouLikeGrassMonsTooHaveThis:
 	.string "It's a token of our friendship.$"
 
 Route123_Text_CheckTreesWithMyGrassMon:
-	.string "I check trees with my GRASS-type\n"
-	.string "POKéMON. I'm like a tree doctor.$"
+	.string "My POKéMON and I look after the trees\n"
+	.string "here. We're tree doctors.\p"
+	.string "They've been leaning away from MT. VOR\n"
+	.string "lately. I don't have a medicine for\l"
+	.string "that.$"
 
 Route123_Text_RouteSign:
 	.string "{RIGHT_ARROW} ROUTE 123\n"

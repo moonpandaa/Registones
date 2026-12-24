@@ -10,10 +10,11 @@ SootopolisCity_House5_EventScript_Girl::
 	end
 
 SootopolisCity_House5_Text_SootopolisMtPyreConnection:
-	.string "There appears to be some connection\n"
-	.string "between EISEN CITY and MT. VOR.\p"
-	.string "My friends and I did some research on\n"
-	.string "it at the lab where I used to work.$"
+	.string "EISEN CITY and MT. VOR are connected\n"
+	.string "somehow. We measured it at the lab.\p"
+	.string "Every time somebody cried up there, the\n"
+	.string "water here moved.\l"
+	.string "They closed the lab after that.$"
 
 SootopolisCity_House5_Text_BrotherUsedToStudySea:
 	.string "My big brother used to study the sea.$"

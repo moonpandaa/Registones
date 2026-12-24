@@ -513,17 +513,16 @@ Route109_Text_BrineyTellMeWhenYouNeedToSail:
 	.string "you need to set sail again!$"
 
 Route109_Text_ChillAtMyPapasSpot:
-	.string "Yo, TRAINERS!\n"
-	.string "Whether you're hot to trot,\l"
-	.string "or cool cat not,\l"
-	.string "chill at my papa's spot!$"
+	.string "Yo, TRAINERS! Even heroes need a cold\n"
+	.string "drink!\l"
+	.string "My papa's place is right here!$"
 
 Route109_Text_LittleKidsDartAround:
-	.string "Little kids can dart around so quickly…\p"
-	.string "You don't dare take your eyes off them\n"
-	.string "for an instant. It's very taxing.\p"
-	.string "Mine are with my POKéMON, so they\n"
-	.string "should be okay, but…$"
+	.string "Little kids are so fast… Look away for\n"
+	.string "a second and they're gone.\p"
+	.string "I dreamed about that once. That I\n"
+	.string "looked away, and they were gone.\p"
+	.string "Sorry. It was only a dream.$"
 
 Route109_Text_SandCastleTakingLongTime:
 	.string "Our sand castle's taking a long time\n"
@@ -533,20 +532,19 @@ Route109_Text_YouCanHaveThis:
 	.string "You can have this!$"
 
 Route109_Text_WereGoingToMakeBigCastle:
-	.string "We're going to get all the sand from\n"
-	.string "the beach and make a big castle!\p"
-	.string "And then we're going to be a king and\n"
-	.string "queen.\p"
-	.string "We'll let you be a servant.$"
+	.string "We're building the biggest castle in the\n"
+	.string "world!\p"
+	.string "And when the bad guys come, the sea\n"
+	.string "will wash them away.\l"
+	.string "You can be the guard.$"
 
 Route109_Text_ZigzagoonPicksUpLitter:
-	.string "The water around these parts is clean.\p"
-	.string "But, I get my ZIGZAGOON to pick up\n"
-	.string "litter from the shoreline at times.\p"
-	.string "Dirty water becomes rain and joins our\n"
-	.string "rivers, which we drink from…\p"
-	.string "If we pollute the sea, it all comes\n"
-	.string "back to haunt us eventually.$"
+	.string "The sea is clean here. My ZIGZAGOON\n"
+	.string "picks up whatever washes up on the\l"
+	.string "beach.\p"
+	.string "Last week it brought me a piece of\n"
+	.string "metal with strange letters on it.\l"
+	.string "It hummed. I threw it back.$"
 
 Route109_Text_ZigzagoonCry:
 	.string "ZIGZAGOON: Guguu?$"

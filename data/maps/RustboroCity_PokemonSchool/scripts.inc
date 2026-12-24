@@ -260,8 +260,10 @@ RustboroCity_PokemonSchool_Text_ExplainQuickClaw:
 	.string "topics to study!$"
 
 RustboroCity_PokemonSchool_Text_TradingRightNow:
-	.string "I'm trading POKéMON with my friend\n"
-	.string "right now.$"
+	.string "I'm trading POKéMON with my friend. We\n"
+	.string "made a deal.\p"
+	.string "Whoever becomes a superhero first has\n"
+	.string "to give the other one a job.$"
 
 RustboroCity_PokemonSchool_Text_AlwaysWantedSeedot:
 	.string "I always wanted a SEEDOT, and\n"

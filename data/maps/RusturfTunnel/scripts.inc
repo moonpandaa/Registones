@@ -521,7 +521,9 @@ RusturfTunnel_Text_MikeDefeat:
 	.string "Ran out of power…$"
 
 RusturfTunnel_Text_MikePostBattle:
-	.string "They halted development here to\n"
-	.string "protect POKéMON, right?\l"
-	.string "There's a feel-good story!$"
+	.string "They stopped digging here so the\n"
+	.string "POKéMON could have some peace.\p"
+	.string "It's nice to know that somebody still\n"
+	.string "does the right thing when nobody is\l"
+	.string "looking.$"
 

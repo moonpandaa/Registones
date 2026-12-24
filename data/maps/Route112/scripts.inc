@@ -107,25 +107,29 @@ Route112_EventScript_Shayla::
 	end
 
 Route112_Text_LeaderGoingToAwakenThing:
-	.string "Hey, man, is our leader really going\n"
-	.string "to awaken that thing?$"
+	.string "Is PROXY really going to wake that\n"
+	.string "thing up there?$"
 
 Route112_Text_YeahWeNeedMeteorite:
-	.string "Sounds like it, yeah. But I heard\n"
-	.string "we need a METEORITE to do it.$"
+	.string "Sounds like it. But she needs the fallen\n"
+	.string "star first.$"
 
 Route112_Text_OhThatsWhyCrewWentToFallarbor:
-	.string "Oh, I get it now. That's why the rest\n"
-	.string "of the crew went out to ZANDAHR.$"
+	.string "So that's why the others went off to\n"
+	.string "ZANDAHR…\p"
+	.string "I don't like that town. It's too quiet.\n"
+	.string "We did that, you know.$"
 
 Route112_Text_CantLetAnyonePassUntilTheyreBack:
-	.string "You got it. And until they come back,\n"
-	.string "we're not to let anyone pass, right.$"
+	.string "Don't think about it. Nobody gets past\n"
+	.string "us until they're back. Understood?$"
 
 Route112_Text_NotEasyToGetBackToLavaridge:
-	.string "Eh, I want to get to QUEEN CITY, but if\n"
-	.string "I went down these ledges, it'd be no\l"
-	.string "easy to get back to FRISCO SPRINGS.$"
+	.string "I want to get to QUEEN CITY, but if I\n"
+	.string "jump down these ledges I can't get\l"
+	.string "back up.\p"
+	.string "And I left the stove on in FRISCO\n"
+	.string "SPRINGS…$"
 
 Route112_Text_MtChimneyCableCarSign:
 	.string "MT. MUSPEL CABLE CAR\n"

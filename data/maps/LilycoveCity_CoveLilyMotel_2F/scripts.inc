@@ -102,8 +102,10 @@ LilycoveCity_CoveLilyMotel_2F_Text_GirlsAreCute:
 	.string "Whoop, it's unbearably fun!$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_SeaBreezeTicklesHeart:
-	.string "The sea breeze tickles my heart.\n"
-	.string "It feels wonderful here!$"
+	.string "The sea breeze, a soft bed, and nobody\n"
+	.string "trying to end the world for a whole\l"
+	.string "afternoon.\l"
+	.string "It's wonderful here!$"
 
 LilycoveCity_CoveLilyMotel_2F_Text_NeverLeaveWithoutGameBoy:
 	.string "You never know when and where\n"

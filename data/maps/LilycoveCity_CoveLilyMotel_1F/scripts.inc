@@ -74,48 +74,43 @@ LilycoveCity_CoveLilyMotel_1F_Movement_OwnerReturn:
 	step_end
 
 LilycoveCity_CoveLilyMotel_1F_Text_GuestsDoubledByMascot:
-	.string "Hm, so they doubled the guests by\n"
-	.string "using POKéMON as attractions?\p"
-	.string "Hm, well, maybe I should make a cute\n"
-	.string "POKéMON our inn's mascot.\p"
-	.string "I wonder if that will attract more\n"
-	.string "guests to stay with us?$"
+	.string "Hm? An inn doubled its guests with a\n"
+	.string "cute POKéMON in the window?\p"
+	.string "We have a man in room four who floats.\n"
+	.string "Maybe I should put HIM in the window.$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_NoGuestsWithTeamAqua:
-	.string "Oh, sorry, sorry!\n"
-	.string "I was too involved in watching TV!\p"
-	.string "Since that BLACK HAND came to town,\n"
-	.string "the tourists have been staying away.$"
+	.string "Oh, sorry! I was watching the news!\p"
+	.string "Since those BLACK HAND creatures came\n"
+	.string "to town, nobody dares to stay here.\p"
+	.string "One of them did ask for a room. He\n"
+	.string "wanted it “without gravity.”$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_CantSeeTheTV:
-	.string "Hey, down in front!\n"
-	.string "I can't see the TV!$"
+	.string "Hey, down in front! They're about to\n"
+	.string "show the BLACKLIST!$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_MonFoundLostItem:
-	.string "Amazing! You're telling me a POKéMON\n"
-	.string "found someone's lost item?\p"
-	.string "That's something. If we had some smart\n"
-	.string "POKéMON like that…\p"
-	.string "We could recover anything that our\n"
-	.string "guests mislaid…$"
+	.string "Amazing! A POKéMON found somebody's\n"
+	.string "lost ring?\p"
+	.string "You wouldn't believe what our guests\n"
+	.string "leave behind. Last month it was an arm.\l"
+	.string "Metal. Very polite man. He came back for\l"
+	.string "it.$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_HeardAquaHideoutBusted:
-	.string "Oh, sorry, sorry!\n"
-	.string "I was too involved in watching TV!\p"
-	.string "I heard that someone busted\n"
-	.string "the BLACK HAND HIDEOUT.\p"
-	.string "Thanks to that, we just booked\n"
-	.string "a reservation from a big group.\p"
-	.string "It was a company called… Uh…\n"
-	.string "GAME something…$"
+	.string "Oh, sorry! I was watching the news!\p"
+	.string "Somebody threw the BLACK HAND out of\n"
+	.string "town! A kid, they say!\p"
+	.string "And right away a big group booked all\n"
+	.string "our rooms. Some company called GAME\l"
+	.string "something…$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_HouseSittingMonCaughtBurglar:
 	.string "Amazing! A house-sitting POKéMON\n"
 	.string "caught a burglar?\p"
-	.string "That's something. If we had a tough\n"
-	.string "POKéMON as a security guard…\p"
-	.string "We would be able to provide our guests\n"
-	.string "with greater safety.$"
+	.string "We could use one of those. Our last\n"
+	.string "guard turned out to be a shapeshifter.$"
 
 LilycoveCity_CoveLilyMotel_1F_Text_BetterGetWorkingOnGuestsDinner:
 	.string "Oh, sorry, sorry!\n"

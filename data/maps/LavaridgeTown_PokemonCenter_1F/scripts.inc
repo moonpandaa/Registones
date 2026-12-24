@@ -44,8 +44,8 @@ LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate:
 	.string "MT. MUSPEL, asking people to race.$"
 
 LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo:
-	.string "Hohoho! Hey, kid, you can reach\n"
-	.string "the hot springs from here.\p"
-	.string "If POKéMON are getting rest, so too\n"
-	.string "should their TRAINERS.$"
+	.string "Hohoho! You can reach the hot springs\n"
+	.string "from here, kid.\p"
+	.string "Your POKéMON are resting. When did YOU\n"
+	.string "last sit down?$"
 

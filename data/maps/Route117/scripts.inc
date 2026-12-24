@@ -222,9 +222,10 @@ Route117_Text_DayCarePokemonHadNewMove:
 	.string "I was really, really surprised.$"
 
 Route117_Text_ArentTheseFlowersPretty:
-	.string "What do you think?\n"
-	.string "Aren't these flowers pretty?\p"
-	.string "I planted them all!$"
+	.string "Aren't they pretty? I planted them all\n"
+	.string "myself.\p"
+	.string "Whatever happens to the world,\n"
+	.string "somebody has to do the flowers.$"
 
 Route117_Text_AirIsTastyHere:
 	.string "The air is tasty here!$"

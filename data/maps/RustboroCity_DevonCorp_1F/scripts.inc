@@ -87,17 +87,18 @@ RustboroCity_DevonCorp_1F_Text_StaffGotRobbed:
 	.string "got robbed of an important parcel.$"
 
 RustboroCity_DevonCorp_1F_Text_ThoseShoesAreOurProduct:
-	.string "Hey, those RUNNING SHOES!\n"
-	.string "They're one of our products!\p"
-	.string "It makes me happy when I see someone\n"
-	.string "using something we made.$"
+	.string "Hey, those RUNNING SHOES! TONY TECH\n"
+	.string "made those!\p"
+	.string "MR. TONY wanted to put rockets in them.\n"
+	.string "We talked him out of it.\l"
+	.string "Twice.$"
 
 RustboroCity_DevonCorp_1F_Text_RobberWasntVeryBright:
-	.string "That stolen parcel…\p"
-	.string "Well, sure it's important, but it's not\n"
-	.string "anything that anyone can use.\p"
-	.string "In my estimation, that robber must not\n"
-	.string "have been very bright.$"
+	.string "That stolen parcel… It's a SCANNER for\n"
+	.string "stones. Who steals that?\p"
+	.string "Unless you already knew there was a\n"
+	.string "stone worth finding.\l"
+	.string "…Oh no.$"
 
 RustboroCity_DevonCorp_1F_Text_SoundsLikeStolenGoodsRecovered:
 	.string "It sounds like they've recovered\n"
@@ -108,8 +109,10 @@ RustboroCity_DevonCorp_1F_Text_OnlyAuthorizedPeopleEnter:
 	.string "are allowed to enter here.$"
 
 RustboroCity_DevonCorp_1F_Text_HowCouldWeGetRobbed:
-	.string "It's beyond stupid.\n"
-	.string "How could we get robbed?$"
+	.string "We make the best alarms in TITAN! How\n"
+	.string "could we get robbed?!\p"
+	.string "It walked through the WALL. Nobody\n"
+	.string "makes an alarm for that!$"
 
 RustboroCity_DevonCorp_1F_Text_YoureAlwaysWelcomeHere:
 	.string "Hi, there!\n"

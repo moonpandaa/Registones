@@ -82,7 +82,11 @@ PetalburgCity_WallysHouse_Text_ThanksForPlayingWithWally:
 	.string "gotten by now?$"
 
 PetalburgCity_WallysHouse_Text_WonderHowWallyIsDoing:
-	.string "I wonder how our WALLY is doing?$"
+	.string "Our WALLY is so far from home now.\p"
+	.string "He isn't strong like other kids. He's\n"
+	.string "strong in a different way.\l"
+	.string "Look after him if you meet him, won't\l"
+	.string "you?$"
 
 PetalburgCity_WallysHouse_Text_PleaseExcuseUs:
 	.string "{PLAYER}{KUN}! Please excuse us for\n"

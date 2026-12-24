@@ -28,10 +28,10 @@ FortreeCity_House5_Text_TreeHousesAreGreat:
 	.string "there.$"
 
 FortreeCity_House5_Text_AdaptedToNature:
-	.string "POKéMON and people have adapted to\n"
-	.string "nature for survival.\p"
-	.string "There's no need to make nature\n"
-	.string "conform to the way we want to live.$"
+	.string "We don't bend nature. We bend with it.\p"
+	.string "People who try to bend the whole world\n"
+	.string "to their will always break something.\l"
+	.string "Usually themselves.$"
 
 FortreeCity_House5_Text_Zigzagoon:
 	.string "ZIGZAGOON: Bufuu!$"

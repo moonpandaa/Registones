@@ -100,15 +100,15 @@ EverGrandeCity_PokemonCenter_1F_Text_BelieveInYourPokemon:
 	.string "LEAGUE only open one way.$"
 
 EverGrandeCity_PokemonCenter_1F_Text_ScottHappyForYou:
-	.string "SCOTT: {PLAYER}{KUN}, you've clawed your\n"
-	.string "way up to face the POKéMON LEAGUE!\p"
-	.string "I'm happy for you!\n"
-	.string "You made my cheering worthwhile!\p"
-	.string "{PLAYER}{KUN}, if you were to become\n"
-	.string "the POKéMON LEAGUE CHAMPION…\p"
-	.string "I'll get in touch with you then.\p"
-	.string "Okay, {PLAYER}{KUN}.\n"
-	.string "Go for greatness!$"
+	.string "SCOTT: {PLAYER}! You made it! All the way\n"
+	.string "from the bottom of the list to the\l"
+	.string "POKéMON LEAGUE!\p"
+	.string "I've told everybody I knew you first.\p"
+	.string "Listen… When you get to the end, don't\n"
+	.string "believe the clock.\l"
+	.string "I don't know why I said that. It just\l"
+	.string "popped into my head.\p"
+	.string "Go on. Go for greatness!$"
 
 Citadel_PokemonCenter_1F_Text_KamalaFan:
 	.string "Oh my gosh. Oh my GOSH.\n"

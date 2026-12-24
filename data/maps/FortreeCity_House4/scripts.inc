@@ -63,10 +63,11 @@ FortreeCity_House4_EventScript_Wingull::
 	end
 
 FortreeCity_House4_Text_BringsWorldCloserTogether:
-	.string "By being together with POKéMON,\n"
-	.string "people make more and more friends.\p"
-	.string "And that brings the world closer\n"
-	.string "together. I think it's wonderful!$"
+	.string "SCHMIDT says people should fear each\n"
+	.string "other.\l"
+	.string "But then somebody walks by with a cute\l"
+	.string "POKéMON, and everyone smiles.\p"
+	.string "I think that's why he'll lose.$"
 
 FortreeCity_House4_Text_GoBirdPokemon:
 	.string "There!\n"
@@ -88,7 +89,10 @@ FortreeCity_House4_Text_WelcomeWingullTakeMentalHerb:
 
 FortreeCity_House4_Text_FriendsFarAwayThanksToWingull:
 	.string "Thanks to my WINGULL, I have friends\n"
-	.string "who live far away.$"
+	.string "far away from here.\p"
+	.string "If anything ever happens to this town,\n"
+	.string "somebody will know.\l"
+	.string "That helps me sleep.$"
 
 FortreeCity_House4_Text_Wingull:
 	.string "WINGULL: Pihyoh!$"

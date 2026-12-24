@@ -73,36 +73,35 @@ Route119_WeatherInstitute_1F_EventScript_Grunt4::
 	end
 
 Route119_WeatherInstitute_1F_Text_Grunt1Intro:
-	.string "The BOSS got interested in\n"
-	.string "the research they have going here,\l"
-	.string "so he sent us out.\p"
-	.string "You quit meddling!$"
+	.string "This building looks at the sky. We don't\n"
+	.string "like it when natives look at the sky.\p"
+	.string "They might see what's coming.$"
 
 Route119_WeatherInstitute_1F_Text_Grunt1Defeat:
-	.string "Blast it…\n"
-	.string "Blasted by a kid…$"
+	.string "Blasted… By a child…$"
 
 Route119_WeatherInstitute_1F_Text_Grunt1PostBattle:
-	.string "Our BOSS knows everything.\p"
-	.string "But I'm just a GRUNT. What would I know\n"
-	.string "about what he's thinking?$"
+	.string "You think you won something? You're\n"
+	.string "looking up now.\l"
+	.string "That's all we needed.$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4Intro:
-	.string "Huh?\n"
-	.string "What's a kid doing here?$"
+	.string "A child? In here?\n"
+	.string "Who's guarding the door?!\p"
+	.string "…Oh. I'm guarding the door.$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4Defeat:
-	.string "Huh?\n"
-	.string "I lost?!$"
+	.string "I lost?! At my own door?!$"
 
 Route119_WeatherInstitute_1F_Text_Grunt4PostBattle:
-	.string "Oh, no…\n"
-	.string "I'll catch an earful for losing to a kid…\p"
-	.string "I should just take a nap in the bed…$"
+	.string "They'll have my hood for this…\p"
+	.string "I'm going to lie down in that bed and\n"
+	.string "pretend this didn't happen.$"
 
 Route119_WeatherInstitute_1F_Text_EveryoneWentUpstairs:
-	.string "While I was sleeping, everyone went\n"
-	.string "upstairs!$"
+	.string "I closed my eyes for one minute, and\n"
+	.string "the whole army went upstairs without\l"
+	.string "me!$"
 
 Route119_WeatherInstitute_1F_Text_WowYoureStrong:
 	.string "Wow, you're really strong!\p"
@@ -110,12 +109,11 @@ Route119_WeatherInstitute_1F_Text_WowYoureStrong:
 	.string "like you!$"
 
 Route119_WeatherInstitute_1F_Text_ProfStudyingRain:
-	.string "The PROFESSOR loves rain.\n"
-	.string "That's a fact.\p"
-	.string "But if it keeps raining, people will be in\n"
-	.string "trouble. That's another fact.\p"
-	.string "And thus, the PROFESSOR is studying\n"
-	.string "if the rain can be put to good use.$"
+	.string "The PROFESSOR loves rain. Everyone\n"
+	.string "here carries an umbrella INDOORS.\p"
+	.string "But lately nobody looks at the rain. We\n"
+	.string "all look at that gap in the sky over\l"
+	.string "ROUTE 120.$"
 
 Route119_WeatherInstitute_1F_Text_NoticingAbnormalWeather:
 	.string "On the 2nd floor of the INSTITUTE,\n"

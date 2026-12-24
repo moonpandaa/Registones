@@ -972,18 +972,17 @@ SlateportCity_Text_WonderIfLighthouseStartlesPokemon:
 	.string "one more star in the sky than before.$"
 
 SlateportCity_Text_SeaweedFullOfLife:
-	.string "Ooh, look at this!\p"
-	.string "The seaweed you can get around these\n"
-	.string "parts is fresh and full of life.\p"
-	.string "Why, it looks like it can even rear up\n"
-	.string "and attack!$"
+	.string "Look at this seaweed! It's so fresh it\n"
+	.string "moved.\p"
+	.string "No, really. It moved. Did you see it\n"
+	.string "move?$"
 
 SlateportCity_Text_HowTownIsBornAndGrows:
-	.string "Where the water is clean, the fruits\n"
-	.string "of bountiful harvest gather.\p"
-	.string "And where people gather, a market\n"
-	.string "soon starts.\p"
-	.string "That is how a town is born and grows.$"
+	.string "First there was clean water. Then came\n"
+	.string "fish, then people, then a market.\p"
+	.string "That's how HARBOURTON was born.\n"
+	.string "Then came the museum, and the pushing\l"
+	.string "and shoving.$"
 
 SlateportCity_Text_SlateportWonderfulPlace:
 	.string "The sea air, the market, the noise…\n"
@@ -999,10 +998,10 @@ SlateportCity_Text_BuyBricksSoDecorWontGetDirty:
 	.string "when I leave them out.$"
 
 SlateportCity_Text_GoingToCompeteInBattleTent:
-	.string "Wroooar! I'm going to compete in\n"
-	.string "the BATTLE TENT, too!\p"
-	.string "But before that, I need to catch\n"
-	.string "some POKéMON!$"
+	.string "Wroooar! I'm going to win at the BATTLE\n"
+	.string "TENT, and then I'm coming for the\l"
+	.string "BLACKLIST!\p"
+	.string "…After lunch.$"
 
 SlateportCity_Text_BushedHikingFromMauville:
 	.string "Whew… I hiked here all the way from\n"
@@ -1017,8 +1016,9 @@ SlateportCity_Text_EveryoneCallsHimCaptStern:
 	.string "So, everyone calls him CAPT. STERN.$"
 
 SlateportCity_Text_WhatsLongLineOverThere:
-	.string "What is that over there?\n"
-	.string "That long line…$"
+	.string "Why is everybody in that line wearing a\n"
+	.string "black hood?\l"
+	.string "Is it a concert?$"
 
 SlateportCity_Text_VisitedMuseumOften:
 	.string "I visited the MUSEUM often as a child.\p"
@@ -1026,8 +1026,9 @@ SlateportCity_Text_VisitedMuseumOften:
 	.string "locked. I still think about that room.$"
 
 SlateportCity_Text_QuitPushing:
-	.string "Hey, there! Quit pushing!\n"
-	.string "This is the line, can't you see?$"
+	.string "Back of the line, native! We crossed\n"
+	.string "the galaxy for this and we STILL have\l"
+	.string "to queue!$"
 
 SlateportCity_Text_AquaHasPolicy:
 	.string "The BLACK HAND has a policy. We arrive\n"
@@ -1045,42 +1046,41 @@ SlateportCity_Text_WhatsNewSchemeIWonder:
 	.string "end of the line. So here I am.$"
 
 SlateportCity_Text_ShouldTakeItAll:
-	.string "If there's something we need in\n"
-	.string "the MUSEUM, we should take it all!$"
+	.string "The general only wants one thing from\n"
+	.string "this MUSEUM.\l"
+	.string "I want the gift shop.$"
 
 SlateportCity_Text_DontButtIn:
 	.string "Hey, you there!\n"
 	.string "Don't butt in!$"
 
 SlateportCity_Text_RemindsMeOfLongLineForGames:
-	.string "A long line, huh?\p"
-	.string "It reminds me of the times I lined up to\n"
-	.string "buy smash-hit games…$"
+	.string "I once waited in line for eleven hours\n"
+	.string "to watch a planet burn.\l"
+	.string "This is worse.$"
 
 SlateportCity_Text_WhyAreWeLiningUp:
-	.string "Why are we even lining up and paying?\n"
-	.string "We should just march in!$"
+	.string "We could just walk through the wall.\n"
+	.string "But no. “Blend in,” they said.$"
 
 SlateportCity_Text_WhatDoYouWant:
-	.string "What?\n"
-	.string "What do you want?$"
+	.string "What are you staring at? Have you\n"
+	.string "never seen a completely normal human\l"
+	.string "before?$"
 
 SlateportCity_Text_IllReadSignForYou:
 	.string "You want to read this sign?\n"
 	.string "I'll read it for you!$"
 
 SlateportCity_Text_SaysSomethingLikeSeaIsEndless:
-	.string "Let's see…\p"
-	.string "Um… I think it says something like\n"
-	.string "“the life in the sea is endless.”\p"
-	.string "Yup, I'm pretty sure that's what\n"
-	.string "it says.$"
+	.string "Let's see…\n"
+	.string "“The sea sustains all life.”\p"
+	.string "All life. Huh. We've never had one of\n"
+	.string "those where I'm from.$"
 
 SlateportCity_Text_ShouldveBroughtMyGameBoy:
-	.string "Grumble…\p"
-	.string "I should've brought my Game Boy\n"
-	.string "Advance so I wouldn't get bored in line…\p"
-	.string "Grumble…$"
+	.string "Grumble… Two hundred of us, and nobody\n"
+	.string "brought a game to play in the line…$"
 
 SlateportCity_Text_HotSpringsAfterOperation:
 	.string "When this is over they're taking us to a\n"
@@ -1094,10 +1094,11 @@ SlateportCity_Text_SeaIsSoWet:
 	.string "there, with a king who hates visitors.$"
 
 SlateportCity_Text_SinkOldBoats:
-	.string "Do you know what they do with old\n"
-	.string "ships that become too creaky to sail?\p"
-	.string "They sink them in the sea so they\n"
-	.string "become habitats for POKéMON.$"
+	.string "You know what they do with old ships?\n"
+	.string "They sink them, and POKéMON move in.\p"
+	.string "One ship out there went down by itself,\n"
+	.string "though. Nobody likes to talk about\l"
+	.string "that one.$"
 
 SlateportCity_Text_BuyTooMuch:
 	.string "Whenever I visit here, I get carried\n"
@@ -1123,10 +1124,10 @@ SlateportCity_Text_BattleTentBuiltRecently:
 	.string "for the BATTLE TENT!$"
 
 SlateportCity_Text_CaptSternBeingInterviewed:
-	.string "I was hoping that it was a famous star\n"
-	.string "so I could get an autograph.\p"
-	.string "But who's that being interviewed?\n"
-	.string "Isn't that CAPT. STERN?$"
+	.string "I came over because I thought it was\n"
+	.string "somebody from the BLACKLIST.\p"
+	.string "It's only CAPT. STERN. Still, what did he\n"
+	.string "find down there that's worth a camera?$"
 
 SlateportCity_Text_InterviewerSoCool:
 	.string "That lady interviewer is so cool\n"
@@ -1241,9 +1242,9 @@ SlateportCity_Text_OceanicMuseumSign:
 	.string "OCEANIC MUSEUM$"
 
 SlateportCity_Text_CitySign:
-	.string "HARBOURTON\p"
-	.string "“The port where people and POKéMON\n"
-	.string "cross paths.”$"
+	.string "HARBOURTON\n"
+	.string "“The port where every story passes\l"
+	.string "through.”$"
 
 SlateportCity_Text_MarketSign:
 	.string "HARBOURTON MARKET\n"

@@ -134,16 +134,18 @@ Route113_EventScript_Wyatt::
 	end
 
 Route113_Text_AshCanBeFashionedIntoGlass:
-	.string "Wahahaha! Today's technology is a\n"
-	.string "wondrous thing!\p"
-	.string "Take this volcanic ash here.\n"
-	.string "It can be fashioned into glass.$"
+	.string "You know, this ash can be melted down\n"
+	.string "and blown into glass.\p"
+	.string "Something beautiful, made out of\n"
+	.string "what's left after a disaster.\l"
+	.string "I like that idea.$"
 
 Route113_Text_FunWalkingThroughAsh:
-	.string "It's fun walking through the volcano's\n"
-	.string "ashes on the ground and grass.\p"
-	.string "You can see where you walked--it's\n"
-	.string "really neat!$"
+	.string "The ash remembers your steps. Look\n"
+	.string "behind you!\p"
+	.string "ZANDAHR is just down this road. There\n"
+	.string "aren't many footprints going there\l"
+	.string "these days.$"
 
 Route113_Text_RouteSign111:
 	.string "ROUTE 113\n"

@@ -28,10 +28,12 @@ PacifidlogTown_House4_EventScript_No::
 	end
 
 PacifidlogTown_House4_Text_PeopleSawHighFlyingPokemon:
-	.string "People were saying they saw a POKéMON\n"
-	.string "flying high above TITAN.\p"
-	.string "Is it flying around all the time?\n"
-	.string "Doesn't it need to rest somewhere?$"
+	.string "People saw a POKéMON flying very high\n"
+	.string "above TITAN.\l"
+	.string "It never lands.\p"
+	.string "Maybe it's guarding something. Maybe\n"
+	.string "it's waiting for something.\l"
+	.string "Maybe it just doesn't like us.$"
 
 PacifidlogTown_House4_Text_SkyPokemon:
 	.string "A sky POKéMON!\n"
@@ -46,8 +48,8 @@ PacifidlogTown_House4_Text_YesTown:
 	.string "I've never heard of a place like that.$"
 
 PacifidlogTown_House4_Text_YouHaveToComeFromSomewhere:
-	.string "No? That doesn't make any sense.\n"
-	.string "You have to come from somewhere.\p"
-	.string "Oh! Wait! You're not going to say you\n"
-	.string "were born at the bottom of the sea?$"
+	.string "No? You have to come from somewhere!\p"
+	.string "Oh! Wait! You're not from the city under\n"
+	.string "the sea, are you?\l"
+	.string "Show me your neck!$"
 

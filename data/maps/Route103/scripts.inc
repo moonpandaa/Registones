@@ -345,13 +345,15 @@ Route103_Text_BrendanTimeToHeadBack:
 	.string "to the LAB.$"
 
 Route103_Text_ShouldHaveBroughtPotion:
-	.string "My POKéMON is staggeringly tired…\n"
-	.string "I should have brought a POTION…$"
+	.string "My POKéMON can hardly stand, and I'm all\n"
+	.string "out of POTIONS…\p"
+	.string "Heroes should pack better.$"
 
 Route103_Text_ShortcutToOldale:
-	.string "If you cross the sea from here,\n"
-	.string "it'll be a shortcut to BRONXTON.\p"
-	.string "Fufufu, that's useful, isn't it?$"
+	.string "If you cross the water here, it's a\n"
+	.string "shortcut to BRONXTON.\p"
+	.string "Fufufu. Smugglers used to love it. So\n"
+	.string "I'm told.$"
 
 Route103_Text_RouteSign:
 	.string "ROUTE 103\n"

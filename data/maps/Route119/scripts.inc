@@ -592,23 +592,23 @@ Route119_Text_ScottYouWonAtFortreeGym:
 	.string "… … … … … Click!$"
 
 Route119_Text_StayAwayFromWeatherInstitute:
-	.string "We're standing lookout here.\p"
-	.string "Hey, you! Stay away from the WEATHER\n"
-	.string "INSTITUTE. It's not safe.$"
+	.string "Halt, native. The WEATHER INSTITUTE is\n"
+	.string "closed.\p"
+	.string "Because… of the weather.$"
 
 Route119_Text_DontGoNearWeatherInstitute:
-	.string "Lookout duty is surprisingly boring.\p"
-	.string "Hey, you! Please don't go near the\n"
-	.string "WEATHER INSTITUTE.$"
+	.string "They told me I'd conquer worlds.\n"
+	.string "I've been standing next to this bush\l"
+	.string "for two days.\p"
+	.string "Don't go near the INSTITUTE. Please.\n"
+	.string "I'd have to do something about it.$"
 
 Route119_Text_ThoughtFlyByCatchingBirdMons:
-	.string "I thought you FLY by catching a whole\n"
-	.string "flock of BIRD POKéMON, and then\l"
-	.string "hanging on to them somehow.\p"
-	.string "But it turns out there's an HM move\n"
-	.string "called FLY!\p"
-	.string "I wish I'd known about that a long\n"
-	.string "time ago…$"
+	.string "I thought you had to hang on to ten\n"
+	.string "birds at once if you wanted to FLY.\p"
+	.string "It turns out one is enough, if it knows\n"
+	.string "the move.\l"
+	.string "I have ten birds now. They're lovely.$"
 
 Route119_Text_TallGrassSnaresBikeTires:
 	.string "Tch…\n"

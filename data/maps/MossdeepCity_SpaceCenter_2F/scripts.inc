@@ -330,10 +330,11 @@ MossdeepCity_SpaceCenter_2F_Movement_JamesShakes:
 	step_end
 
 MossdeepCity_SpaceCenter_2F_Text_MossdeepIdealForRockets:
-	.string "WESTVILLE has mainly sunny weather,\n"
-	.string "and its winds are stable.\p"
-	.string "It's an ideal location for launching\n"
-	.string "rockets.$"
+	.string "WESTVILLE is perfect for rockets. The\n"
+	.string "weather is always exactly the same.\p"
+	.string "EXACTLY the same. Every day. At the\n"
+	.string "same time.\l"
+	.string "…Huh.$"
 
 MossdeepCity_SpaceCenter_2F_Text_WhyWouldMagmaStealRocketFuel:
 	.string "That pale man asked us to be quiet.\n"
@@ -341,10 +342,11 @@ MossdeepCity_SpaceCenter_2F_Text_WhyWouldMagmaStealRocketFuel:
 	.string "I've never been so scared in my life.$"
 
 MossdeepCity_SpaceCenter_2F_Text_WouldveLikedToBeAstronaut:
-	.string "If only I was a little younger, I would\n"
-	.string "have liked being an astronaut…\p"
-	.string "No… It's not too late!\n"
-	.string "I can and will try!$"
+	.string "I always wanted to go to space. They\n"
+	.string "told me I was too old.\p"
+	.string "Then space came to US! So who's\n"
+	.string "laughing now?\l"
+	.string "Not me. It's terrifying.$"
 
 MossdeepCity_SpaceCenter_2F_Text_MagmaCantGetAwayWithThis:
 	.string "He looked at my coffee cup, and it just\n"
@@ -352,8 +354,9 @@ MossdeepCity_SpaceCenter_2F_Text_MagmaCantGetAwayWithThis:
 	.string "Then he said “Hush,” and it broke.$"
 
 MossdeepCity_SpaceCenter_2F_Text_WishOrdinaryPeopleCouldGoIntoSpace:
-	.string "I wish ordinary people could go into\n"
-	.string "space one day…$"
+	.string "I wish ordinary people could go to\n"
+	.string "space, too.\l"
+	.string "Not only the ones who can fly.$"
 
 MossdeepCity_SpaceCenter_2F_Text_DoesMagmaWantToGoToSpace:
 	.string "Is that boy with the metal arm okay?\p"

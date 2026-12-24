@@ -358,13 +358,11 @@ LavaridgeTown_Text_EverySoOftenEggFoundAtDayCare:
 	.string "Or at least that's how the rumor goes.$"
 
 LavaridgeTown_Text_HotSpringsNeverRunDry:
-	.string "We draw as much hot water as we need,\n"
-	.string "and yet the hot springs never run dry.\p"
-	.string "Isn't it magical?\p"
-	.string "These hot springs appear near active\n"
-	.string "volcanoes. Veins of water under the\l"
-	.string "ground are heated by magma to well up\l"
-	.string "as hot springs.$"
+	.string "No matter how much we take, the hot\n"
+	.string "springs never run dry.\p"
+	.string "It's the volcano that heats the water.\n"
+	.string "Lately it's been a bit warmer than I'd\l"
+	.string "like.$"
 
 LavaridgeTown_Text_PokemonNippedBackside:
 	.string "Being buried in this hot sand is…\n"
@@ -374,9 +372,10 @@ LavaridgeTown_Text_PokemonNippedBackside:
 	.string "A POKéMON nipped my backside!$"
 
 LavaridgeTown_Text_OhYouLikeHotSprings:
-	.string "Oh, you like hot springs, do you?\p"
-	.string "That's surprising for one as young\n"
-	.string "as you.$"
+	.string "Oh, you like hot springs, do you?\n"
+	.string "You're young, but you've got the\l"
+	.string "shoulders of somebody carrying a lot.\p"
+	.string "Get in. It can wait ten minutes.$"
 
 LavaridgeTown_Text_BatheInHotSpringsEveryDay:
 	.string "I bathe in the hot springs every day.\p"
@@ -384,17 +383,18 @@ LavaridgeTown_Text_BatheInHotSpringsEveryDay:
 	.string "Then he says “We like her.” Weird.$"
 
 LavaridgeTown_Text_IfPokemonInHotSprings:
-	.string "If people put POKéMON in hot springs,\n"
-	.string "it might be seriously strange.\p"
-	.string "Why, it might be an electric bath, or\n"
-	.string "a bubble bath, or even a lava bath…$"
+	.string "One time that EDDY fellow got into the\n"
+	.string "hot spring.\p"
+	.string "The water turned black, and it said\n"
+	.string "“aaaah” all by itself.\l"
+	.string "We changed the water. Twice.$"
 
 LavaridgeTown_Text_HotSpringsClaims:
-	.string "They're claiming that these hot springs\n"
-	.string "are good for calming nervous tension,\l"
-	.string "relieving aching muscles, solving\l"
-	.string "romantic problems, and attracting\l"
-	.string "money…$"
+	.string "They say these springs cure sore\n"
+	.string "muscles, broken hearts and bad dreams.\p"
+	.string "I've had the same dream for a week. A\n"
+	.string "hand, and six lights.\l"
+	.string "So I'm staying in a bit longer.$"
 
 LavaridgeTown_Text_TownSign:
 	.string "FRISCO SPRINGS\p"

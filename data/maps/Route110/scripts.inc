@@ -740,20 +740,26 @@ Route110_Movement_BirchExit4:
 	step_end
 
 Route110_Text_WeCantTalkAboutAquaActivities:
-	.string "BLACK HAND's activities…\n"
-	.string "We can't talk about them yet.$"
+	.string "We don't talk to natives about the\n"
+	.string "BLACK HAND's work.\p"
+	.string "…You're a native, aren't you?\n"
+	.string "Then I've already said too much.$"
 
 Route110_Text_KickUpARuckus:
-	.string "I want to get going to HARBOURTON and\n"
-	.string "kick up a ruckus!$"
+	.string "Why must we walk to HARBOURTON? We\n"
+	.string "crossed the STARS to get here!\p"
+	.string "Walking. On feet. What a planet.$"
 
 Route110_Text_MyFirstJobInAqua:
-	.string "This is my first job after joining\n"
-	.string "BLACK HAND. It's a little scary.$"
+	.string "This is my first planet. I'm a little\n"
+	.string "nervous.\p"
+	.string "Is that a CYCLING ROAD? It's beautiful.$"
 
 Route110_Text_AquaActionsBringSmiles:
-	.string "BLACK HAND's actions should bring\n"
-	.string "smiles to people's faces!$"
+	.string "The general says that one day your\n"
+	.string "whole world will be calm and quiet.\p"
+	.string "He smiled when he said it. I've never\n"
+	.string "seen him smile before.$"
 
 Route110_Text_MayLetsBattle:
 	.string "JAMES: Hi, {PLAYER}{KUN}, long time no see!\p"
@@ -816,9 +822,10 @@ Route110_Text_RideBikeAtFullSpeed:
 	.string "at full speed on CYCLING ROAD?$"
 
 Route110_Text_HairStreamsBehindMe:
-	.string "How do you like the way my raven-\n"
-	.string "colored hair streams behind me?\p"
-	.string "I grew my hair out just for that.$"
+	.string "See how my hair streams behind me? It\n"
+	.string "took me six years to grow it.\p"
+	.string "One of those flying men passed over me\n"
+	.string "and ruined it in a second.$"
 
 Route110_Text_YouGotBikeFromRydel:
 	.string "Oh, hey, you got that BIKE from RYDEL!\p"
@@ -838,9 +845,11 @@ Route110_Text_YouGotBikeFromRydel:
 	.string "the place--it's good advertising!$"
 
 Route110_Text_TwoRoads:
-	.string "The two roads, one above, one below…\p"
-	.string "A road each for people and POKéMON.\n"
-	.string "Perhaps that is right and fair.$"
+	.string "Two roads, one above and one below.\n"
+	.string "The one above is fast. The one below\l"
+	.string "has POKéMON in it.\p"
+	.string "Heroes always seem to pick the hard\n"
+	.string "one. Funny, isn't it?$"
 
 Route110_Text_WalkOnTheLowRoad:
 	.string "I don't have a BIKE, so I'll take\n"
@@ -921,11 +930,10 @@ Route110_Text_CyclingRoadSign:
 	.string "SEASIDE CYCLING ROAD$"
 
 Route110_Text_AquaWasHere:
-	.string "“BLACK HAND was here!”\p"
-	.string "Someone painted that onto this sign,\n"
-	.string "but then someone else painted over it.\p"
-	.string "“BLACK HAND rules!” is what it\n"
-	.string "says now.$"
+	.string "“THE BLACK HAND IS WATCHING.” Someone\n"
+	.string "painted that over the sign.\p"
+	.string "Under it, someone else has written:\n"
+	.string "“Then watch me ride my BIKE!”$"
 
 Route110_Text_Route103Sign:
 	.string "ROUTE 110\n"

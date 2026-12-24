@@ -28,15 +28,14 @@ Route116_TunnelersRestHouse_EventScript_TunnelOpened::
 	end
 
 Route116_TunnelersRestHouse_Text_WeHadToStopBoring:
-	.string "That RUSTURF TUNNEL there…\p"
-	.string "At first, we had a huge work crew boring\n"
-	.string "through rock with the latest machinery.\l"
-	.string "But, we had to stop.\p"
-	.string "It turns out that we would have had\n"
-	.string "a negative effect on wild POKéMON in\l"
-	.string "the area.\p"
-	.string "So, we've got nothing to do but loll\n"
-	.string "around here doing nothing.$"
+	.string "We were digging RUSTURF TUNNEL with\n"
+	.string "the best machines there are.\p"
+	.string "Then our drill stopped by itself. It\n"
+	.string "just stopped, like something was\l"
+	.string "holding it.\p"
+	.string "It turned out we were scaring the wild\n"
+	.string "POKéMON, so we packed up.\l"
+	.string "That's what we tell people, anyway.$"
 
 Route116_TunnelersRestHouse_Text_ManDiggingHisWayToVerdanturf:
 	.string "There's a man digging his way to\n"

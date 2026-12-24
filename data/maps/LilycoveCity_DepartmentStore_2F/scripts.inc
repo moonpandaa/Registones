@@ -67,10 +67,13 @@ LilycoveCity_DepartmentStore_2F_Text_LearnToUseItemsProperly:
 	.string "That's basic, really.$"
 
 LilycoveCity_DepartmentStore_2F_Text_GoodGiftForHusband:
-	.string "My husband is waiting at home.\n"
-	.string "What would make a good gift for him?$"
+	.string "What do you buy for a husband who can\n"
+	.string "walk through walls?\l"
+	.string "Not a door, I suppose.$"
 
 LilycoveCity_DepartmentStore_2F_Text_StockUpOnItems:
-	.string "I'm leaving on a long journey soon.\n"
-	.string "I need to stock up on items.$"
+	.string "I'm stocking up before I go after the\n"
+	.string "BLACKLIST.\p"
+	.string "My plan is to buy so many POTIONS that\n"
+	.string "they get bored and give up.$"
 

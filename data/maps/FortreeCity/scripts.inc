@@ -124,13 +124,11 @@ FortreeCity_Movement_KecleonFlee:
 	step_end
 
 FortreeCity_Text_SawGiganticPokemonInSky:
-	.string "No one believes me, but I saw this\n"
-	.string "gigantic POKéMON in the sky.\p"
-	.string "It seemed to squirm as it flew toward\n"
-	.string "ROUTE 131.\p"
-	.string "By the way… Sniff…\n"
-	.string "Um… You, uh…smell singed.\p"
-	.string "Were you at a volcano or something?$"
+	.string "No one believes me, but I saw a giant\n"
+	.string "green POKéMON in the sky!\l"
+	.string "It flew off toward ROUTE 131.\p"
+	.string "SCHMIDT's men wrote my name down when\n"
+	.string "I told them. Why would they do that?$"
 
 FortreeCity_Text_SomethingBlockingGym:
 	.string "I want to go to the STRONGHOLD, but\n"
@@ -143,18 +141,18 @@ FortreeCity_Text_ThisTimeIllBeatWinona:
 	.string "with me. This time, I'll beat SCHMIDT.$"
 
 FortreeCity_Text_TreesGrowByDrinkingRainwater:
-	.string "The ground absorbs rainwater, and\n"
-	.string "trees grow by drinking that water…\p"
-	.string "Our ALPENWALD exists because\n"
-	.string "there's both water and soil.$"
+	.string "These trees were here before all of us,\n"
+	.string "and they'll be here after us.\p"
+	.string "After SCHMIDT, too.\n"
+	.string "I like to tell them that when nobody's\l"
+	.string "listening.$"
 
 FortreeCity_Text_EveryoneHealthyAndLively:
-	.string "The CITY consists of homes built on\n"
-	.string "trees.\p"
-	.string "Perhaps because of that lifestyle,\n"
-	.string "everyone is healthy and lively.\p"
-	.string "Why, even myself--I feel as if I've\n"
-	.string "grown thirty years younger.$"
+	.string "We build our homes in the trees. It\n"
+	.string "keeps us young!\p"
+	.string "It also means you can always hear who's\n"
+	.string "coming up the ladder.\l"
+	.string "That's useful these days.$"
 
 FortreeCity_Text_BugPokemonComeThroughWindow:
 	.string "Something with black wings sat\n"
@@ -185,8 +183,9 @@ FortreeCity_Text_UsedDevonScopePokemonFled:
 
 FortreeCity_Text_CitySign:
 	.string "ALPENWALD\n"
-	.string "“The treetop city that frolics with\l"
-	.string "nature.”$"
+	.string "“The town in the treetops.”\p"
+	.string "There's a poster over the rest: “ORDER\n"
+	.string "IS BEAUTIFUL.”$"
 
 FortreeCity_Text_GymSign:
 	.string "SCHMIDT's STRONGHOLD\n"

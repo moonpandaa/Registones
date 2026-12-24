@@ -640,8 +640,10 @@ MauvilleCity_Text_AllSortsOfPeopleComeThrough:
 
 MauvilleCity_Text_RydelVeryGenerous:
 	.string "Have you been to RYDEL'S CYCLES yet?\p"
-	.string "RYDEL, the owner, is a very generous\n"
-	.string "man.$"
+	.string "RYDEL gives BIKES away to anyone with\n"
+	.string "somewhere to go.\l"
+	.string "Nobody has the heart to tell him that\l"
+	.string "isn't a business.$"
 
 MauvilleCity_Text_PokemonCanJumpYouOnBike:
 	.string "There's sand in my shoes. There's\n"
@@ -652,7 +654,8 @@ MauvilleCity_Text_PokemonCanJumpYouOnBike:
 
 MauvilleCity_Text_CitySign:
 	.string "QUEEN CITY\n"
-	.string "“The city that never sleeps!”$"
+	.string "“The city that never sleeps.”\l"
+	.string "Somebody added: “Too much sand.”$"
 
 MauvilleCity_Text_GymSign:
 	.string "FLINT's HIDEOUT\n"

@@ -725,11 +725,11 @@ PetalburgCity_Text_ThisIsGymSign:
 	.string "themselves.$"
 
 PetalburgCity_Text_WaterReflection:
-	.string "My face is reflected in the water.\p"
-	.string "It's a shining grin full of hope…\p"
-	.string "Or it could be a look of somber silence\n"
-	.string "struggling with fear…\p"
-	.string "What do you see reflected in your face?$"
+	.string "I look in the water and I see my face.\n"
+	.string "That's how I know I'm still me.\p"
+	.string "In this town, that's worth checking.\n"
+	.string "Some people here have a few too many\l"
+	.string "arms.$"
 
 PetalburgCity_Text_FullPartyExplanation:
 	.string "My brother drew every hero in TITAN\n"
@@ -747,24 +747,27 @@ PetalburgCity_Text_GymSign:
 
 PetalburgCity_Text_CitySign:
 	.string "OCTAVIA\n"
-	.string "“Where people mingle with nature.”$"
+	.string "“A quiet harbor. Please ignore the\l"
+	.string "humming.”$"
 
 PetalburgCity_Text_WallyHouseSign:
 	.string "WALLY'S HOUSE$"
 
 PetalburgCity_Text_AreYouATrainer:
-	.string "Excuse me!\p"
-	.string "Let me guess, from the way you're\n"
-	.string "dressed, are you a POKéMON TRAINER?$"
+	.string "Excuse me!\n"
+	.string "Let me guess, from the way you look at\l"
+	.string "me… You're a TRAINER?$"
 
 PetalburgCity_Text_WellMaybeNot:
 	.string "… … … … … …\p"
-	.string "Well, maybe not.\n"
-	.string "Your clothes aren't all that dirty.\p"
-	.string "You're either a rookie TRAINER,\n"
-	.string "or maybe you're just an ordinary kid.$"
+	.string "Hm, maybe not. Your clothes are far too\n"
+	.string "clean.\p"
+	.string "You're either just starting out, or\n"
+	.string "you're a very tidy hero.$"
 
 PetalburgCity_Text_ImLookingForTalentedTrainers:
-	.string "I'm roaming the land in search of\n"
-	.string "talented TRAINERS.\p"
-	.string "I'm sorry to have taken your time.$"
+	.string "I travel around looking for the next\n"
+	.string "big name.\l"
+	.string "Someone who can shake up the\l"
+	.string "BLACKLIST.\p"
+	.string "Sorry to have kept you!$"

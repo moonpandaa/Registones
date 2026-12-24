@@ -962,12 +962,12 @@ LittlerootTown_Text_BirchSpendsDaysInLab:
 
 LittlerootTown_Text_IfYouGoInGrassPokemonWillJumpOut:
 	.string "Um, um, um!\p"
-	.string "If you go outside and go in the grass,\n"
-	.string "wild POKéMON will jump out!$"
+	.string "The wild POKéMON are acting all funny!\n"
+	.string "They walk into trees!$"
 
 LittlerootTown_Text_DangerousIfYouDontHavePokemon:
-	.string "It's dangerous if you don't have\n"
-	.string "your own POKéMON.$"
+	.string "Don't go in the grass without a\n"
+	.string "POKéMON. Not even heroes do that.$"
 
 LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 	.string "Um, hi!\p"
@@ -978,16 +978,18 @@ LittlerootTown_Text_CanYouGoSeeWhatsHappening:
 	.string "I'm too small to blow things up.$"
 
 LittlerootTown_Text_YouSavedBirch:
-	.string "You saved DR. RICHARDS!\n"
-	.string "I'm so glad!$"
+	.string "Something went BOOM in the LAB! Was\n"
+	.string "that you? That was so cool!$"
 
 LittlerootTown_Text_GoodLuckCatchingPokemon:
-	.string "Are you going to catch POKéMON?\n"
-	.string "Good luck!$"
+	.string "Are you going to be a hero?\n"
+	.string "Can I be your sidekick? I'm very good\l"
+	.string "at hiding.$"
 
 LittlerootTown_Text_TownSign:
 	.string "BROOKLET TOWN\n"
-	.string "“A town that can't be shaded any hue.”$"
+	.string "“Every big story starts in a small\l"
+	.string "town.”$"
 
 LittlerootTown_Text_ProfBirchsLab:
 	.string "DR. RICHARDS'S POKéMON LAB$"

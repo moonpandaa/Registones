@@ -251,24 +251,27 @@ SlateportCity_OceanicMuseum_1F_Text_OurBossIsntHere:
 	.string "wish you had stayed home.$"
 
 SlateportCity_OceanicMuseum_1F_Text_WouldStuffHereMakeMeRich:
-	.string "If I ripped off the stuff here,\n"
-	.string "would it make me rich?$"
+	.string "On my world, a shell like this would buy\n"
+	.string "you a moon.\l"
+	.string "Here it's a paperweight.$"
 
 SlateportCity_OceanicMuseum_1F_Text_CanLearnForNefariousDeeds:
-	.string "What I learn here, I can put to use on\n"
-	.string "nefarious deeds…$"
+	.string "I'm learning about your planet, so I\n"
+	.string "know which parts I'll miss.$"
 
 SlateportCity_OceanicMuseum_1F_Text_RustboroBungled:
 	.string "If our goons didn't bungle things\n"
 	.string "in EXPO CITY, we wouldn't be here!$"
 
 SlateportCity_OceanicMuseum_1F_Text_DidntHaveMoney:
-	.string "I didn't have ¥50, so it took a long\n"
-	.string "time getting by the receptionist.$"
+	.string "The lady at the front wanted ¥50. I\n"
+	.string "don't have ¥50. I have a laser spear.\p"
+	.string "She said I could owe her.$"
 
 SlateportCity_OceanicMuseum_1F_Text_LearnAboutSeaForBattling:
-	.string "I want to learn about the sea and\n"
-	.string "use that knowledge for battling.$"
+	.string "So much water… And you just leave it\n"
+	.string "lying around?\l"
+	.string "Anybody could take it!$"
 
 SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel:
 	.string "I get all giddy and gooey when\n"
@@ -277,10 +280,11 @@ SlateportCity_OceanicMuseum_1F_Text_SternIsRoleModel:
 	.string "one role model!$"
 
 SlateportCity_OceanicMuseum_1F_Text_MustBePokemonWeDontKnow:
-	.string "The sea is vast without end, and\n"
-	.string "infinitely deep…\p"
-	.string "There must be many POKéMON that\n"
-	.string "we don't know about.$"
+	.string "The sea is so deep that nobody has\n"
+	.string "ever seen all of it.\p"
+	.string "There could be POKéMON down there. Or\n"
+	.string "people.\l"
+	.string "Or people who hate us.$"
 
 SlateportCity_OceanicMuseum_1F_Text_WantSeaPokemon:
 	.string "I want a sea POKéMON.\p"

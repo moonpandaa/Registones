@@ -68,9 +68,10 @@ FortreeCity_House1_Text_GoingToMakeVolbeatStrong:
 	.string "Up here in the trees, nobody does.$"
 
 FortreeCity_House1_Text_TradingMemoriesWithOthers:
-	.string "Trading POKéMON with others…\p"
-	.string "It's as if you're trading your own\n"
-	.string "memories with other people.$"
+	.string "When you trade a POKéMON, you give\n"
+	.string "away a little piece of your life.\p"
+	.string "So choose somebody who'll take care of\n"
+	.string "it.$"
 
 FortreeCity_House1_Text_Zigzagoon:
 	.string "ZIGZAGOON: Gumomoh?$"

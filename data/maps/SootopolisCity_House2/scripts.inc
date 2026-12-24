@@ -19,16 +19,18 @@ SootopolisCity_House2_EventScript_DontKnowAboutOrbs::
 	return
 
 SootopolisCity_House2_Text_DidYouKnowAboutMtPyreOrbs:
-	.string "MT. VOR…\p"
-	.string "At its peak are two orbs placed side\n"
-	.string "by side. Did you know?$"
+	.string "MT. VOR…\n"
+	.string "Do you know what people see in the still\l"
+	.string "water at the top?$"
 
 SootopolisCity_House2_Text_YesTwoOrbsSideBySide:
-	.string "Yes, two orbs side by side…\p"
-	.string "The sight of them together…\n"
-	.string "It is somehow soothing…$"
+	.string "Then you know. They see the ones\n"
+	.string "they've lost.\p"
+	.string "I went once. I didn't stay long. If I\n"
+	.string "had, I never would have left.$"
 
 SootopolisCity_House2_Text_OughtToVisitAndSee:
-	.string "Is that so?\n"
-	.string "Perhaps you ought to visit and see…$"
+	.string "No? Go one day. But go with somebody,\n"
+	.string "and promise each other you'll come back\l"
+	.string "down.$"
 

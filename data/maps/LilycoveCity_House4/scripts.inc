@@ -17,7 +17,8 @@ LilycoveCity_House4_Text_MysteriesAtBottomOfSea:
 	.string "much.$"
 
 LilycoveCity_House4_Text_UnderwaterTrenchMossdeepSootopolis:
-	.string "There's a deep underwater trench\n"
+	.string "There's a deep trench under the sea\n"
 	.string "between WESTVILLE and EISEN CITY.\p"
-	.string "That's what someone told me, anyway.$"
+	.string "They say it wasn't always there.\n"
+	.string "Somebody MOVED something.$"
 

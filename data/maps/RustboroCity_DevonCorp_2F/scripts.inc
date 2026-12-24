@@ -269,9 +269,11 @@ RustboroCity_DevonCorp_2F_EventScript_WorkOnNext::
 	end
 
 RustboroCity_DevonCorp_2F_Text_DeviceForTalkingToPokemon:
-	.string "We're developing a device for talking\n"
-	.string "with POKéMON.\p"
-	.string "But we haven't had much success…$"
+	.string "We're building a machine that lets you\n"
+	.string "talk with POKéMON.\p"
+	.string "It works, actually. We just keep\n"
+	.string "turning it off.\l"
+	.string "The TAILLOW outside is very rude.$"
 
 RustboroCity_DevonCorp_2F_Text_DevelopingNewBalls:
 	.string "I'm developing new kinds of\n"
@@ -307,10 +309,11 @@ RustboroCity_DevonCorp_2F_Text_WowThatsAPokenav:
 	.string "trying the POKéNAV out.$"
 
 RustboroCity_DevonCorp_2F_Text_DeviceToVisualizePokemonDreams:
-	.string "I'm trying to develop a device that\n"
-	.string "visually reproduces the dreams of\l"
-	.string "POKéMON…\p"
-	.string "But it's not going well.$"
+	.string "I'm building a machine that shows you\n"
+	.string "what POKéMON dream about.\p"
+	.string "Since the night the sky lit up, they all\n"
+	.string "dream the same thing.\p"
+	.string "A hand.$"
 
 RustboroCity_DevonCorp_2F_Text_DevelopDeviceToResurrectFossils:
 	.string "I've been trying to develop a device\n"
@@ -369,15 +372,14 @@ RustboroCity_DevonCorp_2F_Text_TooManyPokemon:
 	.string "You have no room for this one.$"
 
 RustboroCity_DevonCorp_2F_Text_DevelopNewPokenavFeature:
-	.string "I'm trying to develop a new feature\n"
-	.string "for the POKéNAV…\p"
-	.string "But it's not going well.$"
+	.string "I'm working on a new feature for the\n"
+	.string "POKéNAV. It warns you when trouble is\l"
+	.string "near.\p"
+	.string "It hasn't stopped beeping since I\n"
+	.string "switched it on.$"
 
 RustboroCity_DevonCorp_2F_Text_WhatToWorkOnNext:
-	.string "Well, now what shall I work on\n"
-	.string "developing next?\p"
-	.string "Our company allows us to make our\n"
-	.string "inspirations into reality.\p"
-	.string "One couldn't ask for a better\n"
-	.string "environment as an engineer.$"
+	.string "What should I build next? MR. TONY says\n"
+	.string "we can build anything we dream of.\p"
+	.string "I dream of a day off.$"
 

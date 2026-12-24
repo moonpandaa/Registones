@@ -10,17 +10,16 @@ SootopolisCity_House7_EventScript_PokefanF::
 	end
 
 SootopolisCity_House7_Text_CityFromEruptedVolcano:
-	.string "An underwater volcano erupted and\n"
-	.string "forced itself up from the depths.\p"
-	.string "Its crater emerged from the sea and\n"
-	.string "became filled with rainwater.\p"
-	.string "That's how EISEN CITY came into\n"
-	.string "being.$"
+	.string "A volcano rose out of the sea, and rain\n"
+	.string "filled it up. That's how EISEN CITY was\l"
+	.string "born.\p"
+	.string "And then MAGNUS put a roof of steel on\n"
+	.string "everything he liked.$"
 
 SootopolisCity_House7_Text_CaveMadeToKeepSomething:
-	.string "The cave that links EISEN CITY and\n"
-	.string "the outside world…\p"
-	.string "It seems as if the cave was made to\n"
-	.string "keep something from getting out.\p"
-	.string "Or am I just imagining things?$"
+	.string "That cave between us and the outside…\n"
+	.string "I don't think it was made to let people\l"
+	.string "in.\p"
+	.string "I think it was made to keep something\n"
+	.string "from getting out.$"
 

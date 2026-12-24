@@ -24,6 +24,6 @@ LilycoveCity_House2_Text_NotAwakeYetHaveThis:
 	.string "You can have this…$"
 
 LilycoveCity_House2_Text_SleepIsEssential:
-	.string "Yawn…\p"
-	.string "Sleep is essential for good health…\n"
-	.string "Sleep and regain health…$"
+	.string "Yawn…\n"
+	.string "Sleep is very important. Whole armies\l"
+	.string "have lost because they didn't nap.$"

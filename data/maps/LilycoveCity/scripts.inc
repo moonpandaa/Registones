@@ -627,16 +627,20 @@ LilycoveCity_Text_ImArtDealer:
 	.string "whole floor of them. In a SCHOOL!$"
 
 LilycoveCity_Text_SeaRemainsForeverYoung:
-	.string "Even as we grow old and wrinkled,\n"
-	.string "the sea remains forever young with\l"
-	.string "the vivid brilliance of life…\p"
-	.string "Fwohoho fwohohohoho…$"
+	.string "We get old and wrinkled, but the sea\n"
+	.string "never does.\p"
+	.string "Heroes come and go. Villains, too. I've\n"
+	.string "waved at all of them from this very\l"
+	.string "spot.\l"
+	.string "Fwohohoho…$"
 
 LilycoveCity_Text_SixtyYearsAgoHusbandProposed:
-	.string "It was sixty years ago that my husband\n"
-	.string "proposed to me here.\l"
-	.string "The sea remains as beautiful as ever.\p"
-	.string "Mufufufu mufufufufufu…$"
+	.string "My husband proposed to me here, sixty\n"
+	.string "years ago.\p"
+	.string "A giant robot was walking through the\n"
+	.string "bay at the time. He said: “Marry me, just\l"
+	.string "in case.”\l"
+	.string "Mufufufu…$"
 
 LilycoveCity_Text_TeamAquaRenovatedCavern:
 	.string "I've fished that cove for fifty years.\n"
@@ -651,9 +655,9 @@ LilycoveCity_Text_TeamAquaLotGoneForGood:
 	.string "at once. Good.$"
 
 LilycoveCity_Text_CitySign:
-	.string "SALEM CITY\p"
-	.string "“Where the land ends and the\n"
-	.string "sea begins.”$"
+	.string "SALEM CITY\n"
+	.string "“Where the land ends and the strange\l"
+	.string "begins.”$"
 
 LilycoveCity_Text_ContestHallSign:
 	.string "POKéMON CONTEST HALL\n"
@@ -719,29 +723,28 @@ LilycoveCity_Text_ExplainBerryBlender:
 	.string "its condition will improve by a lot.$"
 
 LilycoveCity_Text_HeardTowerCalledSkyPillar:
-	.string "I heard there's a tower somewhere out\n"
-	.string "on the sea routes.\p"
-	.string "It's called the SKY PILLAR, I hear.$"
+	.string "There's a tower far out at sea. The SKY\n"
+	.string "PILLAR.\p"
+	.string "Sailors say it wasn't built to climb up.\n"
+	.string "It was built so something could climb\l"
+	.string "DOWN.$"
 
 LilycoveCity_Text_SawTallTowerOnRoute131:
-	.string "I saw this tall tower somewhere\n"
-	.string "around ROUTE 131.\p"
-	.string "Could that possibly be…?$"
+	.string "I saw it! A tall tower, out near ROUTE\n"
+	.string "131!\l"
+	.string "There was a light at the top, like\l"
+	.string "someone was home.$"
 
 LilycoveCity_Text_JustArrivedAndSawRarePokemon:
-	.string "We just arrived here on our\n"
-	.string "honeymoon vacation.\p"
-	.string "We happened to see a DRAGON-type\n"
-	.string "POKéMON flying way up in the sky.\p"
-	.string "Do cool POKéMON like that live in\n"
-	.string "the TITAN region?$"
+	.string "We just got here for our honeymoon, and\n"
+	.string "we've already seen a dragon, a flying\l"
+	.string "man and a talking tree.\p"
+	.string "Is it always like this in TITAN?$"
 
 LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
-	.string "On our honeymoon, we vowed to see as\n"
-	.string "many rare POKéMON as we can.\p"
-	.string "So we were delighted to see a rare\n"
-	.string "POKéMON as soon as we arrived.\p"
-	.string "I mean, we are totally happy!$"
+	.string "We promised to see something new every\n"
+	.string "day of our honeymoon.\p"
+	.string "It's day two, and I'd like a day off.$"
 
 LilycoveCity_Text_SomethingLanded:
 	.string "Something just hit the road!\p"

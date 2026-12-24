@@ -142,13 +142,15 @@ LilycoveCity_DepartmentStore_5F_EventScript_LittleGirl::
 	end
 
 LilycoveCity_DepartmentStore_5F_Text_PlaceFullOfCuteDolls:
-	.string "This place is full of cute DOLLS.\p"
-	.string "I should buy some for me, instead of\n"
-	.string "just for my children.$"
+	.string "Look at all these DOLLS!\n"
+	.string "They're for my children.\l"
+	.string "…\p"
+	.string "I don't have any children.$"
 
 LilycoveCity_DepartmentStore_5F_Text_GettingDollInsteadOfPokemon:
-	.string "I'm not big enough to raise POKéMON,\n"
-	.string "so I'm getting a cute DOLL instead.$"
+	.string "I'm too little for a POKéMON, so I'm\n"
+	.string "getting a DOLL.\p"
+	.string "I'm going to teach it to fight crime.$"
 
 LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere:
 	.string "They sell many cute MATS here.\p"
@@ -156,5 +158,5 @@ LilycoveCity_DepartmentStore_5F_Text_SellManyCuteMatsHere:
 	.string "Maybe I'll buy them all…$"
 
 LilycoveCity_DepartmentStore_5F_Text_ClosedRooftopForWeather:
-	.string "I think they closed the rooftop\n"
-	.string "because the weather is wild today.$"
+	.string "They closed the rooftop. The sky is\n"
+	.string "doing something it shouldn't.$"

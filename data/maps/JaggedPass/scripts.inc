@@ -225,25 +225,23 @@ JaggedPass_Text_EthanPostRematch:
 	.string "in QUEEN CITY…$"
 
 JaggedPass_Text_GruntIntro:
-	.string "Wah!\n"
-	.string "What are you doing here?\p"
-	.string "What am I doing in a place like this?\p"
-	.string "What business is it of yours?$"
+	.string "Wah! A native!\n"
+	.string "I was, um, admiring this rock.\p"
+	.string "It's a normal rock. There is nothing\n"
+	.string "behind it. Why are you looking behind\l"
+	.string "it?!$"
 
 JaggedPass_Text_GruntDefeat:
-	.string "Urrrgh…\p"
-	.string "I should've ducked into our HIDEOUT\n"
-	.string "right away…$"
+	.string "Should've… stayed… behind the rock…$"
 
 JaggedPass_Text_GoWhereverYouWant:
-	.string "Okay, oh-kay!\n"
-	.string "I admit it--you're strong!\p"
-	.string "Don't worry about me.\n"
-	.string "Go wherever you want!$"
+	.string "All right, all right! You win! Go wherever\n"
+	.string "you like!\p"
+	.string "But if PROXY asks, there were ten of\n"
+	.string "you.$"
 
 JaggedPass_Text_BoulderShakingInResponseToEmblem:
-	.string "Oh! This boulder is shaking in response\n"
-	.string "to the MAGMA EMBLEM!$"
+	.string "Oh! The boulder is shaking!$"
 
 JaggedPass_Text_JulioIntro:
 	.string "Aiyeeh! It's awfully scary to shoot\n"

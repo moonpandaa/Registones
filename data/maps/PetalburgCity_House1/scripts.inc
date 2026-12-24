@@ -19,14 +19,11 @@ PetalburgCity_House1_Text_TravelingIsWonderful:
 	.string "something that hadn't happened yet.$"
 
 PetalburgCity_House1_Text_GoOnAdventure:
-	.string "Sigh…\p"
-	.string "I wish I could go on an adventure\n"
-	.string "with some POKéMON…\p"
-	.string "Crawl through some damp grass…\n"
-	.string "Climb rocky, rugged mountains…\p"
-	.string "Cross the raging seas…\n"
-	.string "Wander about in dark caves…\p"
-	.string "And, sometimes, even get a little\n"
-	.string "homesick…\p"
-	.string "It must be fabulous to travel!$"
+	.string "Sigh…\n"
+	.string "I wish I could go on an adventure.\p"
+	.string "Sleep in wet grass. Run from a cave\n"
+	.string "that's falling down. Eat cold beans\l"
+	.string "under the stars.\p"
+	.string "You look tired, though. Is it not fun?\n"
+	.string "Don't tell me. I want to keep dreaming.$"
 

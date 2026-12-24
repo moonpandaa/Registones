@@ -28,8 +28,9 @@ PacifidlogTown_PokemonCenter_1F_EventScript_OldMan::
 	end
 
 PacifidlogTown_PokemonCenter_1F_Text_WhatColorTrainerCard:
-	.string "What color is your TRAINER CARD?\n"
-	.string "Mine's copper!$"
+	.string "Which BLACKLIST picture is on your\n"
+	.string "TRAINER CARD?\l"
+	.string "Mine's still empty. ERIK sat on me.$"
 
 PacifidlogTown_PokemonCenter_1F_Text_OnColonyOfCorsola:
 	.string "ATLANTIS floats on top of\n"

@@ -445,17 +445,19 @@ PetalburgWoods_Text_IveBeenTrainingHard:
 	.string "So, I've been training hard.$"
 
 PetalburgWoods_Text_StayOutOfTallGrass:
-	.string "Yo, there!\n"
-	.string "Your POKéMON doing okay?\p"
-	.string "If your POKéMON are weak and you want\n"
-	.string "to avoid battles, you should stay out\l"
-	.string "of tall grass.$"
+	.string "Yo! Are your POKéMON holding up?\p"
+	.string "If they're hurting, stay out of the tall\n"
+	.string "grass. There's no shame in walking\l"
+	.string "around it.\p"
+	.string "The BLACK HAND doesn't care about\n"
+	.string "grass, though. They just walk over it.$"
 
 PetalburgWoods_Text_HiddenItemsExplanation:
-	.string "Sometimes, there are things on the\n"
-	.string "ground even if you can't see them.\p"
-	.string "That's why I always check where I'm\n"
-	.string "walking.$"
+	.string "People drop things when they run. And\n"
+	.string "lately, lots of people have been\l"
+	.string "running.\p"
+	.string "I always check where I'm walking. You\n"
+	.string "wouldn't believe what I've found.$"
 
 PetalburgWoods_Text_TryUsingThisItem:
 	.string "Oh, neat! That's the MASK from\n"

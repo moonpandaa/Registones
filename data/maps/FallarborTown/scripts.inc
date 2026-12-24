@@ -144,7 +144,8 @@ FallarborTown_Text_BattleTentSign:
 
 FallarborTown_Text_TownSign:
 	.string "ZANDAHR\n"
-	.string "“A farm community with small gardens.”$"
+	.string "“A farm town with small gardens.”\p"
+	.string "Somebody still waters the flowers.$"
 
 FallarborTown_Text_MoveTutorSign:
 	.string "MOVE TUTOR'S HOUSE\n"

@@ -300,12 +300,12 @@ MossdeepCity_SpaceCenter_1F_Text_HaywireButSuccessfulLaunchNumber:
 	.string "That's successful launch no. {STR_VAR_1}!$"
 
 MossdeepCity_SpaceCenter_1F_Text_RocketLaunchDemandsPerfection:
-	.string "A rocket launch demands perfection.\n"
-	.string "Not even a 1% margin of error is allowed.\p"
-	.string "Even if it's 99% okay, the whole thing\n"
-	.string "is useless if 1% happens to be no good.\p"
-	.string "Despite that, we never stop trying.\n"
-	.string "Why? It's a dream that never ends.$"
+	.string "A rocket has to be perfect. 99% isn't\n"
+	.string "good enough. One loose screw and it's\l"
+	.string "over.\p"
+	.string "And still we try. Because somewhere up\n"
+	.string "there, somebody is looking back at us.\l"
+	.string "Let's hope they're nice.$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaHaveSightsOnSpaceCenter:
 	.string "They turned our dish around!\p"
@@ -318,8 +318,10 @@ MossdeepCity_SpaceCenter_1F_Text_FoundThisYouCanHaveIt:
 	.string "I don't need it, so you can have it.$"
 
 MossdeepCity_SpaceCenter_1F_Text_HoennFamousForMeteorShowers:
-	.string "The TITAN region has been famous for \n"
-	.string "its meteor showers for a long time.$"
+	.string "TITAN has always been famous for its\n"
+	.string "falling stars.\p"
+	.string "But a falling star shouldn't slow down\n"
+	.string "before it lands.$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaCantStealFuelTakeThis:
 	.string "Those black cloaks walked right past me\n"
@@ -343,9 +345,10 @@ MossdeepCity_SpaceCenter_1F_Text_AquaShouldBeatMagma:
 	.string "I thought they were in the show!$"
 
 MossdeepCity_SpaceCenter_1F_Text_RocketsBoggleMyMind:
-	.string "A giant chunk of metal bursts through\n"
-	.string "the skies and flies into space…\p"
-	.string "It boggles my mind!$"
+	.string "A giant chunk of metal, flying into\n"
+	.string "space!\l"
+	.string "And then a man on a silver board goes\l"
+	.string "past it and WAVES. It boggles my mind!$"
 
 MossdeepCity_SpaceCenter_1F_Text_MagmaWantsToSpoilMyDream:
 	.string "All my life I've dreamed of meeting\n"

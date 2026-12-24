@@ -74,22 +74,25 @@ VerdanturfTown_Text_ManTryingToDigTunnel:
 	.string "the tunnel by himself!$"
 
 VerdanturfTown_Text_ManDugTunnelForLove:
-	.string "There was a man who dug a tunnel for\n"
-	.string "a lady he loved.\p"
-	.string "I don't really get it, but hey!$"
+	.string "There was a man who dug a whole tunnel\n"
+	.string "for the lady he loved.\p"
+	.string "My boyfriend won't even take out the\n"
+	.string "trash.$"
 
 VerdanturfTown_Text_AirCleanHere:
-	.string "The way the winds blow, volcanic ash\n"
-	.string "is never blown in this direction.\p"
-	.string "The air is clean and delicious here.\n"
-	.string "Living here should do wonders for even\l"
-	.string "frail and sickly people.$"
+	.string "The wind keeps the ash away from here.\n"
+	.string "The air is clean, and the nights are\l"
+	.string "quiet.\p"
+	.string "People come to CAPE TOWN to get well. I\n"
+	.string "came for a weekend. That was nine years\l"
+	.string "ago.$"
 
 VerdanturfTown_Text_MakeBattleTentDebut:
-	.string "My POKéMON and I, we've been riding\n"
-	.string "a hot winning streak.\p"
-	.string "So I decided to make my BATTLE TENT\n"
-	.string "debut in this town.$"
+	.string "My POKéMON and I are on a hot streak,\n"
+	.string "so I'm going to make my BATTLE TENT\l"
+	.string "debut!\p"
+	.string "I've even got a costume.\n"
+	.string "No, you can't see it yet.$"
 
 VerdanturfTown_Text_GuyTryingToBustThroughCave:
 	.string "Did you see the cave next to the\n"
