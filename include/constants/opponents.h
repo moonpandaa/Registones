@@ -957,6 +957,8 @@
 #define TRAINERS_COUNT                      TRAINERS_COUNT_EMERALD
 #define MAX_TRAINERS_COUNT                  MAX_TRAINERS_COUNT_EMERALD
 #endif
-#define TRAINER_PARTNER(partner)           (MAX_TRAINERS_COUNT + partner)
+// Registones: above every trainer. MAX_TRAINERS_COUNT (864) is smaller than the
+// quest trainers' numbers (880+), so LOKI used to be read as a partner.
+#define TRAINER_PARTNER(partner)           (TRAINERS_COUNT + (partner))
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H
