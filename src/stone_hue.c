@@ -943,6 +943,7 @@ void BlockSidesOfPile(void)
 // REGITIME, REGISPACE and REGIMIND wait in a dark room, and all you can see is the light around them. When you touch them
 // they show you what they really look like: as big as in a battle, with the pictures of graphics/pokemon/*/wake.png and film.png.
 #define TAG_TRUE_FORM 0x7E11
+#define TAG_WHIRLPOOL 0x7E12
 #define TRUE_FORM_SIZE (64 * 64 / 2)
 
 #define LIGHT_ASLEEP 8 // out of 32
@@ -950,6 +951,7 @@ void BlockSidesOfPile(void)
 #define FRAMES_ROAR_STARTS 24
 #define FRAMES_ROAR_FADES 128
 #define FRAMES_ROAR_ENDS 170
+#define REGIREAL_NOTHING 0xFF // only the whirlpool
 
 enum
 {
@@ -966,6 +968,7 @@ struct TrueFormStep
     s8 look; // REGIMIND: where the eye looks. The slope of its look, out of 64
     u8 wide; // REGIMIND: how far it sees to both sides. 0 = the eye is closed
     bool8 flips; // REGIREAL: every color turns into its opposite
+    bool8 whirlpool; // REGIREAL: from here on the lake spins
     u16 sound; // instead of the one below
 };
 
@@ -984,6 +987,8 @@ static const u32 sTrueFormRegitime_Gfx[] = INCGFX_U32("graphics/pokemon/regitime
 static const u32 sTrueFormRegimind_Gfx[] = INCGFX_U32("graphics/pokemon/regimind/wake.png", ".4bpp");
 static const u32 sTrueFormRegisoul_Gfx[] = INCGFX_U32("graphics/pokemon/regisoul/wake.png", ".4bpp");
 static const u32 sTrueFormRegireal_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/wake.png", ".4bpp");
+static const u32 sWhirlpool_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/whirlpool.png", ".4bpp");
+static const u16 sWhirlpool_Pal[] = INCGFX_U16("graphics/pokemon/regireal/whirlpool.png", ".gbapal");
 static const u32 sTrueFormRegispace_Gfx[] = INCGFX_U32("graphics/pokemon/regispace/film.png", ".4bpp");
 
 // The gem swings alone, then a shape holds it, and then you can see what it is
@@ -1013,15 +1018,23 @@ static const struct TrueFormStep sTrueFormStepsRegimind[] =
     {0, 0},
 };
 
-// The hand goes back under, and a mirror comes up. Something on the other side of it wants out
+// The hand goes back under and the lake begins to spin. In the middle of the whirlpool a red void tears open and grows,
+// a mirror comes up out of it, and something on the other side of the mirror bangs on it until it breaks
 static const struct TrueFormStep sTrueFormStepsRegireal[] =
 {
-    {13, 20, 14}, {14, 6, 12}, {15, 14, 10}, {0, 70, 4, .sound = SE_M_DIVE},
-    {1, 7, 4, 1, .sound = SE_M_WHIRLPOOL}, {2, 7, 4}, {3, 7, 5}, {4, 7, 5}, {5, 7, 6}, {6, 50, 6},
-    {7, 10, 6, .sound = SE_PIN}, {6, 24, 6}, {7, 40, 6, .sound = SE_PIN},
-    {8, 34, 7, 1, .sound = SE_M_HEADBUTT}, {7, 16, 7}, {8, 26, 7, 1, .sound = SE_M_HEADBUTT},
-    {9, 30, 9, 1, .sound = SE_ICE_CRACK}, {10, 34, 12, 1, .sound = SE_ICE_CRACK},
-    {11, 7, 16, 3, .flips = TRUE, .sound = SE_ICE_BREAK}, {12, 9, 16, 2, .flips = TRUE}, {13, 30, 16},
+    {0, 20, 14}, {1, 6, 12}, {2, 16, 12}, {3, 5, 11, .sound = SE_M_DIVE}, {4, 5, 11}, {5, 5, 10}, {6, 5, 10}, {7, 5, 10},
+    {REGIREAL_NOTHING, 90, 10, .whirlpool = TRUE, .sound = SE_M_WHIRLPOOL}, {REGIREAL_NOTHING, 50, 8, 1, .sound = SE_M_WHIRLPOOL},
+    {8, 5, 7, .sound = SE_M_FLAME_WHEEL2}, {REGIREAL_NOTHING, 26, 7}, {8, 5, 7}, {9, 7, 7, 1, .sound = SE_M_FLAME_WHEEL2}, {10, 5, 7}, {9, 5, 7}, {10, 16, 7},
+    {11, 6, 7, 2, .sound = SE_ICE_CRACK}, {12, 7, 7}, {13, 6, 7, 1}, {14, 14, 7}, {15, 6, 8, 2, .sound = SE_ICE_CRACK}, {16, 7, 8}, {17, 6, 8, 1}, {18, 12, 8},
+    {19, 6, 9, 3, .sound = SE_M_SELF_DESTRUCT}, {20, 6, 9, 2}, {21, 6, 9, 1}, {22, 6, 9}, {20, 6, 8}, {21, 6, 8}, {22, 6, 8}, {20, 6, 7}, {21, 6, 7},
+    {23, 7, 6, 1, .sound = SE_M_WHIRLPOOL}, {24, 7, 6}, {25, 7, 6}, {26, 7, 6}, {27, 7, 6}, {28, 7, 6}, {29, 7, 6}, {30, 7, 6}, {31, 7, 6}, {32, 7, 6},
+    {33, 7, 6}, {34, 7, 6}, {35, 7, 6}, {33, 7, 6}, {34, 7, 6}, {35, 7, 6}, {33, 7, 6}, {36, 12, 6, .sound = SE_PIN}, {34, 7, 5}, {35, 7, 5}, {33, 7, 5}, {36, 26, 5, .sound = SE_PIN},
+    {38, 5, 7, 2, .sound = SE_M_HEADBUTT}, {37, 20, 6}, {34, 7, 6}, {35, 7, 6}, {33, 7, 6}, {34, 7, 6},
+    {39, 5, 8, 2, .sound = SE_M_HEADBUTT}, {37, 14, 7}, {33, 7, 7}, {34, 7, 7},
+    {40, 5, 9, 3, .sound = SE_M_STRENGTH}, {37, 8, 8}, {38, 5, 9, 3, .sound = SE_M_HEADBUTT}, {37, 7, 8}, {39, 5, 9, 3, .sound = SE_M_HEADBUTT}, {37, 22, 7},
+    {41, 6, 11, 3, .sound = SE_ICE_CRACK}, {42, 24, 9}, {41, 5, 11, 3, .sound = SE_M_HEADBUTT}, {42, 14, 10},
+    {43, 6, 13, 4, .sound = SE_ICE_CRACK}, {44, 30, 12},
+    {45, 7, 16, 4, .flips = TRUE, .sound = SE_ICE_BREAK}, {46, 9, 16, 2, .flips = TRUE}, {47, 30, 16},
     {0, 0},
 };
 
@@ -1053,7 +1066,7 @@ static const struct TrueForm sTrueForms[] =
     {SPECIES_REGITIME, sTrueFormRegitime_Gfx, sTrueFormStepsRegitime, 36, 47, 3, SE_M_SELF_DESTRUCT, -14, 4},
     {SPECIES_REGISPACE, sTrueFormRegispace_Gfx, sTrueFormStepsRegispace, 7, 19, 3, SE_M_ROCK_THROW, 0, 7},
     {SPECIES_REGIMIND, sTrueFormRegimind_Gfx, sTrueFormStepsRegimind, 8, 9, 4, SE_M_DETECT, 0, -16},
-    {SPECIES_REGIREAL, sTrueFormRegireal_Gfx, sTrueFormStepsRegireal, 13, 17, 5, SE_ICE_CRACK, 0, 0},
+    {SPECIES_REGIREAL, sTrueFormRegireal_Gfx, sTrueFormStepsRegireal, 47, 51, 5, SE_ICE_CRACK, 0, 0},
     {SPECIES_REGISOUL, sTrueFormRegisoul_Gfx, sTrueFormStepsRegisoul, 36, 49, 4, SE_M_ROCK_THROW, 0, 2},
 };
 
@@ -1230,7 +1243,12 @@ static EWRAM_DATA u16 *sOpenWorldColors = NULL; // the world as it looked before
 
 static u32 GetPalettesAroundTrueForm(void)
 {
-    return PALETTES_ALL & ~(0x10000 << IndexOfSpritePaletteTag(TAG_TRUE_FORM));
+    u32 palettes = PALETTES_ALL & ~(0x10000 << IndexOfSpritePaletteTag(TAG_TRUE_FORM));
+    u32 whirlpool = IndexOfSpritePaletteTag(TAG_WHIRLPOOL);
+
+    if (whirlpool != 0xFF)
+        palettes &= ~(0x10000 << whirlpool);
+    return palettes;
 }
 
 // Everything but the REGI goes dark, and sometimes every color turns into its opposite
@@ -1245,6 +1263,59 @@ static void LightOpenWorld(u32 darkness, bool32 flips)
     if (flips)
         InvertPlttBuffer(GetPalettesAroundTrueForm());
 }
+
+// The whirlpool in REGIREAL's lake: two sprites next to each other. First it grows, then it keeps turning
+#define WHIRLPOOL_SIZE (2 * TRUE_FORM_SIZE)
+#define WHIRLPOOL_LOWER 15 // pixels, so that its middle is where the void opens
+#define WHIRLPOOL_TICKS 4
+#define NUM_WHIRLPOOL_GROWS 14
+#define NUM_WHIRLPOOL_TURNS 10
+
+#define sTicks   data[0]
+#define sPicture data[1]
+
+static void SpriteCB_Whirlpool(struct Sprite *sprite)
+{
+    if (++sprite->sTicks < WHIRLPOOL_TICKS)
+        return;
+    sprite->sTicks = 0;
+    if (++sprite->sPicture >= NUM_WHIRLPOOL_GROWS + NUM_WHIRLPOOL_TURNS)
+        sprite->sPicture = NUM_WHIRLPOOL_GROWS;
+    RequestSpriteCopy((const u8 *)sWhirlpool_Gfx + sprite->sPicture * WHIRLPOOL_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, WHIRLPOOL_SIZE, FALSE, 0);
+}
+
+static void CreateWhirlpool(const struct Sprite *form)
+{
+    static const struct SpriteSheet sheet = {sWhirlpool_Gfx, WHIRLPOOL_SIZE, TAG_WHIRLPOOL};
+    static const struct SpritePalette palette = {sWhirlpool_Pal, TAG_WHIRLPOOL};
+    struct SpriteTemplate template = sSpriteTemplate_TrueForm;
+    u32 i;
+
+    LoadSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(TAG_WHIRLPOOL) == 0xFFFF)
+        return;
+    if (LoadSpritePalette(&palette) == 0xFF)
+    {
+        FreeSpriteTilesByTag(TAG_WHIRLPOOL);
+        return;
+    }
+    template.tileTag = template.paletteTag = TAG_WHIRLPOOL;
+    for (i = 0; i < 2; i++)
+    {
+        u32 spriteId = CreateSprite(&template, form->x + (i == 0 ? -32 : 32), form->y + WHIRLPOOL_LOWER, 0xF2);
+
+        if (spriteId == MAX_SPRITES)
+            break;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        if (i == 0)
+            gSprites[spriteId].callback = SpriteCB_Whirlpool;
+        else
+            gSprites[spriteId].oam.tileNum += TRUE_FORM_SIZE / TILE_SIZE_4BPP;
+    }
+}
+
+#undef sTicks
+#undef sPicture
 
 static void ShowTrueFormPicture(const struct TrueForm *form, const struct Sprite *sprite, u32 picture)
 {
@@ -1271,8 +1342,11 @@ static void Task_ShowTrueForm(u8 taskId)
         }
         if (tTimer == 0)
         {
-            ShowTrueFormPicture(form, sprite, step->picture);
-            sprite->invisible = FALSE;
+            sprite->invisible = (step->picture == REGIREAL_NOTHING);
+            if (!sprite->invisible)
+                ShowTrueFormPicture(form, sprite, step->picture);
+            if (step->whirlpool)
+                CreateWhirlpool(sprite);
             if (step->sound)
                 PlaySE(step->sound);
             else if (step->shake)

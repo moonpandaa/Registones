@@ -496,8 +496,9 @@ SeafloorCavern_Room9_Text_JamesReady:
 
 SeafloorCavern_Room9_Text_HandLooksAtYou:
 	.string "A giant hand is standing in the lake.\n"
-	.string "There's an eye on every finger.\p"
-	.string "All of them are looking at you.$"
+	.string "There's a red hole in its palm.\p"
+	.string "You can't see the bottom. It feels like\n"
+	.string "the hole is looking at you.$"
 
 SeafloorCavern_Room9_Text_AreYouSure:
 	.string "One finger bends, very slowly.\p"
