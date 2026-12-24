@@ -36,7 +36,6 @@
 
 #define QUIET_VOLUME 130 // out of 256
 
-#define NUM_FALLEN 4
 
 enum WildMonSecret
 {

@@ -1,6 +1,8 @@
 #ifndef GUARD_REGI_WORLD_H
 #define GUARD_REGI_WORLD_H
 
+#define NUM_FALLEN 4 // how many species VAR_FALLEN_MONS remembers
+
 #include "wild_encounter.h"
 
 // Registones: while a REGI is awake, the whole of TITAN feels it. Only one at a time

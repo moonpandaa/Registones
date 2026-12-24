@@ -33,7 +33,10 @@
 #include "trainer_pokemon_sprites.h"
 #include "data.h"
 #include "confetti_util.h"
+#include "region_map.h"
+#include "regi_world.h"
 #include "constants/rgb.h"
+#include "constants/region_map_sections.h"
 
 #define HALL_OF_FAME_MAX_TEAMS 30
 #define TAG_CONFETTI 1001
@@ -67,6 +70,8 @@ static void Task_Hof_WaitToDisplayMon(u8 taskId);
 static void Task_Hof_DisplayMon(u8 taskId);
 static void Task_Hof_PrintMonInfoAfterAnimating(u8 taskId);
 static void Task_Hof_TryDisplayAnotherMon(u8 taskId);
+static void Task_Hof_ShowFallenMons(u8 taskId);
+static void Task_Hof_WaitForFallenMons(u8 taskId);
 static void Task_Hof_PaletteFadeAndPrintWelcomeText(u8 taskId);
 static void Task_Hof_DoConfetti(u8 taskId);
 static void Task_Hof_WaitToDisplayPlayer(u8 taskId);
@@ -85,8 +90,10 @@ static void Task_HofPC_HandleExit(u8 taskId);
 static void Task_HofPC_ExitOnButtonPress(u8 taskId);
 static void SpriteCB_GetOnScreenAndAnimate(struct Sprite *sprite);
 static void HallOfFame_PrintMonInfo(struct HallofFameMon *currMon, u8 unused1, u8 unused2);
+static void HallOfFame_PrintLine(const u8 *text);
 static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 unused2);
 static void HallOfFame_PrintPlayerInfo(u8 unused1, u8 unused2);
+static bool32 BufferWhereYouMet(struct HallofFameMon *currMon, u8 *dest);
 static void Task_DoDomeConfetti(u8 taskId);
 static void SpriteCB_HofConfetti(struct Sprite *sprite);
 
@@ -135,6 +142,22 @@ static const u8 sMonInfoTextColors[4] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHIT
 static const u8 sPlayerInfoTextColors[4] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
 static const u8 sUnusedTextColors[4] = {TEXT_COLOR_RED, TEXT_COLOR_LIGHT_RED, TEXT_COLOR_TRANSPARENT};
 
+// Registones: shards of the six REGIGEMS fall instead of confetti
+static const u32 sGemShards_Gfx[] = INCGFX_U32("graphics/hall_of_fame/shards.png", ".4bpp.smol");
+static const u16 sGemShards_Pal[] = INCGFX_U16("graphics/hall_of_fame/shards.png", ".gbapal");
+
+static const struct CompressedSpriteSheet sSpriteSheet_GemShards[] =
+{
+    {.data = sGemShards_Gfx, .size = 0x220, .tag = TAG_CONFETTI},
+    {},
+};
+
+static const struct SpritePalette sSpritePalette_GemShards[] =
+{
+    {.data = sGemShards_Pal, .tag = TAG_CONFETTI},
+    {},
+};
+
 static const struct CompressedSpriteSheet sSpriteSheet_Confetti[] =
 {
     {.data = gConfetti_Gfx, .size = 0x220, .tag = TAG_CONFETTI},
@@ -147,21 +170,37 @@ static const struct SpritePalette sSpritePalette_Confetti[] =
     {},
 };
 
+// Registones: the team stands on the ledge like for a photo, four in front and two behind them
+#define FIRST_MON_IN_THE_BACK 4
+
 static const s16 sHallOfFame_MonFullTeamPositions[PARTY_SIZE][4] =
 {
-    {120,   210,    120,    40},
-    {326,   220,    56,     40},
-    {-86,   220,    184,    40},
-    {120,   -62,    120,    88},
-    {-70,   -92,    200,    88},
-    {310,   -92,    40,     88}
+    {92,    234,    92,     84},
+    {298,   234,    148,    84},
+    {-114,  234,    36,     84},
+    {354,   234,    204,    84},
+    {-86,   208,    64,     58},
+    {326,   208,    176,    58},
 };
 
 static const s16 sHallOfFame_MonHalfTeamPositions[PARTY_SIZE / 2][4] =
 {
-    {120,   234,    120,    64},
-    {326,   244,    56,     64},
-    {-86,   244,    184,    64}
+    {120,   234,    120,    84},
+    {326,   234,    56,     84},
+    {-86,   234,    184,    84}
+};
+
+// Whoever isn't being talked about is a silhouette in front of the sun
+#define SILHOUETTE_COLOR    RGB(5, 2, 8)
+#define SILHOUETTE_STRENGTH 13
+
+// The ones who fell look on from the sky
+#define FIRST_FALLEN_PALETTE 9
+#define FALLEN_COLOR         RGB(31, 29, 24)
+
+static const s16 sFallenPositions[NUM_FALLEN][2] =
+{
+    {92, 34}, {148, 34}, {36, 40}, {204, 40},
 };
 
 static const struct OamData sOamData_Confetti =
@@ -313,9 +352,10 @@ static const struct SpriteTemplate sSpriteTemplate_HofConfetti =
     .callback = SpriteCB_HofConfetti
 };
 
-static const u16 sHallOfFame_Pal[] = INCGFX_U16("graphics/misc/japanese_hof.png", ".gbapal");
+static const u16 sHallOfFame_Pal[] = INCGFX_U16("graphics/hall_of_fame/dawn.pal", ".gbapal");
 
-static const u32 sHallOfFame_Gfx[] = INCGFX_U32("graphics/misc/japanese_hof.png", ".4bpp.smol", "-num_tiles 29 -Wnum_tiles");
+static const u32 sHallOfFame_Gfx[] = INCGFX_U32("graphics/hall_of_fame/dawn.png", ".4bpp.smol");
+static const u16 sHallOfFame_Tilemap[] = INCBIN_U16("graphics/hall_of_fame/dawn.bin"); // from scripts/ending/art.py
 
 static const struct HallofFameMon sDummyFameMon =
 {
@@ -365,8 +405,8 @@ static bool8 InitHallOfFameScreen(void)
         gMain.state++;
         break;
     case 2:
-        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL);
-        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16, 7));
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3);
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
         SetGpuReg(REG_OFFSET_BLDY, 0);
         InitHofBgs();
         sHofGfxPtr->state = 0;
@@ -548,6 +588,11 @@ static void Task_Hof_WaitToDisplayMon(u8 taskId)
         gTasks[taskId].func = Task_Hof_SetMonDisplayTask;
 }
 
+static u32 GetHofMonSubpriority(u32 monId)
+{
+    return monId >= FIRST_MON_IN_THE_BACK ? 3 : 2;
+}
+
 static void Task_Hof_SetMonDisplayTask(u8 taskId)
 {
     gTasks[taskId].func = Task_Hof_DisplayMon;
@@ -589,6 +634,7 @@ static void Task_Hof_DisplayMon(u8 taskId)
     gSprites[spriteId].data[0] = 0;
     gSprites[spriteId].tSpecies = currMon->species;
     gSprites[spriteId].callback = SpriteCB_GetOnScreenAndAnimate;
+    gSprites[spriteId].subpriority = GetHofMonSubpriority(currMonId);
     gTasks[taskId].tMonSpriteId(currMonId) = spriteId;
     ClearDialogWindowAndFrame(0, TRUE);
     gTasks[taskId].func = Task_Hof_PrintMonInfoAfterAnimating;
@@ -624,15 +670,71 @@ static void Task_Hof_TryDisplayAnotherMon(u8 taskId)
         if (gTasks[taskId].tDisplayedMonId < PARTY_SIZE - 1 && currMon[1].species != SPECIES_NONE) // there is another Pokémon to display
         {
             gTasks[taskId].tDisplayedMonId++;
-            BeginNormalPaletteFade(sHofFadePalettes, 0, 12, 12, RGB(16, 29, 24));
+            BeginNormalPaletteFade(sHofFadePalettes, 0, SILHOUETTE_STRENGTH, SILHOUETTE_STRENGTH, SILHOUETTE_COLOR);
             gSprites[gTasks[taskId].tMonSpriteId(currPokeID)].oam.priority = 1;
             gTasks[taskId].func = Task_Hof_DisplayMon;
         }
         else
         {
-            gTasks[taskId].func = Task_Hof_PaletteFadeAndPrintWelcomeText;
+            gTasks[taskId].func = Task_Hof_ShowFallenMons;
         }
     }
+}
+
+// Registones: the last ones who fell on the way, and don't stand here
+static void Task_Hof_ShowFallenMons(u8 taskId)
+{
+    u32 i, j, count = 0;
+
+    for (i = 0; i < NUM_FALLEN; i++)
+    {
+        enum Species species = VarGet(VAR_FALLEN_MONS + i);
+        u32 spriteId;
+
+        for (j = 0; j < PARTY_SIZE; j++)
+        {
+            if (sHofMonPtr->mon[j].species == species)
+                break;
+        }
+        if (species == SPECIES_NONE || species >= NUM_SPECIES || j < PARTY_SIZE)
+            continue;
+
+        spriteId = CreateMonPicSprite(species, FALSE, 0, TRUE, sFallenPositions[count][0], sFallenPositions[count][1], FIRST_FALLEN_PALETTE + count, TAG_NONE);
+        if (spriteId >= MAX_SPRITES)
+            break;
+        BlendPalettes(1 << (16 + FIRST_FALLEN_PALETTE + count), 10, FALLEN_COLOR);
+        CpuCopy16(&gPlttBufferFaded[OBJ_PLTT_ID(FIRST_FALLEN_PALETTE + count)], &gPlttBufferUnfaded[OBJ_PLTT_ID(FIRST_FALLEN_PALETTE + count)], PLTT_SIZE_4BPP);
+        gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+        gSprites[spriteId].oam.priority = 2;
+        gSprites[spriteId].subpriority = 4;
+        count++;
+    }
+
+    if (count == 0)
+    {
+        gTasks[taskId].func = Task_Hof_PaletteFadeAndPrintWelcomeText;
+        return;
+    }
+
+    // Everybody else is a silhouette for a moment
+    BeginNormalPaletteFade(sHofFadePalettes, 0, SILHOUETTE_STRENGTH, SILHOUETTE_STRENGTH, SILHOUETTE_COLOR);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (gTasks[taskId].tMonSpriteId(i) != SPRITE_NONE)
+            gSprites[gTasks[taskId].tMonSpriteId(i)].oam.priority = 1;
+    }
+    HallOfFame_PrintLine(count == 1 ? COMPOUND_STRING("And the one who fell on the way.") : COMPOUND_STRING("And the ones who fell on the way."));
+    gTasks[taskId].tFrameCount = 0;
+    gTasks[taskId].func = Task_Hof_WaitForFallenMons;
+}
+
+static void Task_Hof_WaitForFallenMons(u8 taskId)
+{
+    u32 light = min(9, gTasks[taskId].tFrameCount / 10);
+
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(light, 16 - light / 2));
+    if (++gTasks[taskId].tFrameCount > 260)
+        gTasks[taskId].func = Task_Hof_PaletteFadeAndPrintWelcomeText;
 }
 
 static void Task_Hof_PaletteFadeAndPrintWelcomeText(u8 taskId)
@@ -671,7 +773,7 @@ static void Task_Hof_DoConfetti(u8 taskId)
             if (gTasks[taskId].tMonSpriteId(i) != SPRITE_NONE)
                 gSprites[gTasks[taskId].tMonSpriteId(i)].oam.priority = 1;
         }
-        BeginNormalPaletteFade(sHofFadePalettes, 0, 12, 12, RGB(16, 29, 24));
+        BeginNormalPaletteFade(sHofFadePalettes, 0, SILHOUETTE_STRENGTH, SILHOUETTE_STRENGTH, SILHOUETTE_COLOR);
         FillWindowPixelBuffer(0, PIXEL_FILL(0));
         CopyWindowToVram(0, COPYWIN_FULL);
         gTasks[taskId].tFrameCount = 7;
@@ -687,8 +789,10 @@ static void Task_Hof_WaitToDisplayPlayer(u8 taskId)
     }
     else
     {
-        gTasks[taskId].tFrameCount++;
-        SetGpuReg(REG_OFFSET_BLDALPHA, gTasks[taskId].tFrameCount * 256);
+        // The ones who fell go
+        u32 light = 16 - gTasks[taskId].tFrameCount++;
+
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(light - 1, 16 - light / 2));
     }
 }
 
@@ -721,7 +825,7 @@ static void Task_Hof_WaitAndPrintPlayerInfo(u8 taskId)
         FillBgTilemapBufferRect_Palette0(0, 0, 0, 0, 0x20, 0x20);
         HallOfFame_PrintPlayerInfo(1, 2);
         DrawDialogueFrame(0, FALSE);
-        AddTextPrinterParameterized2(0, FONT_NORMAL, gText_LeagueChamp, 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
+        AddTextPrinterParameterized2(0, FONT_NORMAL, COMPOUND_STRING("Six REGIGEMS. One THANATOS.\nAnd it was you who ended it."), 0, NULL, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY);
         CopyWindowToVram(0, COPYWIN_FULL);
         gTasks[taskId].func = Task_Hof_ExitOnKeyPressed;
     }
@@ -836,8 +940,8 @@ void CB2_DoHallOfFamePC(void)
         {
             u8 taskId, i;
 
-            SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL);
-            SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(16, 7));
+            SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG3);
+            SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
             SetGpuReg(REG_OFFSET_BLDY, 0);
             taskId = CreateTask(Task_HofPC_CopySaveData, 0);
 
@@ -927,6 +1031,7 @@ static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
 
             spriteId = CreateMonPicSprite(currMon->species, currMon->isShiny, currMon->personality, TRUE, posX, posY, i, TAG_NONE);
             gSprites[spriteId].oam.priority = 1;
+            gSprites[spriteId].subpriority = GetHofMonSubpriority(i);
             gTasks[taskId].tMonSpriteId(i) = spriteId;
         }
         else
@@ -935,7 +1040,7 @@ static void Task_HofPC_DrawSpritesPrintText(u8 taskId)
         }
     }
 
-    BlendPalettes(PALETTES_OBJECTS, 0xC, RGB(16, 29, 24));
+    BlendPalettes(PALETTES_OBJECTS, SILHOUETTE_STRENGTH, SILHOUETTE_COLOR);
 
     ConvertIntToDecimalStringN(gStringVar1, gTasks[taskId].tCurrPageNo, STR_CONV_MODE_RIGHT_ALIGN, 3);
     StringExpandPlaceholders(gStringVar4, gText_HOFNumber);
@@ -968,7 +1073,7 @@ static void Task_HofPC_PrintMonInfo(u8 taskId)
     currMonID = gTasks[taskId].tMonSpriteId(gTasks[taskId].tCurrMonId);
     gSprites[currMonID].oam.priority = 0;
     sHofFadePalettes = (0x10000 << gSprites[currMonID].oam.paletteNum) ^ PALETTES_OBJECTS;
-    BlendPalettesUnfaded(sHofFadePalettes, 0xC, RGB(16, 29, 24));
+    BlendPalettesUnfaded(sHofFadePalettes, SILHOUETTE_STRENGTH, SILHOUETTE_COLOR);
 
     currMon = &savedTeams->mon[gTasks[taskId].tCurrMonId];
     if (currMon->species != SPECIES_EGG)
@@ -1098,104 +1203,73 @@ static void Task_HofPC_ExitOnButtonPress(u8 taskId)
 #undef tMonNo
 #undef tMonSpriteId
 
-static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 unused2)
+static void HallOfFame_PrintLine(const u8 *text)
 {
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
     PutWindowTilemap(0);
-    AddTextPrinterParameterized3(0, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, gText_WelcomeToHOF, 0xD0), 1, sMonInfoTextColors, 0, gText_WelcomeToHOF);
+    AddTextPrinterParameterized3(0, FONT_NORMAL, GetStringCenterAlignXOffset(FONT_NORMAL, text, 0xD8), 9, sMonInfoTextColors, 0, text);
     CopyWindowToVram(0, COPYWIN_FULL);
 }
 
+static void HallOfFame_PrintWelcomeText(u8 unusedPossiblyWindowId, u8 unused2)
+{
+    HallOfFame_PrintLine(COMPOUND_STRING("The world is still here. So are you."));
+}
+
+// Registones: who it is, and since when it has been with you
 static void HallOfFame_PrintMonInfo(struct HallofFameMon *currMon, u8 unused1, u8 unused2)
 {
-    u8 text[max(32, POKEMON_NAME_LENGTH + 1)];
-    u8 *stringPtr;
-    s32 dexNumber;
-    s32 width;
+    u8 *end;
+    u32 fontId;
 
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
     PutWindowTilemap(0);
 
-    // dex number
+    memcpy(gStringVar4, currMon->nickname, POKEMON_NAME_LENGTH);
+    gStringVar4[POKEMON_NAME_LENGTH] = EOS;
     if (currMon->species != SPECIES_EGG)
     {
-        stringPtr = StringCopy(text, gText_Number);
-        dexNumber = SpeciesToPokedexNum(currMon->species);
-        if (dexNumber != 0xFFFF)
+        end = &gStringVar4[StringLength(gStringVar4)];
+        if (StringCompare(gStringVar4, GetSpeciesName(currMon->species)))
         {
-            if (IsNationalPokedexEnabled())
-            {
-                stringPtr[0] = (dexNumber / 1000) + CHAR_0;
-                stringPtr++;
-                dexNumber %= 1000;
-            }
-            stringPtr[0] = (dexNumber / 100) + CHAR_0;
-            stringPtr++;
-            dexNumber %= 100;
-            stringPtr[0] = (dexNumber / 10) + CHAR_0;
-            stringPtr++;
-            stringPtr[0] = (dexNumber % 10) + CHAR_0;
-            stringPtr++;
+            end = StringCopy(end, COMPOUND_STRING(" the "));
+            end = StringCopy(end, GetSpeciesName(currMon->species));
         }
-        else
-        {
-            *(stringPtr)++ = CHAR_QUESTION_MARK;
-            *(stringPtr)++ = CHAR_QUESTION_MARK;
-            *(stringPtr)++ = CHAR_QUESTION_MARK;
-        }
-        stringPtr[0] = EOS;
-        AddTextPrinterParameterized3(0, FONT_NORMAL, 0x10, 1, sMonInfoTextColors, TEXT_SKIP_DRAW, text);
+        end = StringCopy(end, COMPOUND_STRING(", Lv. "));
+        ConvertIntToDecimalStringN(end, currMon->lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
     }
+    fontId = GetFontIdToFit(gStringVar4, FONT_NORMAL, 0, 0xD8);
+    AddTextPrinterParameterized3(0, fontId, GetStringCenterAlignXOffset(fontId, gStringVar4, 0xD8), 1, sMonInfoTextColors, TEXT_SKIP_DRAW, gStringVar4);
 
-    // nickname, species names, gender and level
-    memcpy(text, currMon->nickname, POKEMON_NAME_LENGTH);
-    text[POKEMON_NAME_LENGTH] = EOS;
-    if (currMon->species == SPECIES_EGG)
+    if (BufferWhereYouMet(currMon, gStringVar4))
     {
-        width = GetStringCenterAlignXOffset(FONT_NORMAL, text, 0xD0);
-        AddTextPrinterParameterized3(0, FONT_NORMAL, width, 1, sMonInfoTextColors, TEXT_SKIP_DRAW, text);
-        CopyWindowToVram(0, COPYWIN_FULL);
+        fontId = GetFontIdToFit(gStringVar4, FONT_NORMAL, 0, 0xD8);
+        AddTextPrinterParameterized3(0, fontId, GetStringCenterAlignXOffset(fontId, gStringVar4, 0xD8), 0x11, sMonInfoTextColors, TEXT_SKIP_DRAW, gStringVar4);
     }
-    else
+    CopyWindowToVram(0, COPYWIN_FULL);
+}
+
+// The record on the PC doesn't know it, only the team does
+static bool32 BufferWhereYouMet(struct HallofFameMon *currMon, u8 *dest)
+{
+    u32 i, place;
+
+    for (i = 0; i < PARTY_SIZE; i++)
     {
-        u32 fontId = GetFontIdToFit(text, FONT_NORMAL, 0, 66);
-        width = GetStringRightAlignXOffset(fontId, text, 0x80);
-        AddTextPrinterParameterized3(0, fontId, width, 1, sMonInfoTextColors, TEXT_SKIP_DRAW, text);
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
 
-        text[0] = CHAR_SLASH;
-        text[1] = EXT_CTRL_CODE_BEGIN;
-        text[2] = EXT_CTRL_CODE_FONT;
-        text[3] = fontId;
-        stringPtr = StringCopy(text + 4, GetSpeciesName(currMon->species));
-
-        if (currMon->species != SPECIES_NIDORAN_M && currMon->species != SPECIES_NIDORAN_F)
-        {
-            switch (GetGenderFromSpeciesAndPersonality(currMon->species, currMon->personality))
-            {
-            case MON_MALE:
-                stringPtr[0] = CHAR_MALE;
-                stringPtr++;
-                break;
-            case MON_FEMALE:
-                stringPtr[0] = CHAR_FEMALE;
-                stringPtr++;
-                break;
-            }
-        }
-
-        stringPtr[0] = EOS;
-        AddTextPrinterParameterized3(0, FONT_NORMAL, 0x80, 1, sMonInfoTextColors, TEXT_SKIP_DRAW, text);
-
-        stringPtr = StringCopy(text, gText_Level);
-        ConvertIntToDecimalStringN(stringPtr, currMon->lvl, STR_CONV_MODE_LEFT_ALIGN, 3);
-        AddTextPrinterParameterized3(0, FONT_NORMAL, 0x24, 0x11, sMonInfoTextColors, TEXT_SKIP_DRAW, text);
-
-        stringPtr = StringCopy(text, gText_IDNumber);
-        ConvertIntToDecimalStringN(stringPtr, (u16)(currMon->tid), STR_CONV_MODE_LEADING_ZEROS, 5);
-        AddTextPrinterParameterized3(0, FONT_NORMAL, 0x68, 0x11, sMonInfoTextColors, TEXT_SKIP_DRAW, text);
-
-        CopyWindowToVram(0, COPYWIN_FULL);
+        if (currMon->species == SPECIES_EGG
+         || GetMonData(mon, MON_DATA_SPECIES_OR_EGG) != currMon->species
+         || GetMonData(mon, MON_DATA_PERSONALITY) != currMon->personality)
+            continue;
+        place = GetMonData(mon, MON_DATA_MET_LOCATION);
+        if (place >= MAPSEC_NONE)
+            return FALSE;
+        dest = StringCopy(dest, COMPOUND_STRING("With you since "));
+        GetMapNameGeneric(dest, place);
+        return TRUE;
     }
+    return FALSE;
 }
 
 static void HallOfFame_PrintPlayerInfo(u8 unused1, u8 unused2)
@@ -1263,8 +1337,8 @@ static void LoadHofGfx(void)
     ResetAllPicSprites();
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = 8;
-    LoadCompressedSpriteSheet(sSpriteSheet_Confetti);
-    LoadSpritePalette(sSpritePalette_Confetti);
+    LoadCompressedSpriteSheet(sSpriteSheet_GemShards);
+    LoadSpritePalette(sSpritePalette_GemShards);
 }
 
 static void InitHofBgs(void)
@@ -1293,10 +1367,8 @@ static bool8 LoadHofBgs(void)
             return TRUE;
         break;
     case 2:
-        FillBgTilemapBufferRect_Palette0(1, 1, 0, 0, 0x20, 2);
-        FillBgTilemapBufferRect_Palette0(1, 0, 0, 3, 0x20, 0xB);
-        FillBgTilemapBufferRect_Palette0(1, 1, 0, 0xE, 0x20, 6);
-        FillBgTilemapBufferRect_Palette0(3, 2, 0, 0, 0x20, 0x20);
+        FillBgTilemapBufferRect_Palette0(1, 0, 0, 0, 0x20, 0x20);
+        CopyToBgTilemapBuffer(3, sHallOfFame_Tilemap, sizeof(sHallOfFame_Tilemap), 0);
 
         CopyBgTilemapBufferToVram(1);
         CopyBgTilemapBufferToVram(3);
