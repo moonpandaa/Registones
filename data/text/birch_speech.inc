@@ -5,8 +5,8 @@ gText_Birch_Welcome::
 	.string "me the smartest man in TITAN.\p"
 	.string "I used to argue. It takes less time\n"
 	.string "to just agree.\p"
-	.string "One second. I've been stretched a\n"
-	.string "little thin today.\p"
+	.string "Let me get my partner. Sorry, I've\n"
+	.string "been stretched a little thin today.\p"
 	.string "$"
 
 gText_Birch_Pokemon::

@@ -4,8 +4,8 @@
 void CreateFlyingCars(void);
 u32 GetFlyingCarsPalette(void);
 void HideFlyingCars(void);
-void CreateRichardsArm(u32 richardsSpriteId);
-void ReachForBoard(void);
-void PullRichardsArmBack(void);
+void CreateRichardsArm(u32 richardsSpriteId, u32 magnezoneSpriteId);
+void ReachForMagnezone(void);
+void PullMagnezoneIn(void);
 
 #endif // GUARD_RICHARDS_ARMS_H
