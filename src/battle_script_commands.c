@@ -24,6 +24,7 @@
 #include "sound.h"
 #include "pokedex.h"
 #include "recorded_battle.h"
+#include "regi_world.h"
 #include "window.h"
 #include "reshow_battle_screen.h"
 #include "main.h"
@@ -7809,6 +7810,22 @@ void BS_SetTracedAbility(void)
     enum BattlerId battler = GetBattlerForBattleScript(cmd->battler);
     OverwriteBattlerAbility(battler, gBattleStruct->tracedAbility[battler]);
     gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// In the ball, a wild POKéMON that REGIREALITY disguised is itself again
+void BS_RevealCaughtMon(void)
+{
+    NATIVE_ARGS();
+    gBattlescriptCurrInstr = cmd->nextInstr;
+    if (GetRegiWorldDisguise(gBattlerTarget) == NULL)
+        return;
+    if (gBattleStruct->illusion[gBattlerTarget].state == ILLUSION_ON)
+    {
+        gBattleScripting.battler = gBattlerTarget;
+        BattleScriptCall(BattleScript_CaughtMonWasDisguised);
+    }
+    ForgetWildMonSecret();
+    ClearIllusionMon(gBattlerTarget);
 }
 
 void BS_TryIllusionOff(void)

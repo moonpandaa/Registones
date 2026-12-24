@@ -49,6 +49,7 @@
 #include "pokemon_animation.h"
 #include "pokerus.h"
 #include "random.h"
+#include "regi_world.h"
 #include "recorded_battle.h"
 #include "roamer.h"
 #include "scanline_effect.h"
@@ -3610,6 +3611,16 @@ static void TryDoEventsBeforeFirstTurn(void)
             gBattleMons[battler].volatiles.confusionTimer = RandomUniform(RNG_CONFUSION_TURNS, 2, B_CONFUSION_TURNS);
             BattleScriptPushCursorAndCallback(BattleScript_RestlessWildMon);
             return;
+        }
+        {
+            const u8 *script = GetRegiWorldBattleScript();
+
+            if (script != NULL)
+            {
+                gBattlerAttacker = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+                BattleScriptPushCursorAndCallback(script);
+                return;
+            }
         }
         gBattleStruct->eventState.beforeFirstTurn++;
         break;

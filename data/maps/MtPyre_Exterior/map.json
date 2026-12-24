@@ -124,6 +124,62 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "MtPyre_Exterior_EventScript_Mora",
       "flag": "FLAG_TEMP_13"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SHADOW_1",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 15,
+      "y": 44,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RegiWorld_EventScript_Shadow",
+      "flag": "FLAG_TEMP_14"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SHADOW_2",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
+      "x": 24,
+      "y": 36,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RegiWorld_EventScript_Shadow",
+      "flag": "FLAG_TEMP_15"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SHADOW_3",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
+      "x": 10,
+      "y": 28,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RegiWorld_EventScript_Shadow",
+      "flag": "FLAG_TEMP_16"
+    },
+    {
+      "local_id": "LOCALID_MT_VOR_SHADOW_4",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_3",
+      "x": 13,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "RegiWorld_EventScript_Shadow",
+      "flag": "FLAG_TEMP_17"
     }
   ],
   "warp_events": [

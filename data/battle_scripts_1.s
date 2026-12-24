@@ -4599,6 +4599,21 @@ BattleScript_RestlessWildMon::
 	tryactivateitem BS_EFFECT_BATTLER, ACTIVATION_ON_STATUS_CHANGE
 	end3
 
+BattleScript_WildMonFromLongAgo::
+	printstring STRINGID_WILDMONFROMLONGAGO
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
+BattleScript_WildMonFromFarAway::
+	printstring STRINGID_WILDMONFROMFARAWAY
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
+BattleScript_WildMonsThinkAsOne::
+	printstring STRINGID_WILDMONSTHINKASONE
+	waitmessage B_WAIT_TIME_LONG
+	end3
+
 BattleScript_AnnounceAirLockCloudNine::
 	call BattleScript_AbilityPopUp
 	printstring STRINGID_AIRLOCKACTIVATES

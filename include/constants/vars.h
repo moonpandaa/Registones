@@ -333,6 +333,8 @@
 #define VAR_NO_BAG                  (EXTRA_VARS_START + 0x7) // 2 = the BAG stays shut in battle
 #define VAR_RING_ROUND              (EXTRA_VARS_START + 0x8) // 0 = not in the ring of the BATTLE FRONTIER, see frontier_ring.c
 #define VAR_RING_BEST               (EXTRA_VARS_START + 0x9)
+#define VAR_CARD_THEME              (EXTRA_VARS_START + 0xA)
+#define VAR_FALLEN_MONS             (EXTRA_VARS_START + 0xB) // and the three after it: the last four species that fainted, see regi_world.c
 #define NUM_EXTRA_VARS              16
 #define EXTRA_VARS_END              (EXTRA_VARS_START + NUM_EXTRA_VARS - 1)
 

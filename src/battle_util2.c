@@ -12,6 +12,7 @@
 #include "event_data.h"
 #include "constants/abilities.h"
 #include "random.h"
+#include "regi_world.h"
 #include "battle_scripts.h"
 #include "window.h"
 #include "constants/battle_string_ids.h"
@@ -101,6 +102,7 @@ void FreeBattleResources(void)
 
         FreeBattleGfxResources();
     }
+    ForgetWildMonSecret();
 }
 
 void AdjustFriendshipOnBattleFaint(enum BattlerId battler)
@@ -126,6 +128,8 @@ void AdjustFriendshipOnBattleFaint(enum BattlerId battler)
         AdjustFriendship(GetBattlerMon(battler), FRIENDSHIP_EVENT_FAINT_LARGE);
     else
         AdjustFriendship(GetBattlerMon(battler), FRIENDSHIP_EVENT_FAINT_SMALL);
+
+    RememberFallenMon(GetBattlerMon(battler));
 }
 
 void SwitchPartyOrderInGameMulti(enum BattlerId battler, enum PartySlot partyId)

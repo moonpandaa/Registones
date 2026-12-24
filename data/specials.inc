@@ -322,6 +322,8 @@ gSpecials::
 	def_special TurnRoomRed
 	def_special TurnRoomBack
 	def_special KeepRoomRed
+	def_special SetUpShadowsOfTheFallen
+	def_special BufferShadowName
 	def_special BringColorsBack
 	def_special KeepObjectInColor
 	def_special FadeOutOrbEffect, waitstate=1

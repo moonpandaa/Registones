@@ -3,6 +3,7 @@ MtPyre_Exterior_MapScripts::
 	.byte 0
 
 MtPyre_Exterior_OnTransition:
+	special SetUpShadowsOfTheFallen
 	call MtPyre_Exterior_EventScript_WhoIsHere
 	call MtPyre_Exterior_EventScript_CheckEnterFromSummit
 	end

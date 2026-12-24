@@ -4,6 +4,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
+#include "regi_world.h"
 #include "script.h"
 #include "shop.h"
 #include "sprite.h"
@@ -31,6 +32,12 @@ static EWRAM_DATA u8 sStepTimer = 0;
 static EWRAM_DATA u32 sPalettesInColor = 0; // one bit per hardware palette
 
 static void Task_BringColorsBack(u8 taskId);
+
+// How grey this place should be: WESTVILLE is a black and white film, and while REGISOUL is awake everything fades a little
+static u32 GetTargetStrength(void)
+{
+    return IsWestvilleBlackAndWhite() ? BW_STRENGTH_MAX : GetRegiWorldFade();
+}
 
 static bool32 IsCurrentMap(u32 map)
 {
@@ -101,7 +108,7 @@ bool32 IsWestvilleBlackAndWhite(void)
 // Called while the screen is black, when a map is loaded or a menu is closed
 void SnapBlackAndWhiteStrength(void)
 {
-    sStrength = IsWestvilleBlackAndWhite() ? BW_STRENGTH_MAX : 0;
+    sStrength = GetTargetStrength();
     sStepTimer = 0;
     sPalettesInColor = IsCurrentMap(MAP_MOSSDEEP_CITY_GYM) ? GYM_PUZZLE_PALETTES : 0;
 }
@@ -109,8 +116,9 @@ void SnapBlackAndWhiteStrength(void)
 // Called every frame in the overworld. The colours fade out as you cross the town's border, and come back as you leave
 void UpdateBlackAndWhiteStrength(void)
 {
-    u32 target = IsWestvilleBlackAndWhite() ? BW_STRENGTH_MAX : 0;
+    u32 target = GetTargetStrength();
 
+    UpdateRegiWorldTwist();
     if (sStrength == target || FuncIsActiveTask(Task_BringColorsBack))
         return;
     if (++sStepTimer < BW_STEP_TIME)
@@ -188,6 +196,40 @@ ARM_FUNC __attribute__((section(".iwram.code"))) __attribute__((noinline)) stati
     }
 }
 
+// REGIREAL: red turns green, green turns blue, blue turns red. Only the land and the water, never the people
+ARM_FUNC __attribute__((section(".iwram.code"))) __attribute__((noinline)) static void CopyPaletteTwisted(const u16 *src, vu16 *dst, u32 count, u32 strength)
+{
+    while (count-- != 0)
+    {
+        u32 color = *src++;
+        u32 twisted = ((color & 0x001F) << 5) | ((color & 0x03E0) << 5) | (color >> 10 & 0x001F);
+        u32 redBlue = ((color & 0x7C1F) * (16 - strength) + (twisted & 0x7C1F) * strength) >> 4;
+        u32 green = ((color & 0x03E0) * (16 - strength) + (twisted & 0x03E0) * strength) >> 4;
+
+        *dst++ = (redBlue & 0x7C1F) | (green & 0x03E0);
+    }
+}
+
+// The shadows on MT. VOR have no colours at all
+static void DarkenTheFallen(void)
+{
+    u32 i, j;
+
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (IsShadowOfTheFallen(&gObjectEvents[i]))
+        {
+            u32 palette = OBJ_PLTT_ID(gSprites[gObjectEvents[i].spriteId].oam.paletteNum);
+
+            for (j = 1; j < 16; j++)
+            {
+                u32 color = gPlttBufferFaded[palette + j];
+                ((vu16 *)PLTT)[palette + j] = RGB2(GET_R(color) / 8, GET_G(color) / 8, GET_B(color) / 5);
+            }
+        }
+    }
+}
+
 static bool32 IsScreenPartOfTheShow(void)
 {
     return gMain.callback2 == CB2_Overworld
@@ -210,6 +252,12 @@ bool32 TransferPlttBufferInBlackAndWhite(void)
             KeepTheGeneralRed();
             return TRUE;
         }
+        if (GetRegiWorldTwist() != 0)
+        {
+            CopyPaletteTwisted(gPlttBufferFaded, (vu16 *)PLTT, 13 * 16, GetRegiWorldTwist());
+            CpuFastCopy(&gPlttBufferFaded[13 * 16], (u16 *)PLTT + 13 * 16, PLTT_SIZE - 13 * PLTT_SIZE_4BPP);
+            return TRUE;
+        }
         if (!IsKaisersTitan())
             return FALSE;
         CopyPalettePurpled(gPlttBufferFaded, (vu16 *)PLTT, PLTT_BUFFER_SIZE);
@@ -223,6 +271,7 @@ bool32 TransferPlttBufferInBlackAndWhite(void)
         u32 strength = (inColor & (1u << i)) ? 0 : sStrength;
         CopyPaletteGreyed(&gPlttBufferFaded[PLTT_ID(i)], (vu16 *)PLTT + PLTT_ID(i), strength);
     }
+    DarkenTheFallen();
     return TRUE;
 }
 

@@ -28,6 +28,7 @@
 #include "util.h"
 #include "battle_scripts.h"
 #include "random.h"
+#include "regi_world.h"
 #include "text.h"
 #include "safari_zone.h"
 #include "sound.h"
@@ -3940,6 +3941,12 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         }
         break;
     case ABILITYEFFECT_MOVE_END: // Think contact abilities.
+        if (GetRegiWorldDisguise(battler) != NULL && gBattleStruct->illusion[battler].state == ILLUSION_ON && IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
+        {
+            gBattleScripting.battler = battler;
+            BattleScriptCall(BattleScript_IllusionOff);
+            return effect + 1;
+        }
         switch (gLastUsedAbility)
         {
         case ABILITY_JUSTIFIED:
@@ -9349,7 +9356,7 @@ bool32 TryClearIllusion(enum BattlerId battler, enum Ability ability)
 {
     if (gBattleStruct->illusion[battler].state != ILLUSION_ON)
         return FALSE;
-    if (ability == ABILITY_ILLUSION && !IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
+    if ((ability == ABILITY_ILLUSION || GetRegiWorldDisguise(battler) != NULL) && !IsBattlerTurnDamaged(battler, EXCLUDING_SUBSTITUTES))
         return FALSE;
 
     gBattleScripting.battler = battler;
@@ -9407,6 +9414,12 @@ void SetIllusionMon(struct Pokemon *mon, enum BattlerId battler)
     enum PartySlot id;
 
     gBattleStruct->illusion[battler].state = ILLUSION_OFF;
+    if (GetRegiWorldDisguise(battler) != NULL)
+    {
+        gBattleStruct->illusion[battler].state = ILLUSION_ON;
+        gBattleStruct->illusion[battler].mon = GetRegiWorldDisguise(battler);
+        return;
+    }
     if (GetMonAbility(mon) != ABILITY_ILLUSION)
         return;
 

@@ -4,6 +4,9 @@ Std_MsgboxNPC:
 	message NULL
 	waitmessage
 	waitbuttonpress
+	callnative Script_RegiWorldPerson
+	goto_if EQUAL, RegiWorld_EventScript_SaysItAgain
+	goto_if GREATER_THAN, RegiWorld_EventScript_KnewWhatYoudSay
 	release
 	return
 

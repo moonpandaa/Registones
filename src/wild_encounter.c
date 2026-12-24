@@ -9,6 +9,7 @@
 #include "follower_npc.h"
 #include "item.h"
 #include "random.h"
+#include "regi_world.h"
 #include "field_player_avatar.h"
 #include "link.h"
 #include "mass_outbreak.h"
@@ -564,7 +565,8 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
-    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
+    CreateWildMon(GetRegiWorldVisitor(wildMonInfo->wildPokemon[wildMonIndex].species, area, level), level);
+    DisguiseWildMon(wildMonInfo, area);
     return TRUE;
 }
 
@@ -737,6 +739,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                         struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
                         TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo, WILD_AREA_LAND, WILD_CHECK_KEEN_EYE);
                         gParties[B_TRAINER_OPPONENT_A][1] = mon1;
+                        if (GetRegiWorldEffect() == REGI_WORLD_MIND)
+                            AnnounceWildPair();
                         BattleSetup_StartDoubleWildBattle();
                     }
                     else
@@ -782,6 +786,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                         struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
                         TryGenerateWildMon(gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo, WILD_AREA_WATER, WILD_CHECK_KEEN_EYE);
                         gParties[B_TRAINER_OPPONENT_A][1] = mon1;
+                        if (GetRegiWorldEffect() == REGI_WORLD_MIND)
+                            AnnounceWildPair();
                         BattleSetup_StartDoubleWildBattle();
                     }
                     else
@@ -1242,7 +1248,7 @@ bool8 TryDoDoubleWildBattle(void)
         return TRUE;
     else if (FlagGet(WE_FLAG_FORCE_DOUBLE_WILD))
         return TRUE;
-    else if (RandomPercentage(RNG_NONE, WE_DOUBLE_WILD_CHANCE))
+    else if (RandomPercentage(RNG_NONE, WE_DOUBLE_WILD_CHANCE) || DoWildMonsAttackInPairs())
         return TRUE;
     return FALSE;
 }
