@@ -619,6 +619,7 @@ enum
     OBJ_EVENT_GFX_SERPENT_SLAB, // Registones: the old picture of RAYQUAZA
     OBJ_EVENT_GFX_GREEN_HAT, // Registones: DR. STERN rang him
     OBJ_EVENT_GFX_GREEN_HAND, // Registones: DR. STERN rang her
+    OBJ_EVENT_GFX_POWER_PILE, // Registones: the stones that REGIPOWER builds itself from
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -967,6 +968,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_MAN_IN_PERIL               0x11A6
 #define OBJ_EVENT_PAL_TAG_PIET                       0x11A7
 // Registones LERNA palettes
+#define OBJ_EVENT_PAL_TAG_POWER_PILE               0x1148
 #define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
 #define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198
 #define OBJ_EVENT_PAL_TAG_ARNIM_FACE               0x1199

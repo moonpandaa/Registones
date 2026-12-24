@@ -1,5 +1,6 @@
 GraniteCave_StevensRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, GraniteCave_StevensRoom_OnResume
+	map_script MAP_SCRIPT_ON_LOAD, GraniteCave_StevensRoom_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, GraniteCave_StevensRoom_OnTransition
 	.byte 0
 
@@ -17,10 +18,31 @@ GraniteCave_StevensRoom_EventScript_TryRemoveRegi::
 @ Registones: VAR_UNUSED_0x408B = Granite Cave state
 @ 0 = Onyx is here, 1 = Onyx beaten (Regipower waiting), 2 = Power Stone won
 GraniteCave_StevensRoom_OnTransition:
+	special PutRegiToSleep
+	call_if_ge VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_NoPile
+	call_if_lt VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_OnlyPile
 	call_if_lt VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_HideSteven
 	call_if_eq VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_TryShowSteven
 	call GraniteCave_StevensRoom_EventScript_SetUpRegiHome
 	end
+
+@ Until it's beaten, REGIPOWER is a pile of stones. After the story it sits here itself
+GraniteCave_StevensRoom_EventScript_NoPile::
+	setflag FLAG_TEMP_11
+	return
+
+GraniteCave_StevensRoom_EventScript_OnlyPile::
+	setflag FLAG_UNUSED_0x026
+	return
+
+GraniteCave_StevensRoom_OnLoad:
+	call_if_lt VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_BlockSidesOfPile
+	end
+
+GraniteCave_StevensRoom_EventScript_BlockSidesOfPile::
+	setvar VAR_0x8004, TRUE
+	special BlockSidesOfPile
+	return
 
 GraniteCave_StevensRoom_EventScript_HideSteven::
 	setflag FLAG_HIDE_GRANITE_CAVE_STEVEN
@@ -33,29 +55,62 @@ GraniteCave_StevensRoom_EventScript_TryShowSteven::
 
 GraniteCave_StevensRoom_EventScript_OnyxScene::
 	lockall
+	@ It's dark. All you can see is a pile of stones that glows, and somebody big who stands in that light
+	delay 50
+	applymovement LOCALID_PLAYER, GraniteCave_StevensRoom_Movement_PlayerApproach
+	waitmovement 0
+	delay 40
 	msgbox GraniteCave_StevensRoom_Text_OnyxWakeUp, MSGBOX_DEFAULT
 	closemessage
-	playmoncry SPECIES_REGIPOWER, CRY_MODE_ENCOUNTER
+	setvar VAR_0x8004, 0
+	special WakeRegi
+	playmoncry SPECIES_REGIPOWER, CRY_MODE_WEAK
 	special DoSealedChamberShakingEffect_Long
 	waitmoncry
-	applymovement LOCALID_GRANITE_CAVE_ONYX, Common_Movement_FaceUp
-	waitmovement 0
+	delay 30
 	playse SE_PIN
 	applymovement LOCALID_GRANITE_CAVE_ONYX, Common_Movement_ExclamationMark
 	waitmovement 0
-	applymovement LOCALID_PLAYER, GraniteCave_StevensRoom_Movement_PlayerApproach
+	delay 30
+	@ Slowly
+	applymovement LOCALID_GRANITE_CAVE_ONYX, Common_Movement_FaceUp
 	waitmovement 0
+	delay 40
 	msgbox GraniteCave_StevensRoom_Text_OnyxIntro, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_GRUNT_UNUSED, GraniteCave_StevensRoom_Text_OnyxDefeat
 	msgbox GraniteCave_StevensRoom_Text_OnyxFlees, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	delay 10
+	applymovement LOCALID_GRANITE_CAVE_ONYX, GraniteCave_StevensRoom_Movement_OnyxRuns
+	applymovement LOCALID_PLAYER, GraniteCave_StevensRoom_Movement_PlayerWatchesOnyxRun
+	waitmovement LOCALID_GRANITE_CAVE_ONYX
+	playse SE_EXIT
 	removeobject LOCALID_GRANITE_CAVE_ONYX
+	waitmovement LOCALID_PLAYER
 	setvar VAR_UNUSED_0x408B, 1
-	fadescreen FADE_FROM_BLACK
-	msgbox GraniteCave_StevensRoom_Text_RegiStillAwake, MSGBOX_DEFAULT
+	delay 40
+	msgbox GraniteCave_StevensRoom_Text_StonesStillGlow, MSGBOX_DEFAULT
 	releaseall
 	end
+
+@ Straight past you and out of the door
+GraniteCave_StevensRoom_Movement_OnyxRuns:
+	walk_fast_up
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_right
+	walk_fast_up
+	set_invisible
+	step_end
+
+GraniteCave_StevensRoom_Movement_PlayerWatchesOnyxRun:
+	delay_8
+	face_left
+	delay_16
+	delay_8
+	face_up
+	step_end
 
 GraniteCave_StevensRoom_EventScript_OnyxTalk::
 	end
@@ -63,19 +118,36 @@ GraniteCave_StevensRoom_EventScript_OnyxTalk::
 GraniteCave_StevensRoom_EventScript_Regipower::
 	lock
 	faceplayer
+	goto GraniteCave_StevensRoom_EventScript_RegiHome
+	end
+
+GraniteCave_StevensRoom_EventScript_Pile::
+	lockall
 	goto_if_eq VAR_UNUSED_0x408B, 0, GraniteCave_StevensRoom_EventScript_RegiAsleep
-	goto_if_ge VAR_POST_GAME_STATE, 1, GraniteCave_StevensRoom_EventScript_RegiHome
-	setvar VAR_0x8004, STONE_GLOW_POWER
-	setvar VAR_0x8005, LOCALID_GRANITE_CAVE_REGIPOWER
-	playse SE_ORB
-	special DoStoneGlowEffect
-	waitstate
-	msgbox GraniteCave_StevensRoom_Text_RegiChallenge, MSGBOX_DEFAULT
+	msgbox GraniteCave_StevensRoom_Text_PileIsWarm, MSGBOX_DEFAULT
 	closemessage
-	waitse
-	playmoncry SPECIES_REGIPOWER, CRY_MODE_ENCOUNTER
-	delay 40
+	@ You touch it
+	playse SE_ORB
+	setvar VAR_0x8004, 0
+	special WakeRegi
+	delay 24
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, GraniteCave_StevensRoom_Movement_PlayerStepsBack
+	waitmovement 0
+	delay 30
+	msgbox GraniteCave_StevensRoom_Text_Woah, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	setvar VAR_0x8005, SPECIES_REGIPOWER
+	setvar VAR_0x8004, 1
+	special WakeRegi
+	waitstate
+	setvar VAR_0x8004, 2
+	special WakeRegi
+	waitstate
 	waitmoncry
+	msgbox GraniteCave_StevensRoom_Text_RegiRoars, MSGBOX_DEFAULT
+	closemessage
 	setflag WE_FLAG_NO_CATCHING
 	setflag WE_FLAG_NO_RUNNING
 	setwildbattle SPECIES_REGIPOWER, 17
@@ -88,13 +160,15 @@ GraniteCave_StevensRoom_EventScript_Regipower::
 	clearflag WE_FLAG_NO_RUNNING
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_eq VAR_RESULT, B_OUTCOME_WON, GraniteCave_StevensRoom_EventScript_DefeatedRegipower
-	msgbox GraniteCave_StevensRoom_Text_RegiStillAwake, MSGBOX_DEFAULT
-	release
+	msgbox GraniteCave_StevensRoom_Text_StonesStillGlow, MSGBOX_DEFAULT
+	releaseall
 	end
 
 GraniteCave_StevensRoom_EventScript_DefeatedRegipower::
 	fadescreen FADE_TO_WHITE
-	removeobject LOCALID_GRANITE_CAVE_REGIPOWER
+	removeobject LOCALID_GRANITE_CAVE_PILE
+	setvar VAR_0x8004, FALSE
+	special BlockSidesOfPile
 	setvar VAR_UNUSED_0x408B, 2
 	fadescreen FADE_FROM_WHITE
 	msgbox GraniteCave_StevensRoom_Text_RegiCrumbled, MSGBOX_DEFAULT
@@ -110,11 +184,11 @@ GraniteCave_StevensRoom_EventScript_DefeatedRegipower::
 	playse SE_EXIT
 	clearflag FLAG_HIDE_GRANITE_CAVE_STEVEN
 	addobject LOCALID_GRANITE_CAVE_STEVEN
-	release
+	releaseall
 	end
 
 GraniteCave_StevensRoom_EventScript_RegiAsleep::
-	release
+	releaseall
 	end
 
 GraniteCave_StevensRoom_EventScript_Steven::
@@ -149,8 +223,14 @@ GraniteCave_StevensRoom_EventScript_BagFull::
 	msgbox GraniteCave_StevensRoom_Text_OhBagIsFull, MSGBOX_DEFAULT
 	return
 
+GraniteCave_StevensRoom_Movement_PlayerStepsBack:
+	lock_facing_direction
+	jump_down
+	unlock_facing_direction
+	step_end
+
 GraniteCave_StevensRoom_Movement_PlayerApproach:
-	walk_down
+	walk_slow_down
 	step_end
 
 GraniteCave_StevensRoom_Text_ImStevenLetterForMe:
@@ -221,16 +301,19 @@ GraniteCave_StevensRoom_Text_OnyxFlees:
 	.string "There are five more.\n"
 	.string "And HE does not lose.$"
 
-GraniteCave_StevensRoom_Text_RegiStillAwake:
-	.string "The ancient POKéMON is awake.\n"
-	.string "It's glaring at you…$"
+GraniteCave_StevensRoom_Text_StonesStillGlow:
+	.string "The stones on the ground are still\n"
+	.string "glowing in the dark…$"
 
-GraniteCave_StevensRoom_Text_RegiChallenge:
-	.string "The ancient POKéMON's eyes are\n"
-	.string "glowing purple!\p"
-	.string "Something in its chest is\n"
-	.string "pulsing with power…\p"
-	.string "It's attacking!$"
+GraniteCave_StevensRoom_Text_PileIsWarm:
+	.string "A pile of old stones, glowing purple.\p"
+	.string "They're warm. And they're… breathing?$"
+
+GraniteCave_StevensRoom_Text_Woah:
+	.string "{PLAYER}: Woah…$"
+
+GraniteCave_StevensRoom_Text_RegiRoars:
+	.string "{NARRATOR}{HUGE}GRRRAAAAH!$"
 
 GraniteCave_StevensRoom_Text_RegiCrumbled:
 	.string "REGIPOWER crumbled into dust…\p"

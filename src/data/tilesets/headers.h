@@ -2586,3 +2586,26 @@ const struct Tileset gTileset_HallOfFame =
 };
 
 #endif // IS_FRLG
+
+// Registones: ONYX and the pile of stones (scripts/wake/room_power.py)
+const struct Tileset gTileset_WakingCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_WakingCave,
+    .palettes = gTilesetPalettes_WakingCave,
+    .metatiles = gMetatiles_WakingCave,
+    .metatileAttributes = gMetatileAttributes_WakingCave,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_WakingCaveLit =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_WakingCaveLit,
+    .palettes = gTilesetPalettes_WakingCaveLit,
+    .metatiles = gMetatiles_WakingCaveLit,
+    .metatileAttributes = gMetatileAttributes_WakingCaveLit,
+    .callback = NULL,
+};

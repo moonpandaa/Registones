@@ -311,6 +311,9 @@ gSpecials::
 	def_special SetHisGauntlet
 	def_special SetHisGauntletStone
 	def_special DrainStoneHue
+	def_special PutRegiToSleep
+	def_special WakeRegi
+	def_special BlockSidesOfPile
 	def_special ShiftRoomHue
 	def_special TurnRoomRed
 	def_special TurnRoomBack

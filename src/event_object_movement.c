@@ -26,6 +26,7 @@
 #include "mauville_old_man.h"
 #include "metatile_behavior.h"
 #include "outfits.h"
+#include "stone_hue.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -574,6 +575,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Kaiser, OBJ_EVENT_PAL_TAG_KAISER},
     {gObjectEventPal_Victor, OBJ_EVENT_PAL_TAG_VICTOR},
     {gObjectEventPal_SoulHead, OBJ_EVENT_PAL_TAG_SOUL_HEAD},
+    {gObjectEventPal_PowerPile, OBJ_EVENT_PAL_TAG_POWER_PILE},
     {gObjectEventPal_ThanatosHole, OBJ_EVENT_PAL_TAG_THANATOS_HOLE},
     {gObjectEventPal_NameStone, OBJ_EVENT_PAL_TAG_NAME_STONE},
     {gObjectEventPal_BrokenGauntlet, OBJ_EVENT_PAL_TAG_BROKEN_GAUNTLET},
@@ -3514,6 +3516,16 @@ u8 LoadObjectEventPalette(u16 paletteTag)
     if (i == 0xFF)
         return i;
     return LoadSpritePaletteIfTagExists(&sObjectEventSpritePalettes[i]);
+}
+
+// The colors somebody's palette starts out with, before any light falls on it
+const u16 *GetObjectEventPaletteColors(u16 paletteTag)
+{
+    u32 i = FindObjectEventPaletteIndexByTag(paletteTag);
+
+    if (i == 0xFF)
+        return NULL;
+    return GetOutfitObjectEventPalette(paletteTag, sObjectEventSpritePalettes[i].data);
 }
 
 u8 LoadObjectEventPaletteCopy(u16 originalTag, u16 copyTag)

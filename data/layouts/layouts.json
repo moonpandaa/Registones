@@ -3163,8 +3163,8 @@
       "name": "GraniteCave_StevensRoom_Layout",
       "width": 15,
       "height": 14,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Cave",
+      "primary_tileset": "gTileset_WakingCave",
+      "secondary_tileset": "gTileset_WakingCaveLit",
       "border_filepath": "data/layouts/GraniteCave_StevensRoom/border.bin",
       "blockdata_filepath": "data/layouts/GraniteCave_StevensRoom/map.bin",
       "layout_version": "emerald"

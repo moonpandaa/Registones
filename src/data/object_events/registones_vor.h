@@ -880,3 +880,122 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FlyingTimeStone = 
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+// REGIPOWER in the room where ONYX found it: a pile of stones that wakes up. The pictures are the ones it enters a battle with
+const u32 gObjectEventPic_PowerPile[] = INCGFX_U32("graphics/pokemon/regipower/film.png", ".4bpp", "-mwidth 8 -mheight 8");
+const u16 gObjectEventPal_PowerPile[] = INCGFX_U16("graphics/pokemon/regipower/normal.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_PowerPile[] = {
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 0),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 1),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 2),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 3),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 4),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 5),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 6),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 7),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 8),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 9),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 10),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 11),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 12),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 13),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 14),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 15),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 16),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 17),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 18),
+    overworld_frame(gObjectEventPic_PowerPile, 8, 8, 19),
+};
+
+static const union AnimCmd sAnim_PowerPileAsleep[] = {
+    ANIMCMD_FRAME(2, 34),
+    ANIMCMD_FRAME(3, 14),
+    ANIMCMD_FRAME(4, 26),
+    ANIMCMD_FRAME(3, 14),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_PowerPileStirs[] = {
+    ANIMCMD_FRAME(4, 7),
+    ANIMCMD_FRAME(5, 5),
+    ANIMCMD_FRAME(6, 6),
+    ANIMCMD_FRAME(5, 5),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_PowerPileBuilds[] = {
+    ANIMCMD_FRAME(5, 8),
+    ANIMCMD_FRAME(6, 10),
+    ANIMCMD_FRAME(7, 12),
+    ANIMCMD_FRAME(8, 12),
+    ANIMCMD_FRAME(9, 10),
+    ANIMCMD_FRAME(10, 10),
+    ANIMCMD_FRAME(11, 14),
+    ANIMCMD_FRAME(12, 7),
+    ANIMCMD_FRAME(13, 5),
+    ANIMCMD_FRAME(12, 5),
+    ANIMCMD_FRAME(14, 8),
+    ANIMCMD_FRAME(15, 8),
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_PowerPileRoars[] = {
+    ANIMCMD_FRAME(16, 22),
+    ANIMCMD_FRAME(17, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 4),
+    ANIMCMD_FRAME(19, 5),
+    ANIMCMD_FRAME(18, 6),
+    ANIMCMD_FRAME(17, 7),
+    ANIMCMD_FRAME(16, 8),
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_PowerPileAwake[] = {
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_PowerPile[] = {
+    [0 ... POWER_PILE_ANIM_STIRS - 1] = sAnim_PowerPileAsleep,
+    [POWER_PILE_ANIM_STIRS] = sAnim_PowerPileStirs,
+    [POWER_PILE_ANIM_BUILDS] = sAnim_PowerPileBuilds,
+    [POWER_PILE_ANIM_ROARS] = sAnim_PowerPileRoars,
+    [POWER_PILE_ANIM_AWAKE] = sAnim_PowerPileAwake,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PowerPile = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_POWER_PILE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_PowerPile,
+    .images = sPicTable_PowerPile,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

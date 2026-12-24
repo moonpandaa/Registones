@@ -2,12 +2,14 @@
 #include "decompress.h"
 #include "event_data.h"
 #include "event_object_movement.h"
+#include "field_camera.h"
 #include "fieldmap.h"
 #include "overworld.h"
 #include "palette.h"
 #include "post_game.h"
 #include "script.h"
 #include "sprite.h"
+#include "sound.h"
 #include "stone_hue.h"
 #include "task.h"
 #include "constants/event_objects.h"
@@ -15,6 +17,8 @@
 #include "constants/map_event_ids.h"
 #include "constants/maps.h"
 #include "constants/rgb.h"
+#include "constants/songs.h"
+#include "constants/species.h"
 #include "constants/vars.h"
 
 // Registones: the places where a Regi guards its stone.
@@ -44,11 +48,13 @@ struct StonePlace
     u8 endState; // the state in which the light is gone. 0 = the usual, 2
     u8 homeLocalId; // who shines after the story, if that is somebody else
     u8 homeStrength; // how brightly it shines after the story, if that is different
+    u8 pileLocalId; // the room is dark, and this pile of stones is the only light in it until it wakes up. See "The sleeping stones" below
+    u8 pileX, pileY;
 };
 
 static const struct StonePlace sStonePlaces[] =
 {
-    {MAP_GRANITE_CAVE_STEVENS_ROOM, VAR_UNUSED_0x408B, STONE_GLOW_POWER, LOCALID_GRANITE_CAVE_REGIPOWER, HUE_STRENGTH_MAX},
+    {MAP_GRANITE_CAVE_STEVENS_ROOM, VAR_UNUSED_0x408B, STONE_GLOW_POWER, LOCALID_GRANITE_CAVE_REGIPOWER, HUE_STRENGTH_MAX, .pileLocalId = LOCALID_GRANITE_CAVE_PILE, .pileX = 9, .pileY = 7},
     {MAP_DESERT_RUINS,              VAR_UNUSED_0x40B8, STONE_GLOW_TIME,  LOCALID_DESERT_RUINS_REGITIME, HUE_STRENGTH_MAX},
     {MAP_ANCIENT_TOMB,              VAR_UNUSED_0x4091, STONE_GLOW_SPACE, LOCALID_ANCIENT_TOMB_REGISPACE, HUE_STRENGTH_MAX},
     {MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, VAR_MIND_STONE_STATE, STONE_GLOW_MIND, LOCALID_SHOAL_CAVE_REGIMIND, HUE_STRENGTH_MAX},
@@ -115,6 +121,10 @@ static const union AnimCmd *const sAnims_StoneGlow[] =
 };
 
 static void SpriteCB_StoneGlow(struct Sprite *sprite);
+static bool32 LightRoomFromPile(const struct StonePlace *place, u32 offset, u32 count, bool32 skipFaded);
+static void Task_LightFromPile(u8 taskId);
+
+static EWRAM_DATA u8 sRegiAwake = 0; // 0 = a pile of stones in the dark, 16 = up on its feet, and the whole room shines with it
 
 static const struct SpriteTemplate sSpriteTemplate_StoneGlow =
 {
@@ -160,6 +170,8 @@ static u32 GetStoneStrength(const struct StonePlace *place)
 
 static u32 GetGuardianLocalId(const struct StonePlace *place)
 {
+    if (place->pileLocalId && VarGet(VAR_POST_GAME_STATE) == 0)
+        return place->pileLocalId;
     return (place->homeLocalId && VarGet(VAR_POST_GAME_STATE) != 0) ? place->homeLocalId : place->localId;
 }
 
@@ -186,6 +198,8 @@ void TintPalettesWithStoneHue(u16 offset, u32 count, bool32 skipFaded)
     const struct StonePlace *place = GetCurrentStonePlace();
 
     if (!IsStonePlaceLit(place))
+        return;
+    if (!gMain.inBattle && LightRoomFromPile(place, offset, count, skipFaded))
         return;
 
     for (i = offset; i < offset + count; i++)
@@ -253,6 +267,9 @@ static void SpriteCB_StoneGlow(struct Sprite *sprite)
     // The stone face lies at the bottom of its big picture
     if (object->graphicsId == OBJ_EVENT_GFX_SOUL_HEAD)
         sprite->y += 18;
+    // and so does the pile, until it gets up
+    if (object->graphicsId == OBJ_EVENT_GFX_POWER_PILE)
+        sprite->y += (16 - sRegiAwake) * 3 / 2;
     // REGIREAL's stone is in the palm of its hand, so there's nothing to see until the hand is out of the water
     sprite->invisible = object->invisible || (object->graphicsId == OBJ_EVENT_GFX_GIANT_HAND && object->facingDirection != DIR_NORTH);
 }
@@ -323,6 +340,8 @@ void TryCreateStoneGlow(void)
     CreateStoneGlow(place->stone, GetGuardianLocalId(place));
     if (!FuncIsActiveTask(Task_WaitForStoneGlow))
         CreateTask(Task_WaitForStoneGlow, 80);
+    if (place->pileLocalId && !FuncIsActiveTask(Task_LightFromPile))
+        CreateTask(Task_LightFromPile, 79);
 }
 
 #define tTimer       data[0]
@@ -374,6 +393,20 @@ void DoStoneGlowEffect(void)
 #undef tColor
 #undef tIsTemporary
 
+#define NUM_DISTANCES 15
+#define NUM_CAVE_COLORS 5
+#define PIXELS_PER_DISTANCE 17 // half pixels
+
+// out of 32
+static const u8 sRoomLightAsleep[NUM_DISTANCES] = {34, 32, 28, 24, 20, 16, 12, 9, 7, 5, 4, 3, 2, 2, 2};
+static const u8 sRoomLightAwake[NUM_DISTANCES]  = {44, 43, 42, 40, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28};
+static const u8 sPeopleLightAsleep[NUM_DISTANCES] = {58, 56, 52, 44, 34, 25, 19, 15, 12, 10, 9, 8, 7, 7, 7};
+
+static u16 ScaleColor(u16 color, u32 light)
+{
+    return RGB2(min(31, GET_R(color) * light / 32), min(31, GET_G(color) * light / 32), min(31, GET_B(color) * light / 32));
+}
+
 #define tTimer    data[0]
 #define tStrength data[1]
 
@@ -387,6 +420,9 @@ static void WriteMapPalettes(const struct StonePlace *place, u32 strength)
     {
         const struct Tileset *tileset = (i / 16 < numPrimary) ? layout->primaryTileset : layout->secondaryTileset;
         u16 color = GetHuedColor(tileset->palettes[i / 16][i % 16], sStoneColors[place->stone], strength);
+
+        if (place->pileLocalId && i % 16 != 0) // brighter the closer it is
+            color = ScaleColor(color, 32 + (sRoomLightAwake[min(NUM_DISTANCES - 1, i / 16 + (i % 16 - 1) / NUM_CAVE_COLORS)] - 32) * (s32)strength / place->strength);
 
         gPlttBufferUnfaded[i] = gPlttBufferFaded[i] = color;
     }
@@ -504,4 +540,328 @@ void KeepRoomRed(void)
 void TurnRoomBack(void)
 {
     BeginNormalPaletteFade(PALETTES_ROOM, 2, RED_STRENGTH, 0, COLOR_SCARLET);
+}
+
+// The sleeping stones.
+// The tilesets of these rooms (scripts/wake/room_power.py) know how far every pixel is from the pile: palette p has the five colors of the cave
+// three times, for the distances p, p + 1 and p + 2. So each distance can be as bright as it likes. The people get the light of the place they stand in.
+struct LitPalette
+{
+    u16 tag;
+    u16 check; // two of the colors it was given, to notice when somebody loads the palette again
+    u8 light;
+    u8 awake;
+};
+
+static EWRAM_DATA struct LitPalette sLitPalettes[16] = {0};
+
+static bool32 IsRoomLitByPile(const struct StonePlace *place)
+{
+    return place != NULL && place->pileLocalId && IsStonePlaceLit(place);
+}
+
+static u32 GetRegiAwake(void)
+{
+    return VarGet(VAR_POST_GAME_STATE) != 0 ? 16 : sRegiAwake; // back home after the story it never sleeps
+}
+
+static u32 MixLight(u32 asleep, u32 awake)
+{
+    return asleep + ((s32)awake - (s32)asleep) * (s32)GetRegiAwake() / 16;
+}
+
+// The light breathes, slowly while it sleeps
+static u32 GetBreath(void)
+{
+    static const u8 sBreath[] = {32, 32, 31, 30, 29, 28, 27, 26, 26, 26, 27, 28, 29, 30, 31, 32};
+
+    return sBreath[(gMain.vblankCounter1 >> 3) % ARRAY_COUNT(sBreath)];
+}
+
+// Works out every distance once and gives it to all the palettes that need it
+static bool32 LightRoomFromPile(const struct StonePlace *place, u32 offset, u32 count, bool32 skipFaded)
+{
+    u16 colors[NUM_DISTANCES][NUM_CAVE_COLORS];
+    u16 cave[NUM_CAVE_COLORS];
+    u32 i, j, breath;
+    u16 hue;
+
+    if (!IsRoomLitByPile(place))
+        return FALSE;
+
+    hue = sStoneColors[place->stone];
+    breath = GetBreath();
+    for (i = 0; i < NUM_CAVE_COLORS; i++)
+        cave[i] = GetHuedColor(gMapHeader.mapLayout->primaryTileset->palettes[0][i + 1], hue, place->strength);
+    for (i = 0; i < NUM_DISTANCES; i++)
+    {
+        u32 light = MixLight(sRoomLightAsleep[i] * breath / 32, sRoomLightAwake[i]);
+
+        for (j = 0; j < NUM_CAVE_COLORS; j++)
+            colors[i][j] = ScaleColor(cave[j], light);
+    }
+
+    for (i = offset; i < offset + count; i++)
+    {
+        u32 index = i % 16;
+
+        if (index == 0)
+            gPlttBufferUnfaded[i] = RGB_BLACK;
+        else
+            gPlttBufferUnfaded[i] = colors[min(NUM_DISTANCES - 1, i / 16 + (index - 1) / NUM_CAVE_COLORS)][(index - 1) % NUM_CAVE_COLORS];
+        if (!skipFaded)
+            gPlttBufferFaded[i] = gPlttBufferUnfaded[i];
+    }
+    return TRUE;
+}
+
+static u32 GetDistanceFromPile(const struct StonePlace *place, const struct ObjectEvent *object)
+{
+    // Half pixels. They are close enough to a circle without a square root
+    s32 x = abs(object->currentCoords.x - MAP_OFFSET - place->pileX) * 32;
+    s32 y = abs(object->currentCoords.y - MAP_OFFSET - place->pileY) * 32;
+    s32 distance = (x > y) ? x + y * 3 / 8 : y + x * 3 / 8;
+
+    return min(NUM_DISTANCES - 1, distance / PIXELS_PER_DISTANCE);
+}
+
+static u16 GetPaletteCheck(u32 offset)
+{
+    return gPlttBufferUnfaded[offset + 2] ^ (gPlttBufferUnfaded[offset + 5] << 1);
+}
+
+// Everybody in the room is as bright as the place they're standing in
+static void LightPeopleFromPile(const struct StonePlace *place, bool32 all)
+{
+    u32 i, j;
+    u8 distances[16];
+
+    memset(distances, 0xFF, sizeof(distances));
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        const struct ObjectEvent *object = &gObjectEvents[i];
+        u32 slot;
+
+        if (!object->active || object->localId == place->pileLocalId || object->localId == place->localId)
+            continue;
+        slot = gSprites[object->spriteId].oam.paletteNum;
+        distances[slot] = min(distances[slot], GetDistanceFromPile(place, object));
+    }
+
+    for (i = 0; i < 16; i++)
+    {
+        u16 tag;
+        const u16 *colors;
+        u32 light, strength, offset = OBJ_PLTT_ID(i);
+
+        if (distances[i] == 0xFF)
+            continue;
+        tag = GetSpritePaletteTagByPaletteNum(i);
+        light = distances[i];
+        if (!all && sLitPalettes[i].tag == tag && sLitPalettes[i].light == light && sLitPalettes[i].awake == GetRegiAwake() && sLitPalettes[i].check == GetPaletteCheck(offset))
+            continue;
+        colors = GetObjectEventPaletteColors(tag);
+        if (colors == NULL)
+            continue;
+
+        strength = MixLight(max(5, 14 - (s32)light), 4);
+        light = MixLight(sPeopleLightAsleep[light], 32);
+        for (j = 1; j < 16; j++)
+            gPlttBufferUnfaded[offset + j] = ScaleColor(GetHuedColor(colors[j], sStoneColors[place->stone], strength), light);
+        if (!gPaletteFade.active)
+            CpuCopy16(&gPlttBufferUnfaded[offset + 1], &gPlttBufferFaded[offset + 1], 15 * sizeof(u16));
+        sLitPalettes[i].tag = tag;
+        sLitPalettes[i].light = distances[i];
+        sLitPalettes[i].awake = GetRegiAwake();
+        sLitPalettes[i].check = GetPaletteCheck(offset);
+    }
+}
+
+static struct Sprite *GetPileSprite(const struct StonePlace *place)
+{
+    u32 objectId = GetObjectEventIdByLocalId(place->pileLocalId);
+
+    if (objectId >= OBJECT_EVENTS_COUNT || !gObjectEvents[objectId].active)
+        return NULL;
+    return &gSprites[gObjectEvents[objectId].spriteId];
+}
+
+static void Task_LightFromPile(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    const struct StonePlace *place = GetCurrentStonePlace();
+    struct Sprite *pile;
+
+    if (!IsRoomLitByPile(place))
+    {
+        DestroyTask(taskId);
+        return;
+    }
+
+    // It breathes in steps of eight frames
+    if (++data[0] % 8 == 0 && GetRegiAwake() == 0 && !gPaletteFade.active)
+        LightRoomFromPile(place, 0, NUM_PALS_TOTAL * 16, FALSE);
+    LightPeopleFromPile(place, FALSE);
+
+    pile = GetPileSprite(place);
+    if (pile != NULL)
+    {
+        pile->animPaused = FALSE; // it doesn't hold still because somebody is talking
+        // Back from the battle
+        if (sRegiAwake == 16 && pile->animNum < POWER_PILE_ANIM_BUILDS)
+            StartSpriteAnim(pile, POWER_PILE_ANIM_AWAKE);
+    }
+}
+
+// Script use, in OnTransition: special PutRegiToSleep
+void PutRegiToSleep(void)
+{
+    sRegiAwake = 0;
+    memset(sLitPalettes, 0, sizeof(sLitPalettes));
+}
+
+#define tTimer data[0]
+#define tStep  data[1]
+
+enum
+{
+    WAKE_STIRS, // the stones tremble. Doesn't wait
+    WAKE_BUILDS, // they build themselves up into the Regi, and the light goes up with it
+    WAKE_ROARS, // it opens its jaw
+};
+
+// It's too tall for the screen, so the camera looks up while it builds itself
+static s32 GetPanOverRegi(void)
+{
+    return -(s32)sRegiAwake * 5 / 4;
+}
+
+static void ShakeScreen(s32 timer, s32 strength)
+{
+    SetCameraPanning(0, GetPanOverRegi() + ((timer / 2) % 2 ? strength : -strength));
+}
+
+static void Task_WakeRegi(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    const struct StonePlace *place = GetCurrentStonePlace();
+    struct Sprite *pile = GetPileSprite(place);
+    bool32 done = FALSE;
+
+    if (pile == NULL)
+    {
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+        return;
+    }
+    pile->animPaused = FALSE;
+
+    if (tTimer == 0)
+    {
+        SetCameraPanningCallback(NULL);
+        StartSpriteAnim(pile, tStep == WAKE_BUILDS ? POWER_PILE_ANIM_BUILDS : POWER_PILE_ANIM_ROARS);
+        if (tStep == WAKE_BUILDS)
+            SetStoneGlowAnim(GLOW_ANIM_FLARE);
+    }
+
+    if (tStep == WAKE_BUILDS)
+    {
+        static const u8 sCracks[] = {0, 18, 30, 42, 52, 62};
+        u32 i;
+
+        for (i = 0; i < ARRAY_COUNT(sCracks); i++)
+        {
+            if (tTimer == sCracks[i])
+                PlaySE(SE_M_ROCK_THROW);
+        }
+        if (tTimer == 76)
+            PlaySE(SE_M_EXPLOSION);
+
+        // The room gets brighter with every stone, and is all purple by the time it stands
+        if (tTimer % 6 == 0 && sRegiAwake < 16)
+        {
+            sRegiAwake++;
+            LightRoomFromPile(place, 0, NUM_PALS_TOTAL * 16, FALSE);
+        }
+        if (tTimer < 76)
+            ShakeScreen(tTimer, 1);
+        else if (tTimer < 96)
+        {
+            ShakeScreen(tTimer, 3);
+            BlendPalettes(PALETTES_MAP, (96 - tTimer) / 2, RGB(29, 22, 31));
+        }
+        else if (tTimer == 96)
+        {
+            sRegiAwake = 16;
+            LightRoomFromPile(place, 0, NUM_PALS_TOTAL * 16, FALSE);
+            SetCameraPanning(0, GetPanOverRegi());
+        }
+        done = (tTimer >= 140);
+    }
+    else
+    {
+        // Mouth shut, and then all of it at once. The light beats with its voice
+        if (tTimer == 26)
+            PlayCry_Script(gSpecialVar_0x8005, CRY_MODE_ROAR_1);
+        if (tTimer >= 28 && tTimer < 112)
+        {
+            s32 beat = tTimer % 12;
+
+            ShakeScreen(tTimer, tTimer < 90 ? 3 : 1);
+            BlendPalettes(PALETTES_MAP, tTimer < 100 ? (beat < 6 ? beat : 12 - beat) : 0, sStoneColors[place->stone]);
+        }
+        else if (tTimer == 112)
+        {
+            BlendPalettes(PALETTES_MAP, 0, RGB_BLACK);
+            SetCameraPanning(0, GetPanOverRegi());
+        }
+        done = (tTimer >= 150);
+    }
+
+    tTimer++;
+    if (done)
+    {
+        StartSpriteAnim(pile, POWER_PILE_ANIM_AWAKE);
+        SetStoneGlowAnim(GLOW_ANIM_REST);
+        ScriptContext_Enable();
+        DestroyTask(taskId);
+    }
+}
+
+// Script use: setvar VAR_0x8004, <step>; setvar VAR_0x8005, <species>; special WakeRegi; and waitstate if the step isn't 0
+void WakeRegi(void)
+{
+    const struct StonePlace *place = GetCurrentStonePlace();
+    struct Sprite *pile = place != NULL ? GetPileSprite(place) : NULL;
+
+    if (gSpecialVar_0x8004 == WAKE_STIRS)
+    {
+        if (pile != NULL)
+        {
+            StartSpriteAnim(pile, POWER_PILE_ANIM_STIRS);
+            SetStoneGlowAnim(GLOW_ANIM_FLARE);
+        }
+        return;
+    }
+    if (pile == NULL)
+    {
+        ScriptContext_Enable();
+        return;
+    }
+    gTasks[CreateTask(Task_WakeRegi, 78)].tStep = gSpecialVar_0x8004;
+}
+
+#undef tTimer
+#undef tStep
+
+// So that nobody stands in the stones: the pile is wider than one block.
+// Script use, in OnLoad: setvar VAR_0x8004, TRUE; special BlockSidesOfPile
+void BlockSidesOfPile(void)
+{
+    const struct StonePlace *place = GetCurrentStonePlace();
+
+    if (place == NULL || !place->pileLocalId)
+        return;
+    MapGridSetMetatileImpassabilityAt(place->pileX - 1 + MAP_OFFSET, place->pileY + MAP_OFFSET, gSpecialVar_0x8004);
+    MapGridSetMetatileImpassabilityAt(place->pileX + 1 + MAP_OFFSET, place->pileY + MAP_OFFSET, gSpecialVar_0x8004);
 }

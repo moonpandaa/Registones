@@ -3,6 +3,7 @@
 #include "palette.h"
 #include "pokemon.h"
 #include "pokemon_animation.h"
+#include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "test/battle.h"
@@ -5308,6 +5309,15 @@ static void PlayFilmStrip(struct Sprite *sprite, const u32 *pictures, const stru
     }
 }
 
+// In a battle it calls out a second time, in the moment the film shows it
+static void CryOnPicture(struct Sprite *sprite, const struct FilmStep *steps, u32 picture, enum Species species)
+{
+    u32 step = sprite->data[3];
+
+    if (gMain.inBattle && sprite->data[2] == 0 && steps[step].picture == picture && steps[step].ticks != 0 && steps[step + 1].picture > picture)
+        PlayCry_Script(species, CRY_MODE_ROAR_1);
+}
+
 static const u32 sFilmRegipower_Gfx[] = INCGFX_U32("graphics/pokemon/regipower/film.png", ".4bpp");
 static const u32 sFilmRegispace_Gfx[] = INCGFX_U32("graphics/pokemon/regispace/film.png", ".4bpp");
 static const u32 sFilmRegitime_Gfx[] = INCGFX_U32("graphics/pokemon/regitime/film.png", ".4bpp");
@@ -5351,9 +5361,13 @@ static void Anim_FilmRegipower(struct Sprite *sprite)
         {1, 20},
         {2, 5, 1}, {1, 7}, {3, 5, 1}, {2, 5, 1}, {3, 7, 1}, {4, 12, 1},
         {5, 5}, {6, 5}, {7, 5}, {8, 5}, {9, 5}, {10, 5}, {11, 6},
-        {12, 6, 2}, {13, 6, 2}, {12, 4, 2}, {13, 6, 1}, {14, 6, 1}, {15, 8},
+        {12, 6, 2}, {13, 6, 2}, {12, 4, 2}, {13, 6, 1}, {14, 6, 1}, {15, 8}, {0, 14},
+        // It shuts its mouth, and then it roars
+        {16, 16}, {17, 4}, {18, 4, 2}, {19, 5, 2}, {18, 4, 2}, {19, 5, 2}, {18, 4, 2}, {19, 5, 2}, {18, 4, 2}, {19, 5, 2}, {18, 4, 1}, {19, 5, 1}, {17, 6}, {16, 6},
         {0, 0},
     };
+
+    CryOnPicture(sprite, sSteps, 17, SPECIES_REGIPOWER);
     PlayFilmStrip(sprite, sFilmRegipower_Gfx, sSteps);
 }
 
