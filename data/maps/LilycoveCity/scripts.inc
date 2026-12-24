@@ -635,11 +635,12 @@ LilycoveCity_Text_SeaRemainsForeverYoung:
 	.string "Fwohohoho…$"
 
 LilycoveCity_Text_SixtyYearsAgoHusbandProposed:
-	.string "My husband proposed to me here, sixty\n"
-	.string "years ago.\p"
-	.string "A giant robot was walking through the\n"
-	.string "bay at the time. He said: “Marry me, just\l"
-	.string "in case.”\l"
+	.string "My husband proposed to me right here,\n"
+	.string "sixty years ago.\p"
+	.string "The BLACKLIST, aliens, giant POKéMON…\n"
+	.string "We've watched them all come and go from\l"
+	.string "this spot.\p"
+	.string "He still can't swim, though.\n"
 	.string "Mufufufu…$"
 
 LilycoveCity_Text_TeamAquaRenovatedCavern:
