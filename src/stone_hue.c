@@ -5,6 +5,7 @@
 #include "field_camera.h"
 #include "fieldmap.h"
 #include "overworld.h"
+#include "malloc.h"
 #include "palette.h"
 #include "pokemon.h"
 #include "post_game.h"
@@ -1225,6 +1226,7 @@ static void OpenEye(const struct StonePlace *place, u32 spriteId)
 
 static EWRAM_DATA u8 sOpenWorldDarkness = 0;
 static EWRAM_DATA bool8 sIsWorldFlipped = FALSE;
+static EWRAM_DATA u16 *sOpenWorldColors = NULL; // the world as it looked before, with the night or the morning in it
 
 static u32 GetPalettesAroundTrueForm(void)
 {
@@ -1238,7 +1240,8 @@ static void LightOpenWorld(u32 darkness, bool32 flips)
         return;
     sOpenWorldDarkness = darkness;
     sIsWorldFlipped = flips;
-    BlendPalettes(GetPalettesAroundTrueForm(), darkness, RGB_BLACK);
+    if (sOpenWorldColors != NULL)
+        BlendPalettesFine(GetPalettesAroundTrueForm(), sOpenWorldColors, gPlttBufferFaded, darkness, RGB_BLACK);
     if (flips)
         InvertPlttBuffer(GetPalettesAroundTrueForm());
 }
@@ -1331,12 +1334,19 @@ static void Task_ShowTrueForm(u8 taskId)
         if (form->species == SPECIES_REGIREAL)
             LightOpenWorld(0, (tTimer - FRAMES_ROAR_STARTS) % FRAMES_WORLD_FLIPS >= FRAMES_WORLD_FLIPS / 2);
         else
-            BlendPalettes(PALETTES_MAP, tTimer < FRAMES_ROAR_FADES - 12 ? (beat < 6 ? beat : 12 - beat) : 0, sStoneColors[place != NULL ? place->stone : STONE_GLOW_SOUL]);
+            BlendPalettesFine(PALETTES_MAP, sOpenWorldColors != NULL ? sOpenWorldColors : gPlttBufferUnfaded, gPlttBufferFaded, tTimer < FRAMES_ROAR_FADES - 12 ? (beat < 6 ? beat : 12 - beat) : 0, sStoneColors[place != NULL ? place->stone : STONE_GLOW_SOUL]);
     }
     else if (tTimer == FRAMES_ROAR_FADES)
     {
-        LightOpenWorld(0, FALSE);
-        BlendPalettes(PALETTES_MAP, 0, RGB_BLACK);
+        if (sOpenWorldColors != NULL)
+        {
+            BlendPalettesFine(GetPalettesAroundTrueForm(), sOpenWorldColors, gPlttBufferFaded, 0, RGB_BLACK);
+            FREE_AND_SET_NULL(sOpenWorldColors);
+        }
+        else
+        {
+            BlendPalettes(PALETTES_MAP, 0, RGB_BLACK);
+        }
         SetCameraPanning(0, -tPan);
         sEyeWideGoal = 400;
         SetStoneGlowAnim(GLOW_ANIM_REST);
@@ -1405,6 +1415,9 @@ void ShowRegiTrueForm(void)
     gTasks[taskId].tFromAltar = (sTrueForms[i].species == SPECIES_REGISOUL && place != NULL);
     sOpenWorldDarkness = 0;
     sIsWorldFlipped = FALSE;
+    sOpenWorldColors = NULL;
+    if (!IsRoomDark(place) && (sOpenWorldColors = Alloc(PLTT_SIZE)) != NULL)
+        CpuCopy32(gPlttBufferFaded, sOpenWorldColors, PLTT_SIZE);
     if (place != NULL && place->stone == STONE_GLOW_MIND)
         OpenEye(place, spriteId);
 }

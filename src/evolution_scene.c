@@ -58,6 +58,13 @@ COMMON_DATA void (*gCB2_AfterEvolution)(void) = NULL;
 // Registones: the player has just seen it happen, so only what comes after it is left
 static EWRAM_DATA bool8 sHasAlreadyEvolved = FALSE;
 
+// It stands in the dark, not in a sunny meadow
+static void HideEvolutionBackground(void)
+{
+    if (sHasAlreadyEvolved)
+        FillPalette(RGB_BLACK, BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
+}
+
 static void Task_EvolutionScene(u8 taskId);
 static void Task_TradeEvolutionScene(u8 taskId);
 static void CB2_EvolutionSceneUpdate(void);
@@ -204,6 +211,7 @@ static void Task_BeginEvolutionScene(u8 taskId)
 void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, enum PartySlot partyId)
 {
     u8 taskId = CreateTask(Task_BeginEvolutionScene, 0);
+    sHasAlreadyEvolved = FALSE;
     gTasks[taskId].tState = 0;
     gTasks[taskId].tPostEvoSpecies = postEvoSpecies;
     gTasks[taskId].tCanStop = canStopEvo;
@@ -310,6 +318,7 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
     gTasks[id].tEvoWasStopped = FALSE;
     gTasks[id].tPartyId = partyId;
 
+    HideEvolutionBackground();
     memcpy(&sEvoStructPtr->savedPalette, &gPlttBufferUnfaded[BG_PLTT_ID(2)], sizeof(sEvoStructPtr->savedPalette));
 
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_BG_ALL_ON | DISPCNT_OBJ_1D_MAP);
@@ -359,6 +368,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
+    HideEvolutionBackground();
     ResetSpriteData();
     FreeAllSpritePalettes();
     gReservedSpritePaletteCount = 4;
@@ -687,7 +697,6 @@ static void Task_EvolutionScene(u8 taskId)
         {
             gSprites[sEvoStructPtr->postEvoSpriteId].invisible = FALSE;
             gTasks[taskId].tState = EVOSTATE_EVO_MON_ANIM;
-            sHasAlreadyEvolved = FALSE;
         }
         else
         {
