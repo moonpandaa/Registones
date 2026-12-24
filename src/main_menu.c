@@ -30,6 +30,7 @@
 #include "random.h"
 #include "rtc.h"
 #include "save.h"
+#include "richards_arms.h"
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
@@ -203,6 +204,7 @@ static void NewGameBirchSpeech_ClearWindow(u8);
 static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8);
 static void Task_NewGameBirchSpeech_MainSpeech(u8);
 static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *, u16);
+static void NewGameBirchSpeech_WaitForStretchedThin(struct TextPrinterTemplate *, u16);
 static void Task_NewGameBirchSpeech_AndYouAre(u8);
 static void Task_NewGameBirchSpeechSub_WaitForLotad(u8);
 static void Task_NewGameBirchSpeech_StartBirchLotadPlatformFade(u8);
@@ -255,7 +257,7 @@ static const u16 sBirchSpeechBgPals[][16] = {
 
 static const u32 sBirchSpeechShadowGfx[] = INCGFX_U32("graphics/birch_speech/shadow.png", ".4bpp.smol");
 static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin", ".smolTM");
-static const u32 sLab_Gfx[] = INCGFX_U32("graphics/birch_speech/lab.png", ".4bpp.smol"); // Registones: from scripts/ending/lab.py
+static const u32 sLab_Gfx[] = INCGFX_U32("graphics/birch_speech/lab.png", ".4bpp.smol"); // Registones: from scripts/ending/bright_lab.py
 static const u16 sLab_Tilemap[] = INCBIN_U16("graphics/birch_speech/lab.bin");
 static const u16 sLab_Pal[] = INCGFX_U16("graphics/birch_speech/lab.pal", ".gbapal");
 static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
@@ -1311,7 +1313,7 @@ static void HighlightSelectedMainMenuItem(enum PartyMenuType menuType, u8 select
 #define tBrendanSpriteId data[10]
 #define tMaySpriteId data[11]
 
-// Registones: the lab at night, behind DR. RICHARDS
+// Registones: the lab and the city outside its window, behind DR. RICHARDS
 #define LAB_CHARBLOCK 1
 #define LAB_SCREEN    6
 #define LAB_PALETTE   4
@@ -1328,6 +1330,7 @@ static void ShowLab(void)
     ShowBg(3);
     SetGpuReg(REG_OFFSET_BG3HOFS, 0);
     SetGpuReg(REG_OFFSET_BG3VOFS, 0);
+    SetGpuReg(REG_OFFSET_BG1VOFS, -4); // the light on the floor stays clear of the window
     SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(LAB_CHARBLOCK) | BGCNT_SCREENBASE(LAB_SCREEN) | BGCNT_16COLOR | BGCNT_TXT256x256);
 }
 
@@ -1354,15 +1357,15 @@ static void Task_NewGameBirchSpeech_Init(u8 taskId)
     FreeAllSpritePalettes();
     ResetAllPicSprites();
     AddBirchSpeechObjects(taskId);
+    CreateFlyingCars();
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     gTasks[taskId].tBG1HOFS = 0;
     gTasks[taskId].func = Task_NewGameBirchSpeech_WaitToShowBirch;
     gTasks[taskId].tPlayerSpriteId = SPRITE_NONE;
     gTasks[taskId].data[3] = 0xFF;
     gTasks[taskId].tTimer = 0xD8;
-    PlayBGM(MUS_ROUTE122);
+    PlayBGM(MUS_RS_BREEZE);
     ShowBg(0);
-    ShowBg(1);
     ShowLab();
 }
 
@@ -1381,6 +1384,7 @@ static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId)
         gSprites[spriteId].y = 60;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+        CreateRichardsArms(spriteId, FALSE);
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 10);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 20);
         gTasks[taskId].tTimer = 80;
@@ -1407,7 +1411,7 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
             CopyWindowToVram(0, COPYWIN_GFX);
             NewGameBirchSpeech_ClearWindow(0);
             StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
-            AddTextPrinterForMessage(TRUE);
+            AddTextPrinterWithCallbackForMessage(TRUE, NewGameBirchSpeech_WaitForStretchedThin);
             gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
         }
     }
@@ -1461,6 +1465,8 @@ static void Task_NewGameBirchSpeechSub_WaitForLotad(u8 taskId)
         if (sprite->callback != SpriteCallbackDummy)
             return;
         sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
+        if (sStartedPokeBallTask)
+            ReachOverMagnezone();
         break;
     case 1:
         if (gTasks[sBirchSpeechMainTaskId].tTimer >= 96)
@@ -1483,6 +1489,7 @@ static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId)
     if (!RunTextPrintersAndIsPrinter0Active())
     {
         sStartedPokeBallTask = FALSE;
+        LetGoOfMagnezone();
         StringExpandPlaceholders(gStringVar4, gText_Birch_AndYouAre);
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_StartBirchLotadPlatformFade;
@@ -1740,6 +1747,7 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
         gSprites[spriteId].y = 60;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
+        CreateRichardsArms(spriteId, TRUE);
         spriteId = gTasks[taskId].tLotadSpriteId;
         gSprites[spriteId].x = 100;
         gSprites[spriteId].y = 75;
@@ -1817,7 +1825,7 @@ static void Task_NewGameBirchSpeech_ShrinkPlayer(u8 taskId)
             InitSpriteAffineAnim(&gSprites[spriteId]);
             StartSpriteAffineAnim(&gSprites[spriteId], 0);
             gSprites[spriteId].callback = SpriteCB_MovePlayerDownWhileShrinking;
-            BeginNormalPaletteFade(PALETTES_BG, 0, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_BG | GetFlyingCarsPalette(), 0, 0, 16, RGB_BLACK);
             FadeOutBGM(4);
             gTasks[taskId].func = Task_NewGameBirchSpeech_WaitForPlayerShrink;
         }
@@ -1840,6 +1848,7 @@ static void Task_NewGameBirchSpeech_FadePlayerToWhite(u8 taskId)
     {
         spriteId = gTasks[taskId].tPlayerSpriteId;
         gSprites[spriteId].callback = SpriteCB_Null;
+        HideFlyingCars();
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
         BeginNormalPaletteFade(PALETTES_OBJECTS, 0, 0, 16, RGB_WHITEALPHA);
         gTasks[taskId].func = Task_NewGameBirchSpeech_Cleanup;
@@ -1896,6 +1905,7 @@ static void CB2_NewGameBirchSpeech_ReturnFromNamingScreen(void)
     FreeAllSpritePalettes();
     ResetAllPicSprites();
     AddBirchSpeechObjects(taskId);
+    CreateFlyingCars();
     if (gSaveBlock2Ptr->playerGender != MALE)
     {
         gTasks[taskId].tPlayerGender = FEMALE;
@@ -2093,6 +2103,7 @@ static void Task_NewGameBirchSpeech_FadePlatformIn(u8 taskId)
     }
     else if (gTasks[taskId].tPalIndex == 8)
     {
+        HideBg(1); // or it would lie over the furniture
         DestroyTask(taskId);
     }
     else if (gTasks[taskId].tDelayTimer)
@@ -2136,6 +2147,7 @@ static void Task_NewGameBirchSpeech_FadePlatformOut(u8 taskId)
     else
     {
         gTasks[taskId].tDelayTimer = gTasks[taskId].tDelay;
+        ShowBg(1);
         gTasks[taskId].tPalIndex--;
         LoadPalette(&sBirchSpeechBgGradientPal[gTasks[taskId].tPalIndex], BG_PLTT_ID(0) + 1, PLTT_SIZEOF(8));
     }
@@ -2319,6 +2331,17 @@ static void NewGameBirchSpeech_ClearWindow(u8 windowId)
 
     FillWindowPixelRect(windowId, bgColor, 0, 0, maxCharWidth * winWidth, maxCharHeight * winHeight);
     CopyWindowToVram(windowId, COPYWIN_GFX);
+}
+
+// "I've been stretched a little thin today." When the next page starts, his arms snap back
+static void NewGameBirchSpeech_WaitForStretchedThin(struct TextPrinterTemplate *printer, u16 renderCmd)
+{
+    const u8 *page = gStringVar4;
+
+    while (*page != CHAR_PROMPT_CLEAR && *page != EOS)
+        page++;
+    if (printer->currentChar > page + 1)
+        SnapRichardsArmsBack();
 }
 
 static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *printer, u16 renderCmd)
