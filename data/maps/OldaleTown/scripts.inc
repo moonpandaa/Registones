@@ -357,9 +357,10 @@ OldaleTown_Text_ThisIsAPokemonMart:
 	.string "a promotional item.$"
 
 OldaleTown_Text_PotionExplanation:
-	.string "A POTION can be used anytime, so it's\n"
-	.string "even more useful than a POKéMON CENTER\l"
-	.string "in certain situations.$"
+	.string "A POTION works anywhere, even in the\n"
+	.string "middle of a cave with no way back.\p"
+	.string "Buy more than you think you need. Then\n"
+	.string "buy one more. Trust me.$"
 
 OldaleTown_Text_WaitDontComeInHere:
 	.string "Aaaaah! Wait!\n"

@@ -361,36 +361,31 @@ LavaridgeTown_Gym_1F_Text_GymStatueCertified:
 	.string "{PLAYER}$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPreRematch:
-	.string "EDDY: Losing a battle isn't going\n"
-	.string "to deflate me.\p"
-	.string "I love POKéMON. I love to battle. And… I\n"
-	.string "love this LAIR!\p"
-	.string "Let's exchange superhot moves\n"
-	.string "in another battle!$"
+	.string "EDDY: You again! He missed you.\n"
+	.string "I didn't. Okay, I did a little.\p"
+	.string "He says we should eat you. I said we\n"
+	.string "battle first. We compromised.\p"
+	.string "We battle first.$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryRematchDefeat:
-	.string "Whew!\n"
-	.string "On the verge of eruption!$"
+	.string "Don't look at me!\n"
+	.string "It was HIS strategy!$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryPostRematch:
-	.string "EDDY: I lost the match,\n"
-	.string "but I'm completely satisfied.\p"
-	.string "It's not often I get to enjoy a battle\n"
-	.string "this heated.\p"
-	.string "Let's have another one like this\n"
-	.string "again sometime!$"
+	.string "EDDY: He's sulking now. Great. You don't\n"
+	.string "have to share a body with that.\p"
+	.string "Do you have any chocolate? It's the\n"
+	.string "only thing that helps.$"
 
 LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons:
-	.string "EDDY: Losing a battle isn't going\n"
-	.string "to deflate me.\p"
-	.string "I love POKéMON. I love to battle. And… I\n"
-	.string "love this LAIR!\p"
-	.string "Let's exchange superhot moves\n"
-	.string "in another battle!\p"
-	.string "Oh, wait. Do you only have one POKéMON\n"
-	.string "that can battle?\p"
-	.string "I hate to say this, but when you come\n"
-	.string "see me, bring at least two POKéMON.$"
+	.string "EDDY: You again! He missed you.\n"
+	.string "I didn't. Okay, I did a little.\p"
+	.string "He says we should eat you. I said we\n"
+	.string "battle first. We compromised.\p"
+	.string "But there are two of us, so it has to\n"
+	.string "be a double battle.\p"
+	.string "Come back with two POKéMON that can\n"
+	.string "fight. He hates leftovers.$"
 
 LavaridgeTown_Gym_1F_Text_GymRule:
 	.string "EDDY: House rule. We've got FOUR\n"

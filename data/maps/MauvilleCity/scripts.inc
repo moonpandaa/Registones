@@ -670,15 +670,12 @@ MauvilleCity_Text_GameCornerSign:
 
 MauvilleCity_Text_ExplainTV:
 	.string "Hi, do you check out TV at all?\p"
-	.string "They've added a bunch of cool new\n"
-	.string "shows recently.\p"
-	.string "TV is so cool. I've seen my friends on\n"
-	.string "TV just out of the blue.\p"
-	.string "And, sometimes, they even put you on TV\n"
+	.string "They show the BLACKLIST now, like it's\n"
+	.string "a sports league. NUMBER 6 has fans!\p"
+	.string "And sometimes they put you on TV\n"
 	.string "without telling you.\p"
-	.string "I wish I would be on TV sometime.\p"
-	.string "That's why I think you should check\n"
-	.string "out TVs whenever you can.$"
+	.string "So go and check a TV whenever you can.\n"
+	.string "You might be on it.$"
 
 MauvilleCity_Text_BeenCheckingOutTV:
 	.string "Hi, have you been checking out TVs?$"

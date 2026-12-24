@@ -333,7 +333,9 @@ MossdeepCity_SpaceCenter_1F_Text_CantStrollOnBeachWithMagma:
 
 MossdeepCity_SpaceCenter_1F_Text_DidPokemonComeFromSpace:
 	.string "Some people claim that POKéMON came\n"
-	.string "from space. Could it be true?$"
+	.string "from space.\p"
+	.string "After this year I'd believe anything\n"
+	.string "that falls out of the sky.$"
 
 MossdeepCity_SpaceCenter_1F_Text_AquaShouldBeatMagma:
 	.string "I asked one of those cloaks for an\n"

@@ -630,9 +630,11 @@ DewfordTown_EventScript_PhraseNotTrendyEnough::
 	end
 
 DewfordTown_Text_TinyIslandCommunity:
-	.string "OAKTOWN is a tiny island community.\n"
-	.string "If something gets trendy here,\l"
-	.string "everyone picks up on it right away.$"
+	.string "OAKTOWN is a tiny island. Everyone\n"
+	.string "knows everyone here.\p"
+	.string "So when people in black coats got off\n"
+	.string "the boat, the whole town was talking\l"
+	.string "about it before they reached the beach.$"
 
 DewfordTown_Text_TownSign:
 	.string "OAKTOWN\n"

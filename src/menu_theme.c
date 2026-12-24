@@ -89,6 +89,16 @@ static const struct TintedColors sStorage[] =
     {0, 15, C2(8, 10)},
 };
 
+static const struct TintedColors sNaming[] =
+{
+    {0, 10, C2(12, 15)},
+};
+
+static const struct TintedColors sTopBar[] =
+{
+    {0, 14, C(15)},
+};
+
 static const struct TintedColors sWholeColor[] =
 {
     {0, 12, C(0)},
@@ -111,6 +121,8 @@ static const struct
     [MENU_TINT_POKENAV_OPTION] = TINT(sPokenavOption),
     [MENU_TINT_SHOP]           = TINT(sShop),
     [MENU_TINT_STORAGE]        = TINT(sStorage),
+    [MENU_TINT_NAMING]         = TINT(sNaming),
+    [MENU_TINT_TOP_BAR]        = TINT(sTopBar),
     [MENU_TINT_WHOLE_COLOR]    = TINT(sWholeColor),
 };
 

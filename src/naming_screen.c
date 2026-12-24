@@ -23,6 +23,7 @@
 #include "data.h"
 #include "strings.h"
 #include "menu.h"
+#include "menu_theme.h"
 #include "text_window.h"
 #include "overworld.h"
 #include "walda_phrase.h"
@@ -1927,8 +1928,10 @@ static void CreateHelperTasks(void)
 static void LoadPalettes(void)
 {
     LoadPalette(gNamingScreenMenu_Pal, BG_PLTT_ID(0), sizeof(gNamingScreenMenu_Pal));
+    TintMenu(MENU_TINT_NAMING, BG_PLTT_ID(0));
     LoadPalette(sKeyboard_Pal, BG_PLTT_ID(10), sizeof(sKeyboard_Pal));
     LoadPalette(GetTextWindowPalette(2), BG_PLTT_ID(11), PLTT_SIZE_4BPP);
+    TintMenu(MENU_TINT_TOP_BAR, BG_PLTT_ID(11));
 }
 
 static void DrawBgTilemap(u8 bg, const void *src)

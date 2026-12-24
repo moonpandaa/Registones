@@ -1051,10 +1051,10 @@ RustboroCity_Text_HeyThatsRustborosGymBadge:
 	.string "the coolest, I'd say.$"
 
 RustboroCity_Text_YoureNewAroundHere:
-	.string "Oh? Who might you be?\n"
-	.string "You're a new face around these parts.\p"
-	.string "Have you just transferred into the\n"
-	.string "POKéMON TRAINER'S SCHOOL?$"
+	.string "Oh? I haven't seen your face before.\p"
+	.string "In EXPO CITY you'd better be careful\n"
+	.string "who sees yours. MASTERS likes to try\l"
+	.string "new ones on.$"
 
 RustboroCity_Text_GymLeaderIsntEasyWithFire:
 	.string "I challenged the LEADER, but…\p"
@@ -1063,10 +1063,10 @@ RustboroCity_Text_GymLeaderIsntEasyWithFire:
 	.string "I need to switch up my strategy…$"
 
 RustboroCity_Text_MrBrineyWalksInTheTunnel:
-	.string "The old sailor MR. BRINEY lives in\n"
-	.string "a cottage by the sea.\p"
-	.string "He goes for walks in the tunnel every\n"
-	.string "so often.$"
+	.string "MR. BRINEY lives in a cottage by the\n"
+	.string "sea. He walks his PEEKO in the tunnel.\p"
+	.string "If you ever need a boat and no\n"
+	.string "questions, he's your man.$"
 
 RustboroCity_Text_MrBrineyLovesPeeko:
 	.string "The old sailor MR. BRINEY lives in\n"
@@ -1077,14 +1077,16 @@ RustboroCity_Text_MrBrineyLovesPeeko:
 	.string "that PEEKO.$"
 
 RustboroCity_Text_WowYouHavePokemon:
-	.string "Wow, you have POKéMON with you, too.\p"
-	.string "When I get bigger, I'm going to go\n"
-	.string "places with POKéMON, too.$"
+	.string "Wow, you have POKéMON with you!\p"
+	.string "When I'm big I'm going to be a hero,\n"
+	.string "too. I already have the cape. It's a\l"
+	.string "towel.$"
 
 RustboroCity_Text_CatchRarePokemonIfIGoToSchool:
-	.string "POKéMON TRAINER'S SCHOOL!\p"
-	.string "If I go to this school, will I be able\n"
-	.string "to catch rare POKéMON easily?$"
+	.string "My mom says I have to go to this school\n"
+	.string "before I can fight crime.\p"
+	.string "Do heroes really need to know how to\n"
+	.string "spell?$"
 
 RustboroCity_Text_PokemonCanChangeLookFromExp:
 	.string "If you put all six magic gems\n"
@@ -1295,10 +1297,7 @@ RustboroCity_Text_IdBetterGetBackToWork:
 
 RustboroCity_Text_YouCanHave2On2Battle:
 	.string "Did you know this?\p"
-	.string "You can have a 2-on-2 battle even\n"
-	.string "if you're not with another TRAINER.\p"
-	.string "If you catch the eyes of two TRAINERS\n"
-	.string "when you have two or more POKéMON,\l"
-	.string "they'll both challenge you.\p"
-	.string "Don't you think it'd be cool if you\n"
-	.string "could beat two TRAINERS by yourself?$"
+	.string "If two TRAINERS see you at the same\n"
+	.string "time, they'll both come at you at once.\p"
+	.string "That's not fair at all. Have two\n"
+	.string "healthy POKéMON ready, always.$"

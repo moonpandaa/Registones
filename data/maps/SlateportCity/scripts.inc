@@ -986,9 +986,10 @@ SlateportCity_Text_HowTownIsBornAndGrows:
 	.string "That is how a town is born and grows.$"
 
 SlateportCity_Text_SlateportWonderfulPlace:
-	.string "Shopping where you can breathe the\n"
-	.string "scent of the ocean…\p"
-	.string "HARBOURTON is such a wonderful place!$"
+	.string "The sea air, the market, the noise…\n"
+	.string "HARBOURTON is the best place to\l"
+	.string "disappear in a crowd.\p"
+	.string "Not that I'm hiding from anyone.$"
 
 SlateportCity_Text_BuyBricksSoDecorWontGetDirty:
 	.string "If you put DOLLS or CUSHIONS on\n"
@@ -1004,11 +1005,10 @@ SlateportCity_Text_GoingToCompeteInBattleTent:
 	.string "some POKéMON!$"
 
 SlateportCity_Text_BushedHikingFromMauville:
-	.string "Whew… I'm just bushed…\p"
-	.string "I hiked over from QUEEN CITY.\n"
-	.string "But, boy, this city's huge.\p"
-	.string "If I'd known this, I would've ridden\n"
-	.string "my BIKE here.$"
+	.string "Whew… I hiked here all the way from\n"
+	.string "QUEEN CITY.\p"
+	.string "A man flew over me on the way. Flew! He\n"
+	.string "didn't even offer me a ride.$"
 
 SlateportCity_Text_EveryoneCallsHimCaptStern:
 	.string "STERN, the fellow who built the\n"
@@ -1021,29 +1021,28 @@ SlateportCity_Text_WhatsLongLineOverThere:
 	.string "That long line…$"
 
 SlateportCity_Text_VisitedMuseumOften:
-	.string "When I was a child, I visited\n"
-	.string "the MUSEUM often.\p"
-	.string "I used to dream about the mysteries of\n"
-	.string "the sea after seeing the exhibits.$"
+	.string "I visited the MUSEUM often as a child.\p"
+	.string "There was always one room they kept\n"
+	.string "locked. I still think about that room.$"
 
 SlateportCity_Text_QuitPushing:
 	.string "Hey, there! Quit pushing!\n"
 	.string "This is the line, can't you see?$"
 
 SlateportCity_Text_AquaHasPolicy:
-	.string "The BLACK HAND has a policy of\n"
-	.string "assembling and dispersing at\l"
-	.string "the operation site.$"
+	.string "The BLACK HAND has a policy. We arrive\n"
+	.string "together and we leave together.\p"
+	.string "If someone is missing, nobody asks.$"
 
 SlateportCity_Text_BossIsBrilliant:
-	.string "Our BOSS is brilliant.\p"
-	.string "What would he want to do with\n"
-	.string "a MUSEUM now?$"
+	.string "Our boss doesn't talk much. When he\n"
+	.string "does, somebody loses a planet.\p"
+	.string "So what does he want with a MUSEUM?$"
 
 SlateportCity_Text_WhatsNewSchemeIWonder:
-	.string "What's the new scheme, I wonder?\p"
-	.string "Our BOSS is scary when he's mad, so\n"
-	.string "I'd better not screw things up…$"
+	.string "What's the plan this time?\p"
+	.string "Last time I asked, I got moved to the\n"
+	.string "end of the line. So here I am.$"
 
 SlateportCity_Text_ShouldTakeItAll:
 	.string "If there's something we need in\n"
@@ -1084,15 +1083,15 @@ SlateportCity_Text_ShouldveBroughtMyGameBoy:
 	.string "Grumble…$"
 
 SlateportCity_Text_HotSpringsAfterOperation:
-	.string "When this operation's over, I'll take\n"
-	.string "you to a hot spring spa!\p"
-	.string "That's what our leader said.\n"
-	.string "I can't wait!$"
+	.string "When this is over they're taking us to a\n"
+	.string "hot spring.\p"
+	.string "Villains need to relax, too. Nobody\n"
+	.string "ever thinks about that.$"
 
 SlateportCity_Text_SeaIsSoWet:
-	.string "The sea is just so vast…\p"
-	.string "Could the sea have been made by\n"
-	.string "the tears shed by POKéMON?$"
+	.string "The sea is so big…\p"
+	.string "They say there's a whole city down\n"
+	.string "there, with a king who hates visitors.$"
 
 SlateportCity_Text_SinkOldBoats:
 	.string "Do you know what they do with old\n"
@@ -1136,10 +1135,10 @@ SlateportCity_Text_InterviewerSoCool:
 	.string "an international journalist!$"
 
 SlateportCity_Text_SternSaysDiscoveredSomething:
-	.string "CAPT. STERN says they discovered\n"
-	.string "something at the bottom of the sea.\p"
-	.string "I wonder what it is?\n"
-	.string "What could it be?$"
+	.string "CAPT. STERN found something on the\n"
+	.string "bottom of the sea, and it GLOWS.\p"
+	.string "If this were a movie, I'd be leaving\n"
+	.string "town right now.$"
 
 SlateportCity_Text_CaptainComeBackWithBigFish:
 	.string "What's going on here?\p"

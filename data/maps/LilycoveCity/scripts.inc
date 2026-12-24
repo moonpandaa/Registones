@@ -569,11 +569,9 @@ LilycoveCity_Text_GetLostMessingUpTraining:
 	.string "And if they float off, I lose my job!$"
 
 LilycoveCity_Text_ContestHallInTown:
-	.string "There's a POKéMON CONTEST HALL\n"
-	.string "right in this here town. \p"
-	.string "That means well-raised POKéMON will\n"
-	.string "come from all over the country.\p"
-	.string "My heart swells with excitement!$"
+	.string "This town has a CONTEST HALL and a man\n"
+	.string "on a hill who can bend metal.\p"
+	.string "Guess which one the tourists come for.$"
 
 LilycoveCity_Text_StrangeCaveInCove:
 	.string "Don't swim near the cave in the cove. My\n"
