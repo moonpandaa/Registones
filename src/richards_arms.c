@@ -40,17 +40,16 @@ enum
 };
 
 #define ARM_RAISED 3 // the picture of him with the sleeve up
-#define RAISE_TICKS 6 // for every picture
-#define STRETCH_TICKS 48
-#define TUG_TICKS 20 // MAGNEZONE is heavy
-#define PULL_TICKS 72
+#define RAISE_TICKS 4 // for every picture
+#define STRETCH_TICKS 26
+#define TUG_TICKS 12 // MAGNEZONE is heavy
+#define PULL_TICKS 38
 
 // On the screen
 #define HAND_X 114 // before it stretches
 #define HAND_Y 55
 #define SLEEVE_X 127 // the forearm goes this far into the sleeve
-#define MAGNEZONE_X 100
-#define MAGNEZONE_Y 75
+#define HELD_Y 66 // MAGNEZONE hangs from his hand by the bolt on its shoulder, and sinks to MAGNEZONE_Y when he lets go
 #define STRETCH_LENGTH (MAGNEZONE_X + 32) // MAGNEZONE is just out of the picture
 
 static const struct OamData sOamData_Hand =
@@ -158,7 +157,10 @@ static void Task_RichardsArm(u8 taskId)
         {
             tMove = ARM_PULLS;
             tTimer = 0;
+            magnezone->x = MAGNEZONE_X - length;
+            magnezone->y = HELD_Y;
             magnezone->invisible = FALSE;
+            gSprites[tHandId].oam.tileNum = GetSpriteTileStartByTag(TAG_HAND) + 16 * 16 / 64; // closed
         }
         break;
     case ARM_PULLS:
@@ -175,12 +177,14 @@ static void Task_RichardsArm(u8 taskId)
             tTimer = 0;
         }
         magnezone->x = MAGNEZONE_X - length;
-        magnezone->y = MAGNEZONE_Y;
+        magnezone->y = HELD_Y;
         break;
     case ARM_LOWERS:
         if (tTimer % RAISE_TICKS == 0)
-            ShowRichards(tRichardsId, ARM_RAISED - 1 - tTimer / RAISE_TICKS);
-        if (++tTimer > (ARM_RAISED - 1) * RAISE_TICKS)
+            ShowRichards(tRichardsId, max(ARM_RAISED - 1 - tTimer / RAISE_TICKS, 0));
+        tTimer++;
+        magnezone->y = min(HELD_Y + tTimer, MAGNEZONE_Y);
+        if (tTimer > (ARM_RAISED - 1) * RAISE_TICKS && magnezone->y == MAGNEZONE_Y)
             tMove = ARM_RESTS;
         break;
     }
@@ -191,7 +195,7 @@ void CreateRichardsArm(u32 richardsSpriteId, u32 magnezoneSpriteId)
 {
     static const struct SpriteSheet sheets[] =
     {
-        {sHand_Gfx, 16 * 16 / 2, TAG_HAND},
+        {sHand_Gfx, 2 * 16 * 16 / 2, TAG_HAND},
         {sForearm_Gfx, 32 * 16 / 2, TAG_FOREARM},
     };
     u32 i, taskId;
