@@ -1,6 +1,7 @@
 #include "global.h"
 #include "main.h"
 #include "palette.h"
+#include "registones_movie.h"
 #include "scanline_effect.h"
 #include "task.h"
 #include "title_screen.h"
@@ -1111,7 +1112,7 @@ static u8 SetUpCopyrightScreen(void)
         SetMainCallback2(CB2_ExpansionIntro);
         CreateTask(Task_HandleExpansionIntro, 0);
 #else
-        CreateTask(Task_Scene1_Load, 0);
+        CreateTask(Task_StartRegistonesMovie, 0);
         SetMainCallback2(MainCB2_Intro);
 #endif
         if (gMultibootProgramStruct.gcmb_field_2 != 0)

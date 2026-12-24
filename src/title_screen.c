@@ -59,6 +59,9 @@ enum {
 #define ORBIT_SPEED 64
 #define ORBIT_START 0xC000 // The top
 
+// When nobody presses anything, the movie starts again. The song repeats forever, so this is once through it (Thanatos has crossed twice)
+#define IDLE_TIME 3640 // 61 seconds
+
 // Every THANATOS_PERIOD frames, Thanatos crosses the screen behind the logo. The layer he is painted on is 512 pixels wide
 // with him in the middle (scripts/title_thanatos.py). The period has to be a power of two, so the counter can wrap around.
 #define THANATOS_PERIOD 2048 // 34 seconds
@@ -795,8 +798,9 @@ static void Task_TitleScreen(u8 taskId)
 
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(glow, 16));
         SendThanatosAcross((u16)gTasks[taskId].tCounter);
-        if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
+        if (gTasks[taskId].tCounter >= IDLE_TIME)
         {
+            FadeOutBGM(4);
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
             SetMainCallback2(CB2_GoToCopyrightScreen);
         }
