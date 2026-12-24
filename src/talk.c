@@ -94,7 +94,7 @@ static u32 HashName(const u8 *name)
     return hash ^ (hash >> 7);
 }
 
-static const u16 *GetTalkColors(const u8 *name)
+const u16 *GetColorsOfPerson(const u8 *name)
 {
     for (u32 i = 0; i < ARRAY_COUNT(sTalkColors); i++)
     {
@@ -136,7 +136,7 @@ void Talk_LoadColors(void)
         return;
     }
 
-    colors = GetTalkColors(sTalkName);
+    colors = GetColorsOfPerson(sTalkName);
     if (onPhone)
         LoadPalette(colors, BG_PLTT_ID(14) + 4, PLTT_SIZEOF(2));
     else

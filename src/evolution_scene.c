@@ -1,6 +1,7 @@
 #include "global.h"
 #include "malloc.h"
 #include "battle.h"
+#include "battle_theme.h"
 #include "battle_message.h"
 #include "bg.h"
 #include "data.h"
@@ -261,6 +262,7 @@ void EvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 can
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
+    LoadHouseTextboxPalette();
     ResetSpriteData();
     ScanlineEffect_Stop();
     ResetTasks();
@@ -368,6 +370,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
 
     InitBattleBgsVideo();
     LoadBattleTextboxAndBackground();
+    LoadHouseTextboxPalette();
     HideEvolutionBackground();
     ResetSpriteData();
     FreeAllSpritePalettes();

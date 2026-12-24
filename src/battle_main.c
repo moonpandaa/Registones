@@ -14,6 +14,7 @@
 #include "battle_safari.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
+#include "battle_theme.h"
 #include "battle_info.h"
 #include "battle_tower.h"
 #include "battle_z_move.h"
@@ -1991,7 +1992,7 @@ void CB2_InitEndLinkBattle(void)
         gBattle_BG3_Y = 0;
 
         InitBattleBgsVideo();
-        LoadPalette(gBattleTextboxPalette, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
+        LoadBattleTextboxPalette();
         LoadBattleMenuWindowGfx();
         ResetSpriteData();
         ResetTasks();

@@ -3,6 +3,7 @@
 
 void Talk_Begin(u8 *str);
 void Talk_LoadColors(void);
+const u16 *GetColorsOfPerson(const u8 *name);
 const u8 *Talk_NextPage(const u8 *str);
 void Talk_SetSpeaker(const u8 *name);
 void Talk_Letter(const u8 *str, u32 character);
