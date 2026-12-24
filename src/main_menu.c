@@ -1384,7 +1384,7 @@ static void Task_NewGameBirchSpeech_WaitToShowBirch(u8 taskId)
         gSprites[spriteId].y = 60;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        CreateRichardsArms(spriteId, FALSE);
+        CreateRichardsArm(spriteId);
         NewGameBirchSpeech_StartFadeInTarget1OutTarget2(taskId, 10);
         NewGameBirchSpeech_StartFadePlatformOut(taskId, 20);
         gTasks[taskId].tTimer = 80;
@@ -1465,8 +1465,6 @@ static void Task_NewGameBirchSpeechSub_WaitForLotad(u8 taskId)
         if (sprite->callback != SpriteCallbackDummy)
             return;
         sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
-        if (sStartedPokeBallTask)
-            ReachOverMagnezone();
         break;
     case 1:
         if (gTasks[sBirchSpeechMainTaskId].tTimer >= 96)
@@ -1489,7 +1487,6 @@ static void Task_NewGameBirchSpeech_AndYouAre(u8 taskId)
     if (!RunTextPrintersAndIsPrinter0Active())
     {
         sStartedPokeBallTask = FALSE;
-        LetGoOfMagnezone();
         StringExpandPlaceholders(gStringVar4, gText_Birch_AndYouAre);
         AddTextPrinterForMessage(TRUE);
         gTasks[taskId].func = Task_NewGameBirchSpeech_StartBirchLotadPlatformFade;
@@ -1747,7 +1744,6 @@ static void Task_NewGameBirchSpeech_ReshowBirchLotad(u8 taskId)
         gSprites[spriteId].y = 60;
         gSprites[spriteId].invisible = FALSE;
         gSprites[spriteId].oam.objMode = ST_OAM_OBJ_BLEND;
-        CreateRichardsArms(spriteId, TRUE);
         spriteId = gTasks[taskId].tLotadSpriteId;
         gSprites[spriteId].x = 100;
         gSprites[spriteId].y = 75;
@@ -2333,7 +2329,7 @@ static void NewGameBirchSpeech_ClearWindow(u8 windowId)
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 
-// "I've been stretched a little thin today." When the next page starts, his arms snap back
+// "I've been stretched a little thin today." When the next page starts, his arm slides back
 static void NewGameBirchSpeech_WaitForStretchedThin(struct TextPrinterTemplate *printer, u16 renderCmd)
 {
     const u8 *page = gStringVar4;
@@ -2341,7 +2337,7 @@ static void NewGameBirchSpeech_WaitForStretchedThin(struct TextPrinterTemplate *
     while (*page != CHAR_PROMPT_CLEAR && *page != EOS)
         page++;
     if (printer->currentChar > page + 1)
-        SnapRichardsArmsBack();
+        PullRichardsArmBack();
 }
 
 static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *printer, u16 renderCmd)

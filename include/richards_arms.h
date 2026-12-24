@@ -4,9 +4,7 @@
 void CreateFlyingCars(void);
 u32 GetFlyingCarsPalette(void);
 void HideFlyingCars(void);
-void CreateRichardsArms(u32 richardsSpriteId, bool32 isPatting);
-void SnapRichardsArmsBack(void);
-void ReachOverMagnezone(void);
-void LetGoOfMagnezone(void);
+void CreateRichardsArm(u32 richardsSpriteId);
+void PullRichardsArmBack(void);
 
 #endif // GUARD_RICHARDS_ARMS_H

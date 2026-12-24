@@ -4,14 +4,12 @@
 #include "palette.h"
 #include "random.h"
 #include "richards_arms.h"
-#include "sound.h"
 #include "sprite.h"
 #include "task.h"
 #include "trig.h"
 #include "constants/rgb.h"
-#include "constants/songs.h"
 
-// The start of a new game: DR. RICHARDS works at both ends of his lab at once, and cars fly past his window.
+// The start of a new game: DR. RICHARDS writes on a board at the other end of his lab, and cars fly past his window.
 // The pictures come from scripts/ending/bright_lab.py (project files)
 
 #define TAG_ARMS 0x7E20
@@ -20,29 +18,24 @@
 
 #define ARM_HALF_SIZE (64 * 64 / 2)
 #define ARM_SIZE (2 * ARM_HALF_SIZE)
-#define NUM_ARM_SPRITES 4
+#define NUM_ARM_SPRITES 2
 
 static const u32 sLeftArm_Gfx[] = INCGFX_U32("graphics/birch_speech/left_arm.png", ".4bpp");
-static const u32 sRightArm_Gfx[] = INCGFX_U32("graphics/birch_speech/right_arm.png", ".4bpp");
-static const u32 sRichards_Gfx[] = INCGFX_U32("graphics/birch_speech/birch_arms.png", ".4bpp"); // whole, without his left arm, without both
+static const u32 sRichards_Gfx[] = INCGFX_U32("graphics/birch_speech/birch_arms.png", ".4bpp"); // whole, without the arm
 static const u32 sCars_Gfx[] = INCGFX_U32("graphics/birch_speech/cars.png", ".4bpp");
 static const u16 sCars_Pal[] = INCGFX_U16("graphics/birch_speech/cars.png", ".gbapal");
 
 enum
 {
-    ARMS_WORK, // both of them, one at each end of the lab
-    ARMS_SNAP,
-    ARMS_REST,
-    ARMS_REACH, // one goes up and over MAGNEZONE
-    ARMS_PAT,
-    ARMS_RETURN,
+    ARM_WRITES,
+    ARM_SLIDES_BACK,
+    ARM_RESTS,
 };
 
 enum
 {
     RICHARDS_WHOLE,
-    RICHARDS_ONE_ARM,
-    RICHARDS_NO_ARMS,
+    RICHARDS_WITHOUT_ARM,
 };
 
 static const struct
@@ -54,12 +47,9 @@ static const struct
     u8 next;
 } sArmMoves[] =
 {
-    [ARMS_WORK]   = {0, 8, 9, RICHARDS_NO_ARMS, ARMS_WORK},
-    [ARMS_SNAP]   = {8, 8, 4, RICHARDS_NO_ARMS, ARMS_REST},
-    [ARMS_REST]   = {0, 1, 0, RICHARDS_WHOLE, ARMS_REST},
-    [ARMS_REACH]  = {16, 6, 4, RICHARDS_ONE_ARM, ARMS_PAT},
-    [ARMS_PAT]    = {22, 4, 9, RICHARDS_ONE_ARM, ARMS_PAT},
-    [ARMS_RETURN] = {16, 6, 4, RICHARDS_ONE_ARM, ARMS_REST},
+    [ARM_WRITES]      = {0, 4, 12, RICHARDS_WITHOUT_ARM, ARM_WRITES},
+    [ARM_SLIDES_BACK] = {4, 12, 4, RICHARDS_WITHOUT_ARM, ARM_RESTS},
+    [ARM_RESTS]       = {0, 1, 0, RICHARDS_WHOLE, ARM_RESTS},
 };
 
 static const struct OamData sOamData_Arm =
@@ -78,7 +68,7 @@ static const struct SpriteTemplate sSpriteTemplate_Arm =
     .callback = SpriteCallbackDummy,
 };
 
-static const s16 sArmPositions[NUM_ARM_SPRITES] = {8 + 32, 72 + 32, 136 + 32, 200 + 32};
+static const s16 sArmPositions[NUM_ARM_SPRITES] = {8 + 32, 72 + 32};
 #define ARM_Y (20 + 32)
 
 #define tMove       data[0]
@@ -87,22 +77,20 @@ static const s16 sArmPositions[NUM_ARM_SPRITES] = {8 + 32, 72 + 32, 136 + 32, 20
 #define tRichardsId data[3]
 #define tArmIds(n)  data[4 + (n)]
 
-static void ShowArms(u8 taskId)
+static void ShowArm(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    u32 frame = sArmMoves[tMove].first + (tMove == ARMS_RETURN ? sArmMoves[tMove].count - 1 - tFrame : tFrame);
+    u32 frame = sArmMoves[tMove].first + tFrame;
     u8 *vram = (u8 *)OBJ_VRAM0 + gSprites[tArmIds(0)].oam.tileNum * TILE_SIZE_4BPP;
 
     if (tFrame == 0)
         RequestSpriteCopy((const u8 *)sRichards_Gfx + sArmMoves[tMove].body * ARM_HALF_SIZE, (u8 *)OBJ_VRAM0 + gSprites[tRichardsId].oam.tileNum * TILE_SIZE_4BPP, ARM_HALF_SIZE, FALSE, 0);
-    if (tMove == ARMS_REST)
+    if (tMove == ARM_RESTS)
         return;
     RequestSpriteCopy((const u8 *)sLeftArm_Gfx + frame * ARM_SIZE, vram, ARM_SIZE, FALSE, 0);
-    if (sArmMoves[tMove].body == RICHARDS_NO_ARMS)
-        RequestSpriteCopy((const u8 *)sRightArm_Gfx + frame * ARM_SIZE, vram + ARM_SIZE, ARM_SIZE, FALSE, 0);
 }
 
-static void Task_RichardsArms(u8 taskId)
+static void Task_RichardsArm(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
     struct Sprite *richards = &gSprites[tRichardsId];
@@ -116,14 +104,14 @@ static void Task_RichardsArms(u8 taskId)
             tFrame = 0;
             tMove = sArmMoves[tMove].next;
         }
-        ShowArms(taskId);
+        ShowArm(taskId);
     }
-    // They come and go with him
+    // It comes and goes with him
     for (i = 0; i < NUM_ARM_SPRITES; i++)
     {
         struct Sprite *arm = &gSprites[tArmIds(i)];
 
-        arm->invisible = richards->invisible || tMove == ARMS_REST || (i >= 2 && sArmMoves[tMove].body != RICHARDS_NO_ARMS);
+        arm->invisible = richards->invisible || tMove == ARM_RESTS;
         arm->oam.objMode = richards->oam.objMode;
     }
 }
@@ -133,24 +121,18 @@ static void StartArmMove(u8 taskId, u32 move)
     gTasks[taskId].tMove = move;
     gTasks[taskId].tFrame = 0;
     gTasks[taskId].tTicks = 0;
-    ShowArms(taskId);
+    ShowArm(taskId);
 }
 
-// isPatting: when he comes back later, his hand is still on MAGNEZONE's head
-void CreateRichardsArms(u32 richardsSpriteId, bool32 isPatting)
+void CreateRichardsArm(u32 richardsSpriteId)
 {
     struct SpriteSheet sheet = {sLeftArm_Gfx, NUM_ARM_SPRITES * ARM_HALF_SIZE, TAG_ARMS};
     u32 i, taskId, spriteId;
 
-    if (FuncIsActiveTask(Task_RichardsArms))
-    {
-        StartArmMove(FindTaskIdByFunc(Task_RichardsArms), isPatting ? ARMS_PAT : ARMS_WORK);
-        return;
-    }
     LoadSpriteSheet(&sheet);
     if (GetSpriteTileStartByTag(TAG_ARMS) == 0xFFFF)
         return;
-    taskId = CreateTask(Task_RichardsArms, 5);
+    taskId = CreateTask(Task_RichardsArm, 5);
     gTasks[taskId].tRichardsId = richardsSpriteId;
     for (i = 0; i < NUM_ARM_SPRITES; i++)
     {
@@ -162,37 +144,15 @@ void CreateRichardsArms(u32 richardsSpriteId, bool32 isPatting)
     // His own sprite must have loaded its picture before another one goes over it
     gSprites[richardsSpriteId].animBeginning = FALSE;
     gSprites[richardsSpriteId].animEnded = TRUE;
-    StartArmMove(taskId, isPatting ? ARMS_PAT : ARMS_WORK);
+    StartArmMove(taskId, ARM_WRITES);
 }
 
-void SnapRichardsArmsBack(void)
+void PullRichardsArmBack(void)
 {
-    u32 taskId = FindTaskIdByFunc(Task_RichardsArms);
+    u32 taskId = FindTaskIdByFunc(Task_RichardsArm);
 
-    if (taskId != TASK_NONE && gTasks[taskId].tMove == ARMS_WORK)
-    {
-        PlaySE(SE_M_VITAL_THROW);
-        StartArmMove(taskId, ARMS_SNAP);
-    }
-}
-
-void ReachOverMagnezone(void)
-{
-    u32 taskId = FindTaskIdByFunc(Task_RichardsArms);
-
-    if (taskId != TASK_NONE && (gTasks[taskId].tMove == ARMS_REST || gTasks[taskId].tMove == ARMS_SNAP))
-    {
-        PlaySE(SE_M_ACID_ARMOR);
-        StartArmMove(taskId, ARMS_REACH);
-    }
-}
-
-void LetGoOfMagnezone(void)
-{
-    u32 taskId = FindTaskIdByFunc(Task_RichardsArms);
-
-    if (taskId != TASK_NONE && (gTasks[taskId].tMove == ARMS_PAT || gTasks[taskId].tMove == ARMS_REACH))
-        StartArmMove(taskId, ARMS_RETURN);
+    if (taskId != TASK_NONE && gTasks[taskId].tMove == ARM_WRITES)
+        StartArmMove(taskId, ARM_SLIDES_BACK);
 }
 
 #undef tMove
