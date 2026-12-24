@@ -5,6 +5,7 @@
 #include "main.h"
 #include "match_call.h"
 #include "menu.h"
+#include "menu_theme.h"
 #include "palette.h"
 #include "sound.h"
 #include "string_util.h"
@@ -30,8 +31,6 @@ struct TalkColor
 };
 
 #include "data/talk_colors.h"
-
-static const u16 sPhoneColors[] = {RGB(4, 27, 18), RGB(13, 29, 22)};
 
 static EWRAM_DATA u8 sTalkName[TALK_NAME_MAX + 1] = {0};
 static EWRAM_DATA bool8 sTalkOn = FALSE;
@@ -121,6 +120,14 @@ void Talk_End(void)
     sTalkOn = FALSE;
 }
 
+// Before anybody says who they are
+void LoadPhoneColors(void)
+{
+    u16 colors[] = {GetMenuColor(13), GetMenuColor(19)};
+
+    LoadPalette(colors, BG_PLTT_ID(14) + 4, sizeof(colors));
+}
+
 // The outline is the only part of the box's palette that changes
 void Talk_LoadColors(void)
 {
@@ -130,7 +137,7 @@ void Talk_LoadColors(void)
     if (!sTalkHasSpeaker)
     {
         if (onPhone)
-            LoadPalette(sPhoneColors, BG_PLTT_ID(14) + 4, PLTT_SIZEOF(2));
+            LoadPhoneColors();
         else
             LoadPalette(GetOverworldTextboxPalettePtr() + 13, BG_PLTT_ID(DLG_WINDOW_PALETTE_NUM) + 13, PLTT_SIZEOF(3));
         return;

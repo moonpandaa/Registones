@@ -1613,11 +1613,13 @@ static bool32 TryChangeCardTheme(void)
     return TRUE;
 }
 
-// For the credits
+// For the credits and the main menu
 void LoadCardThemePicture(u32 theme, u16 *tilemap)
 {
     u32 y;
 
+    if (theme >= ARRAY_COUNT(sCardThemes))
+        theme = 0;
     DecompressDataWithHeaderVram(sCardThemes[theme].tiles, (void *)(BG_VRAM + THEME_TILE * TILE_SIZE_4BPP));
     LoadPalette(sCardThemes[theme].palettes, BG_PLTT_ID(THEME_PAL), PLTT_SIZE_4BPP);
     CpuFill16(0, tilemap, BG_SCREEN_SIZE);
