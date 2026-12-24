@@ -942,6 +942,10 @@ void BXPY_SetupCallback(void)
     case 0:
         DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
         SetVBlankHBlankCallbacksToNull();
+        // The field can leave its windows on (a dark room's light circle hides every background)
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_MOSAIC, 0);
         ClearScheduledBgCopiesToVram();
         if (BXPY_GetMusicFlag())
             PlayBGM(MUS_BXPY_BACKGROUND);
