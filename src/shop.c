@@ -20,6 +20,7 @@
 #include "malloc.h"
 #include "menu.h"
 #include "menu_helpers.h"
+#include "menu_theme.h"
 #include "money.h"
 #include "move.h"
 #include "overworld.h"
@@ -762,6 +763,7 @@ static void BuyMenuDecompressBgGraphics(void)
     DecompressAndCopyTileDataToVram(1, gShopMenu_Gfx, 0x3A0, 0x3E3, 0);
     DecompressDataWithHeaderWram(gShopMenu_Tilemap, sShopData->tilemapBuffers[0]);
     LoadPalette(gShopMenu_Pal, BG_PLTT_ID(SHOP_MENU_PALETTE_ID), PLTT_SIZE_4BPP);
+    TintMenu(MENU_TINT_SHOP, BG_PLTT_ID(SHOP_MENU_PALETTE_ID));
 }
 
 static void BuyMenuInitWindows(void)

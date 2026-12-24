@@ -1,0 +1,22 @@
+#ifndef GUARD_MENU_THEME_H
+#define GUARD_MENU_THEME_H
+
+enum MenuTint
+{
+    MENU_TINT_PARTY,
+    MENU_TINT_BAG,
+    MENU_TINT_SUMMARY,
+    MENU_TINT_POKEDEX,
+    MENU_TINT_POKEDEX_SEARCH,
+    MENU_TINT_POKENAV_HEADER,
+    MENU_TINT_POKENAV_OPTION,
+    MENU_TINT_SHOP,
+    MENU_TINT_STORAGE,
+    MENU_TINT_WHOLE_COLOR,
+    MENU_TINT_COUNT,
+};
+
+u16 GetMenuColor(u32 light);
+void TintMenu(enum MenuTint menu, u32 offset);
+
+#endif // GUARD_MENU_THEME_H

@@ -11,6 +11,7 @@
 #include "graphics.h"
 #include "sound.h"
 #include "gym_leader_rematch.h"
+#include "menu_theme.h"
 #include "window.h"
 #include "strings.h"
 #include "scanline_effect.h"
@@ -806,6 +807,8 @@ static void LoadPokenavOptionPalettes(void)
     for (i = 0; i < ARRAY_COUNT(sPokenavOptionsSpriteSheets); i++)
         LoadCompressedSpriteSheet(&sPokenavOptionsSpriteSheets[i]);
     Pokenav_AllocAndLoadPalettes(sPokenavOptionsSpritePalettes);
+    for (i = 0; sPokenavOptionsSpritePalettes[i].data != NULL; i++)
+        TintMenu(MENU_TINT_POKENAV_OPTION, OBJ_PLTT_ID(IndexOfSpritePaletteTag(sPokenavOptionsSpritePalettes[i].tag)));
 }
 
 static void FreeAndDestroyMainMenuSprites(void)

@@ -47,6 +47,7 @@
 #include "window.h"
 #include "apprentice.h"
 #include "battle_pike.h"
+#include "menu_theme.h"
 #include "constants/items.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -866,6 +867,7 @@ static bool8 LoadBagMenu_Graphics(void)
             LoadPalette(gBagScreenFemale_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
         else
             LoadPalette(gBagScreenMale_Pal, BG_PLTT_ID(0), 2 * PLTT_SIZE_4BPP);
+        TintMenu(MENU_TINT_BAG, BG_PLTT_ID(0));
         gBagMenu->graphicsLoadState++;
         break;
     case 3:

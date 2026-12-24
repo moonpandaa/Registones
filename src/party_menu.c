@@ -42,6 +42,7 @@
 #include "menu.h"
 #include "menu_helpers.h"
 #include "menu_specialized.h"
+#include "menu_theme.h"
 #include "metatile_behavior.h"
 #include "move_relearner.h"
 #include "overworld.h"
@@ -917,6 +918,7 @@ static bool8 AllocPartyMenuBgGfx(void)
         break;
     case 2:
         LoadPalette(gPartyMenuBg_Pal, BG_PLTT_ID(0), 11 * PLTT_SIZE_4BPP);
+        TintMenu(MENU_TINT_PARTY, BG_PLTT_ID(0));
         CpuCopy16(gPlttBufferUnfaded, sPartyMenuInternal->palBuffer, 11 * PLTT_SIZE_4BPP);
         sPartyMenuInternal->data[0]++;
         break;

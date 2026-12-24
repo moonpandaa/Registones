@@ -5,6 +5,7 @@
 #include "international_string_util.h"
 #include "main.h"
 #include "menu.h"
+#include "menu_theme.h"
 #include "palette.h"
 #include "scanline_effect.h"
 #include "sprite.h"
@@ -231,6 +232,7 @@ void CB2_InitOptionMenu(void)
         break;
     case 4:
         LoadPalette(sOptionMenuBg_Pal, BG_PLTT_ID(0), sizeof(sOptionMenuBg_Pal));
+        TintMenu(MENU_TINT_WHOLE_COLOR, BG_PLTT_ID(0));
         LoadPalette(GetWindowFrameTilesPal(gSaveBlock2Ptr->optionsWindowFrameType)->pal, BG_PLTT_ID(7), PLTT_SIZE_4BPP);
         gMain.state++;
         break;

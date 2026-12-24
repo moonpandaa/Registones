@@ -130,7 +130,7 @@ static u16 GetBattleColor(void)
     return COLOR_HOUSE;
 }
 
-static u32 GetLight(u16 color)
+u32 GetLightOfColor(u16 color)
 {
     return (GET_R(color) * 5 + GET_G(color) * 9 + GET_B(color) * 2) / 16;
 }
@@ -145,7 +145,7 @@ static u16 Mix(u16 from, u16 to, s32 share) // out of 16
 // White letters have to stay easy to read on it
 static u16 GetFill(u16 color)
 {
-    s32 light = GetLight(color);
+    s32 light = GetLightOfColor(color);
 
     return light > 7 ? Mix(color, RGB_BLACK, 16 - 7 * 16 / light) : color;
 }
@@ -157,7 +157,7 @@ static void LoadTextboxPaletteInColor(u16 color)
     u16 fill = GetFill(color);
 
     // Somebody dark still needs a border that can be seen
-    if (GetLight(color) < 8)
+    if (GetLightOfColor(color) < 8)
         color = Mix(color, RGB(24, 24, 26), 5);
 
     CpuCopy16(gBattleTextboxPalette, palette, sizeof(palette));
@@ -188,10 +188,10 @@ void LoadHouseTextboxPalette(void)
     LoadTextboxPaletteInColor(COLOR_HOUSE);
 }
 
-// The same color, as light or as dark as the one before
-static u16 GetShade(u16 color, u16 like)
+// The same color, but this light or dark
+u16 GetShadeOfColor(u16 color, s32 goal)
 {
-    s32 light = max(1, GetLight(color)), goal = GetLight(like);
+    s32 light = max(1, GetLightOfColor(color));
 
     if (goal <= light)
         return Mix(RGB_BLACK, color, goal * 16 / light);
@@ -209,8 +209,8 @@ void TintBattleMenuFrame(u32 offset)
     for (i = 1; i < ARRAY_COUNT(palette); i++)
     {
         // The inside stays white
-        if (GetLight(palette[i]) < 26)
-            palette[i] = GetShade(color, palette[i]);
+        if (GetLightOfColor(palette[i]) < 26)
+            palette[i] = GetShadeOfColor(color, GetLightOfColor(palette[i]));
     }
     LoadPalette(palette, offset, sizeof(palette));
 }

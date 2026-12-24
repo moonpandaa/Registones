@@ -12,6 +12,7 @@
 #include "malloc.h"
 #include "menu.h"
 #include "m4a.h"
+#include "menu_theme.h"
 #include "overworld.h"
 #include "palette.h"
 #include "pokedex.h"
@@ -2035,6 +2036,7 @@ void LoadPokedexBgPalette(bool8 isSearchResults)
         LoadPalette(gPokedexBgHoenn_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
     else
         LoadPalette(gPokedexBgNational_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(6 * 16 - 1));
+    TintMenu(MENU_TINT_POKEDEX, BG_PLTT_ID(0));
     LoadPalette(GetOverworldTextboxPalettePtr(), BG_PLTT_ID(15), PLTT_SIZE_4BPP);
 }
 
@@ -5094,6 +5096,7 @@ static void Task_LoadSearchMenu(u8 taskId)
             else
                 CopyToBgTilemapBuffer(3, gPokedexSearchMenuNational_Tilemap, 0, 0);
             LoadPalette(gPokedexSearchMenu_Pal + 1, BG_PLTT_ID(0) + 1, PLTT_SIZEOF(4 * 16 - 1));
+            TintMenu(MENU_TINT_POKEDEX_SEARCH, BG_PLTT_ID(0));
             gMain.state = 1;
         }
         break;

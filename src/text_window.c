@@ -5,6 +5,7 @@
 #include "palette.h"
 #include "bg.h"
 #include "graphics.h"
+#include "menu_theme.h"
 #include "menu.h"
 
 static const u16 sStdTextWindow_Gfx[]  = INCGFX_U16("graphics/text_window/std.png", ".4bpp");
@@ -204,7 +205,14 @@ const u16 *GetTextWindowPalette(u8 id)
 
 const u16 *GetOverworldTextboxPalettePtr(void)
 {
-    return gMessageBox_Pal;
+    // Registones: its outline has the color of the menus
+    static EWRAM_DATA u16 sPalette[16] = {0};
+
+    CpuCopy16(gMessageBox_Pal, sPalette, sizeof(sPalette));
+    sPalette[13] = GetMenuColor(19);
+    sPalette[14] = GetMenuColor(13);
+    sPalette[15] = GetMenuColor(8);
+    return sPalette;
 }
 
 // Effectively LoadUserWindowBorderGfx but specifying the bg directly instead of a window from that bg
