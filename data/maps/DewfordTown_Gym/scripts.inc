@@ -152,7 +152,13 @@ DewfordTown_Gym_EventScript_BrawlyBattle::
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, DewfordTown_Gym_EventScript_BrawlyRematch
 	goto_if_unset FLAG_RECEIVED_TM_BULK_UP, DewfordTown_Gym_EventScript_GiveBulkUp2
+	goto_if_unset FLAG_DELIVERED_STEVEN_LETTER, DewfordTown_Gym_EventScript_BrawlyCaveHint
 	msgbox DewfordTown_Gym_Text_BrawlyPostBattle, MSGBOX_DEFAULT
+	release
+	end
+
+DewfordTown_Gym_EventScript_BrawlyCaveHint::
+	msgbox DewfordTown_Gym_Text_BrawlyCaveHint, MSGBOX_DEFAULT
 	release
 	end
 
@@ -181,8 +187,13 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	setflag FLAG_ENABLE_BRAWLY_MATCH_CALL
 	setvar VAR_ROXANNE_CALL_STEP_COUNTER, 0
 	setflag FLAG_ENABLE_ROXANNE_FIRST_CALL
+	call_if_unset FLAG_DELIVERED_STEVEN_LETTER, DewfordTown_Gym_EventScript_BrawlyTellAboutCave
 	release
 	end
+
+DewfordTown_Gym_EventScript_BrawlyTellAboutCave::
+	msgbox DewfordTown_Gym_Text_BrawlyCaveHint, MSGBOX_DEFAULT
+	return
 
 DewfordTown_Gym_EventScript_GiveBulkUp::
 	giveitem ITEM_TM_THIEF
@@ -438,6 +449,14 @@ DewfordTown_Gym_Text_ExplainBulkUp:
 
 DewfordTown_Gym_Text_RegisteredBrawly:
 	.string "Registered LEADER ERIK in the POKéNAV.$"
+
+DewfordTown_Gym_Text_BrawlyCaveHint:
+	.string "ERIK: Something big walked into MORROW\n"
+	.string "CAVE. The ground shook when it did.\p"
+	.string "The BLACK HAND, my people say. It's on\n"
+	.string "ROUTE 106, up along the beach.\p"
+	.string "It's dark in there. My BADGE lets your\n"
+	.string "POKéMON use FLASH.$"
 
 DewfordTown_Gym_Text_BrawlyPostBattle:
 	.string "ERIK: Everybody wants to sit on top.\n"

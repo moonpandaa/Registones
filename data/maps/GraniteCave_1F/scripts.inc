@@ -29,10 +29,11 @@ GraniteCave_1F_Text_GetsDarkAheadHereYouGo:
 	.string "you.$"
 
 GraniteCave_1F_Text_ExplainFlash:
-	.string "Teach that hidden move FLASH to\n"
-	.string "a POKéMON and use it.\p"
-	.string "It lights up even the inky darkness\n"
-	.string "of caves.\p"
-	.string "But, to use it, you need the BADGE from\n"
-	.string "ERIK's STRONGHOLD.$"
+	.string "You don't even have to teach it.\p"
+	.string "Once you've beaten ERIK, pick a POKéMON\n"
+	.string "in your party and choose FLASH.\p"
+	.string "Not every POKéMON can do it, but the\n"
+	.string "WOOBAT in here can.\p"
+	.string "And the way to the back? Take the\n"
+	.string "ladder on the left, and keep going.$"
 

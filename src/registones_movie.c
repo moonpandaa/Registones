@@ -15,6 +15,7 @@
 #include "trig.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/species.h"
 
 // Registones: the movie that plays before the title screen, and again when nobody presses START there.
 // Everything is timed to MUS_RS_MOVIE, where one beat is exactly 32 frames. The pictures are painted by scripts/movie/art.py.
@@ -29,6 +30,7 @@
 
 #define TAG_GEM     0x2100
 #define TAG_LIGHT   0x2101
+#define TAG_HANDS   0x2102
 
 #define PAL_BACK    0
 #define PAL_MIDDLE  1
@@ -58,6 +60,15 @@ struct Picture
     u16 mapSize;
 };
 
+struct Regi
+{
+    const u32 *gfx;
+    const u16 *map;
+    const u16 *pal;
+    u16 species;
+    u8 eyeX, eyeY;
+};
+
 struct Shot
 {
     u16 start;
@@ -73,6 +84,7 @@ struct Movie
     u8 shot;
     u8 step;                // How far the current shot is, for things that happen only once
     u8 gemSprite;
+    u8 handSprites[2];
     u8 lightSprites[GEM_COUNT];
 };
 
@@ -90,27 +102,27 @@ static const u16 sCity_Pal[] = INCGFX_U16("graphics/registones_movie/city.png", 
 static const u32 sRoof_Gfx[] = INCGFX_U32("graphics/registones_movie/roof.png", ".4bpp.smol");
 static const u16 sRoof_Map[] = INCBIN_U16("graphics/registones_movie/roof.bin");
 static const u16 sRoof_Pal[] = INCGFX_U16("graphics/registones_movie/roof.png", ".gbapal");
-static const u32 sLines_Gfx[] = INCGFX_U32("graphics/registones_movie/lines.png", ".4bpp.smol");
-static const u16 sLines_Map[] = INCBIN_U16("graphics/registones_movie/lines.bin");
-static const u16 sLines_Pal[] = INCGFX_U16("graphics/registones_movie/lines.png", ".gbapal");
-static const u32 sVillainPower_Gfx[] = INCGFX_U32("graphics/registones_movie/villain_power.png", ".4bpp.smol");
-static const u16 sVillainPower_Map[] = INCBIN_U16("graphics/registones_movie/villain_power.bin");
-static const u16 sVillainPower_Pal[] = INCGFX_U16("graphics/registones_movie/villain_power.png", ".gbapal");
-static const u32 sVillainMind_Gfx[] = INCGFX_U32("graphics/registones_movie/villain_mind.png", ".4bpp.smol");
-static const u16 sVillainMind_Map[] = INCBIN_U16("graphics/registones_movie/villain_mind.bin");
-static const u16 sVillainMind_Pal[] = INCGFX_U16("graphics/registones_movie/villain_mind.png", ".gbapal");
-static const u32 sVillainReality_Gfx[] = INCGFX_U32("graphics/registones_movie/villain_reality.png", ".4bpp.smol");
-static const u16 sVillainReality_Map[] = INCBIN_U16("graphics/registones_movie/villain_reality.bin");
-static const u16 sVillainReality_Pal[] = INCGFX_U16("graphics/registones_movie/villain_reality.png", ".gbapal");
-static const u32 sVillainSpace_Gfx[] = INCGFX_U32("graphics/registones_movie/villain_space.png", ".4bpp.smol");
-static const u16 sVillainSpace_Map[] = INCBIN_U16("graphics/registones_movie/villain_space.bin");
-static const u16 sVillainSpace_Pal[] = INCGFX_U16("graphics/registones_movie/villain_space.png", ".gbapal");
-static const u32 sVillainTime_Gfx[] = INCGFX_U32("graphics/registones_movie/villain_time.png", ".4bpp.smol");
-static const u16 sVillainTime_Map[] = INCBIN_U16("graphics/registones_movie/villain_time.bin");
-static const u16 sVillainTime_Pal[] = INCGFX_U16("graphics/registones_movie/villain_time.png", ".gbapal");
-static const u32 sVillainSoul_Gfx[] = INCGFX_U32("graphics/registones_movie/villain_soul.png", ".4bpp.smol");
-static const u16 sVillainSoul_Map[] = INCBIN_U16("graphics/registones_movie/villain_soul.bin");
-static const u16 sVillainSoul_Pal[] = INCGFX_U16("graphics/registones_movie/villain_soul.png", ".gbapal");
+static const u32 sDial_Gfx[] = INCGFX_U32("graphics/registones_movie/dial.png", ".8bpp.smol");
+static const u16 sDial_Map[] = INCBIN_U16("graphics/registones_movie/dial.bin");
+static const u32 sHands_Gfx[] = INCGFX_U32("graphics/registones_movie/hands.png", ".4bpp.smol");
+static const u32 sRegiPower_Gfx[] = INCGFX_U32("graphics/registones_movie/regi_power.png", ".8bpp.smol");
+static const u16 sRegiPower_Map[] = INCBIN_U16("graphics/registones_movie/regi_power.bin");
+static const u16 sRegiPower_Pal[] = INCGFX_U16("graphics/registones_movie/regi_power.pal", ".gbapal");
+static const u32 sRegiMind_Gfx[] = INCGFX_U32("graphics/registones_movie/regi_mind.png", ".8bpp.smol");
+static const u16 sRegiMind_Map[] = INCBIN_U16("graphics/registones_movie/regi_mind.bin");
+static const u16 sRegiMind_Pal[] = INCGFX_U16("graphics/registones_movie/regi_mind.pal", ".gbapal");
+static const u32 sRegiReality_Gfx[] = INCGFX_U32("graphics/registones_movie/regi_reality.png", ".8bpp.smol");
+static const u16 sRegiReality_Map[] = INCBIN_U16("graphics/registones_movie/regi_reality.bin");
+static const u16 sRegiReality_Pal[] = INCGFX_U16("graphics/registones_movie/regi_reality.pal", ".gbapal");
+static const u32 sRegiSpace_Gfx[] = INCGFX_U32("graphics/registones_movie/regi_space.png", ".8bpp.smol");
+static const u16 sRegiSpace_Map[] = INCBIN_U16("graphics/registones_movie/regi_space.bin");
+static const u16 sRegiSpace_Pal[] = INCGFX_U16("graphics/registones_movie/regi_space.pal", ".gbapal");
+static const u32 sRegiTime_Gfx[] = INCGFX_U32("graphics/registones_movie/regi_time.png", ".8bpp.smol");
+static const u16 sRegiTime_Map[] = INCBIN_U16("graphics/registones_movie/regi_time.bin");
+static const u16 sRegiTime_Pal[] = INCGFX_U16("graphics/registones_movie/regi_time.pal", ".gbapal");
+static const u32 sRegiSoul_Gfx[] = INCGFX_U32("graphics/registones_movie/regi_soul.png", ".8bpp.smol");
+static const u16 sRegiSoul_Map[] = INCBIN_U16("graphics/registones_movie/regi_soul.bin");
+static const u16 sRegiSoul_Pal[] = INCGFX_U16("graphics/registones_movie/regi_soul.pal", ".gbapal");
 static const u32 sCave_Gfx[] = INCGFX_U32("graphics/registones_movie/cave.png", ".4bpp.smol");
 static const u16 sCave_Map[] = INCBIN_U16("graphics/registones_movie/cave.bin");
 static const u16 sCave_Pal[] = INCGFX_U16("graphics/registones_movie/cave.png", ".gbapal");
@@ -147,7 +159,6 @@ static const struct Picture sWords = PICTURE(sWords);
 static const struct Picture sSky = PICTURE(sSky);
 static const struct Picture sCity = PICTURE(sCity);
 static const struct Picture sRoof = PICTURE(sRoof);
-static const struct Picture sLines = PICTURE(sLines);
 static const struct Picture sCave = PICTURE(sCave);
 static const struct Picture sRegimon = PICTURE(sRegimon);
 static const struct Picture sEclipse = PICTURE(sEclipse);
@@ -155,15 +166,19 @@ static const struct Picture sFace = PICTURE(sFace);
 static const struct Picture sGauntlet = PICTURE(sGauntlet);
 static const struct Picture sFist = PICTURE(sFist);
 
-static const struct Picture sVillains[GEM_COUNT] =
+// The six old REGIs, twice the size of the battle pictures. eyeX and eyeY are what the camera flies into
+static const struct Regi sRegis[GEM_COUNT] =
 {
-    [GEM_POWER]   = PICTURE(sVillainPower),
-    [GEM_MIND]    = PICTURE(sVillainMind),
-    [GEM_REALITY] = PICTURE(sVillainReality),
-    [GEM_SPACE]   = PICTURE(sVillainSpace),
-    [GEM_TIME]    = PICTURE(sVillainTime),
-    [GEM_SOUL]    = PICTURE(sVillainSoul),
+    [GEM_POWER]   = { sRegiPower_Gfx,   sRegiPower_Map,   sRegiPower_Pal,   SPECIES_REGIPOWER, 39,  30 },
+    [GEM_MIND]    = { sRegiMind_Gfx,    sRegiMind_Map,    sRegiMind_Pal,    SPECIES_REGIMIND,  66,  64 },
+    [GEM_REALITY] = { sRegiReality_Gfx, sRegiReality_Map, sRegiReality_Pal, SPECIES_REGIREAL,  61,  73 },
+    [GEM_SPACE]   = { sRegiSpace_Gfx,   sRegiSpace_Map,   sRegiSpace_Pal,   SPECIES_REGISPACE, 65,  35 },
+    [GEM_TIME]    = { sRegiTime_Gfx,    sRegiTime_Map,    sRegiTime_Pal,    SPECIES_REGITIME,  61,  23 },
+    [GEM_SOUL]    = { sRegiSoul_Gfx,    sRegiSoul_Map,    sRegiSoul_Pal,    SPECIES_REGISOUL,  64,  60 },
 };
+
+// The order on the dial, clockwise from the top. REGITIME comes last and gets two bars
+static const u8 sCardGems[GEM_COUNT] = {GEM_POWER, GEM_MIND, GEM_REALITY, GEM_SPACE, GEM_SOUL, GEM_TIME};
 
 static const struct OamData sOamData_Gem =
 {
@@ -218,10 +233,38 @@ static const struct SpriteTemplate sSpriteTemplate_Light =
     .callback = SpriteCallbackDummy,
 };
 
+static const union AnimCmd sAnim_LongHand[] =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_ShortHand[] =
+{
+    ANIMCMD_FRAME(64, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnims_Hands[] =
+{
+    sAnim_LongHand,
+    sAnim_ShortHand,
+};
+
+static const struct SpriteTemplate sSpriteTemplate_Hand =
+{
+    .tileTag = TAG_HANDS,
+    .paletteTag = TAG_NONE,
+    .oam = &sOamData_Gem,
+    .anims = sAnims_Hands,
+    .callback = SpriteCallbackDummy,
+};
+
 static const struct CompressedSpriteSheet sSpriteSheets[] =
 {
     { sGem_Gfx,    64 * 64 / 2,     TAG_GEM },
     { sLights_Gfx, 2 * 32 * 32 / 2, TAG_LIGHT },
+    { sHands_Gfx,  2 * 64 * 64 / 2, TAG_HANDS },
     {},
 };
 
@@ -242,14 +285,14 @@ static const u8 sPitColors[GEM_COUNT] = {9, 10, 11, 13, 14, 15};
 #define CHEST_COLOR 12
 
 static void LoadStars(void);
-static void LoadVillains(void);
+static void LoadRegis(void);
 static void LoadCave(void);
 static void LoadThanatos(void);
 static void LoadGauntlet(void);
 static void RunWords(u32);
 static void RunLights(u32);
 static void RunCity(u32);
-static void RunVillains(u32);
+static void RunRegis(u32);
 static void RunRegimon(u32);
 static void RunThanatos(u32);
 static void RunGauntlet(u32);
@@ -260,11 +303,11 @@ static const struct Shot sShots[] =
     {  0 * BAR, LoadStars,    RunWords },
     {  2 * BAR, NULL,         RunLights },
     {  4 * BAR, NULL,         RunCity },
-    {  8 * BAR, LoadVillains, RunVillains },
-    { 14 * BAR, LoadCave,     RunRegimon },
-    { 17 * BAR, LoadThanatos, RunThanatos },
-    { 19 * BAR, LoadGauntlet, RunGauntlet },
-    { 21 * BAR, NULL,         RunEnd },
+    {  8 * BAR, LoadRegis,    RunRegis },
+    { 15 * BAR, LoadCave,     RunRegimon },
+    { 18 * BAR, LoadThanatos, RunThanatos },
+    { 20 * BAR, LoadGauntlet, RunGauntlet },
+    { 22 * BAR, NULL,         RunEnd },
 };
 
 static void VBlankCB_Movie(void)
@@ -356,6 +399,8 @@ static void SetLights(u32 anim, u32 priority)
         gSprites[sMovie.lightSprites[i]].invisible = TRUE;
     }
     gSprites[sMovie.gemSprite].invisible = TRUE;
+    gSprites[sMovie.handSprites[0]].invisible = TRUE;
+    gSprites[sMovie.handSprites[1]].invisible = TRUE;
 }
 
 // ---- Bars 1 and 2: the letters light up one by one, then the stars behind them
@@ -475,70 +520,217 @@ static void RunCity(u32 time)
         Flash(min(16, (time - 15 * BEAT - BEAT / 2)), RGB_WHITE);
 }
 
-// ---- Bars 9 to 14: one bar for each gem and somebody who wanted it. The next one is always loaded behind the current one
-static void LoadVillain(u32 i)
+// ---- Bars 9 to 15: a giant watch turns to a gem, and what guards that gem looks at you out of the dark.
+// Both layers can turn and zoom: BG3 is the watch, BG2 the REGI. The next REGI is always loaded behind the current one
+#define CARD_WAKE   30  // The gem is gone, something opens its eyes
+#define CARD_ZOOM   98  // The camera falls into them
+#define DIAL_CENTER 128
+
+static void LoadRegi(u32 card)
 {
-    if (i % 2 == 0)
-        LoadPicture(&sVillains[i], 2, 1, 2, 0, 30, PAL_MIDDLE);
-    else
-        LoadPicture(&sVillains[i], 1, 1, 3, 0, 31, PAL_FRONT);
+    const struct Regi *regi = &sRegis[sCardGems[card]];
+    u16 *map = SCREEN_VRAM(26 + card % 2);
+
+    DecompressDataWithHeaderVram(regi->gfx, (void *)CHAR_VRAM(1 + card % 2));
+    CpuCopy16(regi->map, map, 16 * 16);
 }
 
-static void LoadVillains(void)
+static void LoadRegis(void)
 {
-    LoadPicture(&sLines, 3, 3, 0, 0, 28, PAL_BACK);
-    LoadVillain(0);
+    DecompressDataWithHeaderVram(sDial_Gfx, (void *)CHAR_VRAM(0));
+    CpuCopy16(sDial_Map, SCREEN_VRAM(24), sizeof(sDial_Map));
+    SetGpuReg(REG_OFFSET_BG3CNT, BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(24) | BGCNT_256COLOR | BGCNT_AFF256x256);
+    LoadRegi(0);
     SetLights(LIGHT_ROUND, 1);
 }
 
-static void RunVillains(u32 time)
+// Puts the point (texX, texY) of a layer at (x, y) on the screen. The scales are out of 256
+static void PlaceLayer(u32 bg, s32 texX, s32 texY, s32 x, s32 y, s32 scaleX, s32 scaleY, u32 angle)
 {
-    u32 i = time / BAR;
-    u32 card = time % BAR;
-    u32 palSlot = (i % 2 == 0) ? PAL_MIDDLE : PAL_FRONT;
-    u32 bg = (i % 2 == 0) ? 2 : 1;
-    s32 shown, slide, shake = 0;
-    u16 dark = sGemPals[i][1];
-    u32 scale;
+    s32 sine = gSineTable[angle & 0xFF];
+    s32 cosine = gSineTable[(angle & 0xFF) + 64];
+    s32 pa = cosine * 256 / scaleX;
+    s32 pb = sine * 256 / scaleX;
+    s32 pc = -sine * 256 / scaleY;
+    s32 pd = cosine * 256 / scaleY;
+    u32 startX = texX * 256 + 128 - pa * x - pb * y;
+    u32 startY = texY * 256 + 128 - pc * x - pd * y;
+    u32 regs = REG_OFFSET_BG2PA + (bg - 2) * 16;
 
-    if (sMovie.step == i * 2)
-    {
-        for (u32 j = 0; j < GEM_COUNT; j++)
-            gSprites[sMovie.lightSprites[j]].invisible = TRUE;
-        gSprites[sMovie.gemSprite].oam.paletteNum = i;
-        CpuCopy16(sGemPals[i], &gPlttBufferUnfaded[BG_PLTT_ID(PAL_BACK)], PLTT_SIZE_4BPP);
-        ShowLayers(DISPCNT_BG3_ON | (bg == 2 ? DISPCNT_BG2_ON : DISPCNT_BG1_ON));
-        Flash(16, RGB_WHITE);
-        sMovie.step++;
-    }
-    else if (sMovie.step == i * 2 + 1 && card >= 3 * BEAT)
-    {
-        if (i + 1 < GEM_COUNT)
-            LoadVillain(i + 1);
-        sMovie.step++;
-    }
-
-    // Only a shape at first. The last two stay in the dark
-    shown = 1 + max(0, (s32)card - BEAT) / 2;
-    shown = min(shown, (i == GEM_TIME || i == GEM_SOUL) ? 5 : 16);
-    ShowColors(sVillains[i].pal, palSlot, 1, 15, shown, dark);
-
-    if (card < 12)
-        shake = (card % 4 < 2 ? 1 : -1) * (12 - (s32)card) / 3;
-    slide = (card < 16) ? (16 - (s32)card) * (16 - (s32)card) / 12 : -(s32)(card - 16) / 12;
-    SetGpuReg(REG_OFFSET_BG0HOFS + bg * 4, -slide & 0x1FF);
-    SetGpuReg(REG_OFFSET_BG0VOFS + bg * 4, -shake & 0x1FF);
-    SetGpuReg(REG_OFFSET_BG3HOFS, (time * 9) & 0x1FF);
-    SetGpuReg(REG_OFFSET_BG3VOFS, shake & 0x1FF);
-
-    scale = (card < 10) ? 256 + (10 - card) * 34 : 256 + gSineTable[(card * 4) & 0xFF] / 24;
-    PlaceSprite(sMovie.gemSprite, 62 + (s32)card / 16, DISPLAY_HEIGHT / 2 + shake, scale, 0);
-    scale = 420 + gSineTable[(card * 8) & 0xFF] / 4;
-    PlaceSprite(sMovie.lightSprites[i], 62 + (s32)card / 16, DISPLAY_HEIGHT / 2 + shake, scale, 0);
-    gSprites[sMovie.lightSprites[i]].oam.priority = 2;
+    SetGpuReg(regs + 0, pa);
+    SetGpuReg(regs + 2, pb);
+    SetGpuReg(regs + 4, pc);
+    SetGpuReg(regs + 6, pd);
+    SetGpuReg(regs + 8, startX & 0xFFFF);
+    SetGpuReg(regs + 10, (startX >> 16) & 0x0FFF);
+    SetGpuReg(regs + 12, startY & 0xFFFF);
+    SetGpuReg(regs + 14, (startY >> 16) & 0x0FFF);
 }
 
-// ---- Bars 15 to 17: something wakes up under the ground
+// Like a lamp about to die: now and then the light is gone for a moment
+static bool32 IsLightOut(u32 time)
+{
+    static const u8 sOutages[] = {46, 48, 53, 71, 72, 74, 90};
+
+    for (u32 i = 0; i < ARRAY_COUNT(sOutages); i++)
+    {
+        if (time / 2 == sOutages[i] / 2)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static void RunRegis(u32 time)
+{
+    u32 card = min(time / BAR, GEM_COUNT - 1);
+    u32 gem = sCardGems[card];
+    const struct Regi *regi = &sRegis[gem];
+    s32 age = time - card * BAR;
+    s32 zoomStart = (gem == GEM_TIME) ? BAR + 2 * BEAT - 8 : CARD_ZOOM;
+    s32 zoom = max(0, age - zoomStart);
+    u32 palSlot = 1 + card % 2;
+    s32 scale, scaleY, x, y, turn, body, eyes, dial, dialAngle, shake = 0;
+    u16 glow = sGemPals[gem][5];
+
+    if (sMovie.step == card * 2)
+    {
+        SetLights(LIGHT_ROUND, 1);
+        gSprites[sMovie.gemSprite].oam.paletteNum = gem;
+        SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(1) | BGCNT_CHARBASE(1 + card % 2) | BGCNT_SCREENBASE(26 + card % 2) | BGCNT_256COLOR | BGCNT_AFF128x128);
+        Flash(7, glow);
+        sMovie.step++;
+    }
+    else if (sMovie.step == card * 2 + 1 && age >= CARD_WAKE + 12)
+    {
+        PlayCryInternal(regi->species, 0, 85, CRY_PRIORITY_NORMAL, CRY_MODE_FAINT);
+        if (card + 1 < GEM_COUNT)
+            LoadRegi(card + 1);
+        sMovie.step++;
+    }
+
+    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_2 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_BG3_ON
+                                | (age >= CARD_WAKE ? DISPCNT_BG2_ON : 0));
+
+    // First only what glows, then the shape around it, never the whole of it
+    eyes = min(16, age - CARD_WAKE);
+    if (gem == GEM_SOUL || gem == GEM_SPACE) // Nearly all of it glows
+        eyes = min(eyes, 8 + zoom + gSineTable[(age * 13) & 0xFF] / 128);
+    body = min(7, (age - CARD_WAKE - 14) / 5);
+    if (gem == GEM_TIME && age >= BAR)
+        body = 7 - (age - BAR) / 10;
+    if (zoom > 0)
+        body = min(body, 7 - zoom / 2);
+    if (zoom > 22)
+        eyes = 16 - (zoom - 22) * 4;
+    if (IsLightOut(age))
+    {
+        body = 0;
+        eyes = min(eyes, 5);
+    }
+    ShowColors(regi->pal, palSlot, 1, 15, body, RGB_BLACK);
+    ShowColors(regi->pal, palSlot, 9, 6, eyes, RGB_BLACK);
+
+    // The camera creeps closer and closer, then it falls
+    scale = 236 + max(0, age - CARD_WAKE) * 3 / 4 + zoom * zoom * zoom / 5;
+    scaleY = scale;
+    turn = 0;
+    x = 120 + (regi->eyeX - 64) * scale / 256;
+    y = 80 + (regi->eyeY - 64) * scale / 256;
+    switch (gem)
+    {
+    case GEM_POWER: // It snaps at you
+        if (age >= 64 && age < 84)
+        {
+            scale += (84 - age) * 5;
+            scaleY = scale;
+            shake = (age % 4 < 2 ? 1 : -1) * (84 - age) / 5;
+        }
+        break;
+    case GEM_MIND: // It opens, and blinks once
+        if (age < CARD_WAKE + 20)
+            scaleY = scale * max(1, age - CARD_WAKE) / 20;
+        else if (age >= 76 && age < 88)
+            scaleY = scale * (1 + abs(age - 82)) / 7;
+        break;
+    case GEM_REALITY: // It reaches up from below
+        if (age < CARD_WAKE + 32)
+            y += (CARD_WAKE + 32 - age) * (CARD_WAKE + 32 - age) / 8;
+        break;
+    case GEM_SPACE: // It bends
+        turn = gSineTable[(age * 3) & 0xFF] / 24 + zoom * 2;
+        scaleY = scale + gSineTable[(age * 5) & 0xFF] / 8;
+        break;
+    case GEM_SOUL: // It burns
+        scaleY = scale + (gSineTable[(age * 11) & 0xFF] + gSineTable[(age * 17) & 0xFF]) / 16;
+        break;
+    }
+    if (zoom > 0)
+    {
+        x += (120 - x) * min(zoom, 12) / 12;
+        y += (80 - y) * min(zoom, 12) / 12;
+    }
+    PlaceLayer(2, regi->eyeX, regi->eyeY, x, y + shake, scale, max(8, scaleY), turn);
+
+    // The watch snaps to the next gem on the first beat, a little too far, and back
+    dialAngle = -(s32)card * 256 / GEM_COUNT;
+    if (age < 8)
+        dialAngle += (8 - age) * (8 - age) * 256 / (GEM_COUNT * 64);
+    else if (age < 16)
+        dialAngle -= (16 - age) / 3;
+    dial = 9;
+    if (age >= CARD_WAKE)
+        dial = max(4, 9 - (age - CARD_WAKE) / 4);
+    if (gem == GEM_TIME && age >= 3 * BEAT)
+    {
+        // Time runs back, faster and faster
+        dialAngle += (age - 3 * BEAT) * (age - 3 * BEAT) / 40;
+        dial = 7;
+    }
+    if (zoom > 0)
+        dial -= zoom / 3;
+    if (IsLightOut(age))
+        dial /= 2;
+    ShowColors(sGemPals[gem], PAL_BACK, 1, 7, dial, RGB_BLACK);
+    for (u32 i = 0; i < GEM_COUNT; i++)
+        ShowColors(&sGemPals[sCardGems[i]][5] - (8 + i), PAL_BACK, 8 + i, 1, (i == card) ? min(16, dial * 2) : dial / 3, RGB_BLACK);
+    scale = 210 + max(0, age - 16) / 2 + zoom * zoom / 2;
+    PlaceLayer(3, DIAL_CENTER, DIAL_CENTER, 120, 80 + shake, scale, scale, dialAngle & 0xFF);
+
+    // The gem hangs in the middle, then it shrinks away into the dark, to where the eyes will be
+    if (age < CARD_WAKE + 6)
+    {
+        s32 fall = max(0, age - CARD_WAKE + 10);
+
+        scale = (age < 8) ? 200 + (8 - age) * 30 : 200 + gSineTable[(age * 6) & 0xFF] / 24;
+        scale -= scale * fall / 16;
+        PlaceSprite(sMovie.gemSprite, 120 + (x - 120) * fall / 16, 80 + (min(y, 140) - 80) * fall / 16, scale, 0);
+        PlaceSprite(sMovie.lightSprites[gem], 120 + (x - 120) * fall / 16, 80 + (min(y, 140) - 80) * fall / 16, max(scale * 3 / 2, 90), 0);
+        gSprites[sMovie.lightSprites[gem]].oam.priority = 2;
+    }
+    else
+    {
+        gSprites[sMovie.gemSprite].invisible = TRUE;
+        gSprites[sMovie.lightSprites[gem]].invisible = TRUE;
+    }
+
+    if (gem == GEM_TIME && age >= CARD_WAKE && zoom < 6)
+    {
+        s32 ticks = (age / (BEAT / 2)) * 8;
+
+        if (age >= 3 * BEAT)
+            ticks = 6 * 8 - (age - 3 * BEAT) * (age - 3 * BEAT) / 10;
+        // The sprites turn the other way round
+        PlaceSprite(sMovie.handSprites[0], 120, 80, min(480, (age - CARD_WAKE) * 24), (u32)(-ticks & 0xFF) << 8);
+        PlaceSprite(sMovie.handSprites[1], 120, 80, min(480, (age - CARD_WAKE) * 24), (u32)((-ticks / 12 - 80) & 0xFF) << 8);
+    }
+    else
+    {
+        gSprites[sMovie.handSprites[0]].invisible = TRUE;
+        gSprites[sMovie.handSprites[1]].invisible = TRUE;
+    }
+}
+
+// ---- Bars 16 to 18: something wakes up under the ground
 static void LoadCave(void)
 {
     LoadPicture(&sCave, 3, 3, 0, 0, 28, PAL_BACK);
@@ -551,7 +743,7 @@ static void LoadCave(void)
 
 static void RunRegimon(u32 time)
 {
-    const u32 awake = 2 * BAR; // Bar 17, with the horns
+    const u32 awake = 2 * BAR; // Bar 18, with the horns
     s32 light, shake = 0;
 
     if (time < awake)
@@ -602,7 +794,7 @@ static void RunRegimon(u32 time)
     SetGpuReg(REG_OFFSET_BG3VOFS, shake & 0x1FF);
 }
 
-// ---- Bars 18 and 19: THANATOS in front of the eclipse. He opens his eyes on the bell
+// ---- Bars 19 and 20: THANATOS in front of the eclipse. He opens his eyes on the bell
 static void LoadThanatos(void)
 {
     LoadPicture(&sEclipse, 3, 3, 0, 0, 28, PAL_BACK);
@@ -632,7 +824,7 @@ static void RunThanatos(u32 time)
     SetGpuReg(REG_OFFSET_BG3VOFS, (8 - (s32)time / 32) & 0x1FF);
 }
 
-// ---- Bars 20 and 21: one gem on each beat. Then he closes his hand
+// ---- Bars 21 and 22: one gem on each beat. Then he closes his hand
 static void LoadGauntlet(void)
 {
     LoadPicture(&sEclipse, 3, 3, 0, 0, 28, PAL_BACK);
@@ -724,7 +916,7 @@ static void Task_RunMovie(u8 taskId)
     CpuFastCopy(gPlttBufferUnfaded, gPlttBufferFaded, PLTT_SIZE);
     if (sMovie.flash > 0)
         BlendPalettes(PALETTES_ALL, sMovie.flash, sMovie.flashColor);
-    if (time < 20 * BAR + 3 * BEAT)
+    if (time < 21 * BAR + 3 * BEAT)
         gPlttBufferFaded[0] = RGB_BLACK; // The bars
 }
 
@@ -751,12 +943,19 @@ void Task_StartRegistonesMovie(u8 taskId)
     sMovie.startTime = gMain.vblankCounter1;
     LoadCompressedSpriteSheet(&sSpriteSheets[0]);
     LoadCompressedSpriteSheet(&sSpriteSheets[1]);
+    LoadCompressedSpriteSheet(&sSpriteSheets[2]);
     for (u32 i = 0; i < GEM_COUNT; i++)
     {
         CpuCopy16(sGemPals[i], &gPlttBufferUnfaded[OBJ_PLTT_ID(i)], PLTT_SIZE_4BPP);
         sMovie.lightSprites[i] = CreateMovieSprite(&sSpriteTemplate_Light, 1 + i, i);
     }
     sMovie.gemSprite = CreateMovieSprite(&sSpriteTemplate_Gem, 0, 0);
+    for (u32 i = 0; i < ARRAY_COUNT(sMovie.handSprites); i++)
+    {
+        sMovie.handSprites[i] = CreateMovieSprite(&sSpriteTemplate_Hand, 1 + GEM_COUNT + i, GEM_TIME);
+        StartSpriteAnim(&gSprites[sMovie.handSprites[i]], i);
+        gSprites[sMovie.handSprites[i]].oam.priority = 0;
+    }
 
     SetVBlankCallback(VBlankCB_Movie);
     EnableInterrupts(INTR_FLAG_VBLANK);

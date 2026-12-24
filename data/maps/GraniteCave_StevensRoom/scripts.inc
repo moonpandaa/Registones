@@ -188,7 +188,9 @@ GraniteCave_StevensRoom_Text_RegisteredSteven:
 
 GraniteCave_StevensRoom_Text_IveGotToHurryAlong:
 	.string "MR. TIMELY: I have to run. I'm late for something\n"
-	.string "that happened yesterday.$"
+	.string "that happened yesterday.\p"
+	.string "MR. BRINEY is waiting at his boat.\n"
+	.string "HARBOURTON is next. It always is.$"
 
 GraniteCave_StevensRoom_Text_OhBagIsFull:
 	.string "MR. TIMELY: Oh, your BAG is full…\n"
