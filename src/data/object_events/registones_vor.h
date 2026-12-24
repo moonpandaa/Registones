@@ -999,3 +999,61 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PowerPile = {
     .images = sPicTable_PowerPile,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// The rock that DR. RICHARDS puts in his machine (scripts/experiment/sprites.py)
+const u32 gObjectEventPic_LabMeteor[] = INCGFX_U32("graphics/experiment/meteor.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_LabMeteor[] = INCGFX_U16("graphics/experiment/meteor.png", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_LabMeteor[] = {
+    overworld_frame(gObjectEventPic_LabMeteor, 4, 4, 0),
+    overworld_frame(gObjectEventPic_LabMeteor, 4, 4, 1),
+    overworld_frame(gObjectEventPic_LabMeteor, 4, 4, 2),
+    overworld_frame(gObjectEventPic_LabMeteor, 4, 4, 3),
+    overworld_frame(gObjectEventPic_LabMeteor, 4, 4, 4),
+    overworld_frame(gObjectEventPic_LabMeteor, 4, 4, 5),
+    overworld_frame(gObjectEventPic_LabMeteor, 4, 4, 6),
+};
+
+static const union AnimCmd sAnim_LabMeteorFloats[] = {
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 24),
+    ANIMCMD_FRAME(2, 24),
+    ANIMCMD_FRAME(3, 24),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_LabMeteorHot[] = {
+    ANIMCMD_FRAME(4, 5),
+    ANIMCMD_FRAME(5, 5),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_LabMeteorWhite[] = {
+    ANIMCMD_FRAME(6, 30),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_LabMeteor[] = {
+    [0 ... LAB_METEOR_ANIM_HOT - 1] = sAnim_LabMeteorFloats,
+    [LAB_METEOR_ANIM_HOT] = sAnim_LabMeteorHot,
+    [LAB_METEOR_ANIM_WHITE] = sAnim_LabMeteorWhite,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabMeteor = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_LAB_METEOR,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_LabMeteor,
+    .images = sPicTable_LabMeteor,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

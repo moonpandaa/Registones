@@ -802,7 +802,7 @@ static void Task_WakeRegi(u8 taskId)
     {
         // Mouth shut, and then all of it at once. The light beats with its voice
         if (tTimer == 26)
-            PlayCry_Script(gSpecialVar_0x8005, CRY_MODE_ROAR_1);
+            PlayRegiRoar(gSpecialVar_0x8005);
         if (tTimer >= 28 && tTimer < 112)
         {
             s32 beat = tTimer % 12;

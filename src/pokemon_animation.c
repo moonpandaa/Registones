@@ -5315,7 +5315,7 @@ static void CryOnPicture(struct Sprite *sprite, const struct FilmStep *steps, u3
     u32 step = sprite->data[3];
 
     if (gMain.inBattle && sprite->data[2] == 0 && steps[step].picture == picture && steps[step].ticks != 0 && steps[step + 1].picture > picture)
-        PlayCry_Script(species, CRY_MODE_ROAR_1);
+        PlayRegiRoar(species);
 }
 
 static const u32 sFilmRegipower_Gfx[] = INCGFX_U32("graphics/pokemon/regipower/film.png", ".4bpp");

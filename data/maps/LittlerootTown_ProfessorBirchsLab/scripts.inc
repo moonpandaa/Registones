@@ -1,6 +1,7 @@
 LittlerootTown_ProfessorBirchsLab_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, LittlerootTown_ProfessorBirchsLab_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, LittlerootTown_ProfessorBirchsLab_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, Experiment_OnResume
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, LittlerootTown_ProfessorBirchsLab_OnWarp
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootTown_ProfessorBirchsLab_OnFrame
 	.byte 0
@@ -35,6 +36,13 @@ LittlerootTown_ProfessorBirchsLab_EventScript_HatchIsOpen::
 
 LittlerootTown_ProfessorBirchsLab_OnTransition:
 	@ TEMP_12 the visitor, 13 the mask, 14 the gauntlet, 15 to 1A the six REGIS, 1B the gym guide, 1C FRANKLIN
+	@ 3 to 5 and A to C belong to the big machine: data/scripts/experiment.inc
+	setflag FLAG_TEMP_3
+	setflag FLAG_TEMP_4
+	setflag FLAG_TEMP_5
+	setflag FLAG_TEMP_A
+	setflag FLAG_TEMP_B
+	setflag FLAG_TEMP_C
 	setflag FLAG_TEMP_12
 	setflag FLAG_TEMP_13
 	setflag FLAG_TEMP_14
@@ -64,6 +72,7 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 	goto_if_eq VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_SetUpTheList
 	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
 	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_SetUpLabAfter
+	call Experiment_EventScript_SetUp
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
@@ -110,6 +119,8 @@ LittlerootTown_ProfessorBirchsLab_OnWarp:
 	map_script_2 VAR_POST_GAME_SCENE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_FaceTheFloor
 	map_script_2 VAR_POST_GAME_STATE, 7, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_POST_GAME_STATE, 27, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
+	map_script_2 VAR_TEMP_9, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
+	map_script_2 VAR_TEMP_9, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetPlayerPosForReceiveStarter
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForDexUpgrade
@@ -164,6 +175,8 @@ LittlerootTown_ProfessorBirchsLab_OnFrame:
 	map_script_2 VAR_POST_GAME_STATE, 27, Conqueror_EventScript_Grandson
 	map_script_2 VAR_POST_GAME_STATE, 29, Victor_EventScript_NewBruse
 	map_script_2 VAR_TEMP_5, 1, VictorsCastle_EventScript_LabFinished
+	map_script_2 VAR_TEMP_9, 1, Experiment_EventScript_Begin
+	map_script_2 VAR_TEMP_9, 2, Experiment_EventScript_AfterTheBlast
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
@@ -346,6 +359,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_IsBruseAway::
 LittlerootTown_ProfessorBirchsLab_EventScript_Aide::
 	lock
 	faceplayer
+	goto_if_eq VAR_BIRCH_LAB_STATE, 1, Experiment_EventScript_BruseIsBusy
 	goto_if_ge VAR_POST_GAME_STATE, 8, LittlerootTown_ProfessorBirchsLab_EventScript_BruseKeepsCalling
 	goto_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_BruseUpstairs
 	goto_if_set FLAG_RECEIVED_REGIMON, Regimon_EventScript_AskBruse
@@ -544,6 +558,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	lock
 	goto_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_LabRichards
 	faceplayer
+	goto_if_eq VAR_BIRCH_LAB_STATE, 1, Experiment_EventScript_RichardsNeedsHelp
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_CanHaveAnyOneOfRarePokemon
 	call DinnerAtLast_EventScript_TryDinner
 	goto_if_ge VAR_POST_GAME_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_RichardsAfterTheStory
@@ -742,6 +757,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_Rival::
 	lock
 	goto_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_LabJames
 	faceplayer
+	goto_if_eq VAR_BIRCH_LAB_STATE, 1, Experiment_EventScript_JamesPoints
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 5, LittlerootTown_ProfessorBirchsLab_EventScript_RivalFuturePlans
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_RivalHaveYouGoneToBattleFrontier
 	goto_if_ge VAR_POST_GAME_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_JamesAfterTheStory
@@ -895,11 +911,8 @@ LittlerootTown_ProfessorBirchsLab_Text_WhyNotGiveNicknameToMon:
 	.string "why not nickname that {STR_VAR_1}?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MightBeGoodIdeaToGoSeeRival:
-	.string "DR. RICHARDS: There's something I have\n"
-	.string "to show you. But JAMES should see it,\l"
-	.string "too.\p"
-	.string "He's on ROUTE 103 for me, counting how\n"
-	.string "many POKéMON are confused.\p"
+	.string "DR. RICHARDS: By the time you're both\n"
+	.string "back, I'll have something to show you.\p"
 	.string "Would you go and get him?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
@@ -909,8 +922,8 @@ LittlerootTown_ProfessorBirchsLab_Text_GetRivalToTeachYou:
 	.string "worse week than we are.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_DontBeThatWay:
-	.string "DR. RICHARDS: I'd go myself, but I was\n"
-	.string "just chased around a field by a\l"
+	.string "DR. RICHARDS: I'd go myself, but I just\n"
+	.string "blew up my LAB and got beaten up by a\l"
 	.string "ZIGZAGOON.\p"
 	.string "I need to sit down. Please?$"
 

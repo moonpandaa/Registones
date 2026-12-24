@@ -2555,6 +2555,14 @@ enum PokemonCry
 #if P_FAMILY_PECHARUNT
     CRY_PECHARUNT,
 #endif //P_FAMILY_PECHARUNT
+    // Registones: what the REGIS sound like when they open their mouths (scripts/roars)
+    CRY_ROAR_POWER,
+    CRY_ROAR_SPACE,
+    CRY_ROAR_TIME,
+    CRY_ROAR_SOUL,
+    CRY_ROAR_REAL,
+    CRY_ROAR_MIND,
+    CRY_ROAR_REGIMON,
     CRY_COUNT,
 };
 

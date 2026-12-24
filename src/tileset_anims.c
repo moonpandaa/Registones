@@ -1103,6 +1103,24 @@ void InitTilesetAnim_QuietRooms(void)
 }
 // end of QuietRooms
 
+// Blacklist room: LabHall
+static const u16 sBlacklistRoomFrames_LabHall[] = INCGFX_U16("data/tilesets/primary/lab_hall/anim.png", ".4bpp");
+
+void InitTilesetAnim_LabHall(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_LabHall, 99, 4, 14);
+}
+// end of LabHall
+
+// Blacklist room: LabExperiment
+static const u16 sBlacklistRoomFrames_LabExperiment[] = INCGFX_U16("data/tilesets/primary/lab_experiment/anim.png", ".4bpp");
+
+void InitTilesetAnim_LabExperiment(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_LabExperiment, 220, 4, 8);
+}
+// end of LabExperiment
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

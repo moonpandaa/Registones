@@ -10,7 +10,8 @@ gText_Birch_Welcome::
 	.string "$"
 
 gText_Birch_Pokemon::
-	.string "This is what we call a “POKéMON.”\p"
+	.string "This is MAGNEZONE. My partner, and the\n"
+	.string "reason my lights never go out.\p"
 	.string "\n"
 	.string "$"
 
@@ -53,6 +54,6 @@ gText_Birch_AreYouReady::
 	.string "What's out there is bigger than any\n"
 	.string "of us. But that never stopped the\l"
 	.string "good ones.\p"
-	.string "Come and see me in my LAB once you've\n"
-	.string "unpacked. And mind the top shelf.\p"
+	.string "Come and see me in my LAB. I'm trying\n"
+	.string "something big today. Mind the wires.\p"
 	.string "$"

@@ -487,6 +487,24 @@ const u16 gMetatileAttributes_QuietRoomsFar[] = INCBIN_U16("data/tilesets/second
 
 // end of QuietRooms
 
+// Blacklist room: LabHall
+const u16 gMetatiles_LabHall[] = INCBIN_U16("data/tilesets/primary/lab_hall/metatiles.bin");
+const u16 gMetatileAttributes_LabHall[] = INCBIN_U16("data/tilesets/primary/lab_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_LabHallFar[] = INCBIN_U16("data/tilesets/secondary/lab_hall/metatiles.bin");
+const u16 gMetatileAttributes_LabHallFar[] = INCBIN_U16("data/tilesets/secondary/lab_hall/metatile_attributes.bin");
+
+// end of LabHall
+
+// Blacklist room: LabExperiment
+const u16 gMetatiles_LabExperiment[] = INCBIN_U16("data/tilesets/primary/lab_experiment/metatiles.bin");
+const u16 gMetatileAttributes_LabExperiment[] = INCBIN_U16("data/tilesets/primary/lab_experiment/metatile_attributes.bin");
+
+const u16 gMetatiles_LabExperimentFar[] = INCBIN_U16("data/tilesets/secondary/lab_experiment/metatiles.bin");
+const u16 gMetatileAttributes_LabExperimentFar[] = INCBIN_U16("data/tilesets/secondary/lab_experiment/metatile_attributes.bin");
+
+// end of LabExperiment
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

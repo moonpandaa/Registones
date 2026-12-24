@@ -13,6 +13,7 @@
 #include "script.h"
 #include "secret_base.h"
 #include "stone_hue.h"
+#include "experiment.h"
 #include "trainer_hill.h"
 #include "tv.h"
 #include "constants/rgb.h"
@@ -1006,6 +1007,7 @@ static void LoadTilesetPalette(struct Tileset const *tileset, u16 destOffset, u1
             ApplyGlobalTintToPaletteEntries(destOffset, size >> 1);
         }
         TintPalettesWithStoneHue(destOffset, size / PLTT_SIZEOF(1), skipFaded);
+        TintPalettesWithLabLight(destOffset, size / PLTT_SIZEOF(1), skipFaded);
     }
 }
 

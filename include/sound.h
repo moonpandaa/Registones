@@ -28,6 +28,7 @@ void PlayCry_NormalNoDucking(enum Species species, s8 pan, s8 volume, u8 priorit
 void PlayCry_ByMode(enum Species species, s8 pan, u8 mode);
 void PlayCry_ReleaseDouble(enum Species species, s8 pan, u8 mode);
 void PlayCry_Script(enum Species species, u8 mode);
+void PlayRegiRoar(enum Species species);
 void PlayCry_DuckNoRestore(enum Species species, s8 pan, u8 mode);
 void PlayCryInternal(enum Species species, s8 pan, s8 volume, u8 priority, u8 mode);
 bool8 IsCryFinished(void);

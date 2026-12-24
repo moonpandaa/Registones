@@ -27,6 +27,7 @@
 #include "metatile_behavior.h"
 #include "outfits.h"
 #include "stone_hue.h"
+#include "experiment.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -576,6 +577,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Victor, OBJ_EVENT_PAL_TAG_VICTOR},
     {gObjectEventPal_SoulHead, OBJ_EVENT_PAL_TAG_SOUL_HEAD},
     {gObjectEventPal_PowerPile, OBJ_EVENT_PAL_TAG_POWER_PILE},
+    {gObjectEventPal_LabMeteor, OBJ_EVENT_PAL_TAG_LAB_METEOR},
     {gObjectEventPal_ThanatosHole, OBJ_EVENT_PAL_TAG_THANATOS_HOLE},
     {gObjectEventPal_NameStone, OBJ_EVENT_PAL_TAG_NAME_STONE},
     {gObjectEventPal_BrokenGauntlet, OBJ_EVENT_PAL_TAG_BROKEN_GAUNTLET},

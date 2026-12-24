@@ -2552,6 +2552,13 @@ gCryTable::
 .if P_FAMILY_PECHARUNT == TRUE
 	cry Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
+	cry Cry_RoarPower
+	cry Cry_RoarSpace
+	cry Cry_RoarTime
+	cry Cry_RoarSoul
+	cry Cry_RoarReal
+	cry Cry_RoarMind
+	cry Cry_RoarRegimon
 .endif @ P_CRIES_ENABLED
 
 	.align 2
@@ -5108,4 +5115,11 @@ gCryTable_Reverse::
 .if P_FAMILY_PECHARUNT == TRUE
 	cry_reverse Cry_Pecharunt
 .endif @ P_FAMILY_PECHARUNT
+	cry_reverse Cry_RoarPower
+	cry_reverse Cry_RoarSpace
+	cry_reverse Cry_RoarTime
+	cry_reverse Cry_RoarSoul
+	cry_reverse Cry_RoarReal
+	cry_reverse Cry_RoarMind
+	cry_reverse Cry_RoarRegimon
 .endif @ P_CRIES_ENABLED

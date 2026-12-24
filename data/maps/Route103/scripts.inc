@@ -291,10 +291,12 @@ Route103_Text_MayRoute103Pokemon:
 	.string "on ROUTE 103 include…$"
 
 Route103_Text_MayLetsBattle:
-	.string "JAMES: Hey, {PLAYER}!\p"
-	.string "…Whoa, the DOCTOR gave you\n"
-	.string "a POKéMON? Nice!\p"
-	.string "Just like old times, huh?\n"
+	.string "JAMES: Thirty, thirty-one… Oh! Hey,\n"
+	.string "{PLAYER}!\p"
+	.string "This one hasn't bitten me for a whole\n"
+	.string "hour. I think we're friends now.\p"
+	.string "I bet they miss each other already.\n"
+	.string "So… just like old times?\l"
 	.string "Hero versus… me.\p"
 	.string "Let's have a quick battle!\n"
 	.string "I won't go easy on you!$"
@@ -318,10 +320,12 @@ Route103_Text_BrendanRoute103Pokemon:
 	.string "that one that live on ROUTE 103…$"
 
 Route103_Text_BrendanLetsBattle:
-	.string "JAMES: Hey, {PLAYER}!\p"
-	.string "…Whoa, the DOCTOR gave you\n"
-	.string "a POKéMON? Nice!\p"
-	.string "Just like old times, huh?\n"
+	.string "JAMES: Thirty, thirty-one… Oh! Hey,\n"
+	.string "{PLAYER}!\p"
+	.string "This one hasn't bitten me for a whole\n"
+	.string "hour. I think we're friends now.\p"
+	.string "I bet they miss each other already.\n"
+	.string "So… just like old times?\l"
 	.string "Hero versus… me.\p"
 	.string "Let's have a quick battle!\n"
 	.string "I won't go easy on you!$"

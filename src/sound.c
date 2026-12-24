@@ -376,6 +376,47 @@ void PlayCry_DuckNoRestore(enum Species species, s8 pan, u8 mode)
     }
 }
 
+// Registones: the REGIS have a voice of their own, louder than any cry, and the music gets out of its way.
+// Everybody else just roars the way POKéMON do
+void PlayRegiRoar(enum Species species)
+{
+    static const struct
+    {
+        u16 species;
+        u16 cry;
+    } sRoars[] =
+    {
+        {SPECIES_REGIPOWER, CRY_ROAR_POWER},
+        {SPECIES_REGISPACE, CRY_ROAR_SPACE},
+        {SPECIES_REGITIME, CRY_ROAR_TIME},
+        {SPECIES_REGISOUL, CRY_ROAR_SOUL},
+        {SPECIES_REGIREAL, CRY_ROAR_REAL},
+        {SPECIES_REGIMIND, CRY_ROAR_MIND},
+        {SPECIES_REGIMON, CRY_ROAR_REGIMON},
+    };
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sRoars); i++)
+    {
+        if (sRoars[i].species != species)
+            continue;
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 40);
+        SetPokemonCryVolume(127);
+        SetPokemonCryPanpot(0);
+        SetPokemonCryPitch(15360);
+        SetPokemonCryLength(255);
+        SetPokemonCryProgress(0);
+        SetPokemonCryRelease(0);
+        SetPokemonCryChorus(0);
+        SetPokemonCryPriority(CRY_PRIORITY_NORMAL);
+        gMPlay_PokemonCry = SetPokemonCryTone(&gCryTable[sRoars[i].cry - 1]);
+        gPokemonCryBGMDuckingCounter = 2;
+        RestoreBGMVolumeAfterPokemonCry();
+        return;
+    }
+    PlayCry_Script(species, CRY_MODE_ROAR_1);
+}
+
 void PlayCry_Script(enum Species species, u8 mode)
 {
     m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 85);

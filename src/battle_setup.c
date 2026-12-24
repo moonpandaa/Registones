@@ -1079,6 +1079,24 @@ static void CB2_StartFirstBattle(void)
     }
 }
 
+// Registones: you pick your starter in DR. RICHARDS's LAB, and it has to fight right away.
+// Script use: setvar VAR_RESULT, <0-2>; special StartStarterBattle; waitstate
+void StartStarterBattle(void)
+{
+    VarSet(VAR_STARTER_MON, gSpecialVar_Result);
+    ScriptGiveMon(GetStarterPokemon(gSpecialVar_Result), 5, ITEM_NONE);
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    StopPlayerAvatar();
+    gMain.savedCallback = CB2_EndFirstBattle;
+    gBattleTypeFlags = BATTLE_TYPE_FIRST_BATTLE;
+    CreateBattleStartTask(B_TRANSITION_BLUR, 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+    IncrementDailyWildBattles();
+    TryUpdateGymLeaderRematchFromWild();
+}
+
 static void CB2_EndFirstBattle(void)
 {
     Overworld_ClearSavedMusic();

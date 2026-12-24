@@ -8738,6 +8738,34 @@ Cry_Pecharunt::
 	.incbin "sound/direct_sound_samples/cries/pecharunt.bin"
 .endif
 .endif @ P_FAMILY_PECHARUNT
+
+	.align 2
+Cry_RoarPower::
+	.incbin "sound/direct_sound_samples/cries/roar_power.bin"
+
+	.align 2
+Cry_RoarSpace::
+	.incbin "sound/direct_sound_samples/cries/roar_space.bin"
+
+	.align 2
+Cry_RoarTime::
+	.incbin "sound/direct_sound_samples/cries/roar_time.bin"
+
+	.align 2
+Cry_RoarSoul::
+	.incbin "sound/direct_sound_samples/cries/roar_soul.bin"
+
+	.align 2
+Cry_RoarReal::
+	.incbin "sound/direct_sound_samples/cries/roar_real.bin"
+
+	.align 2
+Cry_RoarMind::
+	.incbin "sound/direct_sound_samples/cries/roar_mind.bin"
+
+	.align 2
+Cry_RoarRegimon::
+	.incbin "sound/direct_sound_samples/cries/roar_regimon.bin"
 .endif @ P_CRIES_ENABLED
 
 .if TESTING == TRUE

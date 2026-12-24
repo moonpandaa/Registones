@@ -3286,6 +3286,100 @@ const u16 gTilesetPalettes_QuietRoomsFar[][16] =
 
 // end of QuietRooms
 
+// Blacklist room: LabHall
+const u32 gTilesetTiles_LabHall[] = INCGFX_U32("data/tilesets/primary/lab_hall/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_LabHall[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_hall/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_LabHallFar[] = INCGFX_U32("data/tilesets/secondary/lab_hall/tiles.png", ".4bpp.fastSmol", "-num_tiles 204 -Wnum_tiles");
+
+const u16 gTilesetPalettes_LabHallFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_hall/palettes/15.pal", ".gbapal"),
+};
+
+// end of LabHall
+
+// Blacklist room: LabExperiment
+const u32 gTilesetTiles_LabExperiment[] = INCGFX_U32("data/tilesets/primary/lab_experiment/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_LabExperiment[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/lab_experiment/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_LabExperimentFar[] = INCGFX_U32("data/tilesets/secondary/lab_experiment/tiles.png", ".4bpp.fastSmol", "-num_tiles 120 -Wnum_tiles");
+
+const u16 gTilesetPalettes_LabExperimentFar[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/lab_experiment/palettes/15.pal", ".gbapal"),
+};
+
+// end of LabExperiment
+
 const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =

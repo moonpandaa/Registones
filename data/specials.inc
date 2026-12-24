@@ -312,6 +312,10 @@ gSpecials::
 	def_special SetHisGauntletStone
 	def_special DrainStoneHue
 	def_special PutRegiToSleep
+	def_special SetLabLight
+	def_special SplitMeteor, waitstate=1
+	def_special ShowStartersForm, waitstate=1
+	def_special StartStarterBattle, waitstate=1
 	def_special WakeRegi
 	def_special BlockSidesOfPile
 	def_special ShiftRoomHue

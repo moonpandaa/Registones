@@ -631,10 +631,10 @@
     {
       "id": "LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB",
       "name": "LittlerootTown_ProfessorBirchsLab_Layout",
-      "width": 13,
+      "width": 29,
       "height": 13,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_Lab",
+      "primary_tileset": "gTileset_LabHall",
+      "secondary_tileset": "gTileset_LabHallFar",
       "border_filepath": "data/layouts/LittlerootTown_ProfessorBirchsLab/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown_ProfessorBirchsLab/map.bin",
       "layout_version": "emerald"
@@ -4745,10 +4745,10 @@
     {
       "id": "LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_WITH_TABLE",
       "name": "LittlerootTown_ProfessorBirchsLabWithTable_Layout",
-      "width": 13,
+      "width": 29,
       "height": 13,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_Lab",
+      "primary_tileset": "gTileset_LabHall",
+      "secondary_tileset": "gTileset_LabHallFar",
       "border_filepath": "data/layouts/LittlerootTown_ProfessorBirchsLabWithTable/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootTown_ProfessorBirchsLabWithTable/map.bin",
       "layout_version": "emerald"
@@ -9810,6 +9810,17 @@
       "secondary_tileset": "gTileset_QuietRoomsFar",
       "border_filepath": "data/layouts/QuietRooms/border.bin",
       "blockdata_filepath": "data/layouts/QuietRooms/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LAB_EXPERIMENT",
+      "name": "LabExperiment_Layout",
+      "width": 29,
+      "height": 13,
+      "primary_tileset": "gTileset_LabExperiment",
+      "secondary_tileset": "gTileset_LabExperimentFar",
+      "border_filepath": "data/layouts/LabExperiment/border.bin",
+      "blockdata_filepath": "data/layouts/LabExperiment/map.bin",
       "layout_version": "emerald"
     }
   ]
