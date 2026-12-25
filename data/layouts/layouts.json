@@ -72,8 +72,8 @@
       "name": "MossdeepCity_Layout",
       "width": 80,
       "height": 40,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mossdeep",
+      "primary_tileset": "gTileset_Westville",
+      "secondary_tileset": "gTileset_Westville2",
       "border_filepath": "data/layouts/MossdeepCity/border.bin",
       "blockdata_filepath": "data/layouts/MossdeepCity/map.bin",
       "layout_version": "emerald"

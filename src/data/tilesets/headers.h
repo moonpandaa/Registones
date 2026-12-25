@@ -2835,3 +2835,25 @@ const struct Tileset gTileset_SalemCity2 =
     .metatileAttributes = gMetatileAttributes_SalemCity2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Westville =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Westville,
+    .palettes = gTilesetPalettes_Westville,
+    .metatiles = gMetatiles_Westville,
+    .metatileAttributes = gMetatileAttributes_Westville,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Westville2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Westville2,
+    .palettes = gTilesetPalettes_Westville2,
+    .metatiles = gMetatiles_Westville2,
+    .metatileAttributes = gMetatileAttributes_Westville2,
+    .callback = NULL,
+};

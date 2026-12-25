@@ -700,3 +700,84 @@ MossdeepCity_Text_IvoryItsNobody:
 	.string "Say it for me. It's nobody.\p"
 	.string "JAMES: …It's nobody.\p"
 	.string "???: Good boy.$"
+
+@ Registones: people in the redrawn town
+Westville_EventScript_Umpire::
+	goto_if_set FLAG_BADGE07_GET, Westville_EventScript_UmpireAfter
+	msgbox Westville_Text_Umpire, MSGBOX_NPC
+	end
+
+Westville_EventScript_UmpireAfter::
+	msgbox Westville_Text_UmpireAfter, MSGBOX_NPC
+	end
+
+Westville_Text_Umpire:
+	.string "Every game here ends the same way.\p"
+	.string "The little guy hits a home run in the\n"
+	.string "last inning, and everybody hugs.\p"
+	.string "Nobody ever remembers the score.$"
+
+Westville_Text_UmpireAfter:
+	.string "We played a real game today. We lost\n"
+	.string "twelve to nothing!\p"
+	.string "Best day of my life!$"
+
+Westville_EventScript_Diner::
+	goto_if_set FLAG_BADGE07_GET, Westville_EventScript_DinerAfter
+	msgbox Westville_Text_Diner, MSGBOX_NPC
+	end
+
+Westville_EventScript_DinerAfter::
+	msgbox Westville_Text_DinerAfter, MSGBOX_NPC
+	end
+
+Westville_Text_Diner:
+	.string "Welcome to the diner, sugar! Would you\n"
+	.string "like the usual?\p"
+	.string "Everybody has the usual. I don't know\n"
+	.string "what's in it. The plate is empty.$"
+
+Westville_Text_DinerAfter:
+	.string "We finally have a menu! And food! That\n"
+	.string "is a big step for a diner.\p"
+	.string "I'm still going to call you sugar.$"
+
+Westville_EventScript_Lawn::
+	goto_if_set FLAG_BADGE07_GET, Westville_EventScript_LawnAfter
+	msgbox Westville_Text_Lawn, MSGBOX_NPC
+	end
+
+Westville_EventScript_LawnAfter::
+	msgbox Westville_Text_LawnAfter, MSGBOX_NPC
+	end
+
+Westville_Text_Lawn:
+	.string "Morning, neighbor! Lovely house, isn't\n"
+	.string "it? I live here!\p"
+	.string "…Don't walk around the back.\p"
+	.string "There isn't a back.$"
+
+Westville_Text_LawnAfter:
+	.string "My house has a back now! And a garden!\n"
+	.string "And a very big water bill!$"
+
+Westville_EventScript_Extra::
+	goto_if_set FLAG_BADGE07_GET, Westville_EventScript_ExtraAfter
+	msgbox Westville_Text_Extra, MSGBOX_NPC
+	end
+
+Westville_EventScript_ExtraAfter::
+	msgbox Westville_Text_ExtraAfter, MSGBOX_NPC
+	end
+
+Westville_Text_Extra:
+	.string "Shh! We're only in the background.\p"
+	.string "If I walk past that house one more time,\n"
+	.string "I might get a name.$"
+
+Westville_Text_ExtraAfter:
+	.string "The lights and the cameras were gone\n"
+	.string "when I woke up. So was the front door.\p"
+	.string "My name is DOTTIE, by the way. I had\n"
+	.string "one the whole time.$"
+

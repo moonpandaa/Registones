@@ -31,4 +31,7 @@
 // SalemCity
 #define METATILE_SalemCity_Door_POKE_CENTER 0x139
 
+// Westville
+#define METATILE_Westville_Door_POKE_CENTER 0x061
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H
