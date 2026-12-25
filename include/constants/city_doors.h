@@ -16,12 +16,16 @@
 #define METATILE_Harbourton_Door_POKE_CENTER 0x0F1
 #define METATILE_Harbourton_Door_MART 0x0F1
 
+// Octavia
+#define METATILE_Octavia_Door_POKE_CENTER 0x07C
+#define METATILE_Octavia_Door_MART 0x07C
+
 // Frisco
 #define METATILE_Frisco_Door_POKE_CENTER 0x03C
 #define METATILE_Frisco_Door_MART 0x03C
 
-// Octavia
-#define METATILE_Octavia_Door_POKE_CENTER 0x07C
-#define METATILE_Octavia_Door_MART 0x07C
+// Alpenwald
+#define METATILE_Alpenwald_Door_POKE_CENTER 0x049
+#define METATILE_Alpenwald_Door_MART 0x049
 
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

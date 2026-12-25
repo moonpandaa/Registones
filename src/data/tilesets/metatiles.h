@@ -803,3 +803,9 @@ const u16 gMetatileAttributes_Octavia[] = INCBIN_U16("data/tilesets/primary/octa
 
 const u16 gMetatiles_Octavia2[] = INCBIN_U16("data/tilesets/secondary/octavia/metatiles.bin");
 const u16 gMetatileAttributes_Octavia2[] = INCBIN_U16("data/tilesets/secondary/octavia/metatile_attributes.bin");
+
+const u16 gMetatiles_Alpenwald[] = INCBIN_U16("data/tilesets/primary/alpenwald/metatiles.bin");
+const u16 gMetatileAttributes_Alpenwald[] = INCBIN_U16("data/tilesets/primary/alpenwald/metatile_attributes.bin");
+
+const u16 gMetatiles_Alpenwald2[] = INCBIN_U16("data/tilesets/secondary/alpenwald/metatiles.bin");
+const u16 gMetatileAttributes_Alpenwald2[] = INCBIN_U16("data/tilesets/secondary/alpenwald/metatile_attributes.bin");

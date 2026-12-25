@@ -5520,3 +5520,47 @@ const u16 gTilesetPalettes_Octavia2[][16] =
     INCGFX_U16("data/tilesets/secondary/octavia/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/octavia/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_Alpenwald[] = INCGFX_U32("data/tilesets/primary/alpenwald/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Alpenwald[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/alpenwald/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Alpenwald2[] = INCGFX_U32("data/tilesets/secondary/alpenwald/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Alpenwald2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/15.pal", ".gbapal"),
+};

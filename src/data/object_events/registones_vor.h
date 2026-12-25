@@ -1251,3 +1251,65 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OttoHangs = {
     .images = sPicTable_OttoHangs,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// SCHMIDT doesn't meet everybody in person: a blue picture of him. Facing north the picture breaks up and goes out.
+const u32 gObjectEventPic_SchmidtPicture[] = INCGFX_U32("graphics/alpenwald/schmidt_picture.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_SchmidtPicture[] = INCGFX_U16("graphics/alpenwald/schmidt_picture.pal", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_SchmidtPicture[] = {
+    overworld_frame(gObjectEventPic_SchmidtPicture, 4, 4, 0),
+    overworld_frame(gObjectEventPic_SchmidtPicture, 4, 4, 1),
+    overworld_frame(gObjectEventPic_SchmidtPicture, 4, 4, 2),
+    overworld_frame(gObjectEventPic_SchmidtPicture, 4, 4, 3),
+    overworld_frame(gObjectEventPic_SchmidtPicture, 4, 4, 4),
+    overworld_frame(gObjectEventPic_SchmidtPicture, 4, 4, 5),
+};
+
+static const union AnimCmd sAnim_SchmidtPicture[] =
+{
+    ANIMCMD_FRAME(0, 50),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(0, 30),
+    ANIMCMD_FRAME(2, 5),
+    ANIMCMD_FRAME(1, 3),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_SchmidtPictureGoesOut[] =
+{
+    ANIMCMD_FRAME(2, 5),
+    ANIMCMD_FRAME(0, 8),
+    ANIMCMD_FRAME(3, 6),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(3, 10),
+    ANIMCMD_FRAME(4, 6),
+    ANIMCMD_FRAME(5, 60),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnimTable_SchmidtPicture[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_SchmidtPicture,
+    [ANIM_STD_FACE_NORTH] = sAnim_SchmidtPictureGoesOut,
+    [ANIM_STD_FACE_WEST] = sAnim_SchmidtPicture,
+    [ANIM_STD_FACE_EAST] = sAnim_SchmidtPicture,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtPicture = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SCHMIDT_PICTURE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_SchmidtPicture,
+    .images = sPicTable_SchmidtPicture,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

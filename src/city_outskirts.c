@@ -19,32 +19,36 @@
 
 #define NEAR_X 8 // the first steps from which the city can be seen
 #define NEAR_Y 5
+#define NEAR_SIDE 8 // how far past the city's corners it still counts as near
 
 struct CityOutskirts
 {
     u16 routeLayout;
     u16 cityLayout;
     u8 cityIsTo; // the side of the route the city lies on
+    s8 offset;   // how far along that side the city begins
 };
 
 static const struct CityOutskirts sCityOutskirts[] =
 {
-    {LAYOUT_ROUTE110, LAYOUT_MAUVILLE_CITY, CONNECTION_NORTH},
-    {LAYOUT_ROUTE111, LAYOUT_MAUVILLE_CITY, CONNECTION_SOUTH},
-    {LAYOUT_ROUTE111_NO_MIRAGE_TOWER, LAYOUT_MAUVILLE_CITY, CONNECTION_SOUTH},
-    {LAYOUT_ROUTE117, LAYOUT_MAUVILLE_CITY, CONNECTION_EAST},
-    {LAYOUT_ROUTE118, LAYOUT_MAUVILLE_CITY, CONNECTION_WEST},
-    {LAYOUT_ROUTE104, LAYOUT_RUSTBORO_CITY, CONNECTION_NORTH},
-    {LAYOUT_ROUTE115, LAYOUT_RUSTBORO_CITY, CONNECTION_SOUTH},
-    {LAYOUT_ROUTE116, LAYOUT_RUSTBORO_CITY, CONNECTION_WEST},
-    {LAYOUT_ROUTE106, LAYOUT_DEWFORD_TOWN, CONNECTION_SOUTH},
-    {LAYOUT_ROUTE107, LAYOUT_DEWFORD_TOWN, CONNECTION_WEST},
-    {LAYOUT_ROUTE110, LAYOUT_SLATEPORT_CITY, CONNECTION_SOUTH},
-    {LAYOUT_ROUTE109, LAYOUT_SLATEPORT_CITY, CONNECTION_NORTH},
-    {LAYOUT_ROUTE134, LAYOUT_SLATEPORT_CITY, CONNECTION_WEST},
-    {LAYOUT_ROUTE112, LAYOUT_LAVARIDGE_TOWN, CONNECTION_WEST},
-    {LAYOUT_ROUTE104, LAYOUT_PETALBURG_CITY, CONNECTION_EAST},
-    {LAYOUT_ROUTE102, LAYOUT_PETALBURG_CITY, CONNECTION_WEST},
+    {LAYOUT_ROUTE110, LAYOUT_MAUVILLE_CITY, CONNECTION_NORTH, 0},
+    {LAYOUT_ROUTE111, LAYOUT_MAUVILLE_CITY, CONNECTION_SOUTH, 0},
+    {LAYOUT_ROUTE111_NO_MIRAGE_TOWER, LAYOUT_MAUVILLE_CITY, CONNECTION_SOUTH, 0},
+    {LAYOUT_ROUTE117, LAYOUT_MAUVILLE_CITY, CONNECTION_EAST, 0},
+    {LAYOUT_ROUTE118, LAYOUT_MAUVILLE_CITY, CONNECTION_WEST, 0},
+    {LAYOUT_ROUTE104, LAYOUT_RUSTBORO_CITY, CONNECTION_NORTH, 0},
+    {LAYOUT_ROUTE115, LAYOUT_RUSTBORO_CITY, CONNECTION_SOUTH, 0},
+    {LAYOUT_ROUTE116, LAYOUT_RUSTBORO_CITY, CONNECTION_WEST, 0},
+    {LAYOUT_ROUTE106, LAYOUT_DEWFORD_TOWN, CONNECTION_SOUTH, 60},
+    {LAYOUT_ROUTE107, LAYOUT_DEWFORD_TOWN, CONNECTION_WEST, 0},
+    {LAYOUT_ROUTE110, LAYOUT_SLATEPORT_CITY, CONNECTION_SOUTH, 0},
+    {LAYOUT_ROUTE109, LAYOUT_SLATEPORT_CITY, CONNECTION_NORTH, 0},
+    {LAYOUT_ROUTE134, LAYOUT_SLATEPORT_CITY, CONNECTION_WEST, 0},
+    {LAYOUT_ROUTE112, LAYOUT_LAVARIDGE_TOWN, CONNECTION_WEST, 40},
+    {LAYOUT_ROUTE104, LAYOUT_PETALBURG_CITY, CONNECTION_EAST, 50},
+    {LAYOUT_ROUTE102, LAYOUT_PETALBURG_CITY, CONNECTION_WEST, -10},
+    {LAYOUT_ROUTE119, LAYOUT_FORTREE_CITY, CONNECTION_EAST, 0},
+    {LAYOUT_ROUTE120, LAYOUT_FORTREE_CITY, CONNECTION_WEST, 0},
 };
 
 static const u16 sRedesignedCities[][2] =
@@ -55,6 +59,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_SLATEPORT_CITY, HEAL_LOCATION_SLATEPORT_CITY},
     {LAYOUT_LAVARIDGE_TOWN, HEAL_LOCATION_LAVARIDGE_TOWN},
     {LAYOUT_PETALBURG_CITY, HEAL_LOCATION_PETALBURG_CITY},
+    {LAYOUT_FORTREE_CITY, HEAL_LOCATION_FORTREE_CITY},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -79,6 +84,7 @@ struct CityChange
 #include "data/cities/harbourton.h"
 #include "data/cities/frisco.h"
 #include "data/cities/octavia.h"
+#include "data/cities/alpenwald.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -88,6 +94,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_SLATEPORT_CITY, FLAG_DELIVERED_DEVON_GOODS, ARRAY_COUNT(sHarbourtonAfter), sHarbourtonAfter},
     {LAYOUT_LAVARIDGE_TOWN, FLAG_DEFEATED_LAVARIDGE_GYM, ARRAY_COUNT(sFriscoAfter), sFriscoAfter},
     {LAYOUT_PETALBURG_CITY, FLAG_DEFEATED_PETALBURG_GYM, ARRAY_COUNT(sOctaviaAfter), sOctaviaAfter},
+    {LAYOUT_FORTREE_CITY, FLAG_DEFEATED_FORTREE_GYM, ARRAY_COUNT(sAlpenwaldAfter), sAlpenwaldAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};
@@ -99,6 +106,8 @@ static const struct MapLayout *GetCitySeenFrom(const struct MapLayout *route, u3
     for (u32 i = 0; i < ARRAY_COUNT(sCityOutskirts); i++)
     {
         bool32 isNear = FALSE;
+        const struct MapLayout *city;
+        s32 along, length;
 
         if (sCityOutskirts[i].routeLayout != mapLayoutId)
             continue;
@@ -117,8 +126,16 @@ static const struct MapLayout *GetCitySeenFrom(const struct MapLayout *route, u3
             isNear = (x >= route->width - 1 - NEAR_X);
             break;
         }
-        if (isNear)
-            return GetMapLayout(sCityOutskirts[i].cityLayout);
+        if (!isNear)
+            continue;
+
+        city = GetMapLayout(sCityOutskirts[i].cityLayout);
+        if (sCityOutskirts[i].cityIsTo == CONNECTION_NORTH || sCityOutskirts[i].cityIsTo == CONNECTION_SOUTH)
+            along = x - sCityOutskirts[i].offset, length = city->width;
+        else
+            along = y - sCityOutskirts[i].offset, length = city->height;
+        if (along >= -NEAR_SIDE && along < length + NEAR_SIDE)
+            return city;
     }
     return NULL;
 }

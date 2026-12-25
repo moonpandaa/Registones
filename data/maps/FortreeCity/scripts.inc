@@ -193,3 +193,83 @@ FortreeCity_Text_GymSign:
 	.string "LEADER: SCHMIDT\p"
 	.string "“A collector of fire and relics.”$"
 
+
+@ Registones: people in the redrawn town
+Alpenwald_EventScript_Woodcutter::
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, Alpenwald_EventScript_WoodcutterAfter
+	msgbox Alpenwald_Text_Woodcutter, MSGBOX_NPC
+	end
+
+Alpenwald_EventScript_WoodcutterAfter::
+	msgbox Alpenwald_Text_WoodcutterAfter, MSGBOX_NPC
+	end
+
+Alpenwald_Text_Woodcutter:
+	.string "They cut down half my forest for\n"
+	.string "their fences. Nobody asked me.\p"
+	.string "Nobody asked the forest, either.$"
+
+Alpenwald_Text_WoodcutterAfter:
+	.string "The fences are gone! We planted a\n"
+	.string "new tree beside every stump.\p"
+	.string "Come back in a hundred years. It'll\n"
+	.string "be lovely.$"
+
+Alpenwald_EventScript_Baker::
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, Alpenwald_EventScript_BakerAfter
+	msgbox Alpenwald_Text_Baker, MSGBOX_NPC
+	end
+
+Alpenwald_EventScript_BakerAfter::
+	msgbox Alpenwald_Text_BakerAfter, MSGBOX_NPC
+	end
+
+Alpenwald_Text_Baker:
+	.string "Those lights shine in my window all\n"
+	.string "night. I haven't slept since spring.\p"
+	.string "I put salt in the cake today. The\n"
+	.string "whole bag.$"
+
+Alpenwald_Text_BakerAfter:
+	.string "I slept for eleven hours! I made cake\n"
+	.string "for the whole town.\p"
+	.string "With sugar this time.$"
+
+Alpenwald_EventScript_Ringer::
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, Alpenwald_EventScript_RingerAfter
+	msgbox Alpenwald_Text_Ringer, MSGBOX_NPC
+	end
+
+Alpenwald_EventScript_RingerAfter::
+	msgbox Alpenwald_Text_RingerAfter, MSGBOX_NPC
+	end
+
+Alpenwald_Text_Ringer:
+	.string "SCHMIDT set our church clock himself.\n"
+	.string "It's always one minute early.\p"
+	.string "He says that late people are weak.$"
+
+Alpenwald_Text_RingerAfter:
+	.string "I set the clock back. We're always a\n"
+	.string "little late now.\p"
+	.string "Isn't it wonderful?$"
+
+Alpenwald_EventScript_Lad::
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, Alpenwald_EventScript_LadAfter
+	msgbox Alpenwald_Text_Lad, MSGBOX_NPC
+	end
+
+Alpenwald_EventScript_LadAfter::
+	msgbox Alpenwald_Text_LadAfter, MSGBOX_NPC
+	end
+
+Alpenwald_Text_Lad:
+	.string "The men in the bunker march around all\n"
+	.string "day. I march behind them, but funnier.\p"
+	.string "They haven't noticed yet.$"
+
+Alpenwald_Text_LadAfter:
+	.string "All the men in the bunker ran away!\n"
+	.string "They forgot their boots.\p"
+	.string "I'm going to be so tall one day.$"
+

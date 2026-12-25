@@ -628,6 +628,7 @@ enum
     OBJ_EVENT_GFX_ERIKS_EYES, // Registones: all you see of ERIK until you talk to him
     OBJ_EVENT_GFX_EDDYS_GOO, // Registones: EDDY before he stands up
     OBJ_EVENT_GFX_OTTO_HANGS, // Registones: OTTO up on his four arms
+    OBJ_EVENT_GFX_SCHMIDT_PICTURE, // Registones: SCHMIDT sends a picture of himself
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -981,6 +982,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SPACE_GEM                0x114A
 #define OBJ_EVENT_PAL_TAG_ERIKS_EYES               0x114C
 #define OBJ_EVENT_PAL_TAG_EDDYS_GOO                0x114D
+#define OBJ_EVENT_PAL_TAG_SCHMIDT_PICTURE          0x114E
 #define OBJ_EVENT_PAL_TAG_LAB_METEOR               0x1149
 #define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
 #define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198

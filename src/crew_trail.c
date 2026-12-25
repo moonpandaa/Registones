@@ -12,12 +12,10 @@
 #include "constants/map_event_ids.h"
 
 // Registones: "Dinner at Last", part 3. Nobody in ALPENWALD can see SUSAN, but the ground remembers
-// where she walked. The footprints are metatiles at the end of the Fortree tileset, four directions
+// where she walked. The footprints are metatiles at the end of ALPENWALD's tileset, four directions
 // for each kind of ground, so they are still there after a menu or a battle.
 
-#define FIRST_FOOTPRINT 792
-
-static const u16 sGrounds[] = {1, 601, 608, 609, 617, 618};
+#include "data/cities/alpenwald_prints.h"
 
 struct Trail
 {

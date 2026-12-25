@@ -4,6 +4,7 @@ FortreeCity_Gym_MapScripts::
 	.byte 0
 
 FortreeCity_Gym_OnTransition:
+	call FortreeCity_Gym_EventScript_WhoIsThere
 	special RotatingGate_InitPuzzle
 	setflag FLAG_TEMP_HIDE_FOLLOWER @ Hide follower bc of rotating gates
 	end
@@ -23,9 +24,10 @@ FortreeCity_Gym_EventScript_InitRotatingGates::
 @ FLAG_UNUSED_0x02B hides him once he's gone.
 FortreeCity_Gym_EventScript_Winona::
 	lock
-	faceplayer
 	checkitem ITEM_SPACE_STONE
 	goto_if_eq VAR_RESULT, FALSE, FortreeCity_Gym_EventScript_SchmidtNotYet
+	call_if_eq VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT_PICTURE, FortreeCity_Gym_EventScript_SchmidtComesInPerson
+	faceplayer
 	msgbox FortreeCity_Gym_Text_WinonaIntro, MSGBOX_DEFAULT
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
@@ -40,7 +42,9 @@ FortreeCity_Gym_EventScript_SchmidtBattleFull::
 	goto FortreeCity_Gym_EventScript_WinonaDefeated
 
 FortreeCity_Gym_EventScript_SchmidtNotYet::
+	call_if_eq VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT, FortreeCity_Gym_EventScript_SchmidtFacesYou
 	msgbox FortreeCity_Gym_Text_SchmidtNotYet, MSGBOX_DEFAULT
+	call_if_eq VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT_PICTURE, FortreeCity_Gym_EventScript_OnlyAPicture
 	release
 	end
 
@@ -410,3 +414,59 @@ FortreeCity_Gym_Text_WinonaRematchNeedTwoMons:
 	.string "But one POKéMON is not a battle. It is\n"
 	.string "an inspection.\p"
 	.string "Return with two that can fight.$"
+
+@ Registones: SCHMIDT only sends a blue picture of himself. Once you carry the SPACE STONE he comes in person.
+FortreeCity_Gym_EventScript_WhoIsThere:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT
+	goto_if_set FLAG_SCHMIDT_CAME_IN_PERSON, Common_EventScript_NopReturn
+	goto_if_set FLAG_DEFEATED_FORTREE_GYM, Common_EventScript_NopReturn
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT_PICTURE
+	return
+
+FortreeCity_Gym_EventScript_SchmidtFacesYou:
+	faceplayer
+	return
+
+FortreeCity_Gym_EventScript_OnlyAPicture:
+	msgbox FortreeCity_Gym_Text_OnlyAPicture, MSGBOX_DEFAULT
+	return
+
+FortreeCity_Gym_EventScript_SchmidtComesInPerson:
+	lockall
+	msgbox FortreeCity_Gym_Text_YouHaveIt, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_THUNDER_WAVE
+	setvar VAR_0x8004, LOCALID_ALPENWALD_SCHMIDT
+	special PuddleStandsUp
+	delay 44
+	playse SE_ORB
+	delay 40
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8005, 1
+	setvar VAR_0x8006, 16
+	setvar VAR_0x8007, 3
+	special ShakeCamera
+	waitstate
+	playse SE_M_TELEPORT
+	fadescreen FADE_TO_WHITE
+	setvar VAR_0x8004, LOCALID_ALPENWALD_SCHMIDT
+	setvar VAR_0x8005, OBJ_EVENT_GFX_SCHMIDT
+	special TakeOffDisguise
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT
+	setflag FLAG_SCHMIDT_CAME_IN_PERSON
+	applymovement LOCALID_ALPENWALD_SCHMIDT, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	fadescreen FADE_FROM_WHITE
+	waitse
+	delay 20
+	return
+
+FortreeCity_Gym_Text_OnlyAPicture:
+	.string "{NARRATOR}You reach out to shake his hand. Your\n"
+	.string "fingers go right through it.\p"
+	.string "It's only a picture made of light!$"
+
+FortreeCity_Gym_Text_YouHaveIt:
+	.string "SCHMIDT: …You have it with you.\p"
+	.string "Nobody move. For this, I will come\n"
+	.string "in person.$"
