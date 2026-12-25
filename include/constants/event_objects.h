@@ -625,6 +625,7 @@ enum
     OBJ_EVENT_GFX_SPIDER_WINDOW, // Registones: PETER's window
     OBJ_EVENT_GFX_SPIDER_WINDOW_ESCAPE, // Registones: PETER's window
     OBJ_EVENT_GFX_SPIDER_WINDOW_THREAD, // Registones: PETER's window
+    OBJ_EVENT_GFX_ERIKS_EYES, // Registones: all you see of ERIK until you talk to him
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -976,6 +977,7 @@ enum
 // Registones LERNA palettes
 #define OBJ_EVENT_PAL_TAG_POWER_PILE               0x1148
 #define OBJ_EVENT_PAL_TAG_SPACE_GEM                0x114A
+#define OBJ_EVENT_PAL_TAG_ERIKS_EYES               0x114C
 #define OBJ_EVENT_PAL_TAG_LAB_METEOR               0x1149
 #define OBJ_EVENT_PAL_TAG_LERNA_AGENT              0x1197
 #define OBJ_EVENT_PAL_TAG_NUMBER_TWO               0x1198

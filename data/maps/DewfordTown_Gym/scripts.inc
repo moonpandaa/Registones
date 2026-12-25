@@ -3,6 +3,7 @@ DewfordTown_Gym_MapScripts::
 	.byte 0
 
 DewfordTown_Gym_OnTransition:
+	call DewfordTown_Gym_EventScript_WhoIsInTheDark
 	call DewfordTown_Gym_EventScript_SetFlashLevel
 	end
 
@@ -135,6 +136,8 @@ DewfordTown_Gym_EventScript_StopCountingTrainers::
 DewfordTown_Gym_EventScript_Brawly::
 	goto_if_ge VAR_POST_GAME_STATE, 21, Clock_EventScript_ErikAfter
 DewfordTown_Gym_EventScript_BrawlyBefore::
+	goto_if_defeated TRAINER_BRAWLY_1, DewfordTown_Gym_EventScript_BrawlyBattle
+	call_if_unset FLAG_ERIK_STEPPED_OUT, DewfordTown_Gym_EventScript_EyesInTheDark
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	goto_if_defeated TRAINER_BRAWLY_1, DewfordTown_Gym_EventScript_BrawlyBattle
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
@@ -505,3 +508,42 @@ DewfordTown_Gym_Text_GymRule:
 	.string "ERIK: House rule. I've got THREE\n"
 	.string "POKéMON, so you get THREE too.\p"
 	.string "Pick the three you trust most.$"
+
+@ Registones: until you talk to ERIK, all you see of him is a pair of purple eyes.
+DewfordTown_Gym_EventScript_WhoIsInTheDark:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ERIK
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, Common_EventScript_NopReturn
+	goto_if_set FLAG_ERIK_STEPPED_OUT, Common_EventScript_NopReturn
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_ERIKS_EYES
+	return
+
+DewfordTown_Gym_EventScript_EyesInTheDark:
+	lockall
+	msgbox DewfordTown_Gym_Text_TwoEyes, MSGBOX_DEFAULT
+	msgbox DewfordTown_Gym_Text_WalkedRightBy, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	playse SE_M_FAINT_ATTACK
+	setvar VAR_0x8004, LOCALID_OAKTOWN_GYM_ERIK
+	setvar VAR_0x8005, OBJ_EVENT_GFX_ERIK
+	special TakeOffDisguise
+	applymovement LOCALID_OAKTOWN_GYM_ERIK, DewfordTown_Gym_Movement_OutOfTheDark
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	setflag FLAG_ERIK_STEPPED_OUT
+	delay 16
+	return
+
+DewfordTown_Gym_Movement_OutOfTheDark:
+	face_down
+	jump_in_place_down
+	step_end
+
+DewfordTown_Gym_Text_TwoEyes:
+	.string "Two purple eyes are watching you.\p"
+	.string "They've been on you since you\n"
+	.string "opened the door.$"
+
+DewfordTown_Gym_Text_WalkedRightBy:
+	.string "???: I heard you trip on the stairs.\p"
+	.string "And on the rug.$"

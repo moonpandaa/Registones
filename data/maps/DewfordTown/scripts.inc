@@ -795,3 +795,68 @@ DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "Yeah, absolutely right!\p"
 	.string "“{STR_VAR_1}” is the\n"
 	.string "definition of “in” right now.$"
+
+@ Registones: the new south side of town
+Oaktown_EventScript_BallKid::
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, Oaktown_EventScript_BallKidAfter
+	msgbox Oaktown_Text_BallKid, MSGBOX_NPC
+	end
+
+Oaktown_EventScript_BallKidAfter::
+	msgbox Oaktown_Text_BallKidAfter, MSGBOX_NPC
+	end
+
+Oaktown_Text_BallKid:
+	.string "ERIK's stones came up right through\n"
+	.string "mid-court.\p"
+	.string "New rule: if the ball gets stuck on\n"
+	.string "one, it's two points.$"
+
+Oaktown_Text_BallKidAfter:
+	.string "We got the court back!\p"
+	.string "ERIK played here when he was little.\n"
+	.string "He shot at a milk crate, too.\p"
+	.string "He never missed. That's what my dad\n"
+	.string "says, and my dad hates him.$"
+
+Oaktown_EventScript_Gardener::
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, Oaktown_EventScript_GardenerAfter
+	msgbox Oaktown_Text_Gardener, MSGBOX_NPC
+	end
+
+Oaktown_EventScript_GardenerAfter::
+	msgbox Oaktown_Text_GardenerAfter, MSGBOX_NPC
+	end
+
+Oaktown_Text_Gardener:
+	.string "This was the garden. Purple flowers,\n"
+	.string "the only ones like it anywhere.\p"
+	.string "ERIK burned it. He said nobody should\n"
+	.string "get stronger than him.\p"
+	.string "I kept one seed. Don't tell him.$"
+
+Oaktown_Text_GardenerAfter:
+	.string "Look! They're all back. One seed was\n"
+	.string "enough.\p"
+	.string "ERIK came by last night. He thought\n"
+	.string "nobody saw him watering them.$"
+
+Oaktown_EventScript_Tenant::
+	goto_if_set FLAG_DEFEATED_DEWFORD_GYM, Oaktown_EventScript_TenantAfter
+	msgbox Oaktown_Text_Tenant, MSGBOX_NPC
+	end
+
+Oaktown_EventScript_TenantAfter::
+	msgbox Oaktown_Text_TenantAfter, MSGBOX_NPC
+	end
+
+Oaktown_Text_Tenant:
+	.string "I live on the fifth floor. This morning\n"
+	.string "there was a purple rock in my kitchen.\p"
+	.string "The FIFTH floor.$"
+
+Oaktown_Text_TenantAfter:
+	.string "The rocks are gone. So is most of my\n"
+	.string "kitchen.\p"
+	.string "Worth it.$"
+

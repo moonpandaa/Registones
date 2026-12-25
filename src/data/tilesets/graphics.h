@@ -5344,3 +5344,47 @@ const u16 gTilesetPalettes_ExpoCity2[][16] =
     INCGFX_U16("data/tilesets/secondary/expo_city/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/expo_city/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_Oaktown[] = INCGFX_U32("data/tilesets/primary/oaktown/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Oaktown[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/oaktown/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Oaktown2[] = INCGFX_U32("data/tilesets/secondary/oaktown/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Oaktown2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/oaktown/palettes/15.pal", ".gbapal"),
+};

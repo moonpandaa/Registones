@@ -1083,3 +1083,51 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpaceGem = {
     .images = sPicTable_SpaceGem,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// ERIK's eyes in the dark. They blink.
+const u32 gObjectEventPic_EriksEyes[] = INCGFX_U32("graphics/oaktown/eyes.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_EriksEyes[] = INCGFX_U16("graphics/oaktown/eyes.png", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_EriksEyes[] = {
+    overworld_frame(gObjectEventPic_EriksEyes, 4, 4, 0),
+    overworld_frame(gObjectEventPic_EriksEyes, 4, 4, 1),
+};
+
+static const union AnimCmd sAnim_EriksEyes[] =
+{
+    ANIMCMD_FRAME(0, 60),
+    ANIMCMD_FRAME(0, 60),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(0, 50),
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_EriksEyes[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_EriksEyes,
+    [ANIM_STD_FACE_NORTH] = sAnim_EriksEyes,
+    [ANIM_STD_FACE_WEST] = sAnim_EriksEyes,
+    [ANIM_STD_FACE_EAST] = sAnim_EriksEyes,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EriksEyes = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_ERIKS_EYES,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_EriksEyes,
+    .images = sPicTable_EriksEyes,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

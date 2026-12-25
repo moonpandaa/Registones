@@ -37,12 +37,15 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE104, LAYOUT_RUSTBORO_CITY, CONNECTION_NORTH},
     {LAYOUT_ROUTE115, LAYOUT_RUSTBORO_CITY, CONNECTION_SOUTH},
     {LAYOUT_ROUTE116, LAYOUT_RUSTBORO_CITY, CONNECTION_WEST},
+    {LAYOUT_ROUTE106, LAYOUT_DEWFORD_TOWN, CONNECTION_SOUTH},
+    {LAYOUT_ROUTE107, LAYOUT_DEWFORD_TOWN, CONNECTION_WEST},
 };
 
 static const u16 sRedesignedCities[][2] =
 {
     {LAYOUT_MAUVILLE_CITY, HEAL_LOCATION_MAUVILLE_CITY},
     {LAYOUT_RUSTBORO_CITY, HEAL_LOCATION_RUSTBORO_CITY},
+    {LAYOUT_DEWFORD_TOWN, HEAL_LOCATION_DEWFORD_TOWN},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -63,11 +66,13 @@ struct CityChange
 
 #include "data/cities/queen_city.h"
 #include "data/cities/expo_city.h"
+#include "data/cities/oaktown.h"
 
 static const struct CityChange sCityChanges[] =
 {
     {LAYOUT_MAUVILLE_CITY, FLAG_DEFEATED_MAUVILLE_GYM, ARRAY_COUNT(sQueenCityAfter), sQueenCityAfter},
     {LAYOUT_RUSTBORO_CITY, FLAG_DEFEATED_RUSTBORO_GYM, ARRAY_COUNT(sExpoCityAfter), sExpoCityAfter},
+    {LAYOUT_DEWFORD_TOWN, FLAG_DEFEATED_DEWFORD_GYM, ARRAY_COUNT(sOaktownAfter), sOaktownAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};
