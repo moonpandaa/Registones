@@ -49,6 +49,8 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE102, LAYOUT_PETALBURG_CITY, CONNECTION_WEST, -10},
     {LAYOUT_ROUTE119, LAYOUT_FORTREE_CITY, CONNECTION_EAST, 0},
     {LAYOUT_ROUTE120, LAYOUT_FORTREE_CITY, CONNECTION_WEST, 0},
+    {LAYOUT_ROUTE121, LAYOUT_LILYCOVE_CITY, CONNECTION_EAST, -10},
+    {LAYOUT_ROUTE124, LAYOUT_LILYCOVE_CITY, CONNECTION_WEST, 10},
 };
 
 static const u16 sRedesignedCities[][2] =
@@ -60,6 +62,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_LAVARIDGE_TOWN, HEAL_LOCATION_LAVARIDGE_TOWN},
     {LAYOUT_PETALBURG_CITY, HEAL_LOCATION_PETALBURG_CITY},
     {LAYOUT_FORTREE_CITY, HEAL_LOCATION_FORTREE_CITY},
+    {LAYOUT_LILYCOVE_CITY, HEAL_LOCATION_LILYCOVE_CITY},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -85,6 +88,7 @@ struct CityChange
 #include "data/cities/frisco.h"
 #include "data/cities/octavia.h"
 #include "data/cities/alpenwald.h"
+#include "data/cities/salem_city.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -95,6 +99,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_LAVARIDGE_TOWN, FLAG_DEFEATED_LAVARIDGE_GYM, ARRAY_COUNT(sFriscoAfter), sFriscoAfter},
     {LAYOUT_PETALBURG_CITY, FLAG_DEFEATED_PETALBURG_GYM, ARRAY_COUNT(sOctaviaAfter), sOctaviaAfter},
     {LAYOUT_FORTREE_CITY, FLAG_DEFEATED_FORTREE_GYM, ARRAY_COUNT(sAlpenwaldAfter), sAlpenwaldAfter},
+    {LAYOUT_LILYCOVE_CITY, FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS, ARRAY_COUNT(sSalemCityAfter), sSalemCityAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};

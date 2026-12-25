@@ -28,4 +28,7 @@
 #define METATILE_Alpenwald_Door_POKE_CENTER 0x049
 #define METATILE_Alpenwald_Door_MART 0x049
 
+// SalemCity
+#define METATILE_SalemCity_Door_POKE_CENTER 0x139
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

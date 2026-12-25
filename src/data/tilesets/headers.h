@@ -2813,3 +2813,25 @@ const struct Tileset gTileset_Alpenwald2 =
     .metatileAttributes = gMetatileAttributes_Alpenwald2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_SalemCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_SalemCity,
+    .palettes = gTilesetPalettes_SalemCity,
+    .metatiles = gMetatiles_SalemCity,
+    .metatileAttributes = gMetatileAttributes_SalemCity,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_SalemCity2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_SalemCity2,
+    .palettes = gTilesetPalettes_SalemCity2,
+    .metatiles = gMetatiles_SalemCity2,
+    .metatileAttributes = gMetatileAttributes_SalemCity2,
+    .callback = NULL,
+};

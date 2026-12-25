@@ -809,3 +809,9 @@ const u16 gMetatileAttributes_Alpenwald[] = INCBIN_U16("data/tilesets/primary/al
 
 const u16 gMetatiles_Alpenwald2[] = INCBIN_U16("data/tilesets/secondary/alpenwald/metatiles.bin");
 const u16 gMetatileAttributes_Alpenwald2[] = INCBIN_U16("data/tilesets/secondary/alpenwald/metatile_attributes.bin");
+
+const u16 gMetatiles_SalemCity[] = INCBIN_U16("data/tilesets/primary/salem_city/metatiles.bin");
+const u16 gMetatileAttributes_SalemCity[] = INCBIN_U16("data/tilesets/primary/salem_city/metatile_attributes.bin");
+
+const u16 gMetatiles_SalemCity2[] = INCBIN_U16("data/tilesets/secondary/salem_city/metatiles.bin");
+const u16 gMetatileAttributes_SalemCity2[] = INCBIN_U16("data/tilesets/secondary/salem_city/metatile_attributes.bin");

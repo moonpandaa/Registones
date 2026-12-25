@@ -564,8 +564,8 @@ LilycoveCity_Text_WailmerLeapOutOfWater:
 	.string "sails past a wall of WAILMER!$"
 
 LilycoveCity_Text_GetLostMessingUpTraining:
-	.string "GUARD: What? Go away! If they fall asleep,\n"
-	.string "they float off.\p"
+	.string "GUARD: What? Go away! If they fall\n"
+	.string "asleep, they float off.\p"
 	.string "And if they float off, I lose my job!$"
 
 LilycoveCity_Text_ContestHallInTown:
@@ -810,3 +810,90 @@ LilycoveCity_Text_RichardsCall:
 	.string "trying very hard to stay calm.\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+@ Registones: people in the redrawn town
+SalemCity_EventScript_Cook::
+	goto_if_set FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS, SalemCity_EventScript_CookAfter
+	msgbox SalemCity_Text_Cook, MSGBOX_NPC
+	end
+
+SalemCity_EventScript_CookAfter::
+	msgbox SalemCity_Text_CookAfter, MSGBOX_NPC
+	end
+
+SalemCity_Text_Cook:
+	.string "This cauldron has been cooking since\n"
+	.string "before the town had a name.\p"
+	.string "Those men with the helmets put a spoon\n"
+	.string "in it. The spoon was gone right away.\p"
+	.string "…They write everything down, don't\n"
+	.string "they?$"
+
+SalemCity_Text_CookAfter:
+	.string "The helmets left without their spoon.\n"
+	.string "It tasted a little like tin for a day.\p"
+	.string "Soup, dear? No? You look like somebody\n"
+	.string "who already had some.$"
+
+SalemCity_EventScript_Keeper::
+	goto_if_set FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS, SalemCity_EventScript_KeeperAfter
+	msgbox SalemCity_Text_Keeper, MSGBOX_NPC
+	end
+
+SalemCity_EventScript_KeeperAfter::
+	msgbox SalemCity_Text_KeeperAfter, MSGBOX_NPC
+	end
+
+SalemCity_Text_Keeper:
+	.string "Mind the graves. Nobody's in them.\n"
+	.string "Folks here just don't stay put.\p"
+	.string "The men in helmets asked me for a list\n"
+	.string "of everybody strange in town.\p"
+	.string "I gave them the phone book.$"
+
+SalemCity_Text_KeeperAfter:
+	.string "Quiet again. Good. I heard cages open\n"
+	.string "all night, and little feet running.\p"
+	.string "One of them left me a flower. I put it\n"
+	.string "on the nicest stone.$"
+
+SalemCity_EventScript_Painter::
+	goto_if_set FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS, SalemCity_EventScript_PainterAfter
+	msgbox SalemCity_Text_Painter, MSGBOX_NPC
+	end
+
+SalemCity_EventScript_PainterAfter::
+	msgbox SalemCity_Text_PainterAfter, MSGBOX_NPC
+	end
+
+SalemCity_Text_Painter:
+	.string "I carve the faces before dark. It\n"
+	.string "keeps bad things away!\p"
+	.string "It didn't work on the men with the\n"
+	.string "truck.$"
+
+SalemCity_Text_PainterAfter:
+	.string "Look! I gave them all a smile now.\p"
+	.string "When everybody came home, we lit every\n"
+	.string "pumpkin in SALEM CITY.$"
+
+SalemCity_EventScript_Mate::
+	goto_if_set FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS, SalemCity_EventScript_MateAfter
+	msgbox SalemCity_Text_Mate, MSGBOX_NPC
+	end
+
+SalemCity_EventScript_MateAfter::
+	msgbox SalemCity_Text_MateAfter, MSGBOX_NPC
+	end
+
+SalemCity_Text_Mate:
+	.string "She's three hundred years old, and her\n"
+	.string "sails still go up by themselves.\p"
+	.string "I just stand here and look useful.$"
+
+SalemCity_Text_MateAfter:
+	.string "She turned around last night to look\n"
+	.string "at that cave. All by herself.\p"
+	.string "Then she turned back and went to\n"
+	.string "sleep. I think she's happy.$"
+

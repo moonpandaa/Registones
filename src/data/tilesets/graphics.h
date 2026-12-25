@@ -5564,3 +5564,47 @@ const u16 gTilesetPalettes_Alpenwald2[][16] =
     INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/alpenwald/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_SalemCity[] = INCGFX_U32("data/tilesets/primary/salem_city/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_SalemCity[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/salem_city/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_SalemCity2[] = INCGFX_U32("data/tilesets/secondary/salem_city/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_SalemCity2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salem_city/palettes/15.pal", ".gbapal"),
+};
