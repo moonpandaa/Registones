@@ -622,6 +622,9 @@ enum
     OBJ_EVENT_GFX_LAB_METEOR, // Registones: the rock in DR. RICHARDS's machine
     OBJ_EVENT_GFX_POWER_PILE, // Registones: the stones that REGIPOWER builds itself from
     OBJ_EVENT_GFX_SPACE_GEM, // Registones: REGISPACE before its gem cracks open
+    OBJ_EVENT_GFX_SPIDER_WINDOW, // Registones: PETER's window
+    OBJ_EVENT_GFX_SPIDER_WINDOW_ESCAPE, // Registones: PETER's window
+    OBJ_EVENT_GFX_SPIDER_WINDOW_THREAD, // Registones: PETER's window
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -878,6 +881,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_SPIDER_TANK                0x11B7
 #define OBJ_EVENT_PAL_TAG_WEBBED_MAN                 0x11B8
 #define OBJ_EVENT_PAL_TAG_HANGING_SPIDER             0x11B9
+#define OBJ_EVENT_PAL_TAG_SPIDER_WINDOW              0x114B
 #define OBJ_EVENT_PAL_TAG_LOKI                       0x11BA
 #define OBJ_EVENT_PAL_TAG_JOY                        0x11BB
 #define OBJ_EVENT_PAL_TAG_PIPER                      0x11BC

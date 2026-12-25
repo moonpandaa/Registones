@@ -1,5 +1,6 @@
 MauvilleCity_House1_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SpiderGotOut_LabOnTransition
+	map_script MAP_SCRIPT_ON_RESUME, SpiderGotOut_LabOnResume
 	.byte 0
 
 MauvilleCity_House1_EventScript_RockSmashDude::

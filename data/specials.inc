@@ -711,6 +711,7 @@ gSpecials::
 	def_special HideSignalMap
 	def_special SchmidtLosesHisFace
 	def_special ChangeObjectLook
+	def_special KeepCurtainsMoving
 	def_special BufferWhoTheVoidHolds
 	def_special TheVoidLetsGo
 	def_special IvoryReadsYourPartner

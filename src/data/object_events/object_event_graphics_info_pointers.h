@@ -177,6 +177,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderTank;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderTankBroken;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_WebbedMan;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HangingSpider;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderWindow;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderWindowEscape;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderWindowThread;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Loki;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Joy;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Piper;
@@ -949,6 +952,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SPIDER_TANK_BROKEN] = &gObjectEventGraphicsInfo_SpiderTankBroken,
     [OBJ_EVENT_GFX_WEBBED_MAN] = &gObjectEventGraphicsInfo_WebbedMan,
     [OBJ_EVENT_GFX_HANGING_SPIDER] = &gObjectEventGraphicsInfo_HangingSpider,
+    [OBJ_EVENT_GFX_SPIDER_WINDOW] = &gObjectEventGraphicsInfo_SpiderWindow,
+    [OBJ_EVENT_GFX_SPIDER_WINDOW_ESCAPE] = &gObjectEventGraphicsInfo_SpiderWindowEscape,
+    [OBJ_EVENT_GFX_SPIDER_WINDOW_THREAD] = &gObjectEventGraphicsInfo_SpiderWindowThread,
     [OBJ_EVENT_GFX_LOKI] = &gObjectEventGraphicsInfo_Loki,
     [OBJ_EVENT_GFX_JOY] = &gObjectEventGraphicsInfo_Joy,
     [OBJ_EVENT_GFX_PIPER] = &gObjectEventGraphicsInfo_Piper,

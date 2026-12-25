@@ -61,15 +61,21 @@ SpiderGotOut_EventScript_BruseCalls::
 	end
 
 @ ------------------------------------------------------------------ PETER's lab
+SpiderGotOut_LabOnResume::
+	special KeepCurtainsMoving
+	end
+
 SpiderGotOut_LabOnTransition::
 	call SixQuest_EventScript_LabSetUp
 	setflag FLAG_TEMP_11
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SPIDER_TANK
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SPIDER_WINDOW
 	call_if_set FLAG_SPIDER_IS_LOOSE, SpiderGotOut_EventScript_TankStaysBroken
 	end
 
 SpiderGotOut_EventScript_TankStaysBroken::
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SPIDER_TANK_BROKEN
+	setvar VAR_OBJ_GFX_ID_1, OBJ_EVENT_GFX_SPIDER_WINDOW_THREAD
 	return
 
 SpiderGotOut_EventScript_Tank::
@@ -81,6 +87,18 @@ SpiderGotOut_EventScript_Tank::
 
 SpiderGotOut_EventScript_EmptyTank::
 	msgbox SpiderGotOut_Text_EmptyTank, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SpiderGotOut_EventScript_Window::
+	lockall
+	goto_if_set FLAG_SPIDER_IS_LOOSE, SpiderGotOut_EventScript_WindowThread
+	msgbox SpiderGotOut_Text_Window, MSGBOX_DEFAULT
+	releaseall
+	end
+
+SpiderGotOut_EventScript_WindowThread::
+	msgbox SpiderGotOut_Text_WindowThread, MSGBOX_DEFAULT
 	releaseall
 	end
 
@@ -188,10 +206,28 @@ SpiderGotOut_EventScript_Experiment::
 	msgbox SpiderGotOut_Text_Ow, MSGBOX_DEFAULT
 	closemessage
 	playse SE_M_STRING_SHOT
-	applymovement LOCALID_LOOSE_SPIDER, SpiderGotOut_Movement_OutOfTheWindow
+	@ Over the tank, up on the sill, one look back, and out
+	setobjectsubpriority LOCALID_LOOSE_SPIDER, MAP_MAUVILLE_CITY_HOUSE1, 0
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, SpiderGotOut_Movement_LookAtWindow
+	applymovement LOCALID_LOOSE_SPIDER, SpiderGotOut_Movement_ToTheWindow
+	applymovement LOCALID_PETER, SpiderGotOut_Movement_PeterWatches
 	waitmovement LOCALID_LOOSE_SPIDER
-	removeobject LOCALID_LOOSE_SPIDER
+	playmoncry SPECIES_SPIDANTULA, CRY_MODE_NORMAL
 	delay 40
+	waitmoncry
+	applymovement LOCALID_LOOSE_SPIDER, Common_Movement_FaceUp
+	waitmovement LOCALID_LOOSE_SPIDER
+	delay 12
+	playse SE_M_STRING_SHOT2
+	removeobject LOCALID_LOOSE_SPIDER
+	setvar VAR_0x8004, LOCALID_SPIDER_WINDOW
+	setvar VAR_0x8005, OBJ_EVENT_GFX_SPIDER_WINDOW_ESCAPE
+	special ChangeObjectLook
+	delay 120
+	applymovement LOCALID_CAMERA, SpiderGotOut_Movement_LookBack
+	waitmovement LOCALID_CAMERA
+	special RemoveCameraObject
 	msgbox SpiderGotOut_Text_WindowWasOpen, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_ROCK_SMASH_DUDE, Common_Movement_WalkInPlaceFasterRight
@@ -236,14 +272,33 @@ SpiderGotOut_Movement_Ow:
 	jump_in_place_down
 	step_end
 
-SpiderGotOut_Movement_OutOfTheWindow:
-	walk_faster_right
-	walk_faster_right
+SpiderGotOut_Movement_ToTheWindow:
+	jump_2_up
 	walk_faster_up
 	walk_faster_up
-	walk_faster_up
-	walk_faster_up
-	set_invisible
+	walk_faster_left
+	face_up
+	delay_8
+	jump_2_up
+	face_down
+	step_end
+
+SpiderGotOut_Movement_LookAtWindow:
+	delay_8
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+SpiderGotOut_Movement_LookBack:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+SpiderGotOut_Movement_PeterWatches:
+	delay_16
+	face_up
 	step_end
 
 @ ------------------------------------------------------------------ MAX, down on ROUTE 110
@@ -605,6 +660,16 @@ SpiderGotOut_Text_LabNotes:
 	.string "Web smell: not great.”\p"
 	.string "“Remember to eat.” It's dated last\n"
 	.string "week.$"
+
+SpiderGotOut_Text_Window:
+	.string "PETER's window. It's wide open.\p"
+	.string "There's a note on the frame:\n"
+	.string "“PETER! CLOSE ME! - PETER”$"
+
+SpiderGotOut_Text_WindowThread:
+	.string "A long, shiny thread hangs from the\n"
+	.string "frame. It's stronger than it looks.\p"
+	.string "The window is still open.$"
 
 SpiderGotOut_Text_LabMachine:
 	.string "A machine for making small lightning.\p"

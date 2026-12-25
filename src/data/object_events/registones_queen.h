@@ -399,3 +399,139 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EgoFace = {
     .images = sPicTable_EgoFace,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// >>> PETER's window
+// Drawn by scripts/missions/queen/window_art.py: 0-3 the curtains, 4-9 the spider swings away, 10-13 the thread it left
+const u32 gObjectEventPic_SpiderWindow[] = INCGFX_U32("graphics/object_events/pics/people/registones/spider_window.png", ".4bpp", "-mwidth 8 -mheight 4");
+const u16 gObjectEventPal_SpiderWindow[] = INCGFX_U16("graphics/object_events/palettes/registones/spider_window.pal", ".gbapal");
+
+static const union AnimCmd sAnim_SpiderWindow[] =
+{
+    ANIMCMD_FRAME(0, 14),
+    ANIMCMD_FRAME(1, 14),
+    ANIMCMD_FRAME(2, 14),
+    ANIMCMD_FRAME(3, 14),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_SpiderWindow[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_SpiderWindow,
+    [ANIM_STD_FACE_NORTH] = sAnim_SpiderWindow,
+    [ANIM_STD_FACE_WEST] = sAnim_SpiderWindow,
+    [ANIM_STD_FACE_EAST] = sAnim_SpiderWindow,
+};
+
+static const union AnimCmd sAnim_SpiderWindowEscape[] =
+{
+    ANIMCMD_FRAME(4, 12),
+    ANIMCMD_FRAME(5, 10),
+    ANIMCMD_FRAME(6, 10),
+    ANIMCMD_FRAME(7, 10),
+    ANIMCMD_FRAME(8, 10),
+    ANIMCMD_FRAME(9, 12),
+    ANIMCMD_FRAME(10, 14),
+    ANIMCMD_FRAME(11, 14),
+    ANIMCMD_FRAME(12, 14),
+    ANIMCMD_FRAME(13, 14),
+    ANIMCMD_JUMP(6),
+};
+
+static const union AnimCmd *const sAnimTable_SpiderWindowEscape[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_SpiderWindowEscape,
+    [ANIM_STD_FACE_NORTH] = sAnim_SpiderWindowEscape,
+    [ANIM_STD_FACE_WEST] = sAnim_SpiderWindowEscape,
+    [ANIM_STD_FACE_EAST] = sAnim_SpiderWindowEscape,
+};
+
+static const union AnimCmd sAnim_SpiderWindowThread[] =
+{
+    ANIMCMD_FRAME(10, 14),
+    ANIMCMD_FRAME(11, 14),
+    ANIMCMD_FRAME(12, 14),
+    ANIMCMD_FRAME(13, 14),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_SpiderWindowThread[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_SpiderWindowThread,
+    [ANIM_STD_FACE_NORTH] = sAnim_SpiderWindowThread,
+    [ANIM_STD_FACE_WEST] = sAnim_SpiderWindowThread,
+    [ANIM_STD_FACE_EAST] = sAnim_SpiderWindowThread,
+};
+
+static const struct SpriteFrameImage sPicTable_SpiderWindow[] = {
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 0),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 1),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 2),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 3),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 4),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 5),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 6),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 7),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 8),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 9),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 10),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 11),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 12),
+    overworld_frame(gObjectEventPic_SpiderWindow, 8, 4, 13),
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderWindow = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SPIDER_WINDOW,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 1024,
+    .width = 64,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x32,
+    .subspriteTables = sOamTables_64x32,
+    .anims = sAnimTable_SpiderWindow,
+    .images = sPicTable_SpiderWindow,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderWindowEscape = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SPIDER_WINDOW,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 1024,
+    .width = 64,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x32,
+    .subspriteTables = sOamTables_64x32,
+    .anims = sAnimTable_SpiderWindowEscape,
+    .images = sPicTable_SpiderWindow,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpiderWindowThread = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SPIDER_WINDOW,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 1024,
+    .width = 64,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x32,
+    .subspriteTables = sOamTables_64x32,
+    .anims = sAnimTable_SpiderWindowThread,
+    .images = sPicTable_SpiderWindow,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

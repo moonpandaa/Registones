@@ -767,6 +767,21 @@ void ChangeObjectLook(void)
     }
 }
 
+// Registones: the wind in PETER's curtains. Things stand still by themselves, and everything does during a scene
+static void Task_KeepCurtainsMoving(u8 taskId)
+{
+    u32 id = GetObjectEventIdByLocalIdAndMap(LOCALID_SPIDER_WINDOW, MAP_NUM(MAP_MAUVILLE_CITY_HOUSE1), MAP_GROUP(MAP_MAUVILLE_CITY_HOUSE1));
+
+    if (id < OBJECT_EVENTS_COUNT)
+        gSprites[gObjectEvents[id].spriteId].animPaused = FALSE;
+}
+
+void KeepCurtainsMoving(void)
+{
+    if (!FuncIsActiveTask(Task_KeepCurtainsMoving))
+        CreateTask(Task_KeepCurtainsMoving, 80);
+}
+
 // Registones: the light of the SPACE STONE burns the mask off. VAR_0x8004 = his local id
 void SchmidtLosesHisFace(void)
 {
