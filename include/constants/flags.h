@@ -42,8 +42,6 @@
 #define FLAG_TEMP_1D     (TEMP_FLAGS_START + 0x1D)
 #define FLAG_TEMP_1E     (TEMP_FLAGS_START + 0x1E)
 #define FLAG_TEMP_1F     (TEMP_FLAGS_START + 0x1F)
-#define FLAG_NOBODY_IN_THE_WAY FLAG_TEMP_1F // Registones: no trainers and no wild POKéMON during a race. Never use FLAG_TEMP_1F itself
-#define FLAG_HOLDING_IT_WRONG  FLAG_TEMP_1E // Registones: WADE holds the page upside down, so every step goes the other way. Never use FLAG_TEMP_1E itself
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
@@ -1674,6 +1672,9 @@
 #define FLAG_REBIRTH_SEEN                       (EXTRA_FLAGS_START + 0x5C) // you know what the machine is for
 #define FLAG_REBIRTH_MERGED                     (EXTRA_FLAGS_START + 0x5D) // it worked at least once
 #define FLAG_REBIRTH_LAST_WAS_SPLIT             (EXTRA_FLAGS_START + 0x5E)
+// These two are cleared with the temporary flags on every map (ClearTempFieldEventData)
+#define FLAG_NOBODY_IN_THE_WAY                  (EXTRA_FLAGS_START + 0x5F) // no trainers and no wild POKéMON during a race
+#define FLAG_HOLDING_IT_WRONG                   (EXTRA_FLAGS_START + 0x60) // every step goes the other way
 #define FLAG_SERPENT_STONE_BED                  (EXTRA_FLAGS_START + 0x49)
 #define FLAG_SERPENT_STONE_DESERT               (EXTRA_FLAGS_START + 0x4A)
 #define FLAG_SERPENT_STONE_ORIGIN               (EXTRA_FLAGS_START + 0x4B)

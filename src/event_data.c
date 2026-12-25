@@ -64,6 +64,8 @@ void ClearTempFieldEventData(void)
     FlagClear(FLAG_SYS_USE_STRENGTH);
     FlagClear(FLAG_SYS_CTRL_OBJ_DELETE);
     FlagClear(FLAG_NURSE_UNION_ROOM_REMINDER);
+    FlagClear(FLAG_NOBODY_IN_THE_WAY);
+    FlagClear(FLAG_HOLDING_IT_WRONG);
 }
 
 void ClearDailyFlags(void)

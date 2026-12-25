@@ -110,7 +110,7 @@ CapeTown_Sanctum_EventScript_Catch2::
 	playse SE_M_CONFUSE_RAY
 	fadescreen FADE_TO_BLACK
 	fadescreen FADE_FROM_BLACK
-	setflag FLAG_TEMP_1E
+	setflag FLAG_HOLDING_IT_WRONG
 	playse SE_M_GUST
 	applymovement LOCALID_SANCTUM_CAPE, CapeTown_Sanctum_Movement_FlyC
 	waitmovement 0
@@ -122,7 +122,7 @@ CapeTown_Sanctum_EventScript_Catch3::
 	setvar VAR_TEMP_1, 3
 	msgbox CapeTown_Sanctum_Text_Catch3, MSGBOX_DEFAULT
 	closemessage
-	clearflag FLAG_TEMP_1E
+	clearflag FLAG_HOLDING_IT_WRONG
 	call CapeTown_Sanctum_EventScript_Mirrors
 	releaseall
 	end
@@ -237,7 +237,7 @@ CapeTown_Sanctum_EventScript_Door::
 	msgbox CapeTown_Sanctum_Text_Leave, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, CapeTown_Sanctum_EventScript_StepBack
 	closemessage
-	clearflag FLAG_TEMP_1E
+	clearflag FLAG_HOLDING_IT_WRONG
 	playse SE_EXIT
 	fadescreen FADE_TO_BLACK
 	warpsilent MAP_CAPE_TOWN_SANCTUM_HALL, 14, 4
