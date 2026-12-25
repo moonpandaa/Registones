@@ -144,6 +144,7 @@ static void ExecuteMatchCall(u8);
 static void DrawMatchCallTextBoxBorder_Internal(u32, u32, u32);
 static void Task_SpinPokenavIcon(u8);
 static void InitMatchCallTextPrinter(int, const u8 *);
+static void PrintPhoneText(u32 windowId, u32 fontId, const u8 *str, u32 x, u32 y, u32 speed);
 static bool32 RunMatchCallTextPrinter(int);
 static const struct MatchCallText *GetSameRouteMatchCallText(int, u8 *);
 static const struct MatchCallText *GetDifferentRouteMatchCallText(int, u8 *);
@@ -158,6 +159,7 @@ static bool32 MatchCall_LoadGfx(u8);
 static bool32 MatchCall_DrawWindow(u8);
 static bool32 MatchCall_ReadyIntro(u8);
 static bool32 MatchCall_SlideWindowIn(u8);
+static bool32 MatchCall_Ring(u8);
 static bool32 MatchCall_PrintIntro(u8);
 static bool32 MatchCall_PrintMessage(u8);
 static bool32 MatchCall_SlideWindowOut(u8);
@@ -1107,7 +1109,7 @@ static bool32 SelectMatchCallTrainer(void)
 
     sMatchCallState.trainerId = GetActiveMatchCallTrainerId(Random() % numRegistered);
     sMatchCallState.triggeredFromScript = FALSE;
-    if (sMatchCallState.trainerId == REMATCH_TABLE_ENTRIES)
+    if (sMatchCallState.trainerId == TRAINER_NONE) // Was REMATCH_TABLE_ENTRIES, which is also TRAINER_WILTON_1: he could never call
         return FALSE;
 
     matchCallId = GetTrainerMatchCallId(sMatchCallState.trainerId);
@@ -1117,13 +1119,39 @@ static bool32 SelectMatchCallTrainer(void)
     return TRUE;
 }
 
+// Registones: a trainer's number can be blocked while the phone rings, and
+// blocked or unblocked in the POKéNAV's list. One bit for each normal trainer.
+STATIC_ASSERT(REMATCH_SPECIAL_TRAINER_START <= 4 * 16, NotEnoughRoomForBlockedNumbers);
+
+bool32 IsNumberBlocked(u32 matchCallId)
+{
+    if (matchCallId >= REMATCH_SPECIAL_TRAINER_START)
+        return FALSE;
+
+    return (VarGet(VAR_BLOCKED_NUMBERS_0 + matchCallId / 16) >> (matchCallId % 16)) & 1;
+}
+
+void SetNumberBlocked(u32 matchCallId, bool32 blocked)
+{
+    u32 var = VAR_BLOCKED_NUMBERS_0 + matchCallId / 16;
+    u32 bit = 1 << (matchCallId % 16);
+
+    if (matchCallId >= REMATCH_SPECIAL_TRAINER_START)
+        return;
+
+    if (blocked)
+        VarSet(var, VarGet(var) | bit);
+    else
+        VarSet(var, VarGet(var) & ~bit);
+}
+
 // Ignores registrable non-trainer NPCs, and special trainers like Wally and the gym leaders.
 static u32 GetNumRegisteredTrainers(void)
 {
     u32 i, count;
     for (i = 0, count = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
     {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i))
+        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i) && !IsNumberBlocked(i))
             count++;
     }
 
@@ -1135,7 +1163,7 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
     u32 i;
     for (i = 0; i < REMATCH_SPECIAL_TRAINER_START; i++)
     {
-        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i))
+        if (FlagGet(TRAINER_REGISTERED_FLAGS_START + i) && !IsNumberBlocked(i))
         {
             if (!activeMatchCallId)
                 return gRematchTable[i].trainerIds[0];
@@ -1144,7 +1172,7 @@ static u32 GetActiveMatchCallTrainerId(u32 activeMatchCallId)
         }
     }
 
-    return REMATCH_TABLE_ENTRIES;
+    return TRAINER_NONE;
 }
 
 /*
@@ -1203,10 +1231,42 @@ static const u16 sPokenavIcon_Pal[] = INCGFX_U16("graphics/pokenav/match_call/na
 static const u32 sPokenavIcon_Gfx[] = INCGFX_U32("graphics/pokenav/match_call/nav_icon.png", ".4bpp.smol");
 
 static const u8 sText_PokenavCallEllipsis[] = _("………………\p");
+static const u8 sText_IsCalling[] = _("{STR_VAR_1} is calling…");
+static const u8 sText_NumberBlocked[] = _("{STR_VAR_1}'s number is blocked.\nUnblock it in the POKéNAV's list.");
+static const u8 sText_RingChoices[] = _("ANSWER\nDECLINE\nBLOCK THIS NUMBER");
+static const u8 sText_RingCursor[] = _("▶");
+
+// The task's states, in the order of sMatchCallTaskFuncs
+enum {
+    MC_STATE_LOAD_GFX,
+    MC_STATE_DRAW_WINDOW,
+    MC_STATE_READY_INTRO,
+    MC_STATE_SLIDE_IN,
+    MC_STATE_RING,
+    MC_STATE_PRINT_INTRO,
+    MC_STATE_PRINT_MESSAGE,
+    MC_STATE_SLIDE_OUT,
+    MC_STATE_END_CALL,
+    MC_STATE_COUNT,
+};
+
+enum {
+    RING_ANSWER,
+    RING_DECLINE,
+    RING_BLOCK,
+    RING_CHOICES,
+};
+
+#define RING_INTERVAL    100 // Frames from one ring to the next
+#define RING_TIMES       6   // Then it stays quiet, but keeps waiting
+#define RING_INPUT_DELAY 20  // So that a button held while walking doesn't choose anything
 
 #define tState      data[0]
 #define tWindowId   data[2]
+#define tRingTimer  data[3]
+#define tRingCursor data[4]
 #define tIconTaskId data[5]
+#define tRingWindow data[6] // Window id + 1, 0 = not open
 
 static bool32 (*const sMatchCallTaskFuncs[])(u8) =
 {
@@ -1214,6 +1274,7 @@ static bool32 (*const sMatchCallTaskFuncs[])(u8) =
     MatchCall_DrawWindow,
     MatchCall_ReadyIntro,
     MatchCall_SlideWindowIn,
+    MatchCall_Ring,
     MatchCall_PrintIntro,
     MatchCall_PrintMessage,
     MatchCall_SlideWindowOut,
@@ -1227,7 +1288,7 @@ static void ExecuteMatchCall(u8 taskId)
     {
         tState++;
         data[1] = 0; // Never read
-        if ((u16)tState > 7)
+        if ((u16)tState >= MC_STATE_COUNT)
             DestroyTask(taskId);
     }
 }
@@ -1299,7 +1360,16 @@ static bool32 MatchCall_ReadyIntro(u8 taskId)
     if (!IsDma3ManagerBusyWithBgCopy())
     {
         // Note that "..." is not printed yet, just readied
-        InitMatchCallTextPrinter(tWindowId, sText_PokenavCallEllipsis);
+        if (sMatchCallState.triggeredFromScript)
+        {
+            InitMatchCallTextPrinter(tWindowId, sText_PokenavCallEllipsis);
+        }
+        else
+        {
+            PopulateTrainerName(GetTrainerMatchCallId(sMatchCallState.trainerId), gStringVar1);
+            StringExpandPlaceholders(gStringVar4, sText_IsCalling);
+            InitMatchCallTextPrinter(tWindowId, gStringVar4);
+        }
         return TRUE;
     }
 
@@ -1315,6 +1385,134 @@ static bool32 MatchCall_SlideWindowIn(u8 taskId)
     }
 
     return FALSE;
+}
+
+static const struct WindowTemplate sRingChoicesWindow =
+{
+    .bg = 0,
+    .tilemapLeft = 17,
+    .tilemapTop = 7,
+    .width = 12,
+    .height = 6,
+    .paletteNum = 15,
+    .baseBlock = 0x139
+};
+
+static void DrawRingCursor(u32 windowId, u32 cursor)
+{
+    FillWindowPixelRect(windowId, PIXEL_FILL(8), 0, 0, 8, 48);
+    PrintPhoneText(windowId, FONT_NARROW, sText_RingCursor, 0, cursor * 16, TEXT_SKIP_DRAW);
+    CopyWindowToVram(windowId, COPYWIN_GFX);
+}
+
+static bool32 OpenRingChoices(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 windowId = AddWindow(&sRingChoicesWindow);
+
+    if (windowId == WINDOW_NONE)
+        return FALSE;
+
+    tRingWindow = windowId + 1;
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(8));
+    PutWindowTilemap(windowId);
+    DrawMatchCallTextBoxBorder_Internal(windowId, TILE_MC_WINDOW, 14);
+    PrintPhoneText(windowId, FONT_NARROW, sText_RingChoices, 9, 0, TEXT_SKIP_DRAW);
+    DrawRingCursor(windowId, tRingCursor);
+    CopyBgTilemapBufferToVram(0);
+    return TRUE;
+}
+
+static void CloseRingChoices(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (tRingWindow == 0)
+        return;
+
+    FillBgTilemapBufferRect_Palette0(0, 0, sRingChoicesWindow.tilemapLeft - 1, sRingChoicesWindow.tilemapTop - 1,
+                                     sRingChoicesWindow.width + 2, sRingChoicesWindow.height + 2);
+    RemoveWindow(tRingWindow - 1);
+    CopyBgTilemapBufferToVram(0);
+    tRingWindow = 0;
+}
+
+// Registones: "WILTON is calling…" with ANSWER, DECLINE and BLOCK THIS NUMBER.
+// Only for trainers who call by themselves. The story's calls go straight through.
+static bool32 MatchCall_Ring(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 matchCallId;
+
+    if (sMatchCallState.triggeredFromScript)
+        return TRUE;
+
+    if (RunMatchCallTextPrinter(tWindowId))
+        return FALSE;
+
+    if (tRingWindow == 0)
+    {
+        tRingTimer = 0;
+        tRingCursor = RING_ANSWER;
+        if (OpenRingChoices(taskId))
+            return FALSE;
+    }
+
+    tRingTimer++;
+    if (tRingTimer % RING_INTERVAL == 0)
+    {
+        if (tRingTimer < RING_INTERVAL * RING_TIMES)
+            PlaySE(SE_POKENAV_CALL);
+        else
+            tRingTimer = RING_INTERVAL * RING_TIMES;
+    }
+
+    if (tRingTimer < RING_INPUT_DELAY)
+        return FALSE;
+
+    if (JOY_NEW(DPAD_UP | DPAD_DOWN))
+    {
+        if (JOY_NEW(DPAD_DOWN))
+            tRingCursor = (tRingCursor + 1) % RING_CHOICES;
+        else
+            tRingCursor = (tRingCursor + RING_CHOICES - 1) % RING_CHOICES;
+        PlaySE(SE_SELECT);
+        DrawRingCursor(tRingWindow - 1, tRingCursor);
+        return FALSE;
+    }
+
+    if (JOY_NEW(B_BUTTON))
+        tRingCursor = RING_DECLINE;
+    else if (!JOY_NEW(A_BUTTON))
+        return FALSE;
+
+    CloseRingChoices(taskId);
+    FillWindowPixelBuffer(tWindowId, PIXEL_FILL(8));
+    CopyWindowToVram(tWindowId, COPYWIN_GFX);
+
+    // The task goes on to the state after the one that is set here
+    switch (tRingCursor)
+    {
+    case RING_ANSWER:
+        PlaySE(SE_SELECT);
+        InitMatchCallTextPrinter(tWindowId, sText_PokenavCallEllipsis);
+        break;
+    case RING_DECLINE:
+        PlaySE(SE_POKENAV_HANG_UP);
+        tState = MC_STATE_SLIDE_OUT - 1;
+        break;
+    case RING_BLOCK:
+        PlaySE(SE_SELECT);
+        matchCallId = GetTrainerMatchCallId(sMatchCallState.trainerId);
+        SetNumberBlocked(matchCallId, TRUE);
+        PopulateTrainerName(matchCallId, gStringVar1);
+        StringExpandPlaceholders(gStringVar4, sText_NumberBlocked);
+        InitMatchCallTextPrinter(tWindowId, gStringVar4);
+        tState = MC_STATE_PRINT_MESSAGE - 1;
+        break;
+    }
+
+    return TRUE;
 }
 
 static bool32 MatchCall_PrintIntro(u8 taskId)
@@ -1441,15 +1639,20 @@ void RedrawMatchCallTextBoxBorder(void)
 
 static void InitMatchCallTextPrinter(int windowId, const u8 *str)
 {
+    PrintPhoneText(windowId, FONT_NORMAL, str, 32, 1, GetPlayerTextSpeedDelay());
+}
+
+static void PrintPhoneText(u32 windowId, u32 fontId, const u8 *str, u32 x, u32 y, u32 speed)
+{
     struct TextPrinterTemplate printerTemplate;
     printerTemplate.currentChar = str;
     printerTemplate.type = WINDOW_TEXT_PRINTER;
     printerTemplate.windowId = windowId;
-    printerTemplate.fontId = FONT_NORMAL;
-    printerTemplate.x = 32;
-    printerTemplate.y = 1;
-    printerTemplate.currentX = 32;
-    printerTemplate.currentY = 1;
+    printerTemplate.fontId = fontId;
+    printerTemplate.x = x;
+    printerTemplate.y = y;
+    printerTemplate.currentX = x;
+    printerTemplate.currentY = y;
     printerTemplate.letterSpacing = 0;
     printerTemplate.lineSpacing = 0;
     printerTemplate.color.accent = TEXT_COLOR_BLUE;
@@ -1458,7 +1661,7 @@ static void InitMatchCallTextPrinter(int windowId, const u8 *str)
     printerTemplate.color.shadow = TEXT_DYNAMIC_COLOR_5;
     gTextFlags.useAlternateDownArrow = FALSE;
 
-    AddTextPrinter(&printerTemplate, GetPlayerTextSpeedDelay(), NULL);
+    AddTextPrinter(&printerTemplate, speed, NULL);
 }
 
 static bool32 RunMatchCallTextPrinter(int windowId)

@@ -130,10 +130,10 @@
 #define VAR_ROUTE109_STATE                               0x4068 // Unused Var
 #define VAR_ROUTE110_STATE                               0x4069
 #define VAR_ROUTE111_STATE                               0x406A // Unused Var
-#define VAR_ROUTE112_STATE                               0x406B // Unused Var
-#define VAR_ROUTE113_STATE                               0x406C // Unused Var
-#define VAR_ROUTE114_STATE                               0x406D // Unused Var
-#define VAR_ROUTE115_STATE                               0x406E // Unused Var
+#define VAR_BLOCKED_NUMBERS_0                            0x406B // Registones: 16 trainers each, a bit is a blocked phone number, see match_call.c
+#define VAR_BLOCKED_NUMBERS_1                            0x406C // Registones: 16 trainers each, a bit is a blocked phone number, see match_call.c
+#define VAR_BLOCKED_NUMBERS_2                            0x406D // Registones: 16 trainers each, a bit is a blocked phone number, see match_call.c
+#define VAR_BLOCKED_NUMBERS_3                            0x406E // Registones: 16 trainers each, a bit is a blocked phone number, see match_call.c
 #define VAR_ROUTE116_STATE                               0x406F
 #define VAR_ROUTE117_STATE                               0x4070 // Unused Var
 #define VAR_ROUTE118_STATE                               0x4071

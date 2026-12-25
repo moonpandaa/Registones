@@ -17,6 +17,8 @@ bool32 IsMatchCallTaskActive(void);
 void StartMatchCallFromScript(const u8 *message);
 void BufferPokedexRatingForMatchCall(u8 *destStr);
 bool32 SelectMatchCallMessage(int trainerId, u8 *str);
+bool32 IsNumberBlocked(u32 matchCallId);
+void SetNumberBlocked(u32 matchCallId, bool32 blocked);
 void LoadMatchCallWindowGfx(u32 windowId, u32 destOffset, u32 paletteId);
 void DrawMatchCallTextBoxBorder(u32 windowId, u32 tileOffset, u32 paletteId);
 void RedrawMatchCallTextBoxBorder(void);

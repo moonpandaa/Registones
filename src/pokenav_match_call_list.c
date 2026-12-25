@@ -53,6 +53,23 @@ static const u8 sMatchCallOptionsHasCheckPage[] =
     MATCH_CALL_OPTION_CANCEL
 };
 
+// Registones: normal trainers' numbers can be blocked, see match_call.c
+static const u8 sMatchCallOptionsCanBlock[] =
+{
+    MATCH_CALL_OPTION_CALL,
+    MATCH_CALL_OPTION_CHECK,
+    MATCH_CALL_OPTION_BLOCK,
+    MATCH_CALL_OPTION_CANCEL
+};
+
+static const u8 sMatchCallOptionsCanUnblock[] =
+{
+    MATCH_CALL_OPTION_CALL,
+    MATCH_CALL_OPTION_CHECK,
+    MATCH_CALL_OPTION_UNBLOCK,
+    MATCH_CALL_OPTION_CANCEL
+};
+
 bool32 PokenavCallback_Init_MatchCall(void)
 {
     struct Pokenav_MatchCallMenu *state = AllocSubstruct(POKENAV_SUBSTRUCT_MATCH_CALL_MAIN, sizeof(struct Pokenav_MatchCallMenu));
@@ -96,7 +113,15 @@ static u32 CB2_HandleMatchCallInput(struct Pokenav_MatchCallMenu *state)
         state->optionCursorPos = 0;
         selection = PokenavList_GetSelectedIndex();
 
-        if (!state->matchCallEntries[selection].isSpecialTrainer || MatchCall_HasCheckPage(state->matchCallEntries[selection].headerId))
+        if (!state->matchCallEntries[selection].isSpecialTrainer)
+        {
+            if (IsNumberBlocked(state->matchCallEntries[selection].headerId))
+                state->matchCallOptions = sMatchCallOptionsCanUnblock;
+            else
+                state->matchCallOptions = sMatchCallOptionsCanBlock;
+            state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsCanBlock) - 1;
+        }
+        else if (MatchCall_HasCheckPage(state->matchCallEntries[selection].headerId))
         {
             state->matchCallOptions = sMatchCallOptionsHasCheckPage;
             state->maxOptionId = ARRAY_COUNT(sMatchCallOptionsHasCheckPage) - 1;
@@ -162,6 +187,12 @@ static u32 CB2_HandleMatchCallOptionsInput(struct Pokenav_MatchCallMenu *state)
                 return POKENAV_MC_FUNC_NEARBY_MSG;
 
             return POKENAV_MC_FUNC_CALL_MSG;
+        case MATCH_CALL_OPTION_BLOCK:
+        case MATCH_CALL_OPTION_UNBLOCK:
+            SetNumberBlocked(state->matchCallEntries[PokenavList_GetSelectedIndex()].headerId,
+                             state->matchCallOptions[state->optionCursorPos] == MATCH_CALL_OPTION_BLOCK);
+            state->callback = CB2_HandleMatchCallInput;
+            return POKENAV_MC_FUNC_BLOCK;
         case MATCH_CALL_OPTION_CHECK:
             state->callback = CB2_HandleCheckPageInput;
             return POKENAV_MC_FUNC_SHOW_CHECK_PAGE;

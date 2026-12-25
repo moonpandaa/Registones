@@ -170,6 +170,7 @@ static const LoopedTask sMatchCallLoopTaskFuncs[] =
     [POKENAV_MC_FUNC_SELECT]              = SelectMatchCallEntry,
     [POKENAV_MC_FUNC_MOVE_OPTIONS_CURSOR] = MoveMatchCallOptionsCursor,
     [POKENAV_MC_FUNC_CANCEL]              = CancelMatchCallSelection,
+    [POKENAV_MC_FUNC_BLOCK]               = CancelMatchCallSelection,
     [POKENAV_MC_FUNC_CALL_MSG]            = DoMatchCallMessage,
     [POKENAV_MC_FUNC_NEARBY_MSG]          = DoTrainerCloseByMessage,
     [POKENAV_MC_FUNC_EXIT_CALL]           = CloseMatchCallMessage,
@@ -206,6 +207,8 @@ static const u8 *const sMatchCallOptionTexts[MATCH_CALL_OPTION_COUNT] =
 {
     [MATCH_CALL_OPTION_CALL]   = COMPOUND_STRING("CALL"),
     [MATCH_CALL_OPTION_CHECK]  = COMPOUND_STRING("CHECK"),
+    [MATCH_CALL_OPTION_BLOCK]  = COMPOUND_STRING("BLOCK"),
+    [MATCH_CALL_OPTION_UNBLOCK] = COMPOUND_STRING("UNBLOCK"),
     [MATCH_CALL_OPTION_CANCEL] = COMPOUND_STRING("CANCEL")
 };
 
