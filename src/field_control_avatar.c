@@ -8,6 +8,7 @@
 #include "faraway_island.h"
 #include "follower_npc.h"
 #include "event_data.h"
+#include "odd_leash.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "fieldmap.h"
@@ -225,6 +226,13 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     if (input->pressedAButton && TryStartInteractionScript(&position, metatileBehavior, playerDirection) == TRUE)
         return TRUE;
+
+    if (input->heldDirection && input->dpadDirection == playerDirection && IsPastOddLeash(position.x, position.y)
+     && (MapGridGetCollisionAt(position.x, position.y) == 0 || MetatileBehavior_IsDoor(metatileBehavior)))
+    {
+        ScriptContext_SetupScript(OddDoors_EventScript_TooFar);
+        return TRUE;
+    }
 
     if (input->heldDirection2 && input->dpadDirection == playerDirection)
     {

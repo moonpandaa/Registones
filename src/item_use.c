@@ -11,6 +11,7 @@
 #include "coins.h"
 #include "data.h"
 #include "event_data.h"
+#include "odd_leash.h"
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1134,6 +1135,8 @@ static void ItemUseOnFieldCB_EscapeRope(u8 taskId)
 
 bool8 CanUseDigOrEscapeRopeOnCurMap(void)
 {
+    if (IsOnOddLeash())
+        return FALSE;
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 

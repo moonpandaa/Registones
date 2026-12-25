@@ -9,6 +9,7 @@
 #include "decoration.h"
 #include "decompress.h"
 #include "event_data.h"
+#include "odd_leash.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
 #include "faraway_island.h"
@@ -6658,6 +6659,9 @@ enum Collision GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 
     if (FlagGet(OW_FLAG_NO_COLLISION))
         return COLLISION_NONE;
     #endif
+
+    if (objectEvent->isPlayer && IsPastOddLeash(x, y))
+        return COLLISION_IMPASSABLE;
 
     objectEvent->directionOverwrite = DIR_NONE;
 

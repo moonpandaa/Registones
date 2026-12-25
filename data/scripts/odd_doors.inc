@@ -256,3 +256,15 @@ OddDoors_Text_EyeHome:
 OddDoors_Text_Bye:
 	.string "The cape claps for you with both\n"
 	.string "corners. Then it's off.$"
+
+OddDoors_EventScript_TooFar::
+	lockall
+	playse SE_M_DETECT
+	msgbox OddDoors_Text_TooFar, MSGBOX_DEFAULT
+	releaseall
+	end
+
+OddDoors_Text_TooFar:
+	.string "A thread of sparks tugs you back.\p"
+	.string "The ring won't let you go any further\n"
+	.string "from it. It's the only way home.$"

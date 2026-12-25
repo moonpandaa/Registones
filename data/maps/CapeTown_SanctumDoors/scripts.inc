@@ -69,6 +69,7 @@ CapeTown_SanctumDoors_EventScript_Forest::
 	closemessage
 	playse SE_WARP_IN
 	fadescreen FADE_TO_WHITE
+	setflag FLAG_CAME_THROUGH_ODD_DOOR
 	warpsilent MAP_PETALBURG_WOODS, 15, 9
 	waitstate
 	releaseall
@@ -81,6 +82,7 @@ CapeTown_SanctumDoors_EventScript_Beach::
 	closemessage
 	playse SE_WARP_IN
 	fadescreen FADE_TO_WHITE
+	setflag FLAG_CAME_THROUGH_ODD_DOOR
 	warpsilent MAP_ROUTE106, 56, 14
 	waitstate
 	releaseall
@@ -93,6 +95,7 @@ CapeTown_SanctumDoors_EventScript_Ash::
 	closemessage
 	playse SE_WARP_IN
 	fadescreen FADE_TO_WHITE
+	setflag FLAG_CAME_THROUGH_ODD_DOOR
 	warpsilent MAP_ROUTE113, 14, 12
 	waitstate
 	releaseall
