@@ -16,4 +16,8 @@
 #define METATILE_Harbourton_Door_POKE_CENTER 0x0F1
 #define METATILE_Harbourton_Door_MART 0x0F1
 
+// Frisco
+#define METATILE_Frisco_Door_POKE_CENTER 0x03C
+#define METATILE_Frisco_Door_MART 0x03C
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

@@ -16,7 +16,8 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_EDDY",
+      "local_id": "LOCALID_FRISCO_GYM_EDDY",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
       "x": 13,
       "y": 9,
       "elevation": 3,

@@ -1131,3 +1131,63 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EriksEyes = {
     .images = sPicTable_EriksEyes,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// EDDY's goo: a puddle that blinks. Facing north it stands up.
+const u32 gObjectEventPic_EddysGoo[] = INCGFX_U32("graphics/frisco/goo.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u16 gObjectEventPal_EddysGoo[] = INCGFX_U16("graphics/frisco/goo.png", ".gbapal");
+
+static const struct SpriteFrameImage sPicTable_EddysGoo[] = {
+    overworld_frame(gObjectEventPic_EddysGoo, 4, 4, 0),
+    overworld_frame(gObjectEventPic_EddysGoo, 4, 4, 1),
+    overworld_frame(gObjectEventPic_EddysGoo, 4, 4, 2),
+    overworld_frame(gObjectEventPic_EddysGoo, 4, 4, 3),
+};
+
+static const union AnimCmd sAnim_EddysGooPuddle[] =
+{
+    ANIMCMD_FRAME(0, 60),
+    ANIMCMD_FRAME(0, 40),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(0, 60),
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_EddysGooRises[] =
+{
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_FRAME(2, 14),
+    ANIMCMD_FRAME(1, 6),
+    ANIMCMD_FRAME(2, 12),
+    ANIMCMD_FRAME(3, 60),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnimTable_EddysGoo[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_EddysGooPuddle,
+    [ANIM_STD_FACE_NORTH] = sAnim_EddysGooRises,
+    [ANIM_STD_FACE_WEST] = sAnim_EddysGooPuddle,
+    [ANIM_STD_FACE_EAST] = sAnim_EddysGooPuddle,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddysGoo = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_EDDYS_GOO,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_EddysGoo,
+    .images = sPicTable_EddysGoo,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

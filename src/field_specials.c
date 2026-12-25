@@ -1,4 +1,5 @@
 #include "global.h"
+#include "gpu_regs.h"
 #include "debug.h"
 #include "malloc.h"
 #include "battle.h"
@@ -780,6 +781,41 @@ void KeepCurtainsMoving(void)
 {
     if (!FuncIsActiveTask(Task_KeepCurtainsMoving))
         CreateTask(Task_KeepCurtainsMoving, 80);
+}
+
+// Registones: ERIK's eyes glow through the dark of his STRONGHOLD, from as far away as the screen shows
+static void Task_KeepEyesGlowing(u8 taskId)
+{
+    u32 id = GetObjectEventIdByLocalIdAndMap(LOCALID_OAKTOWN_GYM_ERIK, MAP_NUM(MAP_DEWFORD_TOWN_GYM), MAP_GROUP(MAP_DEWFORD_TOWN_GYM));
+    bool32 glows;
+
+    if (id >= OBJECT_EVENTS_COUNT)
+        return;
+    glows = (VarGet(VAR_OBJ_GFX_ID_0) == OBJ_EVENT_GFX_ERIKS_EYES);
+    gSprites[gObjectEvents[id].spriteId].copyToObjWin = glows;
+    if (glows)
+    {
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
+        SetGpuRegBits(REG_OFFSET_WINOUT, WINOUT_WINOBJ_OBJ);
+    }
+}
+
+// Registones: EDDY's puddle stands up. VAR_0x8004 = its local id
+void PuddleStandsUp(void)
+{
+    u32 id = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    if (id < OBJECT_EVENTS_COUNT)
+    {
+        StartSpriteAnim(&gSprites[gObjectEvents[id].spriteId], ANIM_STD_FACE_NORTH);
+        gSprites[gObjectEvents[id].spriteId].animPaused = FALSE; // everything stands still during a scene
+    }
+}
+
+void KeepEyesGlowing(void)
+{
+    if (!FuncIsActiveTask(Task_KeepEyesGlowing))
+        CreateTask(Task_KeepEyesGlowing, 80);
 }
 
 // Registones: the light of the SPACE STONE burns the mask off. VAR_0x8004 = his local id

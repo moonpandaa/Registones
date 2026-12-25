@@ -1,6 +1,11 @@
 DewfordTown_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, DewfordTown_Gym_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, DewfordTown_Gym_OnResume
 	.byte 0
+
+DewfordTown_Gym_OnResume:
+	special KeepEyesGlowing
+	end
 
 DewfordTown_Gym_OnTransition:
 	call DewfordTown_Gym_EventScript_WhoIsInTheDark

@@ -192,6 +192,7 @@ MauvilleCity_Gym_EventScript_WattsonBattle::
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_Gym_EventScript_WattsonRematch
 	goto_if_unset FLAG_RECEIVED_TM_SHOCK_WAVE, MauvilleCity_Gym_EventScript_GiveShockWave2
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
+	call_if_unset FLAG_BADGE04_GET, MauvilleCity_Gym_EventScript_NextStop
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
 	release
 	end
@@ -223,6 +224,8 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_WATTSON_MATCH_CALL
+	msgbox MauvilleCity_Gym_Text_NextStop, MSGBOX_DEFAULT
+	closemessage
 	call MauvilleCity_Gym_EventScript_CommuterReturns
 	release
 	end
@@ -242,7 +245,12 @@ MauvilleCity_Gym_EventScript_GiveShockWave::
 	setflag FLAG_RECEIVED_TM_SHOCK_WAVE
 	return
 
+MauvilleCity_Gym_EventScript_NextStop:
+	msgbox MauvilleCity_Gym_Text_NextStop, MSGBOX_DEFAULT
+	return
+
 MauvilleCity_Gym_EventScript_CompletedNewMauville::
+	call_if_unset FLAG_BADGE04_GET, MauvilleCity_Gym_EventScript_NextStop
 	msgbox MauvilleCity_Gym_Text_WattsonGoForthAndEndeavor, MSGBOX_DEFAULT
 	release
 	end
@@ -512,6 +520,15 @@ MauvilleCity_Gym_Text_ExplainShockWave:
 MauvilleCity_Gym_Text_RegisteredWattson:
 	.string "Registered LEADER FLINT in the\n"
 	.string "POKéNAV.$"
+
+MauvilleCity_Gym_Text_NextStop:
+	.string "FLINT: You want the next one? EDDY.\n"
+	.string "FRISCO SPRINGS, up in the mountains.\p"
+	.string "Take the north road out of town and\n"
+	.string "smash the rocks. Then FIERY PATH, and\l"
+	.string "past ZANDAHR to ULKA HOLLOW.\p"
+	.string "The cable car's shut. PROXY's people\n"
+	.string "are sitting on it.$"
 
 MauvilleCity_Gym_Text_WattsonPostBattle:
 	.string "FLINT: Next time you see CAIN, tell him\n"

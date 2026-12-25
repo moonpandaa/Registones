@@ -39,14 +39,6 @@ void InitTilesetAnim_RoomErik(void);
 void InitTilesetAnim_RoomFlint(void);
 // end of RoomFlint
 
-// Blacklist room: RoomEddy
-void InitTilesetAnim_RoomEddy(void);
-// end of RoomEddy
-
-// Blacklist room: RoomEddyCrypt
-void InitTilesetAnim_RoomEddyCrypt(void);
-// end of RoomEddyCrypt
-
 // Blacklist room: RoomOtto
 void InitTilesetAnim_RoomOtto(void);
 // end of RoomOtto
@@ -110,6 +102,14 @@ void InitTilesetAnim_LabHall(void);
 // Blacklist room: LabExperiment
 void InitTilesetAnim_LabExperiment(void);
 // end of LabExperiment
+
+// Blacklist room: RoomEddy
+void InitTilesetAnim_RoomEddy(void);
+// end of RoomEddy
+
+// Blacklist room: RoomEddyCrypt
+void InitTilesetAnim_RoomEddyCrypt(void);
+// end of RoomEddyCrypt
 
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);

@@ -507,3 +507,63 @@ LavaridgeTown_Text_TinyNo:
 
 LavaridgeTown_Text_TinyUse:
 	.string "Use the red PIMM PARTICLES and go in?$"
+
+@ Registones: people in the redrawn town
+FriscoTown_EventScript_Conductor::
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, FriscoTown_EventScript_ConductorAfter
+	msgbox FriscoTown_Text_Conductor, MSGBOX_NPC
+	end
+
+FriscoTown_EventScript_ConductorAfter::
+	msgbox FriscoTown_Text_ConductorAfter, MSGBOX_NPC
+	end
+
+FriscoTown_Text_Conductor:
+	.string "The cable car's shut. Black goo in the\n"
+	.string "brakes, black goo in the bell.\p"
+	.string "I rang it this morning. It rang BACK.$"
+
+FriscoTown_Text_ConductorAfter:
+	.string "All clean! Hop on, hop on!\p"
+	.string "…She doesn't go anywhere, mind you.\n"
+	.string "But she rings beautifully.$"
+
+FriscoTown_EventScript_Painter::
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, FriscoTown_EventScript_PainterAfter
+	msgbox FriscoTown_Text_Painter, MSGBOX_NPC
+	end
+
+FriscoTown_EventScript_PainterAfter::
+	msgbox FriscoTown_Text_PainterAfter, MSGBOX_NPC
+	end
+
+FriscoTown_Text_Painter:
+	.string "We painted this street every colour\n"
+	.string "there is.\p"
+	.string "Then the goo came down the roofs. Now\n"
+	.string "we've got one more colour.$"
+
+FriscoTown_Text_PainterAfter:
+	.string "Look at them shine! Took one bucket\n"
+	.string "and a very brave SWABLU.$"
+
+FriscoTown_EventScript_Bridge::
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, FriscoTown_EventScript_BridgeAfter
+	msgbox FriscoTown_Text_Bridge, MSGBOX_NPC
+	end
+
+FriscoTown_EventScript_BridgeAfter::
+	msgbox FriscoTown_Text_BridgeAfter, MSGBOX_NPC
+	end
+
+FriscoTown_Text_Bridge:
+	.string "Best view in town, that bridge.\p"
+	.string "That puddle by the rail has been\n"
+	.string "enjoying it for three days.\p"
+	.string "We don't talk much.$"
+
+FriscoTown_Text_BridgeAfter:
+	.string "Best view in town, and I've got it to\n"
+	.string "myself again.\p"
+	.string "…I sort of miss the puddle.$"
+

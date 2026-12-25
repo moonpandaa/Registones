@@ -256,6 +256,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SoulHead;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PowerPile;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SpaceGem;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EriksEyes;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddysGoo;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabMeteor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ThanatosHole;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NameStone;
@@ -919,6 +920,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_POWER_PILE] = &gObjectEventGraphicsInfo_PowerPile,
     [OBJ_EVENT_GFX_SPACE_GEM] = &gObjectEventGraphicsInfo_SpaceGem,
     [OBJ_EVENT_GFX_ERIKS_EYES] = &gObjectEventGraphicsInfo_EriksEyes,
+    [OBJ_EVENT_GFX_EDDYS_GOO] = &gObjectEventGraphicsInfo_EddysGoo,
     [OBJ_EVENT_GFX_LAB_METEOR] = &gObjectEventGraphicsInfo_LabMeteor,
     [OBJ_EVENT_GFX_THANATOS_HOLE] = &gObjectEventGraphicsInfo_ThanatosHole,
     [OBJ_EVENT_GFX_NAME_STONE] = &gObjectEventGraphicsInfo_NameStone,

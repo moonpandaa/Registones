@@ -3,6 +3,7 @@ LavaridgeTown_Gym_1F_MapScripts::
 	.byte 0
 
 LavaridgeTown_Gym_1F_OnTransition:
+	call LavaridgeTown_Gym_1F_EventScript_WhoIsInThePuddle
 	call LavaridgeTown_Gym_1F_EventScript_SetTrainerTempVars
 	call LavaridgeTown_Gym_1F_EventScript_CheckBuryTrainers
 	end
@@ -44,6 +45,7 @@ LavaridgeTown_Gym_1F_EventScript_EndCheckBuryTrainers::
 	return
 
 LavaridgeTown_Gym_1F_EventScript_Flannery::
+	call_if_unset FLAG_EDDY_STOOD_UP, LavaridgeTown_Gym_1F_EventScript_PuddleStandsUp
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	goto_if_defeated TRAINER_FLANNERY_1, LavaridgeTown_Gym_1F_EventScript_FlanneryBattle
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
@@ -399,3 +401,51 @@ LavaridgeTown_Gym_1F_Text_ExplainSymbioteGoo:
 	.string "POISON moves hit 15% harder.\p"
 	.string "If it's a POISON type, the goo heals\n"
 	.string "it a little every turn, too.$"
+
+@ Registones: until you talk to it, EDDY is a black puddle with two small white eyes.
+LavaridgeTown_Gym_1F_EventScript_WhoIsInThePuddle:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_EDDY
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, Common_EventScript_NopReturn
+	goto_if_set FLAG_EDDY_STOOD_UP, Common_EventScript_NopReturn
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_EDDYS_GOO
+	return
+
+LavaridgeTown_Gym_1F_EventScript_PuddleStandsUp:
+	goto_if_set FLAG_DEFEATED_LAVARIDGE_GYM, Common_EventScript_NopReturn
+	lockall
+	msgbox LavaridgeTown_Gym_1F_Text_APuddle, MSGBOX_DEFAULT
+	msgbox LavaridgeTown_Gym_1F_Text_ItTalks, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_M_BUBBLE
+	setvar VAR_0x8004, LOCALID_FRISCO_GYM_EDDY
+	special PuddleStandsUp
+	delay 44
+	playse SE_M_BUBBLE
+	delay 34
+	playse SE_M_FAINT_ATTACK
+	setvar VAR_0x8004, LOCALID_FRISCO_GYM_EDDY
+	setvar VAR_0x8005, OBJ_EVENT_GFX_EDDY
+	special TakeOffDisguise
+	applymovement LOCALID_FRISCO_GYM_EDDY, LavaridgeTown_Gym_1F_Movement_ShakeOff
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	setflag FLAG_EDDY_STOOD_UP
+	delay 16
+	return
+
+LavaridgeTown_Gym_1F_Movement_ShakeOff:
+	face_down
+	jump_in_place_down
+	step_end
+
+LavaridgeTown_Gym_1F_Text_APuddle:
+	.string "A black puddle, right where the leader\n"
+	.string "should be standing.\p"
+	.string "It smells like chocolate.\p"
+	.string "It's looking at you.$"
+
+LavaridgeTown_Gym_1F_Text_ItTalks:
+	.string "???: Is that them?\p"
+	.string "It's them. They look small.\p"
+	.string "We were small once, too. Get up.$"

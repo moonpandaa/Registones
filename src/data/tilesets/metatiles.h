@@ -256,24 +256,6 @@ const u16 gMetatileAttributes_RoomFlintFar[] = INCBIN_U16("data/tilesets/seconda
 
 // end of RoomFlint
 
-// Blacklist room: RoomEddy
-const u16 gMetatiles_RoomEddy[] = INCBIN_U16("data/tilesets/primary/room_eddy/metatiles.bin");
-const u16 gMetatileAttributes_RoomEddy[] = INCBIN_U16("data/tilesets/primary/room_eddy/metatile_attributes.bin");
-
-const u16 gMetatiles_RoomEddyFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy/metatiles.bin");
-const u16 gMetatileAttributes_RoomEddyFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy/metatile_attributes.bin");
-
-// end of RoomEddy
-
-// Blacklist room: RoomEddyCrypt
-const u16 gMetatiles_RoomEddyCrypt[] = INCBIN_U16("data/tilesets/primary/room_eddy_crypt/metatiles.bin");
-const u16 gMetatileAttributes_RoomEddyCrypt[] = INCBIN_U16("data/tilesets/primary/room_eddy_crypt/metatile_attributes.bin");
-
-const u16 gMetatiles_RoomEddyCryptFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy_crypt/metatiles.bin");
-const u16 gMetatileAttributes_RoomEddyCryptFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy_crypt/metatile_attributes.bin");
-
-// end of RoomEddyCrypt
-
 // Blacklist room: RoomOtto
 const u16 gMetatiles_RoomOtto[] = INCBIN_U16("data/tilesets/primary/room_otto/metatiles.bin");
 const u16 gMetatileAttributes_RoomOtto[] = INCBIN_U16("data/tilesets/primary/room_otto/metatile_attributes.bin");
@@ -504,6 +486,24 @@ const u16 gMetatiles_LabExperimentFar[] = INCBIN_U16("data/tilesets/secondary/la
 const u16 gMetatileAttributes_LabExperimentFar[] = INCBIN_U16("data/tilesets/secondary/lab_experiment/metatile_attributes.bin");
 
 // end of LabExperiment
+
+// Blacklist room: RoomEddy
+const u16 gMetatiles_RoomEddy[] = INCBIN_U16("data/tilesets/primary/room_eddy/metatiles.bin");
+const u16 gMetatileAttributes_RoomEddy[] = INCBIN_U16("data/tilesets/primary/room_eddy/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomEddyFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy/metatiles.bin");
+const u16 gMetatileAttributes_RoomEddyFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy/metatile_attributes.bin");
+
+// end of RoomEddy
+
+// Blacklist room: RoomEddyCrypt
+const u16 gMetatiles_RoomEddyCrypt[] = INCBIN_U16("data/tilesets/primary/room_eddy_crypt/metatiles.bin");
+const u16 gMetatileAttributes_RoomEddyCrypt[] = INCBIN_U16("data/tilesets/primary/room_eddy_crypt/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomEddyCryptFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy_crypt/metatiles.bin");
+const u16 gMetatileAttributes_RoomEddyCryptFar[] = INCBIN_U16("data/tilesets/secondary/room_eddy_crypt/metatile_attributes.bin");
+
+// end of RoomEddyCrypt
 
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
@@ -791,3 +791,9 @@ const u16 gMetatileAttributes_Harbourton[] = INCBIN_U16("data/tilesets/primary/h
 
 const u16 gMetatiles_Harbourton2[] = INCBIN_U16("data/tilesets/secondary/harbourton/metatiles.bin");
 const u16 gMetatileAttributes_Harbourton2[] = INCBIN_U16("data/tilesets/secondary/harbourton/metatile_attributes.bin");
+
+const u16 gMetatiles_Frisco[] = INCBIN_U16("data/tilesets/primary/frisco/metatiles.bin");
+const u16 gMetatileAttributes_Frisco[] = INCBIN_U16("data/tilesets/primary/frisco/metatile_attributes.bin");
+
+const u16 gMetatiles_Frisco2[] = INCBIN_U16("data/tilesets/secondary/frisco/metatiles.bin");
+const u16 gMetatileAttributes_Frisco2[] = INCBIN_U16("data/tilesets/secondary/frisco/metatile_attributes.bin");

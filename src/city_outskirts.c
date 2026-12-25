@@ -42,6 +42,7 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE110, LAYOUT_SLATEPORT_CITY, CONNECTION_SOUTH},
     {LAYOUT_ROUTE109, LAYOUT_SLATEPORT_CITY, CONNECTION_NORTH},
     {LAYOUT_ROUTE134, LAYOUT_SLATEPORT_CITY, CONNECTION_WEST},
+    {LAYOUT_ROUTE112, LAYOUT_LAVARIDGE_TOWN, CONNECTION_WEST},
 };
 
 static const u16 sRedesignedCities[][2] =
@@ -50,6 +51,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_RUSTBORO_CITY, HEAL_LOCATION_RUSTBORO_CITY},
     {LAYOUT_DEWFORD_TOWN, HEAL_LOCATION_DEWFORD_TOWN},
     {LAYOUT_SLATEPORT_CITY, HEAL_LOCATION_SLATEPORT_CITY},
+    {LAYOUT_LAVARIDGE_TOWN, HEAL_LOCATION_LAVARIDGE_TOWN},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -72,6 +74,7 @@ struct CityChange
 #include "data/cities/expo_city.h"
 #include "data/cities/oaktown.h"
 #include "data/cities/harbourton.h"
+#include "data/cities/frisco.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -79,6 +82,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_RUSTBORO_CITY, FLAG_DEFEATED_RUSTBORO_GYM, ARRAY_COUNT(sExpoCityAfter), sExpoCityAfter},
     {LAYOUT_DEWFORD_TOWN, FLAG_DEFEATED_DEWFORD_GYM, ARRAY_COUNT(sOaktownAfter), sOaktownAfter},
     {LAYOUT_SLATEPORT_CITY, FLAG_DELIVERED_DEVON_GOODS, ARRAY_COUNT(sHarbourtonAfter), sHarbourtonAfter},
+    {LAYOUT_LAVARIDGE_TOWN, FLAG_DEFEATED_LAVARIDGE_GYM, ARRAY_COUNT(sFriscoAfter), sFriscoAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};
