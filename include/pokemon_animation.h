@@ -34,6 +34,7 @@ enum BackAnim
     BACK_ANIM_FILM_TWO_CANNONS, // Registones
     BACK_ANIM_FILM_ANTON, // Registones
     BACK_ANIM_FILM_TRUNK, // Registones
+    BACK_ANIM_FILM_REBIRTH, // Registones
 };
 
 // Pokémon animation function ids (for front and back)
@@ -209,6 +210,7 @@ enum AnimFunctionIDs
     ANIM_FILM_EGO,
     ANIM_FILM_TRUNK,
     ANIM_FILM_TRUNK_BACK,
+    ANIM_FILM_REBIRTH, // knows its Pokémon and its side from SetRebirthFilm
     ANIM_COUNT,
 };
 
@@ -219,6 +221,7 @@ void LaunchAnimationTaskForFrontSprite(struct Sprite *sprite, enum AnimFunctionI
 void StartMonSummaryAnimation(struct Sprite *sprite, enum AnimFunctionIDs frontAnimId);
 void LaunchAnimationTaskForBackSprite(struct Sprite *sprite, enum BackAnim backAnimSet);
 void UpdateRegirealVoid(void);
+void EndFilm(struct Sprite *sprite);
 void SetSpriteCB_MonAnimDummy(struct Sprite *sprite);
 
 #endif // GUARD_POKEMON_ANIMATION_H

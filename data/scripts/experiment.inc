@@ -531,6 +531,7 @@ Experiment_EventScript_JamesPoints::
 	end
 
 Experiment_EventScript_BigMachine::
+	goto_if_set FLAG_REBIRTH_SEEN, Rebirth_EventScript_Machine
 	lockall
 	call_if_eq VAR_BIRCH_LAB_STATE, 0, Experiment_EventScript_MachineWorks
 	call_if_ne VAR_BIRCH_LAB_STATE, 0, Experiment_EventScript_MachineIsBroken
@@ -546,10 +547,12 @@ Experiment_EventScript_MachineIsBroken::
 	return
 
 Experiment_EventScript_Tube::
+	goto_if_set FLAG_REBIRTH_SEEN, Rebirth_EventScript_Machine
 	msgbox Experiment_Text_Tube, MSGBOX_SIGN
 	end
 
 Experiment_EventScript_Lever::
+	goto_if_set FLAG_REBIRTH_SEEN, Rebirth_EventScript_Machine
 	msgbox Experiment_Text_Lever, MSGBOX_SIGN
 	end
 

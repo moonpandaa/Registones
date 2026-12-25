@@ -830,4 +830,6 @@ extern const u8 Kaiser_EventScript_Folk6[];
 extern const u8 Kaiser_EventScript_Folk7[];
 extern const u8 Kaiser_EventScript_Folk8[];
 extern const u8 Kaiser_EventScript_Folk9[];
+extern const u8 Rebirth_EventScript_VisitorCall[];
+extern const u8 Rebirth_EventScript_Hungry[];
 #endif // GUARD_EVENT_SCRIPTS_H

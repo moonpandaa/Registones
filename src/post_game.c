@@ -4,9 +4,11 @@
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "post_game.h"
+#include "random.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "strings.h"
+#include "constants/characters.h"
 #include "constants/event_object_movement.h"
 #include "constants/field_specials.h"
 #include "constants/flags.h"
@@ -101,6 +103,28 @@ u16 CountCaughtRegis(void)
     ConvertIntToDecimalStringN(gStringVar1, count, STR_CONV_MODE_LEFT_ALIGN, 1);
     ConvertIntToDecimalStringN(gStringVar2, ARRAY_COUNT(sRegiHomes) - count, STR_CONV_MODE_LEFT_ALIGN, 1);
     return count;
+}
+
+bool32 AreAllRegisCaught(void)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sRegiHomes); i++)
+    {
+        if (!FlagGet(sRegiHomes[i].flag))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// One of the six is home again, with everything that comes with it: the glow, the tracker in the lab, the fight.
+// STR_VAR_1 = which one, STR_VAR_2 = where
+void WakeRandomRegi(void)
+{
+    const struct RegiHome *home = &sRegiHomes[Random() % ARRAY_COUNT(sRegiHomes)];
+
+    FlagClear(home->flag);
+    StringCopy(gStringVar1, home->name);
+    gStringVar1[StringLength(gStringVar1) - 2] = EOS; // without the colon
+    StringCopy(gStringVar2, home->place);
 }
 
 // What the big machine in the lab shows: where each of the six is, two to a page

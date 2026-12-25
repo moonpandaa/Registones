@@ -11,7 +11,6 @@
 #include "intro_frlg.h"
 #include "malloc.h"
 #include "menu.h"
-#include "multiboot_pokemon_colosseum.h"
 #include "new_game.h"
 #include "palette.h"
 #include "random.h"
@@ -972,11 +971,6 @@ bool8 SetUpCopyrightScreenFrlg(void)
             {
                 if (sGcmb.gcmb_field_2 == 2)
                 {
-                    if (*(u32 *)(EWRAM_START + 0xAC) == COLOSSEUM_GAME_CODE)
-                    {
-                        CpuCopy16(&gMultiBootProgram_PokemonColosseum_Start, (void *)EWRAM_START, sizeof(gMultiBootProgram_PokemonColosseum_Start));
-                        *(u32 *)(EWRAM_START + 0xAC) = COLOSSEUM_GAME_CODE;
-                    }
                     GameCubeMultiBoot_ExecuteProgram(&sGcmb);
                 }
             }

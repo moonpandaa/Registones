@@ -45,6 +45,7 @@
 #include "pokemon_storage_system.h"
 #include "pokerus.h"
 #include "random.h"
+#include "rebirth.h"
 #include "random_mon_generation.h"
 #include "recorded_battle.h"
 #include "regimon.h"
@@ -457,6 +458,7 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 };
 
 #include "data/graphics/pokemon.h"
+#include "data/graphics/rebirth.h"
 
 #include "data/pokemon/trainer_class_lookups.h"
 #include "data/pokemon/experience_tables.h"
@@ -483,6 +485,9 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 
 #include "data/pokemon/teachable_learnsets.h"
 #include "data/pokemon/registones_teachables.h"
+// REBIRTH  BEGIN
+#include "data/pokemon/rebirth_learnsets.h"
+// REBIRTH  END
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"
 #include "data/pokemon/form_change_tables.h"
@@ -5612,6 +5617,8 @@ void BattleAnimateFrontSprite(struct Sprite *sprite, enum Species species, bool8
 void DoMonFrontSpriteAnimation(struct Sprite *sprite, enum Species species, bool8 noCry, u8 panModeAnimFlag)
 {
     s8 pan;
+
+    SetRebirthFilm(sprite, species, FALSE);
     switch (panModeAnimFlag & (u8)~SKIP_FRONT_ANIM) // Exclude anim flag to get pan mode
     {
     case 0:
@@ -5660,6 +5667,7 @@ void DoMonFrontSpriteAnimation(struct Sprite *sprite, enum Species species, bool
 
 void PokemonSummaryDoMonAnimation(struct Sprite *sprite, enum Species species, bool8 oneFrame)
 {
+    SetRebirthFilm(sprite, species, FALSE);
     if (!oneFrame && HasTwoFramesAnimation(species))
         StartSpriteAnim(sprite, 1);
     if (gSpeciesInfo[species].frontAnimDelay != 0)
@@ -5690,14 +5698,13 @@ void BattleAnimateBackSprite(struct Sprite *sprite, enum Species species)
 {
     if (gHitMarker & HITMARKER_NO_ANIMATIONS && !HasAnyBattleFlags(BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
     {
-        if (GetBackFilmFirstPicture(species) != NULL)
-            StartSpriteAnim(sprite, 0);
-        if (GetBackFilmFirstPicture(species) != NULL)
+        if (GetBackFilmFirstPicture(species) != NULL || GetRebirthForm(species) != NULL)
             StartSpriteAnim(sprite, 0);
         sprite->callback = SpriteCallbackDummy;
     }
     else
     {
+        SetRebirthFilm(sprite, species, TRUE);
         LaunchAnimationTaskForBackSprite(sprite, GetSpeciesBackAnimSet(species));
         sprite->callback = SpriteCallbackDummy_2;
     }

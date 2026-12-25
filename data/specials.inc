@@ -314,6 +314,19 @@ gSpecials::
 	def_special PutRegiToSleep
 	def_special SetLabLight
 	def_special SplitMeteor, waitstate=1
+	def_special GetRebirthRepairDays
+	def_special WhatIsInTheMachine
+	def_special CheckRebirthPair
+	def_special MergeRegis
+	def_special TeachPartnerMove
+	def_special ReplaceWithPartnerMove
+	def_special CanSplitRegis
+	def_special SplitRegis
+	def_special PutRegisInTubes
+	def_special RunTheMachine, waitstate=1
+	def_special ClearTheMachine
+	def_special ShowRebirth, waitstate=1
+	def_special HideRebirth
 	def_special ShowStartersForm, waitstate=1
 	def_special StartStarterBattle, waitstate=1
 	def_special WakeRegi

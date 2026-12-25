@@ -56,170 +56,144 @@ static bool32 ShouldRunTrainerSlideLastLowHp(u32 lastId, enum BattlerId battler,
 static void SetTrainerSlideParameters(enum BattlerId battler, u32* lastId, u32* trainerId, u32* retValue);
 static bool32 IsSlideInitalizedOrPlayed(enum BattlerId battler, enum TrainerSlideType slideId);
 
+// Only the trainers that have something to say, normal and hard mode alike. The table of every trainer was 400 KB of nothing.
 // Partner trainers must be added as TRAINER_PARTNER(PARTNER_XXXX)
-static const u8* const sTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] =
+struct TrainerSlides
 {
-    [DIFFICULTY_NORMAL] =
-    {
-        [TRAINER_SIDNEY] =
-        {
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("CAIN: Still moving!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("CAIN: Why am I slowing down?\pI don't slow down!{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_PHOEBE] =
-        {
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("HELA: I have one more blade.\pI always have one more blade.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HELA: You're supposed to be kneeling by\nnow.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_GLACIA] =
-        {
-            [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("ARMAGEDDON: EVOLVE!\pIt's the only rule I ever made!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("ARMAGEDDON: Good! Only the strong stay\nstanding!{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_DRAKE] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("ROTRON: I ran this battle nine million\ntimes while you were blinking.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("ROTRON: Fine. You won some of the nine\nmillion.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_WALLACE] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("NATHANIEL: I know which move you're\nabout to pick. Go on. Pick it.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("NATHANIEL: Right on time.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("NATHANIEL: Last page. DIALGA, keep the\nclock running for me.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NATHANIEL: Wait. What do you do next?\pI don't know. I DON'T KNOW!{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_JOY] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("JOY: I box, you know. On weekends.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("JOY: He's not usually this short of\nbreath. I am, though.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_MR_TONY] =
-        {
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("MR. TONY: Good. The people paid for a\nshow.\pThey didn't pay, actually. I did.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("MR. TONY: This one wears the suit\nitself. I'm a little jealous.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("MR. TONY: PIPER? Is this insured?{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_LOKI_1] =
-        {
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: Were you aiming at that one,\nor at the other one?{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("LOKI: This one is real.\pProbably.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_LOKI_2] =
-        {
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: Do your eyes hurt?\pMine would.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("LOKI: I can explain the smoke.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_LOKI_3] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("LOKI: Go on. Pick the real one.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: That one felt it.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("LOKI: Oh, I LIKE you.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_VENOM_ALONE] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("VILE: So cold. So COLD.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("VILE: EDDY! EDDY, help us!{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_FLINT_ANGRY] =
-        {
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("FLINT: Three days! It took me THREE\nDAYS to find my own hands!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("FLINT: …You really didn't do it,\ndid you?{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SIX_HORN] =
-        {
-            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("HORN: Brakes? HORN has no brakes!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HORN: Is hot in suit. VERY hot.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SIX_HUNTER] =
-        {
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("HUNTER: Good. Prey that bites.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("HUNTER: No more traps. Only me.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SIX_BECK] =
-        {
-            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("BECK: Was that real?\pFor you, yes. How sad.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("BECK: The bowl is fogging up.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SIX_HAWK] =
-        {
-            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("HAWK: Sixty-eight, kid.\pSIXTY-EIGHT!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HAWK: My back. My BACK.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SIX_MAX] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("???: Everybody's going to look up now.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("???: Is it… getting dark?{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SIX_NORMAN] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("GNORMAN: No matter. The gas doesn't\nneed a plug.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("GNORMAN: PETER! I was so PROUD of you!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("GNORMAN: I… what was I… who are you?{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SIX_NORMAN_POWERED] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("GNORMAN: Feel that? That's every light\nin the city, and it's MINE!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("GNORMAN: PETER! I was so PROUD of you!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("GNORMAN: I… what was I… who are you?{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_SILVA] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("SILVA: Look down, small one. That blue\ndot is everyone you ever met.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("SILVA: So this is what it is, to be\ntouched.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("SILVA: This one was made to be\nanything. So was I.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_NAMOOR] =
-        {
-            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("NAMOOR: HA! Finally! Somebody rude!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NAMOOR: Not one word to the fish.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_CARNAGE] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("HEMORAGE: Hmm, hm-hm, hmmm…{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("HEMORAGE: Aw. Did it have a name?{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("EDDY: The radio, the radio, where did\nI put the RADIO?{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_WADE_POOL] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("WADE: “The HERO was shaking.”\pYou're not shaking. Shake a little!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("WADE: I can just draw another one.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("WADE: “It was a very sad page.”\pI'll draw a flower on it.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("WADE: Wait. This one is FAST.\pWho wrote these RULES?!{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("WADE: Skip to the end! Skip to the end!{PAUSE_UNTIL_PRESS}"),
-        },
-        // The last battle, whichever way the SOUL STONE went
-        [TRAINER_GRUNT_MAGMA_HIDEOUT_14] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("THANATOS: I won't hold back.\pIt would insult us both.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("THANATOS: Somebody taught you well.\pOr loved you well. I can never tell.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("THANATOS: The others belong to\nthe stones.\pThis one chose me.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("THANATOS: So this is the other\nside of it.{PAUSE_UNTIL_PRESS}"),
-        },
-        [TRAINER_GRUNT_MAGMA_HIDEOUT_15] =
-        {
-            [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("THANATOS: I won't hold back.\pIt would insult us both.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("THANATOS: Somebody taught you well.\pOr loved you well. I can never tell.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("THANATOS: The others belong to\nthe stones.\pThis one chose me.{PAUSE_UNTIL_PRESS}"),
-            [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("THANATOS: So this is the other\nside of it.{PAUSE_UNTIL_PRESS}"),
-        },
-    },
+    u16 trainerId;
+    const u8 *slides[TRAINER_SLIDE_COUNT];
 };
 
-static const u8* const sFrontierTrainerSlides[DIFFICULTY_COUNT][FRONTIER_TRAINERS_COUNT][TRAINER_SLIDE_COUNT] =
+static const struct TrainerSlides sTrainerSlides[] =
 {
-    [DIFFICULTY_NORMAL] =
-    {
-    },
+    {TRAINER_SIDNEY, {
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("CAIN: Still moving!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("CAIN: Why am I slowing down?\pI don't slow down!{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_PHOEBE, {
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("HELA: I have one more blade.\pI always have one more blade.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HELA: You're supposed to be kneeling by\nnow.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_GLACIA, {
+        [TRAINER_SLIDE_SELF_MEGA_EVOLUTION] = COMPOUND_STRING("ARMAGEDDON: EVOLVE!\pIt's the only rule I ever made!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("ARMAGEDDON: Good! Only the strong stay\nstanding!{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_DRAKE, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("ROTRON: I ran this battle nine million\ntimes while you were blinking.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("ROTRON: Fine. You won some of the nine\nmillion.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_WALLACE, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("NATHANIEL: I know which move you're\nabout to pick. Go on. Pick it.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("NATHANIEL: Right on time.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("NATHANIEL: Last page. DIALGA, keep the\nclock running for me.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NATHANIEL: Wait. What do you do next?\pI don't know. I DON'T KNOW!{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_JOY, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("JOY: I box, you know. On weekends.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("JOY: He's not usually this short of\nbreath. I am, though.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_MR_TONY, {
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("MR. TONY: Good. The people paid for a\nshow.\pThey didn't pay, actually. I did.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("MR. TONY: This one wears the suit\nitself. I'm a little jealous.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("MR. TONY: PIPER? Is this insured?{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_LOKI_1, {
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: Were you aiming at that one,\nor at the other one?{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("LOKI: This one is real.\pProbably.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_LOKI_2, {
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: Do your eyes hurt?\pMine would.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("LOKI: I can explain the smoke.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_LOKI_3, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("LOKI: Go on. Pick the real one.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("LOKI: That one felt it.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("LOKI: Oh, I LIKE you.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_VENOM_ALONE, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("VILE: So cold. So COLD.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("VILE: EDDY! EDDY, help us!{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_FLINT_ANGRY, {
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("FLINT: Three days! It took me THREE\nDAYS to find my own hands!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("FLINT: …You really didn't do it,\ndid you?{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SIX_HORN, {
+        [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("HORN: Brakes? HORN has no brakes!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HORN: Is hot in suit. VERY hot.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SIX_HUNTER, {
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("HUNTER: Good. Prey that bites.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("HUNTER: No more traps. Only me.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SIX_BECK, {
+        [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("BECK: Was that real?\pFor you, yes. How sad.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("BECK: The bowl is fogging up.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SIX_HAWK, {
+        [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("HAWK: Sixty-eight, kid.\pSIXTY-EIGHT!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("HAWK: My back. My BACK.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SIX_MAX, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("???: Everybody's going to look up now.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("???: Is it… getting dark?{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SIX_NORMAN, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("GNORMAN: No matter. The gas doesn't\nneed a plug.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("GNORMAN: PETER! I was so PROUD of you!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("GNORMAN: I… what was I… who are you?{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SIX_NORMAN_POWERED, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("GNORMAN: Feel that? That's every light\nin the city, and it's MINE!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("GNORMAN: PETER! I was so PROUD of you!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("GNORMAN: I… what was I… who are you?{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_SILVA, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("SILVA: Look down, small one. That blue\ndot is everyone you ever met.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("SILVA: So this is what it is, to be\ntouched.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("SILVA: This one was made to be\nanything. So was I.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_NAMOOR, {
+        [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("NAMOOR: HA! Finally! Somebody rude!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("NAMOOR: Not one word to the fish.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_CARNAGE, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("HEMORAGE: Hmm, hm-hm, hmmm…{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("HEMORAGE: Aw. Did it have a name?{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("EDDY: The radio, the radio, where did\nI put the RADIO?{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_WADE_POOL, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("WADE: “The HERO was shaking.”\pYou're not shaking. Shake a little!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("WADE: I can just draw another one.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_ATTACKER_FAINTS_FIRST_MON] = COMPOUND_STRING("WADE: “It was a very sad page.”\pI'll draw a flower on it.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("WADE: Wait. This one is FAST.\pWho wrote these RULES?!{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("WADE: Skip to the end! Skip to the end!{PAUSE_UNTIL_PRESS}"),
+    }},
+        // The last battle, whichever way the SOUL STONE went
+    {TRAINER_GRUNT_MAGMA_HIDEOUT_14, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("THANATOS: I won't hold back.\pIt would insult us both.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("THANATOS: Somebody taught you well.\pOr loved you well. I can never tell.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("THANATOS: The others belong to\nthe stones.\pThis one chose me.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("THANATOS: So this is the other\nside of it.{PAUSE_UNTIL_PRESS}"),
+    }},
+    {TRAINER_GRUNT_MAGMA_HIDEOUT_15, {
+        [TRAINER_SLIDE_BEFORE_FIRST_TURN] = COMPOUND_STRING("THANATOS: I won't hold back.\pIt would insult us both.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_DEFENDER_LOSES_FIRST_MON] = COMPOUND_STRING("THANATOS: Somebody taught you well.\pOr loved you well. I can never tell.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_SWITCHIN] = COMPOUND_STRING("THANATOS: The others belong to\nthe stones.\pThis one chose me.{PAUSE_UNTIL_PRESS}"),
+        [TRAINER_SLIDE_SELF_LAST_LOW_HP] = COMPOUND_STRING("THANATOS: So this is the other\nside of it.{PAUSE_UNTIL_PRESS}"),
+    }},
 };
 
 #define TRAINER_RED_TEST    1
 #define TRAINER_LEAF_TEST   2
 #define PARTNER_STEVEN_TEST 1
 
+#if TESTING
 static const u8* const sTestTrainerSlides[DIFFICULTY_COUNT][TRAINER_PARTNER(PARTNER_COUNT)][TRAINER_SLIDE_COUNT] =
 {
 #include "../test/battle/trainer_slides.h"
 };
+#endif // TESTING
 
 static u32 BattlerHPPercentage(enum BattlerId battler, enum ComparisonOperators operation, u32 threshold)
 {
@@ -266,10 +240,17 @@ static const u8* const *GetTrainerSlideArray(enum DifficultyLevel difficulty, u3
 #if TESTING
     return (FlagGet(TESTING_FLAG_TRAINER_SLIDES) ? sTestTrainerSlides[difficulty][trainerId] : NULL);
 #else
-    if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
-        return sFrontierTrainerSlides[difficulty][trainerId];
-    else
-        return sTrainerSlides[difficulty][trainerId];
+    static const u8 *const sNoSlides[TRAINER_SLIDE_COUNT] = {NULL};
+
+    if (!HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
+    {
+        for (u32 i = 0; i < ARRAY_COUNT(sTrainerSlides); i++)
+        {
+            if (sTrainerSlides[i].trainerId == trainerId)
+                return sTrainerSlides[i].slides;
+        }
+    }
+    return sNoSlides;
 #endif // TESTING
 }
 

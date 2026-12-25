@@ -1,6 +1,7 @@
 @ Registones: what the scenes after the story share. The states are in src/post_game.c
 PostGame_EventScript_CountRegis::
 	specialvar VAR_RESULT, CountCaughtRegis
+	goto_if_ge VAR_POST_GAME_STATE, 40, Rebirth_EventScript_CaughtAnother
 	goto_if_eq VAR_RESULT, 6, PostGame_EventScript_AllSix
 	return
 

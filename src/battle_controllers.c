@@ -24,6 +24,7 @@
 #include "palette.h"
 #include "party_menu.h"
 #include "pokemon_animation.h"
+#include "rebirth.h"
 #include "recorded_battle.h"
 #include "string_util.h"
 #include "sound.h"
@@ -2025,6 +2026,11 @@ static void StartEntryPicture(enum BattlerId battler, enum Species species)
     else if (GetBackFilmFirstPicture(species) != NULL)
     {
         CpuCopy32(GetBackFilmFirstPicture(species), gMonSpritesGfxPtr->spritesGfx[GetBattlerPosition(battler)] + MON_PIC_SIZE, MON_PIC_SIZE);
+        anim = 1;
+    }
+    else if (GetRebirthForm(species) != NULL)
+    {
+        LoadRebirthFirstPicture(species, TRUE, gMonSpritesGfxPtr->spritesGfx[GetBattlerPosition(battler)] + MON_PIC_SIZE);
         anim = 1;
     }
     StartSpriteAnim(&gSprites[gBattlerSpriteIds[battler]], anim);

@@ -4,6 +4,8 @@
 bool32 IsRegiBackHome(u32 stone);
 u32 GetPostGameLevelCap(void);
 u16 CountCaughtRegis(void);
+bool32 AreAllRegisCaught(void);
+void WakeRandomRegi(void);
 void BufferRegiTracker(void);
 void SetGauntletStones(void);
 void SetArnimFace(void);

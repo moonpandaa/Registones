@@ -51,6 +51,7 @@
 #include "pokerus.h"
 #include "random.h"
 #include "regi_world.h"
+#include "rebirth.h"
 #include "recorded_battle.h"
 #include "roamer.h"
 #include "scanline_effect.h"
@@ -1791,6 +1792,7 @@ void BattleMainCB2(void)
     UpdatePaletteFade();
     RunTasks();
     UpdateRegirealVoid();
+    UpdateRebirthLoops();
 
     if (JOY_HELD(B_BUTTON) && HasAnyBattleFlags(BATTLE_TYPE_RECORDED) && RecordedBattle_CanStopPlayback())
     {

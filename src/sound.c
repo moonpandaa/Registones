@@ -6,6 +6,7 @@
 #include "main.h"
 #include "overworld.h"
 #include "pokemon.h"
+#include "rebirth.h"
 #include "constants/cries.h"
 #include "constants/songs.h"
 #include "task.h"
@@ -396,6 +397,8 @@ void PlayRegiRoar(enum Species species)
     };
     u32 i;
 
+    if (GetRebirthForm(species) != NULL)
+        species = GetRebirthForm(species)->anchor;
     for (i = 0; i < ARRAY_COUNT(sRoars); i++)
     {
         if (sRoars[i].species != species)

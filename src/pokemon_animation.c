@@ -3,6 +3,7 @@
 #include "palette.h"
 #include "pokemon.h"
 #include "pokemon_animation.h"
+#include "rebirth.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
@@ -427,6 +428,7 @@ static void (*const sMonAnimFunctions[])(struct Sprite *sprite) =
     [ANIM_FILM_EGO]                          = Anim_FilmEgo,
     [ANIM_FILM_TRUNK]                        = Anim_FilmTrunk,
     [ANIM_FILM_TRUNK_BACK]                   = Anim_FilmTrunkBack,
+    [ANIM_FILM_REBIRTH]                      = Anim_FilmRebirth,
 };
 
 // Each back anim set has 3 possible animations depending on nature
@@ -463,6 +465,7 @@ static const u8 sBackAnimationIds[] =
     [(BACK_ANIM_FILM_TWO_CANNONS - 1) * 3]        = ANIM_FILM_TWO_CANNONS_BACK, ANIM_FILM_TWO_CANNONS_BACK, ANIM_FILM_TWO_CANNONS_BACK,
     [(BACK_ANIM_FILM_ANTON - 1) * 3]              = ANIM_FILM_ANTON_BACK, ANIM_FILM_ANTON_BACK, ANIM_FILM_ANTON_BACK,
     [(BACK_ANIM_FILM_TRUNK - 1) * 3]              = ANIM_FILM_TRUNK_BACK, ANIM_FILM_TRUNK_BACK, ANIM_FILM_TRUNK_BACK,
+    [(BACK_ANIM_FILM_REBIRTH - 1) * 3]            = ANIM_FILM_REBIRTH, ANIM_FILM_REBIRTH, ANIM_FILM_REBIRTH,
 };
 
 static const union AffineAnimCmd sMonAffineAnim_0[] =
@@ -5286,16 +5289,21 @@ struct FilmStep
     s8 lift;  // hangs this far above its usual place
 };
 
+void EndFilm(struct Sprite *sprite)
+{
+    sprite->x2 = 0;
+    sprite->y2 = 0;
+    RequestSpriteFrameImageCopy(0, sprite->oam.tileNum, sprite->images, FALSE);
+    sprite->callback = WaitAnimEnd;
+}
+
 static void PlayFilmStrip(struct Sprite *sprite, const u32 *pictures, const struct FilmStep *steps)
 {
     const struct FilmStep *step = &steps[sprite->data[3]];
 
     if (step->ticks == 0)
     {
-        sprite->x2 = 0;
-        sprite->y2 = 0;
-        RequestSpriteFrameImageCopy(0, sprite->oam.tileNum, sprite->images, FALSE);
-        sprite->callback = WaitAnimEnd;
+        EndFilm(sprite);
         return;
     }
 
@@ -5561,6 +5569,7 @@ bool32 DoesMonEnterOnSecondPicture(enum Species species)
     case ANIM_FILM_ANTON:
     case ANIM_FILM_EGO:
     case ANIM_FILM_TRUNK:
+    case ANIM_FILM_REBIRTH:
         return TRUE;
     default:
         return FALSE;

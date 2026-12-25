@@ -147,6 +147,7 @@ Kaiser_EventScript_News37::
 
 Kaiser_EventScript_News38::
 	msgbox Kaiser_Text_B38, MSGBOX_DEFAULT
+	msgbox Rebirth_Text_News, MSGBOX_DEFAULT
 	closemessage
 	return
 
@@ -158,6 +159,7 @@ Kaiser_EventScript_Bruse::
 	lock
 	faceplayer
 	msgbox Kaiser_Text_Bruse, MSGBOX_DEFAULT
+	call Rebirth_EventScript_BruseReminds
 	closemessage
 	playse SE_USE_ITEM
 	special HealPlayerParty

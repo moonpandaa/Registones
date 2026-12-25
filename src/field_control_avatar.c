@@ -29,6 +29,7 @@
 #include "pokemon.h"
 #include "safari_zone.h"
 #include "signature_lessons.h"
+#include "rebirth.h"
 #include "script.h"
 #include "secret_base.h"
 #include "sound.h"
@@ -843,6 +844,16 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
         if (ShouldDoScottBattleFrontierCall() == TRUE)
         {
             ScriptContext_SetupScript(LittlerootTown_ProfessorBirchsLab_EventScript_ScottAboardSSTidalCall);
+            return TRUE;
+        }
+        if (ShouldRegiVisitorCall())
+        {
+            ScriptContext_SetupScript(Rebirth_EventScript_VisitorCall);
+            return TRUE;
+        }
+        if (ShouldRegiFeelHungry())
+        {
+            ScriptContext_SetupScript(Rebirth_EventScript_Hungry);
             return TRUE;
         }
         if (ShouldDoRoxanneCall() == TRUE)

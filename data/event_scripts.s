@@ -1236,6 +1236,7 @@ EventScript_SetBrineyLocation_Route109::
 	.include "data/scripts/the_pit.inc"
 	.include "data/scripts/the_leader.inc"
 	.include "data/scripts/experiment.inc"
+	.include "data/scripts/rebirth.inc"
 	.include "data/scripts/regi_world.inc"
 	.include "data/scripts/the_serpent.inc"
 	.include "data/scripts/daily_horn.inc"

@@ -144,7 +144,7 @@ static struct Sprite *GetMeteorSprite(void)
 }
 
 // The rock is the only thing that still shines
-static void DarkenEverybody(void)
+static void DarkenEverybody(bool32 dark)
 {
     static const u8 sFaint[] = {7, 7, 12};
     u32 i, slot;
@@ -164,7 +164,7 @@ static void DarkenEverybody(void)
         if (!(slots & (1 << slot)))
             continue;
         for (i = OBJ_PLTT_ID(slot) + 1; i < OBJ_PLTT_ID(slot) + 16; i++)
-            gPlttBufferFaded[i] = GetLitColor(gPlttBufferUnfaded[i], sFaint);
+            gPlttBufferFaded[i] = dark ? GetLitColor(gPlttBufferUnfaded[i], sFaint) : gPlttBufferUnfaded[i];
     }
 }
 
@@ -210,7 +210,12 @@ static void Task_LabLight(u8 taskId)
     if (mode == LAB_LIGHT_OUT && !tDark)
     {
         tDark = TRUE;
-        DarkenEverybody();
+        DarkenEverybody(TRUE);
+    }
+    else if (mode != LAB_LIGHT_OUT && tDark)
+    {
+        tDark = FALSE;
+        DarkenEverybody(FALSE);
     }
     if (mode == LAB_LIGHT_NORMAL && arrived)
         DestroyTask(taskId);

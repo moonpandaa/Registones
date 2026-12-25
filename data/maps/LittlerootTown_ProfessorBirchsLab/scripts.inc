@@ -73,6 +73,7 @@ LittlerootTown_ProfessorBirchsLab_OnTransition:
 	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
 	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_SetUpLabAfter
 	call Experiment_EventScript_SetUp
+	call Rebirth_EventScript_SetUpLab
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
@@ -95,6 +96,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter::
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
 	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_SetUpLabAfter
+	call Rebirth_EventScript_SetUpLab
 	end
 
 LittlerootTown_ProfessorBirchsLab_EventScript_SetReadyForJohtoStarter::
@@ -111,6 +113,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout::
 	setobjectxyperm LOCALID_BIRCHS_LAB_RIVAL, 5, 10
 	call_if_ge VAR_POST_GAME_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_JamesWaits
 	call_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_SetUpLabAfter
+	call Rebirth_EventScript_SetUpLab
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnWarp:
@@ -175,6 +178,7 @@ LittlerootTown_ProfessorBirchsLab_OnFrame:
 	map_script_2 VAR_POST_GAME_STATE, 27, Conqueror_EventScript_Grandson
 	map_script_2 VAR_POST_GAME_STATE, 29, Victor_EventScript_NewBruse
 	map_script_2 VAR_TEMP_5, 1, VictorsCastle_EventScript_LabFinished
+	map_script_2 VAR_TEMP_5, 7, Rebirth_EventScript_ComeIn
 	map_script_2 VAR_TEMP_9, 1, Experiment_EventScript_Begin
 	map_script_2 VAR_TEMP_9, 2, Experiment_EventScript_AfterTheBlast
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
@@ -556,6 +560,8 @@ LittlerootTown_ProfessorBirchsLab_EventScript_ReceivedJohtoStarter::
 
 LittlerootTown_ProfessorBirchsLab_EventScript_Birch::
 	lock
+	goto_if_eq VAR_POST_GAME_STATE, 38, Rebirth_EventScript_Richards
+	call_if_ge VAR_POST_GAME_STATE, 40, Rebirth_EventScript_ExplainFirst
 	goto_if_ge VAR_POST_GAME_STATE, 30, Victor_EventScript_LabRichards
 	faceplayer
 	goto_if_eq VAR_BIRCH_LAB_STATE, 1, Experiment_EventScript_RichardsNeedsHelp
