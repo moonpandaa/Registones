@@ -526,6 +526,7 @@ MossdeepCity_Text_ItsAWhiteRock:
 	.string "It's a white rock.$"
 
 MossdeepCity_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "SCARLET's HIDEOUT\n"
 	.string "LEADER: SCARLET\p"
 	.string "“Filmed in front of a live audience!”$"

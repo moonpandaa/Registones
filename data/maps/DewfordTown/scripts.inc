@@ -641,6 +641,7 @@ DewfordTown_Text_TownSign:
 	.string "“A tiny island that ERIK thinks is his.”$"
 
 DewfordTown_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "ERIK's STRONGHOLD\n"
 	.string "LEADER: ERIK\l"
 	.string "“The one who climbed from nothing!”$"

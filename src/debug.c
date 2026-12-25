@@ -2945,6 +2945,8 @@ static void DebugAction_FlagsVars_PokedexFlags_Reset(u8 taskId)
     // Reset Pokedex to emtpy
     memset(&gSaveBlock1Ptr->dexCaught, 0, sizeof(gSaveBlock1Ptr->dexCaught));
     memset(&gSaveBlock1Ptr->dexSeen, 0, sizeof(gSaveBlock1Ptr->dexSeen));
+    memset(gSaveBlock3Ptr->moreDexSeen, 0, sizeof(gSaveBlock3Ptr->moreDexSeen));
+    memset(gSaveBlock3Ptr->moreDexCaught, 0, sizeof(gSaveBlock3Ptr->moreDexCaught));
 
     // Add party Pokemon to Pokedex
     for (partyId = 0; partyId < PARTY_SIZE; partyId++)

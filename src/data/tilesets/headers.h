@@ -2659,3 +2659,25 @@ const struct Tileset gTileset_WakingCaveLit =
     .metatileAttributes = gMetatileAttributes_WakingCaveLit,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_QueenCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_QueenCity,
+    .palettes = gTilesetPalettes_QueenCity,
+    .metatiles = gMetatiles_QueenCity,
+    .metatileAttributes = gMetatileAttributes_QueenCity,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_QueenCity2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_QueenCity2,
+    .palettes = gTilesetPalettes_QueenCity2,
+    .metatiles = gMetatiles_QueenCity2,
+    .metatileAttributes = gMetatileAttributes_QueenCity2,
+    .callback = NULL,
+};

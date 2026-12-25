@@ -143,7 +143,9 @@
 
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
-#define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER)
+// Registones: the size the flags had before our own Pokémon got numbers, so that old saves still fit. The rest is in SaveBlock3.
+#define NUM_DEX_FLAG_BYTES 130
+#define NUM_MORE_DEX_FLAG_BYTES 8
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
@@ -711,6 +713,9 @@ struct SaveBlock3
     // Registones: which of the routes the player has been on, for the map that lights up
     u8 seenRoutesReady;
     u8 seenRoutes[5];
+    // Registones: seen and caught flags for the numbers that dexSeen and dexCaught have no room for
+    u8 moreDexSeen[NUM_MORE_DEX_FLAG_BYTES];
+    u8 moreDexCaught[NUM_MORE_DEX_FLAG_BYTES];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

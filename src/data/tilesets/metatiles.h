@@ -767,3 +767,9 @@ const u16 gMetatileAttributes_WakingCave[] = INCBIN_U16("data/tilesets/primary/w
 
 const u16 gMetatiles_WakingCaveLit[] = INCBIN_U16("data/tilesets/secondary/waking_cave/metatiles.bin");
 const u16 gMetatileAttributes_WakingCaveLit[] = INCBIN_U16("data/tilesets/secondary/waking_cave/metatile_attributes.bin");
+
+const u16 gMetatiles_QueenCity[] = INCBIN_U16("data/tilesets/primary/queen_city/metatiles.bin");
+const u16 gMetatileAttributes_QueenCity[] = INCBIN_U16("data/tilesets/primary/queen_city/metatile_attributes.bin");
+
+const u16 gMetatiles_QueenCity2[] = INCBIN_U16("data/tilesets/secondary/queen_city/metatiles.bin");
+const u16 gMetatileAttributes_QueenCity2[] = INCBIN_U16("data/tilesets/secondary/queen_city/metatile_attributes.bin");

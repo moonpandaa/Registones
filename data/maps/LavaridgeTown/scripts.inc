@@ -402,6 +402,7 @@ LavaridgeTown_Text_TownSign:
 	.string "very strange LEADER.”$"
 
 LavaridgeTown_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "EDDY's LAIR\n"
 	.string "LEADER: EDDY\l"
 	.string "“We are not done!”$"

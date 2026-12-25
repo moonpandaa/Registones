@@ -1249,6 +1249,7 @@ RustboroCity_Text_DevonCorpSign:
 	.string "it all.”$"
 
 RustboroCity_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "MASTERS's HIDEOUT\n"
 	.string "LEADER: MASTERS\p"
 	.string "“The copycat who never forgets!”$"

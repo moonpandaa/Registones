@@ -16,6 +16,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "pokedex.h"
+#include "pokemon_storage_system.h"
 #include "pokedex_area_screen.h"
 #include "pokedex_common.h"
 #include "pokedex_cry_screen.h"
@@ -1374,6 +1375,8 @@ void ResetPokedex(void)
         gSaveBlock1Ptr->dexCaught[i] = 0;
         gSaveBlock1Ptr->dexSeen[i] = 0;
     }
+    memset(gSaveBlock3Ptr->moreDexSeen, 0, sizeof(gSaveBlock3Ptr->moreDexSeen));
+    memset(gSaveBlock3Ptr->moreDexCaught, 0, sizeof(gSaveBlock3Ptr->moreDexCaught));
 }
 
 void ResetPokedexScrollPositions(void)
@@ -4496,29 +4499,65 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 {
     u32 index, bit, mask;
     s8 retVal = 0;
+    u8 *seen = gSaveBlock1Ptr->dexSeen;
+    u8 *caught = gSaveBlock1Ptr->dexCaught;
 
     nationalDexNo--;
     index = nationalDexNo / 8;
     bit = nationalDexNo % 8;
     mask = 1 << bit;
 
+    if (index >= NUM_DEX_FLAG_BYTES)
+    {
+        index -= NUM_DEX_FLAG_BYTES;
+        if (index >= NUM_MORE_DEX_FLAG_BYTES)
+            return 0;
+        seen = gSaveBlock3Ptr->moreDexSeen;
+        caught = gSaveBlock3Ptr->moreDexCaught;
+    }
+
     switch (caseID)
     {
     case FLAG_GET_SEEN:
-        retVal = ((gSaveBlock1Ptr->dexSeen[index] & mask) != 0);
+        retVal = ((seen[index] & mask) != 0);
         break;
     case FLAG_GET_CAUGHT:
-         retVal = ((gSaveBlock1Ptr->dexCaught[index] & mask) != 0);
+         retVal = ((caught[index] & mask) != 0);
         break;
     case FLAG_SET_SEEN:
-        gSaveBlock1Ptr->dexSeen[index] |= mask;
+        seen[index] |= mask;
         break;
     case FLAG_SET_CAUGHT:
-        gSaveBlock1Ptr->dexCaught[index] |= mask;
+        caught[index] |= mask;
         break;
     }
 
     return retVal;
+}
+
+STATIC_ASSERT(POKEMON_SLOTS_NUMBER <= (NUM_DEX_FLAG_BYTES + NUM_MORE_DEX_FLAG_BYTES) * 8, EveryDexNumberHasAFlag);
+
+static void RegisterIfNumberIsNew(enum Species species)
+{
+    enum NationalDexOrder dexNum = SpeciesToNationalPokedexNum(species);
+
+    if (dexNum > NATIONAL_DEX_REGIREAL)
+    {
+        GetSetPokedexFlag(dexNum, FLAG_SET_SEEN);
+        GetSetPokedexFlag(dexNum, FLAG_SET_CAUGHT);
+    }
+}
+
+// Saves from before our own Pokémon had numbers: whoever the player already has goes into the POKéDEX.
+void RegisterOwnedPokemonWithNewNumbers(void)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        RegisterIfNumberIsNew(GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES));
+    for (u32 box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (u32 i = 0; i < IN_BOX_COUNT; i++)
+            RegisterIfNumberIsNew(GetBoxMonDataAt(box, i, MON_DATA_SPECIES));
+    }
 }
 
 u16 GetNationalPokedexCount(u8 caseID)
@@ -4623,7 +4662,7 @@ bool16 HasAllKantoMons(void)
 
 bool16 HasAllMons(void)
 {
-    for (enum NationalDexOrder i = 1; i < NATIONAL_DEX_COUNT + 1; i++)
+    for (enum NationalDexOrder i = 1; i <= NATIONAL_DEX_REGIREAL; i++)
     {
         enum Species j = NationalPokedexNumToSpecies(i);
         if (!(gSpeciesInfo[j].isMythical && !gSpeciesInfo[j].dexForceRequired) && !GetSetPokedexFlag(i, FLAG_GET_CAUGHT))

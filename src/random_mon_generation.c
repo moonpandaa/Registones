@@ -281,7 +281,7 @@ enum Species GetRandomSpeciesWithSeed(rng_value_t *rng, u32 optionId, const stru
     }
     else
     {
-        poolSize = NATIONAL_DEX_COUNT;
+        poolSize = NATIONAL_DEX_PECHARUNT; // Registones: never one of our own
     }
 
 

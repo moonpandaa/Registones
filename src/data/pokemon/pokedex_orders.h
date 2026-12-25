@@ -19,6 +19,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_AMPHAROS,
     NATIONAL_DEX_ANNIHILAPE,
     NATIONAL_DEX_ANORITH,
+    NATIONAL_DEX_ANTON, // Registones
     NATIONAL_DEX_APPLETUN,
     NATIONAL_DEX_APPLIN,
     NATIONAL_DEX_ARAQUANID,
@@ -33,6 +34,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_ARCTOVISH,
     NATIONAL_DEX_ARCTOZOLT,
     NATIONAL_DEX_ARIADOS,
+    NATIONAL_DEX_ARMAROUGE_MARK_II, // Registones
     NATIONAL_DEX_ARMALDO,
     NATIONAL_DEX_ARMAROUGE,
     NATIONAL_DEX_AROMATISSE,
@@ -92,6 +94,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_BRIONNE,
     NATIONAL_DEX_BRONZONG,
     NATIONAL_DEX_BRONZOR,
+    NATIONAL_DEX_BRONZOR_SHIELD, // Registones
     NATIONAL_DEX_BRUTE_BONNET,
     NATIONAL_DEX_BRUXISH,
     NATIONAL_DEX_BUDEW,
@@ -255,6 +258,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_EELEKTRIK,
     NATIONAL_DEX_EELEKTROSS,
     NATIONAL_DEX_EEVEE,
+    NATIONAL_DEX_EGO, // Registones
     NATIONAL_DEX_EISCUE,
     NATIONAL_DEX_EKANS,
     NATIONAL_DEX_ELDEGOSS,
@@ -322,6 +326,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
 
     NATIONAL_DEX_GABITE,
     NATIONAL_DEX_GALLADE,
+    NATIONAL_DEX_GALLADE_WADE, // Registones
     NATIONAL_DEX_GALVANTULA,
     NATIONAL_DEX_GARBODOR,
     NATIONAL_DEX_GARCHOMP,
@@ -528,6 +533,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_MABOSSTIFF,
     NATIONAL_DEX_MACHAMP,
     NATIONAL_DEX_MACHOKE,
+    NATIONAL_DEX_MACHOLK, // Registones
     NATIONAL_DEX_MACHOP,
     NATIONAL_DEX_MAGBY,
     NATIONAL_DEX_MAGCARGO,
@@ -599,6 +605,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_MUDKIP,
     NATIONAL_DEX_MUDSDALE,
     NATIONAL_DEX_MUK,
+    NATIONAL_DEX_MUK_SYMBIOTE, // Registones
     NATIONAL_DEX_MUNCHLAX,
     NATIONAL_DEX_MUNKIDORI,
     NATIONAL_DEX_MUNNA,
@@ -730,19 +737,50 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_RATICATE,
     NATIONAL_DEX_RATTATA,
     NATIONAL_DEX_RAYQUAZA,
+    NATIONAL_DEX_MACHOLK_RED, // Registones
     NATIONAL_DEX_REGICE,
+    NATIONAL_DEX_REGICORTEX, // Registones
+    NATIONAL_DEX_REGICURSE, // Registones
+    NATIONAL_DEX_REGIDECAY, // Registones
+    NATIONAL_DEX_REGIDEMON, // Registones
     NATIONAL_DEX_REGIDRAGO,
+    NATIONAL_DEX_REGIDREAM, // Registones
+    NATIONAL_DEX_REGIDUNE, // Registones
     NATIONAL_DEX_REGIELEKI,
+    NATIONAL_DEX_REGIGAZE, // Registones
     NATIONAL_DEX_REGIGIGAS,
+    NATIONAL_DEX_REGIGRASP, // Registones
+    NATIONAL_DEX_REGIHARPY, // Registones
+    NATIONAL_DEX_REGIHOWL, // Registones
+    NATIONAL_DEX_REGILUNA, // Registones
     NATIONAL_DEX_REGIMIND, // Registones
     NATIONAL_DEX_REGIMON, // Registones
+    NATIONAL_DEX_REGINEBULA, // Registones
+    NATIONAL_DEX_REGINOVA, // Registones
+    NATIONAL_DEX_REGINUBIS, // Registones
+    NATIONAL_DEX_REGIOMEN, // Registones
+    NATIONAL_DEX_REGIORACLE, // Registones
+    NATIONAL_DEX_REGIORB, // Registones
+    NATIONAL_DEX_REGIPHOENIX, // Registones
     NATIONAL_DEX_REGIPOWER, // Registones
+    NATIONAL_DEX_REGIPRAY, // Registones
+    NATIONAL_DEX_REGIPUPPET, // Registones
     NATIONAL_DEX_REGIREAL, // Registones
+    NATIONAL_DEX_REGIREAPER, // Registones
+    NATIONAL_DEX_REGIRIFT, // Registones
+    NATIONAL_DEX_REGIRION, // Registones
     NATIONAL_DEX_REGIROCK,
+    NATIONAL_DEX_REGISATURN, // Registones
+    NATIONAL_DEX_REGISLAYER, // Registones
     NATIONAL_DEX_REGISOUL, // Registones
     NATIONAL_DEX_REGISPACE, // Registones
     NATIONAL_DEX_REGISTEEL,
     NATIONAL_DEX_REGITIME, // Registones
+    NATIONAL_DEX_REGITRANCE, // Registones
+    NATIONAL_DEX_REGIVERDICT, // Registones
+    NATIONAL_DEX_REGIVISION, // Registones
+    NATIONAL_DEX_REGIVOID, // Registones
+    NATIONAL_DEX_REGIWRAITH, // Registones
     NATIONAL_DEX_RELICANTH,
     NATIONAL_DEX_RELLOR,
     NATIONAL_DEX_REMORAID,
@@ -864,6 +902,8 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_SPECTRIER,
     NATIONAL_DEX_SPEWPA,
     NATIONAL_DEX_SPHEAL,
+    NATIONAL_DEX_SPIDANTULA, // Registones
+    NATIONAL_DEX_SPIDANTULA_NANO, // Registones
     NATIONAL_DEX_SPIDOPS,
     NATIONAL_DEX_SPINARAK,
     NATIONAL_DEX_SPINDA,
@@ -956,6 +996,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_TROPIUS,
     NATIONAL_DEX_TRUBBISH,
     NATIONAL_DEX_TRUMBEAK,
+    NATIONAL_DEX_TRUNK, // Registones
     NATIONAL_DEX_TSAREENA,
     NATIONAL_DEX_TURTONATOR,
     NATIONAL_DEX_TURTWIG,
@@ -990,6 +1031,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_VIBRAVA,
     NATIONAL_DEX_VICTINI,
     NATIONAL_DEX_VICTREEBEL,
+    NATIONAL_DEX_SENTINEL, // Registones
     NATIONAL_DEX_VIGOROTH,
     NATIONAL_DEX_VIKAVOLT,
     NATIONAL_DEX_VILEPLUME,
@@ -1054,6 +1096,7 @@ const enum NationalDexOrder gPokedexOrder_Alphabetical[] =
     NATIONAL_DEX_ZERAORA,
     NATIONAL_DEX_ZIGZAGOON,
     NATIONAL_DEX_ZOROARK,
+    NATIONAL_DEX_ZOROKI, // Registones
     NATIONAL_DEX_ZORUA,
     NATIONAL_DEX_ZUBAT,
     NATIONAL_DEX_ZWEILOUS,
@@ -1074,6 +1117,8 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_KARTANA,
     //NATIONAL_DEX_GIMMIGHOUL_ROAMING,
     // 0.4 lbs / 0.2 kg
+    NATIONAL_DEX_ANTON, // Registones
+    NATIONAL_DEX_REGIRIFT, // Registones
     NATIONAL_DEX_CUTIEFLY,
     NATIONAL_DEX_SINISTEA,//_PHONY,
     //NATIONAL_DEX_SINISTEA_ANTIQUE,
@@ -1143,10 +1188,10 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_NYMBLE,
     NATIONAL_DEX_RELLOR,
     // 2.4 lbs / 1.1 kg
+    NATIONAL_DEX_REGIPRAY, // Registones
     NATIONAL_DEX_JIRACHI,
     NATIONAL_DEX_POLTCHAGEIST,
     // 2.6 lbs / 1.2 kg
-    NATIONAL_DEX_REGISPACE, // Registones
     NATIONAL_DEX_SHEDINJA,
     NATIONAL_DEX_SWABLU,
     NATIONAL_DEX_BUDEW,
@@ -1154,8 +1199,10 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_PIKIPEK,
     NATIONAL_DEX_PYUKUMUKU,
     // 3.1 lbs / 1.4 kg
+    NATIONAL_DEX_REGISPACE, // Registones
     NATIONAL_DEX_MANAPHY,
     // 3.3 lbs / 1.5 kg
+    NATIONAL_DEX_REGICORTEX, // Registones
     NATIONAL_DEX_TOGEPI,
     NATIONAL_DEX_YAMASK,
     //NATIONAL_DEX_YAMASK_GALARIAN,
@@ -1187,6 +1234,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_RIBOMBEE_TOTEM_SIZED,
     NATIONAL_DEX_DREEPY,
     // 4.6 lbs / 2.1 kg
+    NATIONAL_DEX_REGINEBULA, // Registones
     NATIONAL_DEX_MURKROW,
     NATIONAL_DEX_SHAYMIN,//_LAND,
     NATIONAL_DEX_PIDOVE,
@@ -1240,6 +1288,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_CHERUBI,
     NATIONAL_DEX_TOGEDEMARU,
     // 7.5 lbs / 3.4 kg
+    NATIONAL_DEX_REGIDREAM, // Registones
     NATIONAL_DEX_BURMY,//_PLANT_CLOAK,
     //NATIONAL_DEX_BURMY_SANDY,
     //NATIONAL_DEX_BURMY_TRASH_CLOAK,
@@ -1297,10 +1346,10 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_DOUBLADE,
     NATIONAL_DEX_SCORBUNNY,
     // 10.6 lbs / 4.8 kg
-    NATIONAL_DEX_REGITIME, // Registones
     NATIONAL_DEX_SALANDIT,
     NATIONAL_DEX_HATTREM,
     // 10.8 lbs / 4.9 kg
+    NATIONAL_DEX_REGITIME, // Registones
     NATIONAL_DEX_CHI_YU,
     // 11.0 lbs / 5.0 kg
     NATIONAL_DEX_UNOWN,//_A,
@@ -1398,6 +1447,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 13.7 lbs / 6.2 kg
     NATIONAL_DEX_CHIMCHAR,
     // 13.9 lbs / 6.3 kg
+    NATIONAL_DEX_REGIPHOENIX, // Registones
     NATIONAL_DEX_SHELLOS,//_WEST_SEA,
     //NATIONAL_DEX_SHELLOS_EAST,
     // 14.1 lbs / 6.4 kg
@@ -1453,6 +1503,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_SHELMET,
     NATIONAL_DEX_CALYREX,
     // 17.2 lbs / 7.8 kg
+    NATIONAL_DEX_REGIHARPY, // Registones
     NATIONAL_DEX_MAREEP,
     NATIONAL_DEX_SNUBBULL,
     // 17.4 lbs / 7.9 kg
@@ -1477,9 +1528,9 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 18.3 lbs / 8.3 kg
     NATIONAL_DEX_CLAUNCHER,
     // 18.5 lbs / 8.4 kg
-    NATIONAL_DEX_REGIMIND, // Registones
     NATIONAL_DEX_SPEWPA,
     // 18.7 lbs / 8.5 kg
+    NATIONAL_DEX_REGIMIND, // Registones
     NATIONAL_DEX_CHARMANDER,
     NATIONAL_DEX_SPINARAK,
     NATIONAL_DEX_MARILL,
@@ -1561,6 +1612,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_LEDYBA,
     NATIONAL_DEX_HOUNDOUR,
     // 24.0 lbs / 10.9 kg
+    NATIONAL_DEX_REGIRION, // Registones
     NATIONAL_DEX_FROGADIER,
     NATIONAL_DEX_FIDOUGH,
     //NATIONAL_DEX_WOOPER_PALDEAN,
@@ -1622,6 +1674,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_BLACEPHALON,
     NATIONAL_DEX_APPLETUN,
     // 29.3 lbs / 13.3 kg
+    NATIONAL_DEX_REGIREAPER, // Registones
     NATIONAL_DEX_FLAAFFY,
     // 29.8 lbs / 13.5 kg
     NATIONAL_DEX_PANPOUR,
@@ -1638,6 +1691,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 31.3 lbs / 14.2 kg
     NATIONAL_DEX_GUMSHOOS,
     // 31.5 lbs / 14.3 kg
+    NATIONAL_DEX_ZOROKI, // Registones
     NATIONAL_DEX_GALVANTULA,
     // 32.0 lbs / 14.5 kg
     NATIONAL_DEX_ROSERADE,
@@ -1848,6 +1902,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_NUMEL,
     NATIONAL_DEX_LUMINEON,
     // 53.4 lbs / 24.2 kg
+    NATIONAL_DEX_REGIORACLE, // Registones
     NATIONAL_DEX_SWANNA,
     // 53.8 lbs / 24.4 kg
     NATIONAL_DEX_HAPPINY,
@@ -1880,6 +1935,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_TYRUNT,
     NATIONAL_DEX_TOUCANNON,
     // 58.4 lbs / 26.5 kg
+    NATIONAL_DEX_REGIDECAY, // Registones
     NATIONAL_DEX_ESPEON,
     // 58.6 lbs / 26.6 kg
     NATIONAL_DEX_FROSLASS,
@@ -1956,6 +2012,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_ARCTIBAX,
     NATIONAL_DEX_GHOLDENGO,
     // 66.4 lbs / 30.1 kg
+    NATIONAL_DEX_MUK_SYMBIOTE, // Registones
     NATIONAL_DEX_FEZANDIPITI,
     // 67.2 lbs / 30.5 kg
     NATIONAL_DEX_LUXIO,
@@ -1971,6 +2028,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_SKIDDO,
     NATIONAL_DEX_BINACLE,
     // 68.8 lbs / 31.2 kg
+    NATIONAL_DEX_REGITRANCE, // Registones
     NATIONAL_DEX_MEOWSCARADA,
     // 69.4 lbs / 31.5 kg
     NATIONAL_DEX_MEDICHAM,
@@ -2132,6 +2190,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_LUXRAY,
     NATIONAL_DEX_FROSMOTH,
     // 92.8 lbs / 42.1 kg
+    NATIONAL_DEX_REGIORB, // Registones
     NATIONAL_DEX_BAGON,
     // 93.5 lbs / 42.4 kg
     NATIONAL_DEX_DIGGERSBY,
@@ -2153,6 +2212,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 97.9 lbs / 44.4 kg
     NATIONAL_DEX_TOXICROAK,
     // 98.1 lbs / 44.5 kg
+    NATIONAL_DEX_REGIHOWL, // Registones
     NATIONAL_DEX_MAGMAR,
     NATIONAL_DEX_ZERAORA,
     NATIONAL_DEX_SPECTRIER,
@@ -2225,6 +2285,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_LATIAS_MEGA,
     NATIONAL_DEX_GALLADE,
     // 115.1 lbs / 52.2 kg
+    NATIONAL_DEX_GALLADE_WADE, // Registones
     NATIONAL_DEX_SCEPTILE,
     // 115.7 lbs / 52.5 kg
     NATIONAL_DEX_SEVIPER,
@@ -2241,6 +2302,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_HERACROSS,
     NATIONAL_DEX_LUCARIO,
     // 120.2 lbs / 54.5 kg
+    NATIONAL_DEX_REGIPUPPET, // Registones
     NATIONAL_DEX_MR_MIME,
     // 121.3 lbs / 55.0 kg
     //NATIONAL_DEX_SANDSLASH_ALOLA,
@@ -2313,6 +2375,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_MUSHARNA,
     NATIONAL_DEX_OVERQWIL,
     // 134.0 lbs / 60.8 kg
+    NATIONAL_DEX_BRONZOR_SHIELD, // Registones
     NATIONAL_DEX_DEOXYS,//_NORMAL,
     //NATIONAL_DEX_DEOXYS_ATTACK,
     //NATIONAL_DEX_DEOXYS_DEFENSE,
@@ -2355,6 +2418,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_RUNERIGUS,
     //NATIONAL_DEX_DUGTRIO_ALOLA,
     // 149.9 lbs / 68.0 kg
+    NATIONAL_DEX_REGIOMEN, // Registones
     NATIONAL_DEX_MAGMORTAR,
     NATIONAL_DEX_LANDORUS,//_INCARNATE,
     //NATIONAL_DEX_LANDORUS_THERIAN,
@@ -2384,6 +2448,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 160.9 lbs / 73.0 kg
     //NATIONAL_DEX_ZOROARK_HISUIAN,
     // 163.6 lbs / 74.2 kg
+    NATIONAL_DEX_REGIGRASP, // Registones
     NATIONAL_DEX_WO_CHIEN,
     // 165.3 lbs / 75.0 kg
     NATIONAL_DEX_CROBAT,
@@ -2419,12 +2484,12 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_SLOWKING_GALARIAN,
     NATIONAL_DEX_ZEBSTRIKA,
     // 176.4 lbs / 80.0 kg
-    NATIONAL_DEX_REGISOUL, // Registones
-    NATIONAL_DEX_REGIMON, // Registones
     NATIONAL_DEX_KANGASKHAN,
     NATIONAL_DEX_STARMIE,
     NATIONAL_DEX_SWALOT,
     //NATIONAL_DEX_RAPIDASH_GALARIAN,
+    NATIONAL_DEX_REGIMON, // Registones
+    NATIONAL_DEX_REGISOUL, // Registones
     NATIONAL_DEX_TORKOAL,
     // 177.5 lbs / 80.5 kg
     NATIONAL_DEX_EELEKTROSS,
@@ -2486,6 +2551,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_ESPATHRA,
     NATIONAL_DEX_VELUZA,
     // 199.5 lbs / 90.5 kg
+    NATIONAL_DEX_REGINUBIS, // Registones
     NATIONAL_DEX_CHARIZARD,
     // 200.6 lbs / 91.0 kg
     NATIONAL_DEX_GOGOAT,
@@ -2505,6 +2571,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 205.0 lbs / 93.0 kg
     NATIONAL_DEX_HYDRAPPLE,
     // 208.6 lbs / 94.6 kg
+    NATIONAL_DEX_SPIDANTULA, // Registones
     NATIONAL_DEX_BOUFFALANT,
     NATIONAL_DEX_SAMUROTT,
     // 209.4 lbs / 95.0 kg
@@ -2526,6 +2593,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 216.1 lbs / 98.0 kg
     //NATIONAL_DEX_MAROWAK_ALOLA_TOTEM_SIZED,
     // 219.4 lbs / 99.5 kg
+    NATIONAL_DEX_REGIWRAITH, // Registones
     NATIONAL_DEX_BERGMITE,
     // 220.5 lbs / 100.0 kg
     NATIONAL_DEX_VENUSAUR,
@@ -2583,6 +2651,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 242.5 lbs / 110.0 kg
     //NATIONAL_DEX_GRAVELER_ALOLA,
     //NATIONAL_DEX_TAUROS_PALDEAN_AQUA_BREED,
+    NATIONAL_DEX_REGIDEMON, // Registones
     NATIONAL_DEX_FERROTHORN,
     NATIONAL_DEX_MUDBRAY,
     NATIONAL_DEX_ZACIAN,//_HERO,
@@ -2596,6 +2665,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 248.2 lbs / 112.6 kg
     //NATIONAL_DEX_SALAMENCE_MEGA,
     // 248.7 lbs / 112.8 kg
+    NATIONAL_DEX_SPIDANTULA_NANO, // Registones
     NATIONAL_DEX_TINKATON,
     // 249.1 lbs / 113.0 kg
     NATIONAL_DEX_BELLIBOLT,
@@ -2636,14 +2706,15 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 280.0 lbs / 127.0 kg
     //NATIONAL_DEX_MEWTWO_MEGA_X,
     // 283.5 lbs / 128.6 kg
+    NATIONAL_DEX_ARMAROUGE_MARK_II, // Registones
     NATIONAL_DEX_TANGROWTH,
     // 286.6 lbs / 130.0 kg
-    NATIONAL_DEX_REGIREAL, // Registones
     NATIONAL_DEX_MACHAMP,
     NATIONAL_DEX_WAILMER,
     // 287.3 lbs / 130.3 kg
     //NATIONAL_DEX_SHARPEDO_MEGA,
     // 287.7 lbs / 130.5 kg
+    NATIONAL_DEX_REGIREAL, // Registones
     NATIONAL_DEX_SLAKING,
     // 292.1 lbs / 132.5 kg
     NATIONAL_DEX_CLOYSTER,
@@ -2661,6 +2732,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 308.6 lbs / 140.0 kg
     NATIONAL_DEX_LICKILICKY,
     // 319.7 lbs / 145.0 kg
+    NATIONAL_DEX_TRUNK, // Registones
     NATIONAL_DEX_REGIELEKI,
     // 325.2 lbs / 147.5 kg
     //NATIONAL_DEX_VIKAVOLT_TOTEM_SIZED,
@@ -2673,6 +2745,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_NAGANADEL,
     NATIONAL_DEX_ARCTOZOLT,
     // 331.8 lbs / 150.5 kg
+    NATIONAL_DEX_REGIGAZE, // Registones
     NATIONAL_DEX_GOODRA,
     // 332.0 lbs / 150.6 kg
     NATIONAL_DEX_WALREIN,
@@ -2695,6 +2768,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 354.9 lbs / 161.0 kg
     //NATIONAL_DEX_SABLEYE_MEGA,
     // 357.1 lbs / 162.0 kg
+    NATIONAL_DEX_REGIVOID, // Registones
     NATIONAL_DEX_MILOTIC,
     // 358.2 lbs / 162.5 kg
     NATIONAL_DEX_IRON_BOULDER,
@@ -2718,6 +2792,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 418.9 lbs / 190.0 kg
     NATIONAL_DEX_DRACOZOLT,
     // 429.9 lbs / 195.0 kg
+    NATIONAL_DEX_REGIVISION, // Registones
     NATIONAL_DEX_VOLCANION,
     // 436.5 lbs / 198.0 kg
     NATIONAL_DEX_ENTEI,
@@ -2748,6 +2823,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_ZAMAZENTA,//_HERO,
     NATIONAL_DEX_BAXCALIBUR,
     // 467.4 lbs / 212.0 kg
+    NATIONAL_DEX_REGINOVA, // Registones
     NATIONAL_DEX_TURTONATOR,
     // 474.0 lbs / 215.0 kg
     NATIONAL_DEX_XERNEAS,//_NEUTRAL,
@@ -2793,6 +2869,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 578.5 lbs / 262.4 kg
     //NATIONAL_DEX_AVALUGG_HISUIAN,
     // 595.2 lbs / 270.0 kg
+    NATIONAL_DEX_REGISLAYER, // Registones
     NATIONAL_DEX_TYRANTRUM,
     // 617.3 lbs / 280.0 kg
     NATIONAL_DEX_WALKING_WAKE,
@@ -2809,11 +2886,11 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_IRON_THORNS,
     NATIONAL_DEX_KORAIDON,
     // 672.4 lbs / 305.0 kg
-    NATIONAL_DEX_REGIPOWER, // Registones
     //NATIONAL_DEX_GYARADOS_MEGA,
     NATIONAL_DEX_ZYGARDE,//_50,
     //NATIONAL_DEX_ZYGARDE_50_POWER_CONSTRUCT,
     // 683.4 lbs / 310.0 kg
+    NATIONAL_DEX_REGIPOWER, // Registones
     NATIONAL_DEX_TORTERRA,
     NATIONAL_DEX_ORTHWORM,
     // 684.5 lbs / 310.5 kg
@@ -2871,6 +2948,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 793.7 lbs / 360.0 kg
     NATIONAL_DEX_AGGRON,
     // 837.8 lbs / 380.0 kg
+    NATIONAL_DEX_REGIDUNE, // Registones
     NATIONAL_DEX_ROARING_MOON,
     // 839.3 lbs / 380.7 kg
     NATIONAL_DEX_IRON_HANDS,
@@ -2885,6 +2963,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 916.2 lbs / 415.6 kg
     //NATIONAL_DEX_EXEGGUTOR_ALOLA,
     // 925.9 lbs / 420.0 kg
+    NATIONAL_DEX_SENTINEL, // Registones
     NATIONAL_DEX_REGIGIGAS,
     // 948.0 lbs / 430.0 kg
     //NATIONAL_DEX_KYOGRE_PRIMAL,
@@ -2893,6 +2972,8 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     NATIONAL_DEX_SNORLAX,
     //NATIONAL_DEX_NECROZMA_DUSK_MANE,
     // 1058.2 lbs / 480.0 kg
+    NATIONAL_DEX_MACHOLK, // Registones
+    NATIONAL_DEX_MACHOLK_RED, // Registones
     NATIONAL_DEX_RAGING_BOLT,
     // 1080.3 lbs / 490.0 kg
     //NATIONAL_DEX_HOOPA_UNBOUND,
@@ -2908,6 +2989,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     //NATIONAL_DEX_ZYGARDE_COMPLETE,
     // 1433.8 lbs / 650.0 kg
     //NATIONAL_DEX_GIRATINA_ORIGIN,
+    NATIONAL_DEX_REGIVERDICT, // Registones
     NATIONAL_DEX_COPPERAJAH,
     // 1452.8 lbs / 659.0 kg
     //NATIONAL_DEX_PALKIA_ORIGIN,
@@ -2920,6 +3002,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 1631.4 lbs / 740.0 kg
     //NATIONAL_DEX_STEELIX_MEGA,
     // 1653.5 lbs / 750.0 kg
+    NATIONAL_DEX_REGILUNA, // Registones
     NATIONAL_DEX_GIRATINA,//_ALTERED,
     // 1730.6 lbs / 785.0 kg
     //NATIONAL_DEX_ZAMAZENTA_CROWNED_SHIELD,
@@ -2933,6 +3016,7 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 1871.0 lbs / 848.7 kg
     //NATIONAL_DEX_DIALGA_ORIGIN,
     // 1957.7 lbs / 888.0 kg
+    NATIONAL_DEX_REGICURSE, // Registones
     NATIONAL_DEX_GUZZLORD,
     // 2028.3 lbs / 920.0 kg
     NATIONAL_DEX_MUDSDALE,
@@ -2946,6 +3030,8 @@ const enum NationalDexOrder gPokedexOrder_Weight[] =
     // 2204.4 lbs / 999.9 kg
     NATIONAL_DEX_COSMOEM,
     NATIONAL_DEX_CELESTEELA,
+    NATIONAL_DEX_EGO, // Registones
+    NATIONAL_DEX_REGISATURN, // Registones
 };
 
 const enum NationalDexOrder gPokedexOrder_Height[] =
@@ -2965,6 +3051,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_GIMMIGHOUL_ROAMING,
     NATIONAL_DEX_POLTCHAGEIST,
     // 0'08" / 0.2m
+    NATIONAL_DEX_ANTON, // Registones
     NATIONAL_DEX_DIGLETT,
     //NATIONAL_DEX_DIGLETT_ALOLA,
     NATIONAL_DEX_NATU,
@@ -3284,6 +3371,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_MASCHIFF,
     NATIONAL_DEX_FRIGIBAX,
     // 2'00" / 0.6m
+    NATIONAL_DEX_BRONZOR_SHIELD, // Registones
     NATIONAL_DEX_CHARMANDER,
     NATIONAL_DEX_KAKUNA,
     NATIONAL_DEX_SANDSHREW,
@@ -3445,7 +3533,6 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_TINKATON,
     NATIONAL_DEX_GLIMMET,
     // 2'07" / 0.8m
-    NATIONAL_DEX_REGIMON, // Registones
     NATIONAL_DEX_RAICHU,
     NATIONAL_DEX_NIDORINA,
     NATIONAL_DEX_ZUBAT,
@@ -3501,6 +3588,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_SIRFETCHD,
     NATIONAL_DEX_ARCTIBAX,
     // 2'11" / 0.9m
+    NATIONAL_DEX_REGIMON, // Registones
     NATIONAL_DEX_NIDORINO,
     NATIONAL_DEX_ABRA,
     NATIONAL_DEX_TENTACOOL,
@@ -3545,6 +3633,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_SCOVILLAIN,
     NATIONAL_DEX_IRON_TREADS,
     // 3'03" / 1.0m
+    NATIONAL_DEX_ZOROKI, // Registones
     NATIONAL_DEX_IVYSAUR,
     NATIONAL_DEX_WARTORTLE,
     NATIONAL_DEX_BEEDRILL,
@@ -3758,6 +3847,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_GHOLDENGO,
     NATIONAL_DEX_OGERPON,
     // 4'03" / 1.3m
+    NATIONAL_DEX_MUK_SYMBIOTE, // Registones
     NATIONAL_DEX_NIDOQUEEN,
     NATIONAL_DEX_CLEFABLE,
     NATIONAL_DEX_POLIWRATH,
@@ -3962,6 +4052,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_IRON_THORNS,
     NATIONAL_DEX_IRON_CROWN,
     // 5'07" / 1.7m
+    NATIONAL_DEX_GALLADE_WADE, // Registones
     NATIONAL_DEX_CHARIZARD,
     //NATIONAL_DEX_CHARIZARD_MEGA_X,
     //NATIONAL_DEX_CHARIZARD_MEGA_Y,
@@ -4000,6 +4091,8 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_CRABOMINABLE,
     //NATIONAL_DEX_TERAPAGOS_STELLAR
     // 5'11" / 1.8m
+    NATIONAL_DEX_ARMAROUGE_MARK_II, // Registones
+    NATIONAL_DEX_REGIORACLE, // Registones
     NATIONAL_DEX_DODRIO,
     NATIONAL_DEX_AERODACTYL,
     NATIONAL_DEX_DRATINI,
@@ -4039,6 +4132,8 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_OKIDOGI,
     NATIONAL_DEX_HYDRAPPLE,
     // 6'03" / 1.9m
+    NATIONAL_DEX_SPIDANTULA, // Registones
+    NATIONAL_DEX_SPIDANTULA_NANO, // Registones
     NATIONAL_DEX_ARCANINE,
     NATIONAL_DEX_RHYDON,
     //NATIONAL_DEX_HOUNDOOM_MEGA,
@@ -4067,7 +4162,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_ESPATHRA,
     NATIONAL_DEX_CHIEN_PAO,
     // 6'07" / 2.0m
-    NATIONAL_DEX_REGIMIND, // Registones
+    NATIONAL_DEX_REGIORB, // Registones
     NATIONAL_DEX_VENUSAUR,
     NATIONAL_DEX_EKANS,
     //NATIONAL_DEX_ARCANINE_HISUIAN,
@@ -4102,6 +4197,8 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_ARCHALUDON,
     // 6'11" / 2.1m
     //NATIONAL_DEX_AERODACTYL_MEGA,
+    NATIONAL_DEX_REGIDEMON, // Registones
+    NATIONAL_DEX_REGIMIND, // Registones
     NATIONAL_DEX_SNORLAX,
     NATIONAL_DEX_MANTINE,
     NATIONAL_DEX_ENTEI,
@@ -4118,6 +4215,8 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_BAXCALIBUR,
     // 7'03" / 2.2m
     //NATIONAL_DEX_PIDGEOT_MEGA,
+    NATIONAL_DEX_REGIDECAY, // Registones
+    NATIONAL_DEX_REGIPRAY, // Registones
     NATIONAL_DEX_KANGASKHAN,
     //NATIONAL_DEX_KANGASKHAN_MEGA,
     NATIONAL_DEX_DRAGONITE,
@@ -4133,6 +4232,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_GREAT_TUSK,
     // 7'07" / 2.3m
     //NATIONAL_DEX_MEWTWO_MEGA_X,
+    NATIONAL_DEX_REGITRANCE, // Registones
     NATIONAL_DEX_FERALIGATR,
     NATIONAL_DEX_HARIYAMA,
     //NATIONAL_DEX_LATIOS_MEGA,
@@ -4160,6 +4260,9 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_SANDY_SHOCKS,
     // 7'10" / 2.4m
     //NATIONAL_DEX_VENUSAUR_MEGA,
+    NATIONAL_DEX_TRUNK, // Registones
+    NATIONAL_DEX_REGICORTEX, // Registones
+    NATIONAL_DEX_REGIOMEN, // Registones
     NATIONAL_DEX_RHYPERIOR,
     NATIONAL_DEX_BUZZWOLE,
     NATIONAL_DEX_NECROZMA,
@@ -4167,7 +4270,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_CALYREX_SHADOW,
     NATIONAL_DEX_URSALUNA,
     // 8'02" / 2.5m
-    NATIONAL_DEX_REGITIME, // Registones
+    NATIONAL_DEX_REGIDUNE, // Registones
     NATIONAL_DEX_LAPRAS,
     //NATIONAL_DEX_TYRANITAR_MEGA,
     //NATIONAL_DEX_SHARPEDO_MEGA,
@@ -4184,27 +4287,35 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_VELUZA,
     NATIONAL_DEX_KORAIDON,
     // 8'06" / 2.6m
+    NATIONAL_DEX_MACHOLK, // Registones
+    NATIONAL_DEX_MACHOLK_RED, // Registones
+    NATIONAL_DEX_REGIDREAM, // Registones
+    NATIONAL_DEX_REGITIME, // Registones
     NATIONAL_DEX_BEARTIC,
     //NATIONAL_DEX_VIKAVOLT_TOTEM_SIZED,
     // 8'10" / 2.7m
+    NATIONAL_DEX_REGIVISION, // Registones
+    NATIONAL_DEX_REGIGRASP, // Registones
     NATIONAL_DEX_SEVIPER,
     //NATIONAL_DEX_ABOMASNOW_MEGA,
     NATIONAL_DEX_AURORUS,
     NATIONAL_DEX_TING_LU,
     // 9'02" / 2.8m
-    NATIONAL_DEX_REGIREAL, // Registones
+    NATIONAL_DEX_REGIPUPPET, // Registones
     NATIONAL_DEX_GOLURK,
     NATIONAL_DEX_COALOSSAL,
     NATIONAL_DEX_ZACIAN,//_HERO,
     //NATIONAL_DEX_ZACIAN_CROWNED_SWORD,
     // 9'06" / 2.9m
+    NATIONAL_DEX_REGIVOID, // Registones
+    NATIONAL_DEX_REGIREAL, // Registones
     NATIONAL_DEX_ZEKROM,
     NATIONAL_DEX_ZAMAZENTA,//_HERO,
     //NATIONAL_DEX_ZAMAZENTA_CROWNED_SHIELD,
     // 9'10" / 3.0m
-    NATIONAL_DEX_REGISOUL, // Registones
     //NATIONAL_DEX_WEEZING_GALARIAN,
     //NATIONAL_DEX_THUNDURUS_THERIAN,
+    NATIONAL_DEX_REGIRIFT, // Registones
     NATIONAL_DEX_KYUREM,
     NATIONAL_DEX_XERNEAS,//_NEUTRAL,
     //NATIONAL_DEX_XERNEAS_ACTIVE,
@@ -4235,6 +4346,10 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_ARCEUS_ICE,
     //NATIONAL_DEX_ARCEUS_DRAGON,
     //NATIONAL_DEX_ARCEUS_DARK,
+    NATIONAL_DEX_REGICURSE, // Registones
+    NATIONAL_DEX_REGISOUL, // Registones
+    NATIONAL_DEX_SENTINEL, // Registones
+    NATIONAL_DEX_REGIHOWL, // Registones
     NATIONAL_DEX_RESHIRAM,
     NATIONAL_DEX_FARIGIRAF,
     NATIONAL_DEX_SLITHER_WING,
@@ -4242,8 +4357,10 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_SERPERIOR,
     //NATIONAL_DEX_KYUREM_BLACK,
     // 11'02" / 3.4m
+    NATIONAL_DEX_REGINUBIS, // Registones
     NATIONAL_DEX_SOLGALEO,
     // 11'06" / 3.5m
+    NATIONAL_DEX_REGISLAYER, // Registones
     NATIONAL_DEX_ARBOK,
     NATIONAL_DEX_GROUDON,
     NATIONAL_DEX_MIRAIDON,
@@ -4251,26 +4368,31 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_GOUGING_FIRE,
     // 11'10" / 3.6m
     //NATIONAL_DEX_KYUREM_WHITE,
+    NATIONAL_DEX_REGINEBULA, // Registones
     NATIONAL_DEX_NAGANADEL,
     NATIONAL_DEX_DUDUNSPARCE,//_TWO_SEGMENT,
     // 12'02" / 3.7m
-    NATIONAL_DEX_REGIPOWER, // Registones
+    NATIONAL_DEX_REGIGAZE, // Registones
     NATIONAL_DEX_REGIGIGAS,
     // 12'06" / 3.8m
+    NATIONAL_DEX_REGIHARPY, // Registones
+    NATIONAL_DEX_REGIPOWER, // Registones
     NATIONAL_DEX_HO_OH,
     NATIONAL_DEX_XURKITREE,
     //NATIONAL_DEX_NECROZMA_DUSK_MANE,
     NATIONAL_DEX_SANDACONDA,
     // 12'10" / 3.9m
+    NATIONAL_DEX_REGIREAPER, // Registones
     NATIONAL_DEX_DHELMISE,
     // 13'01" / 4.0m
     NATIONAL_DEX_DRAGONAIR,
     NATIONAL_DEX_LUNALA,
     // 13'09" / 4.2m
-    NATIONAL_DEX_REGISPACE, // Registones
+    NATIONAL_DEX_REGIWRAITH, // Registones
     NATIONAL_DEX_PALKIA,
     //NATIONAL_DEX_NECROZMA_DAWN_WINGS,
     // 14'09" / 4.5m
+    NATIONAL_DEX_REGISPACE, // Registones
     NATIONAL_DEX_KYOGRE,
     NATIONAL_DEX_GIRATINA,//_ALTERED,
     //NATIONAL_DEX_ZYGARDE_COMPLETE,
@@ -4278,12 +4400,16 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     //NATIONAL_DEX_DUDUNSPARCE_THREE_SEGMENT,
     // 16'05" / 5.0m
     //NATIONAL_DEX_GROUDON_PRIMAL,
+    NATIONAL_DEX_REGIVERDICT, // Registones
+    NATIONAL_DEX_REGIPHOENIX, // Registones
     NATIONAL_DEX_ZYGARDE,//_50,
     //NATIONAL_DEX_ZYGARDE_50_POWER_CONSTRUCT,
     // 17'01" / 5.2m
+    NATIONAL_DEX_REGIRION, // Registones
     NATIONAL_DEX_LUGIA,
     NATIONAL_DEX_RAGING_BOLT,
     // 17'09" / 5.4m
+    NATIONAL_DEX_REGILUNA, // Registones
     NATIONAL_DEX_DIALGA,
     // 18'01" / 5.5m
     NATIONAL_DEX_GUZZLORD,
@@ -4294,6 +4420,7 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     NATIONAL_DEX_MILOTIC,
     //NATIONAL_DEX_PALKIA_ORIGIN,
     // 21'04" / 6.5m
+    NATIONAL_DEX_REGISATURN, // Registones
     NATIONAL_DEX_GYARADOS,
     //NATIONAL_DEX_GYARADOS_MEGA,
     //NATIONAL_DEX_HOOPA_UNBOUND,
@@ -4320,11 +4447,13 @@ const enum NationalDexOrder gPokedexOrder_Height[] =
     // 35'09" / 10.9m
     //NATIONAL_DEX_EXEGGUTOR_ALOLA,
     // 12m
+    NATIONAL_DEX_REGINOVA, // Registones
     NATIONAL_DEX_DONDOZO,
     // 47'07" / 14.5m
     NATIONAL_DEX_WAILORD,
     // 65'07" / 20m
     NATIONAL_DEX_ETERNATUS,
+    NATIONAL_DEX_EGO, // Registones
     // 328'01" / 100m
     //NATIONAL_DEX_ETERNATUS_ETERNAMAX,
 };

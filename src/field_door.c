@@ -7,6 +7,7 @@
 #include "task.h"
 #include "tilesets.h"
 #include "constants/songs.h"
+#include "constants/city_doors.h"
 #include "constants/metatile_labels.h"
 
 #define DOOR_SOUND_NORMAL  0
@@ -352,6 +353,22 @@ static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2,
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
 #if !IS_FRLG
+    {
+        .metatileNum = METATILE_QueenCity_Door_POKE_CENTER,
+        .tileset = &gTileset_QueenCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeCenter,
+        .palettes = sDoorAnimPalettes_PokeCenter
+    },
+    {
+        .metatileNum = METATILE_QueenCity_Door_MART,
+        .tileset = &gTileset_QueenCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeMart,
+        .palettes = sDoorAnimPalettes_PokeMart
+    },
     {
         .metatileNum = METATILE_General_Door,
         .tileset = &gTileset_General,

@@ -6837,10 +6837,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .bodyColor = BODY_COLOR_GREEN,
         .speciesName = _("Zoroki"),
         .cryId = CRY_ZORUA,
-        .natDexNum = NATIONAL_DEX_ZORUA,
+        .natDexNum = NATIONAL_DEX_ZOROKI,
         .categoryName = _("Mischief"),
-        .height = 7,
-        .weight = 125,
+        .height = 9,
+        .weight = 142,
         .description = COMPOUND_STRING(
             "It walked beside a liar for years and\n"
             "learned every trick he had. Nobody has\n"
@@ -9330,10 +9330,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Spidantula"),
         .cryId = CRY_GALVANTULA,
-        .natDexNum = NATIONAL_DEX_GALVANTULA,
+        .natDexNum = NATIONAL_DEX_SPIDANTULA,
         .categoryName = _("Friendly"),
-        .height = 8,
-        .weight = 143,
+        .height = 18,
+        .weight = 940,
         .description = COMPOUND_STRING(
             "It wears a suit so nobody is afraid of\n"
             "it. When someone is in trouble, the suit\n"
@@ -9395,10 +9395,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Spidantula"),
         .cryId = CRY_GALVANTULA,
-        .natDexNum = NATIONAL_DEX_GALVANTULA,
+        .natDexNum = NATIONAL_DEX_SPIDANTULA_NANO,
         .categoryName = _("Armored"),
-        .height = 8,
-        .weight = 143,
+        .height = 18,
+        .weight = 1120,
         .description = COMPOUND_STRING(
             "Metal threads finer than any web close\n"
             "around it in half a second. It can fly a\n"
@@ -11538,10 +11538,10 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .noFlip = TRUE,
         .speciesName = _("Victron"),
         .cryId = CRY_GOLURK,
-        .natDexNum = NATIONAL_DEX_GOLURK,
-        .categoryName = _("Iron Man"),
-        .height = 28,
-        .weight = 3300,
+        .natDexNum = NATIONAL_DEX_SENTINEL,
+        .categoryName = _("Watchman"),
+        .height = 31,
+        .weight = 4100,
         .description = COMPOUND_STRING(
             "Built in a castle, by a man who thought\n"
             "that he could look after everybody. It\n"
@@ -12522,7 +12522,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Anton"),
         .cryId = CRY_DURANT,
-        .natDexNum = NATIONAL_DEX_DURANT,
+        .natDexNum = NATIONAL_DEX_ANTON,
         .categoryName = _("Tiny Ant"),
         .height = 1,
         .weight = 1,

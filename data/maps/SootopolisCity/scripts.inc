@@ -257,6 +257,7 @@ EisenCity_EventScript_ManiacSkyClosed::
 	end
 
 SootopolisCity_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "MAGNUS's STRONGHOLD\n"
 	.string "LEADER: MAGNUS\p"
 	.string "“The master of steel.”\n"

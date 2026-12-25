@@ -21,10 +21,10 @@
         .noFlip = TRUE,
         .speciesName = _("Reginova"),
         .cryId = CRY_ETERNATUS,
-        .natDexNum = NATIONAL_DEX_REGIPOWER,
+        .natDexNum = NATIONAL_DEX_REGINOVA,
         .categoryName = _("Nebula"),
-        .height = 40,
-        .weight = 4000,
+        .height = 92,
+        .weight = 2100,
         .description = COMPOUND_STRING(
             "A dragon made of the space between\n"
             "stars. When it opens its jaws a sun is\n"
@@ -88,10 +88,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regiverdict"),
         .cryId = CRY_ETERNATUS,
-        .natDexNum = NATIONAL_DEX_REGIPOWER,
+        .natDexNum = NATIONAL_DEX_REGIVERDICT,
         .categoryName = _("Tribunal"),
-        .height = 40,
-        .weight = 4000,
+        .height = 45,
+        .weight = 6200,
         .description = COMPOUND_STRING(
             "Three judges on three thrones. They\n"
             "have already read the last page, and\n"
@@ -155,10 +155,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regigaze"),
         .cryId = CRY_ETERNATUS,
-        .natDexNum = NATIONAL_DEX_REGIPOWER,
+        .natDexNum = NATIONAL_DEX_REGIGAZE,
         .categoryName = _("Watcher"),
-        .height = 40,
-        .weight = 4000,
+        .height = 36,
+        .weight = 1500,
         .description = COMPOUND_STRING(
             "One eye that never closed, and arms to\n"
             "hold still whatever it is looking at.\n"
@@ -221,10 +221,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regiwraith"),
         .cryId = CRY_ETERNATUS,
-        .natDexNum = NATIONAL_DEX_REGIPOWER,
+        .natDexNum = NATIONAL_DEX_REGIWRAITH,
         .categoryName = _("Three Souls"),
         .height = 40,
-        .weight = 4000,
+        .weight = 980,
         .description = COMPOUND_STRING(
             "The skeleton fell and three heads\n"
             "climbed out of it. Each one is still\n"
@@ -288,10 +288,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regihowl"),
         .cryId = CRY_ETERNATUS,
-        .natDexNum = NATIONAL_DEX_REGIPOWER,
+        .natDexNum = NATIONAL_DEX_REGIHOWL,
         .categoryName = _("Puppet"),
-        .height = 40,
-        .weight = 4000,
+        .height = 31,
+        .weight = 444,
         .description = COMPOUND_STRING(
             "Two bone hands folded into the shadow\n"
             "of a dog. The shadow bites. Nobody has\n"
@@ -354,10 +354,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regiluna"),
         .cryId = CRY_LUNALA,
-        .natDexNum = NATIONAL_DEX_REGISPACE,
+        .natDexNum = NATIONAL_DEX_REGILUNA,
         .categoryName = _("Evil Moon"),
-        .height = 40,
-        .weight = 4000,
+        .height = 52,
+        .weight = 7350,
         .description = COMPOUND_STRING(
             "A moon with horns and a temper. The\n"
             "tide comes in when it is angry, and it\n"
@@ -420,10 +420,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regisaturn"),
         .cryId = CRY_LUNALA,
-        .natDexNum = NATIONAL_DEX_REGISPACE,
+        .natDexNum = NATIONAL_DEX_REGISATURN,
         .categoryName = _("Black Hole"),
-        .height = 40,
-        .weight = 4000,
+        .height = 64,
+        .weight = 9999,
         .description = COMPOUND_STRING(
             "A black hole that wears the hours like\n"
             "rings. The hands still move. Nothing\n"
@@ -487,10 +487,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regicortex"),
         .cryId = CRY_LUNALA,
-        .natDexNum = NATIONAL_DEX_REGISPACE,
+        .natDexNum = NATIONAL_DEX_REGICORTEX,
         .categoryName = _("Galaxy Mind"),
-        .height = 40,
-        .weight = 4000,
+        .height = 23,
+        .weight = 14,
         .description = COMPOUND_STRING(
             "A galaxy that folded itself into a\n"
             "brain. Every spark in it is a thought,\n"
@@ -553,10 +553,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regiphoenix"),
         .cryId = CRY_LUNALA,
-        .natDexNum = NATIONAL_DEX_REGISPACE,
+        .natDexNum = NATIONAL_DEX_REGIPHOENIX,
         .categoryName = _("Star Bird"),
-        .height = 40,
-        .weight = 4000,
+        .height = 48,
+        .weight = 62,
         .description = COMPOUND_STRING(
             "It burns up whenever it lands, and\n"
             "climbs out of its own light again. No\n"
@@ -620,10 +620,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regirift"),
         .cryId = CRY_LUNALA,
-        .natDexNum = NATIONAL_DEX_REGISPACE,
+        .natDexNum = NATIONAL_DEX_REGIRIFT,
         .categoryName = _("Tear"),
-        .height = 40,
-        .weight = 4000,
+        .height = 29,
+        .weight = 1,
         .description = COMPOUND_STRING(
             "Something on the other side is holding\n"
             "space open with both hands. It does not\n"
@@ -686,10 +686,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regicurse"),
         .cryId = CRY_DIALGA,
-        .natDexNum = NATIONAL_DEX_REGITIME,
+        .natDexNum = NATIONAL_DEX_REGICURSE,
         .categoryName = _("Calendar"),
-        .height = 40,
-        .weight = 4000,
+        .height = 30,
+        .weight = 8800,
         .description = COMPOUND_STRING(
             "A stone wheel with a face in the\n"
             "middle. It has turned through every age\n"
@@ -752,10 +752,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regidune"),
         .cryId = CRY_DIALGA,
-        .natDexNum = NATIONAL_DEX_REGITIME,
+        .natDexNum = NATIONAL_DEX_REGIDUNE,
         .categoryName = _("Hourglass"),
-        .height = 40,
-        .weight = 4000,
+        .height = 24,
+        .weight = 3650,
         .description = COMPOUND_STRING(
             "The sand runs, the glass turns over,\n"
             "and the four eyes blink. Each time it\n"
@@ -818,10 +818,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regitrance"),
         .cryId = CRY_DIALGA,
-        .natDexNum = NATIONAL_DEX_REGITIME,
+        .natDexNum = NATIONAL_DEX_REGITRANCE,
         .categoryName = _("Hypnosis"),
-        .height = 40,
-        .weight = 4000,
+        .height = 22,
+        .weight = 310,
         .description = COMPOUND_STRING(
             "Follow the watch. Left, right. It has\n"
             "been swinging since before you sat\n"
@@ -885,10 +885,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regireaper"),
         .cryId = CRY_DIALGA,
-        .natDexNum = NATIONAL_DEX_REGITIME,
+        .natDexNum = NATIONAL_DEX_REGIREAPER,
         .categoryName = _("Last Bell"),
-        .height = 40,
-        .weight = 4000,
+        .height = 38,
+        .weight = 130,
         .description = COMPOUND_STRING(
             "The clock struck, the door flew open,\n"
             "and this came out with a scythe. It\n"
@@ -952,10 +952,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regidecay"),
         .cryId = CRY_DIALGA,
-        .natDexNum = NATIONAL_DEX_REGITIME,
+        .natDexNum = NATIONAL_DEX_REGIDECAY,
         .categoryName = _("Withering"),
-        .height = 40,
-        .weight = 4000,
+        .height = 21,
+        .weight = 260,
         .description = COMPOUND_STRING(
             "A hand that held a clock too long. The\n"
             "skin went first. The grip has not\n"
@@ -1018,10 +1018,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regipuppet"),
         .cryId = CRY_DEOXYS,
-        .natDexNum = NATIONAL_DEX_REGIMIND,
+        .natDexNum = NATIONAL_DEX_REGIPUPPET,
         .categoryName = _("Puppet Eye"),
-        .height = 40,
-        .weight = 4000,
+        .height = 27,
+        .weight = 540,
         .description = COMPOUND_STRING(
             "The eye pulls the strings and the bones\n"
             "dance. It moves before you do, because\n"
@@ -1084,10 +1084,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regidream"),
         .cryId = CRY_DEOXYS,
-        .natDexNum = NATIONAL_DEX_REGIMIND,
+        .natDexNum = NATIONAL_DEX_REGIDREAM,
         .categoryName = _("Dream Net"),
-        .height = 40,
-        .weight = 4000,
+        .height = 25,
+        .weight = 33,
         .description = COMPOUND_STRING(
             "A crescent moon that spun a web to\n"
             "catch bad dreams. It keeps them. There\n"
@@ -1150,10 +1150,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regioracle"),
         .cryId = CRY_DEOXYS,
-        .natDexNum = NATIONAL_DEX_REGIMIND,
+        .natDexNum = NATIONAL_DEX_REGIORACLE,
         .categoryName = _("Clock Owl"),
-        .height = 40,
-        .weight = 4000,
+        .height = 17,
+        .weight = 240,
         .description = COMPOUND_STRING(
             "Its eyes are clocks and its head turns\n"
             "all the way around. It has already\n"
@@ -1217,10 +1217,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regiorb"),
         .cryId = CRY_DEOXYS,
-        .natDexNum = NATIONAL_DEX_REGIMIND,
+        .natDexNum = NATIONAL_DEX_REGIORB,
         .categoryName = _("Orb"),
-        .height = 40,
-        .weight = 4000,
+        .height = 19,
+        .weight = 420,
         .description = COMPOUND_STRING(
             "Two hands around a ball with someone in\n"
             "it. Ask it anything. It is not the\n"
@@ -1283,10 +1283,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regivision"),
         .cryId = CRY_DEOXYS,
-        .natDexNum = NATIONAL_DEX_REGIMIND,
+        .natDexNum = NATIONAL_DEX_REGIVISION,
         .categoryName = _("Split Face"),
-        .height = 40,
-        .weight = 4000,
+        .height = 26,
+        .weight = 1900,
         .description = COMPOUND_STRING(
             "The stone face was only a lid. What\n"
             "sits behind it sees the weak spot in\n"
@@ -1349,10 +1349,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regislayer"),
         .cryId = CRY_GIRATINA,
-        .natDexNum = NATIONAL_DEX_REGISOUL,
+        .natDexNum = NATIONAL_DEX_REGISLAYER,
         .categoryName = _("Soul Knight"),
-        .height = 40,
-        .weight = 4000,
+        .height = 34,
+        .weight = 2600,
         .description = COMPOUND_STRING(
             "Empty armor that put itself together\n"
             "piece by piece, and then lit the lamp\n"
@@ -1416,10 +1416,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regirion"),
         .cryId = CRY_GIRATINA,
-        .natDexNum = NATIONAL_DEX_REGISOUL,
+        .natDexNum = NATIONAL_DEX_REGIRION,
         .categoryName = _("Star Hunter"),
-        .height = 40,
-        .weight = 4000,
+        .height = 50,
+        .weight = 108,
         .description = COMPOUND_STRING(
             "A hunter made of stars, with a bow that\n"
             "grows out of its arm. It does not aim\n"
@@ -1482,10 +1482,10 @@
         .noFlip = TRUE,
         .speciesName = _("Reginubis"),
         .cryId = CRY_GIRATINA,
-        .natDexNum = NATIONAL_DEX_REGISOUL,
+        .natDexNum = NATIONAL_DEX_REGINUBIS,
         .categoryName = _("Soul Judge"),
-        .height = 40,
-        .weight = 4000,
+        .height = 33,
+        .weight = 900,
         .description = COMPOUND_STRING(
             "It weighs a soul against a feather and\n"
             "never says which was heavier. The ones\n"
@@ -1548,10 +1548,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regidemon"),
         .cryId = CRY_GIRATINA,
-        .natDexNum = NATIONAL_DEX_REGISOUL,
+        .natDexNum = NATIONAL_DEX_REGIDEMON,
         .categoryName = _("Clay Host"),
-        .height = 40,
-        .weight = 4000,
+        .height = 20,
+        .weight = 1080,
         .description = COMPOUND_STRING(
             "It pushed the clay doll open from the\n"
             "inside and kept the head to live in.\n"
@@ -1614,10 +1614,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regiharpy"),
         .cryId = CRY_GIRATINA,
-        .natDexNum = NATIONAL_DEX_REGISOUL,
+        .natDexNum = NATIONAL_DEX_REGIHARPY,
         .categoryName = _("Weeping"),
-        .height = 40,
-        .weight = 4000,
+        .height = 37,
+        .weight = 77,
         .description = COMPOUND_STRING(
             "It cried until its feathers caught the\n"
             "souls of everyone it cried for. When it\n"
@@ -1680,10 +1680,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regigrasp"),
         .cryId = CRY_DIANCIE,
-        .natDexNum = NATIONAL_DEX_REGIREAL,
+        .natDexNum = NATIONAL_DEX_REGIGRASP,
         .categoryName = _("Bone Hand"),
-        .height = 40,
-        .weight = 4000,
+        .height = 26,
+        .weight = 730,
         .description = COMPOUND_STRING(
             "A black hand climbed out of a pile of\n"
             "bones, holding a purple flame. It is\n"
@@ -1746,10 +1746,10 @@
         .noFlip = TRUE,
         .speciesName = _("Reginebula"),
         .cryId = CRY_DIANCIE,
-        .natDexNum = NATIONAL_DEX_REGIREAL,
+        .natDexNum = NATIONAL_DEX_REGINEBULA,
         .categoryName = _("Galaxy Hand"),
-        .height = 40,
-        .weight = 4000,
+        .height = 35,
+        .weight = 20,
         .description = COMPOUND_STRING(
             "A hand with a galaxy where its skin\n"
             "should be. It holds the red stone very\n"
@@ -1812,10 +1812,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regivoid"),
         .cryId = CRY_DIANCIE,
-        .natDexNum = NATIONAL_DEX_REGIREAL,
+        .natDexNum = NATIONAL_DEX_REGIVOID,
         .categoryName = _("Portal"),
-        .height = 40,
-        .weight = 4000,
+        .height = 28,
+        .weight = 1600,
         .description = COMPOUND_STRING(
             "A fist through a door in time with a\n"
             "stone on a chain. Whatever you do to\n"
@@ -1879,10 +1879,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regiomen"),
         .cryId = CRY_DIANCIE,
-        .natDexNum = NATIONAL_DEX_REGIREAL,
+        .natDexNum = NATIONAL_DEX_REGIOMEN,
         .categoryName = _("Omen"),
-        .height = 40,
-        .weight = 4000,
+        .height = 23,
+        .weight = 666,
         .description = COMPOUND_STRING(
             "Two hands crossed around an eye.\n"
             "Anything meant to harm it is looked at\n"
@@ -1945,10 +1945,10 @@
         .noFlip = TRUE,
         .speciesName = _("Regipray"),
         .cryId = CRY_DIANCIE,
-        .natDexNum = NATIONAL_DEX_REGIREAL,
+        .natDexNum = NATIONAL_DEX_REGIPRAY,
         .categoryName = _("Prayer"),
-        .height = 40,
-        .weight = 4000,
+        .height = 21,
+        .weight = 10,
         .description = COMPOUND_STRING(
             "Praying hands that will not stop\n"
             "burning. The souls that circle them are\n"

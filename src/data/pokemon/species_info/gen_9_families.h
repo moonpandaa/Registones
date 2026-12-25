@@ -2367,10 +2367,10 @@ const struct SpeciesInfo gSpeciesInfoGen9[] =
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Armacannon"),
         .cryId = CRY_ARMAROUGE,
-        .natDexNum = NATIONAL_DEX_ARMAROUGE,
+        .natDexNum = NATIONAL_DEX_ARMAROUGE_MARK_II,
         .categoryName = _("Armored"),
-        .height = 15,
-        .weight = 850,
+        .height = 17,
+        .weight = 1265,
         .description = COMPOUND_STRING(
             "Both of its arms are cannons now, and\n"
             "an Arc Core keeps them loaded. It can\n"

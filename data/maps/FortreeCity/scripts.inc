@@ -188,6 +188,7 @@ FortreeCity_Text_CitySign:
 	.string "IS BEAUTIFUL.”$"
 
 FortreeCity_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "SCHMIDT's STRONGHOLD\n"
 	.string "LEADER: SCHMIDT\p"
 	.string "“A collector of fire and relics.”$"

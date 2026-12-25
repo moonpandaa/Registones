@@ -636,7 +636,7 @@ SpiderGotOut_Text_BruseCalls:
 	.string "Brilliant kid. Never sleeps, never\l"
 	.string "eats.\p"
 	.string "He has a lab in QUEEN CITY now, in\n"
-	.string "the house next to the pond. He just\l"
+	.string "the house next to the harbor. He just\l"
 	.string "left me a message that was only the\l"
 	.string "word “oops”.\p"
 	.string "Could you look in on him? Bring\n"
@@ -901,14 +901,14 @@ SpiderGotOut_Text_GotCamera:
 
 SpiderGotOut_Text_JJWhere:
 	.string "J.J.: People saw it by the MART next\n"
-	.string "door, by the pond in the east, and at\l"
+	.string "door, by the harbor in the east, and at\l"
 	.string "the GAME CORNER!\p"
 	.string "Now get OUT of here! And close the\n"
 	.string "DOOR! No, OPEN it first!$"
 
 SpiderGotOut_Text_JJNotEnough:
 	.string "J.J.: Did I say one picture? Did I say\n"
-	.string "TWO? THREE! The MART, the pond, the\l"
+	.string "TWO? THREE! The MART, the harbor, the\l"
 	.string "GAME CORNER!\p"
 	.string "I've got a front page here with a big\n"
 	.string "HOLE in it, kid!$"
@@ -986,7 +986,7 @@ SpiderGotOut_Text_ThiefAfter:
 
 SpiderGotOut_Text_Biker:
 	.string "“My brakes went! I was going STRAIGHT\n"
-	.string "for the pond!\p"
+	.string "for the harbor!\p"
 	.string "Then something went THWIP, and I was\n"
 	.string "hanging in the air like laundry!”$"
 

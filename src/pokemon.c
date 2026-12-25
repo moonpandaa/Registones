@@ -4678,6 +4678,10 @@ enum Species NationalPokedexNumToSpecies(enum NationalDexOrder nationalNum)
     if (species == NUM_SPECIES)
         return SPECIES_NONE;
 
+    // Registones: our own Pokémon have a number each, also the ones that count as a form of somebody
+    if (nationalNum > NATIONAL_DEX_REGIREAL)
+        return species;
+
     return GetBaseSpecies(species);
 }
 

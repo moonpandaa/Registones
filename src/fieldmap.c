@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle_pyramid.h"
+#include "city_outskirts.h"
 #include "bg.h"
 #include "fieldmap.h"
 #include "fldeff.h"
@@ -136,6 +137,8 @@ const struct MapHeader *const GetMapHeaderFromConnection(const struct MapConnect
 
 void InitMap(void)
 {
+    // the player's place on the map is known only now
+    gMapHeader.mapLayout = GetLayoutNearCity(GetMapLayout(gSaveBlock1Ptr->mapLayoutId), gSaveBlock1Ptr->mapLayoutId);
     InitMapLayoutData(&gMapHeader);
     SetOccupiedSecretBaseEntranceMetatiles(gMapHeader.events);
     RunOnLoadMapScript();
@@ -578,6 +581,8 @@ static void LoadSavedMapView(void)
     s32 width;
     mapView = gSaveBlock1Ptr->mapView;
     if (SavedMapViewIsEmpty())
+        return;
+    if (IsRedesignedCity(gSaveBlock1Ptr->mapLayoutId)) // the saved blocks may be from before the city was rebuilt
         return;
 
     width = gBackupMapLayout.width;

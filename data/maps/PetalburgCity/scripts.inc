@@ -741,6 +741,7 @@ PetalburgCity_Text_FullPartyExplanation:
 	.string "the fourth one's right there.$"
 
 PetalburgCity_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "DR. OTTO's LAIR\n"
 	.string "LEADER: DR. OTTO\l"
 	.string "“Science above all!”$"

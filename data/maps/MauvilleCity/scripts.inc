@@ -658,6 +658,7 @@ MauvilleCity_Text_CitySign:
 	.string "Somebody added: “Too much sand.”$"
 
 MauvilleCity_Text_GymSign:
+	.string "DO NOT ENTER!\p"
 	.string "FLINT's HIDEOUT\n"
 	.string "LEADER: FLINT\l"
 	.string "“Tougher than he looks. Way tougher.”$"

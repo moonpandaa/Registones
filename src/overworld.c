@@ -6,6 +6,7 @@
 #include "berry.h"
 #include "bg.h"
 #include "cable_club.h"
+#include "city_outskirts.h"
 #include "credits_frlg.h"
 #include "clock.h"
 #include "dexnav.h"
@@ -50,6 +51,7 @@
 #include "oras_dowse.h"
 #include "palette.h"
 #include "play_time.h"
+#include "pokedex.h"
 #include "random.h"
 #include "roamer.h"
 #include "rotating_gate.h"
@@ -682,13 +684,13 @@ static void LoadCurrentMapData(void)
     sLastMapSectionId = gMapHeader.regionMapSectionId;
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
-    gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
+    gMapHeader.mapLayout = GetLayoutNearCity(GetMapLayout(gMapHeader.mapLayoutId), gMapHeader.mapLayoutId);
 }
 
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
-    gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
+    gMapHeader.mapLayout = GetLayoutNearCity(GetMapLayout(gSaveBlock1Ptr->mapLayoutId), gSaveBlock1Ptr->mapLayoutId);
 }
 
 static void SetPlayerCoordsFromWarp(void)
@@ -1146,7 +1148,7 @@ u8 GetFlashLevel(void)
 void SetCurrentMapLayout(u16 mapLayoutId)
 {
     gSaveBlock1Ptr->mapLayoutId = mapLayoutId;
-    gMapHeader.mapLayout = GetMapLayout(mapLayoutId);
+    gMapHeader.mapLayout = GetLayoutNearCity(GetMapLayout(mapLayoutId), mapLayoutId);
 }
 
 void SetObjectEventLoadFlag(u8 flag)
@@ -2232,6 +2234,8 @@ void CB2_ContinueSavedGame(void)
     UnlockPlayerFieldControls();
     gExitStairsMovementDisabled = TRUE;
     InitMatchCallCounters();
+    MoveOldSaveOutOfWall();
+    RegisterOwnedPokemonWithNewNumbers();
     if (UseContinueGameWarp() == TRUE)
     {
         ClearContinueGameWarpStatus();
