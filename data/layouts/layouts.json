@@ -17,8 +17,8 @@
       "name": "SlateportCity_Layout",
       "width": 40,
       "height": 60,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Slateport",
+      "primary_tileset": "gTileset_Harbourton",
+      "secondary_tileset": "gTileset_Harbourton2",
       "border_filepath": "data/layouts/SlateportCity/border.bin",
       "blockdata_filepath": "data/layouts/SlateportCity/map.bin",
       "layout_version": "emerald"

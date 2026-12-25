@@ -5388,3 +5388,47 @@ const u16 gTilesetPalettes_Oaktown2[][16] =
     INCGFX_U16("data/tilesets/secondary/oaktown/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/oaktown/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_Harbourton[] = INCGFX_U32("data/tilesets/primary/harbourton/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Harbourton[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/harbourton/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Harbourton2[] = INCGFX_U32("data/tilesets/secondary/harbourton/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Harbourton2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/harbourton/palettes/15.pal", ".gbapal"),
+};

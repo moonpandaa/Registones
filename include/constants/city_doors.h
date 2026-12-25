@@ -12,4 +12,8 @@
 // Oaktown
 #define METATILE_Oaktown_Door_POKE_CENTER 0x061
 
+// Harbourton
+#define METATILE_Harbourton_Door_POKE_CENTER 0x0F1
+#define METATILE_Harbourton_Door_MART 0x0F1
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

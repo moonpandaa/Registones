@@ -785,3 +785,9 @@ const u16 gMetatileAttributes_Oaktown[] = INCBIN_U16("data/tilesets/primary/oakt
 
 const u16 gMetatiles_Oaktown2[] = INCBIN_U16("data/tilesets/secondary/oaktown/metatiles.bin");
 const u16 gMetatileAttributes_Oaktown2[] = INCBIN_U16("data/tilesets/secondary/oaktown/metatile_attributes.bin");
+
+const u16 gMetatiles_Harbourton[] = INCBIN_U16("data/tilesets/primary/harbourton/metatiles.bin");
+const u16 gMetatileAttributes_Harbourton[] = INCBIN_U16("data/tilesets/primary/harbourton/metatile_attributes.bin");
+
+const u16 gMetatiles_Harbourton2[] = INCBIN_U16("data/tilesets/secondary/harbourton/metatiles.bin");
+const u16 gMetatileAttributes_Harbourton2[] = INCBIN_U16("data/tilesets/secondary/harbourton/metatile_attributes.bin");

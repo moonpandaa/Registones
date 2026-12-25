@@ -2725,3 +2725,25 @@ const struct Tileset gTileset_Oaktown2 =
     .metatileAttributes = gMetatileAttributes_Oaktown2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Harbourton =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Harbourton,
+    .palettes = gTilesetPalettes_Harbourton,
+    .metatiles = gMetatiles_Harbourton,
+    .metatileAttributes = gMetatileAttributes_Harbourton,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Harbourton2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Harbourton2,
+    .palettes = gTilesetPalettes_Harbourton2,
+    .metatiles = gMetatiles_Harbourton2,
+    .metatileAttributes = gMetatileAttributes_Harbourton2,
+    .callback = NULL,
+};
