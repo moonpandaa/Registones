@@ -772,3 +772,95 @@ PetalburgCity_Text_ImLookingForTalentedTrainers:
 	.string "Someone who can shake up the\l"
 	.string "BLACKLIST.\p"
 	.string "Sorry to have kept you!$"
+
+@ Registones: people in the redrawn town
+OctaviaTown_EventScript_Fisher::
+	goto_if_lt VAR_PETALBURG_GYM_STATE, 6, OctaviaTown_EventScript_FisherEarly
+	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, OctaviaTown_EventScript_FisherAfter
+	msgbox OctaviaTown_Text_Fisher, MSGBOX_NPC
+	end
+
+OctaviaTown_EventScript_FisherAfter::
+	msgbox OctaviaTown_Text_FisherAfter, MSGBOX_NPC
+	end
+
+OctaviaTown_Text_Fisher:
+	.string "The river's warm these days. I pull the\n"
+	.string "fish out half cooked.\p"
+	.string "It's convenient. I still don't like it.$"
+
+OctaviaTown_Text_FisherAfter:
+	.string "The river's cold again! I've never been\n"
+	.string "so happy to have wet socks.$"
+
+OctaviaTown_EventScript_Magnet::
+	goto_if_lt VAR_PETALBURG_GYM_STATE, 6, OctaviaTown_EventScript_MagnetEarly
+	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, OctaviaTown_EventScript_MagnetAfter
+	msgbox OctaviaTown_Text_Magnet, MSGBOX_NPC
+	end
+
+OctaviaTown_EventScript_MagnetAfter::
+	msgbox OctaviaTown_Text_MagnetAfter, MSGBOX_NPC
+	end
+
+OctaviaTown_Text_Magnet:
+	.string "That little sun pulls on everything\n"
+	.string "metal. It took my bike. It took my\l"
+	.string "other bike.\p"
+	.string "Keep a good grip on your FLASH!$"
+
+OctaviaTown_Text_MagnetAfter:
+	.string "The harbor gave my bikes back. All\n"
+	.string "nine of them.\p"
+	.string "…I only had two.$"
+
+OctaviaTown_EventScript_Keeper::
+	goto_if_lt VAR_PETALBURG_GYM_STATE, 6, OctaviaTown_EventScript_KeeperEarly
+	goto_if_set FLAG_DEFEATED_PETALBURG_GYM, OctaviaTown_EventScript_KeeperAfter
+	msgbox OctaviaTown_Text_Keeper, MSGBOX_NPC
+	end
+
+OctaviaTown_EventScript_KeeperAfter::
+	msgbox OctaviaTown_Text_KeeperAfter, MSGBOX_NPC
+	end
+
+OctaviaTown_Text_Keeper:
+	.string "Mind the cables, dear. They hum when\n"
+	.string "the DOCTOR is working.\p"
+	.string "He was such a kind boy. He only ever\n"
+	.string "had two arms then.$"
+
+OctaviaTown_Text_KeeperAfter:
+	.string "Have you seen the old octopus on the\n"
+	.string "pier? She's been here longer than the\l"
+	.string "town.\p"
+	.string "The DOCTOR polished her himself. All\n"
+	.string "eight arms. Took him no time at all.$"
+
+
+OctaviaTown_EventScript_FisherEarly::
+	msgbox OctaviaTown_Text_FisherEarly, MSGBOX_NPC
+	end
+
+OctaviaTown_Text_FisherEarly:
+	.string "Best river in TITAN for fishing.\n"
+	.string "That's why I moved here from the sea.$"
+
+OctaviaTown_EventScript_MagnetEarly::
+	msgbox OctaviaTown_Text_MagnetEarly, MSGBOX_NPC
+	end
+
+OctaviaTown_Text_MagnetEarly:
+	.string "The DOCTOR is building a sun. A little\n"
+	.string "one, for the harbor lights.\p"
+	.string "What could go wrong with a little sun?$"
+
+OctaviaTown_EventScript_KeeperEarly::
+	msgbox OctaviaTown_Text_KeeperEarly, MSGBOX_NPC
+	end
+
+OctaviaTown_Text_KeeperEarly:
+	.string "Have you seen the old octopus on the\n"
+	.string "pier? She's been here longer than the\l"
+	.string "town.\p"
+	.string "The DOCTOR waves at her every morning.$"

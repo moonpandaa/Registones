@@ -2769,3 +2769,25 @@ const struct Tileset gTileset_Frisco2 =
     .metatileAttributes = gMetatileAttributes_Frisco2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Octavia =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Octavia,
+    .palettes = gTilesetPalettes_Octavia,
+    .metatiles = gMetatiles_Octavia,
+    .metatileAttributes = gMetatileAttributes_Octavia,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Octavia2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Octavia2,
+    .palettes = gTilesetPalettes_Octavia2,
+    .metatiles = gMetatiles_Octavia2,
+    .metatileAttributes = gMetatileAttributes_Octavia2,
+    .callback = NULL,
+};

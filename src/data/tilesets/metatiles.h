@@ -797,3 +797,9 @@ const u16 gMetatileAttributes_Frisco[] = INCBIN_U16("data/tilesets/primary/frisc
 
 const u16 gMetatiles_Frisco2[] = INCBIN_U16("data/tilesets/secondary/frisco/metatiles.bin");
 const u16 gMetatileAttributes_Frisco2[] = INCBIN_U16("data/tilesets/secondary/frisco/metatile_attributes.bin");
+
+const u16 gMetatiles_Octavia[] = INCBIN_U16("data/tilesets/primary/octavia/metatiles.bin");
+const u16 gMetatileAttributes_Octavia[] = INCBIN_U16("data/tilesets/primary/octavia/metatile_attributes.bin");
+
+const u16 gMetatiles_Octavia2[] = INCBIN_U16("data/tilesets/secondary/octavia/metatiles.bin");
+const u16 gMetatileAttributes_Octavia2[] = INCBIN_U16("data/tilesets/secondary/octavia/metatile_attributes.bin");

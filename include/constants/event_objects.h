@@ -627,6 +627,7 @@ enum
     OBJ_EVENT_GFX_SPIDER_WINDOW_THREAD, // Registones: PETER's window
     OBJ_EVENT_GFX_ERIKS_EYES, // Registones: all you see of ERIK until you talk to him
     OBJ_EVENT_GFX_EDDYS_GOO, // Registones: EDDY before he stands up
+    OBJ_EVENT_GFX_OTTO_HANGS, // Registones: OTTO up on his four arms
     NUM_OBJ_EVENT_GFX,
 };
 

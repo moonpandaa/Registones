@@ -1191,3 +1191,63 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddysGoo = {
     .images = sPicTable_EddysGoo,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// OTTO in the air on his four arms, busy with his sun. Facing north an arm finds you and they set him down.
+const u32 gObjectEventPic_OttoHangs[] = INCGFX_U32("graphics/octavia/otto_hangs.png", ".4bpp", "-mwidth 8 -mheight 8");
+
+static const struct SpriteFrameImage sPicTable_OttoHangs[] = {
+    overworld_frame(gObjectEventPic_OttoHangs, 8, 8, 0),
+    overworld_frame(gObjectEventPic_OttoHangs, 8, 8, 1),
+    overworld_frame(gObjectEventPic_OttoHangs, 8, 8, 2),
+    overworld_frame(gObjectEventPic_OttoHangs, 8, 8, 3),
+    overworld_frame(gObjectEventPic_OttoHangs, 8, 8, 4),
+    overworld_frame(gObjectEventPic_OttoHangs, 8, 8, 5),
+};
+
+static const union AnimCmd sAnim_OttoHangs[] =
+{
+    ANIMCMD_FRAME(0, 40),
+    ANIMCMD_FRAME(1, 12),
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 12),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_OttoComesDown[] =
+{
+    ANIMCMD_FRAME(1, 20),
+    ANIMCMD_FRAME(2, 16),
+    ANIMCMD_FRAME(3, 40),
+    ANIMCMD_FRAME(2, 12),
+    ANIMCMD_FRAME(1, 14),
+    ANIMCMD_FRAME(4, 14),
+    ANIMCMD_FRAME(5, 60),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnimTable_OttoHangs[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_OttoHangs,
+    [ANIM_STD_FACE_NORTH] = sAnim_OttoComesDown,
+    [ANIM_STD_FACE_WEST] = sAnim_OttoHangs,
+    [ANIM_STD_FACE_EAST] = sAnim_OttoHangs,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OttoHangs = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_OTTO,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_OttoHangs,
+    .images = sPicTable_OttoHangs,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

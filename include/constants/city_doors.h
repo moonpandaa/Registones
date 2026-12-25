@@ -20,4 +20,8 @@
 #define METATILE_Frisco_Door_POKE_CENTER 0x03C
 #define METATILE_Frisco_Door_MART 0x03C
 
+// Octavia
+#define METATILE_Octavia_Door_POKE_CENTER 0x07C
+#define METATILE_Octavia_Door_MART 0x07C
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

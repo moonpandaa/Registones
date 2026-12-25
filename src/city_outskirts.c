@@ -43,6 +43,8 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE109, LAYOUT_SLATEPORT_CITY, CONNECTION_NORTH},
     {LAYOUT_ROUTE134, LAYOUT_SLATEPORT_CITY, CONNECTION_WEST},
     {LAYOUT_ROUTE112, LAYOUT_LAVARIDGE_TOWN, CONNECTION_WEST},
+    {LAYOUT_ROUTE104, LAYOUT_PETALBURG_CITY, CONNECTION_EAST},
+    {LAYOUT_ROUTE102, LAYOUT_PETALBURG_CITY, CONNECTION_WEST},
 };
 
 static const u16 sRedesignedCities[][2] =
@@ -52,6 +54,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_DEWFORD_TOWN, HEAL_LOCATION_DEWFORD_TOWN},
     {LAYOUT_SLATEPORT_CITY, HEAL_LOCATION_SLATEPORT_CITY},
     {LAYOUT_LAVARIDGE_TOWN, HEAL_LOCATION_LAVARIDGE_TOWN},
+    {LAYOUT_PETALBURG_CITY, HEAL_LOCATION_PETALBURG_CITY},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -75,6 +78,7 @@ struct CityChange
 #include "data/cities/oaktown.h"
 #include "data/cities/harbourton.h"
 #include "data/cities/frisco.h"
+#include "data/cities/octavia.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -83,6 +87,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_DEWFORD_TOWN, FLAG_DEFEATED_DEWFORD_GYM, ARRAY_COUNT(sOaktownAfter), sOaktownAfter},
     {LAYOUT_SLATEPORT_CITY, FLAG_DELIVERED_DEVON_GOODS, ARRAY_COUNT(sHarbourtonAfter), sHarbourtonAfter},
     {LAYOUT_LAVARIDGE_TOWN, FLAG_DEFEATED_LAVARIDGE_GYM, ARRAY_COUNT(sFriscoAfter), sFriscoAfter},
+    {LAYOUT_PETALBURG_CITY, FLAG_DEFEATED_PETALBURG_GYM, ARRAY_COUNT(sOctaviaAfter), sOctaviaAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};
@@ -182,6 +187,14 @@ void MoveOldSaveOutOfWall(void)
     }
 }
 
+static bool32 IsCityWhole(const struct CityChange *change)
+{
+    // OTTO is a kind man until his test goes wrong, and so nothing in OCTAVIA is broken before that
+    if (change->layout == LAYOUT_PETALBURG_CITY && VarGet(VAR_PETALBURG_GYM_STATE) < 6)
+        return TRUE;
+    return FlagGet(change->flag);
+}
+
 // After blocks (srcX, srcY, width, height) of a city were copied to (destX, destY) of the map in memory
 void ApplyCityChanges(u32 mapLayoutId, s32 destX, s32 destY, s32 srcX, s32 srcY, s32 width, s32 height)
 {
@@ -189,7 +202,7 @@ void ApplyCityChanges(u32 mapLayoutId, s32 destX, s32 destY, s32 srcX, s32 srcY,
     {
         const struct CityChange *change = &sCityChanges[i];
 
-        if (change->layout != mapLayoutId || !FlagGet(change->flag))
+        if (change->layout != mapLayoutId || !IsCityWhole(change))
             continue;
         for (u32 j = 0; j < change->count; j++)
         {

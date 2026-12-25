@@ -36,6 +36,7 @@ PetalburgCity_Gym_EventScript_UnlockAllDoors::
 	return
 
 PetalburgCity_Gym_OnTransition:
+	call PetalburgCity_Gym_EventScript_WhereIsOtto
 	call_if_eq VAR_PETALBURG_GYM_STATE, 1, PetalburgCity_Gym_EventScript_MoveWallyToEntrance
 	call_if_lt VAR_PETALBURG_GYM_STATE, 6, PetalburgCity_Gym_EventScript_MoveNormanToEntrance
 	call_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_Gym_EventScript_CheckNormanForRematch
@@ -102,6 +103,7 @@ PetalburgCity_Gym_Movement_WallyExitGym:
 PetalburgCity_Gym_EventScript_Norman::
 	vsseeker_rematchid TRAINER_NORMAN_1
 	lock
+	goto_if_eq VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OTTO_HANGS, PetalburgCity_Gym_EventScript_NormanBattle
 	faceplayer
 	switch VAR_PETALBURG_GYM_STATE
 	case 2, PetalburgCity_Gym_EventScript_NormanNoBadges
@@ -369,6 +371,7 @@ PetalburgCity_Gym_EventScript_GiveEnigmaBerry::
 	end
 
 PetalburgCity_Gym_EventScript_NormanBattle::
+	call_if_unset FLAG_OTTO_CAME_DOWN, PetalburgCity_Gym_EventScript_OttoComesDown
 	msgbox PetalburgCity_Gym_Text_NormanIntro, MSGBOX_DEFAULT
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
@@ -1545,3 +1548,44 @@ PetalburgCity_Gym_Text_NormanRematchNeedTwoMons:
 	.string "But this is a double battle. Come\n"
 	.string "back with at least two POKéMON.$"
 
+
+@ Registones: until you talk to him, OTTO hangs in the air on his four arms, busy with the sun.
+PetalburgCity_Gym_EventScript_WhereIsOtto:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OTTO
+	goto_if_ne VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_NopReturn
+	goto_if_set FLAG_OTTO_CAME_DOWN, Common_EventScript_NopReturn
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OTTO_HANGS
+	return
+
+PetalburgCity_Gym_EventScript_OttoComesDown:
+	goto_if_ne VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OTTO_HANGS, Common_EventScript_NopReturn
+	lockall
+	msgbox PetalburgCity_Gym_Text_NotNow, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, LOCALID_PETALBURG_GYM_NORMAN
+	special PuddleStandsUp
+	delay 22
+	playse SE_M_VICEGRIP
+	delay 12
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	delay 54
+	playse SE_M_VICEGRIP
+	delay 14
+	playse SE_M_STRENGTH
+	delay 24
+	setvar VAR_0x8004, LOCALID_PETALBURG_GYM_NORMAN
+	setvar VAR_0x8005, OBJ_EVENT_GFX_OTTO
+	special TakeOffDisguise
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_OTTO
+	applymovement LOCALID_PETALBURG_GYM_NORMAN, Common_Movement_WalkInPlaceFasterDown
+	waitmovement 0
+	setflag FLAG_OTTO_CAME_DOWN
+	delay 20
+	return
+
+PetalburgCity_Gym_Text_NotNow:
+	.string "DR. OTTO: Not now! If I look away, we\n"
+	.string "lose the harbor.\p"
+	.string "DR. OTTO: …You're still there. I can\n"
+	.string "hear you breathing.$"
