@@ -714,6 +714,9 @@ gSpecials::
 	def_special KeepCurtainsMoving
 	def_special SandSwallow
 	def_special SandLetsGo
+	def_special MakeTilesSolid
+	def_special DressUpAsPlayer
+	def_special TakeOffDisguise
 	def_special BufferWhoTheVoidHolds
 	def_special TheVoidLetsGo
 	def_special IvoryReadsYourPartner

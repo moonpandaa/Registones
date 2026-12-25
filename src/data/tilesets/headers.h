@@ -2681,3 +2681,25 @@ const struct Tileset gTileset_QueenCity2 =
     .metatileAttributes = gMetatileAttributes_QueenCity2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_ExpoCity =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ExpoCity,
+    .palettes = gTilesetPalettes_ExpoCity,
+    .metatiles = gMetatiles_ExpoCity,
+    .metatileAttributes = gMetatileAttributes_ExpoCity,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_ExpoCity2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ExpoCity2,
+    .palettes = gTilesetPalettes_ExpoCity2,
+    .metatiles = gMetatiles_ExpoCity2,
+    .metatileAttributes = gMetatileAttributes_ExpoCity2,
+    .callback = NULL,
+};

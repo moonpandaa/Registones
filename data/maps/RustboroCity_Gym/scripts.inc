@@ -1,9 +1,85 @@
 RustboroCity_Gym_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, RustboroCity_Gym_OnTransition
 	.byte 0
+
+@ Registones: MASTERS copies everybody. Until you talk to him, the one at the end of the hall looks exactly like you.
+RustboroCity_Gym_OnTransition:
+	call RustboroCity_Gym_EventScript_WhoStandsThere
+	end
+
+RustboroCity_Gym_EventScript_WhoStandsThere:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_MASTERS
+	goto_if_set FLAG_DEFEATED_RUSTBORO_GYM, Common_EventScript_NopReturn
+	goto_if_set FLAG_MASTERS_UNMASKED, Common_EventScript_NopReturn
+	special DressUpAsPlayer
+	return
+
+RustboroCity_Gym_EventScript_Copycat:
+	lockall
+	msgbox RustboroCity_Gym_Text_CopycatYou, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_QuestionMark
+	waitmovement 0
+	msgbox RustboroCity_Gym_Text_CopycatTrick, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_M_DOUBLE_TEAM
+	applymovement LOCALID_EXPO_GYM_MASTERS, RustboroCity_Gym_Movement_Spin
+	waitmovement 0
+	setvar VAR_0x8004, LOCALID_EXPO_GYM_MASTERS
+	setvar VAR_0x8005, OBJ_EVENT_GFX_MASTERS
+	special TakeOffDisguise
+	playse SE_M_REFLECT
+	applymovement LOCALID_EXPO_GYM_MASTERS, RustboroCity_Gym_Movement_LastSpin
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	setflag FLAG_MASTERS_UNMASKED
+	delay 24
+	return
+
+RustboroCity_Gym_Movement_Spin:
+	face_left
+	delay_4
+	face_up
+	delay_4
+	face_right
+	delay_4
+	face_down
+	delay_4
+	face_left
+	delay_2
+	face_up
+	delay_2
+	face_right
+	delay_2
+	face_down
+	delay_2
+	face_left
+	delay_1
+	face_up
+	step_end
+
+RustboroCity_Gym_Movement_LastSpin:
+	face_right
+	delay_2
+	face_down
+	jump_in_place_down
+	step_end
+
+RustboroCity_Gym_Text_CopycatYou:
+	.string "???: Hey. I'm {PLAYER}.$"
+
+RustboroCity_Gym_Text_CopycatTrick:
+	.string "???: That's how you stand. That's how\n"
+	.string "you blink, too.\p"
+	.string "It took me about four seconds.$"
+
 
 RustboroCity_Gym_EventScript_Roxanne::
 	goto_if_ge VAR_POST_GAME_STATE, 22, Arena_EventScript_MastersAfter
 RustboroCity_Gym_EventScript_RoxanneBefore::
+	goto_if_defeated TRAINER_ROXANNE_1, RustboroCity_Gym_EventScript_RoxanneBattle
+	call_if_unset FLAG_MASTERS_UNMASKED, RustboroCity_Gym_EventScript_Copycat
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	goto_if_defeated TRAINER_ROXANNE_1, RustboroCity_Gym_EventScript_RoxanneBattle
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons

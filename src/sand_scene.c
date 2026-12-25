@@ -2,11 +2,14 @@
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
+#include "field_player_avatar.h"
 #include "malloc.h"
+#include "overworld.h"
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
+#include "constants/event_objects.h"
 #include "constants/songs.h"
 
 // Registones: the sand in QUEEN CITY's subway station. It comes out of the floor, swallows whoever stands there, and FLINT is what is left.
@@ -161,4 +164,20 @@ void SandLetsGo(void)
     PlaySE(SE_M_SAND_ATTACK);
     StartSpriteAnim(&gSprites[sSandSpriteId], 1);
     StartSandTask(FALSE);
+}
+
+// Registones: MASTERS stands at the end of his hall looking exactly like the player
+void DressUpAsPlayer(void)
+{
+    VarSet(VAR_OBJ_GFX_ID_0, GetPlayerAvatarGraphicsIdByStateIdAndGender(PLAYER_AVATAR_STATE_NORMAL, gSaveBlock2Ptr->playerGender));
+}
+
+// VAR_0x8004 = local id, VAR_0x8005 = what is under the disguise
+void TakeOffDisguise(void)
+{
+    u32 objectEventId = GetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup);
+
+    VarSet(VAR_OBJ_GFX_ID_0, gSpecialVar_0x8005);
+    if (objectEventId < OBJECT_EVENTS_COUNT)
+        ObjectEventSetGraphicsId(&gObjectEvents[objectEventId], gSpecialVar_0x8005);
 }

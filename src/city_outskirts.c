@@ -34,11 +34,15 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE111_NO_MIRAGE_TOWER, LAYOUT_MAUVILLE_CITY, CONNECTION_SOUTH},
     {LAYOUT_ROUTE117, LAYOUT_MAUVILLE_CITY, CONNECTION_EAST},
     {LAYOUT_ROUTE118, LAYOUT_MAUVILLE_CITY, CONNECTION_WEST},
+    {LAYOUT_ROUTE104, LAYOUT_RUSTBORO_CITY, CONNECTION_NORTH},
+    {LAYOUT_ROUTE115, LAYOUT_RUSTBORO_CITY, CONNECTION_SOUTH},
+    {LAYOUT_ROUTE116, LAYOUT_RUSTBORO_CITY, CONNECTION_WEST},
 };
 
 static const u16 sRedesignedCities[][2] =
 {
     {LAYOUT_MAUVILLE_CITY, HEAL_LOCATION_MAUVILLE_CITY},
+    {LAYOUT_RUSTBORO_CITY, HEAL_LOCATION_RUSTBORO_CITY},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -58,10 +62,12 @@ struct CityChange
 };
 
 #include "data/cities/queen_city.h"
+#include "data/cities/expo_city.h"
 
 static const struct CityChange sCityChanges[] =
 {
     {LAYOUT_MAUVILLE_CITY, FLAG_DEFEATED_MAUVILLE_GYM, ARRAY_COUNT(sQueenCityAfter), sQueenCityAfter},
+    {LAYOUT_RUSTBORO_CITY, FLAG_DEFEATED_RUSTBORO_GYM, ARRAY_COUNT(sExpoCityAfter), sExpoCityAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};
@@ -177,5 +183,15 @@ void ApplyCityChanges(u32 mapLayoutId, s32 destX, s32 destY, s32 srcX, s32 srcY,
             if (x >= 0 && y >= 0 && x < width && y < height)
                 gBackupMapLayout.map[(destY + y) * gBackupMapLayout.width + destX + x] = change->blocks[j].block;
         }
+    }
+}
+
+// Nobody can walk over the blocks from (VAR_0x8004, VAR_0x8005), VAR_0x8006 wide and VAR_0x8007 high, whatever is painted on them
+void MakeTilesSolid(void)
+{
+    for (u32 y = 0; y < gSpecialVar_0x8007; y++)
+    {
+        for (u32 x = 0; x < gSpecialVar_0x8006; x++)
+            MapGridSetMetatileImpassabilityAt(gSpecialVar_0x8004 + x + MAP_OFFSET, gSpecialVar_0x8005 + y + MAP_OFFSET, TRUE);
     }
 }

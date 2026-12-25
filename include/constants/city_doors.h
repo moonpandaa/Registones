@@ -5,4 +5,8 @@
 #define METATILE_QueenCity_Door_POKE_CENTER 0x0BE
 #define METATILE_QueenCity_Door_MART 0x0BE
 
+// Written by scripts/cities/expo_install.py
+#define METATILE_ExpoCity_Door_POKE_CENTER 0x25F
+#define METATILE_ExpoCity_Door_MART 0x25F
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

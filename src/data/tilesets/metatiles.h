@@ -773,3 +773,9 @@ const u16 gMetatileAttributes_QueenCity[] = INCBIN_U16("data/tilesets/primary/qu
 
 const u16 gMetatiles_QueenCity2[] = INCBIN_U16("data/tilesets/secondary/queen_city/metatiles.bin");
 const u16 gMetatileAttributes_QueenCity2[] = INCBIN_U16("data/tilesets/secondary/queen_city/metatile_attributes.bin");
+
+const u16 gMetatiles_ExpoCity[] = INCBIN_U16("data/tilesets/primary/expo_city/metatiles.bin");
+const u16 gMetatileAttributes_ExpoCity[] = INCBIN_U16("data/tilesets/primary/expo_city/metatile_attributes.bin");
+
+const u16 gMetatiles_ExpoCity2[] = INCBIN_U16("data/tilesets/secondary/expo_city/metatiles.bin");
+const u16 gMetatileAttributes_ExpoCity2[] = INCBIN_U16("data/tilesets/secondary/expo_city/metatile_attributes.bin");

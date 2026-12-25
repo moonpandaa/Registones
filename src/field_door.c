@@ -370,6 +370,22 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_PokeMart
     },
     {
+        .metatileNum = METATILE_ExpoCity_Door_POKE_CENTER,
+        .tileset = &gTileset_ExpoCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeCenter,
+        .palettes = sDoorAnimPalettes_PokeCenter
+    },
+    {
+        .metatileNum = METATILE_ExpoCity_Door_MART,
+        .tileset = &gTileset_ExpoCity,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeMart,
+        .palettes = sDoorAnimPalettes_PokeMart
+    },
+    {
         .metatileNum = METATILE_General_Door,
         .tileset = &gTileset_General,
         .sound = DOOR_SOUND_NORMAL,

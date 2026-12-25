@@ -1683,6 +1683,7 @@
 #define NUM_EXTRA_FLAGS                         128
 #define EXTRA_FLAGS_END                         (EXTRA_FLAGS_START + NUM_EXTRA_FLAGS - 1)
 #define FLAG_FLINT_ROSE                         (EXTRA_FLAGS_START + 0x61) // the sand took the COMMUTER and FLINT stood up
+#define FLAG_MASTERS_UNMASKED                   (EXTRA_FLAGS_START + 0x62) // he stopped looking like the player
 
 #define SPECIAL_FLAGS_START                     0x4000
 #define FLAG_HIDE_MAP_NAME_POPUP                (SPECIAL_FLAGS_START + 0x0)

@@ -27,15 +27,11 @@ QuillQuest_EventScript_PlaceShip::
 
 QuillQuest_EventScript_ShipIsSolid::
 	goto_if_unset FLAG_BADGE06_GET, Common_EventScript_NopReturn
-	setmetatile 32, 33, 0x2BB, TRUE
-	setmetatile 32, 34, 0x2BB, TRUE
-	setmetatile 32, 35, 0x2BB, TRUE
-	setmetatile 33, 33, 0x2BB, TRUE
-	setmetatile 33, 34, 0x2BB, TRUE
-	setmetatile 33, 35, 0x2BB, TRUE
-	setmetatile 34, 33, 0x2BB, TRUE
-	setmetatile 34, 34, 0x2BB, TRUE
-	setmetatile 34, 35, 0x2BB, TRUE
+	setvar VAR_0x8004, 32
+	setvar VAR_0x8005, 33
+	setvar VAR_0x8006, 3
+	setvar VAR_0x8007, 3
+	special MakeTilesSolid
 	return
 
 QuillQuest_EventScript_ItLands::
