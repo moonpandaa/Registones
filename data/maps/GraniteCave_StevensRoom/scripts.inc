@@ -2,6 +2,7 @@ GraniteCave_StevensRoom_MapScripts::
 	map_script MAP_SCRIPT_ON_RESUME, GraniteCave_StevensRoom_OnResume
 	map_script MAP_SCRIPT_ON_LOAD, GraniteCave_StevensRoom_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, GraniteCave_StevensRoom_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, GraniteCave_StevensRoom_OnFrame
 	.byte 0
 
 @ A caught REGI is gone before the screen comes back
@@ -24,7 +25,18 @@ GraniteCave_StevensRoom_OnTransition:
 	call_if_lt VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_HideSteven
 	call_if_eq VAR_UNUSED_0x408B, 2, GraniteCave_StevensRoom_EventScript_TryShowSteven
 	call GraniteCave_StevensRoom_EventScript_SetUpRegiHome
+	call_if_eq VAR_UNUSED_0x408B, 0, GraniteCave_StevensRoom_EventScript_StartOnyxSoon
 	end
+
+@ The door itself walks you onto the tile below it, and that step sets off no scene,
+@ so ONYX's starts by itself. The tile's own scene is only for a game saved in here before
+GraniteCave_StevensRoom_EventScript_StartOnyxSoon::
+	setvar VAR_TEMP_1, 1
+	return
+
+GraniteCave_StevensRoom_OnFrame:
+	map_script_2 VAR_TEMP_1, 1, GraniteCave_StevensRoom_EventScript_OnyxScene
+	.2byte 0
 
 @ Until it's beaten, REGIPOWER is a pile of stones. After the story it sits here itself
 GraniteCave_StevensRoom_EventScript_NoPile::
@@ -55,6 +67,7 @@ GraniteCave_StevensRoom_EventScript_TryShowSteven::
 
 GraniteCave_StevensRoom_EventScript_OnyxScene::
 	lockall
+	setvar VAR_TEMP_1, 0
 	@ It's dark. All you can see is a pile of stones that glows, and somebody big who stands in that light
 	delay 50
 	applymovement LOCALID_PLAYER, GraniteCave_StevensRoom_Movement_PlayerApproach
