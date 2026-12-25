@@ -179,6 +179,7 @@ static void InitMapLayoutData(const struct MapHeader *mapHeader)
         return;
 
     InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
+    ApplyCityChanges(mapHeader->mapLayoutId, MAP_OFFSET, MAP_OFFSET, 0, 0, mapLayout->width, mapLayout->height);
     InitBackupMapLayoutConnections(mapHeader);
 }
 
@@ -251,6 +252,7 @@ static void FillConnection(s32 x, s32 y, const struct MapHeader *connectedMapHea
         dest += gBackupMapLayout.width;
         src += mapWidth;
     }
+    ApplyCityChanges(connectedMapHeader->mapLayoutId, x, y, x2, y2, width, height);
 }
 
 static void FillSouthConnection(const struct MapHeader *mapHeader, const struct MapHeader *connectedMapHeader, s32 offset)

@@ -1,9 +1,22 @@
 MauvilleCity_Gym_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, Tomb_EventScript_SetUpHideout
+	map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Tomb_EventScript_HideoutFacing
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Tomb_EventScript_HideoutOnFrame
 	map_script MAP_SCRIPT_ON_LOAD, MauvilleCity_Gym_OnLoad
 	.byte 0
+
+@ Registones: before FLINT has shown himself, only a COMMUTER stands on the platform.
+MauvilleCity_Gym_OnTransition:
+	setflag FLAG_TEMP_13
+	call MauvilleCity_Gym_EventScript_WhoStandsThere
+	goto Tomb_EventScript_SetUpHideout
+
+MauvilleCity_Gym_EventScript_WhoStandsThere:
+	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, Common_EventScript_NopReturn
+	goto_if_set FLAG_FLINT_ROSE, Common_EventScript_NopReturn
+	clearflag FLAG_TEMP_13
+	setobjectmovementtype LOCALID_QUEEN_GYM_FLINT, MOVEMENT_TYPE_INVISIBLE
+	return
 
 MauvilleCity_Gym_OnLoad:
 	goto_if_set FLAG_DEFEATED_MAUVILLE_GYM, MauvilleCity_Gym_EventScript_DeactivatePuzzle
@@ -78,6 +91,7 @@ MauvilleCity_Gym_EventScript_DeactivatePuzzle::
 
 MauvilleCity_Gym_EventScript_Wattson::
 	call_if_ge VAR_POST_GAME_STATE, 20, Tomb_EventScript_Sandal
+	call_if_unset FLAG_TEMP_13, MauvilleCity_Gym_EventScript_SandScene
 	@ Registones gym rule: you can only use as many Pokémon as the leader has.
 	goto_if_defeated TRAINER_WATTSON_1, MauvilleCity_Gym_EventScript_WattsonBattle
 	specialvar VAR_RESULT, CountPartyAliveNonEggMons
@@ -89,6 +103,88 @@ MauvilleCity_Gym_EventScript_Wattson::
 	closemessage
 	bringxpicky BXPY_BATTLE_SINGLE, 6, 4, TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonDefeat
 	goto MauvilleCity_Gym_EventScript_WattsonDefeated
+
+MauvilleCity_Gym_EventScript_SandScene::
+	lockall
+	applymovement LOCALID_COMMUTER, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox MauvilleCity_Gym_Text_CommuterWaits, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 0
+	playse SE_M_EARTHQUAKE
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8005, 2
+	setvar VAR_0x8006, 8
+	setvar VAR_0x8007, 4
+	special ShakeCamera
+	waitstate
+	applymovement LOCALID_COMMUTER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_COMMUTER, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox MauvilleCity_Gym_Text_CommuterShoes, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, LOCALID_COMMUTER
+	special SandSwallow
+	waitstate
+	removeobject LOCALID_COMMUTER
+	applymovement LOCALID_QUEEN_GYM_FLINT, MauvilleCity_Gym_Movement_FlintIsThere
+	waitmovement 0
+	delay 24
+	special SandLetsGo
+	waitstate
+	setflag FLAG_FLINT_ROSE
+	setflag FLAG_TEMP_13
+	delay 30
+	fadeinbgm 0
+	msgbox MauvilleCity_Gym_Text_FlintStored, MSGBOX_DEFAULT
+	closemessage
+	return
+
+MauvilleCity_Gym_Movement_FlintIsThere:
+	set_visible
+	face_down
+	step_end
+
+@ After the fight he gives the COMMUTER back.
+MauvilleCity_Gym_EventScript_CommuterReturns:
+	msgbox MauvilleCity_Gym_Text_FlintAlmostForgot, MSGBOX_DEFAULT
+	closemessage
+	setobjectxyperm LOCALID_COMMUTER, 4, 3
+	playse SE_M_DIG
+	delay 16
+	addobject LOCALID_COMMUTER
+	applymovement LOCALID_COMMUTER, MauvilleCity_Gym_Movement_CommuterPopsOut
+	waitmovement 0
+	msgbox MauvilleCity_Gym_Text_CommuterBus, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_COMMUTER, MauvilleCity_Gym_Movement_CommuterLeaves
+	waitmovement 0
+	removeobject LOCALID_COMMUTER
+	return
+
+MauvilleCity_Gym_Movement_CommuterPopsOut:
+	jump_in_place_down
+	delay_8
+	face_left
+	delay_4
+	face_right
+	delay_4
+	face_left
+	delay_4
+	face_right
+	delay_4
+	face_down
+	step_end
+
+MauvilleCity_Gym_Movement_CommuterLeaves:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
 
 MauvilleCity_Gym_EventScript_WattsonBattle::
 	trainerbattle_single TRAINER_WATTSON_1, MauvilleCity_Gym_Text_WattsonIntro, MauvilleCity_Gym_Text_WattsonDefeat, MauvilleCity_Gym_EventScript_WattsonDefeated, NO_MUSIC
@@ -127,6 +223,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	closemessage
 	delay 30
 	setflag FLAG_ENABLE_WATTSON_MATCH_CALL
+	call MauvilleCity_Gym_EventScript_CommuterReturns
 	release
 	end
 
@@ -351,9 +448,34 @@ MauvilleCity_Gym_Text_AngeloPostBattle:
 	.string "FLINT keeps sand in his pockets.\n"
 	.string "All of them.$"
 
+MauvilleCity_Gym_Text_CommuterWaits:
+	.string "COMMUTER: Oh, finally! Are you with the\n"
+	.string "subway?\p"
+	.string "COMMUTER: I've been standing here since\n"
+	.string "Tuesday. That's my train. It's full of\l"
+	.string "sand.\p"
+	.string "COMMUTER: And don't laugh, but I think\n"
+	.string "the floor just moved.$"
+
+MauvilleCity_Gym_Text_CommuterShoes:
+	.string "COMMUTER: It's in my shoes.\n"
+	.string "Why is it climbing up my SHOES?!$"
+
+MauvilleCity_Gym_Text_FlintStored:
+	.string "FLINT: Relax. He's fine.\n"
+	.string "I'm just holding on to him for a bit.$"
+
+MauvilleCity_Gym_Text_FlintAlmostForgot:
+	.string "FLINT: Oh. Right.\n"
+	.string "Almost forgot I had a guy in here.$"
+
+MauvilleCity_Gym_Text_CommuterBus:
+	.string "COMMUTER: PFAH! It's in my EARS!\p"
+	.string "COMMUTER: I'm taking the bus.$"
+
 MauvilleCity_Gym_Text_WattsonIntro:
-	.string "FLINT: Hey, kid. Name's FLINT. This hole in the\n"
-	.string "ground is my HIDEOUT.\p"
+	.string "FLINT: Hey, kid. Name's FLINT.\n"
+	.string "This hole in the ground is my HIDEOUT.\p"
 	.string "You made it through my maze, huh?\n"
 	.string "Not bad.\p"
 	.string "Let me tell you something. My big\n"

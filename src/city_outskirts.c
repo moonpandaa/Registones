@@ -8,6 +8,8 @@
 #include "tileset_anims.h"
 #include "constants/heal_locations.h"
 #include "constants/layouts.h"
+#include "constants/flags.h"
+#include "event_data.h"
 
 // Registones: a big city with its own art.
 // A city like QUEEN CITY fills both tilesets by itself, so the routes around it can't show it with theirs.
@@ -37,6 +39,29 @@ static const struct CityOutskirts sCityOutskirts[] =
 static const u16 sRedesignedCities[][2] =
 {
     {LAYOUT_MAUVILLE_CITY, HEAL_LOCATION_MAUVILLE_CITY},
+};
+
+// What a leader did to the streets is on the map itself; these are the blocks after the player has won.
+struct ChangedBlock
+{
+    u8 x;
+    u8 y;
+    u16 block;
+};
+
+struct CityChange
+{
+    u16 layout;
+    u16 flag;
+    u16 count;
+    const struct ChangedBlock *blocks;
+};
+
+#include "data/cities/queen_city.h"
+
+static const struct CityChange sCityChanges[] =
+{
+    {LAYOUT_MAUVILLE_CITY, FLAG_DEFEATED_MAUVILLE_GYM, ARRAY_COUNT(sQueenCityAfter), sQueenCityAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};
@@ -133,5 +158,24 @@ void MoveOldSaveOutOfWall(void)
             SetContinueGameWarpToHealLocation(sRedesignedCities[i][1]);
         }
         return;
+    }
+}
+
+// After blocks (srcX, srcY, width, height) of a city were copied to (destX, destY) of the map in memory
+void ApplyCityChanges(u32 mapLayoutId, s32 destX, s32 destY, s32 srcX, s32 srcY, s32 width, s32 height)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sCityChanges); i++)
+    {
+        const struct CityChange *change = &sCityChanges[i];
+
+        if (change->layout != mapLayoutId || !FlagGet(change->flag))
+            continue;
+        for (u32 j = 0; j < change->count; j++)
+        {
+            s32 x = change->blocks[j].x - srcX, y = change->blocks[j].y - srcY;
+
+            if (x >= 0 && y >= 0 && x < width && y < height)
+                gBackupMapLayout.map[(destY + y) * gBackupMapLayout.width + destX + x] = change->blocks[j].block;
+        }
     }
 }
