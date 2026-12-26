@@ -386,24 +386,9 @@ static void FadeInScreenWithWeather(void)
             gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
         }
         break;
-    case WEATHER_SANDSTORM:
-        // ZANDAHR's ash storm darkens the sky, a sandstorm doesn't
-        if (gWeatherPtr->targetColorMapIndex != 3)
-        {
-            if (!gPaletteFade.active)
-            {
-                gWeatherPtr->colorMapIndex = gWeatherPtr->targetColorMapIndex;
-                gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
-            }
-        }
-        else if (FadeInScreen_RainShowShade() == FALSE)
-        {
-            gWeatherPtr->colorMapIndex = 3;
-            gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
-        }
-        break;
     case WEATHER_SNOW:
     case WEATHER_VOLCANIC_ASH:
+    case WEATHER_SANDSTORM:
     case WEATHER_FOG_DIAGONAL:
     case WEATHER_UNDERWATER:
     default:
@@ -753,6 +738,42 @@ void FadeScreen(u8 mode, s8 delay)
     FadeSelectedPals(mode, delay, PALETTES_ALL);
 }
 
+// Registones: rain and shade darken the colours once more every time the screen fades out and back in without a new
+// map, because the fade out copies the darkened colours over the clean ones. So the clean ones are kept here, and every
+// palette that nobody has replaced in the dark gets them back before the screen fades in.
+EWRAM_DATA static u16 ALIGNED(4) sCleanPalettes[PLTT_BUFFER_SIZE] = {0};
+EWRAM_DATA static u32 sDarkenedSums[PLTT_BUFFER_SIZE / 16] = {0};
+EWRAM_DATA static bool8 sHasCleanPalettes = FALSE;
+
+static u32 SumPalette(const u16 *pal)
+{
+    u32 sum = 1;
+    for (u32 i = 0; i < 16; i++)
+        sum = sum * 31 + pal[i];
+    return sum;
+}
+
+static void KeepCleanPalettes(void)
+{
+    if (!sHasCleanPalettes)
+        CpuFastCopy(gPlttBufferUnfaded, sCleanPalettes, PLTT_SIZE);
+    for (u32 i = 0; i < ARRAY_COUNT(sDarkenedSums); i++)
+        sDarkenedSums[i] = SumPalette(&gPlttBufferFaded[PLTT_ID(i)]);
+    sHasCleanPalettes = TRUE;
+}
+
+static void RestoreCleanPalettes(void)
+{
+    if (!sHasCleanPalettes)
+        return;
+    for (u32 i = 0; i < ARRAY_COUNT(sDarkenedSums); i++)
+    {
+        if (SumPalette(&gPlttBufferUnfaded[PLTT_ID(i)]) == sDarkenedSums[i])
+            CpuFastCopy(&sCleanPalettes[PLTT_ID(i)], &gPlttBufferUnfaded[PLTT_ID(i)], PLTT_SIZE_4BPP);
+    }
+    sHasCleanPalettes = FALSE;
+}
+
 // Registones: is the map already faded to one colour?
 static bool32 IsScreenBlank(void)
 {
@@ -802,9 +823,6 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     case WEATHER_DROUGHT:
         useWeatherPal = TRUE;
         break;
-    case WEATHER_SANDSTORM:
-        useWeatherPal = (gWeatherPtr->targetColorMapIndex == 3);
-        break;
     default:
         useWeatherPal = FALSE;
         break;
@@ -824,6 +842,9 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
         }
         else
         {
+            if (!IsScreenBlank())
+                sHasCleanPalettes = FALSE; // what is left from a fade that ended on another screen
+            KeepCleanPalettes();
             CpuFastCopy(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_BUFFER_SIZE * 2);
             BeginNormalPaletteFade(selectedPalettes, delay, 0, 16, fadeColor);
         }
@@ -832,6 +853,7 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     else
     {
         gWeatherPtr->fadeDestColor = fadeColor;
+        RestoreCleanPalettes();
         UpdateTimeOfDay(TRUE);
         if (useWeatherPal)
         {

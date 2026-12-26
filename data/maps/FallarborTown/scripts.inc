@@ -18,7 +18,7 @@ FallarborTown_OnTransition:
 FallarborTown_EventScript_SetAbandoned::
 	setflag FLAG_UNUSED_0x02A
 	setflag FLAG_HIDE_FALLARBOR_AZURILL
-	setweather WEATHER_SANDSTORM  @ ash, not sand: IsAshStorm in src/field_weather_effect.c
+	setweather WEATHER_VOLCANIC_ASH  @ the same soft ash as on ROUTE 113 next door (Noah, Dec 26)
 	return
 
 @ Called from TryDoorWarp in src/field_control_avatar.c when a door is locked.
@@ -144,6 +144,9 @@ FallarborTown_Text_SurvivorStory:
 	.string "didn't fight. He didn't have to.\p"
 	.string "He raised his hand… and then it was\n"
 	.string "just me.\p"
+	.string "After everyone disappeared, the ash\n"
+	.string "began to fall from the sky.\p"
+	.string "It hasn't stopped since.\p"
 	.string "The ones in black still walk the\n"
 	.string "roads at night, looking for\l"
 	.string "something.\p"
