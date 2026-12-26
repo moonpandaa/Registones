@@ -205,19 +205,11 @@ static const u32 sMoveSchmidt6[] = INCGFX_U32("graphics/boss_intros/move_schmidt
 static const u32 sMoveSchmidt7[] = INCGFX_U32("graphics/boss_intros/move_schmidt_7.png", ".4bpp.smol");
 static const u32 sMoveSchmidt8[] = INCGFX_U32("graphics/boss_intros/move_schmidt_8.png", ".4bpp.smol");
 static const u32 sMoveSchmidt9[] = INCGFX_U32("graphics/boss_intros/move_schmidt_9.png", ".4bpp.smol");
-static const u32 sMoveSchmidt10[] = INCGFX_U32("graphics/boss_intros/move_schmidt_10.png", ".4bpp.smol");
-static const u32 sMoveSchmidt11[] = INCGFX_U32("graphics/boss_intros/move_schmidt_11.png", ".4bpp.smol");
-static const u32 sMoveSchmidt12[] = INCGFX_U32("graphics/boss_intros/move_schmidt_12.png", ".4bpp.smol");
-static const u32 sMoveSchmidt13[] = INCGFX_U32("graphics/boss_intros/move_schmidt_13.png", ".4bpp.smol");
-static const u32 sMoveSchmidt14[] = INCGFX_U32("graphics/boss_intros/move_schmidt_14.png", ".4bpp.smol");
-static const u32 sMoveSchmidt15[] = INCGFX_U32("graphics/boss_intros/move_schmidt_15.png", ".4bpp.smol");
-static const u32 sMoveSchmidt16[] = INCGFX_U32("graphics/boss_intros/move_schmidt_16.png", ".4bpp.smol");
-static const u32 sMoveSchmidt17[] = INCGFX_U32("graphics/boss_intros/move_schmidt_17.png", ".4bpp.smol");
 static const u32 sMoveSchmidt18[] = INCGFX_U32("graphics/boss_intros/move_schmidt_18.png", ".4bpp.smol");
 static const u32 sMoveSchmidt19[] = INCGFX_U32("graphics/boss_intros/move_schmidt_19.png", ".4bpp.smol");
 static const u32 sMoveSchmidt20[] = INCGFX_U32("graphics/boss_intros/move_schmidt_20.png", ".4bpp.smol");
 static const u32 sMoveSchmidt21[] = INCGFX_U32("graphics/boss_intros/move_schmidt_21.png", ".4bpp.smol");
-static const u32 *const sFramesSchmidt[] = {sMoveSchmidt1, sMoveSchmidt2, sMoveSchmidt3, sMoveSchmidt4, sMoveSchmidt5, sMoveSchmidt6, sMoveSchmidt7, sMoveSchmidt8, sMoveSchmidt9, sMoveSchmidt10, sMoveSchmidt11, sMoveSchmidt12, sMoveSchmidt13, sMoveSchmidt14, sMoveSchmidt15, sMoveSchmidt16, sMoveSchmidt17, sMoveSchmidt18, sMoveSchmidt19, sMoveSchmidt20, sMoveSchmidt21};
+static const u32 *const sFramesSchmidt[] = {sMoveSchmidt1, sMoveSchmidt2, sMoveSchmidt3, sMoveSchmidt4, sMoveSchmidt5, sMoveSchmidt6, sMoveSchmidt7, sMoveSchmidt8, sMoveSchmidt9, sMoveSchmidt18, sMoveSchmidt19, sMoveSchmidt20, sMoveSchmidt21};
 static const struct BossFrame sStepsSchmidt[] =
 {
     {5, 6, SE_M_COSMIC_POWER},
@@ -235,25 +227,18 @@ static const struct BossFrame sStepsSchmidt[] =
 };
 static const struct BossFrame sCardSchmidt[] =
 {
-    {7, 16},
-    {8, 12},
-    {7, 8},
-    {9, 16},
-    {10, 10, SE_M_RAZOR_WIND2},
-    {11, 7},
-    {12, 7},
-    {13, 7, SE_M_RAZOR_WIND2},
-    {14, 9},
-    {15, 6},
-    {16, 5},
-    {17, 5},
-    {18, 6, SE_M_COSMIC_POWER, CARD_SHAKE},
-    {19, 6},
-    {18, 6},
-    {19, 6},
-    {20, 12},
-    {21, 12},
-    {BOSS_LOOP, 16},
+    {7, 20},
+    {8, 16},
+    {7, 14},
+    {8, 14},
+    {9, 26},
+    {10, 6, SE_M_COSMIC_POWER, CARD_SHAKE},
+    {11, 6},
+    {10, 6},
+    {11, 6},
+    {12, 12},
+    {13, 12},
+    {BOSS_LOOP, 9},
 };
 static const u16 sPaletteSchmidt[] = {RGB(14, 24, 20), RGB(0, 0, 0), RGB(2, 2, 3), RGB(4, 4, 6), RGB(12, 1, 4), RGB(8, 8, 11), RGB(20, 3, 5), RGB(27, 7, 6), RGB(22, 14, 11), RGB(6, 15, 27), RGB(31, 16, 12), RGB(12, 21, 31), RGB(31, 27, 25), RGB(29, 22, 18), RGB(25, 30, 31), RGB(31, 31, 31)};
 static const u32 sMoveScarlet1[] = INCGFX_U32("graphics/boss_intros/move_scarlet_1.png", ".4bpp.smol");

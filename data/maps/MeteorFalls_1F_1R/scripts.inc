@@ -304,7 +304,10 @@ MeteorFalls_1F_1R_Text_ArchieYesNoTellingWhatMagmaWillDo:
 
 MeteorFalls_1F_1R_Text_ArchieFarewell:
 	.string "EDDY: {PLAYER}, if you're going up\n"
-	.string "that mountain, watch your back.$"
+	.string "that mountain, take the CABLE CAR on\l"
+	.string "ROUTE 112. The freaks who blocked it\l"
+	.string "just ran off.\p"
+	.string "And watch your back up there.$"
 
 MeteorFalls_1F_1R_Text_MeetProfCozmo:
 	.string "PROF. COZMO: I… I'm COZMO…\n"

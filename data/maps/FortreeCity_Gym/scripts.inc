@@ -233,8 +233,8 @@ FortreeCity_Gym_Text_ExplainCubeShard:
 	.string "and GHOST moves burn 20% hotter.$"
 
 FortreeCity_Gym_Text_SchmidtFacePutBack:
-	.string "SCHMIDT pushes his face back into place\n"
-	.string "with one finger.$"
+	.string "{NARRATOR}SCHMIDT smiles. Only half of his face\n"
+	.string "smiles with him.$"
 
 FortreeCity_Gym_Text_SchmidtMayISee:
 	.string "SCHMIDT: You came for my TROPHY. Here\n"
