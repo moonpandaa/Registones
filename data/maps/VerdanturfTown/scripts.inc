@@ -128,3 +128,61 @@ VerdanturfTown_Text_RusturfTunnelSign:
 	.string "“The tunnel project has been\n"
 	.string "canceled.”$"
 
+
+@ Registones: people in the redrawn town
+CapeTown_EventScript_Laundry::
+	goto_if_set FLAG_RUSTURF_TUNNEL_OPENED, CapeTown_EventScript_LaundryAfter
+	msgbox CapeTown_Text_Laundry, MSGBOX_NPC
+	end
+
+CapeTown_EventScript_LaundryAfter::
+	msgbox CapeTown_Text_LaundryAfter, MSGBOX_NPC
+	end
+
+CapeTown_Text_Laundry:
+	.string "Don't touch the red one! It bites.\p"
+	.string "…It's still wet. That's what I meant.$"
+
+CapeTown_Text_LaundryAfter:
+	.string "Everybody wants a cape now that the\n"
+	.string "tunnel's open.\p"
+	.string "I had to buy a longer rope.$"
+
+CapeTown_EventScript_Painter::
+	goto_if_set FLAG_RUSTURF_TUNNEL_OPENED, CapeTown_EventScript_PainterAfter
+	msgbox CapeTown_Text_Painter, MSGBOX_NPC
+	end
+
+CapeTown_EventScript_PainterAfter::
+	msgbox CapeTown_Text_PainterAfter, MSGBOX_NPC
+	end
+
+CapeTown_Text_Painter:
+	.string "Red, yellow, blue, green, purple.\p"
+	.string "I've painted this street eleven times,\n"
+	.string "and somebody always sneezes.$"
+
+CapeTown_Text_PainterAfter:
+	.string "I sold a painting to a lady from EXPO\n"
+	.string "CITY! She hung it upside down.\p"
+	.string "It's better that way.$"
+
+CapeTown_EventScript_Window::
+	goto_if_set FLAG_RUSTURF_TUNNEL_OPENED, CapeTown_EventScript_WindowAfter
+	msgbox CapeTown_Text_Window, MSGBOX_NPC
+	end
+
+CapeTown_EventScript_WindowAfter::
+	msgbox CapeTown_Text_WindowAfter, MSGBOX_NPC
+	end
+
+CapeTown_Text_Window:
+	.string "That big round window opens at night.\n"
+	.string "I saw a man fly out of it!\p"
+	.string "Mom says he was cleaning it.$"
+
+CapeTown_Text_WindowAfter:
+	.string "The man in the big house waved at me!\n"
+	.string "With six hands.\p"
+	.string "Mom says I need glasses.$"
+

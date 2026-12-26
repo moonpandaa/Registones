@@ -1094,15 +1094,6 @@ void InitTilesetAnim_RoomSchmidt(void)
 }
 // end of RoomSchmidt
 
-// Blacklist room: RoomFlint
-static const u16 sBlacklistRoomFrames_RoomFlint[] = INCGFX_U16("data/tilesets/primary/room_flint/anim.png", ".4bpp");
-
-void InitTilesetAnim_RoomFlint(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomFlint, 58, 4, 8);
-}
-// end of RoomFlint
-
 // Blacklist room: RoomEddy
 static const u16 sBlacklistRoomFrames_RoomEddy[] = INCGFX_U16("data/tilesets/primary/room_eddy/anim.png", ".4bpp");
 
@@ -1138,6 +1129,15 @@ void InitTilesetAnim_RoomMagnusPit(void)
     InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomMagnusPit, 10, 4, 12);
 }
 // end of RoomMagnusPit
+
+// Blacklist room: RoomFlint
+static const u16 sBlacklistRoomFrames_RoomFlint[] = INCGFX_U16("data/tilesets/primary/room_flint/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomFlint(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomFlint, 127, 4, 8);
+}
+// end of RoomFlint
 
 void InitTilesetAnim_MauvilleGym(void)
 {

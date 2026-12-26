@@ -844,6 +844,146 @@ Eisen_Home2_Text_2:
 	.string "the kitchen.$"
 
 
+Cape_Home1_MapScripts::
+	.byte 0
+
+Cape_Home1_EventScript_1::
+	msgbox Cape_Home1_Text_1, MSGBOX_NPC
+	end
+
+Cape_Home1_Text_1:
+	.string "Every cape in TITAN is sewn on this\n"
+	.string "street, dear. Heroes, waiters,\l"
+	.string "magicians. They all wear mine.\p"
+	.string "Villains, too. They always want the\n"
+	.string "collar higher.$"
+
+Cape_Home1_EventScript_2::
+	msgbox Cape_Home1_Text_2, MSGBOX_NPC
+	end
+
+Cape_Home1_Text_2:
+	.string "I tested a cape by jumping off the\n"
+	.string "bed.\p"
+	.string "It works great until the floor.$"
+
+
+Cape_Home2_MapScripts::
+	.byte 0
+
+Cape_Home2_EventScript_1::
+	goto_if_set FLAG_RUSTURF_TUNNEL_OPENED, Cape_Home2_EventScript_1After
+	msgbox Cape_Home2_Text_1, MSGBOX_NPC
+	end
+
+Cape_Home2_EventScript_1After::
+	msgbox Cape_Home2_Text_1After, MSGBOX_NPC
+	end
+
+Cape_Home2_Text_1After:
+	.string "The tunnel's open! I sold thirty\n"
+	.string "capes in EXPO CITY.\p"
+	.string "MR. TONY said a cape is a terrible\n"
+	.string "idea near an engine. Then he bought\l"
+	.string "two.$"
+
+Cape_Home2_Text_1:
+	.string "My last cape flew out of the window.\n"
+	.string "There wasn't any wind.\p"
+	.string "I didn't chase it. It looked like it\n"
+	.string "knew where it was going.$"
+
+
+Cape_Home3_MapScripts::
+	.byte 0
+
+Cape_Home3_EventScript_1::
+	msgbox Cape_Home3_Text_1, MSGBOX_NPC
+	end
+
+Cape_Home3_Text_1:
+	.string "Sit, sit! Curry with apricots, the\n"
+	.string "way my mother made it.\p"
+	.string "People smell it from the ship and\n"
+	.string "swim over.$"
+
+Cape_Home3_EventScript_2::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_PELIPPER, CRY_MODE_NORMAL
+	msgbox Cape_Home3_Text_2, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Cape_Home3_Text_2:
+	.string "PELIPPER: Kwaaa!\p"
+	.string "It has a whole curry in its beak. It\n"
+	.string "isn't sorry.$"
+
+
+Cape_Home4_MapScripts::
+	.byte 0
+
+Cape_Home4_EventScript_1::
+	msgbox Cape_Home4_Text_1, MSGBOX_NPC
+	end
+
+Cape_Home4_Text_1:
+	.string "We painted the houses so the\n"
+	.string "fishermen could find the right door\l"
+	.string "at night.\p"
+	.string "Mine's green. I still walk into the\n"
+	.string "blue one.$"
+
+Cape_Home4_EventScript_2::
+	msgbox Cape_Home4_Text_2, MSGBOX_NPC
+	end
+
+Cape_Home4_Text_2:
+	.string "He does. Every Friday.$"
+
+
+Cape_Home5_MapScripts::
+	.byte 0
+
+Cape_Home5_EventScript_1::
+	msgbox Cape_Home5_Text_1, MSGBOX_NPC
+	end
+
+Cape_Home5_Text_1:
+	.string "The house with the round window has\n"
+	.string "four doors to other places. I counted\l"
+	.string "from up here.\p"
+	.string "But it only has one bathroom. That's\n"
+	.string "what keeps me awake.$"
+
+
+Cape_Home6_MapScripts::
+	.byte 0
+
+Cape_Home6_EventScript_1::
+	msgbox Cape_Home6_Text_1, MSGBOX_NPC
+	end
+
+Cape_Home6_Text_1:
+	.string "Two hundred years this light has\n"
+	.string "burned, and not one ship has hit the\l"
+	.string "rocks.\p"
+	.string "I tell people that's my work. Truth\n"
+	.string "is, no ship comes here.$"
+
+Cape_Home6_EventScript_2::
+	msgbox Cape_Home6_Text_2, MSGBOX_NPC
+	end
+
+Cape_Home6_Text_2:
+	.string "Grandpa lets me turn the light on. I\n"
+	.string "can see QUEEN CITY from the top!\p"
+	.string "It's the one that never sleeps.$"
+
+
 Shut_EventScript_Queen_Hospital::
 	msgbox Shut_Text_Queen_Hospital, MSGBOX_SIGN
 	end

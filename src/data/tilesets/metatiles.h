@@ -478,15 +478,6 @@ const u16 gMetatileAttributes_RoomSchmidtFar[] = INCBIN_U16("data/tilesets/secon
 
 // end of RoomSchmidt
 
-// Blacklist room: RoomFlint
-const u16 gMetatiles_RoomFlint[] = INCBIN_U16("data/tilesets/primary/room_flint/metatiles.bin");
-const u16 gMetatileAttributes_RoomFlint[] = INCBIN_U16("data/tilesets/primary/room_flint/metatile_attributes.bin");
-
-const u16 gMetatiles_RoomFlintFar[] = INCBIN_U16("data/tilesets/secondary/room_flint/metatiles.bin");
-const u16 gMetatileAttributes_RoomFlintFar[] = INCBIN_U16("data/tilesets/secondary/room_flint/metatile_attributes.bin");
-
-// end of RoomFlint
-
 // Blacklist room: RoomEddy
 const u16 gMetatiles_RoomEddy[] = INCBIN_U16("data/tilesets/primary/room_eddy/metatiles.bin");
 const u16 gMetatileAttributes_RoomEddy[] = INCBIN_U16("data/tilesets/primary/room_eddy/metatile_attributes.bin");
@@ -522,6 +513,15 @@ const u16 gMetatiles_RoomMagnusPitFar[] = INCBIN_U16("data/tilesets/secondary/ro
 const u16 gMetatileAttributes_RoomMagnusPitFar[] = INCBIN_U16("data/tilesets/secondary/room_magnus_pit/metatile_attributes.bin");
 
 // end of RoomMagnusPit
+
+// Blacklist room: RoomFlint
+const u16 gMetatiles_RoomFlint[] = INCBIN_U16("data/tilesets/primary/room_flint/metatiles.bin");
+const u16 gMetatileAttributes_RoomFlint[] = INCBIN_U16("data/tilesets/primary/room_flint/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomFlintFar[] = INCBIN_U16("data/tilesets/secondary/room_flint/metatiles.bin");
+const u16 gMetatileAttributes_RoomFlintFar[] = INCBIN_U16("data/tilesets/secondary/room_flint/metatile_attributes.bin");
+
+// end of RoomFlint
 
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
@@ -851,3 +851,9 @@ const u16 gMetatileAttributes_Zandahr[] = INCBIN_U16("data/tilesets/primary/zand
 
 const u16 gMetatiles_Zandahr2[] = INCBIN_U16("data/tilesets/secondary/zandahr/metatiles.bin");
 const u16 gMetatileAttributes_Zandahr2[] = INCBIN_U16("data/tilesets/secondary/zandahr/metatile_attributes.bin");
+
+const u16 gMetatiles_Cape[] = INCBIN_U16("data/tilesets/primary/cape/metatiles.bin");
+const u16 gMetatileAttributes_Cape[] = INCBIN_U16("data/tilesets/primary/cape/metatile_attributes.bin");
+
+const u16 gMetatiles_Cape2[] = INCBIN_U16("data/tilesets/secondary/cape/metatiles.bin");
+const u16 gMetatileAttributes_Cape2[] = INCBIN_U16("data/tilesets/secondary/cape/metatile_attributes.bin");
