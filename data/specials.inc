@@ -744,6 +744,9 @@ gSpecials::
 	def_special ShowHollow
 	def_special DropIsFound, waitstate=1
 	def_special ClydeChanges, waitstate=1
+	def_special ShowHerald
+	def_special HeraldTurns, waitstate=1
+	def_special HeraldGives, waitstate=1
 	def_special StandVeryStill
 	def_special TypeHisName
 	def_special IsThatMax

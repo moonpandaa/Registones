@@ -74,6 +74,8 @@ static const u16 sStrongholdDark_Pal[] = INCGFX_U16("graphics/still_pictures/str
 static const u32 sStrongholdLit_Gfx[] = INCGFX_U32("graphics/still_pictures/stronghold_lit.png", ".4bpp.smol");
 static const u32 sSchmidtBurns_Gfx[] = INCGFX_U32("graphics/still_pictures/schmidt_burns.png", ".4bpp.smol");
 static const u32 sHollowPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/hollow_people.png", ".4bpp.smol");
+static const u32 sHeraldLit_Gfx[] = INCGFX_U32("graphics/still_pictures/herald_lit.png", ".4bpp.smol");
+static const u32 sHeraldPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/herald_people.png", ".4bpp.smol");
 static const u32 sSerpent1_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_1.png", ".4bpp.smol");
 static const u16 sSerpent1_Pal[] = INCGFX_U16("graphics/still_pictures/serpent_1.png", ".gbapal");
 static const u32 sSerpent2_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_2.png", ".4bpp.smol");
@@ -127,6 +129,7 @@ static void EndBobScene(void);
 static void EndKaiserScene(void);
 static void EndSchmidtScene(void);
 static void EndHollowScene(void);
+static void EndHeraldScene(void);
 
 bool32 IsStillPictureUp(void)
 {
@@ -141,6 +144,7 @@ void HideStillPicture(void)
     EndKaiserScene();
     EndSchmidtScene();
     EndHollowScene();
+    EndHeraldScene();
     SetGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
     gPlttBufferUnfaded[0] = sBackdrop;
     ClearWindowTilemap(sStillWindowId - 1);
@@ -1769,3 +1773,249 @@ void ClydeChanges(void)
 #undef tTimer
 #undef tStep
 #undef tClock
+
+// RICHARDS in VICTOR's hall (picture 10, scripts/post/victor/herald2.py). ShowHerald right after ShowStillPicture.
+// HeraldTurns: he turns round, and it isn't his smile. HeraldGives: his arm goes all the way across the hall with the
+// last glove, and VICTOR puts it on.
+#define VICTOR_COL      3
+#define HERALD_COL      17
+#define HERALD_TOP      36
+#define HERALD_BLACK    15  // gold
+#define HERALD_POSES    7
+#define GLOVE_WIDTH     16
+#define GLOVE_HEIGHT    20
+#define SHOULDER_X      162
+#define SHOULDER_Y      64
+#define ARM_FIRST       152
+#define ARM_LAST        88
+#define ARM_END_Y       60
+
+struct HeraldScene
+{
+    ALIGNED(4) u8 dark[STILL_BYTES];
+    ALIGNED(4) u8 lit[STILL_BYTES];
+    ALIGNED(4) u32 figure[HERALD_POSES * FIGURE_WORDS];
+};
+
+enum { HERALD_IDLE, HERALD_WAIT, HERALD_EYES, HERALD_FIRES, HERALD_SMILES, HERALD_REACHES, HERALD_HOLDS, HERALD_PUTS_ON, HERALD_DONE };
+enum { RICHARDS_BACK, RICHARDS_SHADOW, RICHARDS_EYES, RICHARDS_SMILES, VICTOR_SHADOW, VICTOR_GLOVE, THE_GLOVE };
+
+static EWRAM_DATA struct HeraldScene *sHerald = NULL;
+
+// how many tiles from each side are lit
+static const u8 sFireReach[] = {5, 9, STILL_WIDTH / 2};
+
+static void Task_Herald(u8 taskId);
+
+static void EndHeraldScene(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_Herald);
+
+    if (taskId != TASK_NONE)
+    {
+        DestroyTask(taskId);
+        ChangeBgX(0, 0, BG_COORD_SET);
+    }
+    TRY_FREE_AND_SET_NULL(sHerald);
+}
+
+static void DrawHerald(u32 reach, u32 richards, u32 victor)
+{
+    u8 *pixels = GetStillPixels();
+    u32 row, side = reach * TILE_SIZE_4BPP;
+
+    CpuFastCopy(sHerald->dark, pixels, STILL_BYTES);
+    for (row = 0; row < STILL_HEIGHT && reach != 0; row++)
+    {
+        u32 left = row * STILL_WIDTH * TILE_SIZE_4BPP;
+        u32 right = left + (STILL_WIDTH - reach) * TILE_SIZE_4BPP;
+
+        CpuFastCopy(&sHerald->lit[left], &pixels[left], side);
+        CpuFastCopy(&sHerald->lit[right], &pixels[right], side);
+    }
+    DrawFigure(pixels, &sHerald->figure[victor * FIGURE_WORDS], VICTOR_COL, HERALD_TOP, HERALD_BLACK);
+    DrawFigure(pixels, &sHerald->figure[richards * FIGURE_WORDS], HERALD_COL, HERALD_TOP, HERALD_BLACK);
+}
+
+static void ShowHeraldPixels(void)
+{
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+// From his shoulder to "end", hanging down a little in the middle, with the glove (or only his hand on the way back)
+static void DrawLongArm(s32 end, bool32 withGlove)
+{
+    static const u8 sSleeve[] = {0, 14, 14, 13, 13, 2, 0}; // from the light side to the dark one
+    const u8 *glove = (const u8 *)&sHerald->figure[THE_GLOVE * FIGURE_WORDS];
+    s32 length = SHOULDER_X - end;
+    s32 endY = SHOULDER_Y + (ARM_END_Y - SHOULDER_Y) * length / (SHOULDER_X - ARM_LAST);
+    s32 x, y;
+
+    for (x = end; x <= SHOULDER_X; x++)
+    {
+        s32 way = x - end;
+        s32 middle = endY + (SHOULDER_Y - endY) * way / length + way * (length - way) * 9 / (length * length / 4 + 1);
+
+        for (y = 0; y < (s32)ARRAY_COUNT(sSleeve); y++)
+            SetPixelInside(x, middle - 3 + y, sSleeve[y]);
+    }
+    for (y = withGlove ? 0 : 12; y < GLOVE_HEIGHT; y++)
+    {
+        for (x = withGlove ? 0 : 5; x < GLOVE_WIDTH; x++)
+        {
+            u32 color = GetPixel(glove, FIGURE_SIZE / 8, x, y + 1);
+
+            if (color != 0)
+                SetPixelInside(end - 11 + x, endY - 16 + y, color == HERALD_BLACK ? 0 : color);
+        }
+    }
+}
+
+#define tState data[0]
+#define tTimer data[1]
+#define tStep  data[2]
+
+static void Task_Herald(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 palette = BG_PLTT_ID(STILL_PALETTE);
+
+    tTimer++;
+    switch (tState)
+    {
+    case HERALD_IDLE:
+        break;
+    case HERALD_WAIT: // his back, for a long moment. Then he turns
+        if (tTimer < 80)
+            break;
+        PlayTowerThump(-200);
+        DrawHerald(0, RICHARDS_SHADOW, VICTOR_SHADOW);
+        ShowHeraldPixels();
+        tState++, tTimer = 0;
+        break;
+    case HERALD_EYES:
+        if (tTimer < 70)
+            break;
+        if (tTimer == 70 || tTimer == 84)
+        {
+            DrawHerald(0, RICHARDS_EYES, VICTOR_SHADOW);
+            ShowHeraldPixels();
+        }
+        else if (tTimer == 80)
+        {
+            // he blinks once
+            DrawHerald(0, RICHARDS_SHADOW, VICTOR_SHADOW);
+            ShowHeraldPixels();
+        }
+        if (tTimer == 70)
+            PlayStoneChime(-900);
+        if (tTimer < 140)
+            break;
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case HERALD_FIRES: // the fires light themselves, from the sides to him
+        if (tTimer < 26)
+            break;
+        tTimer = 0;
+        PlaySE(SE_M_FLAME_WHEEL);
+        DrawHerald(sFireReach[tStep], tStep == ARRAY_COUNT(sFireReach) - 1 ? RICHARDS_SMILES : RICHARDS_EYES, VICTOR_SHADOW);
+        ShowHeraldPixels();
+        if (++tStep < ARRAY_COUNT(sFireReach))
+            break;
+        PlayTowerThump(-512);
+        tState++;
+        break;
+    case HERALD_SMILES:
+        BlendPalette(palette, 16, max(8 - tTimer / 3, 0), RGB(12, 31, 14));
+        if (tTimer < 80)
+            break;
+        tState = HERALD_IDLE;
+        ScriptContext_Enable();
+        break;
+    case HERALD_REACHES:
+        if (tTimer < 3)
+            break;
+        tTimer = 0;
+        tStep++;
+        // slowly at first, like somebody who holds out a hand. And then it doesn't stop
+        DrawHerald(STILL_WIDTH / 2, RICHARDS_SMILES, VICTOR_SHADOW);
+        DrawLongArm(max(ARM_FIRST - tStep * tStep / 12, ARM_LAST), TRUE);
+        ShowHeraldPixels();
+        if (tStep == 6)
+            PlaySE(SE_M_STRING_SHOT);
+        if (ARM_FIRST - tStep * tStep / 12 > ARM_LAST)
+            break;
+        tState++, tTimer = 0;
+        break;
+    case HERALD_HOLDS:
+        if (tTimer < 40)
+            break;
+        PlayTowerThump(-400);
+        PlaySE(SE_M_HARDEN);
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case HERALD_PUTS_ON:
+        BlendPalette(palette, 16, max(14 - tTimer / 2, 0), RGB(14, 31, 16));
+        ChangeBgX(0, tTimer < 28 ? (tTimer % 4 < 2 ? 2 : -2) * 256 : 0, BG_COORD_SET);
+        if (tTimer % 3 == 1 && tStep <= 16)
+        {
+            // the arm goes home, and it's quick
+            DrawHerald(STILL_WIDTH / 2, RICHARDS_SMILES, VICTOR_GLOVE);
+            if (tStep < 16)
+                DrawLongArm(ARM_LAST + 8 + tStep * 4, FALSE);
+            ShowHeraldPixels();
+            tStep++;
+        }
+        if (tTimer < 110)
+            break;
+        tState = HERALD_IDLE;
+        ScriptContext_Enable();
+        break;
+    case HERALD_DONE:
+        if (tTimer < 40)
+            break;
+        tState = HERALD_IDLE;
+        ScriptContext_Enable();
+        break;
+    }
+}
+
+// Right after ShowStillPicture, while the screen is still black
+void ShowHerald(void)
+{
+    sHerald = Alloc(sizeof(*sHerald));
+    if (sHerald == NULL)
+        return;
+    CpuFastCopy(GetStillPixels(), sHerald->dark, STILL_BYTES);
+    DecompressDataWithHeaderWram(sHeraldLit_Gfx, sHerald->lit);
+    DecompressDataWithHeaderWram(sHeraldPeople_Gfx, sHerald->figure);
+    DrawHerald(0, RICHARDS_BACK, VICTOR_SHADOW);
+    ShowHeraldPixels();
+    CreateTask(Task_Herald, 0);
+}
+
+static void StartHeraldPart(u32 state)
+{
+    u32 taskId = FindTaskIdByFunc(Task_Herald);
+
+    if (taskId == TASK_NONE) // there was no room for the scene: a moment in the empty hall
+        taskId = CreateTask(Task_Herald, 0), state = HERALD_DONE;
+    gTasks[taskId].tState = state;
+    gTasks[taskId].tTimer = 0;
+    gTasks[taskId].tStep = 0;
+}
+
+// both need waitstate
+void HeraldTurns(void)
+{
+    StartHeraldPart(HERALD_WAIT);
+}
+
+void HeraldGives(void)
+{
+    StartHeraldPart(HERALD_REACHES);
+}
+
+#undef tState
+#undef tTimer
+#undef tStep

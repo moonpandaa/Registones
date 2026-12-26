@@ -713,6 +713,7 @@ gSongTable::
 	song mus_rs_first_line, MUSIC_PLAYER_BGM, 0
 	song mus_rs_false_face, MUSIC_PLAYER_BGM, 0
 	song mus_rs_lovely_day, MUSIC_PLAYER_BGM, 0
+	song mus_rs_in_order, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:

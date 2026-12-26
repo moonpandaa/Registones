@@ -446,19 +446,22 @@ VictorsCastle_EventScript_Fight::
 	closemessage
 	delay 40
 	fadescreen FADE_TO_BLACK
+	playbgm MUS_RS_IN_ORDER, FALSE
 	setvar VAR_0x8004, 10
 	special ShowStillPicture
+	special ShowHerald
 	fadescreen FADE_FROM_BLACK
-	delay 70
-	playse SE_M_CONFUSE_RAY
+	special HeraldTurns
 	msgbox VictorsCastle_Text_Smile, MSGBOX_DEFAULT
 	closemessage
-	delay 50
+	delay 20
 	msgbox VictorsCastle_Text_Eyes, MSGBOX_DEFAULT
 	closemessage
-	delay 40
+	delay 20
+	special HeraldGives
 	msgbox VictorsCastle_Text_Shout, MSGBOX_DEFAULT
 	closemessage
+	fadeoutbgm 1
 	fadescreen FADE_TO_BLACK
 	special HideStillPicture
 	removeobject LOCALID_CASTLE_KNEEL
@@ -860,8 +863,8 @@ VictorsCastle_Text_Here:
 	.string "closes now.$"
 
 VictorsCastle_Text_Smile:
-	.string "He turns round. He's smiling. It isn't\n"
-	.string "his smile.$"
+	.string "DR. RICHARDS is smiling. It isn't his\n"
+	.string "smile.$"
 
 VictorsCastle_Text_Eyes:
 	.string "JAMES: What's wrong with his EYES?\p"
