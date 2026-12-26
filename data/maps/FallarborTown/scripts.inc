@@ -18,6 +18,7 @@ FallarborTown_OnTransition:
 FallarborTown_EventScript_SetAbandoned::
 	setflag FLAG_UNUSED_0x02A
 	setflag FLAG_HIDE_FALLARBOR_AZURILL
+	setweather WEATHER_SANDSTORM  @ ash, not sand: IsAshStorm in src/field_weather_effect.c
 	return
 
 @ Called from TryDoorWarp in src/field_control_avatar.c when a door is locked.

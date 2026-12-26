@@ -21,6 +21,7 @@
 // Everything the overworld draws is greyed out on its way to the screen, so no palette in memory is ever changed.
 
 #define BW_STRENGTH_MAX 16
+#define ZANDAHR_STRENGTH 9
 #define BW_STEP_TIME 2  // frames per step when walking over the town's border
 #define BW_STEP_TIME_SLOW 6 // frames per step when SCARLET lets go of the town
 
@@ -33,15 +34,20 @@ static EWRAM_DATA u32 sPalettesInColor = 0; // one bit per hardware palette
 
 static void Task_BringColorsBack(u8 taskId);
 
-// How grey this place should be: WESTVILLE is a black and white film, and while REGISOUL is awake everything fades a little
-static u32 GetTargetStrength(void)
-{
-    return IsWestvilleBlackAndWhite() ? BW_STRENGTH_MAX : GetRegiWorldFade();
-}
-
 static bool32 IsCurrentMap(u32 map)
 {
     return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(map) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(map);
+}
+
+// How grey this place should be: WESTVILLE is a black and white film, and while REGISOUL is awake everything fades a little
+static u32 GetTargetStrength(void)
+{
+    if (IsWestvilleBlackAndWhite())
+        return BW_STRENGTH_MAX;
+    // ZANDAHR lies under ash until everybody comes back
+    if (IsCurrentMap(MAP_FALLARBOR_TOWN) && VarGet(VAR_MT_VOR_STATE) < 7)
+        return max(ZANDAHR_STRENGTH, GetRegiWorldFade());
+    return GetRegiWorldFade();
 }
 
 // Registones: VICTOR's own TITAN, under a purple sky. The two towns that remember get their colours back first

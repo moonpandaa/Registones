@@ -30,6 +30,9 @@ const u8 gWeatherBubbleTiles[] = INCGFX_U8("graphics/weather/bubble.png", ".4bpp
 const u8 gWeatherAshTiles[] = INCGFX_U8("graphics/weather/ash.png", ".4bpp");
 const u8 gWeatherRainTiles[] = INCGFX_U8("graphics/weather/rain.png", ".4bpp");
 const u8 gWeatherSandstormTiles[] = INCGFX_U8("graphics/weather/sandstorm.png", ".4bpp");
+// Registones: over ZANDAHR the sand is ash. Drawn by scripts/weather/ash_storm.py
+static const u16 sAshStormPalette[] = INCGFX_U16("graphics/weather/ash_storm.png", ".gbapal");
+static const u8 sAshStormTiles[] = INCGFX_U8("graphics/weather/ash_storm.png", ".4bpp");
 
 //------------------------------------------------------------------------------
 // WEATHER_SUNNY_CLOUDS
@@ -1952,11 +1955,17 @@ static void UpdateSandstormSwirlSprite(struct Sprite *);
 
 #define MIN_SANDSTORM_WAVE_INDEX 0x20
 
+static bool32 IsAshStorm(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_FALLARBOR_TOWN)
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALLARBOR_TOWN);
+}
+
 void Sandstorm_InitVars(void)
 {
     gWeatherPtr->initStep = 0;
     gWeatherPtr->weatherGfxLoaded = 0;
-    gWeatherPtr->targetColorMapIndex = 0;
+    gWeatherPtr->targetColorMapIndex = IsAshStorm() ? 3 : 0;     // the ash hides the sun
     gWeatherPtr->colorMapStepDelay = 20;
     if (!gWeatherPtr->sandstormSpritesCreated)
     {
@@ -2129,6 +2138,13 @@ static const struct SpriteSheet sSandstormSpriteSheet =
     .tag = GFXTAG_SANDSTORM,
 };
 
+static const struct SpriteSheet sAshStormSpriteSheet =
+{
+    .data = sAshStormTiles,
+    .size = sizeof(sAshStormTiles),
+    .tag = GFXTAG_SANDSTORM,
+};
+
 // Regular sandstorm sprites
 #define tSpriteColumn  data[0]
 #define tSpriteRow     data[1]
@@ -2146,8 +2162,16 @@ static void CreateSandstormSprites(void)
 
     if (!gWeatherPtr->sandstormSpritesCreated)
     {
-        LoadSpriteSheet(&sSandstormSpriteSheet);
-        LoadCustomWeatherSpritePalette(gSandstormWeatherPalette);
+        if (IsAshStorm())
+        {
+            LoadSpriteSheet(&sAshStormSpriteSheet);
+            LoadCustomWeatherSpritePalette(sAshStormPalette);
+        }
+        else
+        {
+            LoadSpriteSheet(&sSandstormSpriteSheet);
+            LoadCustomWeatherSpritePalette(gSandstormWeatherPalette);
+        }
         for (i = 0; i < NUM_SANDSTORM_SPRITES; i++)
         {
             spriteId = CreateSpriteAtEndUnchecked(&sSandstormSpriteTemplate, 0, (i / 5) * 64, 1);

@@ -386,9 +386,24 @@ static void FadeInScreenWithWeather(void)
             gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
         }
         break;
+    case WEATHER_SANDSTORM:
+        // ZANDAHR's ash storm darkens the sky, a sandstorm doesn't
+        if (gWeatherPtr->targetColorMapIndex != 3)
+        {
+            if (!gPaletteFade.active)
+            {
+                gWeatherPtr->colorMapIndex = gWeatherPtr->targetColorMapIndex;
+                gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
+            }
+        }
+        else if (FadeInScreen_RainShowShade() == FALSE)
+        {
+            gWeatherPtr->colorMapIndex = 3;
+            gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_IDLE;
+        }
+        break;
     case WEATHER_SNOW:
     case WEATHER_VOLCANIC_ASH:
-    case WEATHER_SANDSTORM:
     case WEATHER_FOG_DIAGONAL:
     case WEATHER_UNDERWATER:
     default:
@@ -786,6 +801,9 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     case WEATHER_SHADE:
     case WEATHER_DROUGHT:
         useWeatherPal = TRUE;
+        break;
+    case WEATHER_SANDSTORM:
+        useWeatherPal = (gWeatherPtr->targetColorMapIndex == 3);
         break;
     default:
         useWeatherPal = FALSE;
