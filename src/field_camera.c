@@ -224,6 +224,18 @@ void DrawDoorMetatileAt(int x, int y, u16 *tiles)
     }
 }
 
+// Shows other tiles at a block of the map, on the layers that the block uses
+void DrawMetatileTilesAt(int x, int y, const u16 *tiles)
+{
+    int offset = MapPosToBgTilemapOffset(&sFieldCameraOffset, x, y);
+
+    if (offset >= 0)
+    {
+        DrawMetatile(MapGridGetMetatileLayerTypeAt(x, y), tiles, offset);
+        sFieldCameraOffset.copyBGToVRAM = TRUE;
+    }
+}
+
 static void DrawMetatileAt(const struct MapLayout *mapLayout, u16 offset, int x, int y)
 {
     u16 metatileId = MapGridGetMetatileIdAt(x, y);
