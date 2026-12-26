@@ -995,15 +995,6 @@ void InitTilesetAnim_EveryChair(void)
 }
 // end of EveryChair
 
-// Blacklist room: VictorsCastle
-static const u16 sBlacklistRoomFrames_VictorsCastle[] = INCGFX_U16("data/tilesets/primary/victors_castle/anim.png", ".4bpp");
-
-void InitTilesetAnim_VictorsCastle(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_VictorsCastle, 154, 4, 10);
-}
-// end of VictorsCastle
-
 // Blacklist room: ThePit
 static const u16 sBlacklistRoomFrames_ThePit[] = INCGFX_U16("data/tilesets/primary/the_pit/anim.png", ".4bpp");
 
@@ -1165,6 +1156,15 @@ void InitTilesetAnim_RoomAtlantisHome(void)
     InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomAtlantisHome, 17, 4, 20);
 }
 // end of RoomAtlantisHome
+
+// Blacklist room: VictorsCastle
+static const u16 sBlacklistRoomFrames_VictorsCastle[] = INCGFX_U16("data/tilesets/primary/victors_castle/anim.png", ".4bpp");
+
+void InitTilesetAnim_VictorsCastle(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_VictorsCastle, 37, 4, 10);
+}
+// end of VictorsCastle
 
 void InitTilesetAnim_MauvilleGym(void)
 {
