@@ -827,3 +827,9 @@ const u16 gMetatileAttributes_Eisen[] = INCBIN_U16("data/tilesets/primary/eisen/
 
 const u16 gMetatiles_Eisen2[] = INCBIN_U16("data/tilesets/secondary/eisen/metatiles.bin");
 const u16 gMetatileAttributes_Eisen2[] = INCBIN_U16("data/tilesets/secondary/eisen/metatile_attributes.bin");
+
+const u16 gMetatiles_Zandahr[] = INCBIN_U16("data/tilesets/primary/zandahr/metatiles.bin");
+const u16 gMetatileAttributes_Zandahr[] = INCBIN_U16("data/tilesets/primary/zandahr/metatile_attributes.bin");
+
+const u16 gMetatiles_Zandahr2[] = INCBIN_U16("data/tilesets/secondary/zandahr/metatiles.bin");
+const u16 gMetatileAttributes_Zandahr2[] = INCBIN_U16("data/tilesets/secondary/zandahr/metatile_attributes.bin");

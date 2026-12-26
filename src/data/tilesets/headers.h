@@ -2879,3 +2879,25 @@ const struct Tileset gTileset_Eisen2 =
     .metatileAttributes = gMetatileAttributes_Eisen2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Zandahr =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Zandahr,
+    .palettes = gTilesetPalettes_Zandahr,
+    .metatiles = gMetatiles_Zandahr,
+    .metatileAttributes = gMetatileAttributes_Zandahr,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Zandahr2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Zandahr2,
+    .palettes = gTilesetPalettes_Zandahr2,
+    .metatiles = gMetatiles_Zandahr2,
+    .metatileAttributes = gMetatileAttributes_Zandahr2,
+    .callback = NULL,
+};

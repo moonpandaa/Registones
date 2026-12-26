@@ -5696,3 +5696,47 @@ const u16 gTilesetPalettes_Eisen2[][16] =
     INCGFX_U16("data/tilesets/secondary/eisen/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/eisen/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_Zandahr[] = INCGFX_U32("data/tilesets/primary/zandahr/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Zandahr[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/zandahr/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Zandahr2[] = INCGFX_U32("data/tilesets/secondary/zandahr/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Zandahr2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zandahr/palettes/15.pal", ".gbapal"),
+};

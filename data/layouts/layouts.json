@@ -149,8 +149,8 @@
       "name": "FallarborTown_Layout",
       "width": 20,
       "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fallarbor",
+      "primary_tileset": "gTileset_Zandahr",
+      "secondary_tileset": "gTileset_Zandahr2",
       "border_filepath": "data/layouts/FallarborTown/border.bin",
       "blockdata_filepath": "data/layouts/FallarborTown/map.bin",
       "layout_version": "emerald"

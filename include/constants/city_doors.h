@@ -38,4 +38,8 @@
 // Westville
 #define METATILE_Westville_Door_POKE_CENTER 0x061
 
+// Zandahr
+#define METATILE_Zandahr_Door_POKE_CENTER 0x050
+#define METATILE_Zandahr_Door_MART 0x0DD
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

@@ -54,6 +54,8 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE124, LAYOUT_MOSSDEEP_CITY, CONNECTION_EAST, 40},
     {LAYOUT_ROUTE125, LAYOUT_MOSSDEEP_CITY, CONNECTION_SOUTH, 0},
     {LAYOUT_ROUTE127, LAYOUT_MOSSDEEP_CITY, CONNECTION_NORTH, 0},
+    {LAYOUT_ROUTE114, LAYOUT_FALLARBOR_TOWN, CONNECTION_EAST, 0},
+    {LAYOUT_ROUTE113, LAYOUT_FALLARBOR_TOWN, CONNECTION_WEST, 0},
 };
 
 static const u16 sRedesignedCities[][2] =
@@ -68,6 +70,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_LILYCOVE_CITY, HEAL_LOCATION_LILYCOVE_CITY},
     {LAYOUT_MOSSDEEP_CITY, HEAL_LOCATION_MOSSDEEP_CITY},
     {LAYOUT_SOOTOPOLIS_CITY, HEAL_LOCATION_SOOTOPOLIS_CITY},
+    {LAYOUT_FALLARBOR_TOWN, HEAL_LOCATION_FALLARBOR_TOWN},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -96,6 +99,7 @@ struct CityChange
 #include "data/cities/salem_city.h"
 #include "data/cities/westville.h"
 #include "data/cities/eisen.h"
+#include "data/cities/zandahr.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -109,6 +113,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_LILYCOVE_CITY, FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS, ARRAY_COUNT(sSalemCityAfter), sSalemCityAfter},
     {LAYOUT_MOSSDEEP_CITY, FLAG_BADGE07_GET, ARRAY_COUNT(sWestvilleAfter), sWestvilleAfter},
     {LAYOUT_SOOTOPOLIS_CITY, FLAG_BADGE08_GET, ARRAY_COUNT(sEisenAfter), sEisenAfter},
+    {LAYOUT_FALLARBOR_TOWN, 0, ARRAY_COUNT(sZandahrAfter), sZandahrAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};
@@ -223,6 +228,9 @@ static bool32 IsCityWhole(const struct CityChange *change)
     // OTTO is a kind man until his test goes wrong, and so nothing in OCTAVIA is broken before that
     if (change->layout == LAYOUT_PETALBURG_CITY && VarGet(VAR_PETALBURG_GYM_STATE) < 6)
         return TRUE;
+    // Everyone comes back to ZANDAHR once THANATOS has fallen
+    if (change->layout == LAYOUT_FALLARBOR_TOWN)
+        return VarGet(VAR_MT_VOR_STATE) >= 7;
     return FlagGet(change->flag);
 }
 
