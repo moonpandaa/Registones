@@ -144,6 +144,7 @@ enum {
     MENU_GIVE_2,
     MENU_SWITCH,
     MENU_BAG,
+    MENU_TAKE_ITEM,
     MENU_INFO,
     MENU_SCENERY_1,
     MENU_SCENERY_2,
@@ -2677,6 +2678,7 @@ static void Task_OnSelectedMon(u8 taskId)
             SetPokeStorageTask(Task_GiveMovingItemToMon);
             break;
         case MENU_BAG:
+        case MENU_TAKE_ITEM:
             SetPokeStorageTask(Task_ItemToBag);
             break;
         case MENU_SWITCH:
@@ -3160,6 +3162,7 @@ static void Task_ItemToBag(u8 taskId)
         else
         {
             PlaySE(SE_SELECT);
+            sJustOpenedBag = FALSE;
             MoveItemFromMonToBag(sInPartyMenu ? CURSOR_AREA_IN_PARTY : CURSOR_AREA_IN_BOX, GetCursorPosition());
             sStorage->state = 1;
         }
@@ -7826,6 +7829,14 @@ static bool8 SetMenuTexts_Mon(void)
             SetMenuText(MENU_STORE);
     }
 
+    // Puts the held item straight into the Bag, without switching to Move Items
+    if (sStorage->boxOption != OPTION_SELECT_MON
+     && !sIsMonBeingMoved
+     && !sStorage->displayMonIsEgg
+     && sStorage->displayMonItemId != ITEM_NONE
+     && !ItemIsMail(sStorage->displayMonItemId))
+        SetMenuText(MENU_TAKE_ITEM);
+
     SetMenuText(MENU_MARK);
     if (sStorage->boxOption != OPTION_SELECT_MON)
         SetMenuText(MENU_RELEASE);
@@ -8101,6 +8112,7 @@ static const u8 *const sMenuTexts[] =
     [MENU_GIVE_2]     = gPCText_Give,
     [MENU_SWITCH]     = COMPOUND_STRING("SWITCH"),
     [MENU_BAG]        = COMPOUND_STRING("BAG"),
+    [MENU_TAKE_ITEM]  = COMPOUND_STRING("TAKE ITEM"),
     [MENU_INFO]       = COMPOUND_STRING("INFO"),
     [MENU_SCENERY_1]  = COMPOUND_STRING("SCENERY 1"),
     [MENU_SCENERY_2]  = COMPOUND_STRING("SCENERY 2"),
@@ -9062,27 +9074,30 @@ static void GiveItemToMon(u8 cursorArea, u8 cursorPos)
 
 static void MoveItemFromMonToBag(u8 cursorArea, u8 cursorPos)
 {
-    u8 id;
-    enum Item itemId;
+    enum Item itemId = ITEM_NONE;
+    // Item icons and faded Pokémon icons only exist in Move Items mode
+    bool32 showIcons = (sStorage->boxOption == OPTION_MOVE_ITEMS);
 
-    if (sStorage->boxOption != OPTION_MOVE_ITEMS)
-        return;
+    if (showIcons)
+    {
+        u8 id = GetItemIconIdxByPosition(cursorArea, cursorPos);
+        SetItemIconAffineAnim(id, ITEM_ANIM_DISAPPEAR);
+        SetItemIconCallback(id, ITEM_CB_WAIT_ANIM, cursorArea, cursorPos);
+    }
 
-    itemId = ITEM_NONE;
-    id = GetItemIconIdxByPosition(cursorArea, cursorPos);
-    SetItemIconAffineAnim(id, ITEM_ANIM_DISAPPEAR);
-    SetItemIconCallback(id, ITEM_CB_WAIT_ANIM, cursorArea, cursorPos);
     if (cursorArea == CURSOR_AREA_IN_BOX)
     {
         SetCurrentBoxMonData(cursorPos, MON_DATA_HELD_ITEM, &itemId);
-        SetBoxMonIconObjMode(cursorPos, ST_OAM_OBJ_BLEND);
+        if (showIcons)
+            SetBoxMonIconObjMode(cursorPos, ST_OAM_OBJ_BLEND);
         SetMonFormPSS_ItemHold(&gPokemonStoragePtr->boxes[StorageGetCurrentBox()][cursorPos]);
     }
     else
     {
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][cursorPos];
         SetMonData(&gParties[B_TRAINER_PLAYER][cursorPos], MON_DATA_HELD_ITEM, &itemId);
-        SetPartyMonIconObjMode(cursorPos, ST_OAM_OBJ_BLEND);
+        if (showIcons)
+            SetPartyMonIconObjMode(cursorPos, ST_OAM_OBJ_BLEND);
         SetMonFormPSS_ItemHold(&mon->box);
     }
 }
@@ -9118,6 +9133,10 @@ static void MoveHeldItemWithPartyMenu(void)
 static bool8 IsItemIconAnimActive(void)
 {
     s32 i;
+
+    // The icons are only set up in Move Items mode
+    if (sStorage->boxOption != OPTION_MOVE_ITEMS)
+        return FALSE;
 
     for (i = 0; i < MAX_ITEM_ICONS; i++)
     {
