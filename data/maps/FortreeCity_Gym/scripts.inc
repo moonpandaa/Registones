@@ -63,7 +63,7 @@ FortreeCity_Gym_Movement_StepBack:
 FortreeCity_Gym_EventScript_PickUpCube::
 	msgbox FortreeCity_Gym_Text_CubeLiesThere, MSGBOX_DEFAULT
 	closemessage
-	playse SE_ORB
+	playse SE_RS_CLINK
 	removeobject LOCALID_ALPENWALD_SCHMIDT
 	setflag FLAG_UNUSED_0x02B
 	clearflag FLAG_CUBE_ON_THE_FLOOR
@@ -89,7 +89,7 @@ FortreeCity_Gym_EventScript_SchmidtReveal::
 	closemessage
 	setvar VAR_0x8004, STONE_GLOW_SPACE
 	setvar VAR_0x8005, LOCALID_ALPENWALD_SCHMIDT
-	playse SE_ORB
+	playse SE_RS_CHIME
 	special DoStoneGlowEffect
 	waitstate
 	fadeoutbgm 0
@@ -464,7 +464,7 @@ FortreeCity_Gym_EventScript_SchmidtComesInPerson:
 	setvar VAR_0x8004, LOCALID_ALPENWALD_SCHMIDT
 	special PuddleStandsUp
 	delay 44
-	playse SE_ORB
+	playse SE_RS_CHIME
 	delay 40
 	setvar VAR_0x8004, 1
 	setvar VAR_0x8005, 1

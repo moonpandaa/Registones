@@ -9089,3 +9089,7 @@ DirectSoundWaveData_registones_lamp:: @ a lamp that comes on, scripts/missions/l
 	.align 2
 DirectSoundWaveData_registones_chime:: @ a stone lights up, scripts/post/victor/chime.py
 	.incbin "sound/direct_sound_samples/registones_chime.bin"
+
+	.align 2
+DirectSoundWaveData_registones_clink:: @ glass on stone, scripts/gyms/clink.py
+	.incbin "sound/direct_sound_samples/registones_clink.bin"

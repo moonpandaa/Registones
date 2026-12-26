@@ -5,6 +5,7 @@
 #include "field_name_box.h"
 #include "gpu_regs.h"
 #include "m4a.h"
+#include "main.h"
 #include "malloc.h"
 #include "menu.h"
 #include "palette.h"
@@ -74,6 +75,8 @@ static const u16 sStrongholdDark_Pal[] = INCGFX_U16("graphics/still_pictures/str
 static const u32 sStrongholdLit_Gfx[] = INCGFX_U32("graphics/still_pictures/stronghold_lit.png", ".4bpp.smol");
 static const u32 sSchmidtBurns_Gfx[] = INCGFX_U32("graphics/still_pictures/schmidt_burns.png", ".4bpp.smol");
 static const u32 sHollowPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/hollow_people.png", ".4bpp.smol");
+static const u32 sCubeGlow_Gfx[] = INCGFX_U32("graphics/still_pictures/cube_glow.png", ".4bpp");
+static const u16 sCubeGlow_Pal[] = INCGFX_U16("graphics/still_pictures/cube_glow.png", ".gbapal");
 static const u32 sHeraldLit_Gfx[] = INCGFX_U32("graphics/still_pictures/herald_lit.png", ".4bpp.smol");
 static const u32 sHeraldPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/herald_people.png", ".4bpp.smol");
 static const u32 sSerpent1_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_1.png", ".4bpp.smol");
@@ -1059,8 +1062,10 @@ void KaiserRises(void)
 #define CUBE_HEIGHT     14
 #define PALM_X          (-2) // from where it floats
 #define PALM_Y          9
-#define CARPET_X        (-6)
+#define CARPET_X        14
 #define CARPET_Y        43
+#define GLOW_SIZE       32
+#define TAG_CUBE_GLOW   0x5C0B
 #define LINE_WIDTH      58  // from the middle to each side
 #define WALL_FIRST      2
 #define WALL_COUNT      3
@@ -1070,6 +1075,14 @@ struct SchmidtScene
     ALIGNED(4) u8 dark[STILL_BYTES];
     ALIGNED(4) u8 lit[STILL_BYTES];
     ALIGNED(4) u32 figure[SCHMIDT_POSES * FIGURE_WORDS];
+    s16 cubeX; // from where it floats
+    s16 cubeY;
+    u16 blendControl; // what the map had
+    u16 blendAlpha;
+    u16 glowTile;
+    u8 glowPalette;
+    u8 oamLimit;
+    bool8 isGlowing;
 };
 
 enum { BURN_IDLE, BURN_CUBE, BURN_SHADOW, BURN_FACE, BURN_SKULL, BURN_OPEN, BURN_ZAP, BURN_SHUT, BURN_FALL, BURN_EMPTY, BURN_DONE };
@@ -1084,6 +1097,66 @@ static const u8 sFaceFrames[SCHMIDT_SKULL] = {0, 46, 40, 16, 14, 12, 12, 7, 6, 6
 
 static void Task_SchmidtBurns(u8 taskId);
 
+// The light around the CUBE is a real see-through one: a sprite that is added to the picture behind it. The people of
+// the map stay hidden, because nothing but this one sprite gets drawn (gOamLimit)
+static void StartCubeGlow(void)
+{
+    static const struct SpriteSheet sSheet = {sCubeGlow_Gfx, GLOW_SIZE * GLOW_SIZE / 2, TAG_CUBE_GLOW};
+    static const struct SpritePalette sPalette = {sCubeGlow_Pal, TAG_CUBE_GLOW};
+    u32 palette = LoadSpritePalette(&sPalette);
+
+    if (palette == 0xFF)
+        return;
+    LoadSpriteSheet(&sSheet);
+    if (GetSpriteTileStartByTag(TAG_CUBE_GLOW) == 0xFFFF)
+    {
+        FreeSpritePaletteByTag(TAG_CUBE_GLOW);
+        return;
+    }
+    CpuFill16(RGB_BLACK, &gPlttBufferFaded[OBJ_PLTT_ID(palette)], PLTT_SIZE_4BPP); // the screen is still black
+    sSchmidt->glowTile = GetSpriteTileStartByTag(TAG_CUBE_GLOW);
+    sSchmidt->glowPalette = palette;
+    sSchmidt->blendControl = GetGpuReg(REG_OFFSET_BLDCNT);
+    sSchmidt->blendAlpha = GetGpuReg(REG_OFFSET_BLDALPHA);
+    sSchmidt->oamLimit = gOamLimit;
+    sSchmidt->isGlowing = TRUE;
+    gOamLimit = 0;
+}
+
+static void EndCubeGlow(void)
+{
+    if (!sSchmidt->isGlowing)
+        return;
+    gOamLimit = sSchmidt->oamLimit;
+    gMain.oamBuffer[0] = gDummyOamData;
+    FreeSpriteTilesByTag(TAG_CUBE_GLOW);
+    FreeSpritePaletteByTag(TAG_CUBE_GLOW);
+    SetGpuReg(REG_OFFSET_BLDCNT, sSchmidt->blendControl);
+    SetGpuReg(REG_OFFSET_BLDALPHA, sSchmidt->blendAlpha);
+}
+
+static void UpdateCubeGlow(u32 time)
+{
+    struct OamData glow = gDummyOamData;
+    s32 light = 11 + Sin((time * 3) & 0xFF, 3);
+
+    if (!sSchmidt->isGlowing)
+        return;
+    glow.x = SCHMIDT_LEFT + 1 + sSchmidt->cubeX;
+    glow.y = SCHMIDT_TOP - 4 + sSchmidt->cubeY;
+    glow.affineMode = ST_OAM_AFFINE_OFF;
+    glow.objMode = ST_OAM_OBJ_BLEND;
+    glow.shape = SPRITE_SHAPE(32x32);
+    glow.size = SPRITE_SIZE(32x32);
+    glow.tileNum = sSchmidt->glowTile;
+    glow.paletteNum = sSchmidt->glowPalette;
+    glow.priority = 0;
+    gMain.oamBuffer[0] = glow;
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(light, 16));
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
+}
+
 static void EndSchmidtScene(void)
 {
     u32 taskId = FindTaskIdByFunc(Task_SchmidtBurns);
@@ -1093,6 +1166,8 @@ static void EndSchmidtScene(void)
         DestroyTask(taskId);
         ChangeBgX(0, 0, BG_COORD_SET);
     }
+    if (sSchmidt != NULL)
+        EndCubeGlow();
     TRY_FREE_AND_SET_NULL(sSchmidt);
 }
 
@@ -1111,11 +1186,22 @@ static void ShowSchmidtPixels(void)
     CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
 }
 
+// Glass on the floor
+static void PlayClink(s32 pitch, u32 volume)
+{
+    m4aSongNumStart(SE_RS_CLINK);
+    m4aMPlayImmInit(&gMPlayInfo_SE1);
+    m4aMPlayVolumeControl(&gMPlayInfo_SE1, TRACKS_ALL, volume);
+    m4aMPlayPitchControl(&gMPlayInfo_SE1, TRACKS_ALL, pitch);
+}
+
 static void DrawCube(s32 x, s32 y)
 {
     const u8 *figure = (const u8 *)&sSchmidt->figure[SCHMIDT_SKULL * FIGURE_WORDS];
     s32 i, j;
 
+    sSchmidt->cubeX = x;
+    sSchmidt->cubeY = y;
     for (j = 0; j < CUBE_HEIGHT; j++)
     {
         for (i = 0; i < CUBE_WIDTH; i++)
@@ -1215,6 +1301,8 @@ static void Task_SchmidtBurns(u8 taskId)
 
     tTimer++;
     tClock++;
+    if (sSchmidt != NULL)
+        UpdateCubeGlow(tClock);
     // the light of the CUBE is never quite still
     if (!gPaletteFade.active && tClock % 3 == 0 && tState < BURN_FALL)
         BlendPalette(palette + WALL_FIRST, WALL_COUNT, 3 - Cos((tClock * 5) & 0xFF, 3), RGB(12, 20, 31));
@@ -1294,7 +1382,7 @@ static void Task_SchmidtBurns(u8 taskId)
             if (fall == PALM_Y && tStep == 0)
             {
                 tStep = 1;
-                PlayStoneChime(-600);
+                PlayClink(-300, 90);
             }
         }
         if (tTimer < 110)
@@ -1352,14 +1440,14 @@ static void Task_SchmidtBurns(u8 taskId)
     case BURN_FALL:
         if (tTimer % 2 == 0)
         {
-            static const u8 sBounces[] = {0, 5, 8, 9, 8, 5, 0, 2, 3, 2, 0};
+            static const u8 sBounces[] = {0, 5, 8, 9, 8, 5, 0, 2, 3, 2, 0}; // it lands at 0, 6 and 10
             s32 time = tTimer / 2;
             s32 down = PALM_Y + time * time / 2;
 
             if (down >= CARPET_Y)
             {
                 if (tStep == 0 || tStep == 6 || tStep == 10)
-                    PlayStoneChime(-300 - tStep * 40);
+                    PlayClink(tStep * 60, 256 - tStep * 18);
                 down = CARPET_Y - sBounces[tStep];
                 if (tStep < ARRAY_COUNT(sBounces) - 1)
                     tStep++;
@@ -1391,6 +1479,10 @@ void ShowSchmidt(void)
     DecompressDataWithHeaderWram(sStrongholdDark_Gfx, sSchmidt->dark);
     DecompressDataWithHeaderWram(sStrongholdLit_Gfx, sSchmidt->lit);
     DecompressDataWithHeaderWram(sSchmidtBurns_Gfx, sSchmidt->figure);
+    sSchmidt->cubeX = 0;
+    sSchmidt->cubeY = 0;
+    sSchmidt->isGlowing = FALSE;
+    StartCubeGlow();
     DrawSchmidt(FALSE, 0);
     ShowSchmidtPixels();
     CreateTask(Task_SchmidtBurns, 0);
