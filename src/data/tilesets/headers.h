@@ -1344,31 +1344,6 @@ const struct Tileset gTileset_EveryChairFar =
 
 // end of EveryChair
 
-// Blacklist room: ThePit
-const struct Tileset gTileset_ThePit =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_ThePit,
-    .palettes = gTilesetPalettes_ThePit,
-    .metatiles = gMetatiles_ThePit,
-    .metatileAttributes = gMetatileAttributes_ThePit,
-    .callback = InitTilesetAnim_ThePit,
-};
-
-const struct Tileset gTileset_ThePitFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ThePitFar,
-    .palettes = gTilesetPalettes_ThePitFar,
-    .metatiles = gMetatiles_ThePitFar,
-    .metatileAttributes = gMetatileAttributes_ThePitFar,
-    .callback = NULL,
-};
-
-// end of ThePit
-
 // Blacklist room: TheOldKitchen
 const struct Tileset gTileset_TheOldKitchen =
 {
@@ -1868,6 +1843,31 @@ const struct Tileset gTileset_VictorsCastleFar =
 };
 
 // end of VictorsCastle
+
+// Blacklist room: ThePit
+const struct Tileset gTileset_ThePit =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ThePit,
+    .palettes = gTilesetPalettes_ThePit,
+    .metatiles = gMetatiles_ThePit,
+    .metatileAttributes = gMetatileAttributes_ThePit,
+    .callback = InitTilesetAnim_ThePit,
+};
+
+const struct Tileset gTileset_ThePitFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ThePitFar,
+    .palettes = gTilesetPalettes_ThePitFar,
+    .metatiles = gMetatiles_ThePitFar,
+    .metatileAttributes = gMetatileAttributes_ThePitFar,
+    .callback = NULL,
+};
+
+// end of ThePit
 
 const struct Tileset gTileset_LeagueRotron =
 {

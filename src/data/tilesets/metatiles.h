@@ -370,15 +370,6 @@ const u16 gMetatileAttributes_EveryChairFar[] = INCBIN_U16("data/tilesets/second
 
 // end of EveryChair
 
-// Blacklist room: ThePit
-const u16 gMetatiles_ThePit[] = INCBIN_U16("data/tilesets/primary/the_pit/metatiles.bin");
-const u16 gMetatileAttributes_ThePit[] = INCBIN_U16("data/tilesets/primary/the_pit/metatile_attributes.bin");
-
-const u16 gMetatiles_ThePitFar[] = INCBIN_U16("data/tilesets/secondary/the_pit/metatiles.bin");
-const u16 gMetatileAttributes_ThePitFar[] = INCBIN_U16("data/tilesets/secondary/the_pit/metatile_attributes.bin");
-
-// end of ThePit
-
 // Blacklist room: TheOldKitchen
 const u16 gMetatiles_TheOldKitchen[] = INCBIN_U16("data/tilesets/primary/the_old_kitchen/metatiles.bin");
 const u16 gMetatileAttributes_TheOldKitchen[] = INCBIN_U16("data/tilesets/primary/the_old_kitchen/metatile_attributes.bin");
@@ -558,6 +549,15 @@ const u16 gMetatiles_VictorsCastleFar[] = INCBIN_U16("data/tilesets/secondary/vi
 const u16 gMetatileAttributes_VictorsCastleFar[] = INCBIN_U16("data/tilesets/secondary/victors_castle/metatile_attributes.bin");
 
 // end of VictorsCastle
+
+// Blacklist room: ThePit
+const u16 gMetatiles_ThePit[] = INCBIN_U16("data/tilesets/primary/the_pit/metatiles.bin");
+const u16 gMetatileAttributes_ThePit[] = INCBIN_U16("data/tilesets/primary/the_pit/metatile_attributes.bin");
+
+const u16 gMetatiles_ThePitFar[] = INCBIN_U16("data/tilesets/secondary/the_pit/metatiles.bin");
+const u16 gMetatileAttributes_ThePitFar[] = INCBIN_U16("data/tilesets/secondary/the_pit/metatile_attributes.bin");
+
+// end of ThePit
 
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
