@@ -864,19 +864,6 @@ const struct WindowTemplate *const gBattleWindowTemplates[] =
     [B_WIN_TYPE_KANTO_TUTORIAL] = sKantoTutorialBattleWindowTemplates,
 };
 
-// If current map scene equals any of the values in sMapBattleSceneMapping,
-// use its battle environment value. Otherwise, use the default.
-static u8 GetBattleEnvironmentByMapScene(u8 mapBattleScene)
-{
-    int i;
-    for (i = 0; i < NELEMS(sMapBattleSceneMapping); i++)
-    {
-        if (mapBattleScene == sMapBattleSceneMapping[i].mapScene)
-            return sMapBattleSceneMapping[i].battleEnvironment;
-    }
-    return BATTLE_ENVIRONMENT_PLAIN;
-}
-
 static EWRAM_DATA bool8 sBackgroundIsDark = FALSE;
 
 // Registones: BLACKOUT weather. The Pokémon stay bright, the world behind them doesn't
@@ -981,6 +968,9 @@ static const struct {
     u8 battleEnvironment;
 } sPlaces[] = {
     {MAP_FRONTIER_RING, BATTLE_ENVIRONMENT_RING},
+    {MAP_AQUA_HIDEOUT_1F, BATTLE_ENVIRONMENT_LAB},
+    {MAP_AQUA_HIDEOUT_B1F, BATTLE_ENVIRONMENT_LAB},
+    {MAP_AQUA_HIDEOUT_B2F, BATTLE_ENVIRONMENT_LAB},
     {MAP_SHIPYARD_NIGHT, BATTLE_ENVIRONMENT_DRYDOCK},
     {MAP_QUIET_ROOMS, BATTLE_ENVIRONMENT_GLASSROOM},
     {MAP_FRISCO_SPRINGS_ANT_NEST, BATTLE_ENVIRONMENT_CAVE},
@@ -1104,7 +1094,7 @@ static u8 GetBattleEnvironmentOverride(void)
         return gBattleEnvironment;
     }
     else if (HasAnyBattleFlags(BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_EREADER_TRAINER))
-        return BATTLE_ENVIRONMENT_FRONTIER;
+        return BATTLE_ENVIRONMENT_RING;
     else if (IsInFrontierRing())
         return BATTLE_ENVIRONMENT_RING; // painted by scripts/places
     // BLACKLIST BEGIN
@@ -1121,26 +1111,16 @@ static u8 GetBattleEnvironmentOverride(void)
             return BATTLE_ENVIRONMENT_KYOGRE;
         case SPECIES_RAYQUAZA:
             return BATTLE_ENVIRONMENT_RAYQUAZA;
-        case SPECIES_SENTINEL: // Registones: in the place where it stands
-        case SPECIES_MACHOLK_RED:
+        default: // Registones: in the place where it stands
             break;
-        default:
-            return gBattleEnvironment;
         }
     }
-    else if (IsTrainerBattle())
-    {
-        u32 trainerClass = GetTrainerClassFromId(TRAINER_BATTLE_PARAM.opponentA);
-        if (trainerClass == TRAINER_CLASS_LEADER && gMapHeader.mapType == MAP_TYPE_INDOOR)
-            return BATTLE_ENVIRONMENT_LEADER;
-        else if (trainerClass == TRAINER_CLASS_CHAMPION)
-            return BATTLE_ENVIRONMENT_CHAMPION;
-    }
 
-    if (battleScene == MAP_BATTLE_SCENE_NORMAL)
-        return GetPlaceEnvironment();
+    // Registones: nobody fights in front of the plain stripes any more
+    if (battleScene == MAP_BATTLE_SCENE_FRONTIER)
+        return BATTLE_ENVIRONMENT_RING;
 
-    return GetBattleEnvironmentByMapScene(battleScene);
+    return GetPlaceEnvironment();
 }
 
 void BattleInitBgsAndWindows(void)
