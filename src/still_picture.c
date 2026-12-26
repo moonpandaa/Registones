@@ -2125,8 +2125,8 @@ void HeraldGives(void)
 // right after ShowStillPicture. StonesWakeUp: six lights in the glove. JamesLooks: he turns to you. JamesGoes: he
 // comes apart into light, from his feet up, and only a mark is left.
 #define JAMES_COL       14
-#define GLOVE_LIGHT_X   64
-#define GLOVE_LIGHT_Y   37
+#define GLOVE_LIGHT_X   62
+#define GLOVE_LIGHT_Y   35
 #define STONE_TIME      34
 #define STONE_COUNT     6
 #define GLOW_COLORS     9
