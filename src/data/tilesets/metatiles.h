@@ -821,3 +821,9 @@ const u16 gMetatileAttributes_Westville[] = INCBIN_U16("data/tilesets/primary/we
 
 const u16 gMetatiles_Westville2[] = INCBIN_U16("data/tilesets/secondary/westville/metatiles.bin");
 const u16 gMetatileAttributes_Westville2[] = INCBIN_U16("data/tilesets/secondary/westville/metatile_attributes.bin");
+
+const u16 gMetatiles_Eisen[] = INCBIN_U16("data/tilesets/primary/eisen/metatiles.bin");
+const u16 gMetatileAttributes_Eisen[] = INCBIN_U16("data/tilesets/primary/eisen/metatile_attributes.bin");
+
+const u16 gMetatiles_Eisen2[] = INCBIN_U16("data/tilesets/secondary/eisen/metatiles.bin");
+const u16 gMetatileAttributes_Eisen2[] = INCBIN_U16("data/tilesets/secondary/eisen/metatile_attributes.bin");

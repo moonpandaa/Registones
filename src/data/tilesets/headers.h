@@ -2857,3 +2857,25 @@ const struct Tileset gTileset_Westville2 =
     .metatileAttributes = gMetatileAttributes_Westville2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Eisen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Eisen,
+    .palettes = gTilesetPalettes_Eisen,
+    .metatiles = gMetatiles_Eisen,
+    .metatileAttributes = gMetatileAttributes_Eisen,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Eisen2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Eisen2,
+    .palettes = gTilesetPalettes_Eisen2,
+    .metatiles = gMetatiles_Eisen2,
+    .metatileAttributes = gMetatileAttributes_Eisen2,
+    .callback = NULL,
+};

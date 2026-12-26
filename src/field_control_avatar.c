@@ -1163,6 +1163,21 @@ static void SetupWarp(struct MapHeader *unused, s8 warpEventId, struct MapPositi
     }
 }
 
+// EISEN CITY: MAGNUS' lair opens when the two doctors have talked, and everybody locks their door while the sky is open.
+static bool32 IsEisenDoorLocked(const struct WarpEvent *warp)
+{
+    u32 state = VarGet(VAR_EISEN_CITY_STATE);
+
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_SOOTOPOLIS_CITY) || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_SOOTOPOLIS_CITY))
+        return FALSE;
+    if (warp->mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY_GYM_1F) && warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY_GYM_1F))
+        return state < 6;
+    if (warp->mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY_POKEMON_CENTER_1F)
+     && (warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY_POKEMON_CENTER_1F) || warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY_MART)))
+        return FALSE;
+    return state == 4 || state == 5;
+}
+
 // Registones: doors that stay shut for story reasons.
 // ZANDAHR is abandoned until VAR_UNUSED_0x40A8 is set (the post-game snap).
 static bool32 IsDoorLocked(const struct WarpEvent *warp)
@@ -1173,7 +1188,7 @@ static bool32 IsDoorLocked(const struct WarpEvent *warp)
     {
         return TRUE;
     }
-    return FALSE;
+    return IsEisenDoorLocked(warp);
 }
 
 static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enum Direction direction)
@@ -1195,7 +1210,7 @@ static bool8 TryDoorWarp(struct MapPosition *position, u16 metatileBehavior, enu
             {
                 if (IsDoorLocked(&gMapHeader.events->warps[warpEventId]))
                 {
-                    ScriptContext_SetupScript(FallarborTown_EventScript_DoorLocked);
+                    ScriptContext_SetupScript(gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_FALLARBOR_TOWN) ? FallarborTown_EventScript_DoorLocked : EventScript_ClosedSootopolisDoor);
                     return TRUE;
                 }
                 StoreInitialPlayerAvatarState();

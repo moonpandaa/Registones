@@ -83,8 +83,8 @@
       "name": "SootopolisCity_Layout",
       "width": 60,
       "height": 60,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Sootopolis",
+      "primary_tileset": "gTileset_Eisen",
+      "secondary_tileset": "gTileset_Eisen2",
       "border_filepath": "data/layouts/SootopolisCity/border.bin",
       "blockdata_filepath": "data/layouts/SootopolisCity/map.bin",
       "layout_version": "emerald"

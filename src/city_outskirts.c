@@ -67,6 +67,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_FORTREE_CITY, HEAL_LOCATION_FORTREE_CITY},
     {LAYOUT_LILYCOVE_CITY, HEAL_LOCATION_LILYCOVE_CITY},
     {LAYOUT_MOSSDEEP_CITY, HEAL_LOCATION_MOSSDEEP_CITY},
+    {LAYOUT_SOOTOPOLIS_CITY, HEAL_LOCATION_SOOTOPOLIS_CITY},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -94,6 +95,7 @@ struct CityChange
 #include "data/cities/alpenwald.h"
 #include "data/cities/salem_city.h"
 #include "data/cities/westville.h"
+#include "data/cities/eisen.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -106,6 +108,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_FORTREE_CITY, FLAG_DEFEATED_FORTREE_GYM, ARRAY_COUNT(sAlpenwaldAfter), sAlpenwaldAfter},
     {LAYOUT_LILYCOVE_CITY, FLAG_HIDE_LILYCOVE_CITY_AQUA_GRUNTS, ARRAY_COUNT(sSalemCityAfter), sSalemCityAfter},
     {LAYOUT_MOSSDEEP_CITY, FLAG_BADGE07_GET, ARRAY_COUNT(sWestvilleAfter), sWestvilleAfter},
+    {LAYOUT_SOOTOPOLIS_CITY, FLAG_BADGE08_GET, ARRAY_COUNT(sEisenAfter), sEisenAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};

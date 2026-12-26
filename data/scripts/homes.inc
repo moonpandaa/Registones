@@ -770,6 +770,80 @@ Salem_Home1_Text_1:
 	.string "to.$"
 
 
+Eisen_Home1_MapScripts::
+	.byte 0
+
+Eisen_Home1_EventScript_1::
+	msgbox Eisen_Home1_Text_1, MSGBOX_NPC
+	end
+
+Eisen_Home1_Text_1:
+	.string "Welcome to the EISEN WORKS! Every\n"
+	.string "nail in this city was born in here.\p"
+	.string "Mind your buttons. The floor magnet\n"
+	.string "is on.$"
+
+Eisen_Home1_EventScript_2::
+	goto_if_set FLAG_BADGE08_GET, Eisen_Home1_EventScript_2After
+	msgbox Eisen_Home1_Text_2, MSGBOX_NPC
+	end
+
+Eisen_Home1_EventScript_2After::
+	msgbox Eisen_Home1_Text_2After, MSGBOX_NPC
+	end
+
+Eisen_Home1_Text_2After:
+	.string "Forty lamps, nine roofs and one tram.\n"
+	.string "We straightened all of it in a week!\p"
+	.string "MAGNUS sent flowers. Iron ones.\n"
+	.string "They're beautiful.$"
+
+Eisen_Home1_Text_2:
+	.string "We pour steel at dawn, MAGNUS bends\n"
+	.string "it at noon, and we pour it again at\l"
+	.string "dawn.\p"
+	.string "It's steady work. I'll give him that.$"
+
+Eisen_Home1_EventScript_3::
+	msgbox Eisen_Home1_Text_3, MSGBOX_NPC
+	end
+
+Eisen_Home1_Text_3:
+	.string "I'm the new apprentice! I'm not\n"
+	.string "allowed to touch anything yet.\p"
+	.string "So I look at things. Very hard.$"
+
+
+Eisen_Home2_MapScripts::
+	.byte 0
+
+Eisen_Home2_EventScript_1::
+	msgbox Eisen_Home2_Text_1, MSGBOX_NPC
+	end
+
+Eisen_Home2_Text_1:
+	.string "My late husband made this stove out\n"
+	.string "of a ship. It still smells like the\l"
+	.string "sea when it rains.\p"
+	.string "And in here it always rains. We live\n"
+	.string "in a crater, dear.$"
+
+Eisen_Home2_EventScript_2::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_MAGNEMITE, CRY_MODE_NORMAL
+	msgbox Eisen_Home2_Text_2, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Eisen_Home2_Text_2:
+	.string "MAGNEMITE: Bzzzt.\p"
+	.string "It is holding up all the spoons in\n"
+	.string "the kitchen.$"
+
+
 Shut_EventScript_Queen_Hospital::
 	msgbox Shut_Text_Queen_Hospital, MSGBOX_SIGN
 	end

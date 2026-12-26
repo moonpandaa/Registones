@@ -5652,3 +5652,47 @@ const u16 gTilesetPalettes_Westville2[][16] =
     INCGFX_U16("data/tilesets/secondary/westville/palettes/14.pal", ".gbapal"),
     INCGFX_U16("data/tilesets/secondary/westville/palettes/15.pal", ".gbapal"),
 };
+
+const u32 gTilesetTiles_Eisen[] = INCGFX_U32("data/tilesets/primary/eisen/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Eisen[][16] =
+{
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/primary/eisen/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Eisen2[] = INCGFX_U32("data/tilesets/secondary/eisen/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Eisen2[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/eisen/palettes/15.pal", ".gbapal"),
+};

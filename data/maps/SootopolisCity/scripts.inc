@@ -1,30 +1,8 @@
 SootopolisCity_MapScripts::
-	map_script MAP_SCRIPT_ON_LOAD, SootopolisCity_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, SootopolisCity_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, SootopolisCity_OnResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, SootopolisCity_OnFrame
 	.byte 0
-
-SootopolisCity_OnLoad:
-	call_if_lt VAR_EISEN_CITY_STATE, 6, SootopolisCity_EventScript_LockGymDoor
-	call_if_between VAR_EISEN_CITY_STATE, 4, 5, SootopolisCity_EventScript_LockHouseDoors
-	end
-
-SootopolisCity_EventScript_LockHouseDoors::
-	setmetatile 9, 6, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 9, 17, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 9, 26, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 44, 17, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 8, 35, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 53, 28, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 45, 6, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 48, 25, METATILE_Sootopolis_Door_Closed, TRUE
-	setmetatile 51, 36, METATILE_Sootopolis_Door_Closed, TRUE
-	return
-
-SootopolisCity_EventScript_LockGymDoor::
-	setmetatile 31, 32, METATILE_Sootopolis_GymDoor_Closed, TRUE
-	return
 
 SootopolisCity_OnTransition:
 	setflag FLAG_VISITED_SOOTOPOLIS_CITY
@@ -2578,3 +2556,81 @@ EisenCity_Text_Boy2SkyClosed:
 	.string "I was on the ceiling when it happened.\p"
 	.string "You all saw the sky open. I saw the\n"
 	.string "floor open.$"
+
+@ Registones: people in the redrawn town
+Eisen_EventScript_Welder::
+	goto_if_set FLAG_BADGE08_GET, Eisen_EventScript_WelderAfter
+	msgbox Eisen_Text_Welder, MSGBOX_NPC
+	end
+
+Eisen_EventScript_WelderAfter::
+	msgbox Eisen_Text_WelderAfter, MSGBOX_NPC
+	end
+
+Eisen_Text_Welder:
+	.string "Four times this week I've screwed that\n"
+	.string "lamp back on. Four times!\p"
+	.string "He walks by, and it follows him down the\n"
+	.string "street like a puppy.$"
+
+Eisen_Text_WelderAfter:
+	.string "That lamp hasn't moved in days!\p"
+	.string "I almost miss it. Almost.$"
+
+Eisen_EventScript_Tram::
+	goto_if_set FLAG_BADGE08_GET, Eisen_EventScript_TramAfter
+	msgbox Eisen_Text_Tram, MSGBOX_NPC
+	end
+
+Eisen_EventScript_TramAfter::
+	msgbox Eisen_Text_TramAfter, MSGBOX_NPC
+	end
+
+Eisen_Text_Tram:
+	.string "I'm waiting for the tram. It's a little\n"
+	.string "late.\p"
+	.string "You can see it from here. It's the red\n"
+	.string "one, over the lake.$"
+
+Eisen_Text_TramAfter:
+	.string "The tram is back on the ground!\p"
+	.string "It smells like fish now. All the fish\n"
+	.string "smell like tram.$"
+
+Eisen_EventScript_Coins::
+	goto_if_set FLAG_BADGE08_GET, Eisen_EventScript_CoinsAfter
+	msgbox Eisen_Text_Coins, MSGBOX_NPC
+	end
+
+Eisen_EventScript_CoinsAfter::
+	msgbox Eisen_Text_CoinsAfter, MSGBOX_NPC
+	end
+
+Eisen_Text_Coins:
+	.string "Never carry coins in EISEN CITY!\p"
+	.string "My whole allowance flew out of my\n"
+	.string "pocket. It's orbiting a church bell.$"
+
+Eisen_Text_CoinsAfter:
+	.string "MAGNUS brought my allowance back! With\n"
+	.string "interest! It was a very small bag.$"
+
+Eisen_EventScript_Buttons::
+	goto_if_set FLAG_BADGE08_GET, Eisen_EventScript_ButtonsAfter
+	msgbox Eisen_Text_Buttons, MSGBOX_NPC
+	end
+
+Eisen_EventScript_ButtonsAfter::
+	msgbox Eisen_Text_ButtonsAfter, MSGBOX_NPC
+	end
+
+Eisen_Text_Buttons:
+	.string "See my coat? Wooden buttons. My teeth?\n"
+	.string "Also wood.\p"
+	.string "I've lived here for sixty years, dear. I\n"
+	.string "know how to dress.$"
+
+Eisen_Text_ButtonsAfter:
+	.string "I bought a coat with a ZIPPER today.\p"
+	.string "What a time to be alive!$"
+
