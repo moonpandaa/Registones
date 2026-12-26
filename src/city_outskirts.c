@@ -64,6 +64,7 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE101, LAYOUT_LITTLEROOT_TOWN, CONNECTION_SOUTH, 0},
     {LAYOUT_ROUTE131, LAYOUT_PACIFIDLOG_TOWN, CONNECTION_WEST, 0},
     {LAYOUT_ROUTE132, LAYOUT_PACIFIDLOG_TOWN, CONNECTION_EAST, 0},
+    {LAYOUT_ROUTE128, LAYOUT_EVER_GRANDE_CITY, CONNECTION_EAST, -40},
 };
 
 static const u16 sRedesignedCities[][2] =
@@ -83,6 +84,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_OLDALE_TOWN, HEAL_LOCATION_OLDALE_TOWN},
     {LAYOUT_LITTLEROOT_TOWN, HEAL_LOCATION_LITTLEROOT_TOWN_BRENDANS_HOUSE},
     {LAYOUT_PACIFIDLOG_TOWN, HEAL_LOCATION_PACIFIDLOG_TOWN},
+    {LAYOUT_EVER_GRANDE_CITY, HEAL_LOCATION_EVER_GRANDE_CITY},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -116,6 +118,7 @@ struct CityChange
 #include "data/cities/bronx.h"
 #include "data/cities/brook.h"
 #include "data/cities/atlantis.h"
+#include "data/cities/citadel.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -134,6 +137,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_OLDALE_TOWN, 0, ARRAY_COUNT(sBronxAfter), sBronxAfter},
     {LAYOUT_LITTLEROOT_TOWN, 0, ARRAY_COUNT(sBrookAfter), sBrookAfter},
     {LAYOUT_PACIFIDLOG_TOWN, 0, ARRAY_COUNT(sAtlantisAfter), sAtlantisAfter},
+    {LAYOUT_EVER_GRANDE_CITY, 0, ARRAY_COUNT(sCitadelAfter), sCitadelAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};

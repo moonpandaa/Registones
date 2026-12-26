@@ -3039,3 +3039,25 @@ const struct Tileset gTileset_Atlantis2 =
     .metatileAttributes = gMetatileAttributes_Atlantis2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Citadel =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Citadel,
+    .palettes = gTilesetPalettes_Citadel,
+    .metatiles = gMetatiles_Citadel,
+    .metatileAttributes = gMetatileAttributes_Citadel,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Citadel2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Citadel2,
+    .palettes = gTilesetPalettes_Citadel2,
+    .metatiles = gMetatiles_Citadel2,
+    .metatileAttributes = gMetatileAttributes_Citadel2,
+    .callback = NULL,
+};

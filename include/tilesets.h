@@ -18,6 +18,8 @@ extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_Mauville;
 extern const struct Tileset gTileset_QueenCity;
 extern const struct Tileset gTileset_QueenCity2;
+extern const struct Tileset gTileset_Citadel;
+extern const struct Tileset gTileset_Citadel2;
 extern const struct Tileset gTileset_Atlantis;
 extern const struct Tileset gTileset_Atlantis2;
 extern const struct Tileset gTileset_Brook;

@@ -49,4 +49,7 @@
 // Atlantis
 #define METATILE_Atlantis_Door_POKE_CENTER 0x03B
 
+// Citadel
+#define METATILE_Citadel_Door_POKE_CENTER 0x061
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

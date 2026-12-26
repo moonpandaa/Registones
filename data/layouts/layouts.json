@@ -94,8 +94,8 @@
       "name": "EverGrandeCity_Layout",
       "width": 40,
       "height": 80,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_EverGrande",
+      "primary_tileset": "gTileset_Citadel",
+      "secondary_tileset": "gTileset_Citadel2",
       "border_filepath": "data/layouts/EverGrandeCity/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity/map.bin",
       "layout_version": "emerald"
