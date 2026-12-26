@@ -3475,7 +3475,7 @@ const u16 gTilesetPalettes_RoomSchmidtFar[][16] =
 // end of RoomSchmidt
 
 // Blacklist room: RoomCitadelHall
-const u32 gTilesetTiles_RoomCitadelHall[] = INCGFX_U32("data/tilesets/primary/room_citadel_hall/tiles.png", ".4bpp.fastSmol", "-num_tiles 321 -Wnum_tiles");
+const u32 gTilesetTiles_RoomCitadelHall[] = INCGFX_U32("data/tilesets/primary/room_citadel_hall/tiles.png", ".4bpp.fastSmol", "-num_tiles 262 -Wnum_tiles");
 
 const u16 gTilesetPalettes_RoomCitadelHall[][16] =
 {
@@ -3522,7 +3522,7 @@ const u16 gTilesetPalettes_RoomCitadelHallFar[][16] =
 // end of RoomCitadelHall
 
 // Blacklist room: RoomCitadelWalk
-const u32 gTilesetTiles_RoomCitadelWalk[] = INCGFX_U32("data/tilesets/primary/room_citadel_walk/tiles.png", ".4bpp.fastSmol", "-num_tiles 512 -Wnum_tiles");
+const u32 gTilesetTiles_RoomCitadelWalk[] = INCGFX_U32("data/tilesets/primary/room_citadel_walk/tiles.png", ".4bpp.fastSmol", "-num_tiles 461 -Wnum_tiles");
 
 const u16 gTilesetPalettes_RoomCitadelWalk[][16] =
 {
@@ -3544,7 +3544,7 @@ const u16 gTilesetPalettes_RoomCitadelWalk[][16] =
     INCGFX_U16("data/tilesets/primary/room_citadel_walk/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_RoomCitadelWalkFar[] = INCGFX_U32("data/tilesets/secondary/room_citadel_walk/tiles.png", ".4bpp.fastSmol", "-num_tiles 42 -Wnum_tiles");
+const u32 gTilesetTiles_RoomCitadelWalkFar[] = INCGFX_U32("data/tilesets/secondary/room_citadel_walk/tiles.png", ".4bpp.fastSmol", "-num_tiles 1 -Wnum_tiles");
 
 const u16 gTilesetPalettes_RoomCitadelWalkFar[][16] =
 {
@@ -3569,7 +3569,7 @@ const u16 gTilesetPalettes_RoomCitadelWalkFar[][16] =
 // end of RoomCitadelWalk
 
 // Blacklist room: RoomCitadelGate
-const u32 gTilesetTiles_RoomCitadelGate[] = INCGFX_U32("data/tilesets/primary/room_citadel_gate/tiles.png", ".4bpp.fastSmol", "-num_tiles 328 -Wnum_tiles");
+const u32 gTilesetTiles_RoomCitadelGate[] = INCGFX_U32("data/tilesets/primary/room_citadel_gate/tiles.png", ".4bpp.fastSmol", "-num_tiles 299 -Wnum_tiles");
 
 const u16 gTilesetPalettes_RoomCitadelGate[][16] =
 {

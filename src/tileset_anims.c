@@ -1144,7 +1144,7 @@ static const u16 sBlacklistRoomFrames_RoomCitadelHall[] = INCGFX_U16("data/tiles
 
 void InitTilesetAnim_RoomCitadelHall(void)
 {
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomCitadelHall, 49, 2, 20);
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomCitadelHall, 42, 2, 20);
 }
 // end of RoomCitadelHall
 
@@ -1153,7 +1153,7 @@ static const u16 sBlacklistRoomFrames_RoomCitadelWalk[] = INCGFX_U16("data/tiles
 
 void InitTilesetAnim_RoomCitadelWalk(void)
 {
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomCitadelWalk, 135, 2, 20);
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomCitadelWalk, 115, 2, 20);
 }
 // end of RoomCitadelWalk
 
