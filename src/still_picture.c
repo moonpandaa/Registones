@@ -1,6 +1,7 @@
 #include "global.h"
 #include "bg.h"
 #include "event_data.h"
+#include "field_name_box.h"
 #include "gpu_regs.h"
 #include "menu.h"
 #include "palette.h"
@@ -93,6 +94,11 @@ static const struct
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up
 static EWRAM_DATA u16 sBackdrop = 0;
+
+bool32 IsStillPictureUp(void)
+{
+    return sStillWindowId != 0;
+}
 
 void HideStillPicture(void)
 {

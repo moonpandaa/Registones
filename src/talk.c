@@ -201,7 +201,7 @@ void Talk_Begin(u8 *str)
 static void ShowSpeaker(void)
 {
     Talk_LoadColors();
-    TrySpawnAndShowNamebox(sTalkHasSpeaker ? sTalkName : NULL, NAME_BOX_BASE_TILE_NUM);
+    TrySpawnAndShowNamebox(sTalkHasSpeaker ? sTalkName : NULL, NAME_BOX_BASE_TILE);
 }
 
 void Talk_SetSpeaker(const u8 *name)

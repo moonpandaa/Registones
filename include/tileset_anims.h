@@ -111,17 +111,21 @@ void InitTilesetAnim_LabExperiment(void);
 void InitTilesetAnim_RoomAtlantisHome(void);
 // end of RoomAtlantisHome
 
-// Blacklist room: VictorsCastle
-void InitTilesetAnim_VictorsCastle(void);
-// end of VictorsCastle
+// Blacklist room: ShipyardNight
+void InitTilesetAnim_ShipyardNight(void);
+// end of ShipyardNight
+
+// Blacklist room: EveryChair
+void InitTilesetAnim_EveryChair(void);
+// end of EveryChair
 
 // Blacklist room: ThePit
 void InitTilesetAnim_ThePit(void);
 // end of ThePit
 
-// Blacklist room: ShipyardNight
-void InitTilesetAnim_ShipyardNight(void);
-// end of ShipyardNight
+// Blacklist room: VictorsCastle
+void InitTilesetAnim_VictorsCastle(void);
+// end of VictorsCastle
 
 // Blacklist room: QuietRooms
 void InitTilesetAnim_QuietRooms(void);
@@ -130,10 +134,6 @@ void InitTilesetAnim_QuietRooms(void);
 // Blacklist room: Gala
 void InitTilesetAnim_Gala(void);
 // end of Gala
-
-// Blacklist room: EveryChair
-void InitTilesetAnim_EveryChair(void);
-// end of EveryChair
 
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);

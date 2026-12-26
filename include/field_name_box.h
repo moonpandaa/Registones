@@ -9,6 +9,11 @@
 extern EWRAM_DATA const u8 *gSpeakerName;
 extern const u8 *const gSpeakerNamesTable[];
 
+// Registones: where the tag's tiles go. A still picture needs the usual place, so then they go behind the map name's frame (src/still_picture.c)
+#define NAME_BOX_BASE_TILE_NUM_STILL 0x286
+#define NAME_BOX_BASE_TILE (IsStillPictureUp() ? NAME_BOX_BASE_TILE_NUM_STILL : NAME_BOX_BASE_TILE_NUM)
+bool32 IsStillPictureUp(void);
+
 void PrepareNamebox(u32 tileNum);
 u32 GetNameboxWindowId(void);
 void ResetNameboxData(void);

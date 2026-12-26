@@ -48,7 +48,7 @@ static void Task_DrawFieldMessage(u8 taskId)
         u32 nameboxWinId = GetNameboxWindowId();
         DrawDialogueFrame(0, TRUE);
         if (nameboxWinId != WINDOW_NONE)
-            DrawNamebox(nameboxWinId, NAME_BOX_BASE_TILE_NUM - NAME_BOX_BASE_TILES_TOTAL, TRUE);
+            DrawNamebox(nameboxWinId, NAME_BOX_BASE_TILE - NAME_BOX_BASE_TILES_TOTAL, TRUE);
         task->tState++;
         break;
     }
@@ -139,7 +139,7 @@ static void StartTalking(void)
         Talk_End();
     else
         Talk_Begin(gStringVar4);
-    TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE_NUM);
+    TrySpawnNamebox(gStringVar4, NAME_BOX_BASE_TILE);
 }
 
 static void ExpandStringAndStartDrawFieldMessage(const u8 *str, bool32 allowSkippingDelayWithButtonPress)

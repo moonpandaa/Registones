@@ -1722,30 +1722,55 @@ const struct Tileset gTileset_RoomAtlantisHomeFar =
 
 // end of RoomAtlantisHome
 
-// Blacklist room: VictorsCastle
-const struct Tileset gTileset_VictorsCastle =
+// Blacklist room: ShipyardNight
+const struct Tileset gTileset_ShipyardNight =
 {
     .isCompressed = TRUE,
     .isSecondary = FALSE,
-    .tiles = gTilesetTiles_VictorsCastle,
-    .palettes = gTilesetPalettes_VictorsCastle,
-    .metatiles = gMetatiles_VictorsCastle,
-    .metatileAttributes = gMetatileAttributes_VictorsCastle,
-    .callback = InitTilesetAnim_VictorsCastle,
+    .tiles = gTilesetTiles_ShipyardNight,
+    .palettes = gTilesetPalettes_ShipyardNight,
+    .metatiles = gMetatiles_ShipyardNight,
+    .metatileAttributes = gMetatileAttributes_ShipyardNight,
+    .callback = InitTilesetAnim_ShipyardNight,
 };
 
-const struct Tileset gTileset_VictorsCastleFar =
+const struct Tileset gTileset_ShipyardNightFar =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_VictorsCastleFar,
-    .palettes = gTilesetPalettes_VictorsCastleFar,
-    .metatiles = gMetatiles_VictorsCastleFar,
-    .metatileAttributes = gMetatileAttributes_VictorsCastleFar,
+    .tiles = gTilesetTiles_ShipyardNightFar,
+    .palettes = gTilesetPalettes_ShipyardNightFar,
+    .metatiles = gMetatiles_ShipyardNightFar,
+    .metatileAttributes = gMetatileAttributes_ShipyardNightFar,
     .callback = NULL,
 };
 
-// end of VictorsCastle
+// end of ShipyardNight
+
+// Blacklist room: EveryChair
+const struct Tileset gTileset_EveryChair =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_EveryChair,
+    .palettes = gTilesetPalettes_EveryChair,
+    .metatiles = gMetatiles_EveryChair,
+    .metatileAttributes = gMetatileAttributes_EveryChair,
+    .callback = InitTilesetAnim_EveryChair,
+};
+
+const struct Tileset gTileset_EveryChairFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_EveryChairFar,
+    .palettes = gTilesetPalettes_EveryChairFar,
+    .metatiles = gMetatiles_EveryChairFar,
+    .metatileAttributes = gMetatileAttributes_EveryChairFar,
+    .callback = NULL,
+};
+
+// end of EveryChair
 
 // Blacklist room: ThePit
 const struct Tileset gTileset_ThePit =
@@ -1772,30 +1797,30 @@ const struct Tileset gTileset_ThePitFar =
 
 // end of ThePit
 
-// Blacklist room: ShipyardNight
-const struct Tileset gTileset_ShipyardNight =
+// Blacklist room: VictorsCastle
+const struct Tileset gTileset_VictorsCastle =
 {
     .isCompressed = TRUE,
     .isSecondary = FALSE,
-    .tiles = gTilesetTiles_ShipyardNight,
-    .palettes = gTilesetPalettes_ShipyardNight,
-    .metatiles = gMetatiles_ShipyardNight,
-    .metatileAttributes = gMetatileAttributes_ShipyardNight,
-    .callback = InitTilesetAnim_ShipyardNight,
+    .tiles = gTilesetTiles_VictorsCastle,
+    .palettes = gTilesetPalettes_VictorsCastle,
+    .metatiles = gMetatiles_VictorsCastle,
+    .metatileAttributes = gMetatileAttributes_VictorsCastle,
+    .callback = InitTilesetAnim_VictorsCastle,
 };
 
-const struct Tileset gTileset_ShipyardNightFar =
+const struct Tileset gTileset_VictorsCastleFar =
 {
     .isCompressed = TRUE,
     .isSecondary = TRUE,
-    .tiles = gTilesetTiles_ShipyardNightFar,
-    .palettes = gTilesetPalettes_ShipyardNightFar,
-    .metatiles = gMetatiles_ShipyardNightFar,
-    .metatileAttributes = gMetatileAttributes_ShipyardNightFar,
+    .tiles = gTilesetTiles_VictorsCastleFar,
+    .palettes = gTilesetPalettes_VictorsCastleFar,
+    .metatiles = gMetatiles_VictorsCastleFar,
+    .metatileAttributes = gMetatileAttributes_VictorsCastleFar,
     .callback = NULL,
 };
 
-// end of ShipyardNight
+// end of VictorsCastle
 
 // Blacklist room: QuietRooms
 const struct Tileset gTileset_QuietRooms =
@@ -1846,31 +1871,6 @@ const struct Tileset gTileset_GalaFar =
 };
 
 // end of Gala
-
-// Blacklist room: EveryChair
-const struct Tileset gTileset_EveryChair =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_EveryChair,
-    .palettes = gTilesetPalettes_EveryChair,
-    .metatiles = gMetatiles_EveryChair,
-    .metatileAttributes = gMetatileAttributes_EveryChair,
-    .callback = InitTilesetAnim_EveryChair,
-};
-
-const struct Tileset gTileset_EveryChairFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_EveryChairFar,
-    .palettes = gTilesetPalettes_EveryChairFar,
-    .metatiles = gMetatiles_EveryChairFar,
-    .metatileAttributes = gMetatileAttributes_EveryChairFar,
-    .callback = NULL,
-};
-
-// end of EveryChair
 
 const struct Tileset gTileset_LeagueRotron =
 {

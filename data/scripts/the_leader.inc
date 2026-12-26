@@ -970,7 +970,7 @@ Leader_Text_GreenAgain1:
 Leader_Text_Green2:
 	.string "She's built eleven sandcastles with one\n"
 	.string "green hand. They're all the same.\p"
-	.string "WOMAN: It's not a castle. It's a white\n"
+	.string "WOMAN: It's not a castle. It's a dark\n"
 	.string "room, with two doors.\p"
 	.string "WOMAN: I've never been there. My hand\n"
 	.string "has.\p"
@@ -978,7 +978,7 @@ Leader_Text_Green2:
 	.string "That's what I'd do, if it was up to me.$"
 
 Leader_Text_GreenAgain2:
-	.string "WOMAN: A white room, with two doors.\n"
+	.string "WOMAN: A dark room, with two doors.\n"
 	.string "Don't do as you're told.\p"
 	.string "{NARRATOR}Her hand has started on number twelve.$"
 
@@ -1212,7 +1212,7 @@ Leader_Text_WWake:
 	.string "thought that they were vitamins.\p"
 	.string "WENDY: They're not for HIM. He doesn't\n"
 	.string "take them. He SENDS them to somebody.\p"
-	.string "WENDY: Go in through the white room.\n"
+	.string "WENDY: Go in through the quiet room.\n"
 	.string "And whatever he tells you to do in\l"
 	.string "there…\p"
 	.string "{NARRATOR}She puts her hand over her mouth, as if\n"
@@ -1222,7 +1222,7 @@ Leader_Text_WWake:
 	.string "fingers.$"
 
 Leader_Text_V1:
-	.string "It's a clean white room with two doors.\p"
+	.string "It's a quiet, dark room with two doors.\p"
 	.string "VOICE: Good evening, {PLAYER}. Do come\n"
 	.string "in.\p"
 	.string "VOICE: It must be tiring, always\n"
@@ -1256,7 +1256,7 @@ Leader_Text_Obey:
 	.string "thing.\p"
 	.string "Somebody has tucked your shirt in. Your\n"
 	.string "POKéMON have had a rest.\p"
-	.string "You're in a clean white room with two\n"
+	.string "You're in a quiet, dark room with two\n"
 	.string "doors.$"
 
 Leader_Text_Obey1:
