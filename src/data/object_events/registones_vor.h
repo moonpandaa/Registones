@@ -1313,3 +1313,45 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtPicture = {
     .images = sPicTable_SchmidtPicture,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
+
+// What SCHMIDT leaves behind
+const u32 gObjectEventPic_BlueCube[] = INCGFX_U32("graphics/alpenwald/blue_cube.png", ".4bpp", "-mwidth 2 -mheight 2");
+
+static const struct SpriteFrameImage sPicTable_BlueCube[] = {
+    overworld_frame(gObjectEventPic_BlueCube, 2, 2, 0),
+    overworld_frame(gObjectEventPic_BlueCube, 2, 2, 1),
+};
+
+static const union AnimCmd sAnim_BlueCube[] =
+{
+    ANIMCMD_FRAME(0, 24),
+    ANIMCMD_FRAME(1, 24),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_BlueCube[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_BlueCube,
+    [ANIM_STD_FACE_NORTH] = sAnim_BlueCube,
+    [ANIM_STD_FACE_WEST] = sAnim_BlueCube,
+    [ANIM_STD_FACE_EAST] = sAnim_BlueCube,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueCube = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_SCHMIDT_PICTURE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_BlueCube,
+    .images = sPicTable_BlueCube,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};

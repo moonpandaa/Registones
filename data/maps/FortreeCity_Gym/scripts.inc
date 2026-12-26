@@ -20,10 +20,12 @@ FortreeCity_Gym_EventScript_InitRotatingGates::
 
 @ Registones: SCHMIDT (Red Skull). He won't battle until you bring the
 @ SPACE STONE back from the ANCIENT TOMB. After you win he tries to take
-@ it with his CUBE, shows his real face and teleports away for good.
-@ FLAG_UNUSED_0x02B hides him once he's gone.
+@ it with his CUBE, shows his real face and the CUBE takes him away for good.
+@ It stays on the floor (FLAG_CUBE_ON_THE_FLOOR), and picking it up is winning
+@ the TROPHY. FLAG_UNUSED_0x02B hides the object after that.
 FortreeCity_Gym_EventScript_Winona::
 	lock
+	goto_if_set FLAG_CUBE_ON_THE_FLOOR, FortreeCity_Gym_EventScript_PickUpCube
 	checkitem ITEM_SPACE_STONE
 	goto_if_eq VAR_RESULT, FALSE, FortreeCity_Gym_EventScript_SchmidtNotYet
 	call_if_eq VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT_PICTURE, FortreeCity_Gym_EventScript_SchmidtComesInPerson
@@ -49,6 +51,22 @@ FortreeCity_Gym_EventScript_SchmidtNotYet::
 	end
 
 FortreeCity_Gym_EventScript_WinonaDefeated::
+	call FortreeCity_Gym_EventScript_SchmidtReveal
+	release
+	end
+
+FortreeCity_Gym_Movement_StepBack:
+	walk_down
+	face_up
+	step_end
+
+FortreeCity_Gym_EventScript_PickUpCube::
+	msgbox FortreeCity_Gym_Text_CubeLiesThere, MSGBOX_DEFAULT
+	closemessage
+	playse SE_ORB
+	removeobject LOCALID_ALPENWALD_SCHMIDT
+	setflag FLAG_UNUSED_0x02B
+	clearflag FLAG_CUBE_ON_THE_FLOOR
 	additem ITEM_CUBE_SHARD
 	message FortreeCity_Gym_Text_ReceivedFeatherBadge
 	waitmessage
@@ -59,12 +77,9 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	setflag FLAG_BADGE06_GET
 	setvar VAR_0x8008, 6
 	call Common_EventScript_SetGymTrainers
-	call FortreeCity_Gym_EventScript_GiveAerialAce
-	closemessage
-	delay 30
-	call FortreeCity_Gym_EventScript_SchmidtReveal
 	setvar VAR_SCOTT_FORTREE_CALL_STEP_COUNTER, 0
 	setflag FLAG_SCOTT_CALL_FORTREE_GYM
+	call FortreeCity_Gym_EventScript_GiveAerialAce
 	release
 	end
 
@@ -96,8 +111,13 @@ FortreeCity_Gym_EventScript_SchmidtReveal::
 	fadeoutbgm 1
 	fadescreen FADE_TO_BLACK
 	special HideStillPicture
-	removeobject LOCALID_ALPENWALD_SCHMIDT
-	setflag FLAG_UNUSED_0x02B
+	setflag FLAG_CUBE_ON_THE_FLOOR
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_BLUE_CUBE
+	setvar VAR_0x8004, LOCALID_ALPENWALD_SCHMIDT
+	setvar VAR_0x8005, OBJ_EVENT_GFX_BLUE_CUBE
+	special ChangeObjectLook
+	applymovement LOCALID_PLAYER, FortreeCity_Gym_Movement_StepBack @ or your own head is in front of the CUBE
+	waitmovement 0
 	delay 30
 	fadedefaultbgm
 	fadescreen FADE_FROM_BLACK
@@ -209,8 +229,6 @@ FortreeCity_Gym_Text_GymRule:
 	.string "You will choose FIVE of yours.$"
 
 FortreeCity_Gym_Text_ExplainCubeShard:
-	.string "SCHMIDT: A CUBE SHARD. It broke off\n"
-	.string "this CUBE long, long ago.\p"
 	.string "Let a POKéMON hold it, and its FIRE\n"
 	.string "and GHOST moves burn 20% hotter.$"
 
@@ -219,8 +237,12 @@ FortreeCity_Gym_Text_SchmidtFacePutBack:
 	.string "with one finger.$"
 
 FortreeCity_Gym_Text_SchmidtMayISee:
-	.string "SCHMIDT: Now. May I see it?\p"
-	.string "The stone. Just for a moment.$"
+	.string "SCHMIDT: You came for my TROPHY. Here\n"
+	.string "it is. The CUBE.\p"
+	.string "But then you walked in here with the\n"
+	.string "one thing it was missing.\p"
+	.string "So forgive me. I'm keeping it. And I'm\n"
+	.string "taking yours.$"
 
 FortreeCity_Gym_Text_CubePulls:
 	.string "The CUBE in SCHMIDT's hand is\n"
@@ -246,8 +268,7 @@ FortreeCity_Gym_Text_SchmidtRevealed:
 	.string "takes me.$"
 
 FortreeCity_Gym_Text_SchmidtGone:
-	.string "The CUBE flashed, and SCHMIDT\n"
-	.string "was gone.\p"
+	.string "{NARRATOR}SCHMIDT is gone. His CUBE isn't.\p"
 	.string "The blue stone is still in your bag.\n"
 	.string "It's hot to the touch.$"
 
@@ -356,25 +377,29 @@ FortreeCity_Gym_Text_WinonaIntro:
 
 FortreeCity_Gym_Text_WinonaDefeat:
 	.string "… … …\p"
-	.string "Remarkable. Truly.\p"
-	.string "Take your TROPHY. You have earned it.$"
+	.string "Remarkable. Truly.$"
+
+FortreeCity_Gym_Text_CubeLiesThere:
+	.string "{NARRATOR}The CUBE is humming quietly.\n"
+	.string "It let go of SCHMIDT, and it isn't\l"
+	.string "burning you.$"
 
 FortreeCity_Gym_Text_ReceivedFeatherBadge:
-	.string "{PLAYER} won the TROPHY of SCHMIDT,\n"
-	.string "the CUBE SHARD!$"
+	.string "{PLAYER} picked up the BLUE CUBE,\n"
+	.string "the TROPHY of SCHMIDT!$"
 
 FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
-	.string "SCHMIDT: And of course, the level cap\n"
-	.string "goes up again, and POKéMON can\l"
-	.string "use FLY outside of battle.\p"
-	.string "And this, for your collection.$"
+	.string "The level cap goes up again, and\n"
+	.string "POKéMON can use FLY outside of battle.\p"
+	.string "There's something else on the carpet.\n"
+	.string "It fell out of SCHMIDT's coat.$"
 
 FortreeCity_Gym_Text_ExplainAerialAce:
-	.string "SCHMIDT: TM50 is OVERHEAT.\p"
-	.string "All of your power, at once.\n"
-	.string "Then nothing left.\p"
-	.string "A lesson in what happens when you\n"
-	.string "give everything.$"
+	.string "TM50 is OVERHEAT.\p"
+	.string "There's a note on it, in very neat\n"
+	.string "handwriting.\p"
+	.string "“All of your power, at once.\n"
+	.string "Then nothing left.”$"
 
 FortreeCity_Gym_Text_RegisteredWinona:
 	.string "Registered LEADER SCHMIDT in the\n"
@@ -415,6 +440,8 @@ FortreeCity_Gym_Text_WinonaRematchNeedTwoMons:
 
 @ Registones: SCHMIDT only sends a blue picture of himself. Once you carry the SPACE STONE he comes in person.
 FortreeCity_Gym_EventScript_WhoIsThere:
+	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_BLUE_CUBE
+	goto_if_set FLAG_CUBE_ON_THE_FLOOR, Common_EventScript_NopReturn
 	setvar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_SCHMIDT
 	goto_if_set FLAG_SCHMIDT_CAME_IN_PERSON, Common_EventScript_NopReturn
 	goto_if_set FLAG_DEFEATED_FORTREE_GYM, Common_EventScript_NopReturn

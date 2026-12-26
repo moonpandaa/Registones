@@ -741,6 +741,9 @@ gSpecials::
 	def_special ShowSchmidt
 	def_special SchmidtBurns, waitstate=1
 	def_special SchmidtGoes, waitstate=1
+	def_special ShowHollow
+	def_special DropIsFound, waitstate=1
+	def_special ClydeChanges, waitstate=1
 	def_special StandVeryStill
 	def_special TypeHisName
 	def_special IsThatMax

@@ -1685,6 +1685,7 @@
 #define FLAG_FLINT_ROSE                         (EXTRA_FLAGS_START + 0x61) // the sand took the COMMUTER and FLINT stood up
 #define FLAG_EDDY_STOOD_UP                      (EXTRA_FLAGS_START + 0x64) // out of his puddle
 #define FLAG_SCHMIDT_CAME_IN_PERSON             (EXTRA_FLAGS_START + 0x67) // no longer only his picture
+#define FLAG_CUBE_ON_THE_FLOOR                  (EXTRA_FLAGS_START + 0x68) // SCHMIDT is gone, his CUBE is still there
 #define FLAG_OTTO_CAME_DOWN                     (EXTRA_FLAGS_START + 0x66) // off his arms
 #define FLAG_ERIK_STEPPED_OUT                   (EXTRA_FLAGS_START + 0x63) // out of the dark
 #define FLAG_CAME_THROUGH_ODD_DOOR              (EXTRA_FLAGS_START + 0x65) // you stay near the ring until you go home through it

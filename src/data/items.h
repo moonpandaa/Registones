@@ -16282,7 +16282,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_CUBE_SHARD] =
     {
-        .name = ITEM_NAME("Cube Shard"),
+        .name = ITEM_NAME("Blue Cube"),
         .price = 0,
         .holdEffect = HOLD_EFFECT_CUBE_SHARD,
         .holdEffectParam = 20,

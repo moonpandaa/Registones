@@ -646,6 +646,7 @@
 #define MUS_RS_LIGHTS_OUT           703
 #define MUS_RS_FIRST_LINE           704
 #define MUS_RS_FALSE_FACE           705
+#define MUS_RS_LOVELY_DAY           706
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

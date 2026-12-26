@@ -8,6 +8,7 @@
 #include "malloc.h"
 #include "menu.h"
 #include "palette.h"
+#include "random.h"
 #include "script.h"
 #include "sound.h"
 #include "task.h"
@@ -16,6 +17,8 @@
 #include "window.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
+#include "constants/sound.h"
+#include "constants/species.h"
 
 // Registones: a painted picture that covers everything above the message box. Painted by scripts/missions/quill/stills_art.py
 // Call these two only while the screen is black.
@@ -35,8 +38,8 @@ static const u32 sMaxLights_Gfx[] = INCGFX_U32("graphics/still_pictures/max_ligh
 static const u16 sMaxLights_Pal[] = INCGFX_U16("graphics/still_pictures/max_lights.png", ".gbapal");
 static const u32 sPlainLights_Gfx[] = INCGFX_U32("graphics/still_pictures/plain_lights.png", ".4bpp.smol");
 static const u16 sPlainLights_Pal[] = INCGFX_U16("graphics/still_pictures/plain_lights.png", ".gbapal");
-static const u32 sRedDrop_Gfx[] = INCGFX_U32("graphics/still_pictures/red_drop.png", ".4bpp.smol");
-static const u16 sRedDrop_Pal[] = INCGFX_U16("graphics/still_pictures/red_drop.png", ".gbapal");
+static const u32 sHollow_Gfx[] = INCGFX_U32("graphics/still_pictures/hollow.png", ".4bpp.smol");
+static const u16 sHollow_Pal[] = INCGFX_U16("graphics/still_pictures/hollow.png", ".gbapal");
 static const u32 sRail_Gfx[] = INCGFX_U32("graphics/still_pictures/rail.png", ".4bpp.smol");
 static const u16 sRail_Pal[] = INCGFX_U16("graphics/still_pictures/rail.png", ".gbapal");
 static const u32 sRailAlone_Gfx[] = INCGFX_U32("graphics/still_pictures/rail_alone.png", ".4bpp.smol");
@@ -70,6 +73,7 @@ static const u32 sStrongholdDark_Gfx[] = INCGFX_U32("graphics/still_pictures/str
 static const u16 sStrongholdDark_Pal[] = INCGFX_U16("graphics/still_pictures/stronghold_dark.png", ".gbapal");
 static const u32 sStrongholdLit_Gfx[] = INCGFX_U32("graphics/still_pictures/stronghold_lit.png", ".4bpp.smol");
 static const u32 sSchmidtBurns_Gfx[] = INCGFX_U32("graphics/still_pictures/schmidt_burns.png", ".4bpp.smol");
+static const u32 sHollowPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/hollow_people.png", ".4bpp.smol");
 static const u32 sSerpent1_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_1.png", ".4bpp.smol");
 static const u16 sSerpent1_Pal[] = INCGFX_U16("graphics/still_pictures/serpent_1.png", ".gbapal");
 static const u32 sSerpent2_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_2.png", ".4bpp.smol");
@@ -94,7 +98,7 @@ static const struct
     {sLights_Gfx, sLights_Pal},
     {sMaxLights_Gfx, sMaxLights_Pal},
     {sPlainLights_Gfx, sPlainLights_Pal},
-    {sRedDrop_Gfx, sRedDrop_Pal},
+    {sHollow_Gfx, sHollow_Pal},
     {sRail_Gfx, sRail_Pal},
     {sRailAlone_Gfx, sRailAlone_Pal},
     {sExpoDusk_Gfx, sExpoDusk_Pal},
@@ -122,6 +126,7 @@ static EWRAM_DATA u16 sBackdrop = 0;
 static void EndBobScene(void);
 static void EndKaiserScene(void);
 static void EndSchmidtScene(void);
+static void EndHollowScene(void);
 
 bool32 IsStillPictureUp(void)
 {
@@ -135,6 +140,7 @@ void HideStillPicture(void)
     EndBobScene();
     EndKaiserScene();
     EndSchmidtScene();
+    EndHollowScene();
     SetGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
     gPlttBufferUnfaded[0] = sBackdrop;
     ClearWindowTilemap(sStillWindowId - 1);
@@ -1030,18 +1036,28 @@ void KaiserRises(void)
 
 // SCHMIDT and his CUBE after the sixth fight (picture 24, scripts/gyms/schmidt_burns.py). ShowSchmidt right after
 // ShowStillPicture. SchmidtBurns: the CUBE wakes up, his shadow on the wall is a skull, and his face comes off.
-// SchmidtGoes: the CUBE takes him, and only the face stays.
+// SchmidtGoes: the CUBE drops into his open hand, he turns blue and goes out like an old television. The CUBE and
+// the face stay.
 #define SCHMIDT_COL     10  // in tiles
 #define SCHMIDT_TOP     36
 #define SCHMIDT_BLACK   15  // the green of the banners
-#define SCHMIDT_POSES   12
+#define SCHMIDT_POSES   13
 #define SCHMIDT_SKULL   10
 #define SCHMIDT_FACE    11  // nothing but the face on the floor
-#define CUBE_X          96
-#define CUBE_Y          48
-#define BEAM_X          113
-#define BEAM_BOTTOM     99
-#define BEAM_WIDTH      30  // from the middle to each side
+#define SCHMIDT_OPEN    12  // his open hand, without the CUBE
+#define SCHMIDT_LEFT    (SCHMIDT_COL * 8)
+#define SCHMIDT_MIDDLE  114
+#define SCHMIDT_HEART   68
+#define SCHMIDT_FEET    57  // his shadow starts here
+#define CUBE_LEFT       9   // the CUBE in the figure with the skull
+#define CUBE_TOP        5
+#define CUBE_WIDTH      15
+#define CUBE_HEIGHT     14
+#define PALM_X          (-2) // from where it floats
+#define PALM_Y          9
+#define CARPET_X        (-6)
+#define CARPET_Y        43
+#define LINE_WIDTH      58  // from the middle to each side
 #define WALL_FIRST      2
 #define WALL_COUNT      3
 
@@ -1052,7 +1068,7 @@ struct SchmidtScene
     ALIGNED(4) u32 figure[SCHMIDT_POSES * FIGURE_WORDS];
 };
 
-enum { BURN_IDLE, BURN_CUBE, BURN_SHADOW, BURN_FACE, BURN_SKULL, BURN_BEAM, BURN_GONE, BURN_EMPTY, BURN_DONE };
+enum { BURN_IDLE, BURN_CUBE, BURN_SHADOW, BURN_FACE, BURN_SKULL, BURN_OPEN, BURN_ZAP, BURN_SHUT, BURN_FALL, BURN_EMPTY, BURN_DONE };
 
 static EWRAM_DATA struct SchmidtScene *sSchmidt = NULL;
 
@@ -1069,7 +1085,10 @@ static void EndSchmidtScene(void)
     u32 taskId = FindTaskIdByFunc(Task_SchmidtBurns);
 
     if (taskId != TASK_NONE)
+    {
         DestroyTask(taskId);
+        ChangeBgX(0, 0, BG_COORD_SET);
+    }
     TRY_FREE_AND_SET_NULL(sSchmidt);
 }
 
@@ -1088,32 +1107,95 @@ static void ShowSchmidtPixels(void)
     CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
 }
 
-// White in the middle, blue at the edges, and stripes that run upwards. Column by column, because this has to be quick
-static void DrawBeam(s32 middle, s32 width, s32 bottom, u32 time)
+static void DrawCube(s32 x, s32 y)
 {
+    const u8 *figure = (const u8 *)&sSchmidt->figure[SCHMIDT_SKULL * FIGURE_WORDS];
+    s32 i, j;
+
+    for (j = 0; j < CUBE_HEIGHT; j++)
+    {
+        for (i = 0; i < CUBE_WIDTH; i++)
+        {
+            u32 color = GetPixel(figure, FIGURE_SIZE / 8, CUBE_LEFT + i, CUBE_TOP + j);
+
+            if (color != 0)
+                SetPixelInside(SCHMIDT_LEFT + CUBE_LEFT + x + i, SCHMIDT_TOP + CUBE_TOP + y + j, color);
+        }
+    }
+}
+
+// A crooked line of light
+static void DrawSpark(s32 x, s32 y, s32 toX, s32 toY)
+{
+    s32 step, away = 0;
+
+    for (step = 0; step < 24; step++)
+    {
+        s32 atX = x + (toX - x) * step / 24;
+        s32 atY = y + (toY - y) * step / 24;
+
+        away += (s32)(Random() % 3) - 1;
+        SetPixelInside(atX, atY + away, 11);
+        SetPixelInside(atX + 1, atY + away, 10);
+    }
+}
+
+// His body in the blue of the CUBE, as far as "radius" from his hand
+static void DrawBlueSchmidt(s32 radius)
+{
+    static const u8 sBlue[16] = {0, 8, 8, 9, 9, 8, 9, 10, 9, 10, 11, 11, 10, 9, 11, 0};
+    const u8 *figure = (const u8 *)&sSchmidt->figure[SCHMIDT_OPEN * FIGURE_WORDS];
     u8 *pixels = GetStillPixels();
     s32 x, y;
 
-    for (x = -width; x <= width; x++)
+    for (y = 0; y < SCHMIDT_FEET; y++)
     {
-        s32 distance = width - abs(x);
-        u32 color = distance == 0 ? 8 : distance < 3 ? 9 : distance < 7 ? 10 : 11;
-        u32 stripe = distance < 3 ? color : color - 1;
-        u32 column = middle + x;
-        u32 shift = (column % 2) * 4;
-        u32 keep = 0xF0 >> shift;
-        u32 phase = ((x + BEAM_WIDTH) * 37 + time * 7) % 29;
-        u8 *pixel = &pixels[column / 8 * TILE_SIZE_4BPP + (column % 8) / 2];
-
-        for (y = 0; y < bottom; y++)
+        for (x = 0; x < FIGURE_SIZE; x++)
         {
-            *pixel = (*pixel & keep) | ((phase < 6 ? stripe : color) << shift);
-            pixel += 4;
-            if (y % 8 == 7)
-                pixel += (STILL_WIDTH - 1) * TILE_SIZE_4BPP;
-            if (++phase == 29)
-                phase = 0;
+            u32 color = GetPixel(figure, FIGURE_SIZE / 8, x, y);
+
+            if (color != 0 && (x - 14) * (x - 14) + (y - 24) * (y - 24) < radius * radius)
+                SetPixel(pixels, SCHMIDT_LEFT + x, SCHMIDT_TOP + y, sBlue[color]);
         }
+    }
+}
+
+// The same body squeezed together from above and below, nothing but light
+static void DrawSqueezedSchmidt(s32 height, s32 width)
+{
+    const u8 *figure = (const u8 *)&sSchmidt->figure[SCHMIDT_OPEN * FIGURE_WORDS];
+    u8 *pixels = GetStillPixels();
+    s32 x, y;
+
+    for (y = 0; y < height; y++)
+    {
+        for (x = 0; x < width; x++)
+        {
+            u32 color = GetPixel(figure, FIGURE_SIZE / 8, x * FIGURE_SIZE / width, y * SCHMIDT_FEET / height);
+
+            if (color != 0)
+                SetPixel(pixels, SCHMIDT_MIDDLE - width / 2 + x, SCHMIDT_HEART - height / 2 + y, color == SCHMIDT_BLACK ? 10 : 11);
+        }
+    }
+}
+
+static void DrawShine(s32 width, s32 height)
+{
+    s32 i, j;
+
+    for (i = -width; i <= width; i++)
+    {
+        s32 thick = abs(i) * 3 < width ? 1 : 0;
+
+        for (j = -thick; j <= thick; j++)
+            SetPixelInside(SCHMIDT_MIDDLE + i, SCHMIDT_HEART + j, abs(i) * 3 < width * 2 ? 11 : 10);
+    }
+    for (i = -height; i <= height; i++)
+    {
+        s32 thick = abs(i) * 3 < height ? 1 : 0;
+
+        for (j = -thick; j <= thick; j++)
+            SetPixelInside(SCHMIDT_MIDDLE + j, SCHMIDT_HEART + i, abs(i) * 3 < height * 2 ? 11 : 10);
     }
 }
 
@@ -1130,7 +1212,7 @@ static void Task_SchmidtBurns(u8 taskId)
     tTimer++;
     tClock++;
     // the light of the CUBE is never quite still
-    if (!gPaletteFade.active && tClock % 3 == 0 && tState < BURN_GONE)
+    if (!gPaletteFade.active && tClock % 3 == 0 && tState < BURN_FALL)
         BlendPalette(palette + WALL_FIRST, WALL_COUNT, 3 - Cos((tClock * 5) & 0xFF, 3), RGB(12, 20, 31));
 
     switch (tState)
@@ -1190,35 +1272,101 @@ static void Task_SchmidtBurns(u8 taskId)
         tState = BURN_IDLE;
         ScriptContext_Enable();
         break;
-    case BURN_BEAM:
+    case BURN_OPEN: // he opens his fingers, and it drops
         if (tTimer == 1)
-            PlaySE(SE_M_HYPER_BEAM2);
-        if (tTimer % 3 == 0)
         {
-            s32 width = min(1 + tTimer * tTimer / 90, BEAM_WIDTH);
-
-            DrawSchmidt(TRUE, SCHMIDT_SKULL);
-            // out of the CUBE first, then over all of him
-            DrawBeam(CUBE_X + (BEAM_X - CUBE_X) * width / BEAM_WIDTH, width, CUBE_Y + (BEAM_BOTTOM - CUBE_Y) * width / BEAM_WIDTH, tTimer);
-            ShowSchmidtPixels();
+            DrawSchmidt(TRUE, SCHMIDT_OPEN);
+            DrawFigure(GetStillPixels(), &sSchmidt->figure[SCHMIDT_FACE * FIGURE_WORDS], SCHMIDT_COL, SCHMIDT_TOP, SCHMIDT_BLACK);
+            CpuFastCopy(GetStillPixels(), sSchmidt->lit, STILL_BYTES); // from here on he stands there like this
         }
-        if (tTimer < 90)
+        if (tTimer % 2 == 1)
+        {
+            s32 fall = max(tTimer - 70, 0);
+
+            fall = min(fall * fall / 10, PALM_Y);
+            CpuFastCopy(sSchmidt->lit, GetStillPixels(), STILL_BYTES);
+            DrawCube(PALM_X * fall / PALM_Y, tTimer < 70 ? -(Sin(tTimer * 4 & 0xFF, 2)) : fall);
+            ShowSchmidtPixels();
+            if (fall == PALM_Y && tStep == 0)
+            {
+                tStep = 1;
+                PlayStoneChime(-600);
+            }
+        }
+        if (tTimer < 110)
             break;
-        BlendPalette(palette, 16, 16, RGB_WHITE);
         tState++, tTimer = 0;
         break;
-    case BURN_GONE:
-        if (tTimer % 3 == 0)
+    case BURN_ZAP:
+        if (tTimer == 1)
+            PlaySE(SE_M_THUNDERBOLT);
+        if (tTimer == 60)
+            PlaySE(SE_M_THUNDERBOLT2);
+        if (tTimer % 4 == 0)
         {
-            DrawSchmidt(FALSE, SCHMIDT_FACE);
-            if (tTimer < BEAM_WIDTH * 2)
-                DrawBeam(BEAM_X, BEAM_WIDTH - tTimer / 2, BEAM_BOTTOM, tTimer);
+            u32 i;
+
+            CpuFastCopy(sSchmidt->lit, GetStillPixels(), STILL_BYTES);
+            DrawBlueSchmidt(tTimer);
+            DrawCube(PALM_X, PALM_Y);
+            for (i = 0; i < 3; i++)
+                DrawSpark(SCHMIDT_LEFT + 14, SCHMIDT_TOP + 22, SCHMIDT_LEFT + 18 + Random() % 36, SCHMIDT_TOP + 2 + Random() % 52);
             ShowSchmidtPixels();
         }
-        BlendPalette(palette, 16, 16 - min(tTimer / 2, 16), RGB_WHITE);
-        if (tTimer < BEAM_WIDTH * 2 + 3)
+        ChangeBgX(0, (tTimer % 4 < 2 ? 1 : -1) * 256, BG_COORD_SET);
+        if (tTimer < 100)
             break;
-        PlayTowerThump(-300);
+        ChangeBgX(0, 0, BG_COORD_SET);
+        // the hall without him
+        DecompressDataWithHeaderWram(sStrongholdLit_Gfx, sSchmidt->lit);
+        PlaySE(SE_M_TELEPORT);
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case BURN_SHUT: // the picture falls together to a line, the line to a star, and the star goes out
+        if (tTimer < 2)
+            break;
+        tTimer = 0;
+        tStep++;
+        CpuFastCopy(tStep <= 8 ? sSchmidt->lit : sSchmidt->dark, GetStillPixels(), STILL_BYTES);
+        DrawFigure(GetStillPixels(), &sSchmidt->figure[SCHMIDT_FACE * FIGURE_WORDS], SCHMIDT_COL, SCHMIDT_TOP, SCHMIDT_BLACK);
+        if (tStep <= 8)
+            DrawSqueezedSchmidt(SCHMIDT_FEET - tStep * 6 - tStep / 2, FIGURE_SIZE + tStep * 4);
+        else if (tStep <= 18)
+            DrawShine(LINE_WIDTH - (tStep - 9) * 6, 1);
+        else if (tStep <= 23)
+            DrawShine(4 + (tStep - 18) * 3, 4 + (tStep - 18) * 5);
+        else if (tStep <= 32)
+            DrawShine((33 - tStep) * 2, (33 - tStep) * 3);
+        DrawCube(PALM_X, PALM_Y);
+        ShowSchmidtPixels();
+        if (tStep == 19)
+            PlaySE(SE_M_DETECT);
+        if (tStep < 46)
+            break;
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case BURN_FALL:
+        if (tTimer % 2 == 0)
+        {
+            static const u8 sBounces[] = {0, 5, 8, 9, 8, 5, 0, 2, 3, 2, 0};
+            s32 time = tTimer / 2;
+            s32 down = PALM_Y + time * time / 2;
+
+            if (down >= CARPET_Y)
+            {
+                if (tStep == 0 || tStep == 6 || tStep == 10)
+                    PlayStoneChime(-300 - tStep * 40);
+                down = CARPET_Y - sBounces[tStep];
+                if (tStep < ARRAY_COUNT(sBounces) - 1)
+                    tStep++;
+            }
+            CpuFastCopy(sSchmidt->dark, GetStillPixels(), STILL_BYTES);
+            DrawFigure(GetStillPixels(), &sSchmidt->figure[SCHMIDT_FACE * FIGURE_WORDS], SCHMIDT_COL, SCHMIDT_TOP, SCHMIDT_BLACK);
+            DrawCube(PALM_X + (CARPET_X - PALM_X) * (down - PALM_Y) / (CARPET_Y - PALM_Y), down);
+            ShowSchmidtPixels();
+        }
+        if (tTimer < 60)
+            break;
         tState++, tTimer = 0;
         break;
     case BURN_EMPTY:
@@ -1263,7 +1411,358 @@ void SchmidtBurns(void)
 
 void SchmidtGoes(void)
 {
-    StartSchmidtPart(BURN_BEAM);
+    StartSchmidtPart(BURN_OPEN);
+}
+
+#undef tState
+#undef tTimer
+#undef tStep
+#undef tClock
+
+// ULKA HOLLOW (picture 5, scripts/missions/last/hollow.py). ShowHollow right after ShowStillPicture, with VAR_0x8005:
+// 0 = the last drop of VILE on its own, and DropIsFound lets somebody walk up to it. 1 = CLYDE and the drop,
+// and ClydeChanges turns him into HEMORAGE.
+#define HOLLOW_COL      11  // in tiles
+#define HOLLOW_LEFT     (HOLLOW_COL * 8)
+#define HOLLOW_TOP      36
+#define HOLLOW_BLACK    7   // the blue of the lake
+#define DROP_SIZE       32
+#define DROP_TOP        68
+#define DROP_LEFT       56
+#define DROP_AT_BOOTS   100
+#define CHEST_X         32
+#define CHEST_Y         28
+#define FIGURE_FAR      56  // from his chest to the end of the claw
+#define FOUND_FROM      8   // tiles to the right, in the dark
+
+struct HollowScene
+{
+    ALIGNED(4) u8 cave[STILL_BYTES];
+    ALIGNED(4) u32 figure[6 * FIGURE_WORDS];
+};
+
+enum
+{
+    HOLLOW_CRAWL, HOLLOW_FOUND, HOLLOW_FOUND_STAND, HOLLOW_FOUND_STAYS,
+    HOLLOW_WAIT, HOLLOW_LEAP, HOLLOW_CLIMB, HOLLOW_HEARTBEAT, HOLLOW_BURST, HOLLOW_RED, HOLLOW_ROAR, HOLLOW_STAYS
+};
+enum { CLYDE_HIMSELF, CLYDE_COVERED, HEMORAGE_BLACK, HEMORAGE_RED, HEMORAGE_CLAW, THE_DROP };
+enum { DROP_ROUND, DROP_FLAT, DROP_TALL, DROP_LEAPS };
+
+static EWRAM_DATA struct HollowScene *sHollow = NULL;
+
+static const u8 sDropCrawl[] = {DROP_ROUND, DROP_FLAT, DROP_ROUND, DROP_TALL};
+static const u8 sGooEdge[] = {0, 2, 5, 3, 1, 4, 7, 4, 2, 0, 3, 6, 2, 1, 5, 2};
+
+static void Task_Hollow(u8 taskId);
+
+static void EndHollowScene(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_Hollow);
+
+    if (taskId != TASK_NONE)
+    {
+        DestroyTask(taskId);
+        ChangeBgX(0, 0, BG_COORD_SET);
+    }
+    TRY_FREE_AND_SET_NULL(sHollow);
+}
+
+static void DrawCave(void)
+{
+    CpuFastCopy(sHollow->cave, GetStillPixels(), STILL_BYTES);
+}
+
+static void ShowCave(void)
+{
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+static void DrawHollowFigure(u32 col, u32 pose)
+{
+    DrawFigure(GetStillPixels(), &sHollow->figure[pose * FIGURE_WORDS], col, HOLLOW_TOP, HOLLOW_BLACK);
+}
+
+static void DrawDrop(s32 left, s32 top, u32 look)
+{
+    const u8 *drop = (const u8 *)&sHollow->figure[THE_DROP * FIGURE_WORDS];
+    u32 x, y;
+
+    for (y = 0; y < DROP_SIZE; y++)
+    {
+        for (x = 0; x < DROP_SIZE; x++)
+        {
+            u32 color = GetPixel(drop, FIGURE_SIZE / 8, x + look % 2 * DROP_SIZE, y + look / 2 * DROP_SIZE);
+
+            if (color != 0)
+                SetPixelInside(left + x, top + y, color == HOLLOW_BLACK ? 0 : color);
+        }
+    }
+}
+
+// Somebody of whom you only see the outline
+static void DrawStranger(u32 col)
+{
+    const u8 *figure = (const u8 *)sHollow->figure;
+    u8 *pixels = GetStillPixels();
+    u32 x, y;
+
+    for (y = 0; y < FIGURE_SIZE; y++)
+    {
+        for (x = 0; x < FIGURE_SIZE; x++)
+        {
+            if (GetPixel(figure, FIGURE_SIZE / 8, x, y) != 0)
+                SetPixel(pixels, col * 8 + x, HOLLOW_TOP + y, 0);
+        }
+    }
+}
+
+// The new pose has come up from the boots as far as "height"
+static void DrawClimbing(s32 height)
+{
+    const u8 *figure = (const u8 *)sHollow->figure;
+    u8 *pixels = GetStillPixels();
+    s32 x, y;
+
+    for (y = 0; y < FIGURE_SIZE; y++)
+    {
+        for (x = 0; x < FIGURE_SIZE; x++)
+        {
+            u32 pose = FIGURE_SIZE - y < height + sGooEdge[x / 2 % ARRAY_COUNT(sGooEdge)] ? CLYDE_COVERED : CLYDE_HIMSELF;
+            u32 color = GetPixel(figure, FIGURE_SIZE / 8, x, pose * FIGURE_SIZE + y);
+
+            if (color != 0)
+                SetPixel(pixels, HOLLOW_LEFT + x, HOLLOW_TOP + y, color == HOLLOW_BLACK ? 0 : color);
+        }
+    }
+}
+
+// The new pose spreads from his chest
+static void DrawSpreading(u32 from, u32 to, s32 radius)
+{
+    const u8 *figure = (const u8 *)sHollow->figure;
+    u8 *pixels = GetStillPixels();
+    s32 x, y;
+
+    for (y = 0; y < FIGURE_SIZE; y++)
+    {
+        for (x = 0; x < FIGURE_SIZE; x++)
+        {
+            s32 reach = radius + sGooEdge[(x + y) / 2 % ARRAY_COUNT(sGooEdge)];
+            u32 pose = (x - CHEST_X) * (x - CHEST_X) + (y - CHEST_Y) * (y - CHEST_Y) < reach * reach ? to : from;
+            u32 color = GetPixel(figure, FIGURE_SIZE / 8, x, pose * FIGURE_SIZE + y);
+
+            if (color != 0)
+                SetPixel(pixels, HOLLOW_LEFT + x, HOLLOW_TOP + y, color == HOLLOW_BLACK ? 0 : color);
+        }
+    }
+}
+
+// Only the cave and the lake, not the moon and not him
+static void ReddenCave(u32 amount)
+{
+    u32 palette = BG_PLTT_ID(STILL_PALETTE);
+
+    BlendPalette(palette + 1, 5, amount, RGB(20, 1, 4));
+    BlendPalette(palette + HOLLOW_BLACK, 1, amount, RGB(20, 1, 4));
+    BlendPalette(palette + 15, 1, amount, RGB(20, 1, 4));
+}
+
+static void ShakeStill(u32 time, s32 strength)
+{
+    ChangeBgX(0, (time % 4 < 2 ? strength : -strength) * 256, BG_COORD_SET);
+}
+
+#define tState data[0]
+#define tTimer data[1]
+#define tStep  data[2]
+#define tClock data[3]
+
+static void Task_Hollow(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tTimer++;
+    tClock++;
+    switch (tState)
+    {
+    case HOLLOW_CRAWL: // to the right, a little at a time, until somebody finds it
+        if (tTimer < 14)
+            break;
+        tTimer = 0;
+        tStep++;
+        DrawCave();
+        DrawDrop(min(tStep, DROP_LEFT), DROP_TOP, sDropCrawl[tStep % ARRAY_COUNT(sDropCrawl)]);
+        ShowCave();
+        break;
+    case HOLLOW_FOUND:
+        if (tTimer < 24)
+            break;
+        tTimer = 0;
+        DrawCave();
+        DrawDrop(DROP_LEFT, DROP_TOP, DROP_ROUND);
+        DrawStranger(HOLLOW_COL + FOUND_FROM - tStep);
+        ShowCave();
+        PlaySternFootstep(150 + tStep * 12);
+        if (++tStep > FOUND_FROM)
+            tState++;
+        break;
+    case HOLLOW_FOUND_STAND:
+        if (tTimer == 40)
+        {
+            // it looks up
+            DrawCave();
+            DrawDrop(DROP_LEFT, DROP_TOP, DROP_TALL);
+            DrawStranger(HOLLOW_COL);
+            ShowCave();
+        }
+        if (tTimer < 80)
+            break;
+        tState++;
+        ScriptContext_Enable();
+        break;
+    case HOLLOW_WAIT:
+        if (tTimer < 50)
+            break;
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case HOLLOW_LEAP:
+        if (tTimer < 5)
+            break;
+        tTimer = 0;
+        tStep++;
+        DrawCave();
+        DrawHollowFigure(HOLLOW_COL, CLYDE_HIMSELF);
+        if (tStep <= 6)
+            DrawDrop(DROP_LEFT + tStep, DROP_TOP, tStep < 4 ? DROP_FLAT : DROP_TALL);
+        else if (tStep <= 16)
+            DrawDrop(DROP_LEFT + 6 + (tStep - 6) * (DROP_AT_BOOTS - DROP_LEFT - 6) / 10, DROP_TOP - Sin((tStep - 6) * 128 / 10, 26), DROP_LEAPS);
+        ShowCave();
+        if (tStep == 7)
+            PlaySE(SE_M_BUBBLE3);
+        if (tStep < 17)
+            break;
+        PlaySE(SE_M_ACID_ARMOR);
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case HOLLOW_CLIMB:
+        if (tTimer < 5)
+            break;
+        tTimer = 0;
+        tStep += 2;
+        DrawCave();
+        DrawClimbing(tStep);
+        ShowCave();
+        if (tStep % 16 == 8)
+            PlaySE(SE_M_BUBBLE);
+        if (tStep < FIGURE_SIZE)
+            break;
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case HOLLOW_HEARTBEAT: // quicker and quicker, and every beat is a little redder
+        ReddenCave(max(4 + tStep - tTimer / 3, 0));
+        if (tTimer < 60 - tStep * 7)
+            break;
+        tTimer = 0;
+        PlayTowerThump(-600 + tStep * 40);
+        if (++tStep < 8)
+            break;
+        PlaySE(SE_M_EXPLOSION);
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case HOLLOW_BURST:
+        ShakeStill(tTimer, 2);
+        ReddenCave(max(11 - tTimer / 3, 0));
+        if (tTimer % 4 != 0)
+            break;
+        tStep += 6;
+        DrawCave();
+        DrawSpreading(CLYDE_COVERED, HEMORAGE_BLACK, tStep);
+        ShowCave();
+        if (tStep < FIGURE_FAR)
+            break;
+        ChangeBgX(0, 0, BG_COORD_SET);
+        tState++, tTimer = -50, tStep = 0;
+        break;
+    case HOLLOW_RED:
+        if (tTimer < 4)
+            break;
+        tTimer = 0;
+        tStep += 2;
+        DrawCave();
+        DrawSpreading(HEMORAGE_BLACK, HEMORAGE_RED, tStep);
+        ShowCave();
+        ReddenCave(min(tStep / 5, 9));
+        if (tStep < FIGURE_FAR)
+            break;
+        tState++, tTimer = -20;
+        break;
+    case HOLLOW_ROAR:
+        if (tTimer == 1)
+            PlayCry_ByMode(SPECIES_EXPLOUD, 0, CRY_MODE_ROAR_1);
+        if (tTimer > 0 && tTimer % 8 == 0 && tTimer <= 80)
+        {
+            DrawCave();
+            DrawHollowFigure(HOLLOW_COL, tTimer % 16 == 0 ? HEMORAGE_RED : HEMORAGE_CLAW);
+            ShowCave();
+        }
+        if (tTimer > 0 && tTimer < 70)
+            ShakeStill(tTimer, 70 / 10 - tTimer / 10);
+        if (tTimer < 110)
+            break;
+        ChangeBgX(0, 0, BG_COORD_SET);
+        tState++, tTimer = 0;
+        ScriptContext_Enable();
+        break;
+    }
+}
+
+// Right after ShowStillPicture, while the screen is still black
+void ShowHollow(void)
+{
+    u32 taskId;
+
+    sHollow = Alloc(sizeof(*sHollow));
+    if (sHollow == NULL)
+        return;
+    CpuFastCopy(GetStillPixels(), sHollow->cave, STILL_BYTES);
+    DecompressDataWithHeaderWram(sHollowPeople_Gfx, sHollow->figure);
+    taskId = CreateTask(Task_Hollow, 0);
+    if (gSpecialVar_0x8005 == 0)
+    {
+        DrawDrop(0, DROP_TOP, DROP_ROUND);
+    }
+    else
+    {
+        DrawHollowFigure(HOLLOW_COL, CLYDE_HIMSELF);
+        DrawDrop(DROP_LEFT, DROP_TOP, DROP_ROUND);
+        gTasks[taskId].tState = HOLLOW_STAYS;
+    }
+    ShowCave();
+}
+
+static void StartHollowPart(u32 state)
+{
+    u32 taskId = FindTaskIdByFunc(Task_Hollow);
+
+    if (taskId == TASK_NONE) // there was no room for the scene: a moment in the empty cave
+        taskId = CreateTask(Task_Hollow, 0), state = HOLLOW_ROAR;
+    gTasks[taskId].tState = state;
+    gTasks[taskId].tTimer = 0;
+    gTasks[taskId].tStep = 0;
+    if (sHollow == NULL)
+        gTasks[taskId].tTimer = 100;
+}
+
+// both need waitstate
+void DropIsFound(void)
+{
+    StartHollowPart(HOLLOW_FOUND);
+}
+
+void ClydeChanges(void)
+{
+    StartHollowPart(HOLLOW_WAIT);
 }
 
 #undef tState

@@ -1046,16 +1046,20 @@ SixQuest_EventScript_NormanFalls::
 	fadescreen FADE_TO_BLACK
 	setvar VAR_0x8004, 5
 	special ShowStillPicture
+	setvar VAR_0x8005, 0
+	special ShowHollow
+	playbgm MUS_RS_LOVELY_DAY, FALSE
 	fadescreen FADE_FROM_BLACK
 	delay 40
 	playse SE_M_BUBBLE3
 	msgbox SixQuest_Text_Cave1, MSGBOX_DEFAULT
 	closemessage
-	delay 60
-	playse SE_EXIT
+	delay 40
+	special DropIsFound
 	msgbox SixQuest_Text_Cave2, MSGBOX_DEFAULT
 	closemessage
 	delay 60
+	fadeoutbgm 1
 	fadescreen FADE_TO_BLACK
 	special HideStillPicture
 	warp MAP_MAUVILLE_CITY, 32, 15

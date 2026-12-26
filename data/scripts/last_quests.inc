@@ -347,33 +347,27 @@ LastQuests_EventScript_UlkaEddy::
 	msgbox LastQuests_Text_Ulka5, MSGBOX_DEFAULT
 	closemessage
 	delay 40
-	playse SE_M_TOXIC
-	msgbox LastQuests_Text_Ulka6, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	playbgm MUS_RS_LOVELY_DAY, FALSE
+	setvar VAR_0x8004, 5
+	special ShowStillPicture
+	setvar VAR_0x8005, 1
+	special ShowHollow
+	fadescreen FADE_FROM_BLACK
+	special ClydeChanges
+	msgbox LastQuests_Text_Ulka7, MSGBOX_DEFAULT
 	closemessage
-	setvar VAR_0x8004, 1
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 8
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
-	playse SE_M_ACID_ARMOR
-	fadescreenspeed FADE_TO_WHITE, 0
-	fadescreenspeed FADE_FROM_WHITE, 0
+	delay 20
+	fadeoutbgm 0
+	fadescreen FADE_TO_BLACK
+	special HideStillPicture
 	setvar VAR_0x8004, LOCALID_ULKA_CLYDE
 	setvar VAR_0x8005, OBJ_EVENT_GFX_CARNAGE
 	special ChangeObjectLook
 	applymovement LOCALID_ULKA_CLYDE, Common_Movement_FaceDown
 	waitmovement 0
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 14
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
 	playbgm MUS_RS_VS_SIX, FALSE
-	delay 30
-	msgbox LastQuests_Text_Ulka7, MSGBOX_DEFAULT
-	closemessage
+	fadescreen FADE_FROM_BLACK
 	applymovement LOCALID_ULKA_EDDY, LastQuests_Movement_StepBack
 	waitmovement 0
 	delay 20
@@ -923,10 +917,6 @@ LastQuests_Text_Ulka4:
 LastQuests_Text_Ulka5:
 	.string "CLYDE: It didn't have a name yet. So we\n"
 	.string "picked one. Do you want to hear it?$"
-
-LastQuests_Text_Ulka6:
-	.string "It climbs him from the boots up, and it\n"
-	.string "isn't black any more.$"
 
 LastQuests_Text_Ulka7:
 	.string "HEMORAGE: {HUGE}HEMORAGE!\p"
