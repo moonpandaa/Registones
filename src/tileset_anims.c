@@ -1139,6 +1139,24 @@ void InitTilesetAnim_RoomSchmidt(void)
 }
 // end of RoomSchmidt
 
+// Blacklist room: RoomCitadelHall
+static const u16 sBlacklistRoomFrames_RoomCitadelHall[] = INCGFX_U16("data/tilesets/primary/room_citadel_hall/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomCitadelHall(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomCitadelHall, 49, 2, 20);
+}
+// end of RoomCitadelHall
+
+// Blacklist room: RoomCitadelWalk
+static const u16 sBlacklistRoomFrames_RoomCitadelWalk[] = INCGFX_U16("data/tilesets/primary/room_citadel_walk/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomCitadelWalk(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomCitadelWalk, 135, 2, 20);
+}
+// end of RoomCitadelWalk
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

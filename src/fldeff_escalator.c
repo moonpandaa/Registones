@@ -5,6 +5,7 @@
 #include "fldeff.h"
 #include "task.h"
 #include "constants/metatile_labels.h"
+#include "tilesets.h"
 
 static EWRAM_DATA u8 sEscalatorAnim_TaskId = 0;
 
@@ -119,6 +120,10 @@ static void SetEscalatorMetatile(u8 taskId, const s16 *metatileIds, u16 metatile
     s16 transitionStage = gTasks[taskId].tTransitionStage;
     s16 i;
     s16 j;
+
+    // The CITADEL's entrance hall is a painted picture, its stairs stand still
+    if (gMapHeader.mapLayout->primaryTileset == &gTileset_RoomCitadelGate)
+        return;
 
     // Check all the escalator sections and only progress the selected one to the next stage
     if (!gTasks[taskId].tGoingUp)

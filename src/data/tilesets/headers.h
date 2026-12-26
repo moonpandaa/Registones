@@ -1769,6 +1769,81 @@ const struct Tileset gTileset_RoomSchmidtFar =
 
 // end of RoomSchmidt
 
+// Blacklist room: RoomCitadelHall
+const struct Tileset gTileset_RoomCitadelHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomCitadelHall,
+    .palettes = gTilesetPalettes_RoomCitadelHall,
+    .metatiles = gMetatiles_RoomCitadelHall,
+    .metatileAttributes = gMetatileAttributes_RoomCitadelHall,
+    .callback = InitTilesetAnim_RoomCitadelHall,
+};
+
+const struct Tileset gTileset_RoomCitadelHallFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCitadelHallFar,
+    .palettes = gTilesetPalettes_RoomCitadelHallFar,
+    .metatiles = gMetatiles_RoomCitadelHallFar,
+    .metatileAttributes = gMetatileAttributes_RoomCitadelHallFar,
+    .callback = NULL,
+};
+
+// end of RoomCitadelHall
+
+// Blacklist room: RoomCitadelWalk
+const struct Tileset gTileset_RoomCitadelWalk =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomCitadelWalk,
+    .palettes = gTilesetPalettes_RoomCitadelWalk,
+    .metatiles = gMetatiles_RoomCitadelWalk,
+    .metatileAttributes = gMetatileAttributes_RoomCitadelWalk,
+    .callback = InitTilesetAnim_RoomCitadelWalk,
+};
+
+const struct Tileset gTileset_RoomCitadelWalkFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCitadelWalkFar,
+    .palettes = gTilesetPalettes_RoomCitadelWalkFar,
+    .metatiles = gMetatiles_RoomCitadelWalkFar,
+    .metatileAttributes = gMetatileAttributes_RoomCitadelWalkFar,
+    .callback = NULL,
+};
+
+// end of RoomCitadelWalk
+
+// Blacklist room: RoomCitadelGate
+const struct Tileset gTileset_RoomCitadelGate =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomCitadelGate,
+    .palettes = gTilesetPalettes_RoomCitadelGate,
+    .metatiles = gMetatiles_RoomCitadelGate,
+    .metatileAttributes = gMetatileAttributes_RoomCitadelGate,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_RoomCitadelGateFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomCitadelGateFar,
+    .palettes = gTilesetPalettes_RoomCitadelGateFar,
+    .metatiles = gMetatiles_RoomCitadelGateFar,
+    .metatileAttributes = gMetatileAttributes_RoomCitadelGateFar,
+    .callback = NULL,
+};
+
+// end of RoomCitadelGate
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

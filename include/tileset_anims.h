@@ -119,6 +119,14 @@ void InitTilesetAnim_RoomFlint(void);
 void InitTilesetAnim_RoomSchmidt(void);
 // end of RoomSchmidt
 
+// Blacklist room: RoomCitadelHall
+void InitTilesetAnim_RoomCitadelHall(void);
+// end of RoomCitadelHall
+
+// Blacklist room: RoomCitadelWalk
+void InitTilesetAnim_RoomCitadelWalk(void);
+// end of RoomCitadelWalk
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

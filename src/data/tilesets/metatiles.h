@@ -523,6 +523,33 @@ const u16 gMetatileAttributes_RoomSchmidtFar[] = INCBIN_U16("data/tilesets/secon
 
 // end of RoomSchmidt
 
+// Blacklist room: RoomCitadelHall
+const u16 gMetatiles_RoomCitadelHall[] = INCBIN_U16("data/tilesets/primary/room_citadel_hall/metatiles.bin");
+const u16 gMetatileAttributes_RoomCitadelHall[] = INCBIN_U16("data/tilesets/primary/room_citadel_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCitadelHallFar[] = INCBIN_U16("data/tilesets/secondary/room_citadel_hall/metatiles.bin");
+const u16 gMetatileAttributes_RoomCitadelHallFar[] = INCBIN_U16("data/tilesets/secondary/room_citadel_hall/metatile_attributes.bin");
+
+// end of RoomCitadelHall
+
+// Blacklist room: RoomCitadelWalk
+const u16 gMetatiles_RoomCitadelWalk[] = INCBIN_U16("data/tilesets/primary/room_citadel_walk/metatiles.bin");
+const u16 gMetatileAttributes_RoomCitadelWalk[] = INCBIN_U16("data/tilesets/primary/room_citadel_walk/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCitadelWalkFar[] = INCBIN_U16("data/tilesets/secondary/room_citadel_walk/metatiles.bin");
+const u16 gMetatileAttributes_RoomCitadelWalkFar[] = INCBIN_U16("data/tilesets/secondary/room_citadel_walk/metatile_attributes.bin");
+
+// end of RoomCitadelWalk
+
+// Blacklist room: RoomCitadelGate
+const u16 gMetatiles_RoomCitadelGate[] = INCBIN_U16("data/tilesets/primary/room_citadel_gate/metatiles.bin");
+const u16 gMetatileAttributes_RoomCitadelGate[] = INCBIN_U16("data/tilesets/primary/room_citadel_gate/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomCitadelGateFar[] = INCBIN_U16("data/tilesets/secondary/room_citadel_gate/metatiles.bin");
+const u16 gMetatileAttributes_RoomCitadelGateFar[] = INCBIN_U16("data/tilesets/secondary/room_citadel_gate/metatile_attributes.bin");
+
+// end of RoomCitadelGate
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 

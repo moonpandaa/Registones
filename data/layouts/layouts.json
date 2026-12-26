@@ -1271,8 +1271,8 @@
       "name": "EverGrandeCity_ShortHall_Layout",
       "width": 11,
       "height": 13,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
+      "primary_tileset": "gTileset_RoomCitadelHall",
+      "secondary_tileset": "gTileset_RoomCitadelHallFar",
       "border_filepath": "data/layouts/EverGrandeCity_ShortHall/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_ShortHall/map.bin",
       "layout_version": "emerald"
@@ -2965,8 +2965,8 @@
       "name": "EverGrandeCity_PokemonLeague_1F_Layout",
       "width": 19,
       "height": 12,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_PokemonCenter",
+      "primary_tileset": "gTileset_RoomCitadelGate",
+      "secondary_tileset": "gTileset_RoomCitadelGateFar",
       "border_filepath": "data/layouts/EverGrandeCity_PokemonLeague_1F/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_PokemonLeague_1F/map.bin",
       "layout_version": "emerald"
@@ -3460,8 +3460,8 @@
       "name": "EverGrandeCity_Hall4_Layout",
       "width": 11,
       "height": 34,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_EliteFour",
+      "primary_tileset": "gTileset_RoomCitadelWalk",
+      "secondary_tileset": "gTileset_RoomCitadelWalkFar",
       "border_filepath": "data/layouts/EverGrandeCity_Hall4/border.bin",
       "blockdata_filepath": "data/layouts/EverGrandeCity_Hall4/map.bin",
       "layout_version": "emerald"

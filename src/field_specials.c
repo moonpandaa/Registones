@@ -1194,9 +1194,18 @@ static void PCTurnOnEffect(struct Task *task)
     task->tTimer++;
 }
 
+// The CITADEL's entrance hall is one painted picture without the blocks of a PC that turns on and off
+static bool32 IsPictureRoom(void)
+{
+    return gMapHeader.mapLayout->primaryTileset == &gTileset_RoomCitadelGate;
+}
+
 static void PCTurnOnEffect_SetMetatile(s16 isScreenOn, s8 dx, s8 dy)
 {
     u16 metatileId = 0;
+
+    if (IsPictureRoom())
+        return;
     if (isScreenOn)
     {
         // Screen is on, set it off
@@ -1239,7 +1248,7 @@ static void PCTurnOffEffect(void)
     // Get where the PC should be, depending on where the player is looking.
     enum Direction playerDirection = GetPlayerFacingDirection();
 
-    if (IsPlayerInFrontOfPC() == FALSE)
+    if (IsPlayerInFrontOfPC() == FALSE || IsPictureRoom())
         return;
     switch (playerDirection)
     {
