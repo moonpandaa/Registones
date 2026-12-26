@@ -697,6 +697,76 @@ const struct BattleEnvironment gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_COUNT] 
         .battleIntroSlide = BattleIntroSlide3,
     },
 
+    [BATTLE_ENVIRONMENT_LAST_CAIN] =
+    {
+        .name = _("The Citadel"),
+        .naturePower = MOVE_CLOSE_COMBAT,
+        .secretPowerAnimation = gBattleAnimMove_BodySlam,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_FIGHTING,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymCain),
+        .palette = gBattleEnvironmentPalette_GymCain,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_LAST_HELA] =
+    {
+        .name = _("The Citadel"),
+        .naturePower = MOVE_SHADOW_BALL,
+        .secretPowerAnimation = gBattleAnimMove_Pound,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_GHOST,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymHela),
+        .palette = gBattleEnvironmentPalette_GymHela,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_LAST_ARMA] =
+    {
+        .name = _("The Citadel"),
+        .naturePower = MOVE_EARTH_POWER,
+        .secretPowerAnimation = gBattleAnimMove_MudSlap,
+        .secretPowerEffect = SECRET_POWER_ACC_MINUS_1,
+        .camouflageType = TYPE_GROUND,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymArma),
+        .palette = gBattleEnvironmentPalette_GymArma,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_LAST_ROTRON] =
+    {
+        .name = _("The Citadel"),
+        .naturePower = MOVE_FLASH_CANNON,
+        .secretPowerAnimation = gBattleAnimMove_Pound,
+        .secretPowerEffect = MOVE_EFFECT_FLINCH,
+        .camouflageType = TYPE_STEEL,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymRotron),
+        .palette = gBattleEnvironmentPalette_GymRotron,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
+    [BATTLE_ENVIRONMENT_LAST_NATH] =
+    {
+        .name = _("The Citadel"),
+        .naturePower = MOVE_PSYCHIC,
+        .secretPowerAnimation = gBattleAnimMove_Psywave,
+        .secretPowerEffect = SECRET_POWER_DEF_MINUS_1,
+        .camouflageType = TYPE_PSYCHIC,
+        .camouflageBlend = DEFAULT_CAMOUFLAGE_BLEND,
+        .entry = ENVIRONMENT_ENTRY(Building),
+        .background = ENVIRONMENT_BACKGROUND(GymNath),
+        .palette = gBattleEnvironmentPalette_GymNath,
+        .battleIntroSlide = BattleIntroSlide3,
+    },
+
     // BLACKLIST END
     // PLACES BEGIN (scripts/places/engine.py)
     [BATTLE_ENVIRONMENT_ROUTE] =

@@ -290,6 +290,21 @@ extern const u32 gBattleEnvironmentTilemap_GymScarlet[];
 extern const u32 gBattleEnvironmentTiles_GymMagnus[];
 extern const u16 gBattleEnvironmentPalette_GymMagnus[];
 extern const u32 gBattleEnvironmentTilemap_GymMagnus[];
+extern const u32 gBattleEnvironmentTiles_GymCain[];
+extern const u16 gBattleEnvironmentPalette_GymCain[];
+extern const u32 gBattleEnvironmentTilemap_GymCain[];
+extern const u32 gBattleEnvironmentTiles_GymHela[];
+extern const u16 gBattleEnvironmentPalette_GymHela[];
+extern const u32 gBattleEnvironmentTilemap_GymHela[];
+extern const u32 gBattleEnvironmentTiles_GymArma[];
+extern const u16 gBattleEnvironmentPalette_GymArma[];
+extern const u32 gBattleEnvironmentTilemap_GymArma[];
+extern const u32 gBattleEnvironmentTiles_GymRotron[];
+extern const u16 gBattleEnvironmentPalette_GymRotron[];
+extern const u32 gBattleEnvironmentTilemap_GymRotron[];
+extern const u32 gBattleEnvironmentTiles_GymNath[];
+extern const u16 gBattleEnvironmentPalette_GymNath[];
+extern const u32 gBattleEnvironmentTilemap_GymNath[];
 // BLACKLIST END
 // PLACES BEGIN (scripts/places/engine.py)
 extern const u32 gBattleEnvironmentTiles_PlaceRoute[];
