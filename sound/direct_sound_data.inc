@@ -9073,3 +9073,7 @@ DirectSoundWaveData_sd90_enhanced_delay_shaku::
 	.align 2
 DirectSoundWaveData_registones_thock:: @ letters appearing, scripts/talk/thock.py
 	.incbin "sound/direct_sound_samples/registones_thock.bin"
+
+	.align 2
+DirectSoundWaveData_registones_step:: @ shoes in an empty room, scripts/missions/leader/step.py
+	.incbin "sound/direct_sound_samples/registones_step.bin"

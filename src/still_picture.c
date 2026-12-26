@@ -4,6 +4,7 @@
 #include "event_data.h"
 #include "field_name_box.h"
 #include "gpu_regs.h"
+#include "m4a.h"
 #include "malloc.h"
 #include "menu.h"
 #include "palette.h"
@@ -163,6 +164,8 @@ void ShowStillPicture(void)
 #define STEPS_ASIDE     40  // straight to the left, behind the tubes
 #define STEPS_FORWARD   19  // then towards the glass
 #define STEPS_PER_LEG   6
+#define SOUND_FRAMES    (2 * STEPS_PER_LEG * STEP_FRAMES) // from one foot on the floor to the next
+#define WAIT_FRAMES     (30 + 2 * SOUND_FRAMES)            // two of them are heard before he is seen
 
 struct SternScene
 {
@@ -217,6 +220,18 @@ static void DrawSternShadow(u32 left, u32 top, u32 pose)
     CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
 }
 
+// Louder the closer he is, and no two steps are quite the same
+static void PlaySternFootstep(u32 volume)
+{
+    static const s16 sPitches[] = {0, -90, 60, -150, 30};
+    static EWRAM_DATA u8 sFoot = 0;
+
+    m4aSongNumStart(SE_RS_STEP);
+    m4aMPlayImmInit(&gMPlayInfo_SE2);
+    m4aMPlayVolumeControl(&gMPlayInfo_SE2, TRACKS_ALL, volume);
+    m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, sPitches[sFoot++ % ARRAY_COUNT(sPitches)]);
+}
+
 #define tState data[0]
 #define tTimer data[1]
 #define tStep  data[2]
@@ -235,13 +250,22 @@ static void Task_SternWalksIn(u8 taskId)
     switch (tState)
     {
     case STERN_WAIT:
-        if (tTimer >= 70)
+        // the music steps back until the lamp is on, so that his shoes are all you hear
+        if (tTimer == 1)
+            m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 90);
+        else if (tTimer == WAIT_FRAMES - 2 * SOUND_FRAMES)
+            PlaySternFootstep(110);
+        else if (tTimer == WAIT_FRAMES - SOUND_FRAMES)
+            PlaySternFootstep(150);
+        else if (tTimer >= WAIT_FRAMES)
             tState++, tTimer = 0;
         break;
     case STERN_WALK:
         if (tTimer < STEP_FRAMES)
             break;
         tTimer = 0;
+        if (tStep % (2 * STEPS_PER_LEG) == 0)
+            PlaySternFootstep(190 + tStep);
         tStep++;
         forward = tStep > STEPS_ASIDE ? tStep - STEPS_ASIDE : 0;
         if (forward < STEPS_FORWARD)
@@ -250,6 +274,7 @@ static void Task_SternWalksIn(u8 taskId)
             break;
         }
         DrawSternShadow(87, 34, SHADOW_STAND);
+        PlaySternFootstep(256);
         tState++;
         break;
     case STERN_STAND:
@@ -279,7 +304,10 @@ static void Task_SternWalksIn(u8 taskId)
             DrawSternShadow(87, 34, SHADOW_EYES);
         }
         if (++tStep > ARRAY_COUNT(sLampFrames))
+        {
+            m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
             tState++;
+        }
         break;
     case STERN_DONE:
         if (tTimer < 50)
