@@ -4,6 +4,7 @@
 #include "field_camera.h"
 #include "fieldmap.h"
 #include "metatile_behavior.h"
+#include "painted_door.h"
 #include "task.h"
 #include "tilesets.h"
 #include "constants/songs.h"
@@ -20,6 +21,7 @@ enum DoorSize
     DOOR_SIZE_1x2,
     DOOR_SIZE_2x2_LEFT,
     DOOR_SIZE_2x2_RIGHT,
+    DOOR_SIZE_PAINTED, // .tiles is a struct PaintedDoor
     DOOR_SIZE_COUNT,
 };
 
@@ -242,6 +244,25 @@ static const struct DoorAnimFrame sDoorAnimFrames_Close2x2[] =
     {}
 };
 
+// The offset is the frame number
+static const struct DoorAnimFrame sDoorAnimFrames_OpenPainted[] =
+{
+    {4, -1},
+    {4, 0},
+    {4, 1},
+    {4, 2},
+    {}
+};
+
+static const struct DoorAnimFrame sDoorAnimFrames_ClosePainted[] =
+{
+    {4, 2},
+    {4, 1},
+    {4, 0},
+    {4, -1},
+    {}
+};
+
 static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] = 
 {
     [DOOR_SIZE_1x1] =
@@ -263,6 +284,11 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
     {
         .openAnimFrames = sDoorAnimFrames_Open2x2,
         .closeAnimFrames = sDoorAnimFrames_Close2x2,
+    },
+    [DOOR_SIZE_PAINTED] =
+    {
+        .openAnimFrames = sDoorAnimFrames_OpenPainted,
+        .closeAnimFrames = sDoorAnimFrames_ClosePainted,
     },
 };
 
@@ -355,6 +381,8 @@ static const u8 sDoorAnimPalettes_TrainerTowerLobbyElevator[] = {8, 8, 2, 2, 2, 
 static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2, 2, 2, 2};
 
 #endif // IS_FRLG
+
+#include "data/painted_doors.h"
 
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
 {
@@ -1394,6 +1422,9 @@ static void DrawClosedDoorTiles(const struct DoorGraphics *gfx, u32 x, u32 y)
         CurrentMapDrawMetatileAt(x, y - 1);
         CurrentMapDrawMetatileAt(x, y);
         break;
+    case DOOR_SIZE_PAINTED:
+        DrawPaintedDoorClosed(gfx->tiles, x, y);
+        break;
     default:
     case DOOR_SIZE_1x1:
         CurrentMapDrawMetatileAt(x, y);
@@ -1408,6 +1439,10 @@ static void DrawDoor(const struct DoorGraphics *gfx, const struct DoorAnimFrame 
         DrawClosedDoorTiles(gfx, x, y);
         if (ShouldUseMultiCorridorDoor())
             DrawClosedDoorTiles(gfx, gSpecialVar_0x8004 + MAP_OFFSET, gSpecialVar_0x8005 + MAP_OFFSET);
+    }
+    else if (gfx->size == DOOR_SIZE_PAINTED)
+    {
+        DrawPaintedDoor(gfx->tiles, frame->offset, x, y);
     }
     else
     {
@@ -1496,6 +1531,12 @@ static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx
         }
         gfx++;
     }
+
+    for (gfx = sPaintedDoorGraphicsTable; gfx->tiles != NULL; gfx++)
+    {
+        if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+            return gfx;
+    }
     return NULL;
 }
 
@@ -1525,6 +1566,10 @@ static s8 StartDoorAnimationTask(const struct DoorGraphics *gfx, const struct Do
 
 static void DrawClosedDoor(const struct DoorGraphics *gfx, u32 x, u32 y)
 {
+    const struct DoorGraphics *door = GetDoorGraphics(gfx, x, y);
+
+    if (door != NULL && door->size == DOOR_SIZE_PAINTED)
+        gfx = door;
     DrawClosedDoorTiles(gfx, x, y);
 }
 
