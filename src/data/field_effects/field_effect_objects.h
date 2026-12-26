@@ -1078,13 +1078,16 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_ShortGrass = {
 };
 
 static const struct SpriteFrameImage sPicTable_HotSpringsWater[] = {
-    obj_frame_tiles(gFieldEffectObjectPic_HotSpringsWater),
+    overworld_ascending_frames(gFieldEffectObjectPic_HotSpringsWater, 4, 2),
 };
 
 static const union AnimCmd sAnim_HotSpringsWater[] =
 {
-    ANIMCMD_FRAME(0, 4),
-    ANIMCMD_END,
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_FRAME(1, 20),
+    ANIMCMD_FRAME(2, 20),
+    ANIMCMD_FRAME(3, 20),
+    ANIMCMD_JUMP(0),
 };
 
 static const union AnimCmd *const sAnimTable_HotSpringsWater[] =
@@ -1095,7 +1098,7 @@ static const union AnimCmd *const sAnimTable_HotSpringsWater[] =
 const struct SpriteTemplate gFieldEffectObjectTemplate_HotSpringsWater = {
     .tileTag = TAG_NONE,
     .paletteTag = FLDEFF_PAL_TAG_GENERAL_1,
-    .oam = &gObjectEventBaseOam_16x16,
+    .oam = &gObjectEventBaseOam_32x16,
     .anims = sAnimTable_HotSpringsWater,
     .images = sPicTable_HotSpringsWater,
     .callback = UpdateHotSpringsWaterFieldEffect,

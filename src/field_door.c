@@ -59,6 +59,11 @@ static const u8 sDoorAnimTiles_LilycoveWooden[] = INCGFX_U8("graphics/door_anims
 static const u16 sDoorNullPalette5[16] = {};
 static const u8 sDoorAnimTiles_General[] = INCGFX_U8("graphics/door_anims/general.png", ".4bpp");
 static const u16 sDoorNullPalette6[16] = {};
+static const u8 sDoorAnimTiles_Frisco0[] = INCGFX_U8("graphics/door_anims/frisco_0.png", ".4bpp");
+static const u8 sDoorAnimTiles_Frisco1[] = INCGFX_U8("graphics/door_anims/frisco_1.png", ".4bpp");
+static const u8 sDoorAnimTiles_Frisco2[] = INCGFX_U8("graphics/door_anims/frisco_2.png", ".4bpp");
+static const u8 sDoorAnimTiles_Frisco3[] = INCGFX_U8("graphics/door_anims/frisco_3.png", ".4bpp");
+static const u8 sDoorAnimTiles_Frisco4[] = INCGFX_U8("graphics/door_anims/frisco_4.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeCenter[] = INCGFX_U8("graphics/door_anims/poke_center.png", ".4bpp");
 static const u8 sDoorAnimTiles_Gym[] = INCGFX_U8("graphics/door_anims/gym.png", ".4bpp");
 static const u8 sDoorAnimTiles_PokeMart[] = INCGFX_U8("graphics/door_anims/poke_mart.png", ".4bpp");
@@ -261,6 +266,7 @@ static const struct DoorSizeInfo sDoorSizeInfo[DOOR_SIZE_COUNT] =
     },
 };
 
+static const u8 sDoorAnimPalettes_Frisco[] = {12, 12, 12, 12, 12, 12, 12, 12};
 static const u8 sDoorAnimPalettes_General[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_PokeCenter[] = {1, 1, 1, 1, 1, 1, 1, 1};
 static const u8 sDoorAnimPalettes_Gym[] = {5, 5, 5, 5, 5, 5, 5, 5};
@@ -408,6 +414,54 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_PokeMart,
         .palettes = sDoorAnimPalettes_PokeMart
+    },
+    {
+        .metatileNum = METATILE_Frisco_HouseDoor_0,
+        .tileset = &gTileset_Frisco,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Frisco0,
+        .palettes = sDoorAnimPalettes_Frisco
+    },
+    {
+        .metatileNum = METATILE_Frisco_HouseDoor_1,
+        .tileset = &gTileset_Frisco,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Frisco1,
+        .palettes = sDoorAnimPalettes_Frisco
+    },
+    {
+        .metatileNum = METATILE_Frisco_HouseDoor_2,
+        .tileset = &gTileset_Frisco,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Frisco2,
+        .palettes = sDoorAnimPalettes_Frisco
+    },
+    {
+        .metatileNum = METATILE_Frisco_HouseDoor_3,
+        .tileset = &gTileset_Frisco,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Frisco3,
+        .palettes = sDoorAnimPalettes_Frisco
+    },
+    {
+        .metatileNum = METATILE_Frisco_HouseDoor_4,
+        .tileset = &gTileset_Frisco,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Frisco4,
+        .palettes = sDoorAnimPalettes_Frisco
+    },
+    {
+        .metatileNum = METATILE_Frisco_HouseDoor_5,
+        .tileset = &gTileset_Frisco,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x1,
+        .tiles = sDoorAnimTiles_Frisco2,
+        .palettes = sDoorAnimPalettes_Frisco
     },
     {
         .metatileNum = METATILE_Frisco_Door_POKE_CENTER,

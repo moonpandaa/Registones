@@ -52,4 +52,12 @@
 // Citadel
 #define METATILE_Citadel_Door_POKE_CENTER 0x061
 
+// Frisco houses, written by scripts/cities/frisco_doors.py
+#define METATILE_Frisco_HouseDoor_0 0x09C
+#define METATILE_Frisco_HouseDoor_1 0x09E
+#define METATILE_Frisco_HouseDoor_2 0x0DC
+#define METATILE_Frisco_HouseDoor_3 0x0DF
+#define METATILE_Frisco_HouseDoor_4 0x0E0
+#define METATILE_Frisco_HouseDoor_5 0x105
+
 #endif // GUARD_CONSTANTS_CITY_DOORS_H
