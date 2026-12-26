@@ -9822,6 +9822,28 @@
       "border_filepath": "data/layouts/LabExperiment/border.bin",
       "blockdata_filepath": "data/layouts/LabExperiment/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ATLANTIS_HOME1",
+      "name": "AtlantisHome1_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_RoomAtlantisHome",
+      "secondary_tileset": "gTileset_RoomAtlantisHomeFar",
+      "border_filepath": "data/layouts/AtlantisHome1/border.bin",
+      "blockdata_filepath": "data/layouts/AtlantisHome1/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ATLANTIS_HOME2",
+      "name": "AtlantisHome2_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_RoomAtlantisHome",
+      "secondary_tileset": "gTileset_RoomAtlantisHomeFar",
+      "border_filepath": "data/layouts/AtlantisHome2/border.bin",
+      "blockdata_filepath": "data/layouts/AtlantisHome2/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

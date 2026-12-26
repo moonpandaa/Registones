@@ -1844,6 +1844,31 @@ const struct Tileset gTileset_LabExperimentFar =
 
 // end of LabExperiment
 
+// Blacklist room: RoomAtlantisHome
+const struct Tileset gTileset_RoomAtlantisHome =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomAtlantisHome,
+    .palettes = gTilesetPalettes_RoomAtlantisHome,
+    .metatiles = gMetatiles_RoomAtlantisHome,
+    .metatileAttributes = gMetatileAttributes_RoomAtlantisHome,
+    .callback = InitTilesetAnim_RoomAtlantisHome,
+};
+
+const struct Tileset gTileset_RoomAtlantisHomeFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomAtlantisHomeFar,
+    .palettes = gTilesetPalettes_RoomAtlantisHomeFar,
+    .metatiles = gMetatiles_RoomAtlantisHomeFar,
+    .metatileAttributes = gMetatileAttributes_RoomAtlantisHomeFar,
+    .callback = NULL,
+};
+
+// end of RoomAtlantisHome
+
 const struct Tileset gTileset_LeagueRotron =
 {
     .isCompressed = TRUE,

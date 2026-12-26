@@ -1157,6 +1157,15 @@ void InitTilesetAnim_LabExperiment(void)
 }
 // end of LabExperiment
 
+// Blacklist room: RoomAtlantisHome
+static const u16 sBlacklistRoomFrames_RoomAtlantisHome[] = INCGFX_U16("data/tilesets/primary/room_atlantis_home/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomAtlantisHome(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomAtlantisHome, 17, 4, 20);
+}
+// end of RoomAtlantisHome
+
 void InitTilesetAnim_MauvilleGym(void)
 {
     sSecondaryTilesetAnimCounter = 0;

@@ -127,6 +127,10 @@ void InitTilesetAnim_LabHall(void);
 void InitTilesetAnim_LabExperiment(void);
 // end of LabExperiment
 
+// Blacklist room: RoomAtlantisHome
+void InitTilesetAnim_RoomAtlantisHome(void);
+// end of RoomAtlantisHome
+
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
 void InitTilesetAnim_LeagueCain(void);

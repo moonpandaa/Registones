@@ -550,6 +550,15 @@ const u16 gMetatileAttributes_LabExperimentFar[] = INCBIN_U16("data/tilesets/sec
 
 // end of LabExperiment
 
+// Blacklist room: RoomAtlantisHome
+const u16 gMetatiles_RoomAtlantisHome[] = INCBIN_U16("data/tilesets/primary/room_atlantis_home/metatiles.bin");
+const u16 gMetatileAttributes_RoomAtlantisHome[] = INCBIN_U16("data/tilesets/primary/room_atlantis_home/metatile_attributes.bin");
+
+const u16 gMetatiles_RoomAtlantisHomeFar[] = INCBIN_U16("data/tilesets/secondary/room_atlantis_home/metatiles.bin");
+const u16 gMetatileAttributes_RoomAtlantisHomeFar[] = INCBIN_U16("data/tilesets/secondary/room_atlantis_home/metatile_attributes.bin");
+
+// end of RoomAtlantisHome
+
 const u16 gMetatiles_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatiles.bin");
 const u16 gMetatileAttributes_LeagueRotron[] = INCBIN_U16("data/tilesets/secondary/league_rotron/metatile_attributes.bin");
 
