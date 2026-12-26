@@ -9075,5 +9075,13 @@ DirectSoundWaveData_registones_thock:: @ letters appearing, scripts/talk/thock.p
 	.incbin "sound/direct_sound_samples/registones_thock.bin"
 
 	.align 2
-DirectSoundWaveData_registones_step:: @ shoes in an empty room, scripts/missions/leader/step.py
+DirectSoundWaveData_registones_step:: @ a heavy boot, scripts/missions/leader/step.py
 	.incbin "sound/direct_sound_samples/registones_step.bin"
+
+	.align 2
+DirectSoundWaveData_registones_spark:: @ a lamp that does not catch, scripts/missions/leader/step.py
+	.incbin "sound/direct_sound_samples/registones_spark.bin"
+
+	.align 2
+DirectSoundWaveData_registones_lamp:: @ a lamp that comes on, scripts/missions/leader/step.py
+	.incbin "sound/direct_sound_samples/registones_lamp.bin"

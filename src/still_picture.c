@@ -179,7 +179,7 @@ enum { STERN_WAIT, STERN_WALK, STERN_STAND, STERN_EYES, STERN_LAMP, STERN_DONE }
 static EWRAM_DATA struct SternScene *sStern = NULL;
 
 // how long the lamp is on, off, on, off... until it stays on
-static const u8 sLampFrames[] = {3, 26, 2, 7, 5, 34, 3, 4, 2, 5};
+static const u8 sLampFrames[] = {4, 34, 3, 12, 3, 42, 4, 8};
 
 static bool32 IsBehindTube(u32 x, u32 y)
 {
@@ -223,7 +223,7 @@ static void DrawSternShadow(u32 left, u32 top, u32 pose)
 // Louder the closer he is, and no two steps are quite the same
 static void PlaySternFootstep(u32 volume)
 {
-    static const s16 sPitches[] = {0, -90, 60, -150, 30};
+    static const s16 sPitches[] = {0, -70, 40, -110, 20};
     static EWRAM_DATA u8 sFoot = 0;
 
     m4aSongNumStart(SE_RS_STEP);
@@ -287,7 +287,6 @@ static void Task_SternWalksIn(u8 taskId)
         if (tTimer < 50)
             break;
         tState++, tStep = 0;
-        PlaySE(SE_SWITCH);
         break;
     case STERN_LAMP:
         if (tStep > 0 && tTimer < sLampFrames[tStep - 1])
@@ -297,7 +296,17 @@ static void Task_SternWalksIn(u8 taskId)
         {
             ShowSternPixels(sStern->lit);
             CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
-            PlaySE(SE_CLICK);
+            // it tries a few times, and then it catches
+            if (tStep == ARRAY_COUNT(sLampFrames))
+            {
+                PlaySE(SE_RS_LAMP);
+            }
+            else
+            {
+                m4aSongNumStart(SE_RS_SPARK);
+                m4aMPlayImmInit(&gMPlayInfo_SE1);
+                m4aMPlayPitchControl(&gMPlayInfo_SE1, TRACKS_ALL, (tStep % 3) * 180 - 180);
+            }
         }
         else
         {

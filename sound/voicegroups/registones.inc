@@ -45,4 +45,6 @@ voice_group registones
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_fretless_bass, 255, 253, 0, 188
 	voice_directsound 60, 0, DirectSoundWaveData_registones_thock, 255, 0, 255, 160
 	voice_directsound 60, 0, DirectSoundWaveData_registones_step, 255, 0, 255, 160
+	voice_directsound 60, 0, DirectSoundWaveData_registones_spark, 255, 0, 255, 160
+	voice_directsound 60, 0, DirectSoundWaveData_registones_lamp, 255, 0, 255, 160
 

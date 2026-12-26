@@ -640,6 +640,8 @@
 #define MUS_RS_TALK                 697
 #define MUS_RS_MOVIE                698
 #define SE_RS_STEP                  699
+#define SE_RS_SPARK                 700
+#define SE_RS_LAMP                  701
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF
