@@ -255,7 +255,7 @@ static const struct BossFrame sCardSchmidt[] =
     {21, 12},
     {BOSS_LOOP, 16},
 };
-static const u16 sPaletteSchmidt[] = {RGB(14, 24, 20), RGB(0, 0, 0), RGB(2, 2, 3), RGB(4, 4, 6), RGB(12, 1, 4), RGB(8, 8, 11), RGB(20, 3, 5), RGB(27, 7, 6), RGB(22, 14, 11), RGB(6, 15, 27), RGB(31, 16, 12), RGB(12, 21, 31), RGB(31, 27, 25), RGB(29, 22, 18), RGB(25, 30, 31), RGB(31, 31, 31)};
+static const u16 sPaletteSchmidt[] = {RGB(14, 23, 18), RGB(0, 0, 0), RGB(4, 4, 6), RGB(6, 6, 9), RGB(6, 12, 25), RGB(10, 10, 14), RGB(16, 3, 6), RGB(18, 18, 22), RGB(22, 14, 11), RGB(22, 29, 31), RGB(26, 7, 7), RGB(31, 15, 12), RGB(31, 27, 25), RGB(29, 22, 18), RGB(31, 27, 9), RGB(31, 31, 31)};
 static const u32 sMoveScarlet1[] = INCGFX_U32("graphics/boss_intros/move_scarlet_1.png", ".4bpp.smol");
 static const u32 sMoveScarlet2[] = INCGFX_U32("graphics/boss_intros/move_scarlet_2.png", ".4bpp.smol");
 static const u32 sMoveScarlet3[] = INCGFX_U32("graphics/boss_intros/move_scarlet_3.png", ".4bpp.smol");
