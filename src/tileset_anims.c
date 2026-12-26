@@ -986,15 +986,6 @@ void InitTilesetAnim_TheVoid(void)
 }
 // end of TheVoid
 
-// Blacklist room: EveryChair
-static const u16 sBlacklistRoomFrames_EveryChair[] = INCGFX_U16("data/tilesets/primary/every_chair/anim.png", ".4bpp");
-
-void InitTilesetAnim_EveryChair(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_EveryChair, 86, 4, 10);
-}
-// end of EveryChair
-
 // Blacklist room: TheOldKitchen
 static const u16 sBlacklistRoomFrames_TheOldKitchen[] = INCGFX_U16("data/tilesets/primary/the_old_kitchen/anim.png", ".4bpp");
 
@@ -1003,24 +994,6 @@ void InitTilesetAnim_TheOldKitchen(void)
     InitBlacklistRoomAnim(sBlacklistRoomFrames_TheOldKitchen, 36, 4, 10);
 }
 // end of TheOldKitchen
-
-// Blacklist room: ShipyardNight
-static const u16 sBlacklistRoomFrames_ShipyardNight[] = INCGFX_U16("data/tilesets/primary/shipyard_night/anim.png", ".4bpp");
-
-void InitTilesetAnim_ShipyardNight(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_ShipyardNight, 167, 4, 9);
-}
-// end of ShipyardNight
-
-// Blacklist room: QuietRooms
-static const u16 sBlacklistRoomFrames_QuietRooms[] = INCGFX_U16("data/tilesets/primary/quiet_rooms/anim.png", ".4bpp");
-
-void InitTilesetAnim_QuietRooms(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_QuietRooms, 299, 4, 14);
-}
-// end of QuietRooms
 
 // Blacklist room: RoomMasters
 static const u16 sBlacklistRoomFrames_RoomMasters[] = INCGFX_U16("data/tilesets/primary/room_masters/anim.png", ".4bpp");
@@ -1165,6 +1138,42 @@ void InitTilesetAnim_ThePit(void)
     InitBlacklistRoomAnim(sBlacklistRoomFrames_ThePit, 54, 4, 10);
 }
 // end of ThePit
+
+// Blacklist room: ShipyardNight
+static const u16 sBlacklistRoomFrames_ShipyardNight[] = INCGFX_U16("data/tilesets/primary/shipyard_night/anim.png", ".4bpp");
+
+void InitTilesetAnim_ShipyardNight(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_ShipyardNight, 143, 4, 9);
+}
+// end of ShipyardNight
+
+// Blacklist room: QuietRooms
+static const u16 sBlacklistRoomFrames_QuietRooms[] = INCGFX_U16("data/tilesets/primary/quiet_rooms/anim.png", ".4bpp");
+
+void InitTilesetAnim_QuietRooms(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_QuietRooms, 205, 4, 12);
+}
+// end of QuietRooms
+
+// Blacklist room: Gala
+static const u16 sBlacklistRoomFrames_Gala[] = INCGFX_U16("data/tilesets/primary/gala/anim.png", ".4bpp");
+
+void InitTilesetAnim_Gala(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_Gala, 22, 4, 12);
+}
+// end of Gala
+
+// Blacklist room: EveryChair
+static const u16 sBlacklistRoomFrames_EveryChair[] = INCGFX_U16("data/tilesets/primary/every_chair/anim.png", ".4bpp");
+
+void InitTilesetAnim_EveryChair(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_EveryChair, 106, 4, 10);
+}
+// end of EveryChair
 
 void InitTilesetAnim_MauvilleGym(void)
 {
