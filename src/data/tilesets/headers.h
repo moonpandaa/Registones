@@ -899,31 +899,6 @@ const struct Tileset gTileset_WadeCastleFar =
     .callback = NULL,
 };
 
-// Blacklist room: RoomFlint
-const struct Tileset gTileset_RoomFlint =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomFlint,
-    .palettes = gTilesetPalettes_RoomFlint,
-    .metatiles = gMetatiles_RoomFlint,
-    .metatileAttributes = gMetatileAttributes_RoomFlint,
-    .callback = InitTilesetAnim_RoomFlint,
-};
-
-const struct Tileset gTileset_RoomFlintFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomFlintFar,
-    .palettes = gTilesetPalettes_RoomFlintFar,
-    .metatiles = gMetatiles_RoomFlintFar,
-    .metatileAttributes = gMetatileAttributes_RoomFlintFar,
-    .callback = NULL,
-};
-
-// end of RoomFlint
-
 // Blacklist room: RoomScarlet
 const struct Tileset gTileset_RoomScarlet =
 {
@@ -1569,56 +1544,6 @@ const struct Tileset gTileset_LabExperimentFar =
 
 // end of LabExperiment
 
-// Blacklist room: RoomEddy
-const struct Tileset gTileset_RoomEddy =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomEddy,
-    .palettes = gTilesetPalettes_RoomEddy,
-    .metatiles = gMetatiles_RoomEddy,
-    .metatileAttributes = gMetatileAttributes_RoomEddy,
-    .callback = InitTilesetAnim_RoomEddy,
-};
-
-const struct Tileset gTileset_RoomEddyFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomEddyFar,
-    .palettes = gTilesetPalettes_RoomEddyFar,
-    .metatiles = gMetatiles_RoomEddyFar,
-    .metatileAttributes = gMetatileAttributes_RoomEddyFar,
-    .callback = NULL,
-};
-
-// end of RoomEddy
-
-// Blacklist room: RoomEddyCrypt
-const struct Tileset gTileset_RoomEddyCrypt =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomEddyCrypt,
-    .palettes = gTilesetPalettes_RoomEddyCrypt,
-    .metatiles = gMetatiles_RoomEddyCrypt,
-    .metatileAttributes = gMetatileAttributes_RoomEddyCrypt,
-    .callback = InitTilesetAnim_RoomEddyCrypt,
-};
-
-const struct Tileset gTileset_RoomEddyCryptFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomEddyCryptFar,
-    .palettes = gTilesetPalettes_RoomEddyCryptFar,
-    .metatiles = gMetatiles_RoomEddyCryptFar,
-    .metatileAttributes = gMetatileAttributes_RoomEddyCryptFar,
-    .callback = NULL,
-};
-
-// end of RoomEddyCrypt
-
 // Blacklist room: RoomMasters
 const struct Tileset gTileset_RoomMasters =
 {
@@ -1718,6 +1643,131 @@ const struct Tileset gTileset_RoomSchmidtFar =
 };
 
 // end of RoomSchmidt
+
+// Blacklist room: RoomFlint
+const struct Tileset gTileset_RoomFlint =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomFlint,
+    .palettes = gTilesetPalettes_RoomFlint,
+    .metatiles = gMetatiles_RoomFlint,
+    .metatileAttributes = gMetatileAttributes_RoomFlint,
+    .callback = InitTilesetAnim_RoomFlint,
+};
+
+const struct Tileset gTileset_RoomFlintFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomFlintFar,
+    .palettes = gTilesetPalettes_RoomFlintFar,
+    .metatiles = gMetatiles_RoomFlintFar,
+    .metatileAttributes = gMetatileAttributes_RoomFlintFar,
+    .callback = NULL,
+};
+
+// end of RoomFlint
+
+// Blacklist room: RoomEddy
+const struct Tileset gTileset_RoomEddy =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomEddy,
+    .palettes = gTilesetPalettes_RoomEddy,
+    .metatiles = gMetatiles_RoomEddy,
+    .metatileAttributes = gMetatileAttributes_RoomEddy,
+    .callback = InitTilesetAnim_RoomEddy,
+};
+
+const struct Tileset gTileset_RoomEddyFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomEddyFar,
+    .palettes = gTilesetPalettes_RoomEddyFar,
+    .metatiles = gMetatiles_RoomEddyFar,
+    .metatileAttributes = gMetatileAttributes_RoomEddyFar,
+    .callback = NULL,
+};
+
+// end of RoomEddy
+
+// Blacklist room: RoomEddyCrypt
+const struct Tileset gTileset_RoomEddyCrypt =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomEddyCrypt,
+    .palettes = gTilesetPalettes_RoomEddyCrypt,
+    .metatiles = gMetatiles_RoomEddyCrypt,
+    .metatileAttributes = gMetatileAttributes_RoomEddyCrypt,
+    .callback = InitTilesetAnim_RoomEddyCrypt,
+};
+
+const struct Tileset gTileset_RoomEddyCryptFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomEddyCryptFar,
+    .palettes = gTilesetPalettes_RoomEddyCryptFar,
+    .metatiles = gMetatiles_RoomEddyCryptFar,
+    .metatileAttributes = gMetatileAttributes_RoomEddyCryptFar,
+    .callback = NULL,
+};
+
+// end of RoomEddyCrypt
+
+// Blacklist room: RoomMagnus
+const struct Tileset gTileset_RoomMagnus =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomMagnus,
+    .palettes = gTilesetPalettes_RoomMagnus,
+    .metatiles = gMetatiles_RoomMagnus,
+    .metatileAttributes = gMetatileAttributes_RoomMagnus,
+    .callback = InitTilesetAnim_RoomMagnus,
+};
+
+const struct Tileset gTileset_RoomMagnusFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMagnusFar,
+    .palettes = gTilesetPalettes_RoomMagnusFar,
+    .metatiles = gMetatiles_RoomMagnusFar,
+    .metatileAttributes = gMetatileAttributes_RoomMagnusFar,
+    .callback = NULL,
+};
+
+// end of RoomMagnus
+
+// Blacklist room: RoomMagnusPit
+const struct Tileset gTileset_RoomMagnusPit =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomMagnusPit,
+    .palettes = gTilesetPalettes_RoomMagnusPit,
+    .metatiles = gMetatiles_RoomMagnusPit,
+    .metatileAttributes = gMetatileAttributes_RoomMagnusPit,
+    .callback = InitTilesetAnim_RoomMagnusPit,
+};
+
+const struct Tileset gTileset_RoomMagnusPitFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMagnusPitFar,
+    .palettes = gTilesetPalettes_RoomMagnusPitFar,
+    .metatiles = gMetatiles_RoomMagnusPitFar,
+    .metatileAttributes = gMetatileAttributes_RoomMagnusPitFar,
+    .callback = NULL,
+};
+
+// end of RoomMagnusPit
 
 const struct Tileset gTileset_LeagueRotron =
 {

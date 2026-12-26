@@ -1194,8 +1194,8 @@
       "name": "SootopolisCity_Gym_1F_Layout",
       "width": 17,
       "height": 26,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_SootopolisGym",
+      "primary_tileset": "gTileset_RoomMagnus",
+      "secondary_tileset": "gTileset_RoomMagnusFar",
       "border_filepath": "data/layouts/SootopolisCity_Gym_1F/border.bin",
       "blockdata_filepath": "data/layouts/SootopolisCity_Gym_1F/map.bin",
       "layout_version": "emerald"
@@ -1205,8 +1205,8 @@
       "name": "SootopolisCity_Gym_B1F_Layout",
       "width": 17,
       "height": 26,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_SootopolisGym",
+      "primary_tileset": "gTileset_RoomMagnusPit",
+      "secondary_tileset": "gTileset_RoomMagnusPitFar",
       "border_filepath": "data/layouts/SootopolisCity_Gym_B1F/border.bin",
       "blockdata_filepath": "data/layouts/SootopolisCity_Gym_B1F/map.bin",
       "layout_version": "emerald"

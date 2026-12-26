@@ -27,10 +27,6 @@ void InitTilesetAnim_Cave(void);
 void InitTilesetAnim_BikeShop(void);
 void InitTilesetAnim_Underwater(void);
 void InitTilesetAnim_SootopolisGym(void);
-// Blacklist room: RoomFlint
-void InitTilesetAnim_RoomFlint(void);
-// end of RoomFlint
-
 // Blacklist room: RoomScarlet
 void InitTilesetAnim_RoomScarlet(void);
 // end of RoomScarlet
@@ -87,14 +83,6 @@ void InitTilesetAnim_LabHall(void);
 void InitTilesetAnim_LabExperiment(void);
 // end of LabExperiment
 
-// Blacklist room: RoomEddy
-void InitTilesetAnim_RoomEddy(void);
-// end of RoomEddy
-
-// Blacklist room: RoomEddyCrypt
-void InitTilesetAnim_RoomEddyCrypt(void);
-// end of RoomEddyCrypt
-
 // Blacklist room: RoomMasters
 void InitTilesetAnim_RoomMasters(void);
 // end of RoomMasters
@@ -110,6 +98,26 @@ void InitTilesetAnim_RoomOtto(void);
 // Blacklist room: RoomSchmidt
 void InitTilesetAnim_RoomSchmidt(void);
 // end of RoomSchmidt
+
+// Blacklist room: RoomFlint
+void InitTilesetAnim_RoomFlint(void);
+// end of RoomFlint
+
+// Blacklist room: RoomEddy
+void InitTilesetAnim_RoomEddy(void);
+// end of RoomEddy
+
+// Blacklist room: RoomEddyCrypt
+void InitTilesetAnim_RoomEddyCrypt(void);
+// end of RoomEddyCrypt
+
+// Blacklist room: RoomMagnus
+void InitTilesetAnim_RoomMagnus(void);
+// end of RoomMagnus
+
+// Blacklist room: RoomMagnusPit
+void InitTilesetAnim_RoomMagnusPit(void);
+// end of RoomMagnusPit
 
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
