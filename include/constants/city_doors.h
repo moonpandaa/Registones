@@ -47,6 +47,6 @@
 #define METATILE_Bronx_Door_MART 0x032
 
 // Atlantis
-#define METATILE_Atlantis_Door_POKE_CENTER 0x039
+#define METATILE_Atlantis_Door_POKE_CENTER 0x03B
 
 #endif // GUARD_CONSTANTS_CITY_DOORS_H
