@@ -155,7 +155,7 @@ EventSnippet_RevealTrainer::
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 
-EventSnippet_RevealNobody:
+EventSnippet_RevealNobody::
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 	return
 
