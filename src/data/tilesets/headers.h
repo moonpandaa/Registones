@@ -1494,56 +1494,6 @@ const struct Tileset gTileset_QuietRoomsFar =
 
 // end of QuietRooms
 
-// Blacklist room: LabHall
-const struct Tileset gTileset_LabHall =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_LabHall,
-    .palettes = gTilesetPalettes_LabHall,
-    .metatiles = gMetatiles_LabHall,
-    .metatileAttributes = gMetatileAttributes_LabHall,
-    .callback = InitTilesetAnim_LabHall,
-};
-
-const struct Tileset gTileset_LabHallFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_LabHallFar,
-    .palettes = gTilesetPalettes_LabHallFar,
-    .metatiles = gMetatiles_LabHallFar,
-    .metatileAttributes = gMetatileAttributes_LabHallFar,
-    .callback = NULL,
-};
-
-// end of LabHall
-
-// Blacklist room: LabExperiment
-const struct Tileset gTileset_LabExperiment =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_LabExperiment,
-    .palettes = gTilesetPalettes_LabExperiment,
-    .metatiles = gMetatiles_LabExperiment,
-    .metatileAttributes = gMetatileAttributes_LabExperiment,
-    .callback = InitTilesetAnim_LabExperiment,
-};
-
-const struct Tileset gTileset_LabExperimentFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_LabExperimentFar,
-    .palettes = gTilesetPalettes_LabExperimentFar,
-    .metatiles = gMetatiles_LabExperimentFar,
-    .metatileAttributes = gMetatileAttributes_LabExperimentFar,
-    .callback = NULL,
-};
-
-// end of LabExperiment
-
 // Blacklist room: RoomMasters
 const struct Tileset gTileset_RoomMasters =
 {
@@ -1843,6 +1793,56 @@ const struct Tileset gTileset_RoomCitadelGateFar =
 };
 
 // end of RoomCitadelGate
+
+// Blacklist room: LabHall
+const struct Tileset gTileset_LabHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_LabHall,
+    .palettes = gTilesetPalettes_LabHall,
+    .metatiles = gMetatiles_LabHall,
+    .metatileAttributes = gMetatileAttributes_LabHall,
+    .callback = InitTilesetAnim_LabHall,
+};
+
+const struct Tileset gTileset_LabHallFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LabHallFar,
+    .palettes = gTilesetPalettes_LabHallFar,
+    .metatiles = gMetatiles_LabHallFar,
+    .metatileAttributes = gMetatileAttributes_LabHallFar,
+    .callback = NULL,
+};
+
+// end of LabHall
+
+// Blacklist room: LabExperiment
+const struct Tileset gTileset_LabExperiment =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_LabExperiment,
+    .palettes = gTilesetPalettes_LabExperiment,
+    .metatiles = gMetatiles_LabExperiment,
+    .metatileAttributes = gMetatileAttributes_LabExperiment,
+    .callback = InitTilesetAnim_LabExperiment,
+};
+
+const struct Tileset gTileset_LabExperimentFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_LabExperimentFar,
+    .palettes = gTilesetPalettes_LabExperimentFar,
+    .metatiles = gMetatiles_LabExperimentFar,
+    .metatileAttributes = gMetatileAttributes_LabExperimentFar,
+    .callback = NULL,
+};
+
+// end of LabExperiment
 
 const struct Tileset gTileset_LeagueRotron =
 {

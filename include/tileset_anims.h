@@ -75,14 +75,6 @@ void InitTilesetAnim_ShipyardNight(void);
 void InitTilesetAnim_QuietRooms(void);
 // end of QuietRooms
 
-// Blacklist room: LabHall
-void InitTilesetAnim_LabHall(void);
-// end of LabHall
-
-// Blacklist room: LabExperiment
-void InitTilesetAnim_LabExperiment(void);
-// end of LabExperiment
-
 // Blacklist room: RoomMasters
 void InitTilesetAnim_RoomMasters(void);
 // end of RoomMasters
@@ -126,6 +118,14 @@ void InitTilesetAnim_RoomCitadelHall(void);
 // Blacklist room: RoomCitadelWalk
 void InitTilesetAnim_RoomCitadelWalk(void);
 // end of RoomCitadelWalk
+
+// Blacklist room: LabHall
+void InitTilesetAnim_LabHall(void);
+// end of LabHall
+
+// Blacklist room: LabExperiment
+void InitTilesetAnim_LabExperiment(void);
+// end of LabExperiment
 
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);
