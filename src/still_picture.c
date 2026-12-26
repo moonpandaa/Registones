@@ -42,8 +42,10 @@ static const u16 sRail_Pal[] = INCGFX_U16("graphics/still_pictures/rail.png", ".
 static const u32 sRailAlone_Gfx[] = INCGFX_U32("graphics/still_pictures/rail_alone.png", ".4bpp.smol");
 static const u16 sRailAlone_Pal[] = INCGFX_U16("graphics/still_pictures/rail_alone.png", ".gbapal");
 
-static const u32 sGoldMan_Gfx[] = INCGFX_U32("graphics/still_pictures/gold_man.png", ".4bpp.smol");
-static const u16 sGoldMan_Pal[] = INCGFX_U16("graphics/still_pictures/gold_man.png", ".gbapal");
+static const u32 sExpoDusk_Gfx[] = INCGFX_U32("graphics/still_pictures/expo_dusk.png", ".4bpp.smol");
+static const u16 sExpoDusk_Pal[] = INCGFX_U16("graphics/still_pictures/expo_dusk.png", ".gbapal");
+static const u32 sExpoDark_Gfx[] = INCGFX_U32("graphics/still_pictures/expo_dark.png", ".4bpp.smol");
+static const u32 sBobFigure_Gfx[] = INCGFX_U32("graphics/still_pictures/bob_figure.png", ".4bpp.smol");
 static const u32 sVoid_Gfx[] = INCGFX_U32("graphics/still_pictures/void.png", ".4bpp.smol");
 static const u16 sVoid_Pal[] = INCGFX_U16("graphics/still_pictures/void.png", ".gbapal");
 static const u32 sHerald_Gfx[] = INCGFX_U32("graphics/still_pictures/herald.png", ".4bpp.smol");
@@ -87,7 +89,7 @@ static const struct
     {sRedDrop_Gfx, sRedDrop_Pal},
     {sRail_Gfx, sRail_Pal},
     {sRailAlone_Gfx, sRailAlone_Pal},
-    {sGoldMan_Gfx, sGoldMan_Pal},
+    {sExpoDusk_Gfx, sExpoDusk_Pal},
     {sVoid_Gfx, sVoid_Pal},
     {sHerald_Gfx, sHerald_Pal},
     {sForNothing_Gfx, sForNothing_Pal},
@@ -107,6 +109,8 @@ static const struct
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up
 static EWRAM_DATA u16 sBackdrop = 0;
 
+static void EndBobScene(void);
+
 bool32 IsStillPictureUp(void)
 {
     return sStillWindowId != 0;
@@ -116,6 +120,7 @@ void HideStillPicture(void)
 {
     if (sStillWindowId == 0)
         return;
+    EndBobScene();
     SetGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
     gPlttBufferUnfaded[0] = sBackdrop;
     ClearWindowTilemap(sStillWindowId - 1);
@@ -169,9 +174,9 @@ void ShowStillPicture(void)
 
 struct SternScene
 {
-    u8 dark[STILL_BYTES];
-    u8 lit[STILL_BYTES];
-    u8 shadow[SHADOW_SIZE * SHADOW_SIZE * 4 / 2];
+    ALIGNED(4) u8 dark[STILL_BYTES];
+    ALIGNED(4) u8 lit[STILL_BYTES];
+    ALIGNED(4) u8 shadow[SHADOW_SIZE * SHADOW_SIZE * 4 / 2];
 };
 
 enum { STERN_WAIT, STERN_WALK, STERN_STAND, STERN_EYES, STERN_LAMP, STERN_DONE };
@@ -186,15 +191,34 @@ static bool32 IsBehindTube(u32 x, u32 y)
     return x >= 156 && x <= 192 && y >= 15 && y <= 78;
 }
 
-static void ShowSternPixels(const u8 *pixels)
+static void *GetStillPixels(void)
 {
-    CpuFastCopy(pixels, (void *)GetWindowAttribute(sStillWindowId - 1, WINDOW_TILE_DATA), STILL_BYTES);
+    return (void *)GetWindowAttribute(sStillWindowId - 1, WINDOW_TILE_DATA);
+}
+
+static u32 GetPixel(const u8 *pixels, u32 tilesWide, u32 x, u32 y)
+{
+    return (pixels[((y / 8) * tilesWide + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2] >> ((x % 2) * 4)) & 0xF;
+}
+
+static void SetPixel(u8 *pixels, u32 x, u32 y, u32 color)
+{
+    u8 *pixel = &pixels[((y / 8) * STILL_WIDTH + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2];
+
+    if (x % 2)
+        *pixel = (*pixel & 0x0F) | (color << 4);
+    else
+        *pixel = (*pixel & 0xF0) | color;
+}
+
+static void ShowSternPixels(const void *pixels)
+{
+    CpuFastCopy(pixels, GetStillPixels(), STILL_BYTES);
 }
 
 static void DrawSternShadow(u32 left, u32 top, u32 pose)
 {
-    u8 *dest = (u8 *)GetWindowAttribute(sStillWindowId - 1, WINDOW_TILE_DATA);
-    const u8 *src = &sStern->shadow[pose * SHADOW_SIZE * SHADOW_SIZE / 2];
+    u8 *dest = GetStillPixels();
     u32 x, y;
 
     ShowSternPixels(sStern->dark);
@@ -202,19 +226,10 @@ static void DrawSternShadow(u32 left, u32 top, u32 pose)
     {
         for (x = 0; x < SHADOW_SIZE; x++)
         {
-            u32 toX = left + x, toY = top + y;
-            u32 color = (src[((y / 8) * 8 + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2] >> ((x % 2) * 4)) & 0xF;
-            u8 *pixel;
+            u32 color = GetPixel(sStern->shadow, SHADOW_SIZE / 8, x, pose * SHADOW_SIZE + y);
 
-            if (color == 0 || toX >= STILL_WIDTH * 8 || IsBehindTube(toX, toY))
-                continue;
-            if (color == SHADOW_BLACK)
-                color = 0;
-            pixel = &dest[((toY / 8) * STILL_WIDTH + toX / 8) * TILE_SIZE_4BPP + (toY % 8) * 4 + (toX % 8) / 2];
-            if (toX % 2)
-                *pixel = (*pixel & 0x0F) | (color << 4);
-            else
-                *pixel = (*pixel & 0xF0) | color;
+            if (color != 0 && left + x < STILL_WIDTH * 8 && !IsBehindTube(left + x, top + y))
+                SetPixel(dest, left + x, top + y, color == SHADOW_BLACK ? 0 : color);
         }
     }
     CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
@@ -351,3 +366,241 @@ void SternWalksIn(void)
 }
 
 #undef tState
+
+// BOB over EXPO CITY (picture 8, scripts/post/void/bob_dark.py). ShowBobGlowing makes him float in his own light for as
+// long as the picture is up. BobGoesDark lets the light run out of him: the sun behind him closes, the city goes out one
+// tower at a time, two eyes open, and the picture of the VOID (9) takes over.
+#define BOB_LEFT        88
+#define BOB_TOP         12
+#define BOB_SIZE        64
+#define BOB_BLACK       13  // like SHADOW_BLACK, a sky color that nobody wears
+#define SUN_X           120
+#define SUN_Y           46
+#define SUN_RADIUS      156 // reaches every corner of the sky
+#define SUN_STEP        6
+#define GOLD_FIRST      3
+#define GOLD_COUNT      2
+#define BLUE_FIRST      8   // the towers and his cape
+#define BLUE_COUNT      3
+#define SKY_FIRST       12
+#define SKY_COUNT       3
+#define NIGHT_COLOR     RGB(2, 1, 4)
+#define VOID_PICTURE    9
+
+struct BobScene
+{
+    ALIGNED(4) u8 base[STILL_BYTES]; // the picture behind him as it is right now
+    ALIGNED(4) u8 dark[STILL_BYTES];
+    ALIGNED(4) u8 figure[BOB_SIZE * BOB_SIZE * 3 / 2];
+    u8 windowTop[STILL_WIDTH * 8]; // the row where each column's windows begin
+};
+
+enum { BOB_FLOATS, BOB_DRAINS, BOB_TOWERS, BOB_NIGHT, BOB_EYES, BOB_FLASH, BOB_DONE };
+enum { POSE_GOLD, POSE_VOID, POSE_VOID_EYES };
+
+static EWRAM_DATA struct BobScene *sBob = NULL;
+
+// The towers in the order in which they go out: from the edges to the one below him
+static const struct { u8 left, right, top; } sTowers[] =
+{
+    {0, 19, 62},
+    {216, 239, 48},
+    {20, 39, 50},
+    {191, 214, 68},
+    {41, 66, 70},
+    {170, 189, 54},
+    {68, 85, 58},
+    {141, 168, 78},
+    {87, 116, 76},
+    {118, 139, 66},
+};
+
+static const u8 sFloat[] = {0, 0, 1, 1, 2, 2, 2, 1, 1, 0};
+
+static void Task_BobAndTheVoid(u8 taskId);
+
+static void EndBobScene(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_BobAndTheVoid);
+
+    if (taskId != TASK_NONE)
+        DestroyTask(taskId);
+    TRY_FREE_AND_SET_NULL(sBob);
+}
+
+// Everything below the row "drained" has already turned
+static void DrawBob(u32 top, u32 drained, u32 voidPose)
+{
+    u8 *dest = GetStillPixels();
+    u32 x, y;
+
+    CpuFastCopy(sBob->base, GetStillPixels(), STILL_BYTES);
+    for (y = 0; y < BOB_SIZE; y++)
+    {
+        u32 pose = y >= drained ? voidPose : POSE_GOLD;
+
+        for (x = 0; x < BOB_SIZE; x++)
+        {
+            u32 color = GetPixel(sBob->figure, BOB_SIZE / 8, x, pose * BOB_SIZE + y);
+
+            if (color == 0)
+                continue;
+            if (color == BOB_BLACK)
+                color = 0;
+            if (y == drained) // the edge burns white
+                color = 2;
+            SetPixel(dest, BOB_LEFT + x, top + y, color);
+        }
+    }
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+static void CloseSun(s32 from, s32 to)
+{
+    s32 x, y;
+
+    for (y = 0; y < STILL_HEIGHT * 8; y++)
+    {
+        for (x = 0; x < STILL_WIDTH * 8; x++)
+        {
+            s32 distance = (x - SUN_X) * (x - SUN_X) + (y - SUN_Y) * (y - SUN_Y);
+
+            if (distance >= to * to && distance < from * from && y < sBob->windowTop[x])
+                SetPixel(sBob->base, x, y, GetPixel(sBob->dark, STILL_WIDTH, x, y));
+        }
+    }
+}
+
+static void PutOutTower(u32 tower)
+{
+    u32 x, y;
+
+    for (y = sTowers[tower].top; y < STILL_HEIGHT * 8; y++)
+    {
+        for (x = sTowers[tower].left; x <= sTowers[tower].right; x++)
+            SetPixel(sBob->base, x, y, GetPixel(sBob->dark, STILL_WIDTH, x, y));
+    }
+}
+
+static void PlayTowerThump(s32 pitch)
+{
+    m4aSongNumStart(SE_RS_STEP);
+    m4aMPlayImmInit(&gMPlayInfo_SE2);
+    m4aMPlayPitchControl(&gMPlayInfo_SE2, TRACKS_ALL, pitch);
+}
+
+#define tState data[0]
+#define tTimer data[1]
+#define tStep  data[2]
+#define tClock data[3]
+
+static void Task_BobAndTheVoid(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 palette = BG_PLTT_ID(STILL_PALETTE);
+    u32 night;
+
+    tTimer++;
+    tClock++;
+    switch (tState)
+    {
+    case BOB_FLOATS:
+        if (tClock % 8 == 0)
+            DrawBob(BOB_TOP + sFloat[(tClock / 8) % ARRAY_COUNT(sFloat)], BOB_SIZE, POSE_VOID);
+        if (!gPaletteFade.active && tClock % 4 == 0)
+            BlendPalette(palette + GOLD_FIRST, GOLD_COUNT, 3 - Cos((tClock * 3) & 0xFF, 3), RGB_WHITE);
+        break;
+    case BOB_DRAINS:
+        if (tTimer < SUN_STEP)
+            break;
+        tTimer = 0;
+        tStep++;
+        CloseSun(SUN_RADIUS - (tStep - 1) * SUN_STEP, max(SUN_RADIUS - tStep * SUN_STEP, 0));
+        DrawBob(BOB_TOP, max(BOB_SIZE - tStep * 5 / 2, 0), POSE_VOID);
+        night = min(tStep / 2, 12);
+        BlendPalette(palette + SKY_FIRST, SKY_COUNT, night, NIGHT_COLOR);
+        BlendPalette(palette + BLUE_FIRST, BLUE_COUNT, min(night, 10), NIGHT_COLOR);
+        if (tStep * SUN_STEP >= SUN_RADIUS)
+            tState++, tStep = 0, tTimer = -30;
+        break;
+    case BOB_TOWERS:
+        // slower and slower towards the last one, which is right below him
+        if (tTimer < 12 + tStep * tStep / 2)
+            break;
+        tTimer = 0;
+        PutOutTower(tStep);
+        PlayTowerThump(-tStep * 60);
+        DrawBob(BOB_TOP, 0, POSE_VOID);
+        if (++tStep >= ARRAY_COUNT(sTowers))
+            tState++;
+        break;
+    case BOB_NIGHT:
+        if (tTimer < 100)
+            break;
+        DrawBob(BOB_TOP, 0, POSE_VOID_EYES);
+        tState++, tTimer = 0;
+        break;
+    case BOB_EYES:
+        if (tTimer < 70)
+            break;
+        PlaySE(SE_M_NIGHTMARE);
+        CopyToWindowPixelBuffer(sStillWindowId - 1, sStillPictures[VOID_PICTURE].gfx, 0, 0);
+        CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+        CpuCopy16(sStillPictures[VOID_PICTURE].palette, &gPlttBufferUnfaded[palette], PLTT_SIZE_4BPP);
+        BlendPalette(palette, 16, 16, RGB_WHITE);
+        tState++, tTimer = 0;
+        break;
+    case BOB_FLASH:
+        BlendPalette(palette, 16, 16 - min(tTimer / 3, 16), RGB_WHITE);
+        if (tTimer >= 48)
+            tState++, tTimer = 0;
+        break;
+    case BOB_DONE:
+        if (tTimer < 50)
+            break;
+        EndBobScene();
+        ScriptContext_Enable();
+        break;
+    }
+}
+
+// Right after ShowStillPicture, while the screen is still black
+void ShowBobGlowing(void)
+{
+    u32 i, x;
+
+    sBob = Alloc(sizeof(*sBob));
+    if (sBob == NULL)
+        return;
+    CpuFastCopy(GetStillPixels(), sBob->base, STILL_BYTES);
+    DecompressDataWithHeaderWram(sExpoDark_Gfx, sBob->dark);
+    DecompressDataWithHeaderWram(sBobFigure_Gfx, sBob->figure);
+    memset(sBob->windowTop, 0xFF, sizeof(sBob->windowTop));
+    for (i = 0; i < ARRAY_COUNT(sTowers); i++)
+    {
+        for (x = sTowers[i].left; x <= sTowers[i].right; x++)
+            sBob->windowTop[x] = sTowers[i].top;
+    }
+    CreateTask(Task_BobAndTheVoid, 0);
+    DrawBob(BOB_TOP, BOB_SIZE, POSE_VOID);
+}
+
+// needs waitstate
+void BobGoesDark(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_BobAndTheVoid);
+
+    if (taskId == TASK_NONE) // there was no room for the scene
+        taskId = CreateTask(Task_BobAndTheVoid, 0), gTasks[taskId].tState = BOB_EYES;
+    else
+        gTasks[taskId].tState = BOB_DRAINS;
+    gTasks[taskId].tTimer = 0;
+    gTasks[taskId].tStep = 0;
+    BlendPalette(BG_PLTT_ID(STILL_PALETTE) + GOLD_FIRST, GOLD_COUNT, 0, RGB_WHITE);
+    PlaySE(SE_M_ABSORB);
+}
+
+#undef tState
+#undef tTimer
+#undef tStep
+#undef tClock

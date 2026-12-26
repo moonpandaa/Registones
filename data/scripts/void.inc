@@ -78,6 +78,7 @@ Void_EventScript_Gold::
 	fadescreen FADE_TO_BLACK
 	setvar VAR_0x8004, 8
 	special ShowStillPicture
+	special ShowBobGlowing
 	fadescreen FADE_FROM_BLACK
 	delay 70
 	msgbox Void_Text_Glow, MSGBOX_DEFAULT
@@ -112,16 +113,14 @@ Void_EventScript_Gold::
 	msgbox Void_Text_Eggs, MSGBOX_DEFAULT
 	closemessage
 	delay 20
-	playse SE_M_DETECT
-	fadescreenspeed FADE_TO_WHITE, 0
-	delay 10
-	playse SE_M_NIGHTMARE
-	fadescreenspeed FADE_TO_BLACK, 0
-	delay 60
-	setvar VAR_0x8004, 9
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, 8
 	special ShowStillPicture
+	special ShowBobGlowing
 	fadescreen FADE_FROM_BLACK
-	delay 110
+	delay 100
+	special BobGoesDark
+	delay 40
 	msgbox Void_Text_Out, MSGBOX_DEFAULT
 	closemessage
 	delay 30
