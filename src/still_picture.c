@@ -62,6 +62,10 @@ static const u32 sGlass_Gfx[] = INCGFX_U32("graphics/still_pictures/glass.png", 
 static const u16 sGlass_Pal[] = INCGFX_U16("graphics/still_pictures/glass.png", ".gbapal");
 static const u32 sGlassDark_Gfx[] = INCGFX_U32("graphics/still_pictures/glass_dark.png", ".4bpp.smol");
 static const u32 sSternShadow_Gfx[] = INCGFX_U32("graphics/still_pictures/stern_shadow.png", ".4bpp.smol");
+static const u32 sThroneDark_Gfx[] = INCGFX_U32("graphics/still_pictures/throne_dark.png", ".4bpp.smol");
+static const u16 sThroneDark_Pal[] = INCGFX_U16("graphics/still_pictures/throne_dark.png", ".gbapal");
+static const u32 sThroneSky_Gfx[] = INCGFX_U32("graphics/still_pictures/throne_sky.png", ".4bpp.smol");
+static const u32 sKaiserFigure_Gfx[] = INCGFX_U32("graphics/still_pictures/kaiser_figure.png", ".4bpp.smol");
 static const u32 sSerpent1_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_1.png", ".4bpp.smol");
 static const u16 sSerpent1_Pal[] = INCGFX_U16("graphics/still_pictures/serpent_1.png", ".gbapal");
 static const u32 sSerpent2_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_2.png", ".4bpp.smol");
@@ -104,12 +108,14 @@ static const struct
     {sSerpentEye_Gfx, sSerpentEye_Pal},
     {sSerpentBall_Gfx, sSerpentBall_Pal},
     {sGlassDark_Gfx, sGlass_Pal},
+    {sThroneDark_Gfx, sThroneDark_Pal},
 };
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up
 static EWRAM_DATA u16 sBackdrop = 0;
 
 static void EndBobScene(void);
+static void EndKaiserScene(void);
 
 bool32 IsStillPictureUp(void)
 {
@@ -121,6 +127,7 @@ void HideStillPicture(void)
     if (sStillWindowId == 0)
         return;
     EndBobScene();
+    EndKaiserScene();
     SetGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
     gPlttBufferUnfaded[0] = sBackdrop;
     ClearWindowTilemap(sStillWindowId - 1);
@@ -604,3 +611,403 @@ void BobGoesDark(void)
 #undef tTimer
 #undef tStep
 #undef tClock
+
+// KAISER VICTOR before the last fight (picture 23, scripts/post/victor/kaiser_rises.py). ShowKaiserShadow right after
+// ShowStillPicture darkens the hall and puts his shadow in it. KaiserRises: the six stones light up around him, spin into
+// his fist, and then the hall comes apart and there is only the sky.
+#define KAISER_COL      11  // in tiles
+#define KAISER_TOP      36
+#define KAISER_SIZE     64
+#define KAISER_BLACK    11  // a night color that he doesn't wear
+#define FIST_X          101
+#define FIST_Y          42
+#define RING_X          120
+#define RING_Y          50
+#define RING_WIDTH      66
+#define RING_HEIGHT     40
+#define STONE_COUNT     6
+#define STONE_WIDTH     9
+#define STONE_ROWS      9
+#define STONE_GAP       36  // frames between two of them
+#define SPIN_FRAMES     170
+#define BREAK_FRAMES    200
+#define DARKNESS        7   // of 16
+
+struct KaiserScene
+{
+    ALIGNED(4) u8 base[STILL_BYTES]; // what is behind him and the stones right now
+    ALIGNED(4) u8 hall[STILL_BYTES];
+    ALIGNED(4) u8 sky[STILL_BYTES];
+    ALIGNED(4) u32 figure[4 * KAISER_SIZE * KAISER_SIZE / 8];
+    u8 breaks[STILL_WIDTH * STILL_HEIGHT]; // when each tile of the hall comes loose, in steps
+};
+
+enum { RISE_IDLE, RISE_WAIT, RISE_STONES, RISE_EYES, RISE_SPIN, RISE_FLASH, RISE_GLORY, RISE_BREAK, RISE_SKY, RISE_STAYS };
+enum { KAISER_SHADOW, KAISER_EYES, KAISER_LIT, KAISER_POWER };
+
+static EWRAM_DATA struct KaiserScene *sKaiser = NULL;
+
+// POWER, SPACE, REALITY, SOUL, TIME, MIND
+static const u8 sStoneColors[STONE_COUNT] = {6, 14, 12, 15, 13, 10};
+static const u16 sStoneLight[STONE_COUNT] = {RGB(24, 14, 28), RGB(9, 16, 30), RGB(30, 6, 7), RGB(31, 15, 4), RGB(7, 26, 13), RGB(31, 29, 14)};
+static const s16 sStoneNotes[STONE_COUNT] = {0, 3 * 256, 5 * 256, 7 * 256, 10 * 256, 12 * 256};
+
+// 1 its color, 2 white, 3 the dark side
+static const u8 sStoneShape[STONE_ROWS][STONE_WIDTH] =
+{
+    {0, 0, 0, 1, 1, 1, 0, 0, 0},
+    {0, 0, 1, 2, 2, 1, 1, 0, 0},
+    {0, 1, 2, 2, 1, 1, 1, 1, 0},
+    {1, 1, 2, 1, 1, 1, 1, 1, 3},
+    {1, 1, 1, 1, 1, 1, 1, 1, 3},
+    {1, 1, 1, 1, 1, 1, 1, 3, 3},
+    {0, 1, 1, 1, 1, 1, 3, 3, 0},
+    {0, 0, 1, 1, 1, 3, 3, 0, 0},
+    {0, 0, 0, 1, 3, 3, 0, 0, 0},
+};
+
+static void Task_KaiserRises(u8 taskId);
+
+static void EndKaiserScene(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_KaiserRises);
+
+    if (taskId != TASK_NONE)
+        DestroyTask(taskId);
+    TRY_FREE_AND_SET_NULL(sKaiser);
+}
+
+static void DrawKaiser(void *pixels, u32 pose)
+{
+    u32 *dest = pixels;
+    u32 x, y, i;
+
+    for (y = 0; y < KAISER_SIZE; y++)
+    {
+        u32 row = KAISER_TOP + y;
+
+        for (x = 0; x < KAISER_SIZE / 8; x++)
+        {
+            u32 color = sKaiser->figure[((pose * KAISER_SIZE + y) / 8 * (KAISER_SIZE / 8) + x) * 8 + y % 8];
+            u32 mask = 0;
+
+            if (color == 0)
+                continue;
+            for (i = 0; i < 32; i += 4)
+            {
+                u32 pixel = (color >> i) & 0xF;
+
+                if (pixel != 0)
+                    mask |= 0xF << i;
+                if (pixel == KAISER_BLACK)
+                    color &= ~(0xF << i);
+            }
+            i = (row / 8 * STILL_WIDTH + KAISER_COL + x) * 8 + row % 8;
+            dest[i] = (dest[i] & ~mask) | color;
+        }
+    }
+}
+
+static void SetPixelInside(s32 x, s32 y, u32 color)
+{
+    if (x >= 0 && x < STILL_WIDTH * 8 && y >= 0 && y < STILL_HEIGHT * 8)
+        SetPixel(GetStillPixels(), x, y, color);
+}
+
+static void DrawStone(u32 stone, s32 centerX, s32 centerY, s32 sparkle)
+{
+    s32 x, y;
+
+    for (y = 0; y < STONE_ROWS; y++)
+    {
+        for (x = 0; x < STONE_WIDTH; x++)
+        {
+            u32 part = sStoneShape[y][x];
+
+            if (part != 0)
+                SetPixelInside(centerX + x - 4, centerY + y - 4, part == 1 ? sStoneColors[stone] : part == 2 ? 8 : 1);
+        }
+    }
+    // four rays, long at first
+    for (x = 5; x < 5 + sparkle; x++)
+    {
+        u32 color = x < 5 + sparkle / 2 ? 8 : sStoneColors[stone];
+
+        SetPixelInside(centerX + x, centerY, color);
+        SetPixelInside(centerX - x, centerY, color);
+        SetPixelInside(centerX, centerY + x, color);
+        SetPixelInside(centerX, centerY - x, color);
+    }
+}
+
+// The ring starts wide around him and ends in his fist
+static void DrawRing(u32 count, u32 turn, s32 done, s32 sparkle)
+{
+    s32 left = SPIN_FRAMES - done;
+    s32 x = RING_X + (FIST_X - RING_X) * done / SPIN_FRAMES;
+    s32 y = RING_Y + (FIST_Y - RING_Y) * done / SPIN_FRAMES;
+    u32 i;
+
+    CpuFastCopy(sKaiser->base, GetStillPixels(), STILL_BYTES);
+    for (i = 0; i < count; i++)
+    {
+        u32 angle = (turn + i * 256 / STONE_COUNT + 150) & 0xFF;
+
+        DrawStone(i, x + Cos(angle, RING_WIDTH * left / SPIN_FRAMES), y + Sin(angle, RING_HEIGHT * left / SPIN_FRAMES), i == count - 1 ? sparkle : 0);
+    }
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+static void PlayStoneChime(s32 pitch)
+{
+    m4aSongNumStart(SE_RS_CHIME);
+    m4aMPlayImmInit(&gMPlayInfo_SE1);
+    m4aMPlayPitchControl(&gMPlayInfo_SE1, TRACKS_ALL, pitch);
+}
+
+// Everything but white and the colors of the stones
+static void BlendHall(u32 amount, u32 color)
+{
+    u32 palette = BG_PLTT_ID(STILL_PALETTE);
+
+    BlendPalette(palette + 1, 5, amount, color);
+    BlendPalette(palette + 7, 1, amount, color);
+    BlendPalette(palette + 9, 1, amount, color);
+    BlendPalette(palette + 11, 1, amount, color);
+}
+
+static void BlendStill(u32 amount, u32 color)
+{
+    BlendPalette(BG_PLTT_ID(STILL_PALETTE), 16, amount, color);
+}
+
+// The tiles that came loose float up, faster and faster, and show the sky behind them
+static void DrawBreakingHall(s32 step)
+{
+    u32 *dest = GetStillPixels();
+    const u32 *hall = (const u32 *)sKaiser->hall;
+    u32 col, row, y, i;
+
+    CpuFastCopy(sKaiser->base, GetStillPixels(), STILL_BYTES);
+    for (row = 0; row < STILL_HEIGHT; row++)
+    {
+        for (col = 0; col < STILL_WIDTH; col++)
+        {
+            u32 tile = row * STILL_WIDTH + col;
+            s32 time = step - sKaiser->breaks[tile];
+            s32 top;
+
+            if (time < 0)
+                continue;
+            if (time == 0)
+                CpuFastCopy(&sKaiser->sky[tile * TILE_SIZE_4BPP], &sKaiser->base[tile * TILE_SIZE_4BPP], TILE_SIZE_4BPP);
+            top = row * 8 - time * time / 3;
+            for (y = 0; y < 8; y++)
+            {
+                if (top + (s32)y < 0)
+                    continue;
+                i = ((top + y) / 8 * STILL_WIDTH + col) * 8 + (top + y) % 8;
+                dest[i] = hall[tile * 8 + y];
+            }
+        }
+    }
+    DrawKaiser(dest, KAISER_POWER);
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+static void ShowKaiserSky(void)
+{
+    CopyToWindowPixelBuffer(sStillWindowId - 1, sThroneSky_Gfx, 0, 0);
+    if (sKaiser != NULL)
+        DrawKaiser(GetStillPixels(), KAISER_LIT);
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+static void LoadKaiserColors(u32 darkness)
+{
+    u16 *colors = &gPlttBufferUnfaded[BG_PLTT_ID(STILL_PALETTE)];
+
+    CpuCopy16(sThroneDark_Pal, colors, PLTT_SIZE_4BPP);
+    if (darkness != 0)
+    {
+        u16 shown[16];
+
+        // only the unfaded colors: the screen is still black
+        CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(STILL_PALETTE)], shown, PLTT_SIZE_4BPP);
+        BlendHall(darkness, RGB(1, 0, 3));
+        BlendPalette(BG_PLTT_ID(STILL_PALETTE) + 6, 1, 0, 0);
+        BlendPalette(BG_PLTT_ID(STILL_PALETTE) + 8, 1, 0, 0);
+        BlendPalette(BG_PLTT_ID(STILL_PALETTE) + 10, 1, 0, 0);
+        BlendPalette(BG_PLTT_ID(STILL_PALETTE) + 12, 4, 0, 0);
+        BlendPalette(BG_PLTT_ID(STILL_PALETTE), 1, 0, 0);
+        CpuCopy16(&gPlttBufferFaded[BG_PLTT_ID(STILL_PALETTE)], colors, PLTT_SIZE_4BPP);
+        CpuCopy16(shown, &gPlttBufferFaded[BG_PLTT_ID(STILL_PALETTE)], PLTT_SIZE_4BPP);
+    }
+}
+
+#define tState data[0]
+#define tTimer data[1]
+#define tStep  data[2]
+#define tClock data[3]
+#define tTurn  data[4]
+
+static void Task_KaiserRises(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tTimer++;
+    tClock++;
+    switch (tState)
+    {
+    case RISE_IDLE:
+        break;
+    case RISE_WAIT:
+        if (tTimer < 50)
+            break;
+        tState++, tTimer = STONE_GAP;
+        break;
+    case RISE_STONES:
+        if (tTimer >= STONE_GAP)
+        {
+            tTimer = 0;
+            if (tStep == STONE_COUNT)
+            {
+                tState++;
+                break;
+            }
+            PlayStoneChime(sStoneNotes[tStep]);
+            tStep++;
+        }
+        // each one throws its own light on the hall for a moment
+        if (tTimer % 3 == 0)
+            DrawRing(tStep, 0, 0, max(16 - tTimer, 0));
+        BlendHall(max(9 - tTimer / 3, 0), sStoneLight[tStep - 1]);
+        break;
+    case RISE_EYES:
+        if (tTimer == 40)
+        {
+            DrawKaiser(sKaiser->base, KAISER_EYES);
+            DrawRing(STONE_COUNT, 0, 0, 0);
+            PlayTowerThump(-256);
+        }
+        else if (tTimer >= 90)
+        {
+            tState++, tTimer = 0, tStep = 0, tClock = 0;
+        }
+        break;
+    case RISE_SPIN:
+        tTurn += 1 + tTimer / 14;
+        if (tTimer % 2 == 0)
+            DrawRing(STONE_COUNT, tTurn, tTimer * tTimer / SPIN_FRAMES, 0);
+        // the same six notes, closer and closer together
+        if (tClock >= max(26 - tTimer / 7, 5))
+        {
+            tClock = 0;
+            PlayStoneChime(sStoneNotes[tStep % STONE_COUNT] + tStep / STONE_COUNT * 256);
+            tStep++;
+        }
+        if (tTimer > SPIN_FRAMES - 60)
+            BlendHall((tTimer - SPIN_FRAMES + 60) / 5, RGB(31, 29, 20));
+        if (tTimer < SPIN_FRAMES)
+            break;
+        PlaySE(SE_M_EXPLOSION);
+        CpuFastCopy(sKaiser->hall, sKaiser->base, STILL_BYTES);
+        CpuFastCopy(sKaiser->hall, GetStillPixels(), STILL_BYTES);
+        DrawKaiser(GetStillPixels(), KAISER_LIT);
+        CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+        LoadKaiserColors(0);
+        BlendStill(16, RGB_WHITE);
+        tState++, tTimer = 0;
+        break;
+    case RISE_FLASH:
+        BlendStill(16 - min(tTimer / 3, 16), RGB_WHITE);
+        if (tTimer >= 48)
+            tState++, tTimer = 0;
+        break;
+    case RISE_GLORY:
+        if (tTimer < 50)
+            break;
+        PlaySE(SE_M_EARTHQUAKE);
+        tState++, tTimer = 0;
+        break;
+    case RISE_BREAK:
+        if (tTimer % 3 == 0)
+            DrawBreakingHall(tTimer / 3);
+        if (tTimer == 70 || tTimer == 130)
+            PlaySE(SE_M_EARTHQUAKE);
+        if (tTimer % 40 == 20)
+            PlayTowerThump(-tTimer);
+        if (tTimer < BREAK_FRAMES)
+            break;
+        tState++, tTimer = 0;
+        break;
+    case RISE_SKY:
+        if (tTimer == 1)
+        {
+            ShowKaiserSky();
+            if (sKaiser == NULL)
+                LoadKaiserColors(0);
+            BlendStill(0, RGB_WHITE);
+        }
+        if (tTimer < 70)
+            break;
+        tState++, tTimer = 0;
+        ScriptContext_Enable();
+        break;
+    case RISE_STAYS:
+        // the galaxy glows
+        if (!gPaletteFade.active && tClock % 4 == 0)
+            BlendPalette(BG_PLTT_ID(STILL_PALETTE) + 6, 1, 4 - Cos((tClock * 2) & 0xFF, 4), RGB_WHITE);
+        break;
+    }
+}
+
+// Right after ShowStillPicture, while the screen is still black
+void ShowKaiserShadow(void)
+{
+    s32 col, row;
+    u32 i;
+
+    LoadKaiserColors(DARKNESS);
+    sKaiser = Alloc(sizeof(*sKaiser));
+    if (sKaiser == NULL)
+        return;
+    DecompressDataWithHeaderWram(sThroneDark_Gfx, sKaiser->hall);
+    DecompressDataWithHeaderWram(sThroneSky_Gfx, sKaiser->sky);
+    DecompressDataWithHeaderWram(sKaiserFigure_Gfx, sKaiser->figure);
+    CpuFastCopy(sKaiser->hall, sKaiser->base, STILL_BYTES);
+    DrawKaiser(sKaiser->base, KAISER_SHADOW);
+    CpuFastCopy(sKaiser->base, GetStillPixels(), STILL_BYTES);
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+    // from the window behind him outwards, in bricks of two tiles, and the floor under his feet last
+    for (row = 0, i = 0; row < STILL_HEIGHT; row++)
+    {
+        for (col = 0; col < STILL_WIDTH; col++, i++)
+        {
+            s32 brick = (col + row % 2) / 2 * 2 - 14;
+
+            sKaiser->breaks[i] = 1 + abs(brick) * 2 + abs(row - 3) + (brick * brick * 7 + row * 13) % 9;
+            if (row >= 10)
+                sKaiser->breaks[i] += 6;
+        }
+    }
+    CreateTask(Task_KaiserRises, 0);
+}
+
+// needs waitstate
+void KaiserRises(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_KaiserRises);
+
+    if (taskId == TASK_NONE) // there was no room for the scene
+        taskId = CreateTask(Task_KaiserRises, 0), gTasks[taskId].tState = RISE_SKY;
+    else
+        gTasks[taskId].tState = RISE_WAIT;
+    gTasks[taskId].tTimer = 0;
+}
+
+#undef tState
+#undef tTimer
+#undef tStep
+#undef tClock
+#undef tTurn

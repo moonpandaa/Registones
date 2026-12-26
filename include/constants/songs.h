@@ -642,6 +642,7 @@
 #define SE_RS_STEP                  699
 #define SE_RS_SPARK                 700
 #define SE_RS_LAMP                  701
+#define SE_RS_CHIME                 702
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "field_name_box.h"
 #include "event_object_movement.h"
 #include "main.h"
 #include "overworld.h"
@@ -264,7 +265,7 @@ bool32 TransferPlttBufferInBlackAndWhite(void)
             CpuFastCopy(&gPlttBufferFaded[13 * 16], (u16 *)PLTT + 13 * 16, PLTT_SIZE - 13 * PLTT_SIZE_4BPP);
             return TRUE;
         }
-        if (!IsKaisersTitan())
+        if (!IsKaisersTitan() || IsStillPictureUp()) // the pictures have a light of their own
             return FALSE;
         CopyPalettePurpled(gPlttBufferFaded, (vu16 *)PLTT, PLTT_BUFFER_SIZE);
         return TRUE;

@@ -802,6 +802,19 @@ Kaiser_EventScript_Throne::
 	delay 30
 	msgbox Kaiser_Text_K10, MSGBOX_DEFAULT
 	closemessage
+	delay 20
+	fadescreen FADE_TO_BLACK
+	setvar VAR_0x8004, 23
+	special ShowStillPicture
+	special ShowKaiserShadow
+	fadescreen FADE_FROM_BLACK
+	special KaiserRises
+	msgbox Kaiser_Text_K11, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	fadescreen FADE_TO_BLACK
+	special HideStillPicture
+	fadescreen FADE_FROM_BLACK
 	setflag FLAG_FACED_KAISER
 	goto Kaiser_EventScript_LastFight
 
@@ -1646,6 +1659,10 @@ Kaiser_Text_K10:
 	.string "KAISER VICTOR: And I've borrowed two\n"
 	.string "from the sky. The green one was meant\l"
 	.string "for you.$"
+
+Kaiser_Text_K11:
+	.string "KAISER VICTOR: From the first line,\n"
+	.string "then.$"
 
 Kaiser_Text_KRetry:
 	.string "KAISER VICTOR: You came back up. All\n"

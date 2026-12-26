@@ -47,4 +47,5 @@ voice_group registones
 	voice_directsound 60, 0, DirectSoundWaveData_registones_step, 255, 0, 255, 160
 	voice_directsound 60, 0, DirectSoundWaveData_registones_spark, 255, 0, 255, 160
 	voice_directsound 60, 0, DirectSoundWaveData_registones_lamp, 255, 0, 255, 160
+	voice_directsound 60, 0, DirectSoundWaveData_registones_chime, 255, 0, 255, 200
 

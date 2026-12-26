@@ -9085,3 +9085,7 @@ DirectSoundWaveData_registones_spark:: @ a lamp that does not catch, scripts/mis
 	.align 2
 DirectSoundWaveData_registones_lamp:: @ a lamp that comes on, scripts/missions/leader/step.py
 	.incbin "sound/direct_sound_samples/registones_lamp.bin"
+
+	.align 2
+DirectSoundWaveData_registones_chime:: @ a stone lights up, scripts/post/victor/chime.py
+	.incbin "sound/direct_sound_samples/registones_chime.bin"
