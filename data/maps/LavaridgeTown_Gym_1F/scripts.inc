@@ -6,6 +6,7 @@ LavaridgeTown_Gym_1F_OnTransition:
 	call LavaridgeTown_Gym_1F_EventScript_WhoIsInThePuddle
 	call LavaridgeTown_Gym_1F_EventScript_SetTrainerTempVars
 	call LavaridgeTown_Gym_1F_EventScript_CheckBuryTrainers
+	special HideTrainersInGoo
 	end
 
 @ Unclear where/if these temp vars are getting checked

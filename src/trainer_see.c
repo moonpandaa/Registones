@@ -6,6 +6,7 @@
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "follower_npc.h"
+#include "goo.h"
 #include "pokemon.h"
 #include "script.h"
 #include "script_movement.h"
@@ -712,6 +713,7 @@ static u8 CheckPathBetweenTrainerAndPlayer(struct ObjectEvent *trainerObj, u8 ap
 #define tFuncId             data[0]
 #define tTrainerRange       data[3]
 #define tOutOfAshSpriteId   data[4]
+// data[5] and data[6] belong to the goo, see goo.h
 #define tTrainerObjectEventId data[7]
 
 static void InitTrainerApproachTask(struct ApproachingTrainer *approachingObject)
@@ -890,6 +892,9 @@ static bool8 PopOutOfAshBuriedTrainer(u8 taskId, struct Task *task, struct Objec
 {
     if (ObjectEventCheckHeldMovementStatus(trainerObj))
     {
+        if (IsHiddenInGoo(trainerObj) && !RiseOutOfGoo(task, trainerObj))
+            return FALSE;
+
         gFieldEffectArguments[0] = trainerObj->currentCoords.x;
         gFieldEffectArguments[1] = trainerObj->currentCoords.y;
         gFieldEffectArguments[2] = gSprites[trainerObj->spriteId].subpriority - 1;
@@ -905,7 +910,12 @@ static bool8 JumpInPlaceBuriedTrainer(u8 taskId, struct Task *task, struct Objec
 {
     struct Sprite *sprite;
 
-    if (gSprites[task->tOutOfAshSpriteId].animCmdIndex == 2)
+    if (task->tCameOutOfGoo)
+    {
+        if (LeapOutOfGoo(task, trainerObj))
+            task->tFuncId++;
+    }
+    else if (gSprites[task->tOutOfAshSpriteId].animCmdIndex == 2)
     {
         trainerObj->fixedPriority = 0;
         trainerObj->triggerGroundEffectsOnMove = TRUE;

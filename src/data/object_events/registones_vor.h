@@ -1192,6 +1192,99 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddysGoo = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+// EDDY's trainers in their goo: a pile with eyes that follow you. The last animation is the pile swelling up.
+const u32 gObjectEventPic_GooPile[] = INCGFX_U32("graphics/frisco/goo_pile.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+static const struct SpriteFrameImage sPicTable_GooPile[] = {
+    overworld_frame(gObjectEventPic_GooPile, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GooPile, 4, 4, 1),
+    overworld_frame(gObjectEventPic_GooPile, 4, 4, 2),
+    overworld_frame(gObjectEventPic_GooPile, 4, 4, 3),
+    overworld_frame(gObjectEventPic_GooPile, 4, 4, 4),
+    overworld_frame(gObjectEventPic_EddysGoo, 4, 4, 2),
+    overworld_frame(gObjectEventPic_EddysGoo, 4, 4, 3),
+};
+
+static const union AnimCmd sAnim_GooPileSouth[] =
+{
+    ANIMCMD_FRAME(0, 50),
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_FRAME(0, 40),
+    ANIMCMD_FRAME(4, 24),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_GooPileNorth[] =
+{
+    ANIMCMD_FRAME(3, 60),
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_FRAME(3, 30),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(3, 4),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_GooPileWest[] =
+{
+    ANIMCMD_FRAME(2, 60),
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_FRAME(2, 30),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(2, 4),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_GooPileEast[] =
+{
+    ANIMCMD_FRAME(2, 60, .hFlip = TRUE),
+    ANIMCMD_FRAME(1, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(2, 30, .hFlip = TRUE),
+    ANIMCMD_FRAME(1, 4, .hFlip = TRUE),
+    ANIMCMD_FRAME(2, 4, .hFlip = TRUE),
+    ANIMCMD_FRAME(1, 4, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd sAnim_GooPileRises[] =
+{
+    ANIMCMD_FRAME(1, 5),
+    ANIMCMD_FRAME(4, 5),
+    ANIMCMD_FRAME(1, 4),
+    ANIMCMD_FRAME(5, 7),
+    ANIMCMD_FRAME(6, 60),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnimTable_GooPile[] =
+{
+    [ANIM_STD_FACE_SOUTH] = sAnim_GooPileSouth,
+    [ANIM_STD_FACE_NORTH] = sAnim_GooPileNorth,
+    [ANIM_STD_FACE_WEST] = sAnim_GooPileWest,
+    [ANIM_STD_FACE_EAST] = sAnim_GooPileEast,
+    [ANIM_GOO_RISES] = sAnim_GooPileRises,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GooPile = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_EDDYS_GOO,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_SPECIAL,
+    .shadowSize = SHADOW_SIZE_NONE,
+    .inanimate = FALSE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_GooPile,
+    .images = sPicTable_GooPile,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
 // OTTO in the air on his four arms, busy with his sun. Facing north an arm finds you and they set him down.
 const u32 gObjectEventPic_OttoHangs[] = INCGFX_U32("graphics/octavia/otto_hangs.png", ".4bpp", "-mwidth 8 -mheight 8");
 

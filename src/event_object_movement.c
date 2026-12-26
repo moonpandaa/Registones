@@ -18,6 +18,7 @@
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "field_weather.h"
+#include "goo.h"
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "follower_helper.h"
@@ -6250,6 +6251,8 @@ void MovementType_Buried(struct Sprite *sprite)
         sprite->oam.priority = 3;
         sprite->data[7]++;
     }
+    if (IsHiddenInGoo(&gObjectEvents[sprite->sObjEventId]))
+        GooWatchesPlayer(&gObjectEvents[sprite->sObjEventId], sprite);
     UpdateObjectEventCurrentMovement(&gObjectEvents[sprite->sObjEventId], sprite, MovementType_Buried_Callback);
 }
 

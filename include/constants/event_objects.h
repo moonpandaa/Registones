@@ -630,6 +630,7 @@ enum
     OBJ_EVENT_GFX_OTTO_HANGS, // Registones: OTTO up on his four arms
     OBJ_EVENT_GFX_SCHMIDT_PICTURE, // Registones: SCHMIDT sends a picture of himself
     OBJ_EVENT_GFX_BLUE_CUBE, // Registones: what SCHMIDT leaves behind
+    OBJ_EVENT_GFX_GOO_PILE, // Registones: EDDY's trainers before they leap out
     NUM_OBJ_EVENT_GFX,
 };
 

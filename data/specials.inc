@@ -714,6 +714,7 @@ gSpecials::
 	def_special KeepCurtainsMoving
 	def_special KeepEyesGlowing
 	def_special PuddleStandsUp
+	def_special HideTrainersInGoo
 	def_special SandSwallow
 	def_special SandLetsGo
 	def_special MakeTilesSolid
