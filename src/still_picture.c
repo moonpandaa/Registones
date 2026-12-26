@@ -1,12 +1,20 @@
 #include "global.h"
 #include "bg.h"
+#include "decompress.h"
 #include "event_data.h"
 #include "field_name_box.h"
 #include "gpu_regs.h"
+#include "malloc.h"
 #include "menu.h"
 #include "palette.h"
+#include "script.h"
+#include "sound.h"
+#include "task.h"
+#include "trig.h"
+#include "util.h"
 #include "window.h"
 #include "constants/rgb.h"
+#include "constants/songs.h"
 
 // Registones: a painted picture that covers everything above the message box. Painted by scripts/missions/quill/stills_art.py
 // Call these two only while the screen is black.
@@ -49,6 +57,8 @@ static const u32 sRoof_Gfx[] = INCGFX_U32("graphics/still_pictures/roof.png", ".
 static const u16 sRoof_Pal[] = INCGFX_U16("graphics/still_pictures/roof.png", ".gbapal");
 static const u32 sGlass_Gfx[] = INCGFX_U32("graphics/still_pictures/glass.png", ".4bpp.smol");
 static const u16 sGlass_Pal[] = INCGFX_U16("graphics/still_pictures/glass.png", ".gbapal");
+static const u32 sGlassDark_Gfx[] = INCGFX_U32("graphics/still_pictures/glass_dark.png", ".4bpp.smol");
+static const u32 sSternShadow_Gfx[] = INCGFX_U32("graphics/still_pictures/stern_shadow.png", ".4bpp.smol");
 static const u32 sSerpent1_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_1.png", ".4bpp.smol");
 static const u16 sSerpent1_Pal[] = INCGFX_U16("graphics/still_pictures/serpent_1.png", ".gbapal");
 static const u32 sSerpent2_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_2.png", ".4bpp.smol");
@@ -90,6 +100,7 @@ static const struct
     {sSerpentWhole_Gfx, sSerpentWhole_Pal},
     {sSerpentEye_Gfx, sSerpentEye_Pal},
     {sSerpentBall_Gfx, sSerpentBall_Pal},
+    {sGlassDark_Gfx, sGlass_Pal},
 };
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up
@@ -136,3 +147,170 @@ void ShowStillPicture(void)
     gPlttBufferUnfaded[0] = RGB_BLACK;
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
+
+// DR. STERN's lab in the dark (picture 22, scripts/missions/leader/glass6.py). His shadow walks out from behind
+// a tube and stops in the middle, then the lamp over him flickers on. The dark picture has to be up already.
+// The three pictures share their 16 colors, so only pixels have to change.
+#define STILL_BYTES     (STILL_WIDTH * STILL_HEIGHT * TILE_SIZE_4BPP)
+#define SHADOW_SIZE     64
+#define SHADOW_BLACK    7   // color 0 means see-through there, so black has a number of its own
+#define SHADOW_STAND    0
+#define SHADOW_EYES     3
+#define GLOW_FIRST      1   // the greens of the tubes and the screen
+#define GLOW_COUNT      6
+
+#define STEP_FRAMES     3
+#define STEPS_ASIDE     40  // straight to the left, behind the tubes
+#define STEPS_FORWARD   19  // then towards the glass
+#define STEPS_PER_LEG   6
+
+struct SternScene
+{
+    u8 dark[STILL_BYTES];
+    u8 lit[STILL_BYTES];
+    u8 shadow[SHADOW_SIZE * SHADOW_SIZE * 4 / 2];
+};
+
+enum { STERN_WAIT, STERN_WALK, STERN_STAND, STERN_EYES, STERN_LAMP, STERN_DONE };
+
+static EWRAM_DATA struct SternScene *sStern = NULL;
+
+// how long the lamp is on, off, on, off... until it stays on
+static const u8 sLampFrames[] = {3, 26, 2, 7, 5, 34, 3, 4, 2, 5};
+
+static bool32 IsBehindTube(u32 x, u32 y)
+{
+    return x >= 156 && x <= 192 && y >= 15 && y <= 78;
+}
+
+static void ShowSternPixels(const u8 *pixels)
+{
+    CpuFastCopy(pixels, (void *)GetWindowAttribute(sStillWindowId - 1, WINDOW_TILE_DATA), STILL_BYTES);
+}
+
+static void DrawSternShadow(u32 left, u32 top, u32 pose)
+{
+    u8 *dest = (u8 *)GetWindowAttribute(sStillWindowId - 1, WINDOW_TILE_DATA);
+    const u8 *src = &sStern->shadow[pose * SHADOW_SIZE * SHADOW_SIZE / 2];
+    u32 x, y;
+
+    ShowSternPixels(sStern->dark);
+    for (y = 0; y < SHADOW_SIZE && top + y < STILL_HEIGHT * 8; y++)
+    {
+        for (x = 0; x < SHADOW_SIZE; x++)
+        {
+            u32 toX = left + x, toY = top + y;
+            u32 color = (src[((y / 8) * 8 + x / 8) * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2] >> ((x % 2) * 4)) & 0xF;
+            u8 *pixel;
+
+            if (color == 0 || toX >= STILL_WIDTH * 8 || IsBehindTube(toX, toY))
+                continue;
+            if (color == SHADOW_BLACK)
+                color = 0;
+            pixel = &dest[((toY / 8) * STILL_WIDTH + toX / 8) * TILE_SIZE_4BPP + (toY % 8) * 4 + (toX % 8) / 2];
+            if (toX % 2)
+                *pixel = (*pixel & 0x0F) | (color << 4);
+            else
+                *pixel = (*pixel & 0xF0) | color;
+        }
+    }
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+#define tState data[0]
+#define tTimer data[1]
+#define tStep  data[2]
+#define tClock data[3]
+
+static void Task_SternWalksIn(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 forward;
+
+    // the tubes and the screen breathe light
+    if (++tClock % 4 == 0)
+        BlendPalette(BG_PLTT_ID(STILL_PALETTE) + GLOW_FIRST, GLOW_COUNT, tState >= STERN_LAMP ? 0 : 2 - Cos((tClock * 2) & 0xFF, 2), RGB(24, 31, 22));
+
+    tTimer++;
+    switch (tState)
+    {
+    case STERN_WAIT:
+        if (tTimer >= 70)
+            tState++, tTimer = 0;
+        break;
+    case STERN_WALK:
+        if (tTimer < STEP_FRAMES)
+            break;
+        tTimer = 0;
+        tStep++;
+        forward = tStep > STEPS_ASIDE ? tStep - STEPS_ASIDE : 0;
+        if (forward < STEPS_FORWARD)
+        {
+            DrawSternShadow(137 - min(tStep, STEPS_ASIDE) - forward * 10 / STEPS_FORWARD, 15 + forward, 1 + (tStep / STEPS_PER_LEG) % 2);
+            break;
+        }
+        DrawSternShadow(87, 34, SHADOW_STAND);
+        tState++;
+        break;
+    case STERN_STAND:
+        if (tTimer < 60)
+            break;
+        DrawSternShadow(87, 34, SHADOW_EYES);
+        tState++, tTimer = 0;
+        break;
+    case STERN_EYES:
+        if (tTimer < 50)
+            break;
+        tState++, tStep = 0;
+        PlaySE(SE_SWITCH);
+        break;
+    case STERN_LAMP:
+        if (tStep > 0 && tTimer < sLampFrames[tStep - 1])
+            break;
+        tTimer = 0;
+        if (tStep % 2 == 0)
+        {
+            ShowSternPixels(sStern->lit);
+            CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+            PlaySE(SE_CLICK);
+        }
+        else
+        {
+            DrawSternShadow(87, 34, SHADOW_EYES);
+        }
+        if (++tStep > ARRAY_COUNT(sLampFrames))
+            tState++;
+        break;
+    case STERN_DONE:
+        if (tTimer < 50)
+            break;
+        BlendPalette(BG_PLTT_ID(STILL_PALETTE) + GLOW_FIRST, GLOW_COUNT, 0, RGB_BLACK);
+        TRY_FREE_AND_SET_NULL(sStern);
+        DestroyTask(taskId);
+        ScriptContext_Enable();
+        break;
+    }
+}
+
+#undef tTimer
+#undef tStep
+#undef tClock
+
+// needs waitstate. Only while the dark picture is up
+void SternWalksIn(void)
+{
+    sStern = Alloc(sizeof(*sStern));
+    if (sStern == NULL) // no room: he is simply there
+    {
+        CopyToWindowPixelBuffer(sStillWindowId - 1, sGlass_Gfx, 0, 0);
+        CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+        gTasks[CreateTask(Task_SternWalksIn, 0)].tState = STERN_DONE;
+        return;
+    }
+    DecompressDataWithHeaderWram(sGlassDark_Gfx, sStern->dark);
+    DecompressDataWithHeaderWram(sGlass_Gfx, sStern->lit);
+    DecompressDataWithHeaderWram(sSternShadow_Gfx, sStern->shadow);
+    CreateTask(Task_SternWalksIn, 0);
+}
+
+#undef tState

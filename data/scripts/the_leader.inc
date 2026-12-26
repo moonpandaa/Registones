@@ -626,11 +626,12 @@ Leader_EventScript_HisRoom::
 	closemessage
 	delay 40
 	fadescreenspeed FADE_TO_BLACK, 2
-	setvar VAR_0x8004, 15
+	setvar VAR_0x8004, 22
 	special ShowStillPicture
 	playbgm MUS_RS_QUIET_ROOMS, FALSE
 	fadescreenspeed FADE_FROM_BLACK, 3
-	delay 90
+	special SternWalksIn
+	waitstate
 	msgbox Leader_Text_P1, MSGBOX_DEFAULT
 	closemessage
 	delay 60
@@ -1339,8 +1340,8 @@ Leader_Text_P6:
 	.string "are only waiting to be told.$"
 
 Leader_Text_Glass:
-	.string "His hand's on the glass. The glass\n"
-	.string "moves.\p"
+	.string "He puts his hand on the glass. The\n"
+	.string "glass moves.\p"
 	.string "It's a door. It isn't locked.\p"
 	.string "STERN: It hasn't been locked since the\n"
 	.string "second winter. The guard forgot. I\l"

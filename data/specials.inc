@@ -733,6 +733,7 @@ gSpecials::
 	def_special ShowTodaysQuest
 	def_special ShowFrontPage
 	def_special ShowStillPicture
+	def_special SternWalksIn, waitstate=1
 	def_special StandVeryStill
 	def_special TypeHisName
 	def_special IsThatMax
