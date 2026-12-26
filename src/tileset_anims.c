@@ -1135,7 +1135,7 @@ static const u16 sBlacklistRoomFrames_RoomFlint[] = INCGFX_U16("data/tilesets/pr
 
 void InitTilesetAnim_RoomFlint(void)
 {
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomFlint, 127, 4, 8);
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomFlint, 50, 4, 8);
 }
 // end of RoomFlint
 
