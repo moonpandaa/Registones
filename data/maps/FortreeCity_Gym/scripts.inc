@@ -69,6 +69,7 @@ FortreeCity_Gym_EventScript_WinonaDefeated::
 	end
 
 FortreeCity_Gym_EventScript_SchmidtReveal::
+	msgbox FortreeCity_Gym_Text_SchmidtFacePutBack, MSGBOX_DEFAULT
 	msgbox FortreeCity_Gym_Text_SchmidtMayISee, MSGBOX_DEFAULT
 	closemessage
 	setvar VAR_0x8004, STONE_GLOW_SPACE
@@ -76,32 +77,30 @@ FortreeCity_Gym_EventScript_SchmidtReveal::
 	playse SE_ORB
 	special DoStoneGlowEffect
 	waitstate
+	fadeoutbgm 0
+	fadescreen FADE_TO_BLACK
+	playbgm MUS_RS_FALSE_FACE, FALSE
+	setvar VAR_0x8004, 24
+	special ShowStillPicture
+	special ShowSchmidt
+	fadescreen FADE_FROM_BLACK
+	delay 40
 	msgbox FortreeCity_Gym_Text_CubePulls, MSGBOX_DEFAULT
 	closemessage
-	playse SE_M_NIGHTMARE
-	setvar VAR_0x8004, 2
-	setvar VAR_0x8005, 2
-	setvar VAR_0x8006, 16
-	setvar VAR_0x8007, 3
-	special ShakeCamera
-	waitstate
-	waitse
-	playse SE_M_PSYBEAM
-	fadescreen FADE_TO_WHITE
-	setvar VAR_0x8004, LOCALID_ALPENWALD_SCHMIDT
-	special SchmidtLosesHisFace
-	fadescreen FADE_FROM_WHITE
-	waitse
-	msgbox FortreeCity_Gym_Text_SkullUnderneath, MSGBOX_DEFAULT
+	delay 20
+	special SchmidtBurns
 	msgbox FortreeCity_Gym_Text_SchmidtRevealed, MSGBOX_DEFAULT
 	closemessage
-	playse SE_M_TELEPORT
-	fadescreen FADE_TO_WHITE
+	delay 30
+	special SchmidtGoes
+	fadeoutbgm 1
+	fadescreen FADE_TO_BLACK
+	special HideStillPicture
 	removeobject LOCALID_ALPENWALD_SCHMIDT
 	setflag FLAG_UNUSED_0x02B
 	delay 30
-	fadescreen FADE_FROM_WHITE
-	waitse
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
 	msgbox FortreeCity_Gym_Text_SchmidtGone, MSGBOX_DEFAULT
 	return
 
@@ -215,6 +214,10 @@ FortreeCity_Gym_Text_ExplainCubeShard:
 	.string "Let a POKéMON hold it, and its FIRE\n"
 	.string "and GHOST moves burn 20% hotter.$"
 
+FortreeCity_Gym_Text_SchmidtFacePutBack:
+	.string "SCHMIDT pushes his face back into place\n"
+	.string "with one finger.$"
+
 FortreeCity_Gym_Text_SchmidtMayISee:
 	.string "SCHMIDT: Now. May I see it?\p"
 	.string "The stone. Just for a moment.$"
@@ -224,11 +227,6 @@ FortreeCity_Gym_Text_CubePulls:
 	.string "glowing!\p"
 	.string "Something in your bag is pulling\n"
 	.string "toward it!$"
-
-FortreeCity_Gym_Text_SkullUnderneath:
-	.string "When the light fades…\p"
-	.string "Where SCHMIDT's face was, there is\n"
-	.string "only a grinning red skull.$"
 
 FortreeCity_Gym_Text_SchmidtRevealed:
 	.string "SCHMIDT: Hhh… Stubborn little thing.\n"

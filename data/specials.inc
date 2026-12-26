@@ -738,6 +738,9 @@ gSpecials::
 	def_special BobGoesDark, waitstate=1
 	def_special ShowKaiserShadow
 	def_special KaiserRises, waitstate=1
+	def_special ShowSchmidt
+	def_special SchmidtBurns, waitstate=1
+	def_special SchmidtGoes, waitstate=1
 	def_special StandVeryStill
 	def_special TypeHisName
 	def_special IsThatMax

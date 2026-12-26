@@ -804,6 +804,7 @@ Kaiser_EventScript_Throne::
 	closemessage
 	delay 20
 	fadescreen FADE_TO_BLACK
+	playbgm MUS_RS_FIRST_LINE, FALSE
 	setvar VAR_0x8004, 23
 	special ShowStillPicture
 	special ShowKaiserShadow
@@ -812,6 +813,7 @@ Kaiser_EventScript_Throne::
 	msgbox Kaiser_Text_K11, MSGBOX_DEFAULT
 	closemessage
 	delay 40
+	fadeoutbgm 0
 	fadescreen FADE_TO_BLACK
 	special HideStillPicture
 	fadescreen FADE_FROM_BLACK

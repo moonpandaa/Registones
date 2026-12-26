@@ -114,6 +114,7 @@ Void_EventScript_Gold::
 	closemessage
 	delay 20
 	fadescreen FADE_TO_BLACK
+	playbgm MUS_RS_LIGHTS_OUT, FALSE
 	setvar VAR_0x8004, 8
 	special ShowStillPicture
 	special ShowBobGlowing
@@ -131,6 +132,7 @@ Void_EventScript_Gold::
 	msgbox Void_Text_Bob, MSGBOX_DEFAULT
 	closemessage
 	delay 20
+	fadeoutbgm 1
 	fadescreen FADE_TO_BLACK
 	special HideStillPicture
 	delay 40

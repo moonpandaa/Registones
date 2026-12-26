@@ -66,6 +66,10 @@ static const u32 sThroneDark_Gfx[] = INCGFX_U32("graphics/still_pictures/throne_
 static const u16 sThroneDark_Pal[] = INCGFX_U16("graphics/still_pictures/throne_dark.png", ".gbapal");
 static const u32 sThroneSky_Gfx[] = INCGFX_U32("graphics/still_pictures/throne_sky.png", ".4bpp.smol");
 static const u32 sKaiserFigure_Gfx[] = INCGFX_U32("graphics/still_pictures/kaiser_figure.png", ".4bpp.smol");
+static const u32 sStrongholdDark_Gfx[] = INCGFX_U32("graphics/still_pictures/stronghold_dark.png", ".4bpp.smol");
+static const u16 sStrongholdDark_Pal[] = INCGFX_U16("graphics/still_pictures/stronghold_dark.png", ".gbapal");
+static const u32 sStrongholdLit_Gfx[] = INCGFX_U32("graphics/still_pictures/stronghold_lit.png", ".4bpp.smol");
+static const u32 sSchmidtBurns_Gfx[] = INCGFX_U32("graphics/still_pictures/schmidt_burns.png", ".4bpp.smol");
 static const u32 sSerpent1_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_1.png", ".4bpp.smol");
 static const u16 sSerpent1_Pal[] = INCGFX_U16("graphics/still_pictures/serpent_1.png", ".gbapal");
 static const u32 sSerpent2_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_2.png", ".4bpp.smol");
@@ -109,6 +113,7 @@ static const struct
     {sSerpentBall_Gfx, sSerpentBall_Pal},
     {sGlassDark_Gfx, sGlass_Pal},
     {sThroneDark_Gfx, sThroneDark_Pal},
+    {sStrongholdDark_Gfx, sStrongholdDark_Pal},
 };
 
 static EWRAM_DATA u8 sStillWindowId = 0; // plus one, so that 0 means that no picture is up
@@ -116,6 +121,7 @@ static EWRAM_DATA u16 sBackdrop = 0;
 
 static void EndBobScene(void);
 static void EndKaiserScene(void);
+static void EndSchmidtScene(void);
 
 bool32 IsStillPictureUp(void)
 {
@@ -128,6 +134,7 @@ void HideStillPicture(void)
         return;
     EndBobScene();
     EndKaiserScene();
+    EndSchmidtScene();
     SetGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
     gPlttBufferUnfaded[0] = sBackdrop;
     ClearWindowTilemap(sStillWindowId - 1);
@@ -612,12 +619,46 @@ void BobGoesDark(void)
 #undef tStep
 #undef tClock
 
+// A person of 64x64 pixels, eight pixels at a time. Color 0 is see-through, and "black" is the color that stands for it
+#define FIGURE_SIZE     64
+#define FIGURE_WORDS    (FIGURE_SIZE * FIGURE_SIZE / 8)
+
+static void DrawFigure(void *pixels, const u32 *figure, u32 col, u32 top, u32 black)
+{
+    u32 *dest = pixels;
+    u32 x, y, i;
+
+    for (y = 0; y < FIGURE_SIZE && top + y < STILL_HEIGHT * 8; y++)
+    {
+        u32 row = top + y;
+
+        for (x = 0; x < FIGURE_SIZE / 8; x++)
+        {
+            u32 color = figure[(y / 8 * (FIGURE_SIZE / 8) + x) * 8 + y % 8];
+            u32 mask = 0;
+
+            if (color == 0)
+                continue;
+            for (i = 0; i < 32; i += 4)
+            {
+                u32 pixel = (color >> i) & 0xF;
+
+                if (pixel != 0)
+                    mask |= 0xF << i;
+                if (pixel == black)
+                    color &= ~(0xF << i);
+            }
+            i = (row / 8 * STILL_WIDTH + col + x) * 8 + row % 8;
+            dest[i] = (dest[i] & ~mask) | color;
+        }
+    }
+}
+
 // KAISER VICTOR before the last fight (picture 23, scripts/post/victor/kaiser_rises.py). ShowKaiserShadow right after
 // ShowStillPicture darkens the hall and puts his shadow in it. KaiserRises: the six stones light up around him, spin into
 // his fist, and then the hall comes apart and there is only the sky.
 #define KAISER_COL      11  // in tiles
 #define KAISER_TOP      36
-#define KAISER_SIZE     64
 #define KAISER_BLACK    11  // a night color that he doesn't wear
 #define FIST_X          101
 #define FIST_Y          42
@@ -638,7 +679,7 @@ struct KaiserScene
     ALIGNED(4) u8 base[STILL_BYTES]; // what is behind him and the stones right now
     ALIGNED(4) u8 hall[STILL_BYTES];
     ALIGNED(4) u8 sky[STILL_BYTES];
-    ALIGNED(4) u32 figure[4 * KAISER_SIZE * KAISER_SIZE / 8];
+    ALIGNED(4) u32 figure[4 * FIGURE_WORDS];
     u8 breaks[STILL_WIDTH * STILL_HEIGHT]; // when each tile of the hall comes loose, in steps
 };
 
@@ -650,7 +691,8 @@ static EWRAM_DATA struct KaiserScene *sKaiser = NULL;
 // POWER, SPACE, REALITY, SOUL, TIME, MIND
 static const u8 sStoneColors[STONE_COUNT] = {6, 14, 12, 15, 13, 10};
 static const u16 sStoneLight[STONE_COUNT] = {RGB(24, 14, 28), RGB(9, 16, 30), RGB(30, 6, 7), RGB(31, 15, 4), RGB(7, 26, 13), RGB(31, 29, 14)};
-static const s16 sStoneNotes[STONE_COUNT] = {0, 3 * 256, 5 * 256, 7 * 256, 10 * 256, 12 * 256};
+// F# minor, like the music under it
+static const s16 sStoneNotes[STONE_COUNT] = {-6 * 256, -3 * 256, -1 * 256, 1 * 256, 4 * 256, 6 * 256};
 
 // 1 its color, 2 white, 3 the dark side
 static const u8 sStoneShape[STONE_ROWS][STONE_WIDTH] =
@@ -679,33 +721,7 @@ static void EndKaiserScene(void)
 
 static void DrawKaiser(void *pixels, u32 pose)
 {
-    u32 *dest = pixels;
-    u32 x, y, i;
-
-    for (y = 0; y < KAISER_SIZE; y++)
-    {
-        u32 row = KAISER_TOP + y;
-
-        for (x = 0; x < KAISER_SIZE / 8; x++)
-        {
-            u32 color = sKaiser->figure[((pose * KAISER_SIZE + y) / 8 * (KAISER_SIZE / 8) + x) * 8 + y % 8];
-            u32 mask = 0;
-
-            if (color == 0)
-                continue;
-            for (i = 0; i < 32; i += 4)
-            {
-                u32 pixel = (color >> i) & 0xF;
-
-                if (pixel != 0)
-                    mask |= 0xF << i;
-                if (pixel == KAISER_BLACK)
-                    color &= ~(0xF << i);
-            }
-            i = (row / 8 * STILL_WIDTH + KAISER_COL + x) * 8 + row % 8;
-            dest[i] = (dest[i] & ~mask) | color;
-        }
-    }
+    DrawFigure(pixels, &sKaiser->figure[pose * FIGURE_WORDS], KAISER_COL, KAISER_TOP, KAISER_BLACK);
 }
 
 static void SetPixelInside(s32 x, s32 y, u32 color)
@@ -1011,3 +1027,246 @@ void KaiserRises(void)
 #undef tStep
 #undef tClock
 #undef tTurn
+
+// SCHMIDT and his CUBE after the sixth fight (picture 24, scripts/gyms/schmidt_burns.py). ShowSchmidt right after
+// ShowStillPicture. SchmidtBurns: the CUBE wakes up, his shadow on the wall is a skull, and his face comes off.
+// SchmidtGoes: the CUBE takes him, and only the face stays.
+#define SCHMIDT_COL     10  // in tiles
+#define SCHMIDT_TOP     36
+#define SCHMIDT_BLACK   15  // the green of the banners
+#define SCHMIDT_POSES   12
+#define SCHMIDT_SKULL   10
+#define SCHMIDT_FACE    11  // nothing but the face on the floor
+#define CUBE_X          96
+#define CUBE_Y          48
+#define BEAM_X          113
+#define BEAM_BOTTOM     99
+#define BEAM_WIDTH      30  // from the middle to each side
+#define WALL_FIRST      2
+#define WALL_COUNT      3
+
+struct SchmidtScene
+{
+    ALIGNED(4) u8 dark[STILL_BYTES];
+    ALIGNED(4) u8 lit[STILL_BYTES];
+    ALIGNED(4) u32 figure[SCHMIDT_POSES * FIGURE_WORDS];
+};
+
+enum { BURN_IDLE, BURN_CUBE, BURN_SHADOW, BURN_FACE, BURN_SKULL, BURN_BEAM, BURN_GONE, BURN_EMPTY, BURN_DONE };
+
+static EWRAM_DATA struct SchmidtScene *sSchmidt = NULL;
+
+// how long the CUBE is bright, dim, bright... until it stays bright
+static const u8 sCubeFrames[] = {5, 40, 5, 14, 9, 46};
+
+// how long each pose stays: his eyes, the crack, the skin that rolls down, and the face that falls
+static const u8 sFaceFrames[SCHMIDT_SKULL] = {0, 46, 40, 16, 14, 12, 12, 7, 6, 6};
+
+static void Task_SchmidtBurns(u8 taskId);
+
+static void EndSchmidtScene(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_SchmidtBurns);
+
+    if (taskId != TASK_NONE)
+        DestroyTask(taskId);
+    TRY_FREE_AND_SET_NULL(sSchmidt);
+}
+
+static void DrawSchmidt(bool32 lit, u32 pose)
+{
+    void *pixels = GetStillPixels();
+
+    CpuFastCopy(lit ? sSchmidt->lit : sSchmidt->dark, pixels, STILL_BYTES);
+    DrawFigure(pixels, &sSchmidt->figure[pose * FIGURE_WORDS], SCHMIDT_COL, SCHMIDT_TOP, SCHMIDT_BLACK);
+    if (pose == SCHMIDT_SKULL)
+        DrawFigure(pixels, &sSchmidt->figure[SCHMIDT_FACE * FIGURE_WORDS], SCHMIDT_COL, SCHMIDT_TOP, SCHMIDT_BLACK);
+}
+
+static void ShowSchmidtPixels(void)
+{
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+}
+
+// White in the middle, blue at the edges, and stripes that run upwards. Column by column, because this has to be quick
+static void DrawBeam(s32 middle, s32 width, s32 bottom, u32 time)
+{
+    u8 *pixels = GetStillPixels();
+    s32 x, y;
+
+    for (x = -width; x <= width; x++)
+    {
+        s32 distance = width - abs(x);
+        u32 color = distance == 0 ? 8 : distance < 3 ? 9 : distance < 7 ? 10 : 11;
+        u32 stripe = distance < 3 ? color : color - 1;
+        u32 column = middle + x;
+        u32 shift = (column % 2) * 4;
+        u32 keep = 0xF0 >> shift;
+        u32 phase = ((x + BEAM_WIDTH) * 37 + time * 7) % 29;
+        u8 *pixel = &pixels[column / 8 * TILE_SIZE_4BPP + (column % 8) / 2];
+
+        for (y = 0; y < bottom; y++)
+        {
+            *pixel = (*pixel & keep) | ((phase < 6 ? stripe : color) << shift);
+            pixel += 4;
+            if (y % 8 == 7)
+                pixel += (STILL_WIDTH - 1) * TILE_SIZE_4BPP;
+            if (++phase == 29)
+                phase = 0;
+        }
+    }
+}
+
+#define tState data[0]
+#define tTimer data[1]
+#define tStep  data[2]
+#define tClock data[3]
+
+static void Task_SchmidtBurns(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 palette = BG_PLTT_ID(STILL_PALETTE);
+
+    tTimer++;
+    tClock++;
+    // the light of the CUBE is never quite still
+    if (!gPaletteFade.active && tClock % 3 == 0 && tState < BURN_GONE)
+        BlendPalette(palette + WALL_FIRST, WALL_COUNT, 3 - Cos((tClock * 5) & 0xFF, 3), RGB(12, 20, 31));
+
+    switch (tState)
+    {
+    case BURN_IDLE:
+        break;
+    case BURN_CUBE:
+        if (tStep > 0 && tTimer < sCubeFrames[tStep - 1])
+            break;
+        tTimer = 0;
+        DrawSchmidt(tStep % 2 == 0, 0);
+        ShowSchmidtPixels();
+        if (tStep % 2 == 0)
+        {
+            m4aSongNumStart(SE_RS_SPARK);
+            m4aMPlayImmInit(&gMPlayInfo_SE1);
+            m4aMPlayPitchControl(&gMPlayInfo_SE1, TRACKS_ALL, -600 + tStep * 60);
+        }
+        if (++tStep > ARRAY_COUNT(sCubeFrames))
+        {
+            PlayTowerThump(-512);
+            tState++;
+        }
+        break;
+    case BURN_SHADOW:
+        if (tTimer < 110) // long enough to look at the wall
+            break;
+        tState++, tTimer = 0, tStep = 0;
+        break;
+    case BURN_FACE:
+        if (tStep > 0 && tTimer < sFaceFrames[tStep])
+            break;
+        tTimer = 0;
+        if (++tStep == SCHMIDT_SKULL)
+        {
+            PlayTowerThump(0);
+            tState++;
+        }
+        else if (tStep == 1)
+        {
+            PlayTowerThump(-256);
+        }
+        else if (tStep == 2)
+        {
+            PlaySE(SE_M_FLAME_WHEEL);
+        }
+        else if (tStep == 4)
+        {
+            PlaySE(SE_M_FLAME_WHEEL2);
+        }
+        DrawSchmidt(TRUE, tStep);
+        ShowSchmidtPixels();
+        break;
+    case BURN_SKULL:
+        if (tTimer < 80)
+            break;
+        tState = BURN_IDLE;
+        ScriptContext_Enable();
+        break;
+    case BURN_BEAM:
+        if (tTimer == 1)
+            PlaySE(SE_M_HYPER_BEAM2);
+        if (tTimer % 3 == 0)
+        {
+            s32 width = min(1 + tTimer * tTimer / 90, BEAM_WIDTH);
+
+            DrawSchmidt(TRUE, SCHMIDT_SKULL);
+            // out of the CUBE first, then over all of him
+            DrawBeam(CUBE_X + (BEAM_X - CUBE_X) * width / BEAM_WIDTH, width, CUBE_Y + (BEAM_BOTTOM - CUBE_Y) * width / BEAM_WIDTH, tTimer);
+            ShowSchmidtPixels();
+        }
+        if (tTimer < 90)
+            break;
+        BlendPalette(palette, 16, 16, RGB_WHITE);
+        tState++, tTimer = 0;
+        break;
+    case BURN_GONE:
+        if (tTimer % 3 == 0)
+        {
+            DrawSchmidt(FALSE, SCHMIDT_FACE);
+            if (tTimer < BEAM_WIDTH * 2)
+                DrawBeam(BEAM_X, BEAM_WIDTH - tTimer / 2, BEAM_BOTTOM, tTimer);
+            ShowSchmidtPixels();
+        }
+        BlendPalette(palette, 16, 16 - min(tTimer / 2, 16), RGB_WHITE);
+        if (tTimer < BEAM_WIDTH * 2 + 3)
+            break;
+        PlayTowerThump(-300);
+        tState++, tTimer = 0;
+        break;
+    case BURN_EMPTY:
+        if (tTimer < 100)
+            break;
+        tState = BURN_DONE;
+        ScriptContext_Enable();
+        break;
+    }
+}
+
+// Right after ShowStillPicture, while the screen is still black
+void ShowSchmidt(void)
+{
+    sSchmidt = Alloc(sizeof(*sSchmidt));
+    if (sSchmidt == NULL)
+        return;
+    DecompressDataWithHeaderWram(sStrongholdDark_Gfx, sSchmidt->dark);
+    DecompressDataWithHeaderWram(sStrongholdLit_Gfx, sSchmidt->lit);
+    DecompressDataWithHeaderWram(sSchmidtBurns_Gfx, sSchmidt->figure);
+    DrawSchmidt(FALSE, 0);
+    ShowSchmidtPixels();
+    CreateTask(Task_SchmidtBurns, 0);
+}
+
+static void StartSchmidtPart(u32 state)
+{
+    u32 taskId = FindTaskIdByFunc(Task_SchmidtBurns);
+
+    if (taskId == TASK_NONE) // there was no room for the scene: a moment in the empty hall
+        taskId = CreateTask(Task_SchmidtBurns, 0), state = BURN_EMPTY;
+    gTasks[taskId].tState = state;
+    gTasks[taskId].tTimer = 0;
+    gTasks[taskId].tStep = 0;
+}
+
+// both need waitstate
+void SchmidtBurns(void)
+{
+    StartSchmidtPart(BURN_CUBE);
+}
+
+void SchmidtGoes(void)
+{
+    StartSchmidtPart(BURN_BEAM);
+}
+
+#undef tState
+#undef tTimer
+#undef tStep
+#undef tClock

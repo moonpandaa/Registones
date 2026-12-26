@@ -643,6 +643,9 @@
 #define SE_RS_SPARK                 700
 #define SE_RS_LAMP                  701
 #define SE_RS_CHIME                 702
+#define MUS_RS_LIGHTS_OUT           703
+#define MUS_RS_FIRST_LINE           704
+#define MUS_RS_FALSE_FACE           705
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF

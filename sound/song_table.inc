@@ -709,6 +709,9 @@ gSongTable::
 	song mus_rs_spark, MUSIC_PLAYER_SE1, 1
 	song mus_rs_lamp, MUSIC_PLAYER_SE1, 1
 	song mus_rs_chime, MUSIC_PLAYER_SE1, 1
+	song mus_rs_lights_out, MUSIC_PLAYER_BGM, 0
+	song mus_rs_first_line, MUSIC_PLAYER_BGM, 0
+	song mus_rs_false_face, MUSIC_PLAYER_BGM, 0
 
 	.align 2
 dummy_song_header:
