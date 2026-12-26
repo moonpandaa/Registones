@@ -100,6 +100,12 @@ static void UnpackFilmPicture(const struct Film *film, u32 picture, u8 *dest)
     UnpackPicture((const u8 *)film + film->offsets[picture], dest);
 }
 
+// Any other row of 64x64 pictures that was packed by scripts/rebirth/game/strips.py. Each of them stands by itself
+void UnpackStripPicture(const u8 *strip, u32 picture, u8 *dest)
+{
+    UnpackFilmPicture((const struct Film *)strip, picture, dest);
+}
+
 void LoadRebirthFirstPicture(enum Species species, bool32 fromBehind, u8 *dest)
 {
     UnpackFilmPicture(GetFilm(GetRebirthForm(species), fromBehind), 0, dest);

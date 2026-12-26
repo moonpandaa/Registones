@@ -17,6 +17,7 @@ struct RebirthForm
 
 const struct RebirthForm *GetRebirthForm(enum Species species);
 enum Species GetRebirthSpecies(enum Species anchor, enum Species partner);
+void UnpackStripPicture(const u8 *strip, u32 picture, u8 *dest);
 void LoadRebirthFirstPicture(enum Species species, bool32 fromBehind, u8 *dest);
 void SetRebirthFilm(struct Sprite *sprite, enum Species species, bool32 fromBehind);
 void Anim_FilmRebirth(struct Sprite *sprite);

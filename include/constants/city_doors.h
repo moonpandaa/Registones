@@ -19,10 +19,6 @@
 // Oaktown
 #define METATILE_Oaktown_Door_POKE_CENTER 0x061
 
-// Octavia
-#define METATILE_Octavia_Door_POKE_CENTER 0x06C
-#define METATILE_Octavia_Door_MART 0x06C
-
 // Alpenwald
 #define METATILE_Alpenwald_Door_POKE_CENTER 0x049
 #define METATILE_Alpenwald_Door_MART 0x049
@@ -33,5 +29,9 @@
 // Harbourton
 #define METATILE_Harbourton_Door_POKE_CENTER 0x0F1
 #define METATILE_Harbourton_Door_MART 0x0F1
+
+// Octavia
+#define METATILE_Octavia_Door_POKE_CENTER 0x075
+#define METATILE_Octavia_Door_MART 0x075
 
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

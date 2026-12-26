@@ -7,6 +7,7 @@
 #include "overworld.h"
 #include "malloc.h"
 #include "palette.h"
+#include "rebirth.h"
 #include "pokemon.h"
 #include "post_game.h"
 #include "gpu_regs.h"
@@ -1016,7 +1017,7 @@ struct TrueFormStep
 struct TrueForm
 {
     u16 species;
-    const u32 *pictures;
+    const u8 *pictures; // packed
     const struct TrueFormStep *steps;
     u8 roarFrom, roarTo; // these pictures go round while it roars
     u8 ticks;
@@ -1024,13 +1025,13 @@ struct TrueForm
     s8 gemX, gemY; // where its light begins
 };
 
-static const u32 sTrueFormRegitime_Gfx[] = INCGFX_U32("graphics/pokemon/regitime/wake.png", ".4bpp");
-static const u32 sTrueFormRegimind_Gfx[] = INCGFX_U32("graphics/pokemon/regimind/wake.png", ".4bpp");
-static const u32 sTrueFormRegisoul_Gfx[] = INCGFX_U32("graphics/pokemon/regisoul/wake.png", ".4bpp");
-static const u32 sTrueFormRegireal_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/wake.png", ".4bpp");
-static const u32 sWhirlpool_Gfx[] = INCGFX_U32("graphics/pokemon/regireal/whirlpool.png", ".4bpp");
+static const u8 ALIGNED(4) sTrueFormRegitime_Gfx[] = INCBIN_U8("graphics/pokemon/regitime/wake.bin");
+static const u8 ALIGNED(4) sTrueFormRegimind_Gfx[] = INCBIN_U8("graphics/pokemon/regimind/wake.bin");
+static const u8 ALIGNED(4) sTrueFormRegisoul_Gfx[] = INCBIN_U8("graphics/pokemon/regisoul/wake.bin");
+static const u8 ALIGNED(4) sTrueFormRegireal_Gfx[] = INCBIN_U8("graphics/pokemon/regireal/wake.bin");
+static const u8 ALIGNED(4) sWhirlpool_Gfx[] = INCBIN_U8("graphics/pokemon/regireal/whirlpool.bin");
 static const u16 sWhirlpool_Pal[] = INCGFX_U16("graphics/pokemon/regireal/whirlpool.png", ".gbapal");
-static const u32 sTrueFormRegispace_Gfx[] = INCGFX_U32("graphics/pokemon/regispace/film.png", ".4bpp");
+static const u8 ALIGNED(4) sTrueFormRegispace_Gfx[] = INCBIN_U8("graphics/pokemon/regispace/film.bin");
 
 // The gem swings alone, then a shape holds it, and then you can see what it is
 static const struct TrueFormStep sTrueFormStepsRegitime[] =
@@ -1321,6 +1322,15 @@ static void LightOpenWorld(u32 darkness, bool32 flips)
 #define sIsTurning data[4]
 #define sHandLocalId data[5]
 
+static EWRAM_DATA u8 ALIGNED(4) sTrueFormBuffer[TRUE_FORM_SIZE] = {0};
+static EWRAM_DATA u8 ALIGNED(4) sWhirlpoolBuffer[WHIRLPOOL_SIZE] = {0};
+
+static void UnpackWhirlpool(u32 picture)
+{
+    UnpackStripPicture(sWhirlpool_Gfx, picture * 2, sWhirlpoolBuffer);
+    UnpackStripPicture(sWhirlpool_Gfx, picture * 2 + 1, sWhirlpoolBuffer + TRUE_FORM_SIZE);
+}
+
 // It's REGIREAL, but nobody has seen it yet
 static bool32 IsLightInLake(const struct ObjectEvent *object)
 {
@@ -1363,12 +1373,13 @@ static void SpriteCB_Whirlpool(struct Sprite *sprite)
         sprite->sPicture %= 2 * (NUM_LAKE_LIGHTS - 1);
         picture = min(sprite->sPicture, 2 * (NUM_LAKE_LIGHTS - 1) - sprite->sPicture);
     }
-    RequestSpriteCopy((const u8 *)sWhirlpool_Gfx + picture * WHIRLPOOL_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, WHIRLPOOL_SIZE, FALSE, 0);
+    UnpackWhirlpool(picture);
+    RequestSpriteCopy(sWhirlpoolBuffer, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, WHIRLPOOL_SIZE, FALSE, 0);
 }
 
 static void TryCreateLakeLight(const struct StonePlace *place)
 {
-    static const struct SpriteSheet sheet = {sWhirlpool_Gfx, WHIRLPOOL_SIZE, TAG_WHIRLPOOL};
+    static const struct SpriteSheet sheet = {sWhirlpoolBuffer, WHIRLPOOL_SIZE, TAG_WHIRLPOOL};
     static const struct SpritePalette palette = {sWhirlpool_Pal, TAG_WHIRLPOOL};
     struct SpriteTemplate template = sSpriteTemplate_TrueForm;
     struct OamData oam = sOamData_TrueForm;
@@ -1379,6 +1390,7 @@ static void TryCreateLakeLight(const struct StonePlace *place)
      || GetSpriteTileStartByTag(TAG_WHIRLPOOL) != 0xFFFF)
         return;
 
+    UnpackWhirlpool(0);
     LoadSpriteSheet(&sheet);
     if (GetSpriteTileStartByTag(TAG_WHIRLPOOL) == 0xFFFF)
         return;
@@ -1433,7 +1445,8 @@ static void StartWhirlpool(void)
 
 static void ShowTrueFormPicture(const struct TrueForm *form, const struct Sprite *sprite, u32 picture)
 {
-    RequestSpriteCopy((const u8 *)form->pictures + picture * TRUE_FORM_SIZE, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, TRUE_FORM_SIZE, FALSE, 0);
+    UnpackStripPicture(form->pictures, picture, sTrueFormBuffer);
+    RequestSpriteCopy(sTrueFormBuffer, (u8 *)OBJ_VRAM0 + sprite->oam.tileNum * TILE_SIZE_4BPP, TRUE_FORM_SIZE, FALSE, 0);
 }
 
 static void Task_ShowTrueForm(u8 taskId)
@@ -1575,7 +1588,8 @@ void ShowRegiTrueForm(void)
         return;
     }
 
-    sheet.data = sTrueForms[i].pictures;
+    UnpackStripPicture(sTrueForms[i].pictures, 0, sTrueFormBuffer);
+    sheet.data = sTrueFormBuffer;
     palette.data = GetMonSpritePalFromSpecies(sTrueForms[i].species, FALSE, FALSE);
     LoadSpriteSheet(&sheet);
     LoadSpritePalette(&palette);
