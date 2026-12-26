@@ -210,6 +210,13 @@
       "elevation": 0,
       "dest_map": "MAP_DEWFORD_TOWN_HOUSE2",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_OAKTOWN_HOME_1",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

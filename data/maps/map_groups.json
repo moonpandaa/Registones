@@ -74,7 +74,8 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_Homes"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1197,5 +1198,43 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_Homes": [
+    "Frisco_Home1",
+    "Frisco_Home2",
+    "Frisco_Home3",
+    "Frisco_Home4",
+    "Frisco_Home5",
+    "Frisco_Home6",
+    "Frisco_Home7",
+    "Frisco_Home8",
+    "Frisco_Home9",
+    "Frisco_Home10",
+    "Frisco_Home11",
+    "Frisco_Home12",
+    "Frisco_Home13",
+    "Oaktown_Home1",
+    "Octavia_Home1",
+    "Octavia_Home2",
+    "Octavia_Home3",
+    "Octavia_Home4",
+    "Alpenwald_Home1",
+    "Alpenwald_Home2",
+    "Alpenwald_Home3",
+    "Alpenwald_Home4",
+    "Alpenwald_Home5",
+    "Harbourton_Home1",
+    "Harbourton_Home2",
+    "Harbourton_Home3",
+    "Harbourton_Home4",
+    "Harbourton_Home5",
+    "Harbourton_Home6",
+    "Harbourton_Home7",
+    "Harbourton_Home8",
+    "Harbourton_Home9",
+    "Harbourton_Home10",
+    "Harbourton_Home11",
+    "Harbourton_Home12",
+    "Salem_Home1"
   ]
 }

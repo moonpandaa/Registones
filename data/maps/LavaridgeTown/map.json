@@ -347,6 +347,97 @@
       "elevation": 3,
       "dest_map": "MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 14,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_5",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_6",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_7",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_8",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_9",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_10",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 12,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_11",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_12",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 16,
+      "y": 30,
+      "elevation": 0,
+      "dest_map": "MAP_FRISCO_HOME_13",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [
@@ -363,7 +454,7 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 14,
+      "x": 13,
       "y": 16,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",

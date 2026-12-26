@@ -508,6 +508,13 @@
       "elevation": 0,
       "dest_map": "MAP_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 61,
+      "y": 34,
+      "elevation": 0,
+      "dest_map": "MAP_SALEM_HOME_1",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [

@@ -941,6 +941,54 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "QuillQuest_EventScript_Ship"
+    },
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 29,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Shut_EventScript_Expo_Dome"
+    },
+    {
+      "type": "sign",
+      "x": 46,
+      "y": 29,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Shut_EventScript_Expo_Dome"
+    },
+    {
+      "type": "sign",
+      "x": 47,
+      "y": 29,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Shut_EventScript_Expo_Dome"
+    },
+    {
+      "type": "sign",
+      "x": 44,
+      "y": 56,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Shut_EventScript_Expo_Hangar"
+    },
+    {
+      "type": "sign",
+      "x": 45,
+      "y": 56,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Shut_EventScript_Expo_Hangar"
+    },
+    {
+      "type": "sign",
+      "x": 46,
+      "y": 56,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Shut_EventScript_Expo_Hangar"
     }
   ]
 }

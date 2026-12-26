@@ -9,20 +9,19 @@
 #define METATILE_ExpoCity_Door_POKE_CENTER 0x25F
 #define METATILE_ExpoCity_Door_MART 0x25F
 
-// Oaktown
-#define METATILE_Oaktown_Door_POKE_CENTER 0x061
-
-// Harbourton
-#define METATILE_Harbourton_Door_POKE_CENTER 0x0F1
-#define METATILE_Harbourton_Door_MART 0x0F1
-
-// Octavia
-#define METATILE_Octavia_Door_POKE_CENTER 0x07C
-#define METATILE_Octavia_Door_MART 0x07C
+// Westville
+#define METATILE_Westville_Door_POKE_CENTER 0x061
 
 // Frisco
 #define METATILE_Frisco_Door_POKE_CENTER 0x03C
 #define METATILE_Frisco_Door_MART 0x03C
+
+// Oaktown
+#define METATILE_Oaktown_Door_POKE_CENTER 0x061
+
+// Octavia
+#define METATILE_Octavia_Door_POKE_CENTER 0x06C
+#define METATILE_Octavia_Door_MART 0x06C
 
 // Alpenwald
 #define METATILE_Alpenwald_Door_POKE_CENTER 0x049
@@ -31,7 +30,8 @@
 // SalemCity
 #define METATILE_SalemCity_Door_POKE_CENTER 0x139
 
-// Westville
-#define METATILE_Westville_Door_POKE_CENTER 0x061
+// Harbourton
+#define METATILE_Harbourton_Door_POKE_CENTER 0x0F1
+#define METATILE_Harbourton_Door_MART 0x0F1
 
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

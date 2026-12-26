@@ -333,6 +333,76 @@
       "elevation": 0,
       "dest_map": "MAP_FORTREE_CITY_DECORATION_SHOP",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 7,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 20,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 19,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 25,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 24,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_4",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 30,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_5",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_ALPENWALD_HOME_5",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],
