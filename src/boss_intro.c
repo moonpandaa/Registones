@@ -1415,13 +1415,48 @@ void Task_BossIntro(u8 taskId)
 #define sTime      data[3]
 #define sPosition  data[4]
 
-bool32 TryStartBossMove(struct Sprite *sprite, u32 battler)
+static const struct BossIntro *GetBossOfBattler(u32 battler)
 {
     u32 trainerId = GetBattlerPosition(battler) == B_POSITION_OPPONENT_RIGHT && HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS)
                   ? TRAINER_BATTLE_PARAM.opponentB : TRAINER_BATTLE_PARAM.opponentA;
     const struct BossIntro *boss = GetBossIntro(trainerId);
 
     if (boss == NULL || boss->steps == NULL || !HasAnyBattleFlags(BATTLE_TYPE_TRAINER))
+        return NULL;
+    return boss;
+}
+
+// Before the sprite is made: what he looks like while he slides in
+void LoadFirstBossFrame(u32 battler)
+{
+    const struct BossIntro *boss = GetBossOfBattler(battler);
+
+    if (boss != NULL && boss->steps[0].effect == BOSS_FROM_START)
+        DecompressDataWithHeaderWram(boss->frames[boss->steps[0].frame - 1], gMonSpritesGfxPtr->spritesGfx[GetBattlerPosition(battler)]);
+}
+
+bool32 IsBattleWaitingForBoss(struct Sprite *sprite)
+{
+    const struct BossFrame *steps;
+
+    if (sprite->callback != SpriteCB_BossMove)
+        return FALSE;
+    steps = sBossIntros[sprite->sBossIndex].steps;
+    if (steps[0].effect != BOSS_FROM_START)
+        return FALSE;
+    for (u32 i = sprite->sStep; steps[i].frame != BOSS_LOOP; i++)
+    {
+        if (steps[i + 1].frame == BOSS_LOOP)
+            return sprite->sStep <= steps[i + 1].time;
+    }
+    return FALSE;
+}
+
+bool32 TryStartBossMove(struct Sprite *sprite, u32 battler)
+{
+    const struct BossIntro *boss = GetBossOfBattler(battler);
+
+    if (boss == NULL)
         return FALSE;
     sprite->sBossIndex = boss - sBossIntros;
     sprite->sStep = 0;

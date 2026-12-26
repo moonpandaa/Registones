@@ -497,21 +497,58 @@ static const u32 sMoveRotron5[] = INCGFX_U32("graphics/boss_intros/move_rotron_5
 static const u32 sMoveRotron6[] = INCGFX_U32("graphics/boss_intros/move_rotron_6.png", ".4bpp.smol");
 static const u32 sMoveRotron7[] = INCGFX_U32("graphics/boss_intros/move_rotron_7.png", ".4bpp.smol");
 static const u32 sMoveRotron8[] = INCGFX_U32("graphics/boss_intros/move_rotron_8.png", ".4bpp.smol");
-static const u32 *const sFramesRotron[] = {sMoveRotron1, sMoveRotron2, sMoveRotron3, sMoveRotron4, sMoveRotron5, sMoveRotron6, sMoveRotron7, sMoveRotron8};
+static const u32 sMoveRotron9[] = INCGFX_U32("graphics/boss_intros/move_rotron_9.png", ".4bpp.smol");
+static const u32 sMoveRotron10[] = INCGFX_U32("graphics/boss_intros/move_rotron_10.png", ".4bpp.smol");
+static const u32 sMoveRotron11[] = INCGFX_U32("graphics/boss_intros/move_rotron_11.png", ".4bpp.smol");
+static const u32 sMoveRotron12[] = INCGFX_U32("graphics/boss_intros/move_rotron_12.png", ".4bpp.smol");
+static const u32 sMoveRotron13[] = INCGFX_U32("graphics/boss_intros/move_rotron_13.png", ".4bpp.smol");
+static const u32 sMoveRotron14[] = INCGFX_U32("graphics/boss_intros/move_rotron_14.png", ".4bpp.smol");
+static const u32 sMoveRotron15[] = INCGFX_U32("graphics/boss_intros/move_rotron_15.png", ".4bpp.smol");
+static const u32 sMoveRotron16[] = INCGFX_U32("graphics/boss_intros/move_rotron_16.png", ".4bpp.smol");
+static const u32 sMoveRotron17[] = INCGFX_U32("graphics/boss_intros/move_rotron_17.png", ".4bpp.smol");
+static const u32 sMoveRotron18[] = INCGFX_U32("graphics/boss_intros/move_rotron_18.png", ".4bpp.smol");
+static const u32 sMoveRotron19[] = INCGFX_U32("graphics/boss_intros/move_rotron_19.png", ".4bpp.smol");
+static const u32 sMoveRotron20[] = INCGFX_U32("graphics/boss_intros/move_rotron_20.png", ".4bpp.smol");
+static const u32 sMoveRotron21[] = INCGFX_U32("graphics/boss_intros/move_rotron_21.png", ".4bpp.smol");
+static const u32 sMoveRotron22[] = INCGFX_U32("graphics/boss_intros/move_rotron_22.png", ".4bpp.smol");
+static const u32 sMoveRotron23[] = INCGFX_U32("graphics/boss_intros/move_rotron_23.png", ".4bpp.smol");
+static const u32 sMoveRotron24[] = INCGFX_U32("graphics/boss_intros/move_rotron_24.png", ".4bpp.smol");
+static const u32 sMoveRotron25[] = INCGFX_U32("graphics/boss_intros/move_rotron_25.png", ".4bpp.smol");
+static const u32 *const sFramesRotron[] = {sMoveRotron1, sMoveRotron2, sMoveRotron3, sMoveRotron4, sMoveRotron5, sMoveRotron6, sMoveRotron7, sMoveRotron8, sMoveRotron9, sMoveRotron10, sMoveRotron11, sMoveRotron12, sMoveRotron13, sMoveRotron14, sMoveRotron15, sMoveRotron16, sMoveRotron17, sMoveRotron18, sMoveRotron19, sMoveRotron20, sMoveRotron21, sMoveRotron22, sMoveRotron23, sMoveRotron24, sMoveRotron25};
 static const struct BossFrame sStepsRotron[] =
 {
-    {5, 8, SE_M_LOCK_ON},
-    {6, 6},
-    {7, 5, SE_M_HYPER_BEAM2},
-    {8, 6},
-    {7, 5},
-    {6, 6},
-    {5, 6},
+    {9, 26, 0, BOSS_FROM_START},
+    {10, 5, SE_M_LOCK_ON},
+    {9, 12},
+    {11, 3, SE_M_VICEGRIP},
+    {9, 3},
+    {11, 3},
+    {12, 4, SE_M_TELEPORT},
+    {13, 4},
+    {14, 5, SE_M_VICEGRIP},
+    {15, 5, SE_M_VICEGRIP},
+    {16, 5, SE_M_VICEGRIP},
+    {17, 5, SE_M_VICEGRIP},
+    {18, 6, SE_M_HARDEN},
+    {19, 22},
+    {20, 4, SE_M_LOCK_ON},
+    {19, 5},
+    {20, 14},
+    {21, 14, SE_M_LOCK_ON},
+    {22, 12, SE_M_CHARGE},
+    {23, 4, SE_M_HYPER_BEAM2},
+    {24, 4},
+    {25, 5},
+    {23, 4},
+    {24, 4},
+    {25, 5},
+    {24, 5},
+    {25, 7},
     {1, 9},
     {2, 9},
     {3, 9},
     {4, 9},
-    {BOSS_LOOP, 7},
+    {BOSS_LOOP, 27},
 };
 static const struct BossFrame sCardRotron[] =
 {

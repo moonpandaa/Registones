@@ -2257,8 +2257,13 @@ static void Controller_WaitForTrainerPic(enum BattlerId battler)
     {
         if (!IsOnPlayerSide(battler))
             TryStartBossMove(sprite, battler);
-        BtlController_Complete(battler);
     }
+    else if (sprite->callback != SpriteCB_BossMove)
+    {
+        return;
+    }
+    if (!IsBattleWaitingForBoss(sprite))
+        BtlController_Complete(battler);
 }
 
 void Controller_WaitForString(enum BattlerId battler)
@@ -2576,6 +2581,7 @@ void BtlController_HandleDrawTrainerPic(enum BattlerId battler, enum TrainerPicI
     if (!IsOnPlayerSide(battler)) // Always the front sprite for the opponent.
     {
         DecompressTrainerFrontPic(trainerPicId, battler);
+        LoadFirstBossFrame(battler);
         SetMultiuseSpriteTemplateToTrainerFront(trainerPicId, GetBattlerPosition(battler));
         if (subpriority == -1)
             subpriority = GetBattlerSpriteSubpriority(battler);

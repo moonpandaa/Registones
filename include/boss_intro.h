@@ -33,6 +33,8 @@ enum
     CARD_SMASH, // everything that is written on the card jumps, and lands crooked
     CARD_LIFT,  // the letters rise and hover
     CARD_FLICK, // and are thrown off the screen
+    // only in the battle, on the first step:
+    BOSS_FROM_START, // the boss already looks like this when he comes in, and the battle waits until his moves are over
 };
 
 #define BOSS_LOOP 0xFF
@@ -53,6 +55,8 @@ bool32 HasBossIntro(u32 trainerId);
 void Task_BossIntro(u8 taskId);
 void SpriteCB_BossMove(struct Sprite *sprite);
 bool32 TryStartBossMove(struct Sprite *sprite, u32 battler);
+void LoadFirstBossFrame(u32 battler);
+bool32 IsBattleWaitingForBoss(struct Sprite *sprite);
 
 // The two tasks that have to survive the card
 bool32 IsBattleTransitionTask(TaskFunc func);
