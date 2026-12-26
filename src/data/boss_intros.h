@@ -1146,18 +1146,18 @@ static const u32 sMovePharaoh7[] = INCGFX_U32("graphics/boss_intros/move_pharaoh
 static const u32 *const sFramesPharaoh[] = {sMovePharaoh1, sMovePharaoh2, sMovePharaoh3, sMovePharaoh4, sMovePharaoh5, sMovePharaoh6, sMovePharaoh7};
 static const struct BossFrame sStepsPharaoh[] =
 {
-    {3, 8},
-    {4, 5, SE_M_VITAL_THROW2},
+    {1, 6},
+    {4, 6, SE_M_VITAL_THROW2},
     {5, 5},
     {6, 5},
-    {7, 5},
+    {7, 6},
     {6, 5},
-    {7, 5},
-    {4, 5},
+    {7, 6},
+    {5, 5},
     {0, 11},
     {1, 11},
     {2, 11},
-    {0, 11},
+    {3, 11},
     {BOSS_LOOP, 8},
 };
 static const u32 sMoveCenturion1[] = INCGFX_U32("graphics/boss_intros/move_centurion_1.png", ".4bpp.smol");
