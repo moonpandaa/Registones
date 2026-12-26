@@ -79,6 +79,7 @@
 #include "wild_encounter_ow.h"
 #include "vs_seeker.h"
 #include "frontier_util.h"
+#include "floating_metal.h"
 #include "stone_hue.h"
 #include "westville.h"
 #include "constants/abilities.h"
@@ -2723,6 +2724,7 @@ static void InitObjectEventsLocal(void)
     UpdateFollowingPokemon();
     TryRunOnWarpIntoMapScript();
     TryCreateStoneGlow();
+    TryCreateFloatingMetal();
     SnapBlackAndWhiteStrength();
 }
 
@@ -2732,6 +2734,7 @@ static void InitObjectEventsReturnToField(void)
     RotatingGate_InitPuzzleAndGraphics();
     RunOnReturnToFieldMapScript();
     TryCreateStoneGlow();
+    TryCreateFloatingMetal();
     SnapBlackAndWhiteStrength();
 }
 

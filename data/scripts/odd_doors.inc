@@ -5,6 +5,7 @@ OddDoors_EventScript_SetWoods::
 	setflag FLAG_TEMP_16
 	setflag FLAG_TEMP_17
 	goto_if_unset FLAG_MET_DR_ODD, OddDoors_EventScript_SetDone
+	goto_if_unset FLAG_CAME_THROUGH_ODD_DOOR, OddDoors_EventScript_SetDone @ the ring is only there for whoever stepped out of it
 	clearflag FLAG_TEMP_16
 	goto_if_set FLAG_RELIC_BELL, OddDoors_EventScript_SetDone
 	clearflag FLAG_TEMP_17
@@ -14,6 +15,7 @@ OddDoors_EventScript_SetBeach::
 	setflag FLAG_TEMP_16
 	setflag FLAG_TEMP_17
 	goto_if_unset FLAG_MET_DR_ODD, OddDoors_EventScript_SetDone
+	goto_if_unset FLAG_CAME_THROUGH_ODD_DOOR, OddDoors_EventScript_SetDone @ the ring is only there for whoever stepped out of it
 	clearflag FLAG_TEMP_16
 	goto_if_set FLAG_RELIC_WAND, OddDoors_EventScript_SetDone
 	clearflag FLAG_TEMP_17
@@ -23,6 +25,7 @@ OddDoors_EventScript_SetAsh::
 	setflag FLAG_TEMP_16
 	setflag FLAG_TEMP_17
 	goto_if_unset FLAG_MET_DR_ODD, OddDoors_EventScript_SetDone
+	goto_if_unset FLAG_CAME_THROUGH_ODD_DOOR, OddDoors_EventScript_SetDone @ the ring is only there for whoever stepped out of it
 	clearflag FLAG_TEMP_16
 	goto_if_set FLAG_RELIC_EYE, OddDoors_EventScript_SetDone
 	clearflag FLAG_TEMP_17

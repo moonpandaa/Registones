@@ -899,56 +899,6 @@ const struct Tileset gTileset_WadeCastleFar =
     .callback = NULL,
 };
 
-// Blacklist room: RoomMasters
-const struct Tileset gTileset_RoomMasters =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomMasters,
-    .palettes = gTilesetPalettes_RoomMasters,
-    .metatiles = gMetatiles_RoomMasters,
-    .metatileAttributes = gMetatileAttributes_RoomMasters,
-    .callback = InitTilesetAnim_RoomMasters,
-};
-
-const struct Tileset gTileset_RoomMastersFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomMastersFar,
-    .palettes = gTilesetPalettes_RoomMastersFar,
-    .metatiles = gMetatiles_RoomMastersFar,
-    .metatileAttributes = gMetatileAttributes_RoomMastersFar,
-    .callback = NULL,
-};
-
-// end of RoomMasters
-
-// Blacklist room: RoomErik
-const struct Tileset gTileset_RoomErik =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomErik,
-    .palettes = gTilesetPalettes_RoomErik,
-    .metatiles = gMetatiles_RoomErik,
-    .metatileAttributes = gMetatileAttributes_RoomErik,
-    .callback = InitTilesetAnim_RoomErik,
-};
-
-const struct Tileset gTileset_RoomErikFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomErikFar,
-    .palettes = gTilesetPalettes_RoomErikFar,
-    .metatiles = gMetatiles_RoomErikFar,
-    .metatileAttributes = gMetatileAttributes_RoomErikFar,
-    .callback = NULL,
-};
-
-// end of RoomErik
-
 // Blacklist room: RoomFlint
 const struct Tileset gTileset_RoomFlint =
 {
@@ -974,31 +924,6 @@ const struct Tileset gTileset_RoomFlintFar =
 
 // end of RoomFlint
 
-// Blacklist room: RoomOtto
-const struct Tileset gTileset_RoomOtto =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomOtto,
-    .palettes = gTilesetPalettes_RoomOtto,
-    .metatiles = gMetatiles_RoomOtto,
-    .metatileAttributes = gMetatileAttributes_RoomOtto,
-    .callback = InitTilesetAnim_RoomOtto,
-};
-
-const struct Tileset gTileset_RoomOttoFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomOttoFar,
-    .palettes = gTilesetPalettes_RoomOttoFar,
-    .metatiles = gMetatiles_RoomOttoFar,
-    .metatileAttributes = gMetatileAttributes_RoomOttoFar,
-    .callback = NULL,
-};
-
-// end of RoomOtto
-
 // Blacklist room: RoomScarlet
 const struct Tileset gTileset_RoomScarlet =
 {
@@ -1023,31 +948,6 @@ const struct Tileset gTileset_RoomScarletFar =
 };
 
 // end of RoomScarlet
-
-// Blacklist room: RoomSchmidt
-const struct Tileset gTileset_RoomSchmidt =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomSchmidt,
-    .palettes = gTilesetPalettes_RoomSchmidt,
-    .metatiles = gMetatiles_RoomSchmidt,
-    .metatileAttributes = gMetatileAttributes_RoomSchmidt,
-    .callback = InitTilesetAnim_RoomSchmidt,
-};
-
-const struct Tileset gTileset_RoomSchmidtFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomSchmidtFar,
-    .palettes = gTilesetPalettes_RoomSchmidtFar,
-    .metatiles = gMetatiles_RoomSchmidtFar,
-    .metatileAttributes = gMetatileAttributes_RoomSchmidtFar,
-    .callback = NULL,
-};
-
-// end of RoomSchmidt
 
 const struct Tileset gTileset_Gala =
 {
@@ -1718,6 +1618,106 @@ const struct Tileset gTileset_RoomEddyCryptFar =
 };
 
 // end of RoomEddyCrypt
+
+// Blacklist room: RoomMasters
+const struct Tileset gTileset_RoomMasters =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomMasters,
+    .palettes = gTilesetPalettes_RoomMasters,
+    .metatiles = gMetatiles_RoomMasters,
+    .metatileAttributes = gMetatileAttributes_RoomMasters,
+    .callback = InitTilesetAnim_RoomMasters,
+};
+
+const struct Tileset gTileset_RoomMastersFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomMastersFar,
+    .palettes = gTilesetPalettes_RoomMastersFar,
+    .metatiles = gMetatiles_RoomMastersFar,
+    .metatileAttributes = gMetatileAttributes_RoomMastersFar,
+    .callback = NULL,
+};
+
+// end of RoomMasters
+
+// Blacklist room: RoomErik
+const struct Tileset gTileset_RoomErik =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomErik,
+    .palettes = gTilesetPalettes_RoomErik,
+    .metatiles = gMetatiles_RoomErik,
+    .metatileAttributes = gMetatileAttributes_RoomErik,
+    .callback = InitTilesetAnim_RoomErik,
+};
+
+const struct Tileset gTileset_RoomErikFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomErikFar,
+    .palettes = gTilesetPalettes_RoomErikFar,
+    .metatiles = gMetatiles_RoomErikFar,
+    .metatileAttributes = gMetatileAttributes_RoomErikFar,
+    .callback = NULL,
+};
+
+// end of RoomErik
+
+// Blacklist room: RoomOtto
+const struct Tileset gTileset_RoomOtto =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomOtto,
+    .palettes = gTilesetPalettes_RoomOtto,
+    .metatiles = gMetatiles_RoomOtto,
+    .metatileAttributes = gMetatileAttributes_RoomOtto,
+    .callback = InitTilesetAnim_RoomOtto,
+};
+
+const struct Tileset gTileset_RoomOttoFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomOttoFar,
+    .palettes = gTilesetPalettes_RoomOttoFar,
+    .metatiles = gMetatiles_RoomOttoFar,
+    .metatileAttributes = gMetatileAttributes_RoomOttoFar,
+    .callback = NULL,
+};
+
+// end of RoomOtto
+
+// Blacklist room: RoomSchmidt
+const struct Tileset gTileset_RoomSchmidt =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomSchmidt,
+    .palettes = gTilesetPalettes_RoomSchmidt,
+    .metatiles = gMetatiles_RoomSchmidt,
+    .metatileAttributes = gMetatileAttributes_RoomSchmidt,
+    .callback = InitTilesetAnim_RoomSchmidt,
+};
+
+const struct Tileset gTileset_RoomSchmidtFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomSchmidtFar,
+    .palettes = gTilesetPalettes_RoomSchmidtFar,
+    .metatiles = gMetatiles_RoomSchmidtFar,
+    .metatileAttributes = gMetatileAttributes_RoomSchmidtFar,
+    .callback = NULL,
+};
+
+// end of RoomSchmidt
 
 const struct Tileset gTileset_LeagueRotron =
 {

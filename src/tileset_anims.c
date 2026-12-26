@@ -932,24 +932,6 @@ static void InitBlacklistRoomAnim(const u16 *frames, u32 tiles, u32 count, u32 s
     sPrimaryTilesetAnimCallback = TilesetAnim_BlacklistRoom;
 }
 
-// Blacklist room: RoomMasters
-static const u16 sBlacklistRoomFrames_RoomMasters[] = INCGFX_U16("data/tilesets/primary/room_masters/anim.png", ".4bpp");
-
-void InitTilesetAnim_RoomMasters(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomMasters, 48, 4, 16);
-}
-// end of RoomMasters
-
-// Blacklist room: RoomErik
-static const u16 sBlacklistRoomFrames_RoomErik[] = INCGFX_U16("data/tilesets/primary/room_erik/anim.png", ".4bpp");
-
-void InitTilesetAnim_RoomErik(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomErik, 112, 4, 12);
-}
-// end of RoomErik
-
 // Blacklist room: RoomFlint
 static const u16 sBlacklistRoomFrames_RoomFlint[] = INCGFX_U16("data/tilesets/primary/room_flint/anim.png", ".4bpp");
 
@@ -959,15 +941,6 @@ void InitTilesetAnim_RoomFlint(void)
 }
 // end of RoomFlint
 
-// Blacklist room: RoomOtto
-static const u16 sBlacklistRoomFrames_RoomOtto[] = INCGFX_U16("data/tilesets/primary/room_otto/anim.png", ".4bpp");
-
-void InitTilesetAnim_RoomOtto(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomOtto, 173, 4, 14);
-}
-// end of RoomOtto
-
 // Blacklist room: RoomScarlet
 static const u16 sBlacklistRoomFrames_RoomScarlet[] = INCGFX_U16("data/tilesets/primary/room_scarlet/anim.png", ".4bpp");
 
@@ -976,15 +949,6 @@ void InitTilesetAnim_RoomScarlet(void)
     InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomScarlet, 52, 4, 12);
 }
 // end of RoomScarlet
-
-// Blacklist room: RoomSchmidt
-static const u16 sBlacklistRoomFrames_RoomSchmidt[] = INCGFX_U16("data/tilesets/primary/room_schmidt/anim.png", ".4bpp");
-
-void InitTilesetAnim_RoomSchmidt(void)
-{
-    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomSchmidt, 78, 4, 10);
-}
-// end of RoomSchmidt
 
 // Blacklist room: TombThen
 static const u16 sBlacklistRoomFrames_TombThen[] = INCGFX_U16("data/tilesets/primary/tomb_then/anim.png", ".4bpp");
@@ -1120,6 +1084,42 @@ void InitTilesetAnim_RoomEddyCrypt(void)
     InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomEddyCrypt, 118, 4, 14);
 }
 // end of RoomEddyCrypt
+
+// Blacklist room: RoomMasters
+static const u16 sBlacklistRoomFrames_RoomMasters[] = INCGFX_U16("data/tilesets/primary/room_masters/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomMasters(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomMasters, 35, 4, 16);
+}
+// end of RoomMasters
+
+// Blacklist room: RoomErik
+static const u16 sBlacklistRoomFrames_RoomErik[] = INCGFX_U16("data/tilesets/primary/room_erik/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomErik(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomErik, 156, 4, 12);
+}
+// end of RoomErik
+
+// Blacklist room: RoomOtto
+static const u16 sBlacklistRoomFrames_RoomOtto[] = INCGFX_U16("data/tilesets/primary/room_otto/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomOtto(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomOtto, 334, 4, 14);
+}
+// end of RoomOtto
+
+// Blacklist room: RoomSchmidt
+static const u16 sBlacklistRoomFrames_RoomSchmidt[] = INCGFX_U16("data/tilesets/primary/room_schmidt/anim.png", ".4bpp");
+
+void InitTilesetAnim_RoomSchmidt(void)
+{
+    InitBlacklistRoomAnim(sBlacklistRoomFrames_RoomSchmidt, 66, 4, 10);
+}
+// end of RoomSchmidt
 
 void InitTilesetAnim_MauvilleGym(void)
 {

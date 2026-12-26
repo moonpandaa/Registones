@@ -20,9 +20,6 @@
 #define METATILE_Alpenwald_Door_POKE_CENTER 0x049
 #define METATILE_Alpenwald_Door_MART 0x049
 
-// Westville
-#define METATILE_Westville_Door_POKE_CENTER 0x061
-
 // SalemCity
 #define METATILE_SalemCity_Door_POKE_CENTER 0x139
 
@@ -37,5 +34,8 @@
 // Eisen
 #define METATILE_Eisen_Door_POKE_CENTER 0x171
 #define METATILE_Eisen_Door_MART 0x171
+
+// Westville
+#define METATILE_Westville_Door_POKE_CENTER 0x061
 
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

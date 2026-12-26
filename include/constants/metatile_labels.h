@@ -473,18 +473,18 @@
 
 // gTileset_PetalburgGym
 #define METATILE_PetalburgGym_Door                0x224
-#define METATILE_PetalburgGym_RoomEntrance_Left   0x095
-#define METATILE_PetalburgGym_RoomEntrance_Right  0x096
-#define METATILE_PetalburgGym_SlidingDoor_Frame0  0x08B
-#define METATILE_PetalburgGym_SlidingDoor_Frame1  0x08D
-#define METATILE_PetalburgGym_SlidingDoor_Frame2  0x08F
-#define METATILE_PetalburgGym_SlidingDoor_Frame3  0x091
-#define METATILE_PetalburgGym_SlidingDoor_Frame4  0x093
-#define METATILE_PetalburgGym_SlidingDoor_Frame0_Low  0x08C // Registones
-#define METATILE_PetalburgGym_SlidingDoor_Frame1_Low  0x08E // Registones
-#define METATILE_PetalburgGym_SlidingDoor_Frame2_Low  0x090 // Registones
-#define METATILE_PetalburgGym_SlidingDoor_Frame3_Low  0x092 // Registones
-#define METATILE_PetalburgGym_SlidingDoor_Frame4_Low  0x094 // Registones
+#define METATILE_PetalburgGym_RoomEntrance_Left   0x107
+#define METATILE_PetalburgGym_RoomEntrance_Right  0x108
+#define METATILE_PetalburgGym_SlidingDoor_Frame0  0x0FD
+#define METATILE_PetalburgGym_SlidingDoor_Frame1  0x0FF
+#define METATILE_PetalburgGym_SlidingDoor_Frame2  0x101
+#define METATILE_PetalburgGym_SlidingDoor_Frame3  0x103
+#define METATILE_PetalburgGym_SlidingDoor_Frame4  0x105
+#define METATILE_PetalburgGym_SlidingDoor_Frame0_Low  0x0FE // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame1_Low  0x100 // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame2_Low  0x102 // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame3_Low  0x104 // Registones
+#define METATILE_PetalburgGym_SlidingDoor_Frame4_Low  0x106 // Registones
 
 // gTileset_PewterCity
 #define METATILE_PewterCity_Door  0x2CE
