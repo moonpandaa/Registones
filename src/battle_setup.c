@@ -1276,13 +1276,21 @@ static void BattleSetup_ConfigureApproachingTrainerBattle(TrainerBattleParameter
     return;
 }
 
+static bool32 IsLastTalkedOnMap(void)
+{
+    u8 objectEventId;
+
+    return !TryGetObjectEventIdByLocalIdAndMap(gSpecialVar_LastTalked, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId);
+}
+
 static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battleParams, struct ScriptStack *scrStack)
 {
     SetMapVarsToTrainerA();
 
     PUSH       (EventSnippet_Lock)
     PUSH_IF_SET(EventSnippet_FacePlayer, battleParams->params.facePlayer)
-    PUSH       (EventSnippet_RevealTrainer)
+    // The person last talked to may have left the map since (the Winstrates go inside one by one)
+    PUSH_IF_ELSE(EventSnippet_RevealTrainer, EventSnippet_RevealNobody, IsLastTalkedOnMap())
 
     bool32 isTrainerDefeated = !battleParams->params.skipFlagCheck && GetTrainerFlag();
 
