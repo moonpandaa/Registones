@@ -869,3 +869,9 @@ const u16 gMetatileAttributes_Brook[] = INCBIN_U16("data/tilesets/primary/brook/
 
 const u16 gMetatiles_Brook2[] = INCBIN_U16("data/tilesets/secondary/brook/metatiles.bin");
 const u16 gMetatileAttributes_Brook2[] = INCBIN_U16("data/tilesets/secondary/brook/metatile_attributes.bin");
+
+const u16 gMetatiles_Atlantis[] = INCBIN_U16("data/tilesets/primary/atlantis/metatiles.bin");
+const u16 gMetatileAttributes_Atlantis[] = INCBIN_U16("data/tilesets/primary/atlantis/metatile_attributes.bin");
+
+const u16 gMetatiles_Atlantis2[] = INCBIN_U16("data/tilesets/secondary/atlantis/metatiles.bin");
+const u16 gMetatileAttributes_Atlantis2[] = INCBIN_U16("data/tilesets/secondary/atlantis/metatile_attributes.bin");

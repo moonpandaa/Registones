@@ -3017,3 +3017,25 @@ const struct Tileset gTileset_Brook2 =
     .metatileAttributes = gMetatileAttributes_Brook2,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Atlantis =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Atlantis,
+    .palettes = gTilesetPalettes_Atlantis,
+    .metatiles = gMetatiles_Atlantis,
+    .metatileAttributes = gMetatileAttributes_Atlantis,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Atlantis2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Atlantis2,
+    .palettes = gTilesetPalettes_Atlantis2,
+    .metatiles = gMetatiles_Atlantis2,
+    .metatileAttributes = gMetatileAttributes_Atlantis2,
+    .callback = NULL,
+};

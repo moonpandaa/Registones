@@ -171,8 +171,8 @@
       "name": "PacifidlogTown_Layout",
       "width": 20,
       "height": 40,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Pacifidlog",
+      "primary_tileset": "gTileset_Atlantis",
+      "secondary_tileset": "gTileset_Atlantis2",
       "border_filepath": "data/layouts/PacifidlogTown/border.bin",
       "blockdata_filepath": "data/layouts/PacifidlogTown/map.bin",
       "layout_version": "emerald"
