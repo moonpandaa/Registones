@@ -52,10 +52,11 @@ static const u32 sExpoDark_Gfx[] = INCGFX_U32("graphics/still_pictures/expo_dark
 static const u32 sBobFigure_Gfx[] = INCGFX_U32("graphics/still_pictures/bob_figure.png", ".4bpp.smol");
 static const u32 sVoid_Gfx[] = INCGFX_U32("graphics/still_pictures/void.png", ".4bpp.smol");
 static const u16 sVoid_Pal[] = INCGFX_U16("graphics/still_pictures/void.png", ".gbapal");
+static const u32 sHeraldLit_Gfx[] = INCGFX_U32("graphics/still_pictures/herald_lit.png", ".4bpp.smol");
+static const u32 sJamesPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/james_people.png", ".4bpp.smol");
+static const u32 sRoundGlow_Gfx[] = INCGFX_U32("graphics/still_pictures/round_glow.png", ".4bpp");
 static const u32 sHerald_Gfx[] = INCGFX_U32("graphics/still_pictures/herald.png", ".4bpp.smol");
 static const u16 sHerald_Pal[] = INCGFX_U16("graphics/still_pictures/herald.png", ".gbapal");
-static const u32 sForNothing_Gfx[] = INCGFX_U32("graphics/still_pictures/for_nothing.png", ".4bpp.smol");
-static const u16 sForNothing_Pal[] = INCGFX_U16("graphics/still_pictures/for_nothing.png", ".gbapal");
 static const u32 sAccident_Gfx[] = INCGFX_U32("graphics/still_pictures/accident.png", ".4bpp.smol");
 static const u16 sAccident_Pal[] = INCGFX_U16("graphics/still_pictures/accident.png", ".gbapal");
 static const u32 sSupper_Gfx[] = INCGFX_U32("graphics/still_pictures/supper.png", ".4bpp.smol");
@@ -77,7 +78,6 @@ static const u32 sSchmidtBurns_Gfx[] = INCGFX_U32("graphics/still_pictures/schmi
 static const u32 sHollowPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/hollow_people.png", ".4bpp.smol");
 static const u32 sCubeGlow_Gfx[] = INCGFX_U32("graphics/still_pictures/cube_glow.png", ".4bpp");
 static const u16 sCubeGlow_Pal[] = INCGFX_U16("graphics/still_pictures/cube_glow.png", ".gbapal");
-static const u32 sHeraldLit_Gfx[] = INCGFX_U32("graphics/still_pictures/herald_lit.png", ".4bpp.smol");
 static const u32 sHeraldPeople_Gfx[] = INCGFX_U32("graphics/still_pictures/herald_people.png", ".4bpp.smol");
 static const u32 sSerpent1_Gfx[] = INCGFX_U32("graphics/still_pictures/serpent_1.png", ".4bpp.smol");
 static const u16 sSerpent1_Pal[] = INCGFX_U16("graphics/still_pictures/serpent_1.png", ".gbapal");
@@ -109,7 +109,7 @@ static const struct
     {sExpoDusk_Gfx, sExpoDusk_Pal},
     {sVoid_Gfx, sVoid_Pal},
     {sHerald_Gfx, sHerald_Pal},
-    {sForNothing_Gfx, sForNothing_Pal},
+    {sHeraldLit_Gfx, sHerald_Pal},
     {sAccident_Gfx, sAccident_Pal},
     {sSupper_Gfx, sSupper_Pal},
     {sRoof_Gfx, sRoof_Pal},
@@ -133,6 +133,8 @@ static void EndKaiserScene(void);
 static void EndSchmidtScene(void);
 static void EndHollowScene(void);
 static void EndHeraldScene(void);
+static void EndForNothingScene(void);
+static void EndGlow(void);
 
 bool32 IsStillPictureUp(void)
 {
@@ -148,6 +150,8 @@ void HideStillPicture(void)
     EndSchmidtScene();
     EndHollowScene();
     EndHeraldScene();
+    EndForNothingScene();
+    EndGlow();
     SetGpuRegBits(REG_OFFSET_DISPCNT, STILL_HIDDEN);
     gPlttBufferUnfaded[0] = sBackdrop;
     ClearWindowTilemap(sStillWindowId - 1);
@@ -1041,6 +1045,82 @@ void KaiserRises(void)
 #undef tClock
 #undef tTurn
 
+// A real see-through light: a sprite that is added to the picture behind it. The people of the map stay hidden,
+// because nothing but this one sprite gets drawn (gOamLimit)
+#define GLOW_SIZE       32
+#define TAG_GLOW        0x5C0B
+
+struct Glow
+{
+    u16 blendControl; // what the map had
+    u16 blendAlpha;
+    u16 tile;
+    u8 palette;
+    u8 oamLimit;
+    bool8 isOn;
+};
+
+static EWRAM_DATA struct Glow sGlow = {0};
+
+// Right after ShowStillPicture, while the screen is still black
+static void StartGlow(const u32 *gfx, const u16 *colors)
+{
+    struct SpriteSheet sheet = {gfx, GLOW_SIZE * GLOW_SIZE / 2, TAG_GLOW};
+    u32 palette = LoadSpritePaletteWithTag(colors, TAG_GLOW);
+
+    if (palette == 0xFF)
+        return;
+    LoadSpriteSheet(&sheet);
+    if (GetSpriteTileStartByTag(TAG_GLOW) == 0xFFFF)
+    {
+        FreeSpritePaletteByTag(TAG_GLOW);
+        return;
+    }
+    CpuFill16(RGB_BLACK, &gPlttBufferFaded[OBJ_PLTT_ID(palette)], PLTT_SIZE_4BPP);
+    sGlow.tile = GetSpriteTileStartByTag(TAG_GLOW);
+    sGlow.palette = palette;
+    sGlow.blendControl = GetGpuReg(REG_OFFSET_BLDCNT);
+    sGlow.blendAlpha = GetGpuReg(REG_OFFSET_BLDALPHA);
+    sGlow.oamLimit = gOamLimit;
+    sGlow.isOn = TRUE;
+    gOamLimit = 0;
+}
+
+static void EndGlow(void)
+{
+    if (!sGlow.isOn)
+        return;
+    sGlow.isOn = FALSE;
+    gOamLimit = sGlow.oamLimit;
+    gMain.oamBuffer[0] = gDummyOamData;
+    FreeSpriteTilesByTag(TAG_GLOW);
+    FreeSpritePaletteByTag(TAG_GLOW);
+    SetGpuReg(REG_OFFSET_BLDCNT, sGlow.blendControl);
+    SetGpuReg(REG_OFFSET_BLDALPHA, sGlow.blendAlpha);
+}
+
+// Every frame. "light" is 0 to 16
+static void ShowGlow(s32 x, s32 y, u32 light)
+{
+    struct OamData glow = gDummyOamData;
+
+    if (!sGlow.isOn)
+        return;
+    glow.x = x;
+    glow.y = y;
+    glow.affineMode = ST_OAM_AFFINE_OFF;
+    glow.objMode = ST_OAM_OBJ_BLEND;
+    glow.shape = SPRITE_SHAPE(32x32);
+    glow.size = SPRITE_SIZE(32x32);
+    glow.tileNum = sGlow.tile;
+    glow.paletteNum = sGlow.palette;
+    glow.priority = 0;
+    gMain.oamBuffer[0] = glow;
+    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD);
+    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(light, 16));
+    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
+}
+
 // SCHMIDT and his CUBE after the sixth fight (picture 24, scripts/gyms/schmidt_burns.py). ShowSchmidt right after
 // ShowStillPicture. SchmidtBurns: the CUBE wakes up, his shadow on the wall is a skull, and his face comes off.
 // SchmidtGoes: the CUBE drops into his open hand, he turns blue and goes out like an old television. The CUBE and
@@ -1064,8 +1144,6 @@ void KaiserRises(void)
 #define PALM_Y          9
 #define CARPET_X        14
 #define CARPET_Y        43
-#define GLOW_SIZE       32
-#define TAG_CUBE_GLOW   0x5C0B
 #define LINE_WIDTH      58  // from the middle to each side
 #define WALL_FIRST      2
 #define WALL_COUNT      3
@@ -1077,12 +1155,6 @@ struct SchmidtScene
     ALIGNED(4) u32 figure[SCHMIDT_POSES * FIGURE_WORDS];
     s16 cubeX; // from where it floats
     s16 cubeY;
-    u16 blendControl; // what the map had
-    u16 blendAlpha;
-    u16 glowTile;
-    u8 glowPalette;
-    u8 oamLimit;
-    bool8 isGlowing;
 };
 
 enum { BURN_IDLE, BURN_CUBE, BURN_SHADOW, BURN_FACE, BURN_SKULL, BURN_OPEN, BURN_ZAP, BURN_SHUT, BURN_FALL, BURN_EMPTY, BURN_DONE };
@@ -1097,66 +1169,6 @@ static const u8 sFaceFrames[SCHMIDT_SKULL] = {0, 46, 40, 16, 14, 12, 12, 7, 6, 6
 
 static void Task_SchmidtBurns(u8 taskId);
 
-// The light around the CUBE is a real see-through one: a sprite that is added to the picture behind it. The people of
-// the map stay hidden, because nothing but this one sprite gets drawn (gOamLimit)
-static void StartCubeGlow(void)
-{
-    static const struct SpriteSheet sSheet = {sCubeGlow_Gfx, GLOW_SIZE * GLOW_SIZE / 2, TAG_CUBE_GLOW};
-    static const struct SpritePalette sPalette = {sCubeGlow_Pal, TAG_CUBE_GLOW};
-    u32 palette = LoadSpritePalette(&sPalette);
-
-    if (palette == 0xFF)
-        return;
-    LoadSpriteSheet(&sSheet);
-    if (GetSpriteTileStartByTag(TAG_CUBE_GLOW) == 0xFFFF)
-    {
-        FreeSpritePaletteByTag(TAG_CUBE_GLOW);
-        return;
-    }
-    CpuFill16(RGB_BLACK, &gPlttBufferFaded[OBJ_PLTT_ID(palette)], PLTT_SIZE_4BPP); // the screen is still black
-    sSchmidt->glowTile = GetSpriteTileStartByTag(TAG_CUBE_GLOW);
-    sSchmidt->glowPalette = palette;
-    sSchmidt->blendControl = GetGpuReg(REG_OFFSET_BLDCNT);
-    sSchmidt->blendAlpha = GetGpuReg(REG_OFFSET_BLDALPHA);
-    sSchmidt->oamLimit = gOamLimit;
-    sSchmidt->isGlowing = TRUE;
-    gOamLimit = 0;
-}
-
-static void EndCubeGlow(void)
-{
-    if (!sSchmidt->isGlowing)
-        return;
-    gOamLimit = sSchmidt->oamLimit;
-    gMain.oamBuffer[0] = gDummyOamData;
-    FreeSpriteTilesByTag(TAG_CUBE_GLOW);
-    FreeSpritePaletteByTag(TAG_CUBE_GLOW);
-    SetGpuReg(REG_OFFSET_BLDCNT, sSchmidt->blendControl);
-    SetGpuReg(REG_OFFSET_BLDALPHA, sSchmidt->blendAlpha);
-}
-
-static void UpdateCubeGlow(u32 time)
-{
-    struct OamData glow = gDummyOamData;
-    s32 light = 11 + Sin((time * 3) & 0xFF, 3);
-
-    if (!sSchmidt->isGlowing)
-        return;
-    glow.x = SCHMIDT_LEFT + 1 + sSchmidt->cubeX;
-    glow.y = SCHMIDT_TOP - 4 + sSchmidt->cubeY;
-    glow.affineMode = ST_OAM_AFFINE_OFF;
-    glow.objMode = ST_OAM_OBJ_BLEND;
-    glow.shape = SPRITE_SHAPE(32x32);
-    glow.size = SPRITE_SIZE(32x32);
-    glow.tileNum = sSchmidt->glowTile;
-    glow.paletteNum = sSchmidt->glowPalette;
-    glow.priority = 0;
-    gMain.oamBuffer[0] = glow;
-    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD);
-    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(light, 16));
-    SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON);
-}
-
 static void EndSchmidtScene(void)
 {
     u32 taskId = FindTaskIdByFunc(Task_SchmidtBurns);
@@ -1166,8 +1178,6 @@ static void EndSchmidtScene(void)
         DestroyTask(taskId);
         ChangeBgX(0, 0, BG_COORD_SET);
     }
-    if (sSchmidt != NULL)
-        EndCubeGlow();
     TRY_FREE_AND_SET_NULL(sSchmidt);
 }
 
@@ -1302,7 +1312,7 @@ static void Task_SchmidtBurns(u8 taskId)
     tTimer++;
     tClock++;
     if (sSchmidt != NULL)
-        UpdateCubeGlow(tClock);
+        ShowGlow(SCHMIDT_LEFT + 1 + sSchmidt->cubeX, SCHMIDT_TOP - 4 + sSchmidt->cubeY, 11 + Sin((tClock * 3) & 0xFF, 3));
     // the light of the CUBE is never quite still
     if (!gPaletteFade.active && tClock % 3 == 0 && tState < BURN_FALL)
         BlendPalette(palette + WALL_FIRST, WALL_COUNT, 3 - Cos((tClock * 5) & 0xFF, 3), RGB(12, 20, 31));
@@ -1481,8 +1491,7 @@ void ShowSchmidt(void)
     DecompressDataWithHeaderWram(sSchmidtBurns_Gfx, sSchmidt->figure);
     sSchmidt->cubeX = 0;
     sSchmidt->cubeY = 0;
-    sSchmidt->isGlowing = FALSE;
-    StartCubeGlow();
+    StartGlow(sCubeGlow_Gfx, sCubeGlow_Pal);
     DrawSchmidt(FALSE, 0);
     ShowSchmidtPixels();
     CreateTask(Task_SchmidtBurns, 0);
@@ -2111,3 +2120,210 @@ void HeraldGives(void)
 #undef tState
 #undef tTimer
 #undef tStep
+
+// JAMES does it for nothing (picture 11 is VICTOR's hall again, scripts/post/victor/for_nothing2.py). ShowForNothing
+// right after ShowStillPicture. StonesWakeUp: six lights in the glove. JamesLooks: he turns to you. JamesGoes: he
+// comes apart into light, from his feet up, and only a mark is left.
+#define JAMES_COL       14
+#define GLOVE_LIGHT_X   64
+#define GLOVE_LIGHT_Y   37
+#define STONE_TIME      34
+#define STONE_COUNT     6
+#define GLOW_COLORS     9
+#define SPARK_LIFE      20
+#define GOING_TIME      215
+
+enum { NOTHING_IDLE, NOTHING_STONES, NOTHING_LOOKS, NOTHING_LOOKED, NOTHING_GOES, NOTHING_GONE };
+enum { JAMES_BACK, JAMES_FRONT, JAMES_MARK };
+
+struct ForNothingScene
+{
+    ALIGNED(4) u8 hall[STILL_BYTES];
+    ALIGNED(4) u32 figure[HERALD_POSES * FIGURE_WORDS]; // the ones of RICHARDS' scene. JAMES takes the first three
+};
+
+static EWRAM_DATA struct ForNothingScene *sForNothing = NULL;
+
+static const u8 sStoneLights[STONE_COUNT + 1][3] = // the order they were found in, and all of them together
+{
+    {24, 6, 31}, {6, 31, 10}, {4, 14, 31}, {31, 28, 6}, {31, 4, 4}, {31, 16, 3}, {31, 31, 31},
+};
+
+static void Task_ForNothing(u8 taskId);
+
+static void EndForNothingScene(void)
+{
+    u32 taskId = FindTaskIdByFunc(Task_ForNothing);
+
+    if (taskId != TASK_NONE)
+        DestroyTask(taskId);
+    TRY_FREE_AND_SET_NULL(sForNothing);
+}
+
+static void SetGlowColor(u32 stone)
+{
+    const u8 *light = sStoneLights[stone];
+    u32 i;
+
+    if (!sGlow.isOn)
+        return;
+    for (i = 1; i <= GLOW_COLORS; i++)
+    {
+        u16 color = RGB(light[0] * i / GLOW_COLORS, light[1] * i / GLOW_COLORS, light[2] * i / GLOW_COLORS);
+
+        gPlttBufferUnfaded[OBJ_PLTT_ID(sGlow.palette) + i] = color;
+        if (sForNothing != NULL && FuncIsActiveTask(Task_ForNothing)) // else the screen is still black
+            gPlttBufferFaded[OBJ_PLTT_ID(sGlow.palette) + i] = color;
+    }
+}
+
+static void DrawForNothing(u32 james)
+{
+    void *pixels = GetStillPixels();
+
+    CpuFastCopy(sForNothing->hall, pixels, STILL_BYTES);
+    DrawFigure(pixels, &sForNothing->figure[VICTOR_GLOVE * FIGURE_WORDS], VICTOR_COL, HERALD_TOP, HERALD_BLACK);
+    DrawFigure(pixels, &sForNothing->figure[james * FIGURE_WORDS], JAMES_COL, HERALD_TOP, HERALD_BLACK);
+}
+
+// Every bit of him has its own moment. After that it's a spark that floats up
+static void DrawJamesGoing(s32 time)
+{
+    const u8 *figure = (const u8 *)&sForNothing->figure[JAMES_FRONT * FIGURE_WORDS];
+    s32 x, y;
+
+    for (y = 0; y < FIGURE_SIZE; y++)
+    {
+        for (x = 0; x < FIGURE_SIZE; x++)
+        {
+            u32 color = GetPixel(figure, FIGURE_SIZE / 8, x, y);
+            u32 chance = (x * 37 + y * 91 + x * y * 7) % 32;
+            s32 age = time - (FIGURE_SIZE - y) * 5 / 2 - chance;
+
+            if (color == 0)
+                continue;
+            if (age < 0)
+                SetPixelInside(JAMES_COL * 8 + x, HERALD_TOP + y, age > -5 ? 7 : color == HERALD_BLACK ? 0 : color);
+            else if (age < SPARK_LIFE && chance % 3 == 0)
+                SetPixelInside(JAMES_COL * 8 + x + Sin((age * 8 + chance * 8) & 0xFF, 3), HERALD_TOP + y - age * 3 / 2, age < SPARK_LIFE / 2 ? 7 : 6);
+        }
+    }
+}
+
+#define tState data[0]
+#define tTimer data[1]
+#define tStep  data[2]
+#define tLight data[3]
+
+static void Task_ForNothing(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    tTimer++;
+    if (sForNothing != NULL)
+        ShowGlow(GLOVE_LIGHT_X, GLOVE_LIGHT_Y, tLight);
+    switch (tState)
+    {
+    case NOTHING_IDLE:
+        break;
+    case NOTHING_STONES:
+        if (tTimer == 1)
+        {
+            SetGlowColor(tStep);
+            PlayStoneChime(-1100 + tStep * 170);
+        }
+        tLight = tTimer < 8 ? tTimer * 2 : max(16 - (tTimer - 8) * 2 / 3, 3);
+        if (tTimer < STONE_TIME)
+            break;
+        tTimer = 0;
+        if (++tStep < STONE_COUNT)
+            break;
+        SetGlowColor(STONE_COUNT);
+        PlayTowerThump(-400);
+        tLight = 9;
+        tState = NOTHING_IDLE;
+        ScriptContext_Enable();
+        break;
+    case NOTHING_LOOKS:
+        if (tTimer < 30)
+            break;
+        DrawForNothing(JAMES_FRONT);
+        CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+        tState++, tTimer = 0;
+        break;
+    case NOTHING_LOOKED:
+        if (tTimer < 60)
+            break;
+        tState = NOTHING_IDLE;
+        ScriptContext_Enable();
+        break;
+    case NOTHING_GOES:
+        tLight = min(9 + tTimer / 6, 16);
+        if (tTimer == 1)
+            PlaySE(SE_M_MOONLIGHT);
+        if (tTimer % 3 == 0)
+        {
+            DrawForNothing(JAMES_MARK);
+            DrawJamesGoing(tTimer);
+            CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+        }
+        if (tTimer < GOING_TIME)
+            break;
+        tState++, tTimer = 0;
+        break;
+    case NOTHING_GONE: // the light goes out, and nobody says anything
+        tLight = max(16 - tTimer / 4, 0);
+        if (tTimer < 150)
+            break;
+        tState = NOTHING_IDLE;
+        ScriptContext_Enable();
+        break;
+    }
+}
+
+void ShowForNothing(void)
+{
+    sForNothing = Alloc(sizeof(*sForNothing));
+    if (sForNothing == NULL)
+        return;
+    CpuFastCopy(GetStillPixels(), sForNothing->hall, STILL_BYTES);
+    DecompressDataWithHeaderWram(sHeraldPeople_Gfx, sForNothing->figure);
+    DecompressDataWithHeaderWram(sJamesPeople_Gfx, sForNothing->figure);
+    StartGlow(sRoundGlow_Gfx, sHerald_Pal);
+    SetGlowColor(0);
+    DrawForNothing(JAMES_BACK);
+    CopyWindowToVram(sStillWindowId - 1, COPYWIN_GFX);
+    CreateTask(Task_ForNothing, 0);
+}
+
+static void StartForNothingPart(u32 state)
+{
+    u32 taskId = FindTaskIdByFunc(Task_ForNothing);
+
+    if (taskId == TASK_NONE) // there was no room for the scene: a moment in the empty hall
+        taskId = CreateTask(Task_ForNothing, 0), state = NOTHING_LOOKED;
+    gTasks[taskId].tState = state;
+    gTasks[taskId].tTimer = 0;
+    gTasks[taskId].tStep = 0;
+}
+
+// all three need waitstate
+void StonesWakeUp(void)
+{
+    StartForNothingPart(NOTHING_STONES);
+}
+
+void JamesLooks(void)
+{
+    StartForNothingPart(NOTHING_LOOKS);
+}
+
+void JamesGoes(void)
+{
+    StartForNothingPart(NOTHING_GOES);
+}
+
+#undef tState
+#undef tTimer
+#undef tStep
+#undef tLight

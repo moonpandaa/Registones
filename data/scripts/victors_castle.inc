@@ -500,23 +500,27 @@ VictorsCastle_EventScript_Fight::
 	msgbox VictorsCastle_Text_One, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
+	playbgm MUS_RS_FOR_NOTHING, FALSE
 	setvar VAR_0x8004, 11
 	special ShowStillPicture
+	special ShowForNothing
 	fadescreen FADE_FROM_BLACK
-	delay 70
+	delay 50
+	special StonesWakeUp
 	msgbox VictorsCastle_Text_Sorry, MSGBOX_DEFAULT
 	closemessage
-	delay 40
+	special JamesLooks
 	msgbox VictorsCastle_Text_Tell, MSGBOX_DEFAULT
 	closemessage
-	playse SE_M_TELEPORT
-	fadescreenspeed FADE_TO_WHITE, 0
+	fadeoutbgm 2
+	special JamesGoes
+	fadescreen FADE_TO_BLACK
 	special HideStillPicture
 	removeobject LOCALID_CASTLE_JAMES
 	clearflag FLAG_TEMP_16
 	addobject LOCALID_CASTLE_MARK
 	delay 60
-	fadescreenspeed FADE_FROM_WHITE, 2
+	fadescreenspeed FADE_FROM_BLACK, 2
 	delay 60
 	msgbox VictorsCastle_Text_Mark, MSGBOX_DEFAULT
 	closemessage

@@ -747,6 +747,10 @@ gSpecials::
 	def_special ShowHerald
 	def_special HeraldTurns, waitstate=1
 	def_special HeraldGives, waitstate=1
+	def_special ShowForNothing
+	def_special StonesWakeUp, waitstate=1
+	def_special JamesLooks, waitstate=1
+	def_special JamesGoes, waitstate=1
 	def_special StandVeryStill
 	def_special TypeHisName
 	def_special IsThatMax

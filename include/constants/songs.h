@@ -649,6 +649,7 @@
 #define MUS_RS_LOVELY_DAY           706
 #define MUS_RS_IN_ORDER             707
 #define SE_RS_CLINK                 708
+#define MUS_RS_FOR_NOTHING          709
 // end of the original songs
 
 #define MUS_NONE                    0xFFFF
