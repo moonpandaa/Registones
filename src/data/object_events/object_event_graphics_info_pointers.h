@@ -260,6 +260,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OttoHangs;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SchmidtPicture;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BlueCube;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EddysGoo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GooPile;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_LabMeteor;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ThanatosHole;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NameStone;
@@ -927,6 +928,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SCHMIDT_PICTURE] = &gObjectEventGraphicsInfo_SchmidtPicture,
     [OBJ_EVENT_GFX_BLUE_CUBE] = &gObjectEventGraphicsInfo_BlueCube,
     [OBJ_EVENT_GFX_EDDYS_GOO] = &gObjectEventGraphicsInfo_EddysGoo,
+    [OBJ_EVENT_GFX_GOO_PILE] = &gObjectEventGraphicsInfo_GooPile,
     [OBJ_EVENT_GFX_LAB_METEOR] = &gObjectEventGraphicsInfo_LabMeteor,
     [OBJ_EVENT_GFX_THANATOS_HOLE] = &gObjectEventGraphicsInfo_ThanatosHole,
     [OBJ_EVENT_GFX_NAME_STONE] = &gObjectEventGraphicsInfo_NameStone,

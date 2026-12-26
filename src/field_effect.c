@@ -13,6 +13,7 @@
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "follower_npc.h"
+#include "goo.h"
 #include "gpu_regs.h"
 #include "main.h"
 #include "malloc.h"
@@ -2366,12 +2367,29 @@ static bool8 LavaridgeGymB1FWarpExitEffect_End(struct Task *task, struct ObjectE
     return FALSE;
 }
 
+extern const struct SpriteTemplate gFieldEffectObjectTemplate_GooSplash;
+
+// Registones: EDDY's gym is full of goo
+static u8 CreateAshOrGooSprite(u32 ashEffectObject)
+{
+    u32 spriteId;
+
+    if (!IsGooGym())
+        return CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[ashEffectObject], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+
+    LoadGooPalette();
+    spriteId = CreateSpriteAtEnd(&gFieldEffectObjectTemplate_GooSplash, gFieldEffectArguments[0], gFieldEffectArguments[1] - 8, gFieldEffectArguments[2]);
+    if (ashEffectObject == FLDEFFOBJ_ASH_LAUNCH)
+        gSprites[spriteId].callback = SpriteCB_AshLaunch;
+    return spriteId;
+}
+
 // For the ash effect when jumping off the Lavaridge Gym B1F warp tiles
 u8 FldEff_AshLaunch(void)
 {
     u8 spriteId;
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ASH_LAUNCH], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+    spriteId = CreateAshOrGooSprite(FLDEFFOBJ_ASH_LAUNCH);
     gSprites[spriteId].oam.priority = gFieldEffectArguments[3];
     gSprites[spriteId].coordOffsetEnabled = TRUE;
     return spriteId;
@@ -2478,7 +2496,7 @@ u8 FldEff_AshPuff(void)
 {
     u8 spriteId;
     SetSpritePosToOffsetMapCoords((s16 *)&gFieldEffectArguments[0], (s16 *)&gFieldEffectArguments[1], 8, 8);
-    spriteId = CreateSpriteAtEnd(gFieldEffectObjectTemplatePointers[FLDEFFOBJ_ASH_PUFF], gFieldEffectArguments[0], gFieldEffectArguments[1], gFieldEffectArguments[2]);
+    spriteId = CreateAshOrGooSprite(FLDEFFOBJ_ASH_PUFF);
     gSprites[spriteId].oam.priority = gFieldEffectArguments[3];
     gSprites[spriteId].coordOffsetEnabled = TRUE;
     return spriteId;

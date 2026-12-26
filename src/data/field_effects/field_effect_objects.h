@@ -1164,6 +1164,23 @@ const struct SpriteTemplate gFieldEffectObjectTemplate_AshLaunch =
     .callback = SpriteCB_AshLaunch
 };
 
+// Registones: the same two effects in EDDY's gym, where it's goo and not ash
+static const u32 sPic_GooSplash[] = INCGFX_U32("graphics/frisco/goo_splash.png", ".4bpp", "-mwidth 4 -mheight 4");
+
+static const struct SpriteFrameImage sPicTable_GooSplash[] = {
+    overworld_ascending_frames(sPic_GooSplash, 4, 4),
+};
+
+const struct SpriteTemplate gFieldEffectObjectTemplate_GooSplash =
+{
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_EDDYS_GOO,
+    .oam = &gObjectEventBaseOam_32x32,
+    .anims = sAnimTable_AshPuff,
+    .images = sPicTable_GooSplash,
+    .callback = SpriteCB_AshPuff
+};
+
 static const struct SpriteFrameImage sPicTable_Bubbles[] = {
     overworld_ascending_frames(gFieldEffectObjectPic_Bubbles, 2, 4),
 };
