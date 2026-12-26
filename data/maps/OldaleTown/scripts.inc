@@ -395,3 +395,61 @@ OldaleTown_Text_TownSign:
 	.string "BRONXTON\n"
 	.string "“Where things start off scarce.”$"
 
+
+@ Registones: people in the redrawn town
+Bronx_EventScript_Hoops::
+	goto_if_set FLAG_BADGE01_GET, Bronx_EventScript_HoopsAfter
+	msgbox Bronx_Text_Hoops, MSGBOX_NPC
+	end
+
+Bronx_EventScript_HoopsAfter::
+	msgbox Bronx_Text_HoopsAfter, MSGBOX_NPC
+	end
+
+Bronx_Text_Hoops:
+	.string "Next basket wins!\p"
+	.string "…I've been saying that since noon.$"
+
+Bronx_Text_HoopsAfter:
+	.string "You've got a TROPHY? Then you're on\n"
+	.string "my team.\p"
+	.string "We're down by forty. No pressure.$"
+
+Bronx_EventScript_Chalk::
+	goto_if_set FLAG_BADGE01_GET, Bronx_EventScript_ChalkAfter
+	msgbox Bronx_Text_Chalk, MSGBOX_NPC
+	end
+
+Bronx_EventScript_ChalkAfter::
+	msgbox Bronx_Text_ChalkAfter, MSGBOX_NPC
+	end
+
+Bronx_Text_Chalk:
+	.string "You have to hop on every square, or\n"
+	.string "the day starts over!\p"
+	.string "That's why it's still Thursday.$"
+
+Bronx_Text_ChalkAfter:
+	.string "I drew your trophy on the ground!\p"
+	.string "Then it rained. Sorry.$"
+
+Bronx_EventScript_Hydrant::
+	goto_if_set FLAG_BADGE01_GET, Bronx_EventScript_HydrantAfter
+	msgbox Bronx_Text_Hydrant, MSGBOX_NPC
+	end
+
+Bronx_EventScript_HydrantAfter::
+	msgbox Bronx_Text_HydrantAfter, MSGBOX_NPC
+	end
+
+Bronx_Text_Hydrant:
+	.string "Who opened the hydrant? In my day we\n"
+	.string "asked first.\p"
+	.string "…Then we opened it anyway. Go on,\n"
+	.string "put your feet in.$"
+
+Bronx_Text_HydrantAfter:
+	.string "My sister in QUEEN CITY says the\n"
+	.string "trains are full of sand.\p"
+	.string "Here we've got water. We win.$"
+

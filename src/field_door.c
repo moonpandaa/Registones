@@ -506,6 +506,22 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_PokeMart
     },
     {
+        .metatileNum = METATILE_Bronx_Door_POKE_CENTER,
+        .tileset = &gTileset_Bronx,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeCenter,
+        .palettes = sDoorAnimPalettes_PokeCenter
+    },
+    {
+        .metatileNum = METATILE_Bronx_Door_MART,
+        .tileset = &gTileset_Bronx,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeMart,
+        .palettes = sDoorAnimPalettes_PokeMart
+    },
+    {
         .metatileNum = METATILE_General_Door,
         .tileset = &gTileset_General,
         .sound = DOOR_SOUND_NORMAL,
@@ -1378,12 +1394,36 @@ static const struct DoorAnimFrame *GetLastDoorFrame(const struct DoorAnimFrame *
     return frame - 1;
 }
 
-static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u16 metatileNum)
+// In the redrawn cities the CENTER's and the MART's doors can share one metatile. Only the wall above
+// them differs: the MART's blue roof uses the first palette, the CENTER's never does.
+static bool32 IsBelowMartRoof(u32 x, u32 y)
 {
+    u32 i, metatile = MapGridGetMetatileIdAt(x, y - 1);
+    const struct MapLayout *layout = gMapHeader.mapLayout;
+    const u16 *tiles = metatile < NUM_METATILES_IN_PRIMARY ? layout->primaryTileset->metatiles + metatile * NUM_TILES_PER_METATILE
+                                                           : layout->secondaryTileset->metatiles + (metatile - NUM_METATILES_IN_PRIMARY) * NUM_TILES_PER_METATILE;
+
+    for (i = NUM_TILES_PER_METATILE / 2; i < NUM_TILES_PER_METATILE; i++)
+    {
+        if ((tiles[i] & 0x3FF) && (tiles[i] >> 12) == 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static const struct DoorGraphics *GetDoorGraphics(const struct DoorGraphics *gfx, u32 x, u32 y)
+{
+    u32 metatileNum = MapGridGetMetatileIdAt(x, y);
+
     while (gfx->tiles != NULL)
     {
         if (gfx->metatileNum == metatileNum && (gfx->tileset == gMapHeader.mapLayout->primaryTileset || gfx->tileset == gMapHeader.mapLayout->secondaryTileset))
+        {
+            if (gfx->tiles == sDoorAnimTiles_PokeCenter && gfx[1].tiles == sDoorAnimTiles_PokeMart
+             && gfx[1].metatileNum == metatileNum && gfx[1].tileset == gfx->tileset && IsBelowMartRoof(x, y))
+                return gfx + 1;
             return gfx;
+        }
         gfx++;
     }
     return NULL;
@@ -1420,7 +1460,7 @@ static void DrawClosedDoor(const struct DoorGraphics *gfx, u32 x, u32 y)
 
 static void DrawOpenedDoor(const struct DoorGraphics *gfx, u32 x, u32 y)
 {
-    gfx = GetDoorGraphics(gfx, MapGridGetMetatileIdAt(x, y));
+    gfx = GetDoorGraphics(gfx, x, y);
     if (gfx != NULL)
     {
         const struct DoorAnimFrame *doorAnimFrames = sDoorSizeInfo[gfx->size].openAnimFrames;
@@ -1430,7 +1470,7 @@ static void DrawOpenedDoor(const struct DoorGraphics *gfx, u32 x, u32 y)
 
 static s8 StartDoorOpenAnimation(const struct DoorGraphics *gfx, u32 x, u32 y)
 {
-    gfx = GetDoorGraphics(gfx, MapGridGetMetatileIdAt(x, y));
+    gfx = GetDoorGraphics(gfx, x, y);
     if (gfx == NULL)
     {
         return -1;
@@ -1444,7 +1484,7 @@ static s8 StartDoorOpenAnimation(const struct DoorGraphics *gfx, u32 x, u32 y)
 
 static s8 StartDoorCloseAnimation(const struct DoorGraphics *gfx, u32 x, u32 y)
 {
-    gfx = GetDoorGraphics(gfx, MapGridGetMetatileIdAt(x, y));
+    gfx = GetDoorGraphics(gfx, x, y);
     if (gfx == NULL)
     {
         return -1;
@@ -1458,7 +1498,7 @@ static s8 StartDoorCloseAnimation(const struct DoorGraphics *gfx, u32 x, u32 y)
 
 static s8 GetDoorSoundType(const struct DoorGraphics *gfx, u32 x, u32 y)
 {
-    gfx = GetDoorGraphics(gfx, MapGridGetMetatileIdAt(x, y));
+    gfx = GetDoorGraphics(gfx, x, y);
     if (gfx == NULL)
         return -1;
     else

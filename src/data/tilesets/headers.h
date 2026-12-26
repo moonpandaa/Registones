@@ -1619,31 +1619,6 @@ const struct Tileset gTileset_RoomOttoFar =
 
 // end of RoomOtto
 
-// Blacklist room: RoomSchmidt
-const struct Tileset gTileset_RoomSchmidt =
-{
-    .isCompressed = TRUE,
-    .isSecondary = FALSE,
-    .tiles = gTilesetTiles_RoomSchmidt,
-    .palettes = gTilesetPalettes_RoomSchmidt,
-    .metatiles = gMetatiles_RoomSchmidt,
-    .metatileAttributes = gMetatileAttributes_RoomSchmidt,
-    .callback = InitTilesetAnim_RoomSchmidt,
-};
-
-const struct Tileset gTileset_RoomSchmidtFar =
-{
-    .isCompressed = TRUE,
-    .isSecondary = TRUE,
-    .tiles = gTilesetTiles_RoomSchmidtFar,
-    .palettes = gTilesetPalettes_RoomSchmidtFar,
-    .metatiles = gMetatiles_RoomSchmidtFar,
-    .metatileAttributes = gMetatileAttributes_RoomSchmidtFar,
-    .callback = NULL,
-};
-
-// end of RoomSchmidt
-
 // Blacklist room: RoomEddy
 const struct Tileset gTileset_RoomEddy =
 {
@@ -1768,6 +1743,31 @@ const struct Tileset gTileset_RoomFlintFar =
 };
 
 // end of RoomFlint
+
+// Blacklist room: RoomSchmidt
+const struct Tileset gTileset_RoomSchmidt =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_RoomSchmidt,
+    .palettes = gTilesetPalettes_RoomSchmidt,
+    .metatiles = gMetatiles_RoomSchmidt,
+    .metatileAttributes = gMetatileAttributes_RoomSchmidt,
+    .callback = InitTilesetAnim_RoomSchmidt,
+};
+
+const struct Tileset gTileset_RoomSchmidtFar =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_RoomSchmidtFar,
+    .palettes = gTilesetPalettes_RoomSchmidtFar,
+    .metatiles = gMetatiles_RoomSchmidtFar,
+    .metatileAttributes = gMetatileAttributes_RoomSchmidtFar,
+    .callback = NULL,
+};
+
+// end of RoomSchmidt
 
 const struct Tileset gTileset_LeagueRotron =
 {
@@ -2971,5 +2971,27 @@ const struct Tileset gTileset_Cape2 =
     .palettes = gTilesetPalettes_Cape2,
     .metatiles = gMetatiles_Cape2,
     .metatileAttributes = gMetatileAttributes_Cape2,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_Bronx =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_Bronx,
+    .palettes = gTilesetPalettes_Bronx,
+    .metatiles = gMetatiles_Bronx,
+    .metatileAttributes = gMetatileAttributes_Bronx,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_Bronx2 =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Bronx2,
+    .palettes = gTilesetPalettes_Bronx2,
+    .metatiles = gMetatiles_Bronx2,
+    .metatileAttributes = gMetatileAttributes_Bronx2,
     .callback = NULL,
 };

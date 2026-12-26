@@ -30,10 +30,6 @@
 // SalemCity
 #define METATILE_SalemCity_Door_POKE_CENTER 0x138
 
-// Alpenwald
-#define METATILE_Alpenwald_Door_POKE_CENTER 0x049
-#define METATILE_Alpenwald_Door_MART 0x049
-
 // Eisen
 #define METATILE_Eisen_Door_POKE_CENTER 0x170
 #define METATILE_Eisen_Door_MART 0x170
@@ -41,5 +37,13 @@
 // Zandahr
 #define METATILE_Zandahr_Door_POKE_CENTER 0x050
 #define METATILE_Zandahr_Door_MART 0x0D7
+
+// Alpenwald
+#define METATILE_Alpenwald_Door_POKE_CENTER 0x049
+#define METATILE_Alpenwald_Door_MART 0x049
+
+// Bronx
+#define METATILE_Bronx_Door_POKE_CENTER 0x032
+#define METATILE_Bronx_Door_MART 0x032
 
 #endif // GUARD_CONSTANTS_CITY_DOORS_H

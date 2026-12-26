@@ -95,10 +95,6 @@ void InitTilesetAnim_RoomErik(void);
 void InitTilesetAnim_RoomOtto(void);
 // end of RoomOtto
 
-// Blacklist room: RoomSchmidt
-void InitTilesetAnim_RoomSchmidt(void);
-// end of RoomSchmidt
-
 // Blacklist room: RoomEddy
 void InitTilesetAnim_RoomEddy(void);
 // end of RoomEddy
@@ -118,6 +114,10 @@ void InitTilesetAnim_RoomMagnusPit(void);
 // Blacklist room: RoomFlint
 void InitTilesetAnim_RoomFlint(void);
 // end of RoomFlint
+
+// Blacklist room: RoomSchmidt
+void InitTilesetAnim_RoomSchmidt(void);
+// end of RoomSchmidt
 
 void InitTilesetAnim_MauvilleGym(void);
 void InitTilesetAnim_EliteFour(void);

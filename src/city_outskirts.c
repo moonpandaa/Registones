@@ -58,6 +58,9 @@ static const struct CityOutskirts sCityOutskirts[] =
     {LAYOUT_ROUTE113, LAYOUT_FALLARBOR_TOWN, CONNECTION_WEST, 0},
     {LAYOUT_ROUTE117, LAYOUT_VERDANTURF_TOWN, CONNECTION_WEST, 0},
     {LAYOUT_ROUTE116, LAYOUT_VERDANTURF_TOWN, CONNECTION_SOUTH, 80},
+    {LAYOUT_ROUTE101, LAYOUT_OLDALE_TOWN, CONNECTION_NORTH, 0},
+    {LAYOUT_ROUTE102, LAYOUT_OLDALE_TOWN, CONNECTION_EAST, 0},
+    {LAYOUT_ROUTE103, LAYOUT_OLDALE_TOWN, CONNECTION_SOUTH, 0},
 };
 
 static const u16 sRedesignedCities[][2] =
@@ -74,6 +77,7 @@ static const u16 sRedesignedCities[][2] =
     {LAYOUT_SOOTOPOLIS_CITY, HEAL_LOCATION_SOOTOPOLIS_CITY},
     {LAYOUT_FALLARBOR_TOWN, HEAL_LOCATION_FALLARBOR_TOWN},
     {LAYOUT_VERDANTURF_TOWN, HEAL_LOCATION_VERDANTURF_TOWN},
+    {LAYOUT_OLDALE_TOWN, HEAL_LOCATION_OLDALE_TOWN},
 };
 
 // What a leader did to the streets is on the map itself; these are the blocks after the player has won.
@@ -104,6 +108,7 @@ struct CityChange
 #include "data/cities/eisen.h"
 #include "data/cities/zandahr.h"
 #include "data/cities/cape.h"
+#include "data/cities/bronx.h"
 
 static const struct CityChange sCityChanges[] =
 {
@@ -119,6 +124,7 @@ static const struct CityChange sCityChanges[] =
     {LAYOUT_SOOTOPOLIS_CITY, FLAG_BADGE08_GET, ARRAY_COUNT(sEisenAfter), sEisenAfter},
     {LAYOUT_FALLARBOR_TOWN, 0, ARRAY_COUNT(sZandahrAfter), sZandahrAfter},
     {LAYOUT_VERDANTURF_TOWN, 0, ARRAY_COUNT(sCapeAfter), sCapeAfter},
+    {LAYOUT_OLDALE_TOWN, 0, ARRAY_COUNT(sBronxAfter), sBronxAfter},
 };
 
 static EWRAM_DATA struct MapLayout sLayoutNearCity = {0};

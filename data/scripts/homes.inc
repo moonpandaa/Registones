@@ -984,6 +984,52 @@ Cape_Home6_Text_2:
 	.string "It's the one that never sleeps.$"
 
 
+Bronx_Home1_MapScripts::
+	.byte 0
+
+Bronx_Home1_EventScript_1::
+	msgbox Bronx_Home1_Text_1, MSGBOX_NPC
+	end
+
+Bronx_Home1_Text_1:
+	.string "Four generations on one stoop, and we\n"
+	.string "still only own three chairs.\p"
+	.string "Whoever gets up loses the chair. I\n"
+	.string "haven't moved since spring.$"
+
+Bronx_Home1_EventScript_2::
+	msgbox Bronx_Home1_Text_2, MSGBOX_NPC
+	end
+
+Bronx_Home1_Text_2:
+	.string "He moved on Sunday. There was cake.$"
+
+
+Bronx_Home2_MapScripts::
+	.byte 0
+
+Bronx_Home2_EventScript_1::
+	goto_if_set FLAG_BADGE01_GET, Bronx_Home2_EventScript_1After
+	msgbox Bronx_Home2_Text_1, MSGBOX_NPC
+	end
+
+Bronx_Home2_EventScript_1After::
+	msgbox Bronx_Home2_Text_1After, MSGBOX_NPC
+	end
+
+Bronx_Home2_Text_1After:
+	.string "You came back with a TROPHY! The\n"
+	.string "whole block heard about it. I told\l"
+	.string "them.\p"
+	.string "Twice.$"
+
+Bronx_Home2_Text_1:
+	.string "Everybody on this block has a key to\n"
+	.string "my kitchen. I never gave out a key.\p"
+	.string "Sit! You're too thin to be walking\n"
+	.string "all over TITAN.$"
+
+
 Shut_EventScript_Queen_Hospital::
 	msgbox Shut_Text_Queen_Hospital, MSGBOX_SIGN
 	end
