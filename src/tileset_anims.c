@@ -822,11 +822,11 @@ static const u16 sLeagueRoomFrames_RoundRoom[] = INCGFX_U16("data/tilesets/secon
 
 static const struct LeagueRoomAnim sLeagueRoomAnims[] =
 {
-    {sLeagueRoomFrames_Cain, 3, 16, 8, {0, 1, 2, 3, 0, 2, 1, 3}},
-    {sLeagueRoomFrames_Hela, 33, 48, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
-    {sLeagueRoomFrames_Armageddon, 12, 16, 8, {0, 1, 2, 3, 0, 2, 1, 3}},
-    {sLeagueRoomFrames_Rotron, 98, 112, 16, {0, 1, 2, 0, 1, 2, 1, 3}},
-    {sLeagueRoomFrames_Nathaniel, 26, 32, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
+    {sLeagueRoomFrames_Cain, 5, 16, 8, {0, 1, 2, 3, 0, 2, 1, 3}},
+    {sLeagueRoomFrames_Hela, 8, 16, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
+    {sLeagueRoomFrames_Armageddon, 4, 16, 8, {0, 1, 2, 3, 0, 2, 1, 3}},
+    {sLeagueRoomFrames_Rotron, 35, 48, 16, {0, 1, 2, 0, 1, 2, 1, 3}},
+    {sLeagueRoomFrames_Nathaniel, 21, 32, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
     {sLeagueRoomFrames_Bunker, 58, 64, 16, {0, 1, 2, 3, 0, 1, 2, 3}},
     {sLeagueRoomFrames_SalemSchool, 6, 16, 8, {0, 1, 2, 3, 0, 1, 2, 3}},
     {sLeagueRoomFrames_StrikesSchool, 24, 32, 8, {0, 1, 2, 3, 0, 1, 2, 3}},

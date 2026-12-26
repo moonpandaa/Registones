@@ -1252,7 +1252,7 @@ const u16 gTilesetPalettes_InsideShip[][16] =
 };
 
 // The five rooms of the League (scripts/art/rooms paints them, conv.py cuts them into tiles)
-const u32 gTilesetTiles_LeagueCain[] = INCGFX_U32("data/tilesets/secondary/league_cain/tiles.png", ".4bpp.fastSmol", "-num_tiles 425 -Wnum_tiles");
+const u32 gTilesetTiles_LeagueCain[] = INCGFX_U32("data/tilesets/secondary/league_cain/tiles.png", ".4bpp.fastSmol", "-num_tiles 296 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueCain[][16] =
 {
@@ -1274,7 +1274,7 @@ const u16 gTilesetPalettes_LeagueCain[][16] =
     INCGFX_U16("data/tilesets/secondary/league_cain/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_LeagueHela[] = INCGFX_U32("data/tilesets/secondary/league_hela/tiles.png", ".4bpp.fastSmol", "-num_tiles 278 -Wnum_tiles");
+const u32 gTilesetTiles_LeagueHela[] = INCGFX_U32("data/tilesets/secondary/league_hela/tiles.png", ".4bpp.fastSmol", "-num_tiles 311 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueHela[][16] =
 {
@@ -1296,7 +1296,7 @@ const u16 gTilesetPalettes_LeagueHela[][16] =
     INCGFX_U16("data/tilesets/secondary/league_hela/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_LeagueArmageddon[] = INCGFX_U32("data/tilesets/secondary/league_armageddon/tiles.png", ".4bpp.fastSmol", "-num_tiles 465 -Wnum_tiles");
+const u32 gTilesetTiles_LeagueArmageddon[] = INCGFX_U32("data/tilesets/secondary/league_armageddon/tiles.png", ".4bpp.fastSmol", "-num_tiles 299 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueArmageddon[][16] =
 {
@@ -3615,7 +3615,7 @@ const u16 gTilesetPalettes_RoomCitadelGateFar[][16] =
 
 // end of RoomCitadelGate
 
-const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 330 -Wnum_tiles");
+const u32 gTilesetTiles_LeagueRotron[] = INCGFX_U32("data/tilesets/secondary/league_rotron/tiles.png", ".4bpp.fastSmol", "-num_tiles 333 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueRotron[][16] =
 {
@@ -3637,7 +3637,7 @@ const u16 gTilesetPalettes_LeagueRotron[][16] =
     INCGFX_U16("data/tilesets/secondary/league_rotron/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_LeagueNathaniel[] = INCGFX_U32("data/tilesets/secondary/league_nathaniel/tiles.png", ".4bpp.fastSmol", "-num_tiles 475 -Wnum_tiles");
+const u32 gTilesetTiles_LeagueNathaniel[] = INCGFX_U32("data/tilesets/secondary/league_nathaniel/tiles.png", ".4bpp.fastSmol", "-num_tiles 406 -Wnum_tiles");
 
 const u16 gTilesetPalettes_LeagueNathaniel[][16] =
 {
